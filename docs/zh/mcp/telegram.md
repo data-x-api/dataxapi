@@ -90,4 +90,4 @@
 
 ---
 
-按目录修订号 ceced48b38f71468、价目版本 30生成。 [网页版](https://dataxapi.com/zh/mcp/telegram/)
+按目录修订号 69ca01375924c99b、价目版本 45生成。 [网页版](https://dataxapi.com/zh/mcp/telegram/)

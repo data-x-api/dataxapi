@@ -79,7 +79,7 @@
 | `ext.position` | 整数 | 在这次推送里的位置：1 是头条，2 起是次条（第几条）。 | `full` | 有 |
 | `ext.account_category` | 文本 | 公众号所属的类别，照榜单的原话（如“教育”“汽车”“其他”）。 | `full` | 有 |
 | `ext.usual_reads` | 整数 | 这个号平时一篇的阅读数：榜单按它近 90 天的文章算的基准。 | `full` | 有 |
-| `ext.reads_multiple` | 数字 | 这篇的阅读数是平时的多少倍（阅读数除以 usual_reads）。 | `full` | 有 |
+| `ext.reads_multiple` | 数字 | 这篇的阅读数是平时的多少倍（阅读数除以 usual_reads）；阅读数是“10万+”时按 10 万算，是下限。 | `full` | 有 |
 | `ext.viral_score` | 数字 | 榜单的爆文分：按热度和高出平时的倍数算，榜按它从高到低排。 | `full` | 有 |
 | `ext.ip_location` | 文本 | 文章页显示的发文 IP 属地：省份，海外的为国家。 | `full` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
@@ -88,7 +88,7 @@
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 446 B、`standard` 565 B、`full` 728 B（按 2026-11-28 03:44 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 491 B、`standard` 609 B、`full` 773 B（按 2026-11-28 03:44 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -107,7 +107,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0600 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-11-28 06:28 UTC，按价目版本 30，2026-11-28 04:43 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-11-29 06:23 UTC，按价目版本 45，2026-11-29 05:29 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -210,7 +210,7 @@ dataxapi call wechat_mp.articles.trending until=2026-11-27T00:00:00Z
 
 取自 2026-11-28 03:44 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 28.4 KB（精简 22.6 KB，完整 36.4 KB）。
+返回大小：标准档 30.5 KB（精简 24.8 KB，完整 38.5 KB）。
 
 ```jsonc
 {
@@ -235,7 +235,8 @@ dataxapi call wechat_mp.articles.trending until=2026-11-27T00:00:00Z
           "views": 100001
         },
         "approximate": [
-          { "field": "metrics.views", "kind": "lower_bound" }
+          { "field": "metrics.views", "kind": "lower_bound" },
+          { "field": "ext.reads_multiple", "kind": "lower_bound" }
         ]
       },
       // … 另有 49 条
@@ -432,4 +433,4 @@ $0.0600 一次。单次最高扣费 $0.0600。
 
 ---
 
-最后核对于 2026-11-28 06:28 UTC。目录修订号 ceced48b38f71468。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/articles/trending/)
+最后核对于 2026-11-29 06:23 UTC。目录修订号 69ca01375924c99b。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/articles/trending/)

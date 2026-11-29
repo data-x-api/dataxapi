@@ -4,7 +4,7 @@
 
 > 13 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ceced48b38f71468, price book 30.
+Generated from catalog revision 69ca01375924c99b, price book 45.
 
 ## weibo.comments.replies.list
 

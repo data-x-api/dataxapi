@@ -1,9 +1,9 @@
 {
- "revision": "ceced48b38f71468",
- "generated_from": "catalog revision ceced48b38f71468, price book 30",
+ "revision": "69ca01375924c99b",
+ "generated_from": "catalog revision 69ca01375924c99b, price book 45",
  "prices": {
-  "version": "30",
-  "effective_at": "2026-11-28T04:43:07.516Z",
+  "version": "45",
+  "effective_at": "2026-11-29T05:29:07.293Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -2218,6 +2218,78 @@
    "max_charge": "0.02",
    "charge_when_empty": "0.02",
    "docs": "https://dataxapi.com/apis/douyin/lives/search/"
+  },
+  {
+   "id": "bilibili.users.search",
+   "path": "/v1/bilibili/users/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/bilibili/users/search/"
+  },
+  {
+   "id": "zhihu.topics.search",
+   "path": "/v1/zhihu/topics/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/zhihu/topics/search/"
+  },
+  {
+   "id": "douyin.hashtags.search",
+   "path": "/v1/douyin/hashtags/search",
+   "unit": "call",
+   "price": "0.02",
+   "max_charge": "0.02",
+   "charge_when_empty": "0.02",
+   "docs": "https://dataxapi.com/apis/douyin/hashtags/search/"
+  },
+  {
+   "id": "weibo.topics.search",
+   "path": "/v1/weibo/topics/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/weibo/topics/search/"
+  },
+  {
+   "id": "bilibili.videos.danmaku.list",
+   "path": "/v1/bilibili/videos/danmaku/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/bilibili/videos/danmaku/list/"
+  },
+  {
+   "id": "douyin.music.search",
+   "path": "/v1/douyin/music/search",
+   "unit": "call",
+   "price": "0.02",
+   "max_charge": "0.02",
+   "charge_when_empty": "0.02",
+   "docs": "https://dataxapi.com/apis/douyin/music/search/"
+  },
+  {
+   "id": "weibo.posts.reposts.list",
+   "path": "/v1/weibo/posts/reposts/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/weibo/posts/reposts/list/"
+  },
+  {
+   "id": "weibo.posts.timerange.search",
+   "path": "/v1/weibo/posts/timerange/search",
+   "unit": "call",
+   "price": "0.03",
+   "max_charge": "0.03",
+   "charge_when_empty": "0.03",
+   "docs": "https://dataxapi.com/apis/weibo/posts/timerange/search/"
   },
   {
    "id": "xiaohongshu.keywords.related",

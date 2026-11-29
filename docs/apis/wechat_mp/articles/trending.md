@@ -79,7 +79,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `ext.position` | integer | Its place in the push it went out in: 1 is the lead article, 2 and on the ones below it. | `full` | Yes |
 | `ext.account_category` | text | The account's category, in the list's words (教育 education, 汽车 cars, 其他 other, say). | `full` | Yes |
 | `ext.usual_reads` | integer | What an article of the account is usually read: the baseline the list computes from its articles of the last 90 days. | `full` | Yes |
-| `ext.reads_multiple` | number | How many times its account's usual reads this article got (reads over usual_reads). | `full` | Yes |
+| `ext.reads_multiple` | number | How many times its account's usual reads this article got (reads over usual_reads); where the reads are "100k+" it is computed from 100,000, a lower bound. | `full` | Yes |
 | `ext.viral_score` | number | The list's score, from popularity and the multiple of the usual reads; the list is ranked by it, highest first. | `full` | Yes |
 | `ext.ip_location` | text | Where the article was posted from, as its page shows it: the province, or the country for one posted from abroad. | `full` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
@@ -88,7 +88,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 446 B, `standard` 565 B, `full` 728 B (measured on the response recorded 2026-11-28 03:44 UTC).
+Typical size of one item: `compact` 491 B, `standard` 609 B, `full` 773 B (measured on the response recorded 2026-11-28 03:44 UTC).
 
 ## Paging
 
@@ -107,7 +107,7 @@ Answers come from a shared snapshot refreshed every 15 minutes; `meta.cached` sa
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0600 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-11-28 06:28 UTC, under price book 30, in effect since 2026-11-28 04:43 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-11-29 06:23 UTC, under price book 45, in effect since 2026-11-29 05:29 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -210,7 +210,7 @@ Add this to your MCP client, then ask your agent to call `wechat_mp.articles.tre
 
 From a response recorded 2026-11-28 03:44 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 28.4 KB in the standard view (22.6 KB compact, 36.4 KB full).
+Size as sent: 30.5 KB in the standard view (24.8 KB compact, 38.5 KB full).
 
 ```jsonc
 {
@@ -235,7 +235,8 @@ Size as sent: 28.4 KB in the standard view (22.6 KB compact, 36.4 KB full).
           "views": 100001
         },
         "approximate": [
-          { "field": "metrics.views", "kind": "lower_bound" }
+          { "field": "metrics.views", "kind": "lower_bound" },
+          { "field": "ext.reads_multiple", "kind": "lower_bound" }
         ]
       },
       // … 49 more
@@ -432,4 +433,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-11-28 06:28 UTC. Catalog revision ceced48b38f71468. [HTML version](https://dataxapi.com/apis/wechat_mp/articles/trending/)
+Last checked 2026-11-29 06:23 UTC. Catalog revision 69ca01375924c99b. [HTML version](https://dataxapi.com/apis/wechat_mp/articles/trending/)
