@@ -21,6 +21,7 @@ our main repository at every release. Questions and bugs: open an issue.
 | Agent Skills | `npx skills add data-x-api/skills` | [data-x-api/skills](https://github.com/data-x-api/skills) |
 | Dify plugin | In Dify: Install plugin → GitHub → `data-x-api/dify-plugin-dataxapi` (Marketplace listing in review) | [data-x-api/dify-plugin-dataxapi](https://github.com/data-x-api/dify-plugin-dataxapi) |
 | n8n node | `n8n-nodes-dataxapi` | [data-x-api/n8n-nodes-dataxapi](https://github.com/data-x-api/n8n-nodes-dataxapi) |
+| LangChain tools | `pip install langchain-dataxapi` | [data-x-api/langchain-dataxapi](https://github.com/data-x-api/langchain-dataxapi) |
 
 ## Quick start
 
@@ -93,6 +94,7 @@ Every endpoint, with its parameters, fields, price and a recorded example answer
 |---|---|
 | 抖音（视频、评论、播放量、巨量算数、星图）/ Douyin | [data-x-api/douyin-api](https://github.com/data-x-api/douyin-api) |
 | 微信（公众号、视频号、搜一搜、微信指数）/ WeChat | [data-x-api/wechat-api](https://github.com/data-x-api/wechat-api) |
+| 视频号（账号搜索、作品、评论、互动数据、直播回放）/ WeChat Channels | [data-x-api/wechat-channels-api](https://github.com/data-x-api/wechat-channels-api) |
 | 小红书（笔记、评论、博主、蒲公英）/ Xiaohongshu (RedNote) | [data-x-api/xiaohongshu-api](https://github.com/data-x-api/xiaohongshu-api) |
 | 知乎 / Zhihu | [data-x-api/zhihu-api](https://github.com/data-x-api/zhihu-api) |
 | 微博 / Weibo | [data-x-api/weibo-api](https://github.com/data-x-api/weibo-api) |
@@ -116,6 +118,7 @@ Small projects, one task each: one script or one file, no dependencies, with the
 | 不用登录的小红书 MCP / Xiaohongshu MCP with no login | [xiaohongshu-mcp-no-login](https://github.com/data-x-api/xiaohongshu-mcp-no-login) |
 | 查蒲公英达人的报价和数据 / Xiaohongshu PGY creator rates and data | [pugongying-api](https://github.com/data-x-api/pugongying-api) |
 | 查抖音指数和巨量算数 / Douyin index keyword trends | [douyin-index-api](https://github.com/data-x-api/douyin-index-api) |
+| 自媒体数据技能合集：找爆款选题、导评论、视频转文字、盯同行 / Skills for Chinese social media data | [zimeiti-skills](https://github.com/data-x-api/zimeiti-skills) |
 
 ## Links
 
