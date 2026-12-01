@@ -90,4 +90,4 @@
 
 ---
 
-按目录修订号 69ca01375924c99b、价目版本 45生成。 [网页版](https://dataxapi.com/zh/mcp/google/)
+按目录修订号 89184f60447002f5、价目版本 49生成。 [网页版](https://dataxapi.com/zh/mcp/google/)

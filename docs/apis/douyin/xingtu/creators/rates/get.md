@@ -14,11 +14,12 @@ Get what a Douyin creator charges on Xingtu for each kind of sponsored work, and
 
 ## What you get
 
-The first row of a response recorded 2026-10-10 14:02 UTC.
+The first 2 rows of a response recorded 2026-10-10 14:02 UTC.
 
-| Field | Value |
-| --- | --- |
-| currency | CNY |
+| name | amount | settlement | open |
+| --- | --- | --- | --- |
+| 植入视频 | 400000 | 固定价格 | true |
+| 定制视频 | 500000 | 固定价格 | true |
 
 ## Parameters
 
@@ -64,7 +65,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0400 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-11-29 06:23 UTC, under price book 45, in effect since 2026-11-29 05:29 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-01 06:41 UTC, under price book 49, in effect since 2026-11-30 18:22 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -337,4 +338,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-11-29 06:23 UTC. Catalog revision 69ca01375924c99b. [HTML version](https://dataxapi.com/apis/douyin/xingtu/creators/rates/get/)
+Last checked 2026-12-01 06:41 UTC. Catalog revision 89184f60447002f5. [HTML version](https://dataxapi.com/apis/douyin/xingtu/creators/rates/get/)

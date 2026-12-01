@@ -4,7 +4,7 @@
 
 > 11 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 69ca01375924c99b, price book 45.
+Generated from catalog revision 89184f60447002f5, price book 49.
 
 ## reddit.posts.comments.list
 

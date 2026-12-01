@@ -88,7 +88,7 @@ No. Xingtu has its own creator ID, which the search endpoint returns. A creator'
 
 ### What if a creator has no selling figures?
 
-The conversion endpoint answers `not_found` for a creator without selling figures, charged at the endpoint's price.
+The conversion endpoint answers `not_found` for a creator without selling figures.
 
 ### Do I need a Xingtu or Douyin account?
 
@@ -129,4 +129,4 @@ No. You hold one DataXAPI key: no Douyin login, no cookie, no advertiser account
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/apis/douyin/xingtu/)
+Last checked 2026-12-01 06:41 UTC. Catalog revision 89184f60447002f5. [HTML version](https://dataxapi.com/apis/douyin/xingtu/)

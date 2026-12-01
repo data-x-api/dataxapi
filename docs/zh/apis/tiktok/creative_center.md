@@ -52,7 +52,7 @@
 
 ### 广告编号从哪来？
 
-从搜索来：每条结果的 `id` 是一串数字，可以原样传给广告详情。不存在的编号返回 `not_found`，按接口价收费。
+从搜索来：每条结果的 `id` 是一串数字，可以原样传给广告详情。不存在的编号返回 `not_found`。
 
 ### 需要创意中心或 TikTok 的账号吗？
 
@@ -68,4 +68,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/tiktok/creative_center/)
+最后核对于 2026-12-01 06:41 UTC。目录修订号 89184f60447002f5。 [网页版](https://dataxapi.com/zh/apis/tiktok/creative_center/)

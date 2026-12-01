@@ -88,7 +88,7 @@
 
 ### 达人没有带货数据怎么办？
 
-没有带货数据的达人，转化能力接口返回 `not_found`，按接口价收费。
+没有带货数据的达人，转化能力接口返回 `not_found`。
 
 ### 需要星图或抖音的账号吗？
 
@@ -125,4 +125,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/apis/douyin/xingtu/)
+最后核对于 2026-12-01 06:41 UTC。目录修订号 89184f60447002f5。 [网页版](https://dataxapi.com/zh/apis/douyin/xingtu/)

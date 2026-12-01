@@ -71,7 +71,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-11-29 06:23 UTC，按价目版本 45，2026-11-29 05:29 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-01 06:41 UTC，按价目版本 49，2026-11-30 18:22 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -378,4 +378,4 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ---
 
-最后核对于 2026-11-29 06:23 UTC。目录修订号 69ca01375924c99b。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/reviews/list/)
+最后核对于 2026-12-01 06:41 UTC。目录修订号 89184f60447002f5。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/reviews/list/)
