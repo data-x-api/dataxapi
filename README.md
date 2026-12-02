@@ -85,7 +85,7 @@ Every endpoint, with its parameters, fields, price and a recorded example answer
 | `docs/apis.md`, `docs/apis/` | Every platform and every endpoint, one Markdown page each |
 | `docs/docs/objects/` | The shared objects: post, comment, account, creator, ad, product… |
 | `docs/mcp.md`, `docs/mcp/`, `docs/mcp-tools.json` | The MCP server, per platform, and its tool list |
-| `docs/prices.json` | Every endpoint's unit, price and what an empty result is charged |
+| `docs/prices.json` | Every endpoint's unit and price |
 | `docs/zh/` | The same documents in Chinese (中文): `docs/zh/apis.md` and `docs/zh/apis/`, one page per endpoint |
 
 ## By platform
