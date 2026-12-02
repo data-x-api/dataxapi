@@ -1,10 +1,11 @@
 # Reddit 社区内搜索 API
 
-在一个 Reddit 社区里按搜索词找帖子，按相关度或最新排：标题、作者、得分、评论数、发布时间、链接。一页 25 条，可往后翻。每次最多 25 条；当前价目没有给它定价。出错和超时不收费。
+在一个 Reddit 社区里按搜索词找帖子，按相关度或最新排：标题、作者、得分、评论数、发布时间、链接。一页 25 条，可往后翻。每次最多 25 条；$0.0008 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/reddit/subreddits/posts/search`
 - 编号：`reddit.subreddits.posts.search`
 - 也叫：subreddit 内搜索、在 Reddit 版块里搜帖子、Reddit 版块搜索
+- 价格：$0.0008 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页 25 条, 一页，带翻下一页的游标
 - 返回标准的内容结构，各平台相同
@@ -92,9 +93,12 @@
 
 | 情况 | 收费 |
 | --- | --- |
-| 返回了数据 | 当前价目没有给它定价 |
+| 返回了数据 | $0.0008，每次调用收一次 |
+| 每翻一页 | 按一次调用另收 |
+| 参数不合法、出错、超时 | 不收费 |
+| 单次最高扣费 | $0.0008 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-02 06:19 UTC，按价目版本 58，2026-12-02 04:48 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-02 06:41 UTC，按价目版本 59，2026-12-02 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -255,7 +259,11 @@ dataxapi call reddit.subreddits.posts.search id=Python query=async
       "images": "capability",
       "is_pinned": "capability"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.0008",
+      "currency": "USD",
+      "balance_after": "9.9992"
+    }
   }
 }
 ```
@@ -304,7 +312,11 @@ dataxapi call reddit.subreddits.posts.search id=Python query=async
       "images": "capability",
       "is_pinned": "capability"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.0008",
+      "currency": "USD",
+      "balance_after": "9.9992"
+    }
   }
 }
 ```
@@ -342,11 +354,11 @@ dataxapi call reddit.subreddits.posts.search id=Python query=async
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0",
+  "required": "0.0008",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "Top up at top_up_url: $10 at least; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "到 top_up_url 充值：最低 $10；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.0008). Top up at top_up_url: $10 at least, about 12,500 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.0008）。到 top_up_url 充值：最低 $10，按这次的价格约够 12,500 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -397,7 +409,7 @@ Reddit的接口：[Reddit 帖子评论](https://dataxapi.com/zh/apis/reddit/post
 
 ### Reddit 社区内搜索 API 多少钱？
 
-当前价目没有给它定价。
+$0.0008 一次。单次最高扣费 $0.0008。
 
 ### 什么情况下不收费？
 
@@ -413,4 +425,4 @@ Reddit的接口：[Reddit 帖子评论](https://dataxapi.com/zh/apis/reddit/post
 
 ---
 
-最后核对于 2026-12-02 06:19 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/reddit/subreddits/posts/search/)
+最后核对于 2026-12-02 06:41 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/reddit/subreddits/posts/search/)

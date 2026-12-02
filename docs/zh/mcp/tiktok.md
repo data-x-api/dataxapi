@@ -108,4 +108,4 @@
 
 ---
 
-按目录修订号 81e768470ceac4fe、价目版本 58生成。 [网页版](https://dataxapi.com/zh/mcp/tiktok/)
+按目录修订号 81e768470ceac4fe、价目版本 59生成。 [网页版](https://dataxapi.com/zh/mcp/tiktok/)

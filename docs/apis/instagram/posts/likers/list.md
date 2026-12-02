@@ -1,10 +1,11 @@
 # Instagram post likers API
 
-Get the accounts that liked an Instagram post, by shortcode or link, up to about 2,000 in one answer and no further pages: handle, name, avatar, verification, whether it is private. About 1000 items a call, 2000 at most; not priced under the price book in force. Errors, timeouts and objects that do not exist are not charged.
+Get the accounts that liked an Instagram post, by shortcode or link, up to about 2,000 in one answer and no further pages: handle, name, avatar, verification, whether it is private. About 1000 items a call, 2000 at most; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/instagram/posts/likers/list`
 - ID: `instagram.posts.likers.list`
 - Also known as: instagram likes list, who liked an instagram post, ig post likes
+- Price: $0.0020 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: up to 2000 a page, everything in one answer, no paging
 - Returns the standard account object, the same on every platform
@@ -68,9 +69,12 @@ Everything comes in one page; no cursor is issued.
 
 | Case | Charged |
 | --- | --- |
-| A result with data | not priced under the price book in force |
+| A result with data | $0.0020, once per call |
+| The object does not exist (404) | not charged |
+| Invalid parameters, a failure or a timeout | not charged |
+| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:19 UTC, under price book 58, in effect since 2026-12-02 04:48 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -213,7 +217,11 @@ Size as sent: 1320.0 KB in the standard view (215.9 KB compact, 1368.0 KB full).
       "created_at": "platform",
       "metrics": "capability"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.002",
+      "currency": "USD",
+      "balance_after": "9.998"
+    }
   }
 }
 ```
@@ -247,7 +255,11 @@ Size as sent: 475 B in the standard view (475 B compact, 475 B full).
       "created_at": "platform",
       "metrics": "capability"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.002",
+      "currency": "USD",
+      "balance_after": "9.998"
+    }
   }
 }
 ```
@@ -285,11 +297,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0",
+  "required": "0.002",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "Top up at top_up_url: $10 at least; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "到 top_up_url 充值：最低 $10；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.002). Top up at top_up_url: $10 at least, about 5,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.002）。到 top_up_url 充值：最低 $10，按这次的价格约够 5,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -359,7 +371,7 @@ Related: [All Instagram endpoints](https://dataxapi.com/apis/instagram/), [Socia
 
 ### How much does the Instagram post likers API cost?
 
-not priced under the price book in force.
+$0.0020 per call. The most one call can cost is $0.0020.
 
 ### When am I not charged?
 
@@ -375,4 +387,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/instagram/posts/likers/list/)
+Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/instagram/posts/likers/list/)

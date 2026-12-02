@@ -1,10 +1,11 @@
 # Instagram user stories API
 
-Get every story an Instagram account has up now, by handle, in one answer: time posted, picture, video address and length. Stories go after 24 hours and carry no caption or counts. About 1 item a call, 100 at most; not priced under the price book in force. Errors and timeouts are not charged.
+Get every story an Instagram account has up now, by handle, in one answer: time posted, picture, video address and length. Stories go after 24 hours and carry no caption or counts. About 1 item a call, 100 at most; $0.0040 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/instagram/users/stories/list`
 - ID: `instagram.users.stories.list`
 - Also known as: instagram stories, ig stories of a user, instagram story download
+- Price: $0.0040 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: up to 100 a page, everything in one answer, no paging
 - Returns the standard post object, the same on every platform
@@ -88,9 +89,11 @@ Everything comes in one page; no cursor is issued.
 
 | Case | Charged |
 | --- | --- |
-| A result with data | not priced under the price book in force |
+| A result with data | $0.0040, once per call |
+| Invalid parameters, a failure or a timeout | not charged |
+| The most one call can cost | $0.0040 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:19 UTC, under price book 58, in effect since 2026-12-02 04:48 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -245,7 +248,11 @@ Size as sent: 2.0 KB in the standard view (872 B compact, 2.1 KB full).
       "parent_id": "platform",
       "root_id": "platform"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.004",
+      "currency": "USD",
+      "balance_after": "9.996"
+    }
   }
 }
 ```
@@ -287,7 +294,11 @@ Size as sent: 656 B in the standard view (656 B compact, 656 B full).
       "parent_id": "platform",
       "root_id": "platform"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.004",
+      "currency": "USD",
+      "balance_after": "9.996"
+    }
   }
 }
 ```
@@ -325,11 +336,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0",
+  "required": "0.004",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "Top up at top_up_url: $10 at least; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "到 top_up_url 充值：最低 $10；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.004). Top up at top_up_url: $10 at least, about 2,500 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.004）。到 top_up_url 充值：最低 $10，按这次的价格约够 2,500 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -380,7 +391,7 @@ Related: [All Instagram endpoints](https://dataxapi.com/apis/instagram/), [Socia
 
 ### How much does the Instagram user stories API cost?
 
-not priced under the price book in force.
+$0.0040 per call. The most one call can cost is $0.0040.
 
 ### When am I not charged?
 
@@ -396,4 +407,4 @@ An account that does not exist cannot be told from an account with no story up n
 
 ---
 
-Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/instagram/users/stories/list/)
+Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/instagram/users/stories/list/)

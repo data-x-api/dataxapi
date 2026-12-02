@@ -1,10 +1,11 @@
 # Instagram similar accounts API
 
-Get the accounts Instagram suggests as similar to one account, by handle, about 50 in one answer and no further pages: handle, name, avatar, verification, whether it is private. About 49 items a call, 50 at most; not priced under the price book in force. Errors and timeouts are not charged.
+Get the accounts Instagram suggests as similar to one account, by handle, about 50 in one answer and no further pages: handle, name, avatar, verification, whether it is private. About 49 items a call, 50 at most; $0.0030 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/instagram/users/related`
 - ID: `instagram.users.related`
 - Also known as: instagram similar profiles, instagram related accounts, accounts like an instagram account
+- Price: $0.0030 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: up to 50 a page, everything in one answer, no paging
 - Returns the standard account object, the same on every platform
@@ -66,9 +67,11 @@ Everything comes in one page; no cursor is issued.
 
 | Case | Charged |
 | --- | --- |
-| A result with data | not priced under the price book in force |
+| A result with data | $0.0030, once per call |
+| Invalid parameters, a failure or a timeout | not charged |
+| The most one call can cost | $0.0030 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:19 UTC, under price book 58, in effect since 2026-12-02 04:48 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -210,7 +213,11 @@ Size as sent: 35.4 KB in the standard view (6.2 KB compact, 36.7 KB full).
       "created_at": "platform",
       "metrics": "capability"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.003",
+      "currency": "USD",
+      "balance_after": "9.997"
+    }
   }
 }
 ```
@@ -244,7 +251,11 @@ Size as sent: 471 B in the standard view (471 B compact, 471 B full).
       "created_at": "platform",
       "metrics": "capability"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.003",
+      "currency": "USD",
+      "balance_after": "9.997"
+    }
   }
 }
 ```
@@ -282,11 +293,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0",
+  "required": "0.003",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "Top up at top_up_url: $10 at least; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "到 top_up_url 充值：最低 $10；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.003). Top up at top_up_url: $10 at least, about 3,333 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.003）。到 top_up_url 充值：最低 $10，按这次的价格约够 3,333 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -337,7 +348,7 @@ Related: [All Instagram endpoints](https://dataxapi.com/apis/instagram/), [Socia
 
 ### How much does the Instagram similar accounts API cost?
 
-not priced under the price book in force.
+$0.0030 per call. The most one call can cost is $0.0030.
 
 ### When am I not charged?
 
@@ -353,4 +364,4 @@ An account that does not exist cannot be told from an account Instagram suggests
 
 ---
 
-Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/instagram/users/related/)
+Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/instagram/users/related/)

@@ -122,7 +122,7 @@ With `username`, `type=short`, `sort=popular`: one page, no cursor.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:19 UTC, under price book 58, in effect since 2026-12-02 04:48 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -451,4 +451,4 @@ A channel that does not exist cannot be told from a channel without such videos:
 
 ---
 
-Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/youtube/channels/videos/list/)
+Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/youtube/channels/videos/list/)

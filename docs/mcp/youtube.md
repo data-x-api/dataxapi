@@ -97,4 +97,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 81e768470ceac4fe, price book 58. [Page](https://dataxapi.com/mcp/youtube/)
+Generated from catalog revision 81e768470ceac4fe, price book 59. [Page](https://dataxapi.com/mcp/youtube/)

@@ -1,10 +1,11 @@
 # Instagram 用户快拍 API
 
-按账号名取一个 Instagram 账号现在挂着的全部快拍（Stories），一次给全：发布时间、图片、视频地址和时长。快拍 24 小时后消失，没有文案和互动数。每次约 1 条，最多 100 条；当前价目没有给它定价。出错和超时不收费。
+按账号名取一个 Instagram 账号现在挂着的全部快拍（Stories），一次给全：发布时间、图片、视频地址和时长。快拍 24 小时后消失，没有文案和互动数。每次约 1 条，最多 100 条；$0.0040 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/instagram/users/stories/list`
 - 编号：`instagram.users.stories.list`
 - 也叫：ins 快拍、Instagram 限时动态、Instagram 快拍下载
+- 价格：$0.0040 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页最多 100 条, 一次给全，不翻页
 - 返回标准的内容结构，各平台相同
@@ -88,9 +89,11 @@
 
 | 情况 | 收费 |
 | --- | --- |
-| 返回了数据 | 当前价目没有给它定价 |
+| 返回了数据 | $0.0040，每次调用收一次 |
+| 参数不合法、出错、超时 | 不收费 |
+| 单次最高扣费 | $0.0040 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-02 06:19 UTC，按价目版本 58，2026-12-02 04:48 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-02 06:41 UTC，按价目版本 59，2026-12-02 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -245,7 +248,11 @@ dataxapi call instagram.users.stories.list username=nasa
       "parent_id": "platform",
       "root_id": "platform"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.004",
+      "currency": "USD",
+      "balance_after": "9.996"
+    }
   }
 }
 ```
@@ -287,7 +294,11 @@ dataxapi call instagram.users.stories.list username=nasa
       "parent_id": "platform",
       "root_id": "platform"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.004",
+      "currency": "USD",
+      "balance_after": "9.996"
+    }
   }
 }
 ```
@@ -325,11 +336,11 @@ dataxapi call instagram.users.stories.list username=nasa
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0",
+  "required": "0.004",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "Top up at top_up_url: $10 at least; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "到 top_up_url 充值：最低 $10；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.004). Top up at top_up_url: $10 at least, about 2,500 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.004）。到 top_up_url 充值：最低 $10，按这次的价格约够 2,500 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -380,7 +391,7 @@ Instagram的接口：[Instagram 评论回复](https://dataxapi.com/zh/apis/insta
 
 ### Instagram 用户快拍 API 多少钱？
 
-当前价目没有给它定价。
+$0.0040 一次。单次最高扣费 $0.0040。
 
 ### 什么情况下不收费？
 
@@ -396,4 +407,4 @@ Instagram的接口：[Instagram 评论回复](https://dataxapi.com/zh/apis/insta
 
 ---
 
-最后核对于 2026-12-02 06:19 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/instagram/users/stories/list/)
+最后核对于 2026-12-02 06:41 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/instagram/users/stories/list/)

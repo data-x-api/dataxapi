@@ -1,10 +1,11 @@
 # Reddit community search API
 
-Search the posts of one Reddit community by keyword, by relevance or newest first: title, author, score, comment count, time posted, link. 25 a page, with more pages behind a cursor. Up to 25 items a call; not priced under the price book in force. Errors and timeouts are not charged.
+Search the posts of one Reddit community by keyword, by relevance or newest first: title, author, score, comment count, time posted, link. 25 a page, with more pages behind a cursor. Up to 25 items a call; $0.0008 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/reddit/subreddits/posts/search`
 - ID: `reddit.subreddits.posts.search`
 - Also known as: search within a subreddit, subreddit search, search reddit community posts
+- Price: $0.0008 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 25 a page, a page, with a cursor for the next
 - Returns the standard post object, the same on every platform
@@ -92,9 +93,12 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 
 | Case | Charged |
 | --- | --- |
-| A result with data | not priced under the price book in force |
+| A result with data | $0.0008, once per call |
+| Each further page | charged as a call of its own |
+| Invalid parameters, a failure or a timeout | not charged |
+| The most one call can cost | $0.0008 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:19 UTC, under price book 58, in effect since 2026-12-02 04:48 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -255,7 +259,11 @@ Size as sent: 9.7 KB in the standard view (9.7 KB compact, 13.7 KB full).
       "images": "capability",
       "is_pinned": "capability"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.0008",
+      "currency": "USD",
+      "balance_after": "9.9992"
+    }
   }
 }
 ```
@@ -304,7 +312,11 @@ Size as sent: 877 B in the standard view (877 B compact, 877 B full).
       "images": "capability",
       "is_pinned": "capability"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.0008",
+      "currency": "USD",
+      "balance_after": "9.9992"
+    }
   }
 }
 ```
@@ -342,11 +354,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0",
+  "required": "0.0008",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "Top up at top_up_url: $10 at least; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "到 top_up_url 充值：最低 $10；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.0008). Top up at top_up_url: $10 at least, about 12,500 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.0008）。到 top_up_url 充值：最低 $10，按这次的价格约够 12,500 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -397,7 +409,7 @@ Related: [All Reddit endpoints](https://dataxapi.com/apis/reddit/), [Social medi
 
 ### How much does the Reddit community search API cost?
 
-not priced under the price book in force.
+$0.0008 per call. The most one call can cost is $0.0008.
 
 ### When am I not charged?
 
@@ -413,4 +425,4 @@ A community that does not exist cannot be told from a search that found nothing 
 
 ---
 
-Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/reddit/subreddits/posts/search/)
+Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/reddit/subreddits/posts/search/)

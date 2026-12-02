@@ -1,9 +1,9 @@
 {
  "revision": "81e768470ceac4fe",
- "generated_from": "catalog revision 81e768470ceac4fe, price book 58",
+ "generated_from": "catalog revision 81e768470ceac4fe, price book 59",
  "prices": {
-  "version": "58",
-  "effective_at": "2026-12-02T04:48:53.662Z",
+  "version": "59",
+  "effective_at": "2026-12-02T06:20:09.439Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -2289,6 +2289,96 @@
    "max_charge": "0.03",
    "charge_when_empty": "0.03",
    "docs": "https://dataxapi.com/apis/weibo/posts/timerange/search/"
+  },
+  {
+   "id": "facebook.pages.reels.list",
+   "path": "/v1/facebook/pages/reels/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/facebook/pages/reels/list/"
+  },
+  {
+   "id": "facebook.groups.posts.list",
+   "path": "/v1/facebook/groups/posts/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/facebook/groups/posts/list/"
+  },
+  {
+   "id": "instagram.reels.search",
+   "path": "/v1/instagram/reels/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/instagram/reels/search/"
+  },
+  {
+   "id": "instagram.users.tagged_posts.list",
+   "path": "/v1/instagram/users/tagged_posts/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0.003",
+   "docs": "https://dataxapi.com/apis/instagram/users/tagged_posts/list/"
+  },
+  {
+   "id": "instagram.users.stories.list",
+   "path": "/v1/instagram/users/stories/list",
+   "unit": "call",
+   "price": "0.004",
+   "max_charge": "0.004",
+   "charge_when_empty": "0.004",
+   "docs": "https://dataxapi.com/apis/instagram/users/stories/list/"
+  },
+  {
+   "id": "instagram.posts.likers.list",
+   "path": "/v1/instagram/posts/likers/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/instagram/posts/likers/list/"
+  },
+  {
+   "id": "instagram.users.related",
+   "path": "/v1/instagram/users/related",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0.003",
+   "docs": "https://dataxapi.com/apis/instagram/users/related/"
+  },
+  {
+   "id": "reddit.subreddits.posts.search",
+   "path": "/v1/reddit/subreddits/posts/search",
+   "unit": "call",
+   "price": "0.0008",
+   "max_charge": "0.0008",
+   "charge_when_empty": "0.0008",
+   "docs": "https://dataxapi.com/apis/reddit/subreddits/posts/search/"
+  },
+  {
+   "id": "reddit.users.comments.list",
+   "path": "/v1/reddit/users/comments/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/reddit/users/comments/list/"
+  },
+  {
+   "id": "tiktok.trends.list",
+   "path": "/v1/tiktok/trends/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/tiktok/trends/list/"
   },
   {
    "id": "xiaohongshu.keywords.related",

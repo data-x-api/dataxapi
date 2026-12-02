@@ -1,10 +1,11 @@
 # Facebook page reels API
 
-Get a page of the reels a Facebook page published, by handle or link: caption, time, play count, length, still and video address. Ten a page, with older pages behind a cursor. Up to 10 items a call; not priced under the price book in force. Errors, timeouts and objects that do not exist are not charged.
+Get a page of the reels a Facebook page published, by handle or link: caption, time, play count, length, still and video address. Ten a page, with older pages behind a cursor. Up to 10 items a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/facebook/pages/reels/list`
 - ID: `facebook.pages.reels.list`
 - Also known as: facebook reels of a page, fb page reels, facebook page short videos
+- Price: $0.0020 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 10 a page, a page, with a cursor for the next
 - Returns the standard post object, the same on every platform
@@ -92,9 +93,13 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 
 | Case | Charged |
 | --- | --- |
-| A result with data | not priced under the price book in force |
+| A result with data | $0.0020, once per call |
+| Each further page | charged as a call of its own |
+| The object does not exist (404) | not charged |
+| Invalid parameters, a failure or a timeout | not charged |
+| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:19 UTC, under price book 58, in effect since 2026-12-02 04:48 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -260,7 +265,11 @@ Size as sent: 16.1 KB in the standard view (6.5 KB compact, 28.6 KB full).
       "parent_id": "platform",
       "root_id": "platform"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.002",
+      "currency": "USD",
+      "balance_after": "9.998"
+    }
   }
 }
 ```
@@ -306,7 +315,11 @@ Size as sent: 798 B in the standard view (798 B compact, 798 B full).
       "parent_id": "platform",
       "root_id": "platform"
     },
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.002",
+      "currency": "USD",
+      "balance_after": "9.998"
+    }
   }
 }
 ```
@@ -344,11 +357,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0",
+  "required": "0.002",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "Top up at top_up_url: $10 at least; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "到 top_up_url 充值：最低 $10；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.002). Top up at top_up_url: $10 at least, about 5,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.002）。到 top_up_url 充值：最低 $10，按这次的价格约够 5,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -418,7 +431,7 @@ Related: [All Facebook endpoints](https://dataxapi.com/apis/facebook/), [Social 
 
 ### How much does the Facebook page reels API cost?
 
-not priced under the price book in force.
+$0.0020 per call. The most one call can cost is $0.0020.
 
 ### When am I not charged?
 
@@ -434,4 +447,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/facebook/pages/reels/list/)
+Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/facebook/pages/reels/list/)
