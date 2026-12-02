@@ -1,11 +1,11 @@
 # Instagram data in your AI
 
-Ask your AI about Instagram and it answers with live data: 9 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about Instagram and it answers with live data: 9 endpoints through 5 MCP tools or one skill package, from $0.0011 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
 Updated 2026-11-06
 
 - Endpoints: 9 (on Instagram, one response shape)
-- Price: from $0.0020 (each endpoint at its own price; a failed call is free)
+- Price: from $0.0011 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-instagram](https://dataxapi.com/skills/dataxapi-instagram.zip)
 
@@ -27,7 +27,7 @@ Your AI picks the endpoint itself, looking it up with `find` when it is not sure
 
 | You ask | Endpoint | Price |
 | --- | --- | --- |
-| How many followers does this Instagram account have? | [Instagram user profile](https://dataxapi.com/apis/instagram/users/get/) `instagram.users.get` | $0.0020 |
+| How many followers does this Instagram account have? | [Instagram user profile](https://dataxapi.com/apis/instagram/users/get/) `instagram.users.get` | $0.0011 |
 | What has this brand posted on Instagram lately? | [Instagram user posts](https://dataxapi.com/apis/instagram/users/posts/list/) `instagram.users.posts.list` | $0.0020 |
 | Which posts are under #matcha on Instagram? | [Instagram hashtag posts](https://dataxapi.com/apis/instagram/hashtags/posts/list/) `instagram.hashtags.posts.list` | $0.0020 |
 
@@ -39,10 +39,10 @@ What happens when you ask about Instagram: your AI looks the endpoint up for fre
 
 |  |  |  |
 | --- | --- | --- |
-| `find({ query: "How many followers does this Instagram account have?", platform: "instagram" })` | Found instagram.users.get · $0.0020 a call | Free |
-| `call({ capability: "instagram.users.get", username: "nasa", max_price: "0.002" })` | One account object · compact view | $0.0020 |
+| `find({ query: "How many followers does this Instagram account have?", platform: "instagram" })` | Found instagram.users.get · $0.0011 a call | Free |
+| `call({ capability: "instagram.users.get", username: "nasa", max_price: "0.0011" })` | One account object · compact view | $0.0011 |
 
-2 tool calls · 1 charged · $0.0020. One account object came back in the standard shape. Your AI answers from it and says what the call cost.
+2 tool calls · 1 charged · $0.0011. One account object came back in the standard shape. Your AI answers from it and says what the call cost.
 
 ## The Instagram skill package
 
@@ -61,7 +61,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [Instagram post comments](https://dataxapi.com/apis/instagram/posts/comments/list/) | `instagram.posts.comments.list` | $0.0020 |
 | [Instagram post detail](https://dataxapi.com/apis/instagram/posts/get/) | `instagram.posts.get` | $0.0020 |
 | [Instagram video transcript](https://dataxapi.com/apis/instagram/posts/transcript/get/) | `instagram.posts.transcript.get` | $0.0020 |
-| [Instagram user profile](https://dataxapi.com/apis/instagram/users/get/) | `instagram.users.get` | $0.0020 |
+| [Instagram user profile](https://dataxapi.com/apis/instagram/users/get/) | `instagram.users.get` | $0.0011 |
 | [Instagram user posts](https://dataxapi.com/apis/instagram/users/posts/list/) | `instagram.users.posts.list` | $0.0020 |
 | [Instagram user search](https://dataxapi.com/apis/instagram/users/search/) | `instagram.users.search` | $0.0040 |
 | [Instagram video and photo downloader](https://dataxapi.com/apis/instagram/posts/media/get/) | `instagram.posts.media.get` | $0.0020 |
@@ -72,7 +72,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 
 ### What does it cost to ask about Instagram?
 
-Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0020 to $0.0040, each Instagram endpoint at its own price. A call that fails is never charged.
+Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0011 to $0.0040, each Instagram endpoint at its own price. A call that fails is never charged.
 
 ### Do I need a Instagram account?
 
@@ -96,4 +96,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 89184f60447002f5, price book 49. [Page](https://dataxapi.com/mcp/instagram/)
+Generated from catalog revision 81e768470ceac4fe, price book 58. [Page](https://dataxapi.com/mcp/instagram/)

@@ -1,10 +1,10 @@
 # Instagram API
 
-9 endpoints read Instagram: posts, hashtags, users, comments. From $0.0020 a call. No Instagram login and no cookie; a failed call is free.
+9 endpoints read Instagram: posts, hashtags, users, comments. From $0.0011 a call. No Instagram login and no cookie; a failed call is free.
 
 > 9 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 89184f60447002f5, price book 49.
+Generated from catalog revision 81e768470ceac4fe, price book 58.
 
 ## instagram.comments.replies.list
 
@@ -35,7 +35,7 @@ Get a page of comments on an Instagram post or reel by shortcode or link, about 
 
 ## instagram.posts.get
 
-Get one Instagram post or reel by shortcode or link: caption, author, like, comment and play counts, image and video addresses, and the other authors of a collab post. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+Get one Instagram post or reel by shortcode or link: caption, author, like, comment and play counts, and image and video addresses. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Name: Instagram post detail API
 - Request: `GET /v1/instagram/posts/get`
@@ -53,7 +53,7 @@ Get what is said in an Instagram reel or video post by shortcode or link, as one
 
 ## instagram.users.get
 
-Get an Instagram user's profile by handle: name, bio, follower and following counts, verification, whether it is private, and the website and links the profile gives. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+Get an Instagram user's profile by handle: name, bio, follower and following counts, verification, whether it is private, and the website and links the profile gives. One object a call; $0.0011 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Name: Instagram user profile API
 - Request: `GET /v1/instagram/users/get`

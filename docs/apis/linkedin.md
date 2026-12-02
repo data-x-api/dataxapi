@@ -4,11 +4,11 @@
 
 > 7 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 89184f60447002f5, price book 49.
+Generated from catalog revision 81e768470ceac4fe, price book 58.
 
 ## linkedin.ads.get
 
-Get one ad of the LinkedIn Ad Library by its ID or link: advertiser, text, headline, images and videos, landing page, first and last day shown, bracket of impressions, the languages and locations targeted. One object a call; $0.0020 per call. Errors and timeouts are not charged.
+Get one ad of the LinkedIn Ad Library by its ID or link: advertiser, text, headline, images and videos, landing page, first and last day shown, bracket of impressions, the languages and locations targeted. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Name: LinkedIn ad detail API
 - Request: `GET /v1/linkedin/ads/get`

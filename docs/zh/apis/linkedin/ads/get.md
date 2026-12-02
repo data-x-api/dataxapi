@@ -1,6 +1,6 @@
 # LinkedIn 广告详情 API
 
-按编号或链接取 LinkedIn 广告库里的一条广告：广告主、文案、标题、图片和视频素材、落地页、投放起止时间、展示量档位、定向的语言和地区。每次取一个对象；$0.0020 一次。出错和超时不收费。
+按编号或链接取 LinkedIn 广告库里的一条广告：广告主、文案、标题、图片和视频素材、落地页、投放起止时间、展示量档位、定向的语言和地区。每次取一个对象；$0.0020 一次。出错、超时、对象不存在都不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/linkedin/ads/get`
 - 编号：`linkedin.ads.get`
@@ -77,14 +77,15 @@
 | 情况 | 收费 |
 | --- | --- |
 | 返回了数据 | $0.0020，每次调用收一次 |
+| 对象不存在（404） | 不收费 |
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-01 06:41 UTC，按价目版本 49，2026-11-30 18:22 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-02 06:19 UTC，按价目版本 58，2026-12-02 04:48 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
-返回 404 `not_found`。报错里的 `charged` 和 `amount` 写明这次扣了多少。`reason` 写明是哪一种：`not_found`（不存在）或 `private_or_deleted`（私密或已删除）。
+返回 404 `not_found`，不收费。`reason` 写明是哪一种：`not_found`（不存在）或 `private_or_deleted`（私密或已删除）。
 
 ## 常见报错
 
@@ -92,7 +93,7 @@
 
 | 状态码 | 代码 | 含义 | 是否扣费 | 能否重试 |
 | --- | --- | --- | --- | --- |
-| 400 | `invalid_params` | 参数不合法 | 以返回里的 charged 字段为准 | 改了再试 |
+| 400 | `invalid_params` | 参数不合法 | 未扣费 | 改了再试 |
 | 400 | `request_not_served` | 这种参数组合现在取不了 | 未扣费 | 改了再试 |
 | 400 | `max_price_exceeded` | 这次调用的最高价超过了你设的上限 | 未扣费 | 改了再试 |
 | 401 | `unauthorized` | 没有带凭证，或凭证无效、已停用、已过期 | 未扣费 | 不能 |
@@ -102,7 +103,7 @@
 | 403 | `account_suspended` | 账户已停用 | 未扣费 | 不能 |
 | 403 | `forbidden` | 这个凭证不能带这个选项 | 未扣费 | 不能 |
 | 403 | `key_scope_denied` | 这把 Key 不能调用这个接口 | 未扣费 | 不能 |
-| 404 | `not_found` | 对象不存在、私密或已删除 | 以返回里的 charged 字段为准 | 不能 |
+| 404 | `not_found` | 对象不存在、私密或已删除 | 未扣费 | 不能 |
 | 404 | `run_not_found` | 没有这个运行编号 | 未扣费 | 不能 |
 | 409 | `call_in_progress` | 这个幂等键的调用还在执行，稍后用同一个键再取 | 未扣费 | 只能用同一个幂等键 |
 | 409 | `idempotency_conflict` | 这个幂等键已用于另一个请求 | 未扣费 | 改了再试 |
@@ -280,8 +281,7 @@ dataxapi call linkedin.ads.get id=1588761774
   "request_id": "beffceae-cb17-4ff0-985e-6522df006120",
   "message": "The object does not exist, is private or was deleted",
   "message_zh": "对象不存在、私密或已删除",
-  "charged": true,
-  "amount": "0.002",
+  "charged": false,
   "retry": "no",
   "retry_after_seconds": null,
   "param": null,
@@ -346,12 +346,12 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ### 什么情况下不收费？
 
-出错和超时不收费。
+出错、超时、对象不存在都不收费。
 
 ### 对象不存在会怎样？
 
-返回 404 not_found。报错里的 charged 和 amount 写明这次扣了多少。reason 写明是哪一种：not_found（不存在）或 private_or_deleted（私密或已删除）。
+返回 404 not_found，不收费。reason 写明是哪一种：not_found（不存在）或 private_or_deleted（私密或已删除）。
 
 ---
 
-最后核对于 2026-12-01 06:41 UTC。目录修订号 89184f60447002f5。 [网页版](https://dataxapi.com/zh/apis/linkedin/ads/get/)
+最后核对于 2026-12-02 06:19 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/linkedin/ads/get/)

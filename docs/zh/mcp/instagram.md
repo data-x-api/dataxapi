@@ -1,11 +1,11 @@
 # 在 AI 里用 Instagram 数据
 
-问 AI Instagram 上的事，它用实时数据回答：9 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI Instagram 上的事，它用实时数据回答：9 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0011 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
 更新于 2026-11-06
 
 - 接口：9 (Instagram，同一种返回格式)
-- 价格：$0.0020 起 (按接口各自的标价；失败不收费)
+- 价格：$0.0011 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-instagram](https://dataxapi.com/skills/dataxapi-instagram.zip)
 
@@ -27,7 +27,7 @@
 
 | 你问 | 接口 | 价格 |
 | --- | --- | --- |
-| 这个 Instagram 账号有多少粉丝？ | [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get/) `instagram.users.get` | $0.0020 |
+| 这个 Instagram 账号有多少粉丝？ | [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get/) `instagram.users.get` | $0.0011 |
 | 这个品牌最近在 Instagram 上发了什么？ | [Instagram 用户帖子](https://dataxapi.com/zh/apis/instagram/users/posts/list/) `instagram.users.posts.list` | $0.0020 |
 | Instagram 上 #matcha 话题下有哪些帖子？ | [Instagram 话题帖子](https://dataxapi.com/zh/apis/instagram/hashtags/posts/list/) `instagram.hashtags.posts.list` | $0.0020 |
 
@@ -39,10 +39,10 @@
 
 |  |  |  |
 | --- | --- | --- |
-| `find({ query: "这个 Instagram 账号有多少粉丝？", platform: "instagram" })` | 找到 instagram.users.get · 一次 $0.0020 | 免费 |
-| `call({ capability: "instagram.users.get", username: "nasa", max_price: "0.002" })` | 一条账号 · 精简档 | $0.0020 |
+| `find({ query: "这个 Instagram 账号有多少粉丝？", platform: "instagram" })` | 找到 instagram.users.get · 一次 $0.0011 | 免费 |
+| `call({ capability: "instagram.users.get", username: "nasa", max_price: "0.0011" })` | 一条账号 · 精简档 | $0.0011 |
 
-2 次工具调用 · 1 次扣费 · $0.0020. 拿到一条账号，都是标准格式。AI 据此回答，并说明这次花了多少。
+2 次工具调用 · 1 次扣费 · $0.0011. 拿到一条账号，都是标准格式。AI 据此回答，并说明这次花了多少。
 
 ## Instagram 技能包
 
@@ -61,7 +61,7 @@
 | [Instagram 帖子评论](https://dataxapi.com/zh/apis/instagram/posts/comments/list/) | `instagram.posts.comments.list` | $0.0020 |
 | [Instagram 帖子详情](https://dataxapi.com/zh/apis/instagram/posts/get/) | `instagram.posts.get` | $0.0020 |
 | [Instagram 视频字幕](https://dataxapi.com/zh/apis/instagram/posts/transcript/get/) | `instagram.posts.transcript.get` | $0.0020 |
-| [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get/) | `instagram.users.get` | $0.0020 |
+| [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get/) | `instagram.users.get` | $0.0011 |
 | [Instagram 用户帖子](https://dataxapi.com/zh/apis/instagram/users/posts/list/) | `instagram.users.posts.list` | $0.0020 |
 | [Instagram 用户搜索](https://dataxapi.com/zh/apis/instagram/users/search/) | `instagram.users.search` | $0.0040 |
 | [Instagram 视频和图片下载地址](https://dataxapi.com/zh/apis/instagram/posts/media/get/) | `instagram.posts.media.get` | $0.0020 |
@@ -72,7 +72,7 @@
 
 ### 在 AI 里问 Instagram 要花多少钱？
 
-找接口、看参数、接着读已有结果都免费。一次调用 $0.0020 到 $0.0040，Instagram 的每个接口各有标价。失败的调用不收费。
+找接口、看参数、接着读已有结果都免费。一次调用 $0.0011 到 $0.0040，Instagram 的每个接口各有标价。失败的调用不收费。
 
 ### 需要 Instagram 账号吗？
 
@@ -96,4 +96,4 @@
 
 ---
 
-按目录修订号 89184f60447002f5、价目版本 49生成。 [网页版](https://dataxapi.com/zh/mcp/instagram/)
+按目录修订号 81e768470ceac4fe、价目版本 58生成。 [网页版](https://dataxapi.com/zh/mcp/instagram/)

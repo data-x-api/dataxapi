@@ -1,13 +1,13 @@
 # Instagram API
 
-9 个接口读 Instagram：帖子、话题、用户、评论。一次 $0.0020 起。不用登录 Instagram，不用 Cookie；失败不收费。
+9 个接口读 Instagram：帖子、话题、用户、评论。一次 $0.0011 起。不用登录 Instagram，不用 Cookie；失败不收费。
 
 ## Instagram 的 9 个接口，各取什么
 
 - [Instagram 评论回复](https://dataxapi.com/zh/apis/instagram/comments/replies/list.md)：按评论编号和它所在的帖子短码取一页回复：正文、回复者、发布时间。
 - [Instagram 话题帖子](https://dataxapi.com/zh/apis/instagram/hashtags/posts/list.md)：按话题名取一页带这个话题的最新 Instagram 帖子，每页约 33 条：文案、作者编号、点赞评论数、发布时间、图片。
 - [Instagram 帖子评论](https://dataxapi.com/zh/apis/instagram/posts/comments/list.md)：按帖子短码或链接取一页 Instagram 评论，每页约 15 条，最新在前：正文、评论者、点赞数、发布时间。
-- [Instagram 帖子详情](https://dataxapi.com/zh/apis/instagram/posts/get.md)：按帖子短码或链接取一条 Instagram 帖子或 Reel：文案、作者、点赞评论播放数、图片和视频地址，联名帖的其他作者。
+- [Instagram 帖子详情](https://dataxapi.com/zh/apis/instagram/posts/get.md)：按帖子短码或链接取一条 Instagram 帖子或 Reel：文案、作者、点赞评论播放数、图片和视频地址。
 - [Instagram 视频字幕](https://dataxapi.com/zh/apis/instagram/posts/transcript/get.md)：按帖子短码或链接取 Instagram Reel 或视频帖里说的话，全文；只支持两分钟以内的视频。
 - [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get.md)：按账号名取 Instagram 用户资料：显示名、简介、粉丝数、关注数、是否认证、是否私密，主页上的网站和链接。
 - [Instagram 用户帖子](https://dataxapi.com/zh/apis/instagram/users/posts/list.md)：按账号名取一页 Instagram 用户发布的帖子，每页 12 条，可只要 Reels：文案、点赞评论播放数、发布时间、图片和视频地址，联名帖的其他作者。
@@ -36,7 +36,7 @@
 | 接口 | 请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [Instagram 用户搜索](https://dataxapi.com/zh/apis/instagram/users/search.md) | `GET /v1/instagram/users/search` | 账号列表 | $0.0040 / 次 |
-| [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get.md) | `GET /v1/instagram/users/get` | 账号 | $0.0020 / 次 |
+| [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get.md) | `GET /v1/instagram/users/get` | 账号 | $0.0011 / 次 |
 | [Instagram 用户帖子](https://dataxapi.com/zh/apis/instagram/users/posts/list.md) | `GET /v1/instagram/users/posts/list` | 内容列表 | $0.0020 / 次 |
 
 ### 评论 (1)
@@ -75,7 +75,7 @@ Instagram 的 8 个接口各取一份录制的真实返回，平台原始 JSON �
 
 ### Instagram API 怎么收费？
 
-按次收费，没有订阅。一次 $0.0020 到 $0.0040，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0011 到 $0.0040，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 需要 Instagram 账号或 Cookie 吗？
 
@@ -93,4 +93,4 @@ Instagram 的 8 个接口各取一份录制的真实返回，平台原始 JSON �
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/apis/instagram/)
+最后核对于 2026-12-02 06:19 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/instagram/)

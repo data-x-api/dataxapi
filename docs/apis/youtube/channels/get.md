@@ -1,11 +1,11 @@
 # YouTube channel profile API
 
-Get a YouTube channel by ID or handle: name, description, subscriber count, video count, total views, verification, the day it was created, the links its About section lists (its website, its other social accounts) and its keywords. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+Get a YouTube channel by ID or handle: name, description, subscriber count, video count, total views, and the links its About section lists (its website, its other social accounts). One object a call; $0.0010 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/youtube/channels/get`
 - ID: `youtube.channels.get`
 - Also known as: youtube channel info, channel profile, subscriber count
-- Price: $0.0020 / call
+- Price: $0.0010 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 1 object, one account object
 - Returns the standard account object, the same on every platform
@@ -14,12 +14,10 @@ Get a YouTube channel by ID or handle: name, description, subscriber count, vide
 
 ## What you get
 
-The first 4 rows of a response recorded 2026-10-12 18:49 UTC.
+The first 2 rows of a response recorded 2026-10-12 18:49 UTC.
 
 | Field | Value |
 | --- | --- |
-| verified | true |
-| created_at | 2008-06-03 |
 | metrics.followers | 15,100,000 |
 | metrics.posts | 6,187 |
 
@@ -46,22 +44,21 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `url` | link | Link to the profile. | `compact` | Yes |
 | `bio` | text | Bio. Long text: the compact view keeps the first 500 characters and says so in `warnings`. | `compact` | Yes |
 | `avatar_url` | link | Avatar. | `standard` | Yes |
-| `verified` | yes/no | Whether the account is verified. | `standard` | Yes |
-| `created_at` | time | When the account was created. | `standard` | Yes |
+| `verified` | yes/no | Whether the account is verified. | `standard` | Not provided here |
+| `created_at` | time | When the account was created. | `standard` | Not provided here |
 | `metrics` | object | Account counts. | `compact` | Yes |
 | `metrics.followers` | integer | Followers. On this platform: Subscribers, which the platform shows to three significant figures. | `compact` | Yes |
 | `metrics.following` | integer | Following. | `compact` | The platform has none |
 | `metrics.posts` | integer | Posts published. On this platform: Videos. | `compact` | Yes |
 | `ext.views` | integer | Total views of all the channel's videos. | `full` | Yes |
 | `ext.links` | list of link | The links the channel's About section lists (its website, its other social accounts and so on), in the page's order; an empty list where there are none. | `full` | Yes |
-| `ext.keywords` | list of text | The keywords the channel set for itself, not shown on its page; an empty list where there are none. | `full` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 628 B, `standard` 834 B, `full` 1.3 KB (measured on the response recorded 2026-10-12 18:49 UTC).
+Typical size of one item: `compact` 628 B, `standard` 778 B, `full` 1.0 KB (measured on the response recorded 2026-10-12 18:49 UTC).
 
 ## Paging
 
@@ -71,12 +68,12 @@ One object per call: there is nothing to page.
 
 | Case | Charged |
 | --- | --- |
-| A result with data | $0.0020, once per call |
+| A result with data | $0.0010, once per call |
 | The object does not exist (404) | not charged |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call can cost | $0.0010 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-01 06:41 UTC, under price book 49, in effect since 2026-11-30 18:22 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-02 06:19 UTC, under price book 58, in effect since 2026-12-02 04:48 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -180,7 +177,7 @@ Add this to your MCP client, then ask your agent to call `youtube.channels.get`.
 
 From a response recorded 2026-10-12 18:49 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 1.2 KB in the standard view (976 B compact, 1.6 KB full).
+Size as sent: 1.1 KB in the standard view (1.0 KB compact, 1.4 KB full).
 
 ```jsonc
 {
@@ -194,8 +191,6 @@ Size as sent: 1.2 KB in the standard view (976 B compact, 1.6 KB full).
       "url": "https://www.youtube.com/channel/UC5dUJCSQsru60jC9GHUAqQO",
       "bio": "Making things and sharing the process.",
       "avatar_url": "https://yt3.ggpht.com/gJg_Y9LQdWAqTy2hKjaxT2M_tr0D5rxdZ1NJ0RbY=s88-c-k-c0x00ffffff-no-rj",
-      "verified": true,
-      "created_at": "2008-06-03T00:00:00.000Z",
       "metrics": { "followers": 15100000, "posts": 6187 },
       "approximate": [
         { "field": "metrics.followers", "kind": "approximate" }
@@ -209,11 +204,15 @@ Size as sent: 1.2 KB in the standard view (976 B compact, 1.6 KB full).
     "fetched_at": "2026-10-12T18:49:49.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": { "metrics.following": "platform" },
+    "unavailable": {
+      "metrics.following": "platform",
+      "verified": "capability",
+      "created_at": "capability"
+    },
     "billing": {
-      "amount": "0.002",
+      "amount": "0.001",
       "currency": "USD",
-      "balance_after": "9.998"
+      "balance_after": "9.999"
     }
   }
 }
@@ -252,11 +251,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.002",
+  "required": "0.001",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.002). Top up at top_up_url: $10 at least, about 5,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.002）。到 top_up_url 充值：最低 $10，按这次的价格约够 5,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.001). Top up at top_up_url: $10 at least, about 10,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.001）。到 top_up_url 充值：最低 $10，按这次的价格约够 10,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -332,7 +331,7 @@ Related: [All YouTube endpoints](https://dataxapi.com/apis/youtube/), [Social me
 
 ### How much does the YouTube channel profile API cost?
 
-$0.0020 per call. The most one call can cost is $0.0020.
+$0.0010 per call. The most one call can cost is $0.0010.
 
 ### When am I not charged?
 
@@ -344,4 +343,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-01 06:41 UTC. Catalog revision 89184f60447002f5. [HTML version](https://dataxapi.com/apis/youtube/channels/get/)
+Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/youtube/channels/get/)

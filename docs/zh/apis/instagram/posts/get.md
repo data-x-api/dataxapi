@@ -1,6 +1,6 @@
 # Instagram 帖子详情 API
 
-按帖子短码或链接取一条 Instagram 帖子或 Reel：文案、作者、点赞评论播放数、图片和视频地址，联名帖的其他作者。每次取一个对象；$0.0020 一次。出错、超时、对象不存在都不收费。
+按帖子短码或链接取一条 Instagram 帖子或 Reel：文案、作者、点赞评论播放数、图片和视频地址。每次取一个对象；$0.0020 一次。出错、超时、对象不存在都不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/instagram/posts/get`
 - 编号：`instagram.posts.get`
@@ -78,7 +78,7 @@
 | `ext.media_id` | 文本 | 平台的数字编号。 | `full` | 有 |
 | `ext.duration` | 数字 | 视频时长，秒。 | `full` | 有 |
 | `ext.video_url` | 链接 | 视频播放地址，会过期。 | `full` | 有 |
-| `ext.collaborators` | 文本列表 | 联名帖（Collab）里除发布者外的其他作者的账号名；不是联名帖为空列表。联名常见于品牌合作，但联名本身不说明是付费合作。 | `full` | 有 |
+| `ext.collaborators` | 文本列表 | 联名帖（Collab）里除发布者外的其他作者的账号名；不是联名帖为空列表。联名常见于品牌合作，但联名本身不说明是付费合作。 | `full` | 这个接口不提供 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
@@ -100,7 +100,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-01 06:41 UTC，按价目版本 49，2026-11-30 18:22 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-02 06:19 UTC，按价目版本 58，2026-12-02 04:48 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -249,7 +249,8 @@ dataxapi call instagram.posts.get id=DeCPVhERA8e
       "post_id": "platform",
       "parent_id": "platform",
       "root_id": "platform",
-      "is_pinned": "capability"
+      "is_pinned": "capability",
+      "ext.collaborators": "capability"
     },
     "billing": {
       "amount": "0.002",
@@ -387,4 +388,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-01 06:41 UTC。目录修订号 89184f60447002f5。 [网页版](https://dataxapi.com/zh/apis/instagram/posts/get/)
+最后核对于 2026-12-02 06:19 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/instagram/posts/get/)

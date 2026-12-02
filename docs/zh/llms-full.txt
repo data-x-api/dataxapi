@@ -1,8 +1,8 @@
 # DataXAPI：全部接口
 
-> 266 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
+> 276 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision 89184f60447002f5, price book 49。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision 81e768470ceac4fe, price book 58。英文版：https://dataxapi.com/llms-full.txt
 
 ## 抖音
 
@@ -117,6 +117,8 @@
 - [Facebook 主页帖子](https://dataxapi.com/zh/apis/facebook/pages/posts/list.md) `GET /v1/facebook/pages/posts/list` $0.002 一次。按主页的编号、账号名或链接取一页 Facebook 主页发的帖子：正文、发布时间、点赞（全部心情）数、评论数、图片；分享数和播放数用帖子详情取。一页 3 条，可往前翻。
 - [Facebook 帖子评论](https://dataxapi.com/zh/apis/facebook/posts/comments/list.md) `GET /v1/facebook/posts/comments/list` $0.002 一次。按帖子编号取一页 Facebook 帖子或 Reel 下的评论：正文、评论者、心情数、回复数、发布时间。
 - [Facebook 帖子详情](https://dataxapi.com/zh/apis/facebook/posts/get.md) `GET /v1/facebook/posts/get` $0.002 一次。按链接取一条 Facebook 帖子或 Reel：正文、作者、发布时间、点赞（全部心情）数、评论数、分享数、播放数、图片。
+- [Facebook 主页 Reels](https://dataxapi.com/zh/apis/facebook/pages/reels/list.md) `GET /v1/facebook/pages/reels/list` 现在没有定价，不能调用。按账号名或链接取一页 Facebook 主页发的 Reels 短视频：文案、发布时间、播放数、时长、封面和视频地址。一页 10 条，可往前翻。
+- [Facebook 群组帖子](https://dataxapi.com/zh/apis/facebook/groups/posts/list.md) `GET /v1/facebook/groups/posts/list` 现在没有定价，不能调用。按群组编号、链接里的群组名或链接取一页公开 Facebook 群组里的帖子：正文、发帖人、发布时间、心情数、评论数、图片。一页 3 到 4 条，按群组显示的顺序，可往后翻。
 
 ## Google 广告
 
@@ -154,11 +156,16 @@
 - [Instagram 评论回复](https://dataxapi.com/zh/apis/instagram/comments/replies/list.md) `GET /v1/instagram/comments/replies/list` $0.002 一次。按评论编号和它所在的帖子短码取一页回复：正文、回复者、发布时间。
 - [Instagram 话题帖子](https://dataxapi.com/zh/apis/instagram/hashtags/posts/list.md) `GET /v1/instagram/hashtags/posts/list` $0.002 一次。按话题名取一页带这个话题的最新 Instagram 帖子，每页约 33 条：文案、作者编号、点赞评论数、发布时间、图片。
 - [Instagram 帖子评论](https://dataxapi.com/zh/apis/instagram/posts/comments/list.md) `GET /v1/instagram/posts/comments/list` $0.002 一次。按帖子短码或链接取一页 Instagram 评论，每页约 15 条，最新在前：正文、评论者、点赞数、发布时间。
-- [Instagram 帖子详情](https://dataxapi.com/zh/apis/instagram/posts/get.md) `GET /v1/instagram/posts/get` $0.002 一次。按帖子短码或链接取一条 Instagram 帖子或 Reel：文案、作者、点赞评论播放数、图片和视频地址，联名帖的其他作者。
+- [Instagram 帖子详情](https://dataxapi.com/zh/apis/instagram/posts/get.md) `GET /v1/instagram/posts/get` $0.002 一次。按帖子短码或链接取一条 Instagram 帖子或 Reel：文案、作者、点赞评论播放数、图片和视频地址。
 - [Instagram 视频字幕](https://dataxapi.com/zh/apis/instagram/posts/transcript/get.md) `GET /v1/instagram/posts/transcript/get` $0.002 一次。按帖子短码或链接取 Instagram Reel 或视频帖里说的话，全文；只支持两分钟以内的视频。
-- [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get.md) `GET /v1/instagram/users/get` $0.002 一次。按账号名取 Instagram 用户资料：显示名、简介、粉丝数、关注数、是否认证、是否私密，主页上的网站和链接。
+- [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get.md) `GET /v1/instagram/users/get` $0.0011 一次。按账号名取 Instagram 用户资料：显示名、简介、粉丝数、关注数、是否认证、是否私密，主页上的网站和链接。
 - [Instagram 用户帖子](https://dataxapi.com/zh/apis/instagram/users/posts/list.md) `GET /v1/instagram/users/posts/list` $0.002 一次。按账号名取一页 Instagram 用户发布的帖子，每页 12 条，可只要 Reels：文案、点赞评论播放数、发布时间、图片和视频地址，联名帖的其他作者。
 - [Instagram 用户搜索](https://dataxapi.com/zh/apis/instagram/users/search.md) `GET /v1/instagram/users/search` $0.004 一次。按关键词搜索 Instagram 账号，一次约 50 个，不翻页：账号名、显示名、头像、是否认证、是否私密。
+- [Instagram Reels 搜索](https://dataxapi.com/zh/apis/instagram/reels/search.md) `GET /v1/instagram/reels/search` 现在没有定价，不能调用。按关键词搜 Instagram Reels 短视频，一次约 10 条，不翻页：文案、点赞数、评论数、发布时间、时长、封面、话题标签和作者账号名。
+- [Instagram 用户被标记的帖子](https://dataxapi.com/zh/apis/instagram/users/tagged_posts/list.md) `GET /v1/instagram/users/tagged_posts/list` 现在没有定价，不能调用。按账号名取一页别人发的、标记（@ 圈出）了这个 Instagram 账号的帖子，即主页上“被标记”一栏：文案、发帖人、点赞评论数、Reels 的播放数和时长、发布时间、话题标签。一页约 20 条，可往后翻。
+- [Instagram 用户快拍](https://dataxapi.com/zh/apis/instagram/users/stories/list.md) `GET /v1/instagram/users/stories/list` 现在没有定价，不能调用。按账号名取一个 Instagram 账号现在挂着的全部快拍（Stories），一次给全：发布时间、图片、视频地址和时长。快拍 24 小时后消失，没有文案和互动数。
+- [Instagram 帖子点赞用户](https://dataxapi.com/zh/apis/instagram/posts/likers/list.md) `GET /v1/instagram/posts/likers/list` 现在没有定价，不能调用。按帖子短码或链接取给一条 Instagram 帖子点过赞的账号，一次最多约 2000 个，不翻页：账号名、显示名、头像、是否认证、是否私密。
+- [Instagram 相似账号](https://dataxapi.com/zh/apis/instagram/users/related.md) `GET /v1/instagram/users/related` 现在没有定价，不能调用。按账号名取 Instagram 推荐的相似账号，一次约 50 个，不翻页：账号名、显示名、头像、是否认证、是否私密。
 - [Instagram 视频和图片下载地址](https://dataxapi.com/zh/apis/instagram/posts/media/get.md) `GET /v1/instagram/posts/media/get` $0.002 一次。给一条 Instagram 帖子或 Reel 的短码或链接，返回它的全部文件地址：视频和它的封面图，多图帖里的每张图片和每段视频（按顺序编号），带宽高和过期时间；过期了再调一次即可。
 
 ## TikTok
@@ -181,6 +188,7 @@
 - [TikTok Shop 商品搜索](https://dataxapi.com/zh/apis/tiktok/shop/products/search.md) `GET /v1/tiktok/shop/products/search` $0.002 一次。按搜索词取 TikTok Shop 美国站的商品：标题、现价和原价、评分、已售件数、店铺。
 - [TikTok Shop 店铺商品](https://dataxapi.com/zh/apis/tiktok/shop/sellers/products/list.md) `GET /v1/tiktok/shop/sellers/products/list` $0.002 一次。按店铺编号取一页这家 TikTok Shop 美国站店铺在售的商品：标题、现价和原价、评分、评价数、已售件数。
 - [TikTok 用户粉丝列表](https://dataxapi.com/zh/apis/tiktok/users/followers/list.md) `GET /v1/tiktok/users/followers/list` $0.002 一次。按账号名取一页关注该 TikTok 用户的账号，每页 50 个，从最新关注的开始：账号名、显示名、简介、粉丝数、关注数、作品数、获赞数，以及账号的国家或地区和语言，可看粉丝分布。
+- [TikTok 热门话题标签](https://dataxapi.com/zh/apis/tiktok/trends/list.md) `GET /v1/tiktok/trends/list` 现在没有定价，不能调用。取 TikTok 某个国家最近 7 天或 30 天的热门话题标签前 20 名：名次、标签名、编号、播放数、发布的视频数。
 - [TikTok 无水印视频下载地址](https://dataxapi.com/zh/apis/tiktok/videos/media/get.md) `GET /v1/tiktok/videos/media/get` $0.002 一次。给一条 TikTok 视频或图文的编号或链接，返回它的全部文件地址：无水印视频的各档清晰度（带宽高、编码、码率、大小和过期时间）、封面、背景音乐，图文另给每张图片。签名里写了过期时间的都给出 expires_at，过期了再调一次即可。
 
 ## 微博
@@ -240,13 +248,13 @@
 
 ## YouTube
 
-- [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get.md) `GET /v1/youtube/channels/get` $0.002 一次。按频道编号或账号名取 YouTube 频道资料：名称、简介、订阅数、视频数、总播放数、是否认证、创建日期，“关于”里列的链接（官网、其他社交账号）和频道关键词。
+- [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get.md) `GET /v1/youtube/channels/get` $0.001 一次。按频道编号或账号名取 YouTube 频道资料：名称、简介、订阅数、视频数、总播放数，以及“关于”里列的链接（官网、其他社交账号）。
 - [YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search.md) `GET /v1/youtube/channels/search` $0.002 一次。按搜索词找 YouTube 频道：名称、账号名、简介、订阅数、是否认证。
 - [YouTube 频道视频](https://dataxapi.com/zh/apis/youtube/channels/videos/list.md) `GET /v1/youtube/channels/videos/list` $0.002 一次。按频道编号或账号名取一页该 YouTube 频道的视频或 Shorts，可按最新或最热排：标题、简介、发布时间、播放数、点赞数、时长。
 - [YouTube 评论回复](https://dataxapi.com/zh/apis/youtube/comments/replies/list.md) `GET /v1/youtube/comments/replies/list` $0.002 一次。用评论列表给的回复标识，取一页这条 YouTube 评论下的回复：正文、回复者、点赞数。
 - [YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list.md) `GET /v1/youtube/videos/comments/list` $0.002 一次。按视频编号或链接取一页 YouTube 评论，可按热门或最新排：正文、评论者、点赞数、回复数，以及取回复用的标识。
-- [YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get.md) `GET /v1/youtube/videos/get` $0.002 一次。按视频编号或链接取一个 YouTube 视频：标题、简介、频道、发布时间、播放数、点赞数、评论数、时长，作者设的标签、分类、章节。
-- [YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search.md) `GET /v1/youtube/videos/search` $0.002 一次。按搜索词找 YouTube 视频，可按相关或播放数排、按发布时间筛：标题、频道、播放数、时长。
+- [YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get.md) `GET /v1/youtube/videos/get` $0.001 一次。按视频编号或链接取一个 YouTube 视频：标题、简介、频道、发布时间、播放数、点赞数、评论数、时长，作者设的标签和分类。
+- [YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search.md) `GET /v1/youtube/videos/search` $0.001 一次。按搜索词找 YouTube 视频，可按相关或播放数排、按发布时间筛：标题、频道、播放数、时长。
 - [YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get.md) `GET /v1/youtube/videos/transcript/get` $0.002 一次。按视频编号或链接取 YouTube 视频的字幕全文和带时间的分段，可用 lang 指定字幕语言。
 - [YouTube 频道帖子](https://dataxapi.com/zh/apis/youtube/channels/posts/list.md) `GET /v1/youtube/channels/posts/list` $0.002 一次。按频道编号或账号名取一页该 YouTube 频道“帖子”栏（原“社区”）里的帖子，从最新的开始：正文、图片、点赞数、附带的视频。
 - [YouTube 帖子详情](https://dataxapi.com/zh/apis/youtube/posts/get.md) `GET /v1/youtube/posts/get` $0.002 一次。按帖子编号或链接取一条 YouTube 频道帖子（原“社区”帖）：正文、频道、图片、点赞数、附带的视频。
@@ -306,6 +314,8 @@
 - [Reddit 社区资料](https://dataxapi.com/zh/apis/reddit/subreddits/get.md) `GET /v1/reddit/subreddits/get` $0.002 一次。按社区名取 Reddit 社区的资料：简介、成员数、最近一周的活跃用户数和发帖评论数、创建时间。
 - [Reddit 用户活跃社区](https://dataxapi.com/zh/apis/reddit/users/subreddits/list.md) `GET /v1/reddit/users/subreddits/list` $0.002 一次。按用户名取这个 Reddit 用户活跃的社区：社区名、成员数、图标，一次给全（录到过一次 215 个）。
 - [Reddit 视频字幕](https://dataxapi.com/zh/apis/reddit/posts/transcript/get.md) `GET /v1/reddit/posts/transcript/get` $0.002 一次。按帖子编号或链接取 Reddit 帖子里的视频说的话：平台为它自己托管的视频生成的字幕，全文和带时间的分段。
+- [Reddit 社区内搜索](https://dataxapi.com/zh/apis/reddit/subreddits/posts/search.md) `GET /v1/reddit/subreddits/posts/search` 现在没有定价，不能调用。在一个 Reddit 社区里按搜索词找帖子，按相关度或最新排：标题、作者、得分、评论数、发布时间、链接。一页 25 条，可往后翻。
+- [Reddit 用户评论](https://dataxapi.com/zh/apis/reddit/users/comments/list.md) `GET /v1/reddit/users/comments/list` 现在没有定价，不能调用。按用户名取一页这个 Reddit 用户发过的评论，按最新或最高分排：正文、发布时间、得分，和它所在帖子的编号。一页 100 条，可往后翻。
 
 ## 知乎
 

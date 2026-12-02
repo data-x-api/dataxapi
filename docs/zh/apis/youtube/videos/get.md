@@ -1,11 +1,11 @@
 # YouTube 视频详情 API
 
-按视频编号或链接取一个 YouTube 视频：标题、简介、频道、发布时间、播放数、点赞数、评论数、时长，作者设的标签、分类、章节。每次取一个对象；$0.0020 一次。出错、超时、对象不存在都不收费。
+按视频编号或链接取一个 YouTube 视频：标题、简介、频道、发布时间、播放数、点赞数、评论数、时长，作者设的标签和分类。每次取一个对象；$0.0010 一次。出错、超时、对象不存在都不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/youtube/videos/get`
 - 编号：`youtube.videos.get`
 - 也叫：油管视频、视频信息、播放量
-- 价格：$0.0020 / 次
+- 价格：$0.0010 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：1 个对象, 一个内容对象
 - 返回标准的内容结构，各平台相同
@@ -77,9 +77,6 @@
 | `ext.duration` | 数字 | 视频时长，秒。 | `full` | 有 |
 | `ext.keywords` | 文本列表 | 作者给视频设的标签（关键词），页面上不显示；没设为空列表。 | `full` | 有 |
 | `ext.category` | 文本 | 视频所属的分类（作者上传时选的），平台的英文原文。 | `full` | 有 |
-| `ext.chapters` | 对象列表 | 视频的章节（进度条上分的段），按时间先后；没分章节为空列表。 | `full` | 有 |
-| `ext.chapters[].title` | 文本 | 这一章的标题。 | `full` | 有 |
-| `ext.chapters[].start` | 数字 | 这一章从第几秒开始。 | `full` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
@@ -96,12 +93,12 @@
 
 | 情况 | 收费 |
 | --- | --- |
-| 返回了数据 | $0.0020，每次调用收一次 |
+| 返回了数据 | $0.0010，每次调用收一次 |
 | 对象不存在（404） | 不收费 |
 | 参数不合法、出错、超时 | 不收费 |
-| 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 单次最高扣费 | $0.0010 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-01 06:41 UTC，按价目版本 49，2026-11-30 18:22 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-02 06:19 UTC，按价目版本 58，2026-12-02 04:48 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -205,7 +202,7 @@ dataxapi call youtube.videos.get id=dQw4w9WgXcQ
 
 取自 2026-10-12 18:49 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 2.1 KB（精简 1.6 KB，完整 2.7 KB）。
+返回大小：标准档 2.1 KB（精简 1.6 KB，完整 2.6 KB）。
 
 ```jsonc
 {
@@ -254,9 +251,9 @@ dataxapi call youtube.videos.get id=dQw4w9WgXcQ
       "root_id": "platform"
     },
     "billing": {
-      "amount": "0.002",
+      "amount": "0.001",
       "currency": "USD",
-      "balance_after": "9.998"
+      "balance_after": "9.999"
     }
   }
 }
@@ -295,11 +292,11 @@ dataxapi call youtube.videos.get id=dQw4w9WgXcQ
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.002",
+  "required": "0.001",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.002). Top up at top_up_url: $10 at least, about 5,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.002）。到 top_up_url 充值：最低 $10，按这次的价格约够 5,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.001). Top up at top_up_url: $10 at least, about 10,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.001）。到 top_up_url 充值：最低 $10，按这次的价格约够 10,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -377,7 +374,7 @@ YouTube的接口：[YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/c
 
 ### YouTube 视频详情 API 多少钱？
 
-$0.0020 一次。单次最高扣费 $0.0020。
+$0.0010 一次。单次最高扣费 $0.0010。
 
 ### 什么情况下不收费？
 
@@ -389,4 +386,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-01 06:41 UTC。目录修订号 89184f60447002f5。 [网页版](https://dataxapi.com/zh/apis/youtube/videos/get/)
+最后核对于 2026-12-02 06:19 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/youtube/videos/get/)

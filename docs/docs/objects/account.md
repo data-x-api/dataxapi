@@ -54,7 +54,7 @@ A platform stands against a field when none of its endpoints gives it.
 | `url` | Kuaishou, WeChat Channels, WeChat Official Accounts, WeChat Search |
 | `bio` | WeChat Official Accounts |
 | `verified` | Facebook, LinkedIn, WeChat Official Accounts |
-| `created_at` | Bilibili, Douyin, Kuaishou, Telegram, LinkedIn, Threads, Instagram, Xiaohongshu (RedNote), WeChat Channels, WeChat Official Accounts, WeChat Search, Zhihu |
+| `created_at` | Bilibili, Douyin, Kuaishou, Telegram, LinkedIn, Threads, Instagram, Xiaohongshu (RedNote), YouTube, WeChat Channels, WeChat Official Accounts, WeChat Search, Zhihu |
 | `metrics.followers` | LinkedIn, WeChat Channels, WeChat Official Accounts, WeChat Search, Reddit |
 | `metrics.following` | Telegram, Facebook, LinkedIn, Threads, YouTube, WeChat Channels, WeChat Official Accounts, WeChat Search, Reddit, Zhihu |
 | `metrics.posts` | Telegram, Facebook, LinkedIn, Threads, Instagram, WeChat Official Accounts, WeChat Search, Zhihu |
@@ -111,7 +111,7 @@ One endpoint may still leave out a field another gives: each endpoint's page lis
 
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
-| [Instagram user profile](https://dataxapi.com/apis/instagram/users/get.md) | `GET /v1/instagram/users/get` | Account | $0.0020 / call |
+| [Instagram user profile](https://dataxapi.com/apis/instagram/users/get.md) | `GET /v1/instagram/users/get` | Account | $0.0011 / call |
 | [Instagram user search](https://dataxapi.com/apis/instagram/users/search.md) | `GET /v1/instagram/users/search` | Account list | $0.0040 / call |
 
 ### TikTok
@@ -155,7 +155,7 @@ One endpoint may still leave out a field another gives: each endpoint's page lis
 
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
-| [YouTube channel profile](https://dataxapi.com/apis/youtube/channels/get.md) | `GET /v1/youtube/channels/get` | Account | $0.0020 / call |
+| [YouTube channel profile](https://dataxapi.com/apis/youtube/channels/get.md) | `GET /v1/youtube/channels/get` | Account | $0.0010 / call |
 | [YouTube channel search](https://dataxapi.com/apis/youtube/channels/search.md) | `GET /v1/youtube/channels/search` | Account list | $0.0020 / call |
 
 ### WeChat Channels
@@ -225,4 +225,4 @@ One item from `bilibili.users.get`, as recorded 2026-10-12 18:43 UTC. Names, tex
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/account/)
+Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/docs/objects/account/)

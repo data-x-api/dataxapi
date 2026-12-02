@@ -1,14 +1,14 @@
 # YouTube API
 
-10 endpoints read YouTube: videos, posts, channels, comments. From $0.0020 a call. No YouTube login and no cookie; a failed call is free.
+10 endpoints read YouTube: videos, posts, channels, comments. From $0.0010 a call. No YouTube login and no cookie; a failed call is free.
 
 > 10 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 89184f60447002f5, price book 49.
+Generated from catalog revision 81e768470ceac4fe, price book 58.
 
 ## youtube.channels.get
 
-Get a YouTube channel by ID or handle: name, description, subscriber count, video count, total views, verification, the day it was created, the links its About section lists (its website, its other social accounts) and its keywords. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+Get a YouTube channel by ID or handle: name, description, subscriber count, video count, total views, and the links its About section lists (its website, its other social accounts). One object a call; $0.0010 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Name: YouTube channel profile API
 - Request: `GET /v1/youtube/channels/get`
@@ -53,7 +53,7 @@ Get a page of comments on a YouTube video by ID or link, top or newest first: te
 
 ## youtube.videos.get
 
-Get one YouTube video by ID or link: title, description, channel, time published, view, like and comment counts, length, and the tags its author set, its category and chapters. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+Get one YouTube video by ID or link: title, description, channel, time published, view, like and comment counts, length, and the tags its author set and its category. One object a call; $0.0010 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Name: YouTube video detail API
 - Request: `GET /v1/youtube/videos/get`
@@ -62,7 +62,7 @@ Get one YouTube video by ID or link: title, description, channel, time published
 
 ## youtube.videos.search
 
-Find YouTube videos by search terms, by relevance or by views, within a time window: title, channel, views, length. About 20 items a call, 100 at most; $0.0020 per call. Errors and timeouts are not charged.
+Find YouTube videos by search terms, by relevance or by views, within a time window: title, channel, views, length. About 20 items a call, 100 at most; $0.0010 per call. Errors and timeouts are not charged.
 
 - Name: YouTube video search API
 - Request: `GET /v1/youtube/videos/search`

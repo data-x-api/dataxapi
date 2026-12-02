@@ -1,11 +1,11 @@
 # 在 AI 里用 YouTube 数据
 
-问 AI YouTube 上的事，它用实时数据回答：10 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI YouTube 上的事，它用实时数据回答：10 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0010 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
 更新于 2026-11-06
 
 - 接口：10 (YouTube，同一种返回格式)
-- 价格：$0.0020 起 (按接口各自的标价；失败不收费)
+- 价格：$0.0010 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-youtube](https://dataxapi.com/skills/dataxapi-youtube.zip)
 
@@ -56,13 +56,13 @@
 
 | 接口 | 接口编号 | 价格 |
 | --- | --- | --- |
-| [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get/) | `youtube.channels.get` | $0.0020 |
+| [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get/) | `youtube.channels.get` | $0.0010 |
 | [YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search/) | `youtube.channels.search` | $0.0020 |
 | [YouTube 频道视频](https://dataxapi.com/zh/apis/youtube/channels/videos/list/) | `youtube.channels.videos.list` | $0.0020 |
 | [YouTube 评论回复](https://dataxapi.com/zh/apis/youtube/comments/replies/list/) | `youtube.comments.replies.list` | $0.0020 |
 | [YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list/) | `youtube.videos.comments.list` | $0.0020 |
-| [YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get/) | `youtube.videos.get` | $0.0020 |
-| [YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search/) | `youtube.videos.search` | $0.0020 |
+| [YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get/) | `youtube.videos.get` | $0.0010 |
+| [YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search/) | `youtube.videos.search` | $0.0010 |
 | [YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get/) | `youtube.videos.transcript.get` | $0.0020 |
 | [YouTube 频道帖子](https://dataxapi.com/zh/apis/youtube/channels/posts/list/) | `youtube.channels.posts.list` | $0.0020 |
 | [YouTube 帖子详情](https://dataxapi.com/zh/apis/youtube/posts/get/) | `youtube.posts.get` | $0.0020 |
@@ -73,7 +73,7 @@
 
 ### 在 AI 里问 YouTube 要花多少钱？
 
-找接口、看参数、接着读已有结果都免费。一次调用 $0.0020，YouTube 的每个接口各有标价。失败的调用不收费。
+找接口、看参数、接着读已有结果都免费。一次调用 $0.0010 到 $0.0020，YouTube 的每个接口各有标价。失败的调用不收费。
 
 ### 需要 YouTube 账号吗？
 
@@ -97,4 +97,4 @@
 
 ---
 
-按目录修订号 89184f60447002f5、价目版本 49生成。 [网页版](https://dataxapi.com/zh/mcp/youtube/)
+按目录修订号 81e768470ceac4fe、价目版本 58生成。 [网页版](https://dataxapi.com/zh/mcp/youtube/)

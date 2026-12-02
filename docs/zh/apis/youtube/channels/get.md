@@ -1,11 +1,11 @@
 # YouTube 频道资料 API
 
-按频道编号或账号名取 YouTube 频道资料：名称、简介、订阅数、视频数、总播放数、是否认证、创建日期，“关于”里列的链接（官网、其他社交账号）和频道关键词。每次取一个对象；$0.0020 一次。出错、超时、对象不存在都不收费。
+按频道编号或账号名取 YouTube 频道资料：名称、简介、订阅数、视频数、总播放数，以及“关于”里列的链接（官网、其他社交账号）。每次取一个对象；$0.0010 一次。出错、超时、对象不存在都不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/youtube/channels/get`
 - 编号：`youtube.channels.get`
 - 也叫：油管频道、频道信息、订阅数
-- 价格：$0.0020 / 次
+- 价格：$0.0010 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：1 个对象, 一个账号对象
 - 返回标准的账号结构，各平台相同
@@ -14,12 +14,10 @@
 
 ## 能拿到什么
 
-2026-10-12 18:49 UTC 录下的真实返回，这里是前 4 行。
+2026-10-12 18:49 UTC 录下的真实返回，这里是前 2 行。
 
 | 字段 | 值 |
 | --- | --- |
-| verified | true |
-| created_at | 2008-06-03 |
 | metrics.followers | 15,100,000 |
 | metrics.posts | 6,187 |
 
@@ -46,22 +44,21 @@
 | `url` | 链接 | 主页链接。 | `compact` | 有 |
 | `bio` | 文本 | 简介。长文本：精简档只保留前 500 个字符，并在 `warnings` 里写明。 | `compact` | 有 |
 | `avatar_url` | 链接 | 头像。 | `standard` | 有 |
-| `verified` | 是否 | 是否认证。 | `standard` | 有 |
-| `created_at` | 时间 | 账号创建时间。 | `standard` | 有 |
+| `verified` | 是否 | 是否认证。 | `standard` | 这个接口不提供 |
+| `created_at` | 时间 | 账号创建时间。 | `standard` | 这个接口不提供 |
 | `metrics` | 对象 | 账号的数字。 | `compact` | 有 |
 | `metrics.followers` | 整数 | 粉丝数。在这个平台上：订阅数，平台只显示三位有效数字。 | `compact` | 有 |
 | `metrics.following` | 整数 | 关注数。 | `compact` | 平台没有 |
 | `metrics.posts` | 整数 | 发布的内容数。在这个平台上：视频数。 | `compact` | 有 |
 | `ext.views` | 整数 | 频道全部视频的总播放数。 | `full` | 有 |
 | `ext.links` | 链接列表 | 频道“关于”里列出的链接（官网、其他社交账号等），按页面上的顺序；没有为空列表。 | `full` | 有 |
-| `ext.keywords` | 文本列表 | 频道给自己设的关键词，页面上不显示；没有为空列表。 | `full` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 628 B、`standard` 834 B、`full` 1.3 KB（按 2026-10-12 18:49 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 628 B、`standard` 778 B、`full` 1.0 KB（按 2026-10-12 18:49 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -71,12 +68,12 @@
 
 | 情况 | 收费 |
 | --- | --- |
-| 返回了数据 | $0.0020，每次调用收一次 |
+| 返回了数据 | $0.0010，每次调用收一次 |
 | 对象不存在（404） | 不收费 |
 | 参数不合法、出错、超时 | 不收费 |
-| 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 单次最高扣费 | $0.0010 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-01 06:41 UTC，按价目版本 49，2026-11-30 18:22 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-02 06:19 UTC，按价目版本 58，2026-12-02 04:48 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -180,7 +177,7 @@ dataxapi call youtube.channels.get id=UC_x5XG1OV2P6uZZ5FSM9Ttw
 
 取自 2026-10-12 18:49 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 1.2 KB（精简 976 B，完整 1.6 KB）。
+返回大小：标准档 1.1 KB（精简 1.0 KB，完整 1.4 KB）。
 
 ```jsonc
 {
@@ -194,8 +191,6 @@ dataxapi call youtube.channels.get id=UC_x5XG1OV2P6uZZ5FSM9Ttw
       "url": "https://www.youtube.com/channel/UC5dUJCSQsru60jC9GHUAqQO",
       "bio": "Making things and sharing the process.",
       "avatar_url": "https://yt3.ggpht.com/gJg_Y9LQdWAqTy2hKjaxT2M_tr0D5rxdZ1NJ0RbY=s88-c-k-c0x00ffffff-no-rj",
-      "verified": true,
-      "created_at": "2008-06-03T00:00:00.000Z",
       "metrics": { "followers": 15100000, "posts": 6187 },
       "approximate": [
         { "field": "metrics.followers", "kind": "approximate" }
@@ -209,11 +204,15 @@ dataxapi call youtube.channels.get id=UC_x5XG1OV2P6uZZ5FSM9Ttw
     "fetched_at": "2026-10-12T18:49:49.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": { "metrics.following": "platform" },
+    "unavailable": {
+      "metrics.following": "platform",
+      "verified": "capability",
+      "created_at": "capability"
+    },
     "billing": {
-      "amount": "0.002",
+      "amount": "0.001",
       "currency": "USD",
-      "balance_after": "9.998"
+      "balance_after": "9.999"
     }
   }
 }
@@ -252,11 +251,11 @@ dataxapi call youtube.channels.get id=UC_x5XG1OV2P6uZZ5FSM9Ttw
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.002",
+  "required": "0.001",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.002). Top up at top_up_url: $10 at least, about 5,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.002）。到 top_up_url 充值：最低 $10，按这次的价格约够 5,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.001). Top up at top_up_url: $10 at least, about 10,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.001）。到 top_up_url 充值：最低 $10，按这次的价格约够 10,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -332,7 +331,7 @@ YouTube的接口：[YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/c
 
 ### YouTube 频道资料 API 多少钱？
 
-$0.0020 一次。单次最高扣费 $0.0020。
+$0.0010 一次。单次最高扣费 $0.0010。
 
 ### 什么情况下不收费？
 
@@ -344,4 +343,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-01 06:41 UTC。目录修订号 89184f60447002f5。 [网页版](https://dataxapi.com/zh/apis/youtube/channels/get/)
+最后核对于 2026-12-02 06:19 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/youtube/channels/get/)

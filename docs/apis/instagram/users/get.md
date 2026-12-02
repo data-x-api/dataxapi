@@ -1,11 +1,11 @@
 # Instagram user profile API
 
-Get an Instagram user's profile by handle: name, bio, follower and following counts, verification, whether it is private, and the website and links the profile gives. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+Get an Instagram user's profile by handle: name, bio, follower and following counts, verification, whether it is private, and the website and links the profile gives. One object a call; $0.0011 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/instagram/users/get`
 - ID: `instagram.users.get`
 - Also known as: instagram profile, ig account info
-- Price: $0.0020 / call
+- Price: $0.0011 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 1 object, one account object
 - Returns the standard account object, the same on every platform
@@ -69,12 +69,12 @@ One object per call: there is nothing to page.
 
 | Case | Charged |
 | --- | --- |
-| A result with data | $0.0020, once per call |
+| A result with data | $0.0011, once per call |
 | The object does not exist (404) | not charged |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call can cost | $0.0011 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-01 06:41 UTC, under price book 49, in effect since 2026-11-30 18:22 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-02 06:19 UTC, under price book 58, in effect since 2026-12-02 04:48 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -208,9 +208,9 @@ Size as sent: 1.0 KB in the standard view (565 B compact, 1.3 KB full).
       "metrics.posts": "capability"
     },
     "billing": {
-      "amount": "0.002",
+      "amount": "0.0011",
       "currency": "USD",
-      "balance_after": "9.998"
+      "balance_after": "9.9989"
     }
   }
 }
@@ -249,11 +249,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.002",
+  "required": "0.0011",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.002). Top up at top_up_url: $10 at least, about 5,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.002）。到 top_up_url 充值：最低 $10，按这次的价格约够 5,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.0011). Top up at top_up_url: $10 at least, about 9,090 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.0011）。到 top_up_url 充值：最低 $10，按这次的价格约够 9,090 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -329,7 +329,7 @@ Related: [All Instagram endpoints](https://dataxapi.com/apis/instagram/), [Socia
 
 ### How much does the Instagram user profile API cost?
 
-$0.0020 per call. The most one call can cost is $0.0020.
+$0.0011 per call. The most one call can cost is $0.0011.
 
 ### When am I not charged?
 
@@ -341,4 +341,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-01 06:41 UTC. Catalog revision 89184f60447002f5. [HTML version](https://dataxapi.com/apis/instagram/users/get/)
+Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/instagram/users/get/)

@@ -352,7 +352,7 @@ Lists on X: the posts of a list, its members and its followers.
 
 ## [Instagram API](https://dataxapi.com/apis/instagram.md)
 
-9 endpoints · from $0.0020
+9 endpoints · from $0.0011
 
 ### Posts (4)
 
@@ -374,7 +374,7 @@ Lists on X: the posts of a list, its members and its followers.
 | Endpoint | Request | Returns | Price |
 | --- | --- | --- | --- |
 | [Instagram user search](https://dataxapi.com/apis/instagram/users/search.md) | `GET /v1/instagram/users/search` | Account list | $0.0040 / call |
-| [Instagram user profile](https://dataxapi.com/apis/instagram/users/get.md) | `GET /v1/instagram/users/get` | Account | $0.0020 / call |
+| [Instagram user profile](https://dataxapi.com/apis/instagram/users/get.md) | `GET /v1/instagram/users/get` | Account | $0.0011 / call |
 | [Instagram user posts](https://dataxapi.com/apis/instagram/users/posts/list.md) | `GET /v1/instagram/users/posts/list` | Post list | $0.0020 / call |
 
 ### Comments (1)
@@ -580,14 +580,14 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 ## [YouTube API](https://dataxapi.com/apis/youtube.md)
 
-10 endpoints · from $0.0020
+10 endpoints · from $0.0010
 
 ### Videos (4)
 
 | Endpoint | Request | Returns | Price |
 | --- | --- | --- | --- |
-| [YouTube video search](https://dataxapi.com/apis/youtube/videos/search.md) | `GET /v1/youtube/videos/search` | Post list | $0.0020 / call |
-| [YouTube video detail](https://dataxapi.com/apis/youtube/videos/get.md) | `GET /v1/youtube/videos/get` | Post | $0.0020 / call |
+| [YouTube video search](https://dataxapi.com/apis/youtube/videos/search.md) | `GET /v1/youtube/videos/search` | Post list | $0.0010 / call |
+| [YouTube video detail](https://dataxapi.com/apis/youtube/videos/get.md) | `GET /v1/youtube/videos/get` | Post | $0.0010 / call |
 | [YouTube video transcript](https://dataxapi.com/apis/youtube/videos/transcript/get.md) | `GET /v1/youtube/videos/transcript/get` | Transcript | $0.0020 / call |
 | [YouTube video comments](https://dataxapi.com/apis/youtube/videos/comments/list.md) | `GET /v1/youtube/videos/comments/list` | Comment list | $0.0020 / call |
 
@@ -602,7 +602,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | Endpoint | Request | Returns | Price |
 | --- | --- | --- | --- |
 | [YouTube channel search](https://dataxapi.com/apis/youtube/channels/search.md) | `GET /v1/youtube/channels/search` | Account list | $0.0020 / call |
-| [YouTube channel profile](https://dataxapi.com/apis/youtube/channels/get.md) | `GET /v1/youtube/channels/get` | Account | $0.0020 / call |
+| [YouTube channel profile](https://dataxapi.com/apis/youtube/channels/get.md) | `GET /v1/youtube/channels/get` | Account | $0.0010 / call |
 | [YouTube channel posts](https://dataxapi.com/apis/youtube/channels/posts/list.md) | `GET /v1/youtube/channels/posts/list` | Post list | $0.0020 / call |
 | [YouTube channel videos](https://dataxapi.com/apis/youtube/channels/videos/list.md) | `GET /v1/youtube/channels/videos/list` | Post list | $0.0020 / call |
 
@@ -840,4 +840,4 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/apis/)
+Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/)

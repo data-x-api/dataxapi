@@ -1,11 +1,11 @@
 # YouTube data in your AI
 
-Ask your AI about YouTube and it answers with live data: 10 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about YouTube and it answers with live data: 10 endpoints through 5 MCP tools or one skill package, from $0.0010 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
 Updated 2026-11-06
 
 - Endpoints: 10 (on YouTube, one response shape)
-- Price: from $0.0020 (each endpoint at its own price; a failed call is free)
+- Price: from $0.0010 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-youtube](https://dataxapi.com/skills/dataxapi-youtube.zip)
 
@@ -56,13 +56,13 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 
 | Endpoint | Capability ID | Price |
 | --- | --- | --- |
-| [YouTube channel profile](https://dataxapi.com/apis/youtube/channels/get/) | `youtube.channels.get` | $0.0020 |
+| [YouTube channel profile](https://dataxapi.com/apis/youtube/channels/get/) | `youtube.channels.get` | $0.0010 |
 | [YouTube channel search](https://dataxapi.com/apis/youtube/channels/search/) | `youtube.channels.search` | $0.0020 |
 | [YouTube channel videos](https://dataxapi.com/apis/youtube/channels/videos/list/) | `youtube.channels.videos.list` | $0.0020 |
 | [YouTube comment replies](https://dataxapi.com/apis/youtube/comments/replies/list/) | `youtube.comments.replies.list` | $0.0020 |
 | [YouTube video comments](https://dataxapi.com/apis/youtube/videos/comments/list/) | `youtube.videos.comments.list` | $0.0020 |
-| [YouTube video detail](https://dataxapi.com/apis/youtube/videos/get/) | `youtube.videos.get` | $0.0020 |
-| [YouTube video search](https://dataxapi.com/apis/youtube/videos/search/) | `youtube.videos.search` | $0.0020 |
+| [YouTube video detail](https://dataxapi.com/apis/youtube/videos/get/) | `youtube.videos.get` | $0.0010 |
+| [YouTube video search](https://dataxapi.com/apis/youtube/videos/search/) | `youtube.videos.search` | $0.0010 |
 | [YouTube video transcript](https://dataxapi.com/apis/youtube/videos/transcript/get/) | `youtube.videos.transcript.get` | $0.0020 |
 | [YouTube channel posts](https://dataxapi.com/apis/youtube/channels/posts/list/) | `youtube.channels.posts.list` | $0.0020 |
 | [YouTube post detail](https://dataxapi.com/apis/youtube/posts/get/) | `youtube.posts.get` | $0.0020 |
@@ -73,7 +73,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 
 ### What does it cost to ask about YouTube?
 
-Finding endpoints, reading their parameters and reading on in a result are free. A call costs $0.0020, each YouTube endpoint at its own price. A call that fails is never charged.
+Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0010 to $0.0020, each YouTube endpoint at its own price. A call that fails is never charged.
 
 ### Do I need a YouTube account?
 
@@ -97,4 +97,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 89184f60447002f5, price book 49. [Page](https://dataxapi.com/mcp/youtube/)
+Generated from catalog revision 81e768470ceac4fe, price book 58. [Page](https://dataxapi.com/mcp/youtube/)

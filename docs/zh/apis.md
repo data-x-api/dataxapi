@@ -352,7 +352,7 @@ X 的列表（Lists）：列表里的帖子、成员和关注者。
 
 ## [Instagram API](https://dataxapi.com/zh/apis/instagram.md)
 
-9 个接口 · $0.0020 起
+9 个接口 · $0.0011 起
 
 ### 帖子 (4)
 
@@ -374,7 +374,7 @@ X 的列表（Lists）：列表里的帖子、成员和关注者。
 | 接口 | 请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [Instagram 用户搜索](https://dataxapi.com/zh/apis/instagram/users/search.md) | `GET /v1/instagram/users/search` | 账号列表 | $0.0040 / 次 |
-| [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get.md) | `GET /v1/instagram/users/get` | 账号 | $0.0020 / 次 |
+| [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get.md) | `GET /v1/instagram/users/get` | 账号 | $0.0011 / 次 |
 | [Instagram 用户帖子](https://dataxapi.com/zh/apis/instagram/users/posts/list.md) | `GET /v1/instagram/users/posts/list` | 内容列表 | $0.0020 / 次 |
 
 ### 评论 (1)
@@ -580,14 +580,14 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## [YouTube API](https://dataxapi.com/zh/apis/youtube.md)
 
-10 个接口 · $0.0020 起
+10 个接口 · $0.0010 起
 
 ### 视频 (4)
 
 | 接口 | 请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search.md) | `GET /v1/youtube/videos/search` | 内容列表 | $0.0020 / 次 |
-| [YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get.md) | `GET /v1/youtube/videos/get` | 内容 | $0.0020 / 次 |
+| [YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search.md) | `GET /v1/youtube/videos/search` | 内容列表 | $0.0010 / 次 |
+| [YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get.md) | `GET /v1/youtube/videos/get` | 内容 | $0.0010 / 次 |
 | [YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get.md) | `GET /v1/youtube/videos/transcript/get` | 逐字稿 | $0.0020 / 次 |
 | [YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list.md) | `GET /v1/youtube/videos/comments/list` | 评论列表 | $0.0020 / 次 |
 
@@ -602,7 +602,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | 接口 | 请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search.md) | `GET /v1/youtube/channels/search` | 账号列表 | $0.0020 / 次 |
-| [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get.md) | `GET /v1/youtube/channels/get` | 账号 | $0.0020 / 次 |
+| [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get.md) | `GET /v1/youtube/channels/get` | 账号 | $0.0010 / 次 |
 | [YouTube 频道帖子](https://dataxapi.com/zh/apis/youtube/channels/posts/list.md) | `GET /v1/youtube/channels/posts/list` | 内容列表 | $0.0020 / 次 |
 | [YouTube 频道视频](https://dataxapi.com/zh/apis/youtube/channels/videos/list.md) | `GET /v1/youtube/channels/videos/list` | 内容列表 | $0.0020 / 次 |
 
@@ -840,4 +840,4 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/apis/)
+最后核对于 2026-12-02 06:19 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/)

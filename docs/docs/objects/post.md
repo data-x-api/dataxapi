@@ -268,8 +268,8 @@ One endpoint may still leave out a field another gives: each endpoint's page lis
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
 | [YouTube channel videos](https://dataxapi.com/apis/youtube/channels/videos/list.md) | `GET /v1/youtube/channels/videos/list` | Post list | $0.0020 / call |
-| [YouTube video detail](https://dataxapi.com/apis/youtube/videos/get.md) | `GET /v1/youtube/videos/get` | Post | $0.0020 / call |
-| [YouTube video search](https://dataxapi.com/apis/youtube/videos/search.md) | `GET /v1/youtube/videos/search` | Post list | $0.0020 / call |
+| [YouTube video detail](https://dataxapi.com/apis/youtube/videos/get.md) | `GET /v1/youtube/videos/get` | Post | $0.0010 / call |
+| [YouTube video search](https://dataxapi.com/apis/youtube/videos/search.md) | `GET /v1/youtube/videos/search` | Post list | $0.0010 / call |
 | [YouTube channel posts](https://dataxapi.com/apis/youtube/channels/posts/list.md) | `GET /v1/youtube/channels/posts/list` | Post list | $0.0020 / call |
 | [YouTube post detail](https://dataxapi.com/apis/youtube/posts/get.md) | `GET /v1/youtube/posts/get` | Post | $0.0020 / call |
 
@@ -387,4 +387,4 @@ One item from `douyin.hashtags.videos.list`, as recorded 2026-10-12 18:42 UTC. N
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/post/)
+Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/docs/objects/post/)

@@ -1,6 +1,6 @@
 # Instagram post detail API
 
-Get one Instagram post or reel by shortcode or link: caption, author, like, comment and play counts, image and video addresses, and the other authors of a collab post. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+Get one Instagram post or reel by shortcode or link: caption, author, like, comment and play counts, and image and video addresses. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/instagram/posts/get`
 - ID: `instagram.posts.get`
@@ -78,7 +78,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `ext.media_id` | text | The platform's numeric ID of the post. | `full` | Yes |
 | `ext.duration` | number | Length of the video, in seconds. | `full` | Yes |
 | `ext.video_url` | link | Address the video plays from; it expires. | `full` | Yes |
-| `ext.collaborators` | list of text | Handles of the co-authors of a collab post other than the one who posted it; an empty list for a post that is not a collab. Brands often collaborate this way, but a collab by itself does not say the post is paid for. | `full` | Yes |
+| `ext.collaborators` | list of text | Handles of the co-authors of a collab post other than the one who posted it; an empty list for a post that is not a collab. Brands often collaborate this way, but a collab by itself does not say the post is paid for. | `full` | Not provided here |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
@@ -100,7 +100,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-01 06:41 UTC, under price book 49, in effect since 2026-11-30 18:22 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-02 06:19 UTC, under price book 58, in effect since 2026-12-02 04:48 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -249,7 +249,8 @@ Size as sent: 2.2 KB in the standard view (1.1 KB compact, 3.3 KB full).
       "post_id": "platform",
       "parent_id": "platform",
       "root_id": "platform",
-      "is_pinned": "capability"
+      "is_pinned": "capability",
+      "ext.collaborators": "capability"
     },
     "billing": {
       "amount": "0.002",
@@ -387,4 +388,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-01 06:41 UTC. Catalog revision 89184f60447002f5. [HTML version](https://dataxapi.com/apis/instagram/posts/get/)
+Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/instagram/posts/get/)

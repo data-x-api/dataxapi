@@ -1,11 +1,11 @@
 # YouTube video search API
 
-Find YouTube videos by search terms, by relevance or by views, within a time window: title, channel, views, length. About 20 items a call, 100 at most; $0.0020 per call. Errors and timeouts are not charged.
+Find YouTube videos by search terms, by relevance or by views, within a time window: title, channel, views, length. About 20 items a call, 100 at most; $0.0010 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/youtube/videos/search`
 - ID: `youtube.videos.search`
 - Also known as: youtube search, find youtube videos
-- Price: $0.0020 / call
+- Price: $0.0010 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: up to 100 a page, a page, with a cursor for the next
 - Returns the standard post object, the same on every platform
@@ -90,12 +90,12 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 
 | Case | Charged |
 | --- | --- |
-| A result with data | $0.0020, once per call |
+| A result with data | $0.0010, once per call |
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call can cost | $0.0010 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-01 06:41 UTC, under price book 49, in effect since 2026-11-30 18:22 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-02 06:19 UTC, under price book 58, in effect since 2026-12-02 04:48 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -255,9 +255,9 @@ Size as sent: 12.1 KB in the standard view (6.3 KB compact, 12.5 KB full).
       "root_id": "platform"
     },
     "billing": {
-      "amount": "0.002",
+      "amount": "0.001",
       "currency": "USD",
-      "balance_after": "9.998"
+      "balance_after": "9.999"
     }
   }
 }
@@ -306,9 +306,9 @@ Size as sent: 819 B in the standard view (819 B compact, 819 B full).
       "root_id": "platform"
     },
     "billing": {
-      "amount": "0.002",
+      "amount": "0.001",
       "currency": "USD",
-      "balance_after": "9.998"
+      "balance_after": "9.999"
     }
   }
 }
@@ -347,11 +347,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.002",
+  "required": "0.001",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.002). Top up at top_up_url: $10 at least, about 5,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.002）。到 top_up_url 充值：最低 $10，按这次的价格约够 5,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.001). Top up at top_up_url: $10 at least, about 10,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.001）。到 top_up_url 充值：最低 $10，按这次的价格约够 10,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -408,7 +408,7 @@ Related: [All YouTube endpoints](https://dataxapi.com/apis/youtube/), [Social me
 
 ### How much does the YouTube video search API cost?
 
-$0.0020 per call. The most one call can cost is $0.0020.
+$0.0010 per call. The most one call can cost is $0.0010.
 
 ### When am I not charged?
 
@@ -420,4 +420,4 @@ About 20 items a page, 100 at most. The page size is the platform's; limit is no
 
 ---
 
-Last checked 2026-12-01 06:41 UTC. Catalog revision 89184f60447002f5. [HTML version](https://dataxapi.com/apis/youtube/videos/search/)
+Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/youtube/videos/search/)

@@ -98,4 +98,4 @@
 
 ---
 
-按目录修订号 89184f60447002f5、价目版本 49生成。 [网页版](https://dataxapi.com/zh/mcp/bilibili/)
+按目录修订号 81e768470ceac4fe、价目版本 58生成。 [网页版](https://dataxapi.com/zh/mcp/bilibili/)

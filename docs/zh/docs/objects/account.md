@@ -54,7 +54,7 @@
 | `url` | 快手、微信视频号、微信公众号、微信搜一搜 |
 | `bio` | 微信公众号 |
 | `verified` | Facebook、LinkedIn、微信公众号 |
-| `created_at` | B站、抖音、快手、Telegram、LinkedIn、Threads、Instagram、小红书、微信视频号、微信公众号、微信搜一搜、知乎 |
+| `created_at` | B站、抖音、快手、Telegram、LinkedIn、Threads、Instagram、小红书、YouTube、微信视频号、微信公众号、微信搜一搜、知乎 |
 | `metrics.followers` | LinkedIn、微信视频号、微信公众号、微信搜一搜、Reddit |
 | `metrics.following` | Telegram、Facebook、LinkedIn、Threads、YouTube、微信视频号、微信公众号、微信搜一搜、Reddit、知乎 |
 | `metrics.posts` | Telegram、Facebook、LinkedIn、Threads、Instagram、微信公众号、微信搜一搜、知乎 |
@@ -111,7 +111,7 @@
 
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get.md) | `GET /v1/instagram/users/get` | 账号 | $0.0020 / 次 |
+| [Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get.md) | `GET /v1/instagram/users/get` | 账号 | $0.0011 / 次 |
 | [Instagram 用户搜索](https://dataxapi.com/zh/apis/instagram/users/search.md) | `GET /v1/instagram/users/search` | 账号列表 | $0.0040 / 次 |
 
 ### TikTok
@@ -155,7 +155,7 @@
 
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get.md) | `GET /v1/youtube/channels/get` | 账号 | $0.0020 / 次 |
+| [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get.md) | `GET /v1/youtube/channels/get` | 账号 | $0.0010 / 次 |
 | [YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search.md) | `GET /v1/youtube/channels/search` | 账号列表 | $0.0020 / 次 |
 
 ### 微信视频号
@@ -225,4 +225,4 @@
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/account/)
+最后核对于 2026-12-02 06:19 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/docs/objects/account/)
