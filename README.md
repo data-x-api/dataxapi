@@ -106,7 +106,7 @@ $ head -3 subs.srt
   job is free until the text is there. A video in which nobody speaks, a post that is gone and a failed call cost
   nothing. Every price: [dataxapi.com/pricing](https://dataxapi.com/pricing/?ref=gh-dataxapi).
 - The same from code: `dx.douyin.videos.media.get({ url })` and `dx.douyin.videos.transcript.get({ url })`; each
-  platform's are `<platform>.….media.get` and `….transcript.get` in [docs/apis.md](docs/apis.md).
+  platform's are `<platform>.….media.get` and `….transcript.get` in [docs/apis.md](https://github.com/data-x-api/dataxapi/blob/main/docs/apis.md).
 
 中文：命令行一条命令下载无水印视频、封面和图片（`download`），或把视频里说的话转成文字和 SRT 字幕（`transcript`），给作品链接或
 App 复制的整段分享文案都行。抖音、小红书、B站、快手、微博、视频号都支持，TikTok、YouTube、Instagram 等也有。5 分钟以内的视频当场出文字；
