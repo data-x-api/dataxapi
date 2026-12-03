@@ -99,7 +99,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-02 06:41 UTC，按价目版本 59，2026-12-02 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-03 06:20 UTC，按价目版本 62，2026-12-02 14:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -217,13 +217,13 @@ dataxapi call facebook.pages.reels.list username=NASA
     "items": [
       {
         "id": "1823165841092387",
-        "url": "https://www.facebook.com/100006024356003/posts/1823165841092387",
+        "url": "https://www.facebook.com/reel/1823165841092387/",
         "type": "video",
-        "text": "Three things nobody tells you about weekend hiking.",
+        "text": "A look back at this year's highlights, in one short video.",
         "published_at": "2026-12-01T20:05:43.000Z",
         "author": {
           "id": "100014477515498",
-          "name": "Trail & Lens",
+          "name": "Northside Coffee Roasters",
           "avatar_url": "https://scontent.xx.fbcdn.net/v/t39.30808-1/448361981_109393570195110_n.jpg",
           "verified": true
         },
@@ -447,4 +447,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-02 06:41 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/facebook/pages/reels/list/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/apis/facebook/pages/reels/list/)

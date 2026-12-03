@@ -78,7 +78,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-03 06:20 UTC, under price book 62, in effect since 2026-12-02 14:25 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -191,10 +191,10 @@ Size as sent: 1.2 KB in the standard view (738 B compact, 1.3 KB full).
   "data": {
     "item": {
       "id": "100056712144135",
-      "username": "hannah.w.photo",
-      "name": "Hannah Weiss",
-      "url": "https://www.facebook.com/profile.php?id=100056712144135",
-      "bio": "Photos, trails and too much coffee.",
+      "username": "northside-coffee",
+      "name": "Northside Coffee Roasters",
+      "url": "https://www.facebook.com/northside-coffee",
+      "bio": "Specialty coffee, roasted in small batches since 2014.",
       "avatar_url": "https://scontent.xx.fbcdn.net/v/t39.30808-1/400185596_164569509601315_n.jpg",
       "created_at": "2009-03-04T00:00:00.000Z",
       "metrics": { "followers": 28000000 },
@@ -351,4 +351,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/facebook/pages/get/)
+Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/apis/facebook/pages/get/)

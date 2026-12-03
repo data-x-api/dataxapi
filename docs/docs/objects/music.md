@@ -35,8 +35,8 @@ One item from `douyin.music.get`, as recorded 2026-11-21 09:03 UTC. Names, text,
 ```jsonc
 {
   "id": "7174719555330904443",
-  "title": "关于周末露营，我踩过的五个坑",
-  "author": "周末的周末露营日常，随手记录一下",
+  "title": "山顶的云",
+  "author": "阿木",
   "duration": 17,
   "audio_url": null,
   "cover_url": "https://p3-pc-sign.douyinpic.com/tos-cn-i-0813/87bc782c22ca5d447e12~tplv-dy-resize.jpeg",
@@ -58,4 +58,4 @@ One item from `douyin.music.get`, as recorded 2026-11-21 09:03 UTC. Names, text,
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/music/)
+Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/docs/objects/music/)

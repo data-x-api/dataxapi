@@ -72,7 +72,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-02 06:41 UTC，按价目版本 59，2026-12-02 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-03 06:20 UTC，按价目版本 62，2026-12-02 14:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -185,10 +185,10 @@ dataxapi call douyin.music.search 'query=游戏背景音乐'
     "items": [
       {
         "id": "7519570117864582821",
-        "title": "游戏背景音乐入门指南：一篇讲清楚",
-        "author": "游戏背景音乐｜第一次尝试就爱上了，清单放评论区",
+        "title": "游戏背景音乐（纯音乐）",
+        "author": "阿木",
         "duration": 28,
-        "audio_url": "https://www.douyin.com/video/7519570117864582821",
+        "audio_url": "https://sf3-cdn-tos.douyinstatic.com/obj/ies-music/7081598427688196007.mp3",
         "cover_url": "https://p3-pc-sign.douyinpic.com/tos-cn-i-0813/703083ca3afe03bb33a5~tplv-dy-resize.jpeg",
         "is_commercial": false,
         "is_original": false,
@@ -356,4 +356,4 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ---
 
-最后核对于 2026-12-02 06:41 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/douyin/music/search/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/apis/douyin/music/search/)

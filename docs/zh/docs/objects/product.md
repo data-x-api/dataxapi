@@ -76,8 +76,8 @@
 {
   "id": "1716954397711561377",
   "url": "https://shop.tiktok.com/view/product/1716954397711561377",
-  "title": "I tried weekend hiking for 30 days. Here is what happened",
-  "description": "My honest take on weekend hiking, a month in.",
+  "title": "Merino wool hiking socks, 3 pairs",
+  "description": "Cushioned sole, reinforced heel. Machine washable.",
   "currency": "USD",
   "images": [
     "https://p16-sign-va.tiktokcdn.com/tos-maliva-p-0068/c864758cf8a90105a3d1~c5_720x720.jpeg",
@@ -104,4 +104,4 @@
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/product/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/docs/objects/product/)

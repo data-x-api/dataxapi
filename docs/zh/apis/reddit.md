@@ -99,11 +99,11 @@ Reddit 的 11 个接口各取一份录制的真实返回，平台原始 JSON 合
 
 ## 怎么做和常见问题
 
-- [GummySearch 12 月 1 日彻底关停，Reddit 研究用什么替代（2026）](https://dataxapi.com/zh/answers/gummysearch-alternative-reddit.md)
+- [GummySearch 的 Reddit 产品已关停，Reddit 研究现在用什么（2026）](https://dataxapi.com/zh/answers/gummysearch-alternative-reddit.md)
 - [怎么用 API 取一个 Reddit 社区历来或今年最高分的帖子？（2026）](https://dataxapi.com/zh/answers/reddit-top-posts-all-time.md)
 
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/apis/reddit/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/apis/reddit/)

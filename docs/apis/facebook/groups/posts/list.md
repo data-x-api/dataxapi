@@ -95,7 +95,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-03 06:20 UTC, under price book 62, in effect since 2026-12-02 14:25 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -213,7 +213,7 @@ Size as sent: 6.8 KB in the standard view (3.3 KB compact, 6.8 KB full).
     "items": [
       {
         "id": "1208537578325481",
-        "url": "https://www.facebook.com/100081865699890/posts/1208537578325481",
+        "url": "https://www.facebook.com/groups/100001816036089/posts/1208537578325481/",
         "text": "Weekend hiking from last night, no filter. Settings in the comments.",
         "published_at": "2026-07-09T01:41:29.000Z",
         "author": { "id": "100008369318904", "name": "Trail & Lens" },
@@ -441,4 +441,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/facebook/groups/posts/list/)
+Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/apis/facebook/groups/posts/list/)

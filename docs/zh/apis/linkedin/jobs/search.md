@@ -1,0 +1,344 @@
+# LinkedIn 职位搜索 API
+
+按关键词（可加地点）搜 LinkedIn 上公开的职位：职位名称、招聘公司及其主页和标志、工作地点、职位链接。一页 10 个，可往后翻。不带职位描述、薪资和发布日期。每次最多 10 条；$0.0008 一次。出错和超时不收费。
+
+- 地址：`GET https://api.dataxapi.com/v1/linkedin/jobs/search`
+- 编号：`linkedin.jobs.search`
+- 也叫：领英招聘搜索、领英职位、LinkedIn 招聘信息
+- 价格：$0.0008 / 次
+- 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
+- 返回：每页 10 条, 一页，带翻下一页的游标
+- 返回职位，预览结构，以后可能调整
+- [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=linkedin.jobs.search&params=%7B%22query%22%3A%22data+engineer%22%7D)
+- 英文名：[LinkedIn job search API](https://dataxapi.com/apis/linkedin/jobs/search/)
+
+## 参数
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `query` | 文本 | 是 | 职位名称或关键词。示例：`data engineer`。 |
+| `location` | 文本 |  | 在哪里找：城市、地区或国家，英文写法，如 United States；不写则不限地点。示例：`United States`。 |
+| `cursor` | 文本 |  | 上一页返回的游标。把上一页的 `page.next_cursor` 原样带上。每翻一页按一次调用收费。 |
+| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
+| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
+
+## 返回字段
+
+`data.items` 是职位对象的列表。预览：结构可能调整，改之前会公告。
+
+返回分三档：精简 `compact`（最常用的字段，长文本截短）、标准 `standard`（默认，全部标准字段）、完整 `full`（再加 `ext`，也就是这个平台特有的字段）。字段从表里写的那一档起出现，更大的档位也带。
+
+| 字段 | 类型 | 说明 | 起始档位 | 这个接口 |
+| --- | --- | --- | --- | --- |
+| `id` | 文本 | 职位编号，职位链接里那串数字。 | `compact` | 有 |
+| `url` | 链接 | 职位页面的链接。 | `compact` | 有 |
+| `title` | 文本 | 职位名称，按招聘方写的原文。 | `compact` | 有 |
+| `company` | 对象 | 招聘的公司。 | `compact` | 有 |
+| `company.name` | 文本 | 公司名称。 | `compact` | 有 |
+| `company.username` | 文本 | 公司在平台上的账号名，可原样传给取公司主页的接口。 | `compact` | 有 |
+| `company.url` | 链接 | 公司在平台上的主页。 | `standard` | 有 |
+| `company.logo_url` | 链接 | 公司的标志。 | `standard` | 有 |
+| `location` | 文本 | 工作地点，按平台显示的原文。 | `compact` | 有 |
+| `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
+| `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
+| `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
+
+某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
+
+每条数据的典型体积：`compact` 230 B、`standard` 490 B、`full` 490 B（按 2026-12-02 06:48 UTC 录下的那次返回量的）。
+
+## 翻页
+
+每页 10 条。每页条数由平台决定，不收 `limit`。
+
+取下一页时把 `page.next_cursor` 作为 `cursor` 带上；游标有效期 1 小时。最后一页的 `page.has_more` 是 false。
+
+## 什么时候收费
+
+| 情况 | 收费 |
+| --- | --- |
+| 返回了数据 | $0.0008，每次调用收一次 |
+| 每翻一页 | 按一次调用另收 |
+| 参数不合法、出错、超时 | 不收费 |
+| 单次最高扣费 | $0.0008 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+
+价格读取于 2026-12-03 06:20 UTC，按价目版本 62，2026-12-02 14:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+
+## 常见报错
+
+所有报错都是同一个结构：`code`、`message`、`charged`、`retry`、`retry_after_seconds`、`param`、`docs_url`。
+
+| 状态码 | 代码 | 含义 | 是否扣费 | 能否重试 |
+| --- | --- | --- | --- | --- |
+| 400 | `invalid_params` | 参数不合法 | 未扣费 | 改了再试 |
+| 400 | `request_not_served` | 这种参数组合现在取不了 | 未扣费 | 改了再试 |
+| 400 | `max_price_exceeded` | 这次调用的最高价超过了你设的上限 | 未扣费 | 改了再试 |
+| 400 | `cursor_invalid` | 游标不存在 | 未扣费 | 不能 |
+| 400 | `cursor_mismatch` | 游标不是用这个接口和这组参数取得的 | 未扣费 | 改了再试 |
+| 401 | `unauthorized` | 没有带凭证，或凭证无效、已停用、已过期 | 未扣费 | 不能 |
+| 402 | `insufficient_balance` | 余额不足 | 未扣费 | 改了再试 |
+| 402 | `key_budget_exceeded` | 超出这把 Key 的金额上限 | 未扣费 | 改了再试 |
+| 402 | `run_budget_exceeded` | 超出这一轮任务的金额或次数上限 | 未扣费 | 不能 |
+| 403 | `account_suspended` | 账户已停用 | 未扣费 | 不能 |
+| 403 | `forbidden` | 这个凭证不能带这个选项 | 未扣费 | 不能 |
+| 403 | `key_scope_denied` | 这把 Key 不能调用这个接口 | 未扣费 | 不能 |
+| 404 | `run_not_found` | 没有这个运行编号 | 未扣费 | 不能 |
+| 409 | `call_in_progress` | 这个幂等键的调用还在执行，稍后用同一个键再取 | 未扣费 | 只能用同一个幂等键 |
+| 409 | `idempotency_conflict` | 这个幂等键已用于另一个请求 | 未扣费 | 改了再试 |
+| 410 | `cursor_expired` | 游标已过期，请从第一页重新开始 | 未扣费 | 不能 |
+| 410 | `run_expired` | 这一轮任务已到期，不能再发起调用 | 未扣费 | 不能 |
+| 429 | `rate_limited` | 请求过快或同时进行的调用过多 | 未扣费 | 能 |
+| 429 | `cost_cap_exceeded` | 这个账户今天的额度已用完 | 未扣费 | 能 |
+| 429 | `uncharged_cost_limit` | 这个账户今天没取到数据、也没扣费的调用太多，这类接口到明天（UTC）再调 | 未扣费 | 能 |
+| 500 | `settlement_unknown` | 这次调用的结算状态未知，请用同一个幂等键或请求号查询 | 待确认：按请求号查询 | 只能用同一个幂等键 |
+| 500 | `internal_error` | 服务内部出错 | 未扣费 | 能 |
+| 502 | `upstream_failed` | 这次没有取到结果，没有扣费，可以稍后重试 | 未扣费 | 能 |
+| 502 | `cursor_unavailable` | 这个游标现在不可用，稍后重试或从第一页重新开始 | 未扣费 | 能 |
+| 503 | `upstream_busy` | 现在请求较多，请稍后重试 | 未扣费 | 能 |
+| 503 | `capability_paused` | 这个接口已暂停 | 未扣费 | 能 |
+| 503 | `overloaded` | 服务繁忙，请稍后重试 | 未扣费 | 能 |
+| 504 | `timeout` | 没有在时限内取到数据，可以用同一个幂等键重试 | 未扣费 | 能 |
+
+[全部错误码](https://dataxapi.com/zh/docs/errors/)
+
+## 请求
+
+代码里的 Key 从环境变量读，不把真 Key 写进页面。
+
+### cURL
+
+```bash
+curl -G "https://api.dataxapi.com/v1/linkedin/jobs/search" \
+  --data-urlencode "query=data engineer" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY"
+```
+
+### Python
+
+```python
+# pip install dataxapi
+from dataxapi import DataXAPI
+
+dx = DataXAPI()  # reads DATAXAPI_API_KEY
+result = dx.linkedin.jobs.search(query="data engineer")
+print(result["data"]["items"])
+```
+
+### TypeScript
+
+```typescript
+// npm i @dataxapi/sdk
+import { DataXAPI } from "@dataxapi/sdk";
+
+const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
+const result = await dx.linkedin.jobs.search({ query: "data engineer" });
+console.log(result.data.items);
+```
+
+### 命令行
+
+```bash
+dataxapi call linkedin.jobs.search 'query=data engineer'
+```
+
+### MCP
+
+```json
+{
+  "mcpServers": {
+    "dataxapi": {
+      "type": "http",
+      "url": "https://api.dataxapi.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DATAXAPI_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+把这段加进你的 MCP 客户端，然后让你的 AI 调用 `linkedin.jobs.search`。
+
+## 返回
+
+### 200
+
+取自 2026-12-02 06:48 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
+
+返回大小：标准档 5.2 KB（精简 2.7 KB，完整 5.2 KB）。
+
+```jsonc
+{
+  "code": "ok",
+  "request_id": "f4a20bbe-2462-4637-bf27-4a2e0f1f8816",
+  "data": {
+    "items": [
+      {
+        "id": "4079857869",
+        "url": "https://www.linkedin.com/jobs/view/4079857869/",
+        "title": "Lead Data Engineer",
+        "company": {
+          "name": "Pine & Oak Home",
+          "username": "pine-and-oak-home",
+          "url": "https://www.linkedin.com/company/pine-and-oak-home/",
+          "logo_url": "https://media.licdn.com/dms/image/v2/yF9j02OiRTd2dtfk/profile-displayphoto-shrink_100_100/0/"
+        },
+        "location": "London"
+      },
+      // … 另有 9 条
+    ]
+  },
+  "page": {
+    "next_cursor": "c1.yRd_mwljljDAHYnWpy66kGBN4eWzUs9QIuFLm6kq",
+    "cursor_expires_at": "2026-12-02T07:48:12.000Z",
+    "has_more": true,
+    "returned": 10
+  },
+  "warnings": [],
+  "meta": {
+    "capability": "linkedin.jobs.search",
+    "result_status": "complete",
+    "fetched_at": "2026-12-02T06:48:12.000Z",
+    "cached": false,
+    "replayed": false,
+    "unavailable": {},
+    "billing": {
+      "amount": "0.0008",
+      "currency": "USD",
+      "balance_after": "9.9992"
+    }
+  }
+}
+```
+
+### 空结果
+
+取自 2026-12-02 06:48 UTC 的录制，为演示这种情况人工改过。请求号和余额是示意。
+
+返回大小：标准档 403 B（精简 403 B，完整 403 B）。
+
+```jsonc
+{
+  "code": "ok",
+  "request_id": "f4ca5947-8c5f-43eb-87ae-68e117c0c728",
+  "data": { "items": [] },
+  "page": {
+    "next_cursor": null,
+    "cursor_expires_at": null,
+    "has_more": false,
+    "returned": 0
+  },
+  "warnings": [],
+  "meta": {
+    "capability": "linkedin.jobs.search",
+    "result_status": "empty",
+    "fetched_at": "2026-12-02T06:48:12.000Z",
+    "cached": false,
+    "replayed": false,
+    "unavailable": {},
+    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+  }
+}
+```
+
+### 400
+
+按规范写的示例，不是录下的返回。
+
+```json
+{
+  "code": "invalid_params",
+  "request_id": "d81533d9-5b0c-42e5-a4f3-398c24ffbfc3",
+  "message": "A parameter is invalid",
+  "message_zh": "参数不合法",
+  "charged": false,
+  "retry": "after_fix",
+  "retry_after_seconds": null,
+  "param": null,
+  "problems": ["query is required"],
+  "docs_url": "https://dataxapi.com/docs/errors#invalid_params"
+}
+```
+
+### 402
+
+按规范写的示例，不是录下的返回。
+
+```json
+{
+  "code": "insufficient_balance",
+  "request_id": "2e0044b1-781b-41fb-8802-98ec5aa5f690",
+  "message": "The balance is too low",
+  "message_zh": "余额不足",
+  "charged": false,
+  "retry": "after_fix",
+  "retry_after_seconds": null,
+  "param": null,
+  "required": "0.0008",
+  "available": "0",
+  "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
+  "next_step": "The balance does not cover this call ($0.0008). Top up at top_up_url: $10 at least, about 12,500 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.0008）。到 top_up_url 充值：最低 $10，按这次的价格约够 12,500 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
+}
+```
+
+### 502
+
+按规范写的示例，不是录下的返回。
+
+```json
+{
+  "code": "upstream_failed",
+  "request_id": "e1567082-7a09-4275-a587-58ee2637c2a8",
+  "message": "No result came back this time and nothing was charged; retry shortly",
+  "message_zh": "这次没有取到结果，没有扣费，可以稍后重试",
+  "charged": false,
+  "retry": "yes",
+  "retry_after_seconds": null,
+  "param": null,
+  "docs_url": "https://dataxapi.com/docs/errors#upstream_failed"
+}
+```
+
+[这份示例的 JSON 文件](https://dataxapi.com/apis/linkedin/jobs/search.example.json)
+
+## 在你的 AI 里用它
+
+`dataxapi setup` 给这台电脑上的 AI 代理（Claude Code、Codex、Cursor）装好 DataXAPI 的 MCP 服务和基础技能。Key 从环境变量 DATAXAPI_API_KEY 读，不写进任何文件。
+
+MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配置在本页请求示例的“MCP”页签里；接好后让你的 AI 调用 `linkedin.jobs.search`。
+
+或者把这段话贴给任意一个 AI：
+
+> 读一下 https://dataxapi.com/zh/apis/linkedin/jobs/search.md，然后帮我用 DataXAPI 的接口 linkedin.jobs.search（LinkedIn 职位搜索）。
+
+[在 ChatGPT 里打开](https://chatgpt.com/?q=%E8%AF%BB%E4%B8%80%E4%B8%8B%20https%3A%2F%2Fdataxapi.com%2Fzh%2Fapis%2Flinkedin%2Fjobs%2Fsearch.md%EF%BC%8C%E7%84%B6%E5%90%8E%E5%B8%AE%E6%88%91%E7%94%A8%20DataXAPI%20%E7%9A%84%E6%8E%A5%E5%8F%A3%20linkedin.jobs.search%EF%BC%88LinkedIn%20%E8%81%8C%E4%BD%8D%E6%90%9C%E7%B4%A2%EF%BC%89%E3%80%82) · [在 Claude 里打开](https://claude.ai/new?q=%E8%AF%BB%E4%B8%80%E4%B8%8B%20https%3A%2F%2Fdataxapi.com%2Fzh%2Fapis%2Flinkedin%2Fjobs%2Fsearch.md%EF%BC%8C%E7%84%B6%E5%90%8E%E5%B8%AE%E6%88%91%E7%94%A8%20DataXAPI%20%E7%9A%84%E6%8E%A5%E5%8F%A3%20linkedin.jobs.search%EF%BC%88LinkedIn%20%E8%81%8C%E4%BD%8D%E6%90%9C%E7%B4%A2%EF%BC%89%E3%80%82)
+
+## 相关
+
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商。
+
+其他平台的社交媒体数据：[抖音评论回复](https://dataxapi.com/zh/apis/douyin/comments/replies/list/)、[抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/)、[B站评论回复](https://dataxapi.com/zh/apis/bilibili/comments/replies/list/)、[B站热搜榜](https://dataxapi.com/zh/apis/bilibili/trends/list/)、[B站用户资料](https://dataxapi.com/zh/apis/bilibili/users/get/)、[B站用户投稿](https://dataxapi.com/zh/apis/bilibili/users/videos/list/)、[B站视频评论](https://dataxapi.com/zh/apis/bilibili/videos/comments/list/)、[B站视频详情](https://dataxapi.com/zh/apis/bilibili/videos/get/)、[B站视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/bilibili/videos/transcript/get/)、[B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search/)、[B站综合热门](https://dataxapi.com/zh/apis/bilibili/videos/trending/)、[抖音巨量算数品牌指数趋势](https://dataxapi.com/zh/apis/douyin/index/brands/history/)、[抖音巨量算数品牌指数对比](https://dataxapi.com/zh/apis/douyin/index/brands/metrics/)、[抖音巨量算数达人热门视频](https://dataxapi.com/zh/apis/douyin/index/creators/videos/list/)、[抖音巨量算数关键词人群画像](https://dataxapi.com/zh/apis/douyin/index/keywords/audience/get/)、[抖音巨量算数关键词热度趋势](https://dataxapi.com/zh/apis/douyin/index/keywords/history/)、[抖音巨量算数关联词](https://dataxapi.com/zh/apis/douyin/index/keywords/related/)、[抖音巨量算数实时热点](https://dataxapi.com/zh/apis/douyin/index/trends/list/)、[抖音巨量算数关键词热门视频](https://dataxapi.com/zh/apis/douyin/index/videos/search/)、[抖音热榜](https://dataxapi.com/zh/apis/douyin/trends/list/)、[抖音用户资料](https://dataxapi.com/zh/apis/douyin/users/get/)、[抖音达人互动与粉丝趋势](https://dataxapi.com/zh/apis/douyin/users/history/)、[抖音用户搜索](https://dataxapi.com/zh/apis/douyin/users/search/)
+
+LinkedIn的接口：[LinkedIn 广告详情](https://dataxapi.com/zh/apis/linkedin/ads/get/)、[LinkedIn 广告库搜索](https://dataxapi.com/zh/apis/linkedin/ads/search/)、[LinkedIn 公司主页](https://dataxapi.com/zh/apis/linkedin/companies/get/)、[LinkedIn 公司帖子](https://dataxapi.com/zh/apis/linkedin/companies/posts/list/)、[LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get/)、[LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search/)、[LinkedIn 视频字幕](https://dataxapi.com/zh/apis/linkedin/posts/transcript/get/)
+
+相关：[LinkedIn的全部接口](https://dataxapi.com/zh/apis/linkedin/)、[社交媒体数据](https://dataxapi.com/zh/categories/social/)、[职位对象的字段](https://dataxapi.com/zh/docs/objects/job/)
+
+## 常见问题
+
+### LinkedIn 职位搜索 API 多少钱？
+
+$0.0008 一次。单次最高扣费 $0.0008。
+
+### 什么情况下不收费？
+
+出错和超时不收费。
+
+### 一次返回多少条？怎么翻页？
+
+每页 10 条。每页条数由平台决定，不收 limit。取下一页时把 page.next_cursor 作为 cursor 带上；游标有效期 1 小时。最后一页的 page.has_more 是 false。
+
+---
+
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/apis/linkedin/jobs/search/)

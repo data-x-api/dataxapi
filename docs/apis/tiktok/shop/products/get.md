@@ -78,7 +78,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-03 06:20 UTC, under price book 62, in effect since 2026-12-02 14:25 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -192,8 +192,8 @@ Size as sent: 1.9 KB in the standard view (840 B compact, 2.0 KB full).
     "item": {
       "id": "1716954397711561377",
       "url": "https://shop.tiktok.com/view/product/1716954397711561377",
-      "title": "I tried weekend hiking for 30 days. Here is what happened",
-      "description": "My honest take on weekend hiking, a month in.",
+      "title": "Merino wool hiking socks, 3 pairs",
+      "description": "Cushioned sole, reinforced heel. Machine washable.",
       "currency": "USD",
       "images": [
         "https://p16-sign-va.tiktokcdn.com/tos-maliva-p-0068/c864758cf8a90105a3d1~c5_720x720.jpeg",
@@ -352,4 +352,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/tiktok/shop/products/get/)
+Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/apis/tiktok/shop/products/get/)

@@ -71,7 +71,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-03 06:20 UTC, under price book 62, in effect since 2026-12-02 14:25 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -184,9 +184,9 @@ Size as sent: 10.7 KB in the standard view (4.7 KB compact, 12.4 KB full).
   "data": {
     "items": [
       {
-        "id": "t5_xf7hfu",
-        "name": "Weekendhiking",
-        "url": "https://www.reddit.com/r/northsidecoffee/",
+        "id": "Coffee",
+        "name": "Coffee",
+        "url": "https://www.reddit.com/r/Coffee/",
         "avatar_url": "https://styles.redditmedia.com/t5_cbnkie/styles/profileIcon_p7flwpskrg9gc.png",
         "nsfw": false,
         "metrics": { "members": 37695204 }
@@ -383,4 +383,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/reddit/users/subreddits/list/)
+Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/apis/reddit/users/subreddits/list/)

@@ -104,7 +104,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-02 06:41 UTC，按价目版本 59，2026-12-02 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-03 06:20 UTC，按价目版本 62，2026-12-02 14:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -412,7 +412,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 Reddit的接口：[Reddit 帖子评论](https://dataxapi.com/zh/apis/reddit/posts/comments/list/)、[Reddit 帖子详情](https://dataxapi.com/zh/apis/reddit/posts/get/)、[Reddit 帖子搜索](https://dataxapi.com/zh/apis/reddit/posts/search/)、[Reddit 热门帖子](https://dataxapi.com/zh/apis/reddit/posts/trending/)、[Reddit 社区帖子](https://dataxapi.com/zh/apis/reddit/subreddits/posts/list/)、[Reddit 趋势搜索词](https://dataxapi.com/zh/apis/reddit/trends/list/)、[Reddit 用户资料](https://dataxapi.com/zh/apis/reddit/users/get/)、[Reddit 用户帖子](https://dataxapi.com/zh/apis/reddit/users/posts/list/)、[Reddit 社区资料](https://dataxapi.com/zh/apis/reddit/subreddits/get/)、[Reddit 用户活跃社区](https://dataxapi.com/zh/apis/reddit/users/subreddits/list/)、[Reddit 视频字幕](https://dataxapi.com/zh/apis/reddit/posts/transcript/get/)
 
-怎么做和常见问题：[GummySearch 12 月 1 日彻底关停，Reddit 研究用什么替代（2026）](https://dataxapi.com/zh/answers/gummysearch-alternative-reddit/)、[怎么用 API 取一个 Reddit 社区历来或今年最高分的帖子？（2026）](https://dataxapi.com/zh/answers/reddit-top-posts-all-time/)
+怎么做和常见问题：[GummySearch 的 Reddit 产品已关停，Reddit 研究现在用什么（2026）](https://dataxapi.com/zh/answers/gummysearch-alternative-reddit/)、[怎么用 API 取一个 Reddit 社区历来或今年最高分的帖子？（2026）](https://dataxapi.com/zh/answers/reddit-top-posts-all-time/)
 
 相关：[Reddit的全部接口](https://dataxapi.com/zh/apis/reddit/)、[社交媒体数据](https://dataxapi.com/zh/categories/social/)、[这件事在 2 个平台上的对照](https://dataxapi.com/zh/roles/communities-posts-list/)、[内容对象的字段](https://dataxapi.com/zh/docs/objects/post/)
 
@@ -436,4 +436,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-02 06:41 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/reddit/subreddits/posts/list/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/apis/reddit/subreddits/posts/list/)

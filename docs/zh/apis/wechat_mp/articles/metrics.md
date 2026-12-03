@@ -9,6 +9,7 @@
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：1 个对象, 一个内容对象
 - 返回标准的内容结构，各平台相同
+- [不写代码：用「公众号文章阅读数查询（贴链接）」直接查 →](https://dataxapi.com/zh/tools/wechat-article-reads/)
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=wechat_mp.articles.metrics&params=%7B%22url%22%3A%22https%3A%2F%2Fmp.weixin.qq.com%2Fs%3F__biz%3DMjM5MjAxNDM4MA%3D%3D%26mid%3D2667038683%26idx%3D1%26sn%3D0422127e651acd7f6cf6ef7e1cff04bc%22%7D)
 - 英文名：[WeChat Official Account article stats API](https://dataxapi.com/apis/wechat_mp/articles/metrics/)
 
@@ -92,7 +93,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-02 06:41 UTC，按价目版本 59，2026-12-02 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-03 06:20 UTC，按价目版本 62，2026-12-02 14:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -356,6 +357,8 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 怎么做和常见问题：[如何获取公众号文章阅读数和点赞数](https://dataxapi.com/zh/guides/wechat-article-reads-and-likes/)、[公众号文章能用 API 读取吗？](https://dataxapi.com/zh/answers/is-there-an-api-for-wechat-official-account-articles/)、[公众号文章链接里的 __biz 是什么？](https://dataxapi.com/zh/answers/wechat-official-account-biz/)、[公众号文章链接里的 mid、idx、sn 是什么意思？](https://dataxapi.com/zh/answers/wechat-article-link-mid-idx-sn/)
 
+用这个接口做的工具：[公众号文章阅读数查询（贴链接）：在线查询（要登录）](https://dataxapi.com/zh/tools/wechat-article-reads/)
+
 相关：[微信公众号的全部接口](https://dataxapi.com/zh/apis/wechat_mp/)、[社交媒体数据](https://dataxapi.com/zh/categories/social/)、[这件事在 3 个平台上的对照](https://dataxapi.com/zh/roles/posts-metrics/)、[内容对象的字段](https://dataxapi.com/zh/docs/objects/post/)
 
 ## 常见问题
@@ -374,4 +377,4 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ---
 
-最后核对于 2026-12-02 06:41 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/articles/metrics/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/articles/metrics/)

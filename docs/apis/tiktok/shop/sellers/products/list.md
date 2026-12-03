@@ -80,7 +80,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-03 06:20 UTC, under price book 62, in effect since 2026-12-02 14:25 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -199,7 +199,7 @@ Size as sent: 13.1 KB in the standard view (7.9 KB compact, 13.1 KB full).
       {
         "id": "1797903468215829234",
         "url": "https://shop.tiktok.com/view/product/1797903468215829234",
-        "title": "I tried weekend hiking for 30 days. Here is what happened",
+        "title": "Lightweight 2-person hiking tent",
         "price": "26",
         "original_price": "29",
         "currency": "USD",
@@ -208,10 +208,7 @@ Size as sent: 13.1 KB in the standard view (7.9 KB compact, 13.1 KB full).
         ],
         "rating": 4.6,
         "metrics": { "sold": 3911, "reviews": 379 },
-        "shop": {
-          "id": "1729171354647243144",
-          "name": "Northside Coffee Shop"
-        }
+        "shop": { "id": "1729171354647243144", "name": "Summit Gear Shop" }
       },
       // … 19 more
     ]
@@ -404,4 +401,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/tiktok/shop/sellers/products/list/)
+Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/apis/tiktok/shop/sellers/products/list/)

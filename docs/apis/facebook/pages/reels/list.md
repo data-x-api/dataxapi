@@ -99,7 +99,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-03 06:20 UTC, under price book 62, in effect since 2026-12-02 14:25 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -217,13 +217,13 @@ Size as sent: 16.1 KB in the standard view (6.5 KB compact, 28.6 KB full).
     "items": [
       {
         "id": "1823165841092387",
-        "url": "https://www.facebook.com/100006024356003/posts/1823165841092387",
+        "url": "https://www.facebook.com/reel/1823165841092387/",
         "type": "video",
-        "text": "Three things nobody tells you about weekend hiking.",
+        "text": "A look back at this year's highlights, in one short video.",
         "published_at": "2026-12-01T20:05:43.000Z",
         "author": {
           "id": "100014477515498",
-          "name": "Trail & Lens",
+          "name": "Northside Coffee Roasters",
           "avatar_url": "https://scontent.xx.fbcdn.net/v/t39.30808-1/448361981_109393570195110_n.jpg",
           "verified": true
         },
@@ -447,4 +447,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/facebook/pages/reels/list/)
+Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/apis/facebook/pages/reels/list/)

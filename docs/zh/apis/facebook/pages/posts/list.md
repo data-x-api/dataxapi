@@ -98,7 +98,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-02 06:41 UTC，按价目版本 59，2026-12-02 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-03 06:20 UTC，按价目版本 62，2026-12-02 14:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -216,11 +216,11 @@ dataxapi call facebook.pages.posts.list id=100044561550831
     "items": [
       {
         "id": "1247885736888053",
-        "url": "https://www.facebook.com/100066515401650/posts/1247885736888053",
+        "url": "https://www.facebook.com/pine-and-oak-home/posts/1247885736888053",
         "type": "image",
-        "text": "Three things nobody tells you about weekend hiking.",
+        "text": "The full story is on our website, link in the comments.",
         "published_at": "2026-10-11T16:30:00.000Z",
-        "author": { "id": "100090461909425", "name": "Field Notes Studio" },
+        "author": { "id": "100090461909425", "name": "Pine & Oak Home" },
         "metrics": { "likes": 12519, "comments": 412 },
         "images": [
           "https://scontent.xx.fbcdn.net/v/t39.35426-6/424612975_129776235836400_n.jpg"
@@ -449,4 +449,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-02 06:41 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/facebook/pages/posts/list/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/apis/facebook/pages/posts/list/)

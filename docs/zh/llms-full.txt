@@ -1,8 +1,8 @@
 # DataXAPI：全部接口
 
-> 276 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
+> 297 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision 81e768470ceac4fe, price book 59。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision 19eb75f301ff1b75, price book 62。英文版：https://dataxapi.com/llms-full.txt
 
 ## 抖音
 
@@ -119,6 +119,9 @@
 - [Facebook 帖子详情](https://dataxapi.com/zh/apis/facebook/posts/get.md) `GET /v1/facebook/posts/get` $0.002 一次。按链接取一条 Facebook 帖子或 Reel：正文、作者、发布时间、点赞（全部心情）数、评论数、分享数、播放数、图片。
 - [Facebook 主页 Reels](https://dataxapi.com/zh/apis/facebook/pages/reels/list.md) `GET /v1/facebook/pages/reels/list` $0.002 一次。按账号名或链接取一页 Facebook 主页发的 Reels 短视频：文案、发布时间、播放数、时长、封面和视频地址。一页 10 条，可往前翻。
 - [Facebook 群组帖子](https://dataxapi.com/zh/apis/facebook/groups/posts/list.md) `GET /v1/facebook/groups/posts/list` $0.002 一次。按群组编号、链接里的群组名或链接取一页公开 Facebook 群组里的帖子：正文、发帖人、发布时间、心情数、评论数、图片。一页 3 到 4 条，按群组显示的顺序，可往后翻。
+- [Facebook 活动搜索](https://dataxapi.com/zh/apis/facebook/events/search.md) `GET /v1/facebook/events/search` $0.002 一次。按关键词搜索 Facebook 上的公开活动，每页 5 个，可往后翻：活动名称、开始时间、当地时间的原文、地点、是否线上、“去”和“感兴趣”的人数、封面。已结束的活动也会搜到。
+- [Facebook 活动详情](https://dataxapi.com/zh/apis/facebook/events/get.md) `GET /v1/facebook/events/get` $0.0007 一次。按活动编号或链接取一个 Facebook 公开活动：名称、介绍、开始和结束时间、当地时间的原文、地点（名称、地址、城市、经纬度）、是否线上、是否取消、“去”和“感兴趣”的人数、封面。
+- [Facebook 视频字幕](https://dataxapi.com/zh/apis/facebook/posts/transcript/get.md) `GET /v1/facebook/posts/transcript/get` $0.002 一次。按帖子编号取 Facebook Reel 或视频帖里说的话，全文，连同视频时长。
 
 ## Google 广告
 
@@ -135,6 +138,11 @@
 - [LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get.md) `GET /v1/linkedin/posts/get` $0.002 一次。按帖子编号或链接取一条 LinkedIn 帖子：正文、作者、发布时间、点赞（全部心情）数、评论数、图片。
 - [LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search.md) `GET /v1/linkedin/posts/search` $0.002 一次。按搜索词找公开的 LinkedIn 帖子：正文、作者、发布时间、点赞（全部心情）数、评论数；可限定最近多久之内发布。结果来自网页搜索引擎对 LinkedIn 的收录，不是 LinkedIn 站内搜索，不保证全。
 - [LinkedIn 视频字幕](https://dataxapi.com/zh/apis/linkedin/posts/transcript/get.md) `GET /v1/linkedin/posts/transcript/get` $0.002 一次。按帖子编号或链接取 LinkedIn 帖子里的视频说的话，全文。只有平台自己为视频公开了文字稿的帖子才有，多数视频没有。
+- [LinkedIn 个人主页](https://dataxapi.com/zh/apis/linkedin/users/get.md) `GET /v1/linkedin/users/get` $0.004 一次。按个人主页链接里的账号名取一个人公开的 LinkedIn 主页：姓名、头衔、简介、所在地、关注者数、人脉数、工作经历、教育经历、技能。只有主页上公开的内容，不含邮箱、电话等联系方式。
+- [LinkedIn 个人帖子](https://dataxapi.com/zh/apis/linkedin/users/posts/list.md) `GET /v1/linkedin/users/posts/list` $0.008 一次。按个人主页链接里的账号名取这个人在 LinkedIn 上发的帖子，从新到旧：正文、发布时间、心情数、评论数、转发数、图片。一页最多 50 条，可往后翻。只给本人发的，不给他转发的别人的帖子。
+- [LinkedIn 职位搜索](https://dataxapi.com/zh/apis/linkedin/jobs/search.md) `GET /v1/linkedin/jobs/search` $0.0008 一次。按关键词（可加地点）搜 LinkedIn 上公开的职位：职位名称、招聘公司及其主页和标志、工作地点、职位链接。一页 10 个，可往后翻。不带职位描述、薪资和发布日期。
+- [LinkedIn 公司搜索](https://dataxapi.com/zh/apis/linkedin/companies/search.md) `GET /v1/linkedin/companies/search` $0.008 一次。按关键词搜 LinkedIn 公司主页，一次最多 20 家，不翻页：公司编号、账号名、名称、标志、行业、所在地。账号名可直接传给公司主页和公司帖子接口。
+- [LinkedIn 帖子评论](https://dataxapi.com/zh/apis/linkedin/posts/comments/list.md) `GET /v1/linkedin/posts/comments/list` $0.005 一次。按帖子链接取一条 LinkedIn 帖子下最新的 20 条评论，不翻页：正文、发布时间、点赞数、回复数、是否置顶或编辑过，评论者的名字、账号名、头像和主页上的头衔。
 
 ## Meta 广告库
 
@@ -150,6 +158,7 @@
 - [Threads 帖子搜索](https://dataxapi.com/zh/apis/threads/posts/search.md) `GET /v1/threads/posts/search` $0.002 一次。按搜索词找 Threads 帖子：正文、作者、发布时间、点赞、回复、转发；可限定发布日期。只有一页结果。
 - [Threads 用户资料](https://dataxapi.com/zh/apis/threads/users/get.md) `GET /v1/threads/users/get` $0.002 一次。按账号名取 Threads 用户资料：显示名、简介、粉丝数、是否认证、头像。
 - [Threads 用户帖子](https://dataxapi.com/zh/apis/threads/users/posts/list.md) `GET /v1/threads/users/posts/list` $0.002 一次。按账号名取一个 Threads 用户最近发的帖子：正文、发布时间、点赞、回复、转发、图片。只有最近的一页，不能往前翻。
+- [Threads 账号搜索](https://dataxapi.com/zh/apis/threads/users/search.md) `GET /v1/threads/users/search` $0.002 一次。按名字或账号名搜索 Threads 账号，一次约 10 个，不翻页：账号编号、账号名、显示名、头像、是否认证。
 
 ## Instagram
 
@@ -166,6 +175,10 @@
 - [Instagram 用户快拍](https://dataxapi.com/zh/apis/instagram/users/stories/list.md) `GET /v1/instagram/users/stories/list` $0.004 一次。按账号名取一个 Instagram 账号现在挂着的全部快拍（Stories），一次给全：发布时间、图片、视频地址和时长。快拍 24 小时后消失，没有文案和互动数。
 - [Instagram 帖子点赞用户](https://dataxapi.com/zh/apis/instagram/posts/likers/list.md) `GET /v1/instagram/posts/likers/list` $0.002 一次。按帖子短码或链接取给一条 Instagram 帖子点过赞的账号，一次最多约 2000 个，不翻页：账号名、显示名、头像、是否认证、是否私密。
 - [Instagram 相似账号](https://dataxapi.com/zh/apis/instagram/users/related.md) `GET /v1/instagram/users/related` $0.003 一次。按账号名取 Instagram 推荐的相似账号，一次约 50 个，不翻页：账号名、显示名、头像、是否认证、是否私密。
+- [Instagram 粉丝列表](https://dataxapi.com/zh/apis/instagram/users/followers/list.md) `GET /v1/instagram/users/followers/list` $0.003 一次。按账号名取关注这个 Instagram 账号的一部分账号，一次约 50 个，不翻页，取不到全部粉丝：账号名、显示名、头像、是否认证、是否私密。给哪些粉丝由 Instagram 决定。
+- [Instagram 关注列表](https://dataxapi.com/zh/apis/instagram/users/following/list.md) `GET /v1/instagram/users/following/list` $0.003 一次。按账号名取这个 Instagram 账号关注的账号，一次给出，不翻页（实测关注 91 个的给全了 91 个，另一个给了 196 个）：账号名、显示名、头像、是否认证、是否私密。
+- [Instagram 地点详情](https://dataxapi.com/zh/apis/instagram/locations/get.md) `GET /v1/instagram/locations/get` $0.002 一次。按地点编号或地点页链接取一个 Instagram 地点（地点页，汇集了标记在这里的帖子）：名称、类别、经纬度、标记在这里的帖子数。
+- [Instagram 地点下的帖子](https://dataxapi.com/zh/apis/instagram/locations/posts/list.md) `GET /v1/instagram/locations/posts/list` $0.002 一次。按地点编号或地点页链接取一页标记在这个 Instagram 地点的帖子，可按热门或最新排：文案、发帖人、点赞评论数、发布时间、图片、Reels 视频地址、话题标签、帖子标记的具体地点。最新排一页约 60 条，热门约 25 条，可往后翻。
 - [Instagram 视频和图片下载地址](https://dataxapi.com/zh/apis/instagram/posts/media/get.md) `GET /v1/instagram/posts/media/get` $0.002 一次。给一条 Instagram 帖子或 Reel 的短码或链接，返回它的全部文件地址：视频和它的封面图，多图帖里的每张图片和每段视频（按顺序编号），带宽高和过期时间；过期了再调一次即可。
 
 ## TikTok
@@ -189,6 +202,10 @@
 - [TikTok Shop 店铺商品](https://dataxapi.com/zh/apis/tiktok/shop/sellers/products/list.md) `GET /v1/tiktok/shop/sellers/products/list` $0.002 一次。按店铺编号取一页这家 TikTok Shop 美国站店铺在售的商品：标题、现价和原价、评分、评价数、已售件数。
 - [TikTok 用户粉丝列表](https://dataxapi.com/zh/apis/tiktok/users/followers/list.md) `GET /v1/tiktok/users/followers/list` $0.002 一次。按账号名取一页关注该 TikTok 用户的账号，每页 50 个，从最新关注的开始：账号名、显示名、简介、粉丝数、关注数、作品数、获赞数，以及账号的国家或地区和语言，可看粉丝分布。
 - [TikTok 热门话题标签](https://dataxapi.com/zh/apis/tiktok/trends/list.md) `GET /v1/tiktok/trends/list` $0.002 一次。取 TikTok 某个国家最近 7 天或 30 天的热门话题标签前 20 名：名次、标签名、编号、播放数、发布的视频数。
+- [TikTok 用户关注列表](https://dataxapi.com/zh/apis/tiktok/users/following/list.md) `GET /v1/tiktok/users/following/list` $0.002 一次。按账号名取一页这个 TikTok 用户关注的账号，每页 20 个，可往后翻：账号名、显示名、头像、注册时间、粉丝数、关注数、作品数、获赞数、账号的国家或地区。
+- [TikTok 推荐流视频](https://dataxapi.com/zh/apis/tiktok/videos/trending.md) `GET /v1/tiktok/videos/trending` $0.0015 一次。按国家或地区取一批 TikTok“推荐”（For You）页上推给这个国家用户的视频，约 16 条，不翻页：文案、作者、播放点赞评论分享收藏数、发布时间、时长、话题标签、封面和视频地址。是推荐流的一次抽样，每次不同，不是排行榜。
+- [TikTok 音乐详情](https://dataxapi.com/zh/apis/tiktok/music/get.md) `GET /v1/tiktok/music/get` $0.001 一次。按声音（音乐）编号或音乐页链接取一首 TikTok 声音：名字、作者、时长、专辑、封面，以及 TikTok 计的用它发布的视频数。可以是曲库里的歌，也可以是某条视频的原声。
+- [TikTok 音乐下的视频](https://dataxapi.com/zh/apis/tiktok/music/videos/list.md) `GET /v1/tiktok/music/videos/list` $0.001 一次。按声音（音乐）编号或音乐页链接取一页用这个声音发布的 TikTok 视频，即音乐页上列的视频，一页约 12 条，可往后翻：文案、作者、播放点赞评论分享收藏数、发布时间、时长、话题标签、封面和视频地址。
 - [TikTok 无水印视频下载地址](https://dataxapi.com/zh/apis/tiktok/videos/media/get.md) `GET /v1/tiktok/videos/media/get` $0.002 一次。给一条 TikTok 视频或图文的编号或链接，返回它的全部文件地址：无水印视频的各档清晰度（带宽高、编码、码率、大小和过期时间）、封面、背景音乐，图文另给每张图片。签名里写了过期时间的都给出 expires_at，过期了再调一次即可。
 
 ## 微博
@@ -342,6 +359,13 @@
 
 - [Pinterest 图钉详情](https://dataxapi.com/zh/apis/pinterest/pins/get.md) `GET /v1/pinterest/pins/get` $0.002 一次。按图钉编号或链接取一个 Pinterest 图钉：标题、描述、图片、发布者、发布时间、心情数、评论数、保存数、指向的网页。
 - [Pinterest 图钉搜索](https://dataxapi.com/zh/apis/pinterest/pins/search.md) `GET /v1/pinterest/pins/search` $0.002 一次。按搜索词找 Pinterest 图钉：标题、描述、图片、发布者、发布时间、指向的网页。不带互动数，互动数用图钉详情取。
+
+## Google 地图
+
+- [Google 地图地点搜索](https://dataxapi.com/zh/apis/google_maps/places/search.md) `GET /v1/google_maps/places/search` $0.002 一次。按关键词和城市在 Google 地图上搜地点和商家，一次最多 20 个：名称、类别、地址、经纬度、电话、网站、评分、评价数、营业时间和地点编号。
+- [Google 地图地点详情](https://dataxapi.com/zh/apis/google_maps/places/get.md) `GET /v1/google_maps/places/get` $0.002 一次。按名称（最好带上地址或城市）在 Google 地图上找最匹配的一个地点：名称、类别、地址、经纬度、电话、网站、评分、评价数、营业时间、是否永久停业和地点编号。
+- [Google 地图地点评价](https://dataxapi.com/zh/apis/google_maps/places/reviews/list.md) `GET /v1/google_maps/places/reviews/list` $0.0012 一次。按地点编号取 Google 地图上这个地点的 20 条评价，最新的或最相关的在前：星级、正文、时间、点赞数、评价者和商家回复。
+- [Google 地图周边搜索](https://dataxapi.com/zh/apis/google_maps/places/nearby/search.md) `GET /v1/google_maps/places/nearby/search` $0.002 一次。按关键词在 Google 地图上搜某个经纬度附近的地点和商家，一页约 20 个，可往后翻：名称、类别、地址、经纬度、电话、网站、评分、评价数、一句话介绍和地点编号。
 
 ## 热榜
 

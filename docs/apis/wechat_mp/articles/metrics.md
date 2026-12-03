@@ -9,6 +9,7 @@ Get the current counts of a WeChat Official Account article by its long link: re
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 1 object, one post object
 - Returns the standard post object, the same on every platform
+- [No code: try the WeChat article read count lookup by link →](https://dataxapi.com/tools/wechat-article-reads/)
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=wechat_mp.articles.metrics&params=%7B%22url%22%3A%22https%3A%2F%2Fmp.weixin.qq.com%2Fs%3F__biz%3DMjM5MjAxNDM4MA%3D%3D%26mid%3D2667038683%26idx%3D1%26sn%3D0422127e651acd7f6cf6ef7e1cff04bc%22%7D)
 - In Chinese: [微信公众号文章互动数据 API](https://dataxapi.com/zh/apis/wechat_mp/articles/metrics/)
 
@@ -92,7 +93,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-03 06:20 UTC, under price book 62, in effect since 2026-12-02 14:25 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -356,6 +357,8 @@ WeChat Official Accounts endpoints: [WeChat Official Account articles](https://d
 
 How-to guides and answers: [How to get WeChat Official Account article reads and likes](https://dataxapi.com/guides/wechat-article-reads-and-likes/), [Is there an API for WeChat Official Account articles?](https://dataxapi.com/answers/is-there-an-api-for-wechat-official-account-articles/), [What is __biz in a WeChat article link?](https://dataxapi.com/answers/wechat-official-account-biz/), [What do mid, idx and sn mean in a WeChat article link?](https://dataxapi.com/answers/wechat-article-link-mid-idx-sn/)
 
+Tools built on this endpoint: [WeChat article read count lookup by link: look it up (sign-in)](https://dataxapi.com/tools/wechat-article-reads/)
+
 Related: [All WeChat Official Accounts endpoints](https://dataxapi.com/apis/wechat_mp/), [Social media data](https://dataxapi.com/categories/social/), [The same thing on 3 platforms, side by side](https://dataxapi.com/roles/posts-metrics/), [The post object's fields](https://dataxapi.com/docs/objects/post/)
 
 ## Questions
@@ -374,4 +377,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/wechat_mp/articles/metrics/)
+Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/apis/wechat_mp/articles/metrics/)

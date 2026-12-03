@@ -70,7 +70,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-02 06:41 UTC，按价目版本 59，2026-12-02 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-03 06:20 UTC，按价目版本 62，2026-12-02 14:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -183,10 +183,10 @@ dataxapi call linkedin.companies.get username=nasa
   "data": {
     "item": {
       "id": "10698577",
-      "username": "priya.reads",
-      "name": "Priya R.",
-      "url": "https://www.linkedin.com/company/10698577",
-      "bio": "Gear reviews, no sponsors. New video every Friday.",
+      "username": "lumen-outdoor",
+      "name": "Lumen Outdoor",
+      "url": "https://www.linkedin.com/company/lumen-outdoor/",
+      "bio": "Outdoor gear designed in Portland and built to last.",
       "avatar_url": "https://media.licdn.com/dms/image/v2/fjr15iLi2WlfSp1Q/profile-displayphoto-shrink_100_100/0/"
     }
   },
@@ -336,4 +336,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-02 06:41 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/linkedin/companies/get/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/apis/linkedin/companies/get/)

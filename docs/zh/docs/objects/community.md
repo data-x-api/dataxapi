@@ -67,10 +67,10 @@
 
 ```jsonc
 {
-  "id": "t5_q2zdmb",
-  "name": "Weekendhiking",
-  "url": "https://www.reddit.com/r/hannahwphoto/",
-  "description": "Photos, trails and too much coffee.",
+  "id": "Coffee",
+  "name": "Coffee",
+  "url": "https://www.reddit.com/r/Coffee/",
+  "description": "Brewing, beans and equipment: everything about coffee.",
   "avatar_url": "https://styles.redditmedia.com/t5_q9lkec/styles/profileIcon_4x7pgnjzbu4u4.png",
   "nsfw": false,
   "created_at": "2008-05-10T16:54:23.304Z",
@@ -91,4 +91,4 @@
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/community/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/docs/objects/community/)

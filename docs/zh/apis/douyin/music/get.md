@@ -68,7 +68,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-02 06:41 UTC，按价目版本 59，2026-12-02 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-03 06:20 UTC，按价目版本 62，2026-12-02 14:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -181,8 +181,8 @@ dataxapi call douyin.music.get id=7694940164468722473
   "data": {
     "item": {
       "id": "7174719555330904443",
-      "title": "关于周末露营，我踩过的五个坑",
-      "author": "周末的周末露营日常，随手记录一下",
+      "title": "山顶的云",
+      "author": "阿木",
       "duration": 17,
       "audio_url": null,
       "cover_url": "https://p3-pc-sign.douyinpic.com/tos-cn-i-0813/87bc782c22ca5d447e12~tplv-dy-resize.jpeg",
@@ -344,4 +344,4 @@ is_commercial 是抖音有没有把这首音乐标为商用音乐（在抖音商
 
 ---
 
-最后核对于 2026-12-02 06:41 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/douyin/music/get/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/apis/douyin/music/get/)

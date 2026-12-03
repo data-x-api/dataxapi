@@ -1,8 +1,8 @@
 # DataXAPI: every endpoint
 
-> 276 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 297 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 81e768470ceac4fe, price book 59.
+Generated from catalog revision 19eb75f301ff1b75, price book 62.
 
 ## Douyin
 
@@ -119,6 +119,9 @@ Generated from catalog revision 81e768470ceac4fe, price book 59.
 - [Facebook post detail](https://dataxapi.com/apis/facebook/posts/get.md) `GET /v1/facebook/posts/get` $0.002 per call. Get one Facebook post or reel by its link: text, author, time, reaction count, comment count, shares, views, images.
 - [Facebook page reels](https://dataxapi.com/apis/facebook/pages/reels/list.md) `GET /v1/facebook/pages/reels/list` $0.002 per call. Get a page of the reels a Facebook page published, by handle or link: caption, time, play count, length, still and video address. Ten a page, with older pages behind a cursor.
 - [Facebook group posts](https://dataxapi.com/apis/facebook/groups/posts/list.md) `GET /v1/facebook/groups/posts/list` $0.002 per call. Get a page of the posts of a public Facebook group, by its number, the name in its link or its link: text, poster, time, reaction count, comment count, picture. Three or four a page, in the order the group shows them, with more pages behind a cursor.
+- [Facebook event search](https://dataxapi.com/apis/facebook/events/search.md) `GET /v1/facebook/events/search` $0.002 per call. Search public Facebook events by keyword, five a page with more pages behind a cursor: name, start, the time as the page words it in local time, place, whether online, going and interested counts, cover. Events already over are found too.
+- [Facebook event detail](https://dataxapi.com/apis/facebook/events/get.md) `GET /v1/facebook/events/get` $0.0007 per call. Get a public Facebook event by its ID or link: name, description, start and end, the time as the page words it in local time, place (name, address, city, latitude and longitude), whether online, whether canceled, going and interested counts, cover.
+- [Facebook video transcript](https://dataxapi.com/apis/facebook/posts/transcript/get.md) `GET /v1/facebook/posts/transcript/get` $0.002 per call. Get what is said in a Facebook reel or video post by the post's ID, as one text, with the video's length.
 
 ## Google Ads
 
@@ -135,6 +138,11 @@ Generated from catalog revision 81e768470ceac4fe, price book 59.
 - [LinkedIn post detail](https://dataxapi.com/apis/linkedin/posts/get.md) `GET /v1/linkedin/posts/get` $0.002 per call. Get one LinkedIn post by its activity ID or link: text, author, time, reaction count, comment count, images.
 - [LinkedIn post search](https://dataxapi.com/apis/linkedin/posts/search.md) `GET /v1/linkedin/posts/search` $0.002 per call. Find public LinkedIn posts by search terms: text, author, time, reaction count, comment count; can be limited to a recent period. Results come from a web search engine's index of LinkedIn, not LinkedIn's own search, and are not complete.
 - [LinkedIn video transcript](https://dataxapi.com/apis/linkedin/posts/transcript/get.md) `GET /v1/linkedin/posts/transcript/get` $0.002 per call. Get what is said in the video of a LinkedIn post by its activity ID or link, as one text. Only where LinkedIn itself publishes a transcript with the video; most videos have none.
+- [LinkedIn profile](https://dataxapi.com/apis/linkedin/users/get.md) `GET /v1/linkedin/users/get` $0.004 per call. Get a person's public LinkedIn profile by the handle in its link: name, headline, about, location, followers, connections, work history, education and skills. Only what the profile shows publicly; no email, phone or other contact details.
+- [LinkedIn profile posts](https://dataxapi.com/apis/linkedin/users/posts/list.md) `GET /v1/linkedin/users/posts/list` $0.008 per call. Get the posts a person published on LinkedIn, newest first, by the handle in their profile's link: text, time, reactions, comments, reposts and pictures. Up to 50 a page, with more pages behind a cursor. Their own posts only, not others' posts they reposted.
+- [LinkedIn job search](https://dataxapi.com/apis/linkedin/jobs/search.md) `GET /v1/linkedin/jobs/search` $0.0008 per call. Search LinkedIn's public job listings by keyword, optionally in a place: title, the company hiring with its page and logo, where the work is, and the listing's link. Ten a page, with more pages behind a cursor. No description, pay or date posted.
+- [LinkedIn company search](https://dataxapi.com/apis/linkedin/companies/search.md) `GET /v1/linkedin/companies/search` $0.008 per call. Search LinkedIn company pages by keyword, up to 20 in one answer and no further pages: ID, handle, name, logo, industry and place. The handle goes unchanged to the company page and company posts endpoints.
+- [LinkedIn post comments](https://dataxapi.com/apis/linkedin/posts/comments/list.md) `GET /v1/linkedin/posts/comments/list` $0.005 per call. Get the newest 20 comments on a LinkedIn post, by the post's link, no further pages: text, time, likes, replies, whether pinned or edited, and the commenter's name, handle, picture and profile headline.
 
 ## Meta Ad Library
 
@@ -150,6 +158,7 @@ Generated from catalog revision 81e768470ceac4fe, price book 59.
 - [Threads post search](https://dataxapi.com/apis/threads/posts/search.md) `GET /v1/threads/posts/search` $0.002 per call. Find Threads posts by search terms: text, author, time, likes, replies, reposts; can be limited by publication date. One page of results.
 - [Threads user profile](https://dataxapi.com/apis/threads/users/get.md) `GET /v1/threads/users/get` $0.002 per call. Get a Threads user's profile by handle: name, bio, follower count, verification, avatar.
 - [Threads user posts](https://dataxapi.com/apis/threads/users/posts/list.md) `GET /v1/threads/users/posts/list` $0.002 per call. Get a Threads user's latest posts by handle: text, time, likes, replies, reposts, images. The most recent page only; there is no older page.
+- [Threads user search](https://dataxapi.com/apis/threads/users/search.md) `GET /v1/threads/users/search` $0.002 per call. Search Threads accounts by name or handle, about 10 in one answer and no further pages: account ID, handle, name, avatar, verification.
 
 ## Instagram
 
@@ -166,6 +175,10 @@ Generated from catalog revision 81e768470ceac4fe, price book 59.
 - [Instagram user stories](https://dataxapi.com/apis/instagram/users/stories/list.md) `GET /v1/instagram/users/stories/list` $0.004 per call. Get every story an Instagram account has up now, by handle, in one answer: time posted, picture, video address and length. Stories go after 24 hours and carry no caption or counts.
 - [Instagram post likers](https://dataxapi.com/apis/instagram/posts/likers/list.md) `GET /v1/instagram/posts/likers/list` $0.002 per call. Get the accounts that liked an Instagram post, by shortcode or link, up to about 2,000 in one answer and no further pages: handle, name, avatar, verification, whether it is private.
 - [Instagram similar accounts](https://dataxapi.com/apis/instagram/users/related.md) `GET /v1/instagram/users/related` $0.003 per call. Get the accounts Instagram suggests as similar to one account, by handle, about 50 in one answer and no further pages: handle, name, avatar, verification, whether it is private.
+- [Instagram followers](https://dataxapi.com/apis/instagram/users/followers/list.md) `GET /v1/instagram/users/followers/list` $0.003 per call. Get some of the accounts that follow an Instagram account, by handle, about 50 in one answer and no further pages, never the whole list: handle, name, avatar, verification, whether it is private. Which followers come is Instagram's choice.
+- [Instagram following](https://dataxapi.com/apis/instagram/users/following/list.md) `GET /v1/instagram/users/following/list` $0.003 per call. Get the accounts an Instagram account follows, by handle, as many as one answer holds and no further pages (recorded: all 91 of an account following 91, and 196 for another): handle, name, avatar, verification, whether it is private.
+- [Instagram location](https://dataxapi.com/apis/instagram/locations/get.md) `GET /v1/instagram/locations/get` $0.002 per call. Get an Instagram location, the page that gathers the posts tagged at a place, by its ID or the page's link: name, kind of place, latitude and longitude, number of posts tagged there.
+- [Instagram location posts](https://dataxapi.com/apis/instagram/locations/posts/list.md) `GET /v1/instagram/locations/posts/list` $0.002 per call. Get a page of the posts tagged at an Instagram location, by its ID or the page's link, top or newest first: caption, poster, likes and comments, time posted, picture, a reel's video address, hashtags, and the place each post is tagged at. About 60 a page newest first and about 25 top, with more pages behind a cursor.
 - [Instagram video and photo downloader](https://dataxapi.com/apis/instagram/posts/media/get.md) `GET /v1/instagram/posts/media/get` $0.002 per call. Give an Instagram post or reel by shortcode or link and get the address of every file it has: the video and its still, or each picture and video of a carousel, numbered in order, with width, height and when each address expires; once they have, another call gives new ones.
 
 ## TikTok
@@ -189,6 +202,10 @@ Generated from catalog revision 81e768470ceac4fe, price book 59.
 - [TikTok Shop seller products](https://dataxapi.com/apis/tiktok/shop/sellers/products/list.md) `GET /v1/tiktok/shop/sellers/products/list` $0.002 per call. Get a page of the products a TikTok Shop seller in the United States has on sale by the seller's ID: title, current and original price, rating, reviews, units sold.
 - [TikTok user followers](https://dataxapi.com/apis/tiktok/users/followers/list.md) `GET /v1/tiktok/users/followers/list` $0.002 per call. Get a page of the accounts following a TikTok user, by handle, 50 a page, newest followers first: handle, name, bio, follower, following and video counts, likes received, and each account's country or region and language, for where the followers are.
 - [TikTok trending hashtags](https://dataxapi.com/apis/tiktok/trends/list.md) `GET /v1/tiktok/trends/list` $0.002 per call. Get the top 20 trending hashtags on TikTok in one country over the last 7 or 30 days: rank, name, ID, views and the number of videos posted with each.
+- [TikTok user following](https://dataxapi.com/apis/tiktok/users/following/list.md) `GET /v1/tiktok/users/following/list` $0.002 per call. Get a page of the accounts a TikTok user follows, by handle, 20 a page with more pages behind a cursor: handle, name, avatar, when the account was made, follower, following and video counts, likes received, and the account's country or region.
+- [TikTok For You feed sample](https://dataxapi.com/apis/tiktok/videos/trending.md) `GET /v1/tiktok/videos/trending` $0.0015 per call. Get a batch of the videos TikTok's For You feed serves a viewer in one country, about 16, no further pages: caption, author, views, likes, comments, shares and saves, time posted, length, hashtags, cover and video address. It is a sample of the feed, different each time, not a ranked chart.
+- [TikTok sound detail](https://dataxapi.com/apis/tiktok/music/get.md) `GET /v1/tiktok/music/get` $0.001 per call. Get one TikTok sound (music) by its ID or the link to its music page: name, author, length, album, cover, and the number of videos posted with it as TikTok counts them. A song of the library or a video's original sound.
+- [TikTok sound videos](https://dataxapi.com/apis/tiktok/music/videos/list.md) `GET /v1/tiktok/music/videos/list` $0.001 per call. Get a page of the TikTok videos posted with a sound, as its music page lists them, by the sound's ID or the link to its music page, about 12 a page with more pages behind a cursor: caption, author, views, likes, comments, shares and saves, time posted, length, hashtags, cover and video address.
 - [TikTok video downloader, no watermark](https://dataxapi.com/apis/tiktok/videos/media/get.md) `GET /v1/tiktok/videos/media/get` $0.002 per call. Give a TikTok video or photo post by ID or link and get the address of every file it has: the video without watermark in each quality (with width, height, codec, bit rate, size and when it expires), the cover, the background music, and each picture of a photo post. Where a signature says when an address expires, expires_at says so; another call gives new ones.
 
 ## Weibo
@@ -342,6 +359,13 @@ Generated from catalog revision 81e768470ceac4fe, price book 59.
 
 - [Pinterest pin detail](https://dataxapi.com/apis/pinterest/pins/get.md) `GET /v1/pinterest/pins/get` $0.002 per call. Get one Pinterest pin by ID or link: title, description, picture, who pinned it and when, reaction, comment and save counts, the page it points to.
 - [Pinterest pin search](https://dataxapi.com/apis/pinterest/pins/search.md) `GET /v1/pinterest/pins/search` $0.002 per call. Find Pinterest pins by search terms: title, description, picture, who pinned it and when, the page it points to. No counts, which the pin capability gives.
+
+## Google Maps
+
+- [Google Maps place search](https://dataxapi.com/apis/google_maps/places/search.md) `GET /v1/google_maps/places/search` $0.002 per call. Search Google Maps for places and businesses by words in a city or area, up to 20 at once: name, category, address, coordinates, phone, website, rating, review count, opening hours and place ID.
+- [Google Maps place details](https://dataxapi.com/apis/google_maps/places/get.md) `GET /v1/google_maps/places/get` $0.002 per call. Find the one place on Google Maps that best matches a name, best given with its address or city: name, category, address, coordinates, phone, website, rating, review count, opening hours, whether it is closed for good, and place ID.
+- [Google Maps place reviews](https://dataxapi.com/apis/google_maps/places/reviews/list.md) `GET /v1/google_maps/places/reviews/list` $0.0012 per call. Get 20 reviews of one place on Google Maps by its place ID, newest or most relevant first: stars, text, time, likes, reviewer and the owner's reply.
+- [Google Maps nearby search](https://dataxapi.com/apis/google_maps/places/nearby/search.md) `GET /v1/google_maps/places/nearby/search` $0.002 per call. Search Google Maps for places and businesses by words around a latitude and longitude, about 20 a page, with more pages behind a cursor: name, category, address, coordinates, phone, website, rating, review count, one-line description and place ID.
 
 ## Trend boards
 

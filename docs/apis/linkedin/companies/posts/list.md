@@ -92,7 +92,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-02 06:41 UTC, under price book 59, in effect since 2026-12-02 06:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-03 06:20 UTC, under price book 62, in effect since 2026-12-02 14:25 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -207,7 +207,7 @@ Size as sent: 8.5 KB in the standard view (7.1 KB compact, 8.5 KB full).
       {
         "id": "7363580771976430319",
         "url": "https://www.linkedin.com/feed/update/urn:li:activity:7363580771976430319",
-        "text": "Weekend hiking from last night, no filter. Settings in the comments.",
+        "text": "A look back at this year's highlights, in one short video.",
         "published_at": "2026-10-12T13:00:49.226Z"
       },
       // … 9 more
@@ -423,4 +423,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-02 06:41 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/apis/linkedin/companies/posts/list/)
+Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/apis/linkedin/companies/posts/list/)

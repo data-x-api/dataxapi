@@ -76,7 +76,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-02 06:41 UTC，按价目版本 59，2026-12-02 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-03 06:20 UTC，按价目版本 62，2026-12-02 14:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -189,7 +189,7 @@ dataxapi call xiaohongshu.shop.products.search 'query=防晒霜'
     "items": [
       {
         "id": "607f46a700000000d2ac43b7",
-        "title": "防晒霜装备清单，新手照着买就行",
+        "title": "防晒霜 清爽不油腻",
         "price": "17.9",
         "original_price": null,
         "currency": "CNY",
@@ -197,7 +197,7 @@ dataxapi call xiaohongshu.shop.products.search 'query=防晒霜'
           "https://sns-webpic-qc.xhscdn.com/20261015/d34e2e29ca04742dcce6!nd_dft_wlteh_webp_3"
         ],
         "metrics": { "sold": 4027 },
-        "shop": { "id": "61f3eff20000000059f57a3b", "name": "木与光家居店" }
+        "shop": { "id": "61f3eff20000000059f57a3b", "name": "小满生活馆" }
       },
       // … 另有 18 条
     ]
@@ -375,4 +375,4 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ---
 
-最后核对于 2026-12-02 06:41 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/search/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/search/)

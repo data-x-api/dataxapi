@@ -35,8 +35,8 @@ Music（音乐）对象有 9 个字段，由抖音的 1 个接口返回。每次
 ```jsonc
 {
   "id": "7174719555330904443",
-  "title": "关于周末露营，我踩过的五个坑",
-  "author": "周末的周末露营日常，随手记录一下",
+  "title": "山顶的云",
+  "author": "阿木",
   "duration": 17,
   "audio_url": null,
   "cover_url": "https://p3-pc-sign.douyinpic.com/tos-cn-i-0813/87bc782c22ca5d447e12~tplv-dy-resize.jpeg",
@@ -58,4 +58,4 @@ Music（音乐）对象有 9 个字段，由抖音的 1 个接口返回。每次
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/music/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/docs/objects/music/)

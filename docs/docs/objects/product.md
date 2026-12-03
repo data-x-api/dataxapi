@@ -76,8 +76,8 @@ One item from `tiktok.shop.products.get`, as recorded 2026-10-12 21:46 UTC. Name
 {
   "id": "1716954397711561377",
   "url": "https://shop.tiktok.com/view/product/1716954397711561377",
-  "title": "I tried weekend hiking for 30 days. Here is what happened",
-  "description": "My honest take on weekend hiking, a month in.",
+  "title": "Merino wool hiking socks, 3 pairs",
+  "description": "Cushioned sole, reinforced heel. Machine washable.",
   "currency": "USD",
   "images": [
     "https://p16-sign-va.tiktokcdn.com/tos-maliva-p-0068/c864758cf8a90105a3d1~c5_720x720.jpeg",
@@ -104,4 +104,4 @@ One item from `tiktok.shop.products.get`, as recorded 2026-10-12 21:46 UTC. Name
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/product/)
+Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/docs/objects/product/)

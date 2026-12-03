@@ -67,10 +67,10 @@ One item from `reddit.subreddits.get`, as recorded 2026-10-12 22:02 UTC. Names, 
 
 ```jsonc
 {
-  "id": "t5_q2zdmb",
-  "name": "Weekendhiking",
-  "url": "https://www.reddit.com/r/hannahwphoto/",
-  "description": "Photos, trails and too much coffee.",
+  "id": "Coffee",
+  "name": "Coffee",
+  "url": "https://www.reddit.com/r/Coffee/",
+  "description": "Brewing, beans and equipment: everything about coffee.",
   "avatar_url": "https://styles.redditmedia.com/t5_q9lkec/styles/profileIcon_4x7pgnjzbu4u4.png",
   "nsfw": false,
   "created_at": "2008-05-10T16:54:23.304Z",
@@ -91,4 +91,4 @@ One item from `reddit.subreddits.get`, as recorded 2026-10-12 22:02 UTC. Names, 
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/community/)
+Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/docs/objects/community/)

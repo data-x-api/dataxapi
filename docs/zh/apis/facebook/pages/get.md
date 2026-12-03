@@ -78,7 +78,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-02 06:41 UTC，按价目版本 59，2026-12-02 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-03 06:20 UTC，按价目版本 62，2026-12-02 14:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -191,10 +191,10 @@ dataxapi call facebook.pages.get id=100044561550831
   "data": {
     "item": {
       "id": "100056712144135",
-      "username": "hannah.w.photo",
-      "name": "Hannah Weiss",
-      "url": "https://www.facebook.com/profile.php?id=100056712144135",
-      "bio": "Photos, trails and too much coffee.",
+      "username": "northside-coffee",
+      "name": "Northside Coffee Roasters",
+      "url": "https://www.facebook.com/northside-coffee",
+      "bio": "Specialty coffee, roasted in small batches since 2014.",
       "avatar_url": "https://scontent.xx.fbcdn.net/v/t39.30808-1/400185596_164569509601315_n.jpg",
       "created_at": "2009-03-04T00:00:00.000Z",
       "metrics": { "followers": 28000000 },
@@ -351,4 +351,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-02 06:41 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/facebook/pages/get/)
+最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/apis/facebook/pages/get/)

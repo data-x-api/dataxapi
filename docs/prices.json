@@ -1,9 +1,9 @@
 {
- "revision": "81e768470ceac4fe",
- "generated_from": "catalog revision 81e768470ceac4fe, price book 59",
+ "revision": "19eb75f301ff1b75",
+ "generated_from": "catalog revision 19eb75f301ff1b75, price book 62",
  "prices": {
-  "version": "59",
-  "effective_at": "2026-12-02T06:20:09.439Z",
+  "version": "62",
+  "effective_at": "2026-12-02T14:25:29.095Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -2379,6 +2379,195 @@
    "max_charge": "0.002",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/tiktok/trends/list/"
+  },
+  {
+   "id": "linkedin.users.get",
+   "path": "/v1/linkedin/users/get",
+   "unit": "call",
+   "price": "0.004",
+   "max_charge": "0.004",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/linkedin/users/get/"
+  },
+  {
+   "id": "linkedin.users.posts.list",
+   "path": "/v1/linkedin/users/posts/list",
+   "unit": "call",
+   "price": "0.008",
+   "max_charge": "0.008",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/linkedin/users/posts/list/"
+  },
+  {
+   "id": "linkedin.jobs.search",
+   "path": "/v1/linkedin/jobs/search",
+   "unit": "call",
+   "price": "0.0008",
+   "max_charge": "0.0008",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/linkedin/jobs/search/"
+  },
+  {
+   "id": "linkedin.companies.search",
+   "path": "/v1/linkedin/companies/search",
+   "unit": "call",
+   "price": "0.008",
+   "max_charge": "0.008",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/linkedin/companies/search/"
+  },
+  {
+   "id": "google_maps.places.search",
+   "path": "/v1/google_maps/places/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/google_maps/places/search/"
+  },
+  {
+   "id": "google_maps.places.get",
+   "path": "/v1/google_maps/places/get",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google_maps/places/get/"
+  },
+  {
+   "id": "google_maps.places.reviews.list",
+   "path": "/v1/google_maps/places/reviews/list",
+   "unit": "call",
+   "price": "0.0012",
+   "max_charge": "0.0012",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google_maps/places/reviews/list/"
+  },
+  {
+   "id": "google_maps.places.nearby.search",
+   "path": "/v1/google_maps/places/nearby/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/google_maps/places/nearby/search/"
+  },
+  {
+   "id": "instagram.users.followers.list",
+   "path": "/v1/instagram/users/followers/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0.003",
+   "docs": "https://dataxapi.com/apis/instagram/users/followers/list/"
+  },
+  {
+   "id": "instagram.users.following.list",
+   "path": "/v1/instagram/users/following/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0.003",
+   "docs": "https://dataxapi.com/apis/instagram/users/following/list/"
+  },
+  {
+   "id": "instagram.locations.get",
+   "path": "/v1/instagram/locations/get",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/instagram/locations/get/"
+  },
+  {
+   "id": "instagram.locations.posts.list",
+   "path": "/v1/instagram/locations/posts/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/instagram/locations/posts/list/"
+  },
+  {
+   "id": "tiktok.users.following.list",
+   "path": "/v1/tiktok/users/following/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/tiktok/users/following/list/"
+  },
+  {
+   "id": "tiktok.videos.trending",
+   "path": "/v1/tiktok/videos/trending",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/tiktok/videos/trending/"
+  },
+  {
+   "id": "threads.users.search",
+   "path": "/v1/threads/users/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/threads/users/search/"
+  },
+  {
+   "id": "linkedin.posts.comments.list",
+   "path": "/v1/linkedin/posts/comments/list",
+   "unit": "call",
+   "price": "0.005",
+   "max_charge": "0.005",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/linkedin/posts/comments/list/"
+  },
+  {
+   "id": "facebook.events.search",
+   "path": "/v1/facebook/events/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/facebook/events/search/"
+  },
+  {
+   "id": "facebook.events.get",
+   "path": "/v1/facebook/events/get",
+   "unit": "call",
+   "price": "0.0007",
+   "max_charge": "0.0007",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/facebook/events/get/"
+  },
+  {
+   "id": "tiktok.music.get",
+   "path": "/v1/tiktok/music/get",
+   "unit": "call",
+   "price": "0.001",
+   "max_charge": "0.001",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/tiktok/music/get/"
+  },
+  {
+   "id": "tiktok.music.videos.list",
+   "path": "/v1/tiktok/music/videos/list",
+   "unit": "call",
+   "price": "0.001",
+   "max_charge": "0.001",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/tiktok/music/videos/list/"
+  },
+  {
+   "id": "facebook.posts.transcript.get",
+   "path": "/v1/facebook/posts/transcript/get",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/facebook/posts/transcript/get/"
   },
   {
    "id": "xiaohongshu.keywords.related",
