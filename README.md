@@ -61,6 +61,58 @@ Or add the MCP server: `https://api.dataxapi.com/mcp` (streamable HTTP), header 
 ChatGPT and Claude connect by OAuth with the address alone. Five tools: `find` and `describe` (free, no key), `call`
 (charged), `read_more` and `account` (free). Guides for each client: [dataxapi.com/mcp](https://dataxapi.com/mcp/?ref=gh-dataxapi).
 
+## Download a video, or get what is said in it (下载无水印视频、视频转文字)
+
+The command line does both from a post's link, or the whole share text the app copies. Node 20 or later; the key is
+read from `DATAXAPI_API_KEY`, or `npx dataxapi login` saves one.
+
+```bash
+npx dataxapi download "https://www.douyin.com/video/7694940173372575014" --out ./files
+npx dataxapi download "<share text copied from the app>" --audio      # only the audio
+npx dataxapi transcript "https://www.douyin.com/video/7694940173372575014" --srt subs.srt --txt words.txt
+npx dataxapi transcript "<a long video's link>" --wait 0              # prints the job, to fetch its text later
+```
+
+What these printed on 2026-12-04:
+
+```text
+$ npx dataxapi download "https://www.douyin.com/video/7694940173372575014" --out ./files
+Saved 2 files to ./files (douyin.videos.media.get):
+  7694940173372575014.mp4         637.0 KB
+  7694940173372575014.cover.webp  23.1 KB
+Charged $0.002 in all (1 call)
+
+$ npx dataxapi transcript "https://www.douyin.com/video/7694940173372575014" --srt subs.srt
+Written to ./subs.srt
+Charged $0.0058 in all (1 call)
+
+$ head -3 subs.srt
+1
+00:00:00,120 --> 00:00:01,880
+将与你相逢。
+```
+
+| Command | Platforms |
+|---|---|
+| `download`: the video without watermark, its cover and pictures; `--all` every quality, the audio, subtitles and live photos | Douyin, Xiaohongshu (video and image notes), Bilibili, Kuaishou, Weibo, WeChat Channels, TikTok, Instagram |
+| `transcript`: the words with each sentence timed; `--srt`, `--txt` write files; `--speakers` tells speakers apart | Douyin, Xiaohongshu, Bilibili, Kuaishou, Weibo, WeChat Channels, TikTok, YouTube, Instagram, X, LinkedIn, Reddit, Meta ads |
+
+- Files go from the platform's own addresses straight to your disk, written as they arrive. An address that has
+  expired is asked for again once.
+- A video of up to 5 minutes comes back as text at once. One up to 2 hours is answered with a job and recognised
+  meanwhile: `transcript` waits for it (`--wait`, 1800 seconds unless said), or `--wait 0` prints the command that
+  fetches it later, within 24 hours.
+- A transcript is charged a call plus each minute of speech recognised, a part minute counted as one; asking with the
+  job is free until the text is there. A video in which nobody speaks, a post that is gone and a failed call cost
+  nothing. Every price: [dataxapi.com/pricing](https://dataxapi.com/pricing/?ref=gh-dataxapi).
+- The same from code: `dx.douyin.videos.media.get({ url })` and `dx.douyin.videos.transcript.get({ url })`; each
+  platform's are `<platform>.….media.get` and `….transcript.get` in [docs/apis.md](docs/apis.md).
+
+中文：命令行一条命令下载无水印视频、封面和图片（`download`），或把视频里说的话转成文字和 SRT 字幕（`transcript`），给作品链接或
+App 复制的整段分享文案都行。抖音、小红书、B站、快手、微博、视频号都支持，TikTok、YouTube、Instagram 等也有。5 分钟以内的视频当场出文字；
+2 小时以内的长视频先提交，命令会等它识别完（`--wait 0` 只打印凭证，24 小时内再取）。转文字按次收费、识别的语音另按分钟收，不足一分钟按一分钟；
+没人说话、作品已删除、调用失败都不收费。文件从平台地址直接下载到你的电脑，不经过我们。
+
 ## Platforms and example endpoints
 
 | Platform | Example endpoints |
