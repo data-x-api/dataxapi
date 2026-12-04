@@ -71,7 +71,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0030 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-03 06:20 UTC, under price book 62, in effect since 2026-12-02 14:25 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-04 06:19 UTC, under price book 63, in effect since 2026-12-04 03:35 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -364,4 +364,4 @@ An account that does not exist cannot be told from an account Instagram suggests
 
 ---
 
-Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/apis/instagram/users/related/)
+Last checked 2026-12-04 06:19 UTC. Catalog revision 0b76ca019545cd02. [HTML version](https://dataxapi.com/apis/instagram/users/related/)
