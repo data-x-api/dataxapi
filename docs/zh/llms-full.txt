@@ -1,8 +1,8 @@
 # DataXAPI：全部接口
 
-> 297 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
+> 304 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision 0b76ca019545cd02, price book 63。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision f70618362eb41fe9, price book 66。英文版：https://dataxapi.com/llms-full.txt
 
 ## 抖音
 
@@ -127,6 +127,7 @@
 
 - [Google 广告详情](https://dataxapi.com/zh/apis/google/ads/get.md) `GET /v1/google/ads/get` $0.002 一次。按编号或链接取 Google 广告透明度中心里的一条广告：形态、标题、描述、落地页、图片和视频素材、首次和最近一次展示的时间、展示过的国家或地区、总展示量区间（平台公布时）。
 - [Google 广告主的广告](https://dataxapi.com/zh/apis/google/advertisers/ads/list.md) `GET /v1/google/advertisers/ads/list` $0.002 一次。按广告主编号取它在 Google 广告透明度中心里的广告：形态（文字、图片、视频）、首次和最近一次展示的时间、广告截图；可限定国家、只看一种形态。一页 40 条；文案和落地页用“Google 广告详情”取。
+- [Google 官网域名广告查询](https://dataxapi.com/zh/apis/google/domains/ads/list.md) `GET /v1/google/domains/ads/list` $0.002 一次。输入网站域名，查 Google 广告透明度中心里把人带到这个网站的广告。每条写明是谁投的，包括为该网站导流的其他广告主。可限定国家，一页最多 40 条。
 - [Google 广告主搜索](https://dataxapi.com/zh/apis/google/advertisers/search.md) `GET /v1/google/advertisers/search` $0.002 一次。按名称在 Google 广告透明度中心找广告主：编号、名称、登记的国家或地区、平台估计的广告数。拿到的编号用来取这个广告主的广告。
 
 ## LinkedIn
@@ -148,8 +149,10 @@
 
 - [Meta 广告详情](https://dataxapi.com/zh/apis/meta/ads/get.md) `GET /v1/meta/ads/get` $0.002 一次。按广告库编号或链接取 Meta 广告库里的一条广告：广告主、文案、标题、图片和视频素材、落地页、投放起止时间、投放到哪些平台、是否还在投。
 - [Meta 广告库搜索](https://dataxapi.com/zh/apis/meta/ads/search.md) `GET /v1/meta/ads/search` $0.002 一次。按关键词搜 Meta 广告库（Facebook、Instagram 等）里正在投放的广告：广告主、文案、标题、图片和视频素材、落地页、投放起止时间；可限定国家、只看图片或视频、按展示量或最新排序。一页 30 条。
+- [Meta 广告库历史搜索](https://dataxapi.com/zh/apis/meta/ads/history/search.md) `GET /v1/meta/ads/history/search` $0.002 一次。按关键词搜 Meta 广告库里的在投和已停投广告。可只查停投、限定展示日期、国家和素材类型，也可匹配精确短语。一页最多 30 条。
 - [Meta 广告视频字幕](https://dataxapi.com/zh/apis/meta/ads/transcript/get.md) `GET /v1/meta/ads/transcript/get` $0.002 一次。按广告库编号或链接取 Meta 广告库里一条视频广告说的话，全文。
 - [Meta 广告主的广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/list.md) `GET /v1/meta/advertisers/ads/list` $0.002 一次。按广告主（Facebook 主页）的编号取它在 Meta 广告库里正在投放的广告：文案、标题、图片和视频素材、落地页、投放起止时间；可限定国家、只看图片或视频、按展示量或最新排序。一页 30 条。
+- [Meta 广告主历史广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/history/list.md) `GET /v1/meta/advertisers/ads/history/list` $0.002 一次。按广告主编号查 Meta 广告库里的在投和已停投广告。可只查停投、限定展示日期、国家和素材类型。一页最多 30 条。
 - [Meta 广告主搜索](https://dataxapi.com/zh/apis/meta/advertisers/search.md) `GET /v1/meta/advertisers/search` $0.002 一次。按名称在 Meta 广告库里找广告主（Facebook 主页）：编号、名称、头像、类别、主页点赞数、关联的 Instagram 账号。拿到的编号用来取这个广告主的广告。
 
 ## Threads
@@ -184,9 +187,13 @@
 ## TikTok
 
 - [TikTok 广告库搜索](https://dataxapi.com/zh/apis/tiktok/ads/search.md) `GET /v1/tiktok/ads/search` $0.002 一次。按关键词或广告主名字搜 TikTok 公开广告库（欧洲地区投放的广告）：广告主、标题、视频和图片素材、首次和最近一次展示的时间、触达人数档位；最新的在前，一页 12 条。这是广告透明度记录，和创意中心的热门广告是两份数据。
+- [TikTok 广告库按国家搜索](https://dataxapi.com/zh/apis/tiktok/ads/region/search.md) `GET /v1/tiktok/ads/region/search` $0.002 一次。按关键词或广告主名称搜索指定国家的 TikTok 广告库。覆盖欧盟和欧洲经济区各国、英国、巴西和土耳其，返回广告标题、广告主、展示日期和触达人数档位。
 - [TikTok 广告库广告详情](https://dataxapi.com/zh/apis/tiktok/ads/get.md) `GET /v1/tiktok/ads/get` $0.002 一次。按编号或链接取 TikTok 公开广告库里的一条广告：广告主、标题、视频和图片素材、落地页、首次和最近一次展示的时间、投放的国家、投放目标。
 - [TikTok 评论回复](https://dataxapi.com/zh/apis/tiktok/comments/replies/list.md) `GET /v1/tiktok/comments/replies/list` $0.002 一次。按评论编号和它所在的视频编号取一页回复，每页 20 条：正文、回复者、点赞数、发布时间、回复的是哪一条。
 - [TikTok 创意中心热门广告详情](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/get.md) `GET /v1/tiktok/creative_center/ads/get` $0.002 一次。按编号取 TikTok 创意中心的一条热门广告（Top Ads）：广告视频、文案、品牌名、落地页、点赞数、评论数、分享数、时长、投放目标、行业代号、投放的国家。
+- [TikTok 创意中心热门广告逐秒表现](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/metrics.md) `GET /v1/tiktok/creative_center/ads/metrics` $0.002 一次。按编号取 TikTok 创意中心一条热门广告的逐秒表现（素材页上的“互动时间分析”）：视频每一秒的点击率、转化率、点击数、转化数或观众留存（五选一），创意中心标出的高光秒数，以及这条素材在同行业里的百分位。
+- [TikTok 创意中心热门广告素材详情](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/get.md) `GET /v1/tiktok/creative_center/ads/top/get` $0.002 一次。按素材编号查 TikTok 创意中心热门广告详情，包括实际投放国家、落地页、预算档、点击率排名、投放目标和互动数。返回创意中心提供的关键词、创意模式标签和配音标记。
+- [TikTok 创意中心按国家查热门广告](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/list.md) `GET /v1/tiktok/creative_center/ads/top/list` $0.002 一次。查指定国家或地区的 TikTok 创意中心热门广告，返回视频、文案、点赞数、点击率排名、预算档和投放目标。可按行业、目标和语言筛选。每次返回首屏，最多 20 条。
 - [TikTok 创意中心热门广告搜索](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/search.md) `GET /v1/tiktok/creative_center/ads/search` $0.002 一次。按关键词搜 TikTok 创意中心的热门广告（Top Ads）：广告视频、文案、品牌名、点赞数、时长、投放目标；一次看一个国家，可选统计周期，按推荐或点赞数排序。一页 20 条。这是表现好的广告素材展示，不是广告库：没有投放时间。
 - [TikTok 话题作品](https://dataxapi.com/zh/apis/tiktok/hashtags/videos/list.md) `GET /v1/tiktok/hashtags/videos/list` $0.002 一次。按话题名取一页带这个话题的 TikTok 视频，每页约 20 条：文案、作者、互动数、封面和播放地址。
 - [TikTok 用户资料](https://dataxapi.com/zh/apis/tiktok/users/get.md) `GET /v1/tiktok/users/get` $0.002 一次。按账号名或编号取 TikTok 用户资料：显示名、简介、粉丝数、关注数、作品数、获赞数、是否认证。

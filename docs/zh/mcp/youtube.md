@@ -97,4 +97,4 @@
 
 ---
 
-按目录修订号 0b76ca019545cd02、价目版本 63生成。 [网页版](https://dataxapi.com/zh/mcp/youtube/)
+按目录修订号 f70618362eb41fe9、价目版本 66生成。 [网页版](https://dataxapi.com/zh/mcp/youtube/)

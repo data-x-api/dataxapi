@@ -1,9 +1,9 @@
 {
- "revision": "0b76ca019545cd02",
- "generated_from": "catalog revision 0b76ca019545cd02, price book 63",
+ "revision": "f70618362eb41fe9",
+ "generated_from": "catalog revision f70618362eb41fe9, price book 66",
  "prices": {
-  "version": "63",
-  "effective_at": "2026-12-04T03:35:59.459Z",
+  "version": "66",
+  "effective_at": "2026-12-04T18:35:09.827Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -546,6 +546,15 @@
    "docs": "https://dataxapi.com/apis/google/advertisers/ads/list/"
   },
   {
+   "id": "google.domains.ads.list",
+   "path": "/v1/google/domains/ads/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/google/domains/ads/list/"
+  },
+  {
    "id": "google.advertisers.search",
    "path": "/v1/google/advertisers/search",
    "unit": "call",
@@ -627,6 +636,15 @@
    "docs": "https://dataxapi.com/apis/meta/ads/search/"
   },
   {
+   "id": "meta.ads.history.search",
+   "path": "/v1/meta/ads/history/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/meta/ads/history/search/"
+  },
+  {
    "id": "meta.ads.transcript.get",
    "path": "/v1/meta/ads/transcript/get",
    "unit": "call",
@@ -643,6 +661,15 @@
    "max_charge": "0.002",
    "charge_when_empty": "0.002",
    "docs": "https://dataxapi.com/apis/meta/advertisers/ads/list/"
+  },
+  {
+   "id": "meta.advertisers.ads.history.list",
+   "path": "/v1/meta/advertisers/ads/history/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/meta/advertisers/ads/history/list/"
   },
   {
    "id": "meta.advertisers.search",
@@ -772,6 +799,15 @@
    "docs": "https://dataxapi.com/apis/tiktok/ads/search/"
   },
   {
+   "id": "tiktok.ads.region.search",
+   "path": "/v1/tiktok/ads/region/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/tiktok/ads/region/search/"
+  },
+  {
    "id": "tiktok.ads.get",
    "path": "/v1/tiktok/ads/get",
    "unit": "call",
@@ -798,6 +834,34 @@
    "charge_when_empty": "0",
    "charge_when_not_found": "0.002",
    "docs": "https://dataxapi.com/apis/tiktok/creative_center/ads/get/"
+  },
+  {
+   "id": "tiktok.creative_center.ads.metrics",
+   "path": "/v1/tiktok/creative_center/ads/metrics",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.002",
+   "docs": "https://dataxapi.com/apis/tiktok/creative_center/ads/metrics/"
+  },
+  {
+   "id": "tiktok.creative_center.ads.top.get",
+   "path": "/v1/tiktok/creative_center/ads/top/get",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/tiktok/creative_center/ads/top/get/"
+  },
+  {
+   "id": "tiktok.creative_center.ads.top.list",
+   "path": "/v1/tiktok/creative_center/ads/top/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/tiktok/creative_center/ads/top/list/"
   },
   {
    "id": "tiktok.creative_center.ads.search",

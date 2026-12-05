@@ -4,7 +4,7 @@
 
 > 4 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 0b76ca019545cd02, price book 63.
+Generated from catalog revision f70618362eb41fe9, price book 66.
 
 ## facebook.pages.get
 
