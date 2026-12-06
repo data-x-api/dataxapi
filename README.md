@@ -22,6 +22,7 @@ our main repository at every release. Questions and bugs: open an issue.
 | Dify plugin | In Dify: Install plugin → GitHub → `data-x-api/dify-plugin-dataxapi` (Marketplace listing in review) | [data-x-api/dify-plugin-dataxapi](https://github.com/data-x-api/dify-plugin-dataxapi) |
 | n8n node | `n8n-nodes-dataxapi` | [data-x-api/n8n-nodes-dataxapi](https://github.com/data-x-api/n8n-nodes-dataxapi) |
 | LangChain tools | `pip install langchain-dataxapi` | [data-x-api/langchain-dataxapi](https://github.com/data-x-api/langchain-dataxapi) |
+| Claude Code plugin | `/plugin install dataxapi --marketplace data-x-api/claude-dataxapi` | [data-x-api/claude-dataxapi](https://github.com/data-x-api/claude-dataxapi) |
 | Codex plugin | `codex plugin marketplace add data-x-api/codex-dataxapi`, then `codex plugin add dataxapi@dataxapi` | [data-x-api/codex-dataxapi](https://github.com/data-x-api/codex-dataxapi) |
 | DeepSeek Harness plugin | `dsh plugin --profile web add @dataxapi/dsh` | [data-x-api/dsh-dataxapi](https://github.com/data-x-api/dsh-dataxapi) |
 
