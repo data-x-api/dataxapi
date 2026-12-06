@@ -100,4 +100,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision f70618362eb41fe9, price book 66. [Page](https://dataxapi.com/mcp/weibo/)
+Generated from catalog revision adf9688ec7740a9a, price book 69. [Page](https://dataxapi.com/mcp/weibo/)

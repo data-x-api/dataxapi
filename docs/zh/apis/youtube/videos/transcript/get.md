@@ -90,7 +90,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-05 06:21 UTC，按价目版本 66，2026-12-04 18:35 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-06 06:21 UTC，按价目版本 69，2026-12-05 19:42 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -376,4 +376,4 @@ YouTube 对机房 IP 的请求限制得很严，在云服务器上自己抓字�
 
 ---
 
-最后核对于 2026-12-05 06:21 UTC。目录修订号 f70618362eb41fe9。 [网页版](https://dataxapi.com/zh/apis/youtube/videos/transcript/get/)
+最后核对于 2026-12-06 06:21 UTC。目录修订号 adf9688ec7740a9a。 [网页版](https://dataxapi.com/zh/apis/youtube/videos/transcript/get/)

@@ -95,4 +95,4 @@
 
 ---
 
-按目录修订号 f70618362eb41fe9、价目版本 66生成。 [网页版](https://dataxapi.com/zh/mcp/wechat_mp/)
+按目录修订号 adf9688ec7740a9a、价目版本 69生成。 [网页版](https://dataxapi.com/zh/mcp/wechat_mp/)

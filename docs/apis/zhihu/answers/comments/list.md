@@ -78,7 +78,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-05 06:21 UTC, under price book 66, in effect since 2026-12-04 18:35 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-06 06:21 UTC, under price book 69, in effect since 2026-12-05 19:42 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -379,4 +379,4 @@ An answer that does not exist cannot be told from an answer without comments: bo
 
 ---
 
-Last checked 2026-12-05 06:21 UTC. Catalog revision f70618362eb41fe9. [HTML version](https://dataxapi.com/apis/zhihu/answers/comments/list/)
+Last checked 2026-12-06 06:21 UTC. Catalog revision adf9688ec7740a9a. [HTML version](https://dataxapi.com/apis/zhihu/answers/comments/list/)
