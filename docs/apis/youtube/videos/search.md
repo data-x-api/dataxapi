@@ -95,7 +95,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0010 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-06 06:21 UTC, under price book 69, in effect since 2026-12-05 19:42 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-07 06:20 UTC, under price book 70, in effect since 2026-12-06 09:04 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -420,4 +420,4 @@ About 20 items a page, 100 at most. The page size is the platform's; limit is no
 
 ---
 
-Last checked 2026-12-06 06:21 UTC. Catalog revision adf9688ec7740a9a. [HTML version](https://dataxapi.com/apis/youtube/videos/search/)
+Last checked 2026-12-07 06:20 UTC. Catalog revision 13f11d869e64208f. [HTML version](https://dataxapi.com/apis/youtube/videos/search/)

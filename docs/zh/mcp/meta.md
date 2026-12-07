@@ -92,4 +92,4 @@
 
 ---
 
-按目录修订号 adf9688ec7740a9a、价目版本 69生成。 [网页版](https://dataxapi.com/zh/mcp/meta/)
+按目录修订号 13f11d869e64208f、价目版本 70生成。 [网页版](https://dataxapi.com/zh/mcp/meta/)

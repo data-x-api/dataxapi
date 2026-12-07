@@ -81,7 +81,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-06 06:21 UTC，按价目版本 69，2026-12-05 19:42 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-07 06:20 UTC，按价目版本 70，2026-12-06 09:04 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -404,6 +404,14 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 返回 404 not_found。报错里的 charged 和 amount 写明这次扣了多少。reason 写明是哪一种：not_found（不存在）或 private_or_deleted（私密或已删除）。
 
+### 拿到的是文章的全部留言吗？
+
+这个接口每次返回一页公开展示的精选留言，不是后台收到的全部留言。view 传 full 时，读到置顶标记的留言带 ext.is_pinned，能看出哪条被公众号置顶。
+
+### 留言下面的回复怎么拿？
+
+把这条留言的 id 和文章链接（传给 post_id）交给 wechat_mp.comments.replies.list，取它下面的回复：正文、回复者、点赞数、发布时间、回复的是哪一条；平台给了 IP 属地的，view 传 full 可以在 ext.ip_location 读到。那个接口只给前面的一批，不翻页。
+
 ---
 
-最后核对于 2026-12-06 06:21 UTC。目录修订号 adf9688ec7740a9a。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/articles/comments/list/)
+最后核对于 2026-12-07 06:20 UTC。目录修订号 13f11d869e64208f。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/articles/comments/list/)

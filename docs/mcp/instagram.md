@@ -96,4 +96,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision adf9688ec7740a9a, price book 69. [Page](https://dataxapi.com/mcp/instagram/)
+Generated from catalog revision 13f11d869e64208f, price book 70. [Page](https://dataxapi.com/mcp/instagram/)

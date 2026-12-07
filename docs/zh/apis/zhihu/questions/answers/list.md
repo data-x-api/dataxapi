@@ -96,7 +96,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-06 06:21 UTC，按价目版本 69，2026-12-05 19:42 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-07 06:20 UTC，按价目版本 70，2026-12-06 09:04 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -436,6 +436,14 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 返回 404 not_found。报错里的 charged 和 amount 写明这次扣了多少。reason 写明是哪一种：not_found（不存在）或 private_or_deleted（私密或已删除）。
 
+### 问题本身的标题、浏览数、回答总数怎么拿？
+
+回答带 title 时，它就是所属问题的标题，可以直接用。要问题的补充说明、提问时间、浏览数，用 zhihu.questions.get，传同一个问题编号或链接；回答数、关注数要再把 view 传 full。
+
+### 某条回答下面的评论怎么拿？
+
+返回里每条回答的 id 可以原样传给 zhihu.answers.comments.list，一页一页取这条回答下的评论：正文、评论者、点赞数、回复数、发布时间；平台给了 IP 属地的，view 传 full 可以在 ext.ip_location 读到。
+
 ---
 
-最后核对于 2026-12-06 06:21 UTC。目录修订号 adf9688ec7740a9a。 [网页版](https://dataxapi.com/zh/apis/zhihu/questions/answers/list/)
+最后核对于 2026-12-07 06:20 UTC。目录修订号 13f11d869e64208f。 [网页版](https://dataxapi.com/zh/apis/zhihu/questions/answers/list/)
