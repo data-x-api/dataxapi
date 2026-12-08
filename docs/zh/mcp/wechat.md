@@ -89,4 +89,4 @@
 
 ---
 
-按目录修订号 13f11d869e64208f、价目版本 70生成。 [网页版](https://dataxapi.com/zh/mcp/wechat/)
+按目录修订号 f063a443a14d701d、价目版本 73生成。 [网页版](https://dataxapi.com/zh/mcp/wechat/)

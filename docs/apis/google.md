@@ -4,7 +4,7 @@
 
 > 3 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## google.ads.get
 
@@ -21,7 +21,7 @@ Get an advertiser's ads from the Google Ads Transparency Center, by the advertis
 
 - Name: Google advertiser's ads API
 - Request: `GET /v1/google/advertisers/ads/list`
-- Parameters: `id` (required), `region`, `type`, `cursor`, `view`, `fields`
+- Parameters: `id` (required), `region`, `type`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/google/advertisers/ads/list.md
 
 ## google.advertisers.search

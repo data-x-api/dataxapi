@@ -1,9 +1,9 @@
 {
- "revision": "13f11d869e64208f",
- "generated_from": "catalog revision 13f11d869e64208f, price book 70",
+ "revision": "f063a443a14d701d",
+ "generated_from": "catalog revision f063a443a14d701d, price book 73",
  "prices": {
-  "version": "70",
-  "effective_at": "2026-12-06T09:04:36.377Z",
+  "version": "73",
+  "effective_at": "2026-12-08T04:01:12.300Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -11,7 +11,8 @@
   "failed_call": "not charged",
   "object_not_found": "charged what `charge_when_not_found` says for the endpoint; not charged where it has none",
   "next_page": "a new call, charged on its own",
-  "empty_result": "charged what `charge_when_empty` says for the endpoint"
+  "empty_result": "charged what `charge_when_empty` says for the endpoint",
+  "unit_minute": "`price` for each transcript delivered, plus `per_minute` for each minute of video whose speech is recognised (a part minute counts as one); nothing a minute when the platform's own captions are used. An answer that is still `processing`, and a transcript fetched again after it was paid for, are free. `max_charge` is the most for a video of up to 5 minutes; a longer one, up to 2 hours, is charged by its actual minutes"
  },
  "endpoints": [
   {
@@ -95,6 +96,7 @@
    "path": "/v1/bilibili/videos/transcript/get",
    "unit": "minute",
    "price": "0.004",
+   "per_minute": "0.0038",
    "max_charge": "0.023",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/bilibili/videos/transcript/get/"
@@ -283,6 +285,7 @@
    "path": "/v1/douyin/videos/transcript/get",
    "unit": "minute",
    "price": "0.002",
+   "per_minute": "0.0038",
    "max_charge": "0.021",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/douyin/videos/transcript/get/"
@@ -411,6 +414,7 @@
    "path": "/v1/kuaishou/videos/transcript/get",
    "unit": "minute",
    "price": "0.002",
+   "per_minute": "0.0038",
    "max_charge": "0.021",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/kuaishou/videos/transcript/get/"
@@ -980,6 +984,7 @@
    "path": "/v1/weibo/posts/transcript/get",
    "unit": "minute",
    "price": "0.002",
+   "per_minute": "0.0038",
    "max_charge": "0.021",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/weibo/posts/transcript/get/"
@@ -2657,6 +2662,7 @@
    "path": "/v1/xiaohongshu/videos/transcript/get",
    "unit": "minute",
    "price": "0.02",
+   "per_minute": "0.0038",
    "max_charge": "0.039",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/xiaohongshu/videos/transcript/get/"
@@ -2793,6 +2799,7 @@
    "path": "/v1/wechat_channels/videos/transcript/get",
    "unit": "minute",
    "price": "0.02",
+   "per_minute": "0.0038",
    "max_charge": "0.039",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/wechat_channels/videos/transcript/get/"

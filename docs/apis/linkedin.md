@@ -4,7 +4,7 @@
 
 > 7 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## linkedin.ads.get
 
@@ -21,7 +21,7 @@ Search the ads of the LinkedIn Ad Library by keyword or by the company that adve
 
 - Name: LinkedIn Ad Library search API
 - Request: `GET /v1/linkedin/ads/search`
-- Parameters: `query`, `advertiser`, `region`, `cursor`, `view`, `fields`; give exactly one of query, advertiser
+- Parameters: `query`, `advertiser`, `region`, `cursor`, `limit`, `view`, `fields`; give exactly one of query, advertiser
 - Whole contract: https://dataxapi.com/apis/linkedin/ads/search.md
 
 ## linkedin.companies.get
@@ -57,7 +57,7 @@ Find public LinkedIn posts by search terms: text, author, time, reaction count, 
 
 - Name: LinkedIn post search API
 - Request: `GET /v1/linkedin/posts/search`
-- Parameters: `query` (required), `published_within`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `published_within`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/linkedin/posts/search.md
 
 ## linkedin.posts.transcript.get

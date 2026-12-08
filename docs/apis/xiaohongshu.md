@@ -4,7 +4,7 @@
 
 > 33 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## xiaohongshu.images.search
 
@@ -12,7 +12,7 @@ Search Xiaohongshu pictures by terms, a page at a time; each result is one pictu
 
 - Name: Xiaohongshu (RedNote) image search API
 - Request: `GET /v1/xiaohongshu/images/search`
-- Parameters: `query` (required), `cursor`, `view`, `fields`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/images/search.md
 
 ## xiaohongshu.notes.get
@@ -30,7 +30,7 @@ Get a page of replies to a Xiaohongshu comment, by the comment's ID and its note
 
 - Name: Xiaohongshu (RedNote) comment replies API
 - Request: `GET /v1/xiaohongshu/comments/replies/list`
-- Parameters: `id` (required), `post_id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `post_id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/comments/replies/list.md
 
 ## xiaohongshu.notes.comments.list
@@ -39,7 +39,7 @@ Get a page of top-level comments on a Xiaohongshu note by ID or link, newest fir
 
 - Name: Xiaohongshu (RedNote) note comments API
 - Request: `GET /v1/xiaohongshu/notes/comments/list`
-- Parameters: `id`, `url`, `sort`, `cursor`, `view`, `fields`; give exactly one of id, url
+- Parameters: `id`, `url`, `sort`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/notes/comments/list.md
 
 ## xiaohongshu.notes.search
@@ -48,7 +48,7 @@ Search Xiaohongshu notes by terms: title, text, author, engagement counts, image
 
 - Name: Xiaohongshu (RedNote) note search API
 - Request: `GET /v1/xiaohongshu/notes/search`
-- Parameters: `query` (required), `sort`, `type`, `published_within`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `type`, `published_within`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/notes/search.md
 
 ## xiaohongshu.pgy.keywords.history
@@ -93,7 +93,7 @@ Get the hot topics Xiaohongshu suggests to creators: name and the platform's hea
 
 - Name: Xiaohongshu (RedNote) trends API
 - Request: `GET /v1/xiaohongshu/trends/list`
-- Parameters: `board`, `cursor`, `view`, `fields`
+- Parameters: `board`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/trends/list.md
 
 ## xiaohongshu.users.get
@@ -111,7 +111,7 @@ Get a page of the notes a Xiaohongshu account posted, by user ID or profile link
 
 - Name: Xiaohongshu (RedNote) user notes API
 - Request: `GET /v1/xiaohongshu/users/notes/list`
-- Parameters: `id`, `url`, `cursor`, `view`, `fields`; give exactly one of id, url
+- Parameters: `id`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/users/notes/list.md
 
 ## xiaohongshu.users.search
@@ -120,7 +120,7 @@ Search Xiaohongshu accounts by terms: user ID, handle, name, avatar, verificatio
 
 - Name: Xiaohongshu (RedNote) user search API
 - Request: `GET /v1/xiaohongshu/users/search`
-- Parameters: `query` (required), `cursor`, `view`, `fields`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/users/search.md
 
 ## xiaohongshu.shop.products.get
@@ -147,7 +147,7 @@ Search the products of Xiaohongshu's shop by terms: title, current and original 
 
 - Name: Xiaohongshu (RedNote) product search API
 - Request: `GET /v1/xiaohongshu/shop/products/search`
-- Parameters: `query` (required), `cursor`, `view`, `fields`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/shop/products/search.md
 
 ## xiaohongshu.pgy.creators.search
@@ -156,7 +156,7 @@ Find Xiaohongshu creators on PGY by search terms, by the filters of PGY's creato
 
 - Name: Xiaohongshu (RedNote) PGY creator search API
 - Request: `GET /v1/xiaohongshu/pgy/creators/search`
-- Parameters: `query`, `sort`, `followers_min`, `followers_max`, `rate_min`, `rate_max`, `cpm_min`, `cpm_max`, `median_reads_min`, `median_engagements_min`, `sponsored_median_reads_min`, `type`, `category`, `feature_tag`, `persona`, `location`, `gender`, `audience_gender`, `audience_age`, `industry`, `exclude`, `cursor`, `view`, `fields`
+- Parameters: `query`, `sort`, `followers_min`, `followers_max`, `rate_min`, `rate_max`, `cpm_min`, `cpm_max`, `median_reads_min`, `median_engagements_min`, `sponsored_median_reads_min`, `type`, `category`, `feature_tag`, `persona`, `location`, `gender`, `audience_gender`, `audience_age`, `industry`, `exclude`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/pgy/creators/search.md
 
 ## xiaohongshu.pgy.creators.get
@@ -192,7 +192,7 @@ Get a page of a Xiaohongshu creator's notes by PGY creator ID (PGY's note cases)
 
 - Name: Xiaohongshu (RedNote) PGY creator notes API
 - Request: `GET /v1/xiaohongshu/pgy/creators/notes/list`
-- Parameters: `id` (required), `tab`, `type`, `sort`, `traffic`, `feature_tag`, `category`, `cursor`, `view`, `fields`
+- Parameters: `id` (required), `tab`, `type`, `sort`, `traffic`, `feature_tag`, `category`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/pgy/creators/notes/list.md
 
 ## xiaohongshu.keywords.related
@@ -237,7 +237,7 @@ Give a PGY creator ID and get the Xiaohongshu creators PGY recommends as similar
 
 - Name: Xiaohongshu (RedNote) PGY similar creators API
 - Request: `GET /v1/xiaohongshu/pgy/creators/related`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/pgy/creators/related.md
 
 ## xiaohongshu.pgy.notes.trending
@@ -246,7 +246,7 @@ Get the trending notes of PGY's content square: eight boards such as Xiaohongshu
 
 - Name: Xiaohongshu (RedNote) PGY trending notes API
 - Request: `GET /v1/xiaohongshu/pgy/notes/trending`
-- Parameters: `board`, `query`, `window`, `type`, `cursor`, `view`, `fields`
+- Parameters: `board`, `query`, `window`, `type`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/pgy/notes/trending.md
 
 ## xiaohongshu.pgy.creators.costs.metrics

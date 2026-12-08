@@ -4,7 +4,7 @@
 
 > 5 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## meta.ads.get
 
@@ -21,7 +21,7 @@ Search the ads running now in the Meta Ad Library (Facebook, Instagram and Meta'
 
 - Name: Meta Ad Library search API
 - Request: `GET /v1/meta/ads/search`
-- Parameters: `query` (required), `region`, `sort`, `type`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `region`, `sort`, `type`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/meta/ads/search.md
 
 ## meta.ads.transcript.get
@@ -39,7 +39,7 @@ Get the ads an advertiser (a Facebook page) is running now in the Meta Ad Librar
 
 - Name: Meta advertiser's ads API
 - Request: `GET /v1/meta/advertisers/ads/list`
-- Parameters: `id` (required), `region`, `sort`, `type`, `cursor`, `view`, `fields`
+- Parameters: `id` (required), `region`, `sort`, `type`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/meta/advertisers/ads/list.md
 
 ## meta.advertisers.search

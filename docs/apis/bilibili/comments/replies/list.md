@@ -29,6 +29,7 @@ The first 3 rows of a response recorded 2026-10-12 19:18 UTC.
 | `id` | text | Yes | Comment ID, a string of digits (the id the comment list returns). Example: `316663705296`. |
 | `post_id` | text | Yes | BV number of the video the comment is under (the post_id the comment list returns). Example: `BV1iWtR6pEFP`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 20) pages, at most 5, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -66,7 +67,7 @@ Typical size of one item: `compact` 390 B, `standard` 479 B, `full` 504 B (measu
 
 ## Paging
 
-20 items a page. The page size is the platform's; `limit` is not accepted.
+20 items a page. The page size is the platform's; with `limit` one request gets several pages, at most 5, each charged as one call ($0.002), so at most $0.01.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -77,9 +78,10 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | A result with data | $0.0020, once per call |
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0100 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-07 06:20 UTC, under price book 70, in effect since 2026-12-06 09:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -385,7 +387,7 @@ Related: [All Bilibili endpoints](https://dataxapi.com/apis/bilibili/), [Social 
 
 ### How much does the Bilibili comment replies API cost?
 
-$0.0020 per call. The most one call can cost is $0.0020.
+$0.0020 per call. The most one call (one page) can cost is $0.0020. With limit, one request is at most 5 pages, $0.0100.
 
 ### When am I not charged?
 
@@ -393,7 +395,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-20 items a page. The page size is the platform's; limit is not accepted. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+20 items a page. The page size is the platform's; with limit one request gets several pages, at most 5, each charged as one call ($0.002), so at most $0.01. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -401,4 +403,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-07 06:20 UTC. Catalog revision 13f11d869e64208f. [HTML version](https://dataxapi.com/apis/bilibili/comments/replies/list/)
+Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/bilibili/comments/replies/list/)

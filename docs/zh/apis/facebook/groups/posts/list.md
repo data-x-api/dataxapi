@@ -29,6 +29,7 @@
 | `id` | 文本 | `id`、`url` 里给且只给一个 | 群组编号（一串数字），或群组链接里 facebook.com/groups/ 后面那一段。示例：`reactjsdevelopers`。 |
 | `url` | 文本 | `id`、`url` 里给且只给一个 | 群组链接，facebook.com/groups/… 的写法。示例：`https://www.facebook.com/groups/reactjsdevelopers`。长链接：`https://www.facebook.com/groups/reactjsdevelopers`。 |
 | `cursor` | 文本 |  | 上一页返回的游标。把上一页的 `page.next_cursor` 原样带上。每翻一页按一次调用收费。 |
+| `limit` | 整数 |  | 要多少条，1 到 100。超过一页时服务端替你翻：按 limit ÷ 4 向上取整翻页，最多 10 页，每翻一页按一次调用收费。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
@@ -81,7 +82,7 @@
 
 ## 翻页
 
-每页 4 条。每页条数由平台决定，不收 `limit`。
+每页 4 条。每页条数由平台决定；带 `limit` 一次请求可以多拿几页，最多 10 页，每翻一页按一次调用收费（$0.002），最多 $0.02。
 
 取下一页时把 `page.next_cursor` 作为 `cursor` 带上；游标有效期 1 小时。最后一页的 `page.has_more` 是 false。
 
@@ -93,9 +94,10 @@
 | 每翻一页 | 按一次调用另收 |
 | 对象不存在（404） | 不收费 |
 | 参数不合法、出错、超时 | 不收费 |
-| 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 一次调用（一页）最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 10 页：一次请求最多 $0.0200；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-07 06:20 UTC，按价目版本 70，2026-12-06 09:04 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-08 06:18 UTC，按价目版本 73，2026-12-08 04:01 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -425,7 +427,7 @@ Facebook的接口：[Facebook 主页资料](https://dataxapi.com/zh/apis/faceboo
 
 ### Facebook 群组帖子 API 多少钱？
 
-$0.0020 一次。单次最高扣费 $0.0020。
+$0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次请求最多翻 10 页、$0.0200。
 
 ### 什么情况下不收费？
 
@@ -433,7 +435,7 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ### 一次返回多少条？怎么翻页？
 
-每页 4 条。每页条数由平台决定，不收 limit。取下一页时把 page.next_cursor 作为 cursor 带上；游标有效期 1 小时。最后一页的 page.has_more 是 false。
+每页 4 条。每页条数由平台决定；带 limit 一次请求可以多拿几页，最多 10 页，每翻一页按一次调用收费（$0.002），最多 $0.02。取下一页时把 page.next_cursor 作为 cursor 带上；游标有效期 1 小时。最后一页的 page.has_more 是 false。
 
 ### 对象不存在会怎样？
 
@@ -441,4 +443,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-07 06:20 UTC。目录修订号 13f11d869e64208f。 [网页版](https://dataxapi.com/zh/apis/facebook/groups/posts/list/)
+最后核对于 2026-12-08 06:18 UTC。目录修订号 f063a443a14d701d。 [网页版](https://dataxapi.com/zh/apis/facebook/groups/posts/list/)

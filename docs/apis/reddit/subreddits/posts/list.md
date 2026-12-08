@@ -30,6 +30,7 @@ The first 2 rows of a response recorded 2026-10-12 18:46 UTC.
 | `sort` | text |  | Hot, newest first, or top score first; top score ranks the posts of the last day unless window asks for another period. Values: `hot` (default), `latest`, `popular`. Example: `hot`. |
 | `window` | text |  | Which period top score first (sort=popular) ranks the posts of: the last 24 hours, 7, 30 or 365 days, or all time; the last 24 hours when left out. Only with sort=popular. Values: `24h`, `7d`, `30d`, `365d`, `all`. Example: `all`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 25) pages, at most 4, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -91,7 +92,7 @@ Typical size of one item: `compact` 415 B, `standard` 434 B, `full` 584 B (measu
 
 ## Paging
 
-25 items a page. The page size is the platform's; `limit` is not accepted.
+25 items a page. The page size is the platform's; with `limit` one request gets several pages, at most 4, each charged as one call ($0.002), so at most $0.008.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -102,9 +103,10 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | A result with data | $0.0020, once per call |
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| A request with `limit` (several pages) | each page charged as one call, at most 4 pages: $0.0080 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-07 06:20 UTC, under price book 70, in effect since 2026-12-06 09:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -420,7 +422,7 @@ Related: [All Reddit endpoints](https://dataxapi.com/apis/reddit/), [Social medi
 
 ### How much does the Reddit community posts API cost?
 
-$0.0020 per call. The most one call can cost is $0.0020.
+$0.0020 per call. The most one call (one page) can cost is $0.0020. With limit, one request is at most 4 pages, $0.0080.
 
 ### When am I not charged?
 
@@ -428,7 +430,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-25 items a page. The page size is the platform's; limit is not accepted. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+25 items a page. The page size is the platform's; with limit one request gets several pages, at most 4, each charged as one call ($0.002), so at most $0.008. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -436,4 +438,4 @@ A community that does not exist cannot be told from a community without posts: b
 
 ---
 
-Last checked 2026-12-07 06:20 UTC. Catalog revision 13f11d869e64208f. [HTML version](https://dataxapi.com/apis/reddit/subreddits/posts/list/)
+Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/reddit/subreddits/posts/list/)

@@ -35,6 +35,7 @@ The first 8 rows of a response recorded 2026-10-12 19:01 UTC.
 | `sort` | text |  | Order: the platform's ranking, newest first, most liked first. Douyin does not serve most liked within a day; with that pair, a day's results come with each page in order of likes. Values: `relevance` (default), `latest`, `popular`. Example: `relevance`. |
 | `published_within` | text |  | Only videos posted within the last day, week or half year; any time when left out. Values: `day`, `week`, `half_year`. Example: `week`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 8) pages, at most 10, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -115,7 +116,7 @@ Typical size of one item: `compact` 570 B, `standard` 826 B, `full` 1.7 KB (meas
 
 ## Paging
 
-About 8 items a page, 20 at most. The page size is the platform's; `limit` is not accepted.
+About 8 items a page, 20 at most. The page size is the platform's; with `limit` one request gets several pages, at most 10, each charged as one call ($0.02), so at most $0.2.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -126,9 +127,10 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | A result with data | $0.0200, once per call |
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
+| A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.2 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-07 06:20 UTC, under price book 70, in effect since 2026-12-06 09:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -441,7 +443,7 @@ Related: [All Douyin endpoints](https://dataxapi.com/apis/douyin/), [Social medi
 
 ### How much does the Douyin video search API cost?
 
-$0.0200 per call. The most one call can cost is $0.0200.
+$0.0200 per call. The most one call (one page) can cost is $0.0200. With limit, one request is at most 10 pages, $0.2.
 
 ### When am I not charged?
 
@@ -449,8 +451,8 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 8 items a page, 20 at most. The page size is the platform's; limit is not accepted. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 8 items a page, 20 at most. The page size is the platform's; with limit one request gets several pages, at most 10, each charged as one call ($0.02), so at most $0.2. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ---
 
-Last checked 2026-12-07 06:20 UTC. Catalog revision 13f11d869e64208f. [HTML version](https://dataxapi.com/apis/douyin/videos/search/)
+Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/douyin/videos/search/)

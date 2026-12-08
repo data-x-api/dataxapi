@@ -4,7 +4,7 @@
 
 > 42 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## douyin.comments.replies.list
 
@@ -12,7 +12,7 @@ Get a page of the replies under a Douyin comment, by the comment's ID and its vi
 
 - Name: Douyin comment replies API
 - Request: `GET /v1/douyin/comments/replies/list`
-- Parameters: `id` (required), `post_id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `post_id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/douyin/comments/replies/list.md
 
 ## douyin.hashtags.videos.list
@@ -21,7 +21,7 @@ Get a page of Douyin videos under a hashtag, by the hashtag's ID, in the platfor
 
 - Name: Douyin hashtag videos API
 - Request: `GET /v1/douyin/hashtags/videos/list`
-- Parameters: `id` (required), `sort`, `cursor`, `view`, `fields`
+- Parameters: `id` (required), `sort`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/douyin/hashtags/videos/list.md
 
 ## douyin.index.brands.history
@@ -120,7 +120,7 @@ Get a Douyin hot list: hot searches, rising topics, topic ranking, top search te
 
 - Name: Douyin hot search board API
 - Request: `GET /v1/douyin/trends/list`
-- Parameters: `board`, `cursor`, `view`, `fields`
+- Parameters: `board`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/douyin/trends/list.md
 
 ## douyin.users.get
@@ -147,7 +147,7 @@ Search Douyin accounts by terms, a page at a time: account ID, display name, ava
 
 - Name: Douyin user search API
 - Request: `GET /v1/douyin/users/search`
-- Parameters: `query` (required), `cursor`, `view`, `fields`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/douyin/users/search.md
 
 ## douyin.users.videos.list
@@ -156,7 +156,7 @@ Get a page of the videos a Douyin account has posted, newest first: caption, eng
 
 - Name: Douyin user videos API
 - Request: `GET /v1/douyin/users/videos/list`
-- Parameters: `id`, `url`, `cursor`, `view`, `fields`; give exactly one of id, url
+- Parameters: `id`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/douyin/users/videos/list.md
 
 ## douyin.videos.comments.list
@@ -165,7 +165,7 @@ Get a page of comments on a Douyin video: text, commenter, likes, reply count, t
 
 - Name: Douyin video comments API
 - Request: `GET /v1/douyin/videos/comments/list`
-- Parameters: `id`, `url`, `cursor`, `view`, `fields`; give exactly one of id, url
+- Parameters: `id`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/douyin/videos/comments/list.md
 
 ## douyin.videos.get
@@ -210,7 +210,7 @@ Search Douyin videos by terms, a page at a time, sorted by relevance, newest or 
 
 - Name: Douyin video search API
 - Request: `GET /v1/douyin/videos/search`
-- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/douyin/videos/search.md
 
 ## douyin.videos.trending
@@ -219,7 +219,7 @@ Get a Douyin video board for the last day: breakouts from small accounts, highes
 
 - Name: Douyin trending videos API
 - Request: `GET /v1/douyin/videos/trending`
-- Parameters: `board`, `cursor`, `view`, `fields`
+- Parameters: `board`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/douyin/videos/trending.md
 
 ## douyin.xingtu.creators.rates.get
@@ -237,7 +237,7 @@ Search Douyin creators on Xingtu by words in their name, filtered by followers, 
 
 - Name: Douyin Xingtu creator search API
 - Request: `GET /v1/douyin/xingtu/creators/search`
-- Parameters: `query` (required), `followers_min`, `followers_max`, `cpm_min`, `cpm_max`, `gender`, `sort`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `followers_min`, `followers_max`, `cpm_min`, `cpm_max`, `gender`, `sort`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/douyin/xingtu/creators/search.md
 
 ## douyin.xingtu.creators.get
@@ -273,7 +273,7 @@ Get a page of a Douyin creator's videos by Xingtu creator ID, newest first, with
 
 - Name: Douyin Xingtu creator video performance API
 - Request: `GET /v1/douyin/xingtu/creators/videos/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/douyin/xingtu/creators/videos/list.md
 
 ## douyin.xingtu.creators.keywords.get
@@ -363,7 +363,7 @@ The backup of Douyin user videos, to call when the original cannot serve: the sa
 
 - Name: Douyin user videos (backup) API
 - Request: `GET /v1/douyin/backup/users/videos/list`
-- Parameters: `id`, `url`, `cursor`, `view`, `fields`; give exactly one of id, url
+- Parameters: `id`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/douyin/backup/users/videos/list.md
 
 ## douyin.backup.videos.search
@@ -372,7 +372,7 @@ The backup of Douyin video search, to call when the original cannot serve: the s
 
 - Name: Douyin video search (backup) API
 - Request: `GET /v1/douyin/backup/videos/search`
-- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/douyin/backup/videos/search.md
 
 ## douyin.xingtu.backup.creators.audience.get

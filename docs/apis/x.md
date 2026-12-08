@@ -4,7 +4,7 @@
 
 > 21 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## x.communities.posts.list
 
@@ -21,7 +21,7 @@ Get a page of the posts on an X list's timeline by the list's ID, newest first, 
 
 - Name: X list posts API
 - Request: `GET /v1/x/lists/posts/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/x/lists/posts/list.md
 
 ## x.posts.article.get
@@ -57,7 +57,7 @@ Get a page of the replies under an X post by its ID, in the platform's order of 
 
 - Name: X post replies API
 - Request: `GET /v1/x/posts/replies/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/x/posts/replies/list.md
 
 ## x.posts.retweeters.list
@@ -66,7 +66,7 @@ Get a page of the accounts that retweeted an X post, by the post's ID: handle, n
 
 - Name: X post retweeters API
 - Request: `GET /v1/x/posts/retweeters/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/x/posts/retweeters/list.md
 
 ## x.posts.search
@@ -75,7 +75,7 @@ Find X posts by search terms, most popular or newest first; the terms may use X'
 
 - Name: X post search API
 - Request: `GET /v1/x/posts/search`
-- Parameters: `query` (required), `sort`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/x/posts/search.md
 
 ## x.threads.posts.list
@@ -138,7 +138,7 @@ Get a page of the posts on an X user's profile by handle, newest first; tab choo
 
 - Name: X user posts API
 - Request: `GET /v1/x/users/posts/list`
-- Parameters: `username` (required), `tab`, `cursor`, `view`, `fields`
+- Parameters: `username` (required), `tab`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/x/users/posts/list.md
 
 ## x.users.search

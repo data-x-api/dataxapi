@@ -68,7 +68,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-07 06:20 UTC, under price book 70, in effect since 2026-12-06 09:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -361,4 +361,4 @@ A keyword Xiaohongshu has no suggestions for returns an empty result, never a no
 
 ---
 
-Last checked 2026-12-07 06:20 UTC. Catalog revision 13f11d869e64208f. [HTML version](https://dataxapi.com/apis/xiaohongshu/keywords/related/)
+Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/xiaohongshu/keywords/related/)

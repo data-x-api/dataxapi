@@ -24,8 +24,9 @@ The first row of a response recorded 2026-10-12 18:43 UTC.
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `board` | text |  | Which list: hot topics of the creator inspiration feed. Values: `inspiration` (default). Example: `inspiration`. |
+| `board` | text |  | Which list: inspiration is the hot topics of the creator inspiration feed; hot_search is the search hot list, the hot searches Xiaohongshu lists under its search box, whole in one call and in its order. Values: `inspiration` (default), `hot_search`. Example: `inspiration`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 20) pages, at most 5, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -37,7 +38,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 | Field | Type | Description | From view | This endpoint |
 | --- | --- | --- | --- | --- |
-| `id` | text | The platform's ID for the entry. | `compact` | Yes |
+| `id` | text | The platform's ID for the entry. | `compact` | Depends on the request |
 | `name` | text | Name of the entry. | `compact` | Yes |
 | `rank` | integer | Position on the board, from 1; a pinned entry has none. | `compact` | Not provided here |
 | `heat` | integer | The platform's heat score. | `compact` | Yes |
@@ -47,13 +48,17 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
+With `board=hot_search`: `id` not returned.
+
 Typical size of one item: `compact` 76 B, `standard` 76 B, `full` 76 B (measured on the response recorded 2026-10-12 18:43 UTC).
 
 ## Paging
 
-20 items a page. The page size is the platform's; `limit` is not accepted.
+20 items a page. The page size is the platform's; with `limit` one request gets several pages, at most 5, each charged as one call ($0.02), so at most $0.1.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
+
+With `board=hot_search`: one page, no cursor.
 
 Answers come from a shared snapshot refreshed every 10 minutes; `meta.cached` says so and `meta.fetched_at` is when it was taken.
 
@@ -64,9 +69,10 @@ Answers come from a shared snapshot refreshed every 10 minutes; `meta.cached` sa
 | A result with data | $0.0200, once per call |
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
+| A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.1 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-07 06:20 UTC, under price book 70, in effect since 2026-12-06 09:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -255,7 +261,7 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "problems": ["board must be one of inspiration"],
+  "problems": ["board must be one of inspiration, hot_search"],
   "docs_url": "https://dataxapi.com/docs/errors#invalid_params"
 }
 ```
@@ -341,7 +347,7 @@ Related: [All Xiaohongshu (RedNote) endpoints](https://dataxapi.com/apis/xiaohon
 
 ### How much does the Xiaohongshu (RedNote) trends API cost?
 
-$0.0200 per call. The most one call can cost is $0.0200.
+$0.0200 per call. The most one call (one page) can cost is $0.0200. With limit, one request is at most 5 pages, $0.1.
 
 ### When am I not charged?
 
@@ -349,8 +355,8 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-20 items a page. The page size is the platform's; limit is not accepted. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+20 items a page. The page size is the platform's; with limit one request gets several pages, at most 5, each charged as one call ($0.02), so at most $0.1. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ---
 
-Last checked 2026-12-07 06:20 UTC. Catalog revision 13f11d869e64208f. [HTML version](https://dataxapi.com/apis/xiaohongshu/trends/list/)
+Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/xiaohongshu/trends/list/)

@@ -4,7 +4,7 @@
 
 > 17 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## wechat_channels.users.get
 
@@ -30,7 +30,7 @@ Get a page of top-level comments on a WeChat Channels video by its ID: text, com
 
 - Name: WeChat Channels video comments API
 - Request: `GET /v1/wechat_channels/videos/comments/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat_channels/videos/comments/list.md
 
 ## wechat_channels.videos.share_link.get
@@ -57,7 +57,7 @@ Get a page of the videos in a WeChat Channels collection by the collection's ID,
 
 - Name: WeChat Channels collection videos API
 - Request: `GET /v1/wechat_channels/collections/videos/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat_channels/collections/videos/list.md
 
 ## wechat_channels.users.videos.list
@@ -66,7 +66,7 @@ Get a page of the videos a WeChat Channels account published, newest first, by t
 
 - Name: WeChat Channels account videos API
 - Request: `GET /v1/wechat_channels/users/videos/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat_channels/users/videos/list.md
 
 ## wechat_channels.videos.search
@@ -75,7 +75,7 @@ Get a page of WeChat Channels videos for search terms through WeChat Search, by 
 
 - Name: WeChat Channels video search API
 - Request: `GET /v1/wechat_channels/videos/search`
-- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat_channels/videos/search.md
 
 ## wechat_channels.backup.users.get
@@ -93,7 +93,7 @@ The backup of wechat_channels.users.videos.list: the same parameters and result,
 
 - Name: WeChat Channels account videos (backup) API
 - Request: `GET /v1/wechat_channels/backup/users/videos/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat_channels/backup/users/videos/list.md
 
 ## wechat_channels.backup.videos.search
@@ -102,7 +102,7 @@ The backup of wechat_channels.videos.search: the same parameters and result, pri
 
 - Name: WeChat Channels video search (backup) API
 - Request: `GET /v1/wechat_channels/backup/videos/search`
-- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat_channels/backup/videos/search.md
 
 ## wechat_channels.users.search
@@ -129,7 +129,7 @@ Get a page of the replies under a comment on a WeChat Channels video, by the com
 
 - Name: WeChat Channels comment replies API
 - Request: `GET /v1/wechat_channels/comments/replies/list`
-- Parameters: `id` (required), `post_id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `post_id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat_channels/comments/replies/list.md
 
 ## wechat_channels.users.live_replays.list

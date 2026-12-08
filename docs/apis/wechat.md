@@ -4,7 +4,7 @@
 
 > 6 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## wechat.posts.search
 
@@ -12,7 +12,7 @@ Get a page of WeChat Search results for search terms: Official Account articles 
 
 - Name: WeChat Search articles and videos API
 - Request: `GET /v1/wechat/posts/search`
-- Parameters: `query` (required), `sort`, `published_within`, `type`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `published_within`, `type`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat/posts/search.md
 
 ## wechat.backup.posts.search
@@ -21,7 +21,7 @@ The backup of wechat.posts.search: the same parameters and result, priced on its
 
 - Name: WeChat Search articles and videos (backup) API
 - Request: `GET /v1/wechat/backup/posts/search`
-- Parameters: `query` (required), `sort`, `published_within`, `type`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `published_within`, `type`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat/backup/posts/search.md
 
 ## wechat.accounts.search
@@ -30,7 +30,7 @@ Find WeChat Official Accounts and service accounts for search terms through WeCh
 
 - Name: WeChat Official Account live search API
 - Request: `GET /v1/wechat/accounts/search`
-- Parameters: `query` (required), `cursor`, `view`, `fields`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat/accounts/search.md
 
 ## wechat.index.keywords.history

@@ -4,7 +4,7 @@
 
 > 16 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## zhihu.answers.comments.list
 
@@ -12,7 +12,7 @@ Get a page of comments on a Zhihu answer: text, commenter, likes, reply count, t
 
 - Name: Zhihu answer comments API
 - Request: `GET /v1/zhihu/answers/comments/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/zhihu/answers/comments/list.md
 
 ## zhihu.answers.get
@@ -39,7 +39,7 @@ Get a page of the articles in a Zhihu column by the column's ID: title, text, au
 
 - Name: Zhihu column articles API
 - Request: `GET /v1/zhihu/columns/articles/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/zhihu/columns/articles/list.md
 
 ## zhihu.comments.replies.list
@@ -48,7 +48,7 @@ Get a page of the replies under a top-level Zhihu comment: text, replier, likes,
 
 - Name: Zhihu comment replies API
 - Request: `GET /v1/zhihu/comments/replies/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/zhihu/comments/replies/list.md
 
 ## zhihu.pins.get
@@ -66,7 +66,7 @@ Get a page of Zhihu answers and articles matching a search; either kind alone, b
 
 - Name: Zhihu content search API
 - Request: `GET /v1/zhihu/posts/search`
-- Parameters: `query` (required), `type`, `sort`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `type`, `sort`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/zhihu/posts/search.md
 
 ## zhihu.questions.answers.list
@@ -102,7 +102,7 @@ Get a page of the answers a Zhihu user has written, newest first. About 20 items
 
 - Name: Zhihu user answers API
 - Request: `GET /v1/zhihu/users/answers/list`
-- Parameters: `username` (required), `cursor`, `view`, `fields`
+- Parameters: `username` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/zhihu/users/answers/list.md
 
 ## zhihu.users.articles.list
@@ -111,7 +111,7 @@ Get a page of the column articles a Zhihu user has written, newest first. Up to 
 
 - Name: Zhihu user articles API
 - Request: `GET /v1/zhihu/users/articles/list`
-- Parameters: `username` (required), `cursor`, `view`, `fields`
+- Parameters: `username` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/zhihu/users/articles/list.md
 
 ## zhihu.users.followers.list
@@ -120,7 +120,7 @@ Get a page of the accounts following a Zhihu user, 20 a page: name, headline, av
 
 - Name: Zhihu user followers API
 - Request: `GET /v1/zhihu/users/followers/list`
-- Parameters: `username` (required), `cursor`, `view`, `fields`
+- Parameters: `username` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/zhihu/users/followers/list.md
 
 ## zhihu.users.get
@@ -138,7 +138,7 @@ Get a page of the pins (short posts) a Zhihu user has posted, newest first: text
 
 - Name: Zhihu user pins API
 - Request: `GET /v1/zhihu/users/pins/list`
-- Parameters: `username` (required), `cursor`, `view`, `fields`
+- Parameters: `username` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/zhihu/users/pins/list.md
 
 ## zhihu.users.search
@@ -147,5 +147,5 @@ Get a page of Zhihu users matching a search: name, follower count, answer and ar
 
 - Name: Zhihu user search API
 - Request: `GET /v1/zhihu/users/search`
-- Parameters: `query` (required), `cursor`, `view`, `fields`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/zhihu/users/search.md

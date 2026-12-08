@@ -4,7 +4,7 @@
 
 > 8 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## wechat_mp.accounts.articles.list
 
@@ -12,7 +12,7 @@ Get a page of the articles a WeChat Official Account published, newest first: ti
 
 - Name: WeChat Official Account articles API
 - Request: `GET /v1/wechat_mp/accounts/articles/list`
-- Parameters: `id` (required), `tab`, `cursor`, `view`, `fields`
+- Parameters: `id` (required), `tab`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat_mp/accounts/articles/list.md
 
 ## wechat_mp.accounts.get
@@ -30,7 +30,7 @@ Get a page of the featured comments on a WeChat Official Account article by its 
 
 - Name: WeChat Official Account article comments API
 - Request: `GET /v1/wechat_mp/articles/comments/list`
-- Parameters: `url` (required), `cursor`, `view`, `fields`
+- Parameters: `url` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat_mp/articles/comments/list.md
 
 ## wechat_mp.articles.get

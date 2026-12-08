@@ -32,6 +32,7 @@ The first 4 rows of a response recorded 2026-10-17 10:16 UTC.
 | `published_within` | text |  | Only those published in the last day, week or half year. Values: `day`, `week`, `half_year`. Example: `week`. |
 | `type` | text |  | Official Account articles only (article) or Channels videos only (video); both mixed when left out. Values: `article`, `video`. Example: `article`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 20) pages, at most 5, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -87,7 +88,7 @@ Typical size of one item: `compact` 546 B, `standard` 653 B, `full` 1.0 KB (meas
 
 ## Paging
 
-About 20 items a page, 30 at most. The page size is the platform's; `limit` is not accepted.
+About 20 items a page, 30 at most. The page size is the platform's; with `limit` one request gets several pages, at most 5, each charged as one call ($0.02), so at most $0.1.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -98,9 +99,10 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | A result with data | $0.0200, once per call |
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
+| A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.1 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-07 06:20 UTC, under price book 70, in effect since 2026-12-06 09:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -414,7 +416,7 @@ Related: [All WeChat Search endpoints](https://dataxapi.com/apis/wechat/), [Soci
 
 ### How much does the WeChat Search articles and videos API cost?
 
-$0.0200 per call. The most one call can cost is $0.0200.
+$0.0200 per call. The most one call (one page) can cost is $0.0200. With limit, one request is at most 5 pages, $0.1.
 
 ### When am I not charged?
 
@@ -422,8 +424,8 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 20 items a page, 30 at most. The page size is the platform's; limit is not accepted. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 20 items a page, 30 at most. The page size is the platform's; with limit one request gets several pages, at most 5, each charged as one call ($0.02), so at most $0.1. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ---
 
-Last checked 2026-12-07 06:20 UTC. Catalog revision 13f11d869e64208f. [HTML version](https://dataxapi.com/apis/wechat/posts/search/)
+Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/wechat/posts/search/)

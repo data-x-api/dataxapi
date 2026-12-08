@@ -4,7 +4,7 @@
 
 > 9 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## instagram.comments.replies.list
 
@@ -12,7 +12,7 @@ Get a page of the replies to an Instagram comment, by the comment's ID and its p
 
 - Name: Instagram comment replies API
 - Request: `GET /v1/instagram/comments/replies/list`
-- Parameters: `id` (required), `post_id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `post_id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/instagram/comments/replies/list.md
 
 ## instagram.hashtags.posts.list
@@ -21,7 +21,7 @@ Get a page of the newest Instagram posts under a hashtag, by its name, about 33 
 
 - Name: Instagram hashtag posts API
 - Request: `GET /v1/instagram/hashtags/posts/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/instagram/hashtags/posts/list.md
 
 ## instagram.posts.comments.list
@@ -30,7 +30,7 @@ Get a page of comments on an Instagram post or reel by shortcode or link, about 
 
 - Name: Instagram post comments API
 - Request: `GET /v1/instagram/posts/comments/list`
-- Parameters: `id`, `url`, `cursor`, `view`, `fields`; give exactly one of id, url
+- Parameters: `id`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/instagram/posts/comments/list.md
 
 ## instagram.posts.get
@@ -66,7 +66,7 @@ Get a page of what an Instagram user posted, by handle, 12 a page, or its reels 
 
 - Name: Instagram user posts API
 - Request: `GET /v1/instagram/users/posts/list`
-- Parameters: `username` (required), `type`, `cursor`, `view`, `fields`
+- Parameters: `username` (required), `type`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/instagram/users/posts/list.md
 
 ## instagram.users.search

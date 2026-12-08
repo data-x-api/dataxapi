@@ -4,7 +4,7 @@
 
 > 10 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## kuaishou.comments.replies.list
 
@@ -12,7 +12,7 @@ Get a page of the replies under a Kuaishou comment, by the comment's ID and its 
 
 - Name: Kuaishou comment replies API
 - Request: `GET /v1/kuaishou/comments/replies/list`
-- Parameters: `id` (required), `post_id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `post_id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/kuaishou/comments/replies/list.md
 
 ## kuaishou.trends.list
@@ -39,7 +39,7 @@ Search Kuaishou accounts by terms, a page at a time, with only verified accounts
 
 - Name: Kuaishou user search API
 - Request: `GET /v1/kuaishou/users/search`
-- Parameters: `query` (required), `filter`, `gender`, `sort`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `filter`, `gender`, `sort`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/kuaishou/users/search.md
 
 ## kuaishou.users.videos.list
@@ -57,7 +57,7 @@ Get a page of top-level comments on a Kuaishou video: text, commenter, likes, ti
 
 - Name: Kuaishou video comments API
 - Request: `GET /v1/kuaishou/videos/comments/list`
-- Parameters: `id`, `url`, `cursor`, `view`, `fields`; give exactly one of id, url
+- Parameters: `id`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/kuaishou/videos/comments/list.md
 
 ## kuaishou.videos.get
@@ -84,7 +84,7 @@ Search Kuaishou posts by terms, a page at a time, sorted newest or most liked fi
 
 - Name: Kuaishou video search API
 - Request: `GET /v1/kuaishou/videos/search`
-- Parameters: `query` (required), `sort`, `published_within`, `duration`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `published_within`, `duration`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/kuaishou/videos/search.md
 
 ## kuaishou.videos.media.get

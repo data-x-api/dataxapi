@@ -4,7 +4,7 @@
 
 > 13 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## weibo.comments.replies.list
 
@@ -12,7 +12,7 @@ Get a page of replies to a Weibo comment by comment ID: text, replier, likes, wh
 
 - Name: Weibo comment replies API
 - Request: `GET /v1/weibo/comments/replies/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/weibo/comments/replies/list.md
 
 ## weibo.posts.comments.list
@@ -21,7 +21,7 @@ Get a page of comments on a Weibo post by post ID: text, commenter, likes, reply
 
 - Name: Weibo post comments API
 - Request: `GET /v1/weibo/posts/comments/list`
-- Parameters: `id`, `url`, `cursor`, `view`, `fields`; give exactly one of id, url
+- Parameters: `id`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/weibo/posts/comments/list.md
 
 ## weibo.posts.get
@@ -57,7 +57,7 @@ Get a page of Weibo posts for search terms, newest first: text (a long post is c
 
 - Name: Weibo realtime search API
 - Request: `GET /v1/weibo/posts/search`
-- Parameters: `query` (required), `cursor`, `view`, `fields`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/weibo/posts/search.md
 
 ## weibo.trends.list
@@ -75,7 +75,7 @@ Get a page of the accounts following a Weibo user, 20 a page: name, bio, avatar,
 
 - Name: Weibo user followers API
 - Request: `GET /v1/weibo/users/followers/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/weibo/users/followers/list.md
 
 ## weibo.users.get
@@ -93,7 +93,7 @@ Get a page of the posts on a Weibo user's profile (their own and their reposts) 
 
 - Name: Weibo user posts API
 - Request: `GET /v1/weibo/users/posts/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/weibo/users/posts/list.md
 
 ## weibo.users.search
@@ -102,7 +102,7 @@ Get a page of Weibo users for search terms: ID, name, avatar, profile link. Up t
 
 - Name: Weibo user search API
 - Request: `GET /v1/weibo/users/search`
-- Parameters: `query` (required), `cursor`, `view`, `fields`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/weibo/users/search.md
 
 ## weibo.posts.media.get

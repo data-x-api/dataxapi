@@ -4,7 +4,7 @@
 
 > 4 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## facebook.pages.get
 
@@ -21,7 +21,7 @@ Get a page of the posts a Facebook page published, by page ID, handle or link: t
 
 - Name: Facebook page posts API
 - Request: `GET /v1/facebook/pages/posts/list`
-- Parameters: `id`, `username`, `url`, `cursor`, `view`, `fields`; give exactly one of id, username, url
+- Parameters: `id`, `username`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, username, url
 - Whole contract: https://dataxapi.com/apis/facebook/pages/posts/list.md
 
 ## facebook.posts.comments.list
@@ -30,7 +30,7 @@ Get a page of the comments on a Facebook post or reel by the post's ID: text, co
 
 - Name: Facebook post comments API
 - Request: `GET /v1/facebook/posts/comments/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/facebook/posts/comments/list.md
 
 ## facebook.posts.get

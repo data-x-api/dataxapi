@@ -4,7 +4,7 @@
 
 > 2 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## pinterest.pins.get
 
@@ -21,5 +21,5 @@ Find Pinterest pins by search terms: title, description, picture, who pinned it 
 
 - Name: Pinterest pin search API
 - Request: `GET /v1/pinterest/pins/search`
-- Parameters: `query` (required), `cursor`, `view`, `fields`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/pinterest/pins/search.md

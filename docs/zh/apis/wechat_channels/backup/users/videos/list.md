@@ -31,6 +31,7 @@ wechat_channels.users.videos.list 的备用版：参数和返回相同，另一�
 | --- | --- | --- | --- |
 | `id` | 文本 | 是 | 视频号账号编号，v2_ 开头、@finder 结尾。可以用 wechat_channels.users.search 按名称找，也可以用 wechat_channels.videos.get 查这个账号的作品（传分享链接或搜索结果的 export_id），返回的 author.id 就是它。App 里显示的 sph 开头的视频号 ID 不能用。示例：`v2_060000231003b20faec8c5e5811dc3ddce02ec30b0772029a703e1b9f446ba147658bbcfab81@finder`。 |
 | `cursor` | 文本 |  | 上一页返回的游标。把上一页的 `page.next_cursor` 原样带上。每翻一页按一次调用收费。 |
+| `limit` | 整数 |  | 要多少条，1 到 100。超过一页时服务端替你翻：按 limit ÷ 15 向上取整翻页，最多 7 页，每翻一页按一次调用收费。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
@@ -84,7 +85,7 @@ wechat_channels.users.videos.list 的备用版：参数和返回相同，另一�
 
 ## 翻页
 
-每页约 15 条，最多 30 条。每页条数由平台决定，不收 `limit`。
+每页约 15 条，最多 30 条。每页条数由平台决定；带 `limit` 一次请求可以多拿几页，最多 7 页，每翻一页按一次调用收费（$0.06），最多 $0.42。
 
 取下一页时把 `page.next_cursor` 作为 `cursor` 带上；游标有效期 1 小时。最后一页的 `page.has_more` 是 false。
 
@@ -95,9 +96,10 @@ wechat_channels.users.videos.list 的备用版：参数和返回相同，另一�
 | 返回了数据 | $0.0600，每次调用收一次 |
 | 每翻一页 | 按一次调用另收 |
 | 参数不合法、出错、超时 | 不收费 |
-| 单次最高扣费 | $0.0600 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 一次调用（一页）最高扣费 | $0.0600 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 7 页：一次请求最多 $0.42；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-07 06:20 UTC，按价目版本 70，2026-12-06 09:04 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-08 06:18 UTC，按价目版本 73，2026-12-08 04:01 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -437,7 +439,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ### 微信视频号用户作品（备用版） API 多少钱？
 
-$0.0600 一次。单次最高扣费 $0.0600。
+$0.0600 一次。一次调用（一页）最高扣费 $0.0600。带 limit 一次请求最多翻 7 页、$0.42。
 
 ### 什么情况下不收费？
 
@@ -445,7 +447,7 @@ $0.0600 一次。单次最高扣费 $0.0600。
 
 ### 一次返回多少条？怎么翻页？
 
-每页约 15 条，最多 30 条。每页条数由平台决定，不收 limit。取下一页时把 page.next_cursor 作为 cursor 带上；游标有效期 1 小时。最后一页的 page.has_more 是 false。
+每页约 15 条，最多 30 条。每页条数由平台决定；带 limit 一次请求可以多拿几页，最多 7 页，每翻一页按一次调用收费（$0.06），最多 $0.42。取下一页时把 page.next_cursor 作为 cursor 带上；游标有效期 1 小时。最后一页的 page.has_more 是 false。
 
 ### 对象不存在会怎样？
 
@@ -453,4 +455,4 @@ $0.0600 一次。单次最高扣费 $0.0600。
 
 ---
 
-最后核对于 2026-12-07 06:20 UTC。目录修订号 13f11d869e64208f。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/backup/users/videos/list/)
+最后核对于 2026-12-08 06:18 UTC。目录修订号 f063a443a14d701d。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/backup/users/videos/list/)

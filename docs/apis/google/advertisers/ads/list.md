@@ -31,6 +31,7 @@ The first 3 rows of a response recorded 2026-10-12 21:59 UTC.
 | `region` | text |  | Only ads shown in this country or region, by its two-letter code; all of them when left out. Example: `US`. |
 | `type` | text |  | Only ads of this format; all of them when left out. Values: `text`, `image`, `video`. Example: `video`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 40) pages, at most 3, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -67,7 +68,7 @@ Typical size of one item: `compact` 341 B, `standard` 401 B, `full` 401 B (measu
 
 ## Paging
 
-40 items a page. The page size is the platform's; `limit` is not accepted.
+40 items a page. The page size is the platform's; with `limit` one request gets several pages, at most 3, each charged as one call ($0.002), so at most $0.006.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -78,9 +79,10 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | A result with data | $0.0020, once per call |
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| A request with `limit` (several pages) | each page charged as one call, at most 3 pages: $0.0060 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-07 06:20 UTC, under price book 70, in effect since 2026-12-06 09:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -373,7 +375,7 @@ Related: [All Google Ads endpoints](https://dataxapi.com/apis/google/), [Ads dat
 
 ### How much does the Google advertiser's ads API cost?
 
-$0.0020 per call. The most one call can cost is $0.0020.
+$0.0020 per call. The most one call (one page) can cost is $0.0020. With limit, one request is at most 3 pages, $0.0060.
 
 ### When am I not charged?
 
@@ -381,7 +383,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-40 items a page. The page size is the platform's; limit is not accepted. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+40 items a page. The page size is the platform's; with limit one request gets several pages, at most 3, each charged as one call ($0.002), so at most $0.006. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -389,4 +391,4 @@ An advertiser that does not exist cannot be told from one without ads: both retu
 
 ---
 
-Last checked 2026-12-07 06:20 UTC. Catalog revision 13f11d869e64208f. [HTML version](https://dataxapi.com/apis/google/advertisers/ads/list/)
+Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/google/advertisers/ads/list/)

@@ -4,7 +4,7 @@
 
 > 19 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## tiktok.ads.search
 
@@ -12,7 +12,7 @@ Search TikTok's public Ads Library (ads shown in Europe) by keyword or by the ad
 
 - Name: TikTok Ads Library search API
 - Request: `GET /v1/tiktok/ads/search`
-- Parameters: `query`, `advertiser`, `cursor`, `view`, `fields`; give exactly one of query, advertiser
+- Parameters: `query`, `advertiser`, `cursor`, `limit`, `view`, `fields`; give exactly one of query, advertiser
 - Whole contract: https://dataxapi.com/apis/tiktok/ads/search.md
 
 ## tiktok.ads.get
@@ -30,7 +30,7 @@ Get a page of the replies to a TikTok comment, by the comment's ID and its video
 
 - Name: TikTok comment replies API
 - Request: `GET /v1/tiktok/comments/replies/list`
-- Parameters: `id` (required), `post_id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `post_id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/tiktok/comments/replies/list.md
 
 ## tiktok.creative_center.ads.get
@@ -48,7 +48,7 @@ Search the Top Ads of TikTok's Creative Center by keyword: the ad's video, capti
 
 - Name: TikTok Creative Center Top Ads search API
 - Request: `GET /v1/tiktok/creative_center/ads/search`
-- Parameters: `query` (required), `region`, `window`, `sort`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `region`, `window`, `sort`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/tiktok/creative_center/ads/search.md
 
 ## tiktok.hashtags.videos.list
@@ -57,7 +57,7 @@ Get a page of the TikTok videos under a hashtag, by its name, about 20 a page: c
 
 - Name: TikTok hashtag videos API
 - Request: `GET /v1/tiktok/hashtags/videos/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/tiktok/hashtags/videos/list.md
 
 ## tiktok.users.get
@@ -75,7 +75,7 @@ Search TikTok accounts by keyword, 30 a page: handle, name, follower, following 
 
 - Name: TikTok user search API
 - Request: `GET /v1/tiktok/users/search`
-- Parameters: `query` (required), `cursor`, `view`, `fields`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/tiktok/users/search.md
 
 ## tiktok.users.videos.list
@@ -84,7 +84,7 @@ Get a page of the videos a TikTok user posted, by handle, 10 a page: caption, en
 
 - Name: TikTok user videos API
 - Request: `GET /v1/tiktok/users/videos/list`
-- Parameters: `username` (required), `sort`, `cursor`, `view`, `fields`
+- Parameters: `username` (required), `sort`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/tiktok/users/videos/list.md
 
 ## tiktok.videos.comments.list
@@ -93,7 +93,7 @@ Get a page of comments on a TikTok video by ID or link, 50 a page: text, comment
 
 - Name: TikTok video comments API
 - Request: `GET /v1/tiktok/videos/comments/list`
-- Parameters: `id`, `url`, `cursor`, `view`, `fields`; give exactly one of id, url
+- Parameters: `id`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/tiktok/videos/comments/list.md
 
 ## tiktok.videos.get
@@ -111,7 +111,7 @@ Search TikTok videos by keyword, 30 a page; sort by relevance, likes or time pos
 
 - Name: TikTok video search API
 - Request: `GET /v1/tiktok/videos/search`
-- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/tiktok/videos/search.md
 
 ## tiktok.videos.transcript.get
@@ -156,7 +156,7 @@ Get a page of the products a TikTok Shop seller in the United States has on sale
 
 - Name: TikTok Shop seller products API
 - Request: `GET /v1/tiktok/shop/sellers/products/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/tiktok/shop/sellers/products/list.md
 
 ## tiktok.users.followers.list
@@ -165,7 +165,7 @@ Get a page of the accounts following a TikTok user, by handle, 50 a page, newest
 
 - Name: TikTok user followers API
 - Request: `GET /v1/tiktok/users/followers/list`
-- Parameters: `username` (required), `cursor`, `view`, `fields`
+- Parameters: `username` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/tiktok/users/followers/list.md
 
 ## tiktok.videos.media.get

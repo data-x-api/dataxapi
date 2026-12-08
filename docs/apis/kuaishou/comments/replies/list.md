@@ -28,6 +28,7 @@ The first 2 rows of a response recorded 2026-10-12 18:59 UTC.
 | `id` | text | Yes | Comment ID (a top-level comment), a string of digits. Example: `908850553827`. |
 | `post_id` | text | Yes | ID of the video the comment is under: the part of the video's web link that starts with 3x. Example: `3xgarycnydawq3g`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 12) pages, at most 9, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -65,7 +66,7 @@ Typical size of one item: `compact` 183 B, `standard` 304 B, `full` 335 B (measu
 
 ## Paging
 
-About 12 items a page, 20 at most. The page size is the platform's; `limit` is not accepted.
+About 12 items a page, 20 at most. The page size is the platform's; with `limit` one request gets several pages, at most 9, each charged as one call ($0.002), so at most $0.018.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -76,9 +77,10 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | A result with data | $0.0020, once per call |
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| A request with `limit` (several pages) | each page charged as one call, at most 9 pages: $0.0180 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-07 06:20 UTC, under price book 70, in effect since 2026-12-06 09:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -373,7 +375,7 @@ Related: [All Kuaishou endpoints](https://dataxapi.com/apis/kuaishou/), [Social 
 
 ### How much does the Kuaishou comment replies API cost?
 
-$0.0020 per call. The most one call can cost is $0.0020.
+$0.0020 per call. The most one call (one page) can cost is $0.0020. With limit, one request is at most 9 pages, $0.0180.
 
 ### When am I not charged?
 
@@ -381,7 +383,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 12 items a page, 20 at most. The page size is the platform's; limit is not accepted. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 12 items a page, 20 at most. The page size is the platform's; with limit one request gets several pages, at most 9, each charged as one call ($0.002), so at most $0.018. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -389,4 +391,4 @@ A comment that does not exist cannot be told from a comment without replies: bot
 
 ---
 
-Last checked 2026-12-07 06:20 UTC. Catalog revision 13f11d869e64208f. [HTML version](https://dataxapi.com/apis/kuaishou/comments/replies/list/)
+Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/kuaishou/comments/replies/list/)

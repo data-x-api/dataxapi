@@ -4,7 +4,7 @@
 
 > 3 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## telegram.channels.get
 
@@ -21,7 +21,7 @@ Get a page of a public Telegram channel's messages by its handle, newest first: 
 
 - Name: Telegram channel messages API
 - Request: `GET /v1/telegram/channels/messages/list`
-- Parameters: `username` (required), `cursor`, `view`, `fields`
+- Parameters: `username` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/telegram/channels/messages/list.md
 
 ## telegram.messages.get

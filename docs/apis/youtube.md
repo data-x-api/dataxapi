@@ -4,7 +4,7 @@
 
 > 10 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## youtube.channels.get
 
@@ -21,7 +21,7 @@ Find YouTube channels by search terms: name, handle, description, subscriber cou
 
 - Name: YouTube channel search API
 - Request: `GET /v1/youtube/channels/search`
-- Parameters: `query` (required), `cursor`, `view`, `fields`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/youtube/channels/search.md
 
 ## youtube.channels.videos.list
@@ -30,7 +30,7 @@ Get a page of a YouTube channel's videos or Shorts by channel ID or handle, newe
 
 - Name: YouTube channel videos API
 - Request: `GET /v1/youtube/channels/videos/list`
-- Parameters: `id`, `username`, `type`, `sort`, `cursor`, `view`, `fields`; give exactly one of id, username
+- Parameters: `id`, `username`, `type`, `sort`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, username
 - Whole contract: https://dataxapi.com/apis/youtube/channels/videos/list.md
 
 ## youtube.comments.replies.list
@@ -39,7 +39,7 @@ Get a page of the replies to a YouTube comment, by the replies token the comment
 
 - Name: YouTube comment replies API
 - Request: `GET /v1/youtube/comments/replies/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/youtube/comments/replies/list.md
 
 ## youtube.videos.comments.list
@@ -48,7 +48,7 @@ Get a page of comments on a YouTube video by ID or link, top or newest first: te
 
 - Name: YouTube video comments API
 - Request: `GET /v1/youtube/videos/comments/list`
-- Parameters: `id`, `url`, `sort`, `cursor`, `view`, `fields`; give exactly one of id, url
+- Parameters: `id`, `url`, `sort`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/youtube/videos/comments/list.md
 
 ## youtube.videos.get
@@ -66,7 +66,7 @@ Find YouTube videos by search terms, by relevance or by views, within a time win
 
 - Name: YouTube video search API
 - Request: `GET /v1/youtube/videos/search`
-- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/youtube/videos/search.md
 
 ## youtube.videos.transcript.get
@@ -84,7 +84,7 @@ Get a page of the posts on a YouTube channel's Posts tab (once Community) by cha
 
 - Name: YouTube channel posts API
 - Request: `GET /v1/youtube/channels/posts/list`
-- Parameters: `id`, `username`, `cursor`, `view`, `fields`; give exactly one of id, username
+- Parameters: `id`, `username`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, username
 - Whole contract: https://dataxapi.com/apis/youtube/channels/posts/list.md
 
 ## youtube.posts.get

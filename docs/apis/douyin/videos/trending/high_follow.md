@@ -18,6 +18,7 @@ This is the Douyin trending videos API with `board=high_follow`. Get a Douyin vi
 | --- | --- | --- | --- |
 | `board` | text |  | On this page it is fixed: `board=high_follow`. Which board: breakouts from small accounts, highest like rate, highest completion rate, highest follow rate. Values: `low_fan` (default), `high_like`, `high_completion`, `high_follow`. Example: `high_follow`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 9) pages, at most 10, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -71,7 +72,7 @@ A field with no value on an item is `null`. A field this endpoint cannot give is
 
 ## Paging
 
-About 9 items a page, 10 at most. The page size is the platform's; `limit` is not accepted.
+About 9 items a page, 10 at most. The page size is the platform's; with `limit` one request gets several pages, at most 10, each charged as one call ($0.002), so at most $0.02.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -84,9 +85,10 @@ Answers come from a shared snapshot refreshed every 10 minutes; `meta.cached` sa
 | A result with data | $0.0020, once per call |
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.0200 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-07 06:20 UTC, under price book 70, in effect since 2026-12-06 09:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -281,7 +283,7 @@ Related: [All Douyin endpoints](https://dataxapi.com/apis/douyin/), [Social medi
 
 ### How much does the Douyin high-follower-conversion ranking API cost?
 
-$0.0020 per call. The most one call can cost is $0.0020.
+$0.0020 per call. The most one call (one page) can cost is $0.0020. With limit, one request is at most 10 pages, $0.0200.
 
 ### When am I not charged?
 
@@ -289,8 +291,8 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 9 items a page, 10 at most. The page size is the platform's; limit is not accepted. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 9 items a page, 10 at most. The page size is the platform's; with limit one request gets several pages, at most 10, each charged as one call ($0.002), so at most $0.02. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ---
 
-Last checked 2026-12-07 06:20 UTC. Catalog revision 13f11d869e64208f. [HTML version](https://dataxapi.com/apis/douyin/videos/trending/high_follow/)
+Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/douyin/videos/trending/high_follow/)

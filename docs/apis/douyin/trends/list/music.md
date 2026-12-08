@@ -18,6 +18,7 @@ This is the Douyin hot search board API with `board=music`. Get a Douyin hot lis
 | --- | --- | --- | --- |
 | `board` | text |  | On this page it is fixed: `board=music`. Which list: hot searches, rising topics, topic ranking, top search terms, the music chart. Values: `hot_search` (default), `rising`, `topics`, `searches`, `music`. Example: `music`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want; with this value everything comes in one page, so it asks no more. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -54,7 +55,7 @@ With `board=music`: `rank`, `ext.views`, `ext.videos` not returned.
 
 ## Paging
 
-About 50 items a page, 51 at most. The page size is the platform's; `limit` is not accepted.
+About 50 items a page, 51 at most. With this value everything comes in one page; `limit` gets no more.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -71,9 +72,9 @@ Answers come from a shared snapshot refreshed every 10 minutes; `meta.cached` sa
 | A result with data | $0.0020, once per call |
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-07 06:20 UTC, under price book 70, in effect since 2026-12-06 09:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -274,7 +275,7 @@ Related: [All Douyin endpoints](https://dataxapi.com/apis/douyin/), [Social medi
 
 ### How much does the Douyin music chart API cost?
 
-$0.0020 per call. The most one call can cost is $0.0020.
+$0.0020 per call. The most one call (one page) can cost is $0.0020.
 
 ### When am I not charged?
 
@@ -282,8 +283,8 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 50 items a page, 51 at most. The page size is the platform's; limit is not accepted. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 50 items a page, 51 at most. With this value everything comes in one page; limit gets no more. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ---
 
-Last checked 2026-12-07 06:20 UTC. Catalog revision 13f11d869e64208f. [HTML version](https://dataxapi.com/apis/douyin/trends/list/music/)
+Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/douyin/trends/list/music/)

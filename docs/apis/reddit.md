@@ -4,7 +4,7 @@
 
 > 11 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## reddit.posts.comments.list
 
@@ -12,7 +12,7 @@ Get a page of comments on a Reddit post by ID or link: text, commenter, score, r
 
 - Name: Reddit post comments API
 - Request: `GET /v1/reddit/posts/comments/list`
-- Parameters: `id`, `url`, `sort`, `cursor`, `view`, `fields`; give exactly one of id, url
+- Parameters: `id`, `url`, `sort`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/reddit/posts/comments/list.md
 
 ## reddit.posts.get
@@ -30,7 +30,7 @@ Get a page of Reddit posts matching a search, by relevance, newest or top score,
 
 - Name: Reddit post search API
 - Request: `GET /v1/reddit/posts/search`
-- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `published_within`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/reddit/posts/search.md
 
 ## reddit.posts.trending
@@ -39,7 +39,7 @@ Get a page of the posts on Reddit's Popular feed: title, text, author, community
 
 - Name: Reddit popular posts API
 - Request: `GET /v1/reddit/posts/trending`
-- Parameters: `board`, `cursor`, `view`, `fields`
+- Parameters: `board`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/reddit/posts/trending.md
 
 ## reddit.subreddits.posts.list
@@ -48,7 +48,7 @@ Get a page of the posts of a Reddit community by its name, hot, newest or top sc
 
 - Name: Reddit community posts API
 - Request: `GET /v1/reddit/subreddits/posts/list`
-- Parameters: `id` (required), `sort`, `window`, `cursor`, `view`, `fields`
+- Parameters: `id` (required), `sort`, `window`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/reddit/subreddits/posts/list.md
 
 ## reddit.trends.list
@@ -75,7 +75,7 @@ Get a page of the posts a Reddit user has made, newest first. Up to 25 items a c
 
 - Name: Reddit user posts API
 - Request: `GET /v1/reddit/users/posts/list`
-- Parameters: `username` (required), `cursor`, `view`, `fields`
+- Parameters: `username` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/reddit/users/posts/list.md
 
 ## reddit.subreddits.get

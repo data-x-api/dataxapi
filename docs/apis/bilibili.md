@@ -4,7 +4,7 @@
 
 > 11 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 13f11d869e64208f, price book 70.
+Generated from catalog revision f063a443a14d701d, price book 73.
 
 ## bilibili.comments.replies.list
 
@@ -12,7 +12,7 @@ Get a page of replies to a Bilibili comment, by the comment's ID and its video's
 
 - Name: Bilibili comment replies API
 - Request: `GET /v1/bilibili/comments/replies/list`
-- Parameters: `id` (required), `post_id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `post_id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/bilibili/comments/replies/list.md
 
 ## bilibili.trends.list
@@ -39,7 +39,7 @@ Get a page of the videos a Bilibili user uploaded, newest first: title, descript
 
 - Name: Bilibili user videos API
 - Request: `GET /v1/bilibili/users/videos/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/bilibili/users/videos/list.md
 
 ## bilibili.videos.comments.list
@@ -48,7 +48,7 @@ Get a page of comments on a Bilibili video by BV number, top or newest first: te
 
 - Name: Bilibili video comments API
 - Request: `GET /v1/bilibili/videos/comments/list`
-- Parameters: `id` (required), `sort`, `cursor`, `view`, `fields`
+- Parameters: `id` (required), `sort`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/bilibili/videos/comments/list.md
 
 ## bilibili.videos.get
@@ -75,7 +75,7 @@ Get a page of Bilibili videos for search terms, by relevance, newest or most pla
 
 - Name: Bilibili video search API
 - Request: `GET /v1/bilibili/videos/search`
-- Parameters: `query` (required), `sort`, `cursor`, `view`, `fields`
+- Parameters: `query` (required), `sort`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/bilibili/videos/search.md
 
 ## bilibili.videos.trending
@@ -84,7 +84,7 @@ Get a page of Bilibili's popular videos: title, description, uploader, views, li
 
 - Name: Bilibili popular videos API
 - Request: `GET /v1/bilibili/videos/trending`
-- Parameters: `cursor`, `view`, `fields`
+- Parameters: `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/bilibili/videos/trending.md
 
 ## bilibili.videos.media.get
@@ -102,7 +102,7 @@ The backup of Bilibili user videos, to call when the original cannot serve: the 
 
 - Name: Bilibili user videos (backup) API
 - Request: `GET /v1/bilibili/backup/users/videos/list`
-- Parameters: `id` (required), `cursor`, `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/bilibili/backup/users/videos/list.md
 
 ## How this differs from Bilibili's official open platform

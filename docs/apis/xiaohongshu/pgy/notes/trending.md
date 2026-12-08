@@ -35,6 +35,7 @@ The first 7 rows of a response recorded 2026-11-07 04:28 UTC.
 | `window` | text |  | Over how many of the last days: 3d, 7d, 14d or 30d; 7d by default. Values: `3d`, `7d` (default), `14d`, `30d`. Example: `7d`. |
 | `type` | text |  | Image notes (image) or video notes (video) only; leave out for both. Values: `image`, `video`. Example: `video`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 34) pages, at most 3, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -88,7 +89,7 @@ Typical size of one item: `compact` 374 B, `standard` 798 B, `full` 821 B (measu
 
 ## Paging
 
-34 items a page. The page size is the platform's; `limit` is not accepted.
+34 items a page. The page size is the platform's; with `limit` one request gets several pages, at most 3, each charged as one call ($0.04), so at most $0.12.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -101,9 +102,10 @@ Answers come from a shared snapshot refreshed every 10 minutes; `meta.cached` sa
 | A result with data | $0.0400, once per call |
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0400 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call (one page) can cost | $0.0400 (send `X-Max-Price` to refuse anything above your own limit) |
+| A request with `limit` (several pages) | each page charged as one call, at most 3 pages: $0.12 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-07 06:20 UTC, under price book 70, in effect since 2026-12-06 09:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -415,7 +417,7 @@ Related: [All Xiaohongshu PGY endpoints](https://dataxapi.com/apis/xiaohongshu/p
 
 ### How much does the Xiaohongshu (RedNote) PGY trending notes API cost?
 
-$0.0400 per call. The most one call can cost is $0.0400.
+$0.0400 per call. The most one call (one page) can cost is $0.0400. With limit, one request is at most 3 pages, $0.12.
 
 ### When am I not charged?
 
@@ -423,8 +425,8 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-34 items a page. The page size is the platform's; limit is not accepted. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+34 items a page. The page size is the platform's; with limit one request gets several pages, at most 3, each charged as one call ($0.04), so at most $0.12. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ---
 
-Last checked 2026-12-07 06:20 UTC. Catalog revision 13f11d869e64208f. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/notes/trending/)
+Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/notes/trending/)
