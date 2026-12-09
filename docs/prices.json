@@ -1,9 +1,9 @@
 {
- "revision": "f063a443a14d701d",
- "generated_from": "catalog revision f063a443a14d701d, price book 73",
+ "revision": "8de67855f8801344",
+ "generated_from": "catalog revision 8de67855f8801344, price book 77",
  "prices": {
-  "version": "73",
-  "effective_at": "2026-12-08T04:01:12.300Z",
+  "version": "77",
+  "effective_at": "2026-12-08T21:25:49.621Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -11,6 +11,7 @@
   "failed_call": "not charged",
   "object_not_found": "charged what `charge_when_not_found` says for the endpoint; not charged where it has none",
   "next_page": "a new call, charged on its own",
+  "name_lookup": "where an endpoint takes a name or a video link in place of an ID, the ID is looked up first by a call of the search endpoint its docs name, charged at that endpoint's price; `meta.lookups` says what each lookup cost. A lookup the same account made within the hour is used again, free",
   "empty_result": "charged what `charge_when_empty` says for the endpoint",
   "unit_minute": "`price` for each transcript delivered, plus `per_minute` for each minute of video whose speech is recognised (a part minute counts as one); nothing a minute when the platform's own captions are used. An answer that is still `processing`, and a transcript fetched again after it was paid for, are free. `max_charge` is the most for a video of up to 5 minutes; a longer one, up to 2 hours, is charged by its actual minutes"
  },
@@ -541,6 +542,15 @@
    "docs": "https://dataxapi.com/apis/google/ads/get/"
   },
   {
+   "id": "google.ads.media.get",
+   "path": "/v1/google/ads/media/get",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google/ads/media/get/"
+  },
+  {
    "id": "google.advertisers.ads.list",
    "path": "/v1/google/advertisers/ads/list",
    "unit": "call",
@@ -862,10 +872,19 @@
    "id": "tiktok.creative_center.ads.top.list",
    "path": "/v1/tiktok/creative_center/ads/top/list",
    "unit": "call",
-   "price": "0.002",
-   "max_charge": "0.002",
-   "charge_when_empty": "0.002",
+   "price": "0.07",
+   "max_charge": "0.07",
+   "charge_when_empty": "0.07",
    "docs": "https://dataxapi.com/apis/tiktok/creative_center/ads/top/list/"
+  },
+  {
+   "id": "tiktok.creative_center.ads.top.search",
+   "path": "/v1/tiktok/creative_center/ads/top/search",
+   "unit": "call",
+   "price": "0.12",
+   "max_charge": "0.12",
+   "charge_when_empty": "0.12",
+   "docs": "https://dataxapi.com/apis/tiktok/creative_center/ads/top/search/"
   },
   {
    "id": "tiktok.creative_center.ads.search",
@@ -2520,6 +2539,15 @@
    "max_charge": "0.002",
    "charge_when_empty": "0.002",
    "docs": "https://dataxapi.com/apis/google_maps/places/nearby/search/"
+  },
+  {
+   "id": "tieba.posts.search",
+   "path": "/v1/tieba/posts/search",
+   "unit": "call",
+   "price": "0.021",
+   "max_charge": "0.021",
+   "charge_when_empty": "0.021",
+   "docs": "https://dataxapi.com/apis/tieba/posts/search/"
   },
   {
    "id": "instagram.users.followers.list",

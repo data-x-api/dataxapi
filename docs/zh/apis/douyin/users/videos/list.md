@@ -33,7 +33,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `id` | 文本 | `id`、`url` 里给且只给一个 | 账号编号（sec_uid，MS4w 开头的那一串）。手里只有主页链接或分享文字时，填到 url。示例：`MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`。 |
-| `url` | 文本 | `id`、`url` 里给且只给一个 | 账号主页链接，原样粘贴即可：网页链接 https://www.douyin.com/user/…、手机分享页链接、App 复制出来的 v.douyin.com 短链接，或含这些链接的整段分享文字。短链接由我们打开一次，看它跳到哪个账号。示例：`https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`。长链接：`https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`。带链接的分享文案：`长按复制此条消息，打开抖音搜索，查看TA的更多作品。 https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`。 |
+| `url` | 文本 | `id`、`url` 里给且只给一个 | 账号主页链接，原样粘贴即可：网页链接 https://www.douyin.com/user/…、手机分享页链接、App 复制出来的 v.douyin.com 短链接，或含这些链接的整段分享文字。短链接由我们打开一次，看它跳到哪个账号。填这个账号的一条视频链接也行：我们先用 douyin.videos.get 查出发布者，这次查找另收一次费。示例：`https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`。长链接：`https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`。带链接的分享文案：`长按复制此条消息，打开抖音搜索，查看TA的更多作品。 https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`。 |
 | `cursor` | 文本 |  | 上一页返回的游标。把上一页的 `page.next_cursor` 原样带上。每翻一页按一次调用收费。 |
 | `limit` | 整数 |  | 要多少条，1 到 100。超过一页时服务端替你翻：按 limit ÷ 20 向上取整翻页，最多 5 页，每翻一页按一次调用收费。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
@@ -105,8 +105,9 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 一次调用（一页）最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.0100；带 `X-Max-Price` 时只翻它够的页数 |
+| 填视频链接调用 | 另加一次查找：`douyin.videos.get` 现价 $0.0020；连同查找单次最高 $0.0040，`X-Max-Price` 要够这个数 |
 
-价格读取于 2026-12-08 06:18 UTC，按价目版本 73，2026-12-08 04:01 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-09 06:19 UTC，按价目版本 77，2026-12-08 21:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -443,4 +444,4 @@ $0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次
 
 ---
 
-最后核对于 2026-12-08 06:18 UTC。目录修订号 f063a443a14d701d。 [网页版](https://dataxapi.com/zh/apis/douyin/users/videos/list/)
+最后核对于 2026-12-09 06:19 UTC。目录修订号 8de67855f8801344。 [网页版](https://dataxapi.com/zh/apis/douyin/users/videos/list/)

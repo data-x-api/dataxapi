@@ -29,7 +29,7 @@ The first 4 rows of a response recorded 2026-10-12 19:01 UTC.
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `id` | text | give exactly one of `id`, `url` | Account ID (the sec_uid, the string that starts with MS4w). With only a profile link or a share text, give it as url. Example: `MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`. |
-| `url` | text | give exactly one of `id`, `url` | Link to the profile, pasted as it is: the https://www.douyin.com/user/… web link, the page a share opens on a phone, the v.douyin.com short link the app copies, or a whole share text with one of these in it. A short link is opened once to see which account it leads to. Example: `https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`. Full link: `https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`. Share text with a link inside: `长按复制此条消息，打开抖音搜索，查看TA的更多作品。 https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`. |
+| `url` | text | give exactly one of `id`, `url` | Link to the profile, pasted as it is: the https://www.douyin.com/user/… web link, the page a share opens on a phone, the v.douyin.com short link the app copies, or a whole share text with one of these in it. A short link is opened once to see which account it leads to. A link to one of its videos works too: we find who posted it with douyin.videos.get first, charged as one more call. Example: `https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`. Full link: `https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`. Share text with a link inside: `长按复制此条消息，打开抖音搜索，查看TA的更多作品。 https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -82,8 +82,9 @@ One object per call: there is nothing to page.
 | The object does not exist (404) | not charged |
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| Called with a video link | one lookup more: `douyin.videos.get`, $0.0020 now; with it, $0.0040 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -351,4 +352,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/douyin/users/get/)
+Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/douyin/users/get/)

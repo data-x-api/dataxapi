@@ -13,7 +13,7 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | [WeChat Search API](#wechat-search-api) | 6 | [`apis/wechat.md`](apis/wechat.md) |
 | [Xiaohongshu (RedNote) API](#xiaohongshu-rednote-api) | 33 | [`apis/xiaohongshu.md`](apis/xiaohongshu.md) |
 | [Douyin API](#douyin-api) | 56 | [`apis/douyin.md`](apis/douyin.md) |
-| [TikTok API](#tiktok-api) | 28 | [`apis/tiktok.md`](apis/tiktok.md) |
+| [TikTok API](#tiktok-api) | 29 | [`apis/tiktok.md`](apis/tiktok.md) |
 | [X (Twitter) API](#x-twitter-api) | 23 | [`apis/x.md`](apis/x.md) |
 | [Instagram API](#instagram-api) | 19 | [`apis/instagram.md`](apis/instagram.md) |
 | [Zhihu API](#zhihu-api) | 18 | [`apis/zhihu.md`](apis/zhihu.md) |
@@ -25,8 +25,8 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | [Kuaishou API](#kuaishou-api) | 10 | [`apis/kuaishou.md`](apis/kuaishou.md) |
 | [Facebook API](#facebook-api) | 9 | [`apis/facebook.md`](apis/facebook.md) |
 | [Meta Ad Library API](#meta-ad-library-api) | 7 | [`apis/meta.md`](apis/meta.md) |
+| [Google Ads API](#google-ads-api) | 5 | [`apis/google.md`](apis/google.md) |
 | [Threads API](#threads-api) | 5 | [`apis/threads.md`](apis/threads.md) |
-| [Google Ads API](#google-ads-api) | 4 | [`apis/google.md`](apis/google.md) |
 | [Telegram API](#telegram-api) | 3 | [`apis/telegram.md`](apis/telegram.md) |
 | [Pinterest API](#pinterest-api) | 2 | [`apis/pinterest.md`](apis/pinterest.md) |
 
@@ -189,7 +189,8 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | [TikTok Creative Center Top Ad second by second API](apis/tiktok/creative_center/ads/metrics.md) | `tiktok.creative_center.ads.metrics` | $0.0020 / call |
 | [TikTok Creative Center Top Ads search API](apis/tiktok/creative_center/ads/search.md) | `tiktok.creative_center.ads.search` | $0.0020 / call |
 | [TikTok Creative Center Top Ads material detail API](apis/tiktok/creative_center/ads/top/get.md) | `tiktok.creative_center.ads.top.get` | $0.0020 / call |
-| [TikTok Creative Center Top Ads by country API](apis/tiktok/creative_center/ads/top/list.md) | `tiktok.creative_center.ads.top.list` | $0.0020 / call |
+| [TikTok Creative Center Top Ads by country API](apis/tiktok/creative_center/ads/top/list.md) | `tiktok.creative_center.ads.top.list` | $0.0700 / call |
+| [TikTok Top Ads search by keyword and country API](apis/tiktok/creative_center/ads/top/search.md) | `tiktok.creative_center.ads.top.search` | $0.12 / call |
 | [TikTok hashtag videos API](apis/tiktok/hashtags/videos/list.md) | `tiktok.hashtags.videos.list` | $0.0020 / call |
 | [TikTok sound detail API](apis/tiktok/music/get.md) | `tiktok.music.get` | $0.0010 / call |
 | [TikTok sound videos API](apis/tiktok/music/videos/list.md) | `tiktok.music.videos.list` | $0.0010 / call |
@@ -416,6 +417,16 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | [Meta advertiser's ads API](apis/meta/advertisers/ads/list.md) | `meta.advertisers.ads.list` | $0.0020 / call |
 | [Meta advertiser search API](apis/meta/advertisers/search.md) | `meta.advertisers.search` | $0.0020 / call |
 
+## Google Ads API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Google ad detail API](apis/google/ads/get.md) | `google.ads.get` | $0.0020 / call |
+| [Google Ads Transparency Center video links API](apis/google/ads/media/get.md) | `google.ads.media.get` | $0.0020 / call |
+| [Google advertiser's ads API](apis/google/advertisers/ads/list.md) | `google.advertisers.ads.list` | $0.0020 / call |
+| [Google advertiser search API](apis/google/advertisers/search.md) | `google.advertisers.search` | $0.0020 / call |
+| [Google ads by website domain API](apis/google/domains/ads/list.md) | `google.domains.ads.list` | $0.0020 / call |
+
 ## Threads API
 
 | Endpoint | ID | Price |
@@ -425,15 +436,6 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | [Threads user profile API](apis/threads/users/get.md) | `threads.users.get` | $0.0020 / call |
 | [Threads user posts API](apis/threads/users/posts/list.md) | `threads.users.posts.list` | $0.0020 / call |
 | [Threads user search API](apis/threads/users/search.md) | `threads.users.search` | $0.0020 / call |
-
-## Google Ads API
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [Google ad detail API](apis/google/ads/get.md) | `google.ads.get` | $0.0020 / call |
-| [Google advertiser's ads API](apis/google/advertisers/ads/list.md) | `google.advertisers.ads.list` | $0.0020 / call |
-| [Google advertiser search API](apis/google/advertisers/search.md) | `google.advertisers.search` | $0.0020 / call |
-| [Google ads by website domain API](apis/google/domains/ads/list.md) | `google.domains.ads.list` | $0.0020 / call |
 
 ## Telegram API
 

@@ -25,7 +25,7 @@ The first 2 rows of a response recorded 2026-10-12 19:02 UTC.
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `id` | text | Yes | The account's original ID, mostly starting with gh_ but not always, not the account's name; knowing only the name, find it with wechat.accounts.search and take id. Example: `gh_13c97ab93ce8`. |
+| `id` | text | Yes | The account's original ID, mostly starting with gh_ but not always. The account's name in Chinese works too: we look up its ID with wechat.accounts.search first, charged as one more call. Example: `gh_13c97ab93ce8`. |
 | `tab` | text |  | Which tab of the account's page: articles (the default), videos or pictures. Values: `articles` (default), `videos`, `images`. Example: `articles`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
 | `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 10) pages, at most 10, each charged as one call. |
@@ -100,8 +100,9 @@ Some pages hold more: a page is every article of a few pushes, and one has held 
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.2 at most; with `X-Max-Price`, only the pages it covers |
+| Called by name | one lookup more: `wechat.accounts.search`, $0.0200 now; with it, $0.0400 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -445,4 +446,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/articles/list/)
+Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/articles/list/)

@@ -29,7 +29,7 @@ The first 6 rows of a response recorded 2026-10-17 10:14 UTC.
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `id` | text | Yes | The Channels account's ID, starting with v2_ and ending in @finder. Find it by name with wechat_channels.users.search, or look up one of its videos with wechat_channels.videos.get (by share link or a search result's export_id): the author.id returned is it. The sph… ID the app shows is not it. Example: `v2_060000231003b20faec8c5e5811dc3ddce02ec30b0772029a703e1b9f446ba147658bbcfab81@finder`. |
+| `id` | text | Yes | The Channels account's ID, starting with v2_ and ending in @finder. It is the author.id wechat_channels.videos.get returns for one of its videos (by share link or a search result's export_id); the sph… ID the app shows is not it. The account's exact name in Chinese works too: we look up its ID with wechat_channels.users.search first, charged as one more call. Example: `v2_060000231003b20faec8c5e5811dc3ddce02ec30b0772029a703e1b9f446ba147658bbcfab81@finder`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
 | `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 15) pages, at most 7, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
@@ -98,8 +98,9 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 7 pages: $0.14 at most; with `X-Max-Price`, only the pages it covers |
+| Called by name | one lookup more: `wechat_channels.users.search`, $0.0600 now; with it, $0.0800 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -455,4 +456,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/wechat_channels/users/videos/list/)
+Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/wechat_channels/users/videos/list/)

@@ -24,7 +24,7 @@
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `id` | 文本 | 是 | 视频号账号编号，v2_ 开头、@finder 结尾。可以用 wechat_channels.users.search 按名称找，也可以用 wechat_channels.videos.get 查这个账号的作品（传分享链接或搜索结果的 export_id），返回的 author.id 就是它。App 里显示的 sph 开头的视频号 ID 不能用。示例：`v2_060000231003b20faec8c5e5811dc3ddce02ec30b0772029a703e1b9f446ba147658bbcfab81@finder`。 |
+| `id` | 文本 | 是 | 视频号账号编号，v2_ 开头、@finder 结尾。用 wechat_channels.videos.get 查这个账号的作品（传分享链接或搜索结果的 export_id），返回的 author.id 就是它；App 里显示的 sph 开头的视频号 ID 不能用。直接填一字不差的视频号中文名字也行：我们先用 wechat_channels.users.search 查出编号，这次查找另收一次费。示例：`v2_060000231003b20faec8c5e5811dc3ddce02ec30b0772029a703e1b9f446ba147658bbcfab81@finder`。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
@@ -69,8 +69,9 @@
 | 对象不存在（404） | 不收费 |
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 按名字调用 | 另加一次查找：`wechat_channels.users.search` 现价 $0.0600；连同查找单次最高 $0.0800，`X-Max-Price` 要够这个数 |
 
-价格读取于 2026-12-08 06:18 UTC，按价目版本 73，2026-12-08 04:01 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-09 06:19 UTC，按价目版本 77，2026-12-08 21:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -340,4 +341,4 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ---
 
-最后核对于 2026-12-08 06:18 UTC。目录修订号 f063a443a14d701d。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/users/get/)
+最后核对于 2026-12-09 06:19 UTC。目录修订号 8de67855f8801344。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/users/get/)

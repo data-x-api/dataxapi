@@ -13,7 +13,7 @@
 | [微信搜一搜 API](#微信搜一搜-api) | 6 | [`apis/wechat.md`](apis/wechat.md) |
 | [小红书 API](#小红书-api) | 33 | [`apis/xiaohongshu.md`](apis/xiaohongshu.md) |
 | [抖音 API](#抖音-api) | 56 | [`apis/douyin.md`](apis/douyin.md) |
-| [TikTok API](#tiktok-api) | 28 | [`apis/tiktok.md`](apis/tiktok.md) |
+| [TikTok API](#tiktok-api) | 29 | [`apis/tiktok.md`](apis/tiktok.md) |
 | [X（推特）API](#x推特api) | 23 | [`apis/x.md`](apis/x.md) |
 | [Instagram API](#instagram-api) | 19 | [`apis/instagram.md`](apis/instagram.md) |
 | [知乎 API](#知乎-api) | 18 | [`apis/zhihu.md`](apis/zhihu.md) |
@@ -25,8 +25,8 @@
 | [快手 API](#快手-api) | 10 | [`apis/kuaishou.md`](apis/kuaishou.md) |
 | [Facebook API](#facebook-api) | 9 | [`apis/facebook.md`](apis/facebook.md) |
 | [Meta 广告库 API](#meta-广告库-api) | 7 | [`apis/meta.md`](apis/meta.md) |
+| [Google 广告 API](#google-广告-api) | 5 | [`apis/google.md`](apis/google.md) |
 | [Threads API](#threads-api) | 5 | [`apis/threads.md`](apis/threads.md) |
-| [Google 广告 API](#google-广告-api) | 4 | [`apis/google.md`](apis/google.md) |
 | [Telegram API](#telegram-api) | 3 | [`apis/telegram.md`](apis/telegram.md) |
 | [Pinterest API](#pinterest-api) | 2 | [`apis/pinterest.md`](apis/pinterest.md) |
 
@@ -189,7 +189,8 @@
 | [TikTok 创意中心热门广告逐秒表现 API](apis/tiktok/creative_center/ads/metrics.md) | `tiktok.creative_center.ads.metrics` | $0.0020 / 次 |
 | [TikTok 创意中心热门广告搜索 API](apis/tiktok/creative_center/ads/search.md) | `tiktok.creative_center.ads.search` | $0.0020 / 次 |
 | [TikTok 创意中心热门广告素材详情 API](apis/tiktok/creative_center/ads/top/get.md) | `tiktok.creative_center.ads.top.get` | $0.0020 / 次 |
-| [TikTok 创意中心按国家查热门广告 API](apis/tiktok/creative_center/ads/top/list.md) | `tiktok.creative_center.ads.top.list` | $0.0020 / 次 |
+| [TikTok 创意中心按国家查热门广告 API](apis/tiktok/creative_center/ads/top/list.md) | `tiktok.creative_center.ads.top.list` | $0.0700 / 次 |
+| [TikTok 热门广告搜索（关键词与投放国家）API](apis/tiktok/creative_center/ads/top/search.md) | `tiktok.creative_center.ads.top.search` | $0.12 / 次 |
 | [TikTok 话题作品 API](apis/tiktok/hashtags/videos/list.md) | `tiktok.hashtags.videos.list` | $0.0020 / 次 |
 | [TikTok 音乐详情 API](apis/tiktok/music/get.md) | `tiktok.music.get` | $0.0010 / 次 |
 | [TikTok 音乐下的视频 API](apis/tiktok/music/videos/list.md) | `tiktok.music.videos.list` | $0.0010 / 次 |
@@ -416,6 +417,16 @@
 | [Meta 广告主的广告 API](apis/meta/advertisers/ads/list.md) | `meta.advertisers.ads.list` | $0.0020 / 次 |
 | [Meta 广告主搜索 API](apis/meta/advertisers/search.md) | `meta.advertisers.search` | $0.0020 / 次 |
 
+## Google 广告 API
+
+| 接口 | 编号 | 价格 |
+|---|---|---|
+| [Google 广告详情 API](apis/google/ads/get.md) | `google.ads.get` | $0.0020 / 次 |
+| [Google 广告透明度中心视频原片链接 API](apis/google/ads/media/get.md) | `google.ads.media.get` | $0.0020 / 次 |
+| [Google 广告主的广告 API](apis/google/advertisers/ads/list.md) | `google.advertisers.ads.list` | $0.0020 / 次 |
+| [Google 广告主搜索 API](apis/google/advertisers/search.md) | `google.advertisers.search` | $0.0020 / 次 |
+| [Google 官网域名广告查询 API](apis/google/domains/ads/list.md) | `google.domains.ads.list` | $0.0020 / 次 |
+
 ## Threads API
 
 | 接口 | 编号 | 价格 |
@@ -425,15 +436,6 @@
 | [Threads 用户资料 API](apis/threads/users/get.md) | `threads.users.get` | $0.0020 / 次 |
 | [Threads 用户帖子 API](apis/threads/users/posts/list.md) | `threads.users.posts.list` | $0.0020 / 次 |
 | [Threads 账号搜索 API](apis/threads/users/search.md) | `threads.users.search` | $0.0020 / 次 |
-
-## Google 广告 API
-
-| 接口 | 编号 | 价格 |
-|---|---|---|
-| [Google 广告详情 API](apis/google/ads/get.md) | `google.ads.get` | $0.0020 / 次 |
-| [Google 广告主的广告 API](apis/google/advertisers/ads/list.md) | `google.advertisers.ads.list` | $0.0020 / 次 |
-| [Google 广告主搜索 API](apis/google/advertisers/search.md) | `google.advertisers.search` | $0.0020 / 次 |
-| [Google 官网域名广告查询 API](apis/google/domains/ads/list.md) | `google.domains.ads.list` | $0.0020 / 次 |
 
 ## Telegram API
 

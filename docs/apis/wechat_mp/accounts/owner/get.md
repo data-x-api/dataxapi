@@ -27,7 +27,7 @@ The first 4 rows of a response recorded 2026-10-29 09:49 UTC.
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `id` | text | Yes | The account's original ID, starting with gh_; not knowing it, search the name with wechat_mp.accounts.search and take id. Example: `gh_3707d9541c3f`. |
+| `id` | text | Yes | The account's original ID, starting with gh_. The account's name in Chinese works too: we look up its ID with wechat.accounts.search first, charged as one more call. Example: `gh_3707d9541c3f`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -68,8 +68,9 @@ One object per call: there is nothing to page.
 | A result with data | $0.1, once per call |
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.1 (send `X-Max-Price` to refuse anything above your own limit) |
+| Called by name | one lookup more: `wechat.accounts.search`, $0.0200 now; with it, $0.12 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -333,4 +334,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/owner/get/)
+Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/owner/get/)

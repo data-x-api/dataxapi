@@ -1,11 +1,11 @@
 # TikTok Creative Center Top Ads by country API
 
-Get TikTok Creative Center Top Ads for a selected country, including video, caption, likes, click-through rank, budget tier and campaign objective. Filter by industry, objective and language. Each call returns the first page of up to 20 ads. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
+Get TikTok Creative Center Top Ads for a selected country, including video, caption, likes, click-through rank, budget tier, campaign objective, the landing page and its domain, and the countries each ad ran in. Filter by industry, objective and language. A call takes 10–25 seconds. Up to 20 items a call; $0.0700 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/tiktok/creative_center/ads/top/list`
 - ID: `tiktok.creative_center.ads.top.list`
 - Also known as: TikTok country Top Ads, TikTok best performing ads by country
-- Price: $0.0020 / call
+- Price: $0.0700 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 20 a page, everything in one answer, no paging
 - Returns ad, a preview structure that may still change
@@ -14,7 +14,7 @@ Get TikTok Creative Center Top Ads for a selected country, including video, capt
 
 ## What you get
 
-The first row of a response recorded 2026-12-04 08:10 UTC.
+The first row of a response recorded 2026-12-08 16:02 UTC.
 
 | Field | Value |
 | --- | --- |
@@ -27,9 +27,8 @@ The first row of a response recorded 2026-12-04 08:10 UTC.
 | `region` | text | Yes | Country or region to browse. One of AR, AU, BR, CA, CO, FR, DE, ID, IT, JP, MY, MX, NL, PK, PH, RO, SA, SG, ZA, KR, ES, SE, TH, TR, AE, GB, US, VN. Each item's ext.region is the requested region; ad detail has the list of countries where it ran. Example: `MX`. |
 | `window` | text |  | The last 7, 30 or 180 days; 30 days by default. Values: `7d`, `30d` (default), `180d`. Example: `180d`. |
 | `order` | text |  | for_you uses Creative Center's recommended order (default); ctr orders by click-through performance. Values: `for_you` (default), `ctr`. Example: `ctr`. |
-| `industry_code` | text |  | An 11-digit Creative Center industry code, top-level or subcategory. For example, financial services is 13000000000 and loans is 13111000000. Also accepts the label_ prefix from ext.industry. Example: `13111000000`. |
+| `industry_code` | text |  | An 11-digit Creative Center industry code, for example 13000000000 for financial services. A subcategory such as loans (13111000000) keeps only that subcategory out of the top 20 of its industry, so fewer than 20 ads come back. Also accepts the label_ prefix from ext.industry. Example: `13111000000`. |
 | `objective` | text |  | Filter by traffic, app installs, conversions, video views, reach, lead generation or product sales. Values: `traffic`, `app_installs`, `conversions`, `video_views`, `reach`, `lead_generation`, `product_sales`. Example: `conversions`. |
-| `rank` | text |  | Filter by performance rank. top_20 is the top 20%, top_40 the top 40%, and so on. Values: `top_20`, `top_40`, `top_60`, `top_80`, `top_100`. Example: `top_20`. |
 | `lang` | text |  | Ad language code, one of en, es, ar, vi, th, de, id, pt, fr, ms, nl, ja, it, ro, zh-Hant, ko. Example: `es`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
@@ -47,7 +46,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `format` | text | Format of the creative; other is a format of the platform's own. Values: `video`, `image`, `carousel`, `text`, `other`. | `compact` | Yes |
 | `title` | text | Headline. | `compact` | The platform has none |
 | `text` | text | Body text. Long text: the compact view keeps the first 500 characters and says so in `warnings`. | `compact` | Yes |
-| `landing_url` | link | Where a click on the ad leads. | `standard` | Not provided here |
+| `landing_url` | link | Where a click on the ad leads. | `standard` | Yes |
 | `advertiser` | object | Advertiser. | `compact` | Yes |
 | `advertiser.id` | text | Advertiser ID. | `compact` | The platform has none |
 | `advertiser.name` | text | Advertiser's name. | `compact` | Yes |
@@ -65,13 +64,32 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `ext.ctr_rank` | number | Click-through rate rank in Creative Center, for example 0.87 means CTR Top 87%. | `full` | Yes |
 | `ext.budget` | text | The Creative Center's budget tier, low, medium or high. Values: `low`, `medium`, `high`. | `full` | Yes |
 | `ext.region` | text | Country or region code used for this Creative Center query. | `full` | Yes |
+| `ext.comments` | integer | Comments on the ad's video. | `full` | Yes |
+| `ext.shares` | integer | Shares of the ad's video. | `full` | Yes |
+| `ext.regions` | list of text | Codes of the countries or regions it was shown in. | `full` | Yes |
+| `ext.landing_domain` | text | The landing page's domain, which most often tells whose ad it is; null where there is no landing page. | `full` | Yes |
+| `ext.objectives` | list of text | Codes for all campaign objectives associated with the material. Values: `traffic`, `app_install`, `conversion`, `video_view`, `reach`, `lead_generation`, `product_sales`, `app_promotion`. | `full` | Yes |
+| `ext.keywords` | list of text | Material keywords shown by the Creative Center. | `full` | Yes |
+| `ext.source` | text | Origin label the Creative Center displays for the material. | `full` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 303 B, `standard` 303 B, `full` 766 B (measured on the response recorded 2026-12-04 08:10 UTC).
+With `region`, `window=7d`, `order=for_you`: `ext.pattern_labels`, `ext.voice_over` not returned.
+
+With `region`, `window=7d`, `order=ctr`: `ext.pattern_labels`, `ext.voice_over` not returned.
+
+With `region`, `window=30d`, `order=for_you`: `ext.pattern_labels`, `ext.voice_over` not returned.
+
+With `region`, `window=30d`, `order=ctr`: `ext.pattern_labels`, `ext.voice_over` not returned.
+
+With `region`, `window=180d`, `order=for_you`: `ext.pattern_labels`, `ext.voice_over` not returned.
+
+With `region`, `window=180d`, `order=ctr`: `ext.pattern_labels`, `ext.voice_over` not returned.
+
+Typical size of one item: `compact` 315 B, `standard` 447 B, `full` 1.1 KB (measured on the response recorded 2026-12-08 16:02 UTC).
 
 ## Paging
 
@@ -79,17 +97,17 @@ Typical size of one item: `compact` 303 B, `standard` 303 B, `full` 766 B (measu
 
 Everything comes in one page; no cursor is issued.
 
-Creative Center's public list returns only the first page. Change the period, order, industry, language or campaign objective to see different ads. Browse by filters without a keyword.
+Each call gives the top 20 of the ranking, with no further pages. Change the period, order, industry, language or campaign objective to see different ads. Browse by filters without a keyword.
 
 ## When you are charged
 
 | Case | Charged |
 | --- | --- |
-| A result with data | $0.0020, once per call |
+| A result with data | $0.0700, once per call |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call can cost | $0.0700 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-08 06:18 UTC, under price book 73, in effect since 2026-12-08 04:01 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -186,9 +204,9 @@ Add this to your MCP client, then ask your agent to call `tiktok.creative_center
 
 ### 200
 
-From a response recorded 2026-12-04 08:10 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
+From a response recorded 2026-12-08 16:02 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 1.2 KB in the standard view (1.2 KB compact, 2.1 KB full).
+Size as sent: 7.6 KB in the standard view (5.6 KB compact, 17.8 KB full).
 
 ```jsonc
 {
@@ -201,22 +219,23 @@ Size as sent: 1.2 KB in the standard view (1.2 KB compact, 2.1 KB full).
         "url": "https://library.tiktok.com/ads/detail/?ad_id=1815818868738038",
         "format": "video",
         "text": "Weekend hiking essentials, 20% off this week only",
+        "landing_url": "https://www.lumenoutdoor-shop.com/starter-kit?utm_source=tiktok",
         "advertiser": { "name": null }
       },
-      // … 1 more
+      // … 15 more
     ]
   },
   "page": {
     "next_cursor": null,
     "cursor_expires_at": null,
     "has_more": false,
-    "returned": 2
+    "returned": 16
   },
   "warnings": [],
   "meta": {
     "capability": "tiktok.creative_center.ads.top.list",
     "result_status": "complete",
-    "fetched_at": "2026-12-04T08:10:48.000Z",
+    "fetched_at": "2026-12-08T16:02:50.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
@@ -227,12 +246,13 @@ Size as sent: 1.2 KB in the standard view (1.2 KB compact, 2.1 KB full).
       "images": "platform",
       "first_shown_at": "platform",
       "last_shown_at": "platform",
-      "landing_url": "capability"
+      "ext.pattern_labels": "capability",
+      "ext.voice_over": "capability"
     },
     "billing": {
-      "amount": "0.002",
+      "amount": "0.07",
       "currency": "USD",
-      "balance_after": "9.998"
+      "balance_after": "9.93"
     }
   }
 }
@@ -240,9 +260,9 @@ Size as sent: 1.2 KB in the standard view (1.2 KB compact, 2.1 KB full).
 
 ### Empty
 
-From a response recorded 2026-12-04 08:10 UTC. The request ID and balance are made up.
+From a response recorded 2026-12-08 16:03 UTC. The request ID and balance are made up.
 
-Size as sent: 628 B in the standard view (628 B compact, 628 B full).
+Size as sent: 665 B in the standard view (665 B compact, 665 B full).
 
 ```jsonc
 {
@@ -259,7 +279,7 @@ Size as sent: 628 B in the standard view (628 B compact, 628 B full).
   "meta": {
     "capability": "tiktok.creative_center.ads.top.list",
     "result_status": "empty",
-    "fetched_at": "2026-12-04T08:10:54.000Z",
+    "fetched_at": "2026-12-08T16:03:05.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
@@ -270,12 +290,13 @@ Size as sent: 628 B in the standard view (628 B compact, 628 B full).
       "images": "platform",
       "first_shown_at": "platform",
       "last_shown_at": "platform",
-      "landing_url": "capability"
+      "ext.pattern_labels": "capability",
+      "ext.voice_over": "capability"
     },
     "billing": {
-      "amount": "0.002",
+      "amount": "0.07",
       "currency": "USD",
-      "balance_after": "9.998"
+      "balance_after": "9.93"
     }
   }
 }
@@ -314,11 +335,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.002",
+  "required": "0.07",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.002). Top up at top_up_url: $10 at least, about 5,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.002）。到 top_up_url 充值：最低 $10，按这次的价格约够 5,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.07). Top up at top_up_url: $10 at least, about 142 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.07）。到 top_up_url 充值：最低 $10，按这次的价格约够 142 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -373,7 +394,7 @@ Related: [All TikTok Creative Center endpoints](https://dataxapi.com/apis/tiktok
 
 ### How much does the TikTok Creative Center Top Ads by country API cost?
 
-$0.0020 per call. The most one call can cost is $0.0020.
+$0.0700 per call. The most one call can cost is $0.0700.
 
 ### When am I not charged?
 
@@ -385,4 +406,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-08 06:18 UTC. Catalog revision f063a443a14d701d. [HTML version](https://dataxapi.com/apis/tiktok/creative_center/ads/top/list/)
+Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/tiktok/creative_center/ads/top/list/)

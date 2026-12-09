@@ -1,11 +1,11 @@
 # TikTok 创意中心按国家查热门广告 API
 
-查指定国家或地区的 TikTok 创意中心热门广告，返回视频、文案、点赞数、点击率排名、预算档和投放目标。可按行业、目标和语言筛选。每次返回首屏，最多 20 条。每次最多 20 条；$0.0020 一次。出错和超时不收费。
+查指定国家或地区的 TikTok 创意中心热门广告，返回视频、文案、点赞数、点击率排名、预算档、投放目标，以及落地页和落地页域名、实际投放的国家。可按行业、目标和语言筛选。一次要 10–25 秒。每次最多 20 条；$0.0700 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/tiktok/creative_center/ads/top/list`
 - 编号：`tiktok.creative_center.ads.top.list`
 - 也叫：TikTok 热门广告按国家、墨西哥 TikTok 热门广告
-- 价格：$0.0020 / 次
+- 价格：$0.0700 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页 20 条, 一次给全，不翻页
 - 返回广告，预览结构，以后可能调整
@@ -14,7 +14,7 @@
 
 ## 能拿到什么
 
-2026-12-04 08:10 UTC 录下的真实返回，这里是前 1 行。
+2026-12-08 16:02 UTC 录下的真实返回，这里是前 1 行。
 
 | 字段 | 值 |
 | --- | --- |
@@ -27,9 +27,8 @@
 | `region` | 文本 | 是 | 要查的国家或地区代码，可选 AR、AU、BR、CA、CO、FR、DE、ID、IT、JP、MY、MX、NL、PK、PH、RO、SA、SG、ZA、KR、ES、SE、TH、TR、AE、GB、US、VN。每条广告的 ext.region 写的是本次查询地区；实际投放地区列表见广告详情。示例：`MX`。 |
 | `window` | 文本 |  | 最近 7、30 或 180 天；默认 30 天。取值：`7d`、`30d`（默认）、`180d`。示例：`180d`。 |
 | `order` | 文本 |  | for_you 按创意中心推荐排列（默认），ctr 按点击率表现排列。取值：`for_you`（默认）、`ctr`。示例：`ctr`。 |
-| `industry_code` | 文本 |  | 创意中心 11 位行业代号，支持大类和子类。如金融服务 13000000000、贷款 13111000000；也可用 ext.industry 的 label_ 加数字格式。示例：`13111000000`。 |
+| `industry_code` | 文本 |  | 创意中心 11 位行业代号，如金融服务 13000000000。也可以写子类，如贷款 13111000000：这时在大类的前 20 条里只留这个子类，条数会少于 20。也可用 ext.industry 的 label_ 加数字格式。示例：`13111000000`。 |
 | `objective` | 文本 |  | 按流量、应用安装、转化、视频播放、触达、获取线索或商品销售筛选。取值：`traffic`、`app_installs`、`conversions`、`video_views`、`reach`、`lead_generation`、`product_sales`。示例：`conversions`。 |
-| `rank` | 文本 |  | 筛选广告表现排名，top_20 为前 20%，top_40 为前 40%，以此类推。取值：`top_20`、`top_40`、`top_60`、`top_80`、`top_100`。示例：`top_20`。 |
 | `lang` | 文本 |  | 广告语言代码，可选 en、es、ar、vi、th、de、id、pt、fr、ms、nl、ja、it、ro、zh-Hant、ko。示例：`es`。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
@@ -47,7 +46,7 @@
 | `format` | 文本 | 素材形态；other 是平台自己的其他形式。取值：`video`、`image`、`carousel`、`text`、`other`。 | `compact` | 有 |
 | `title` | 文本 | 标题。 | `compact` | 平台没有 |
 | `text` | 文本 | 文案。长文本：精简档只保留前 500 个字符，并在 `warnings` 里写明。 | `compact` | 有 |
-| `landing_url` | 链接 | 点击后去的地址。 | `standard` | 这个接口不提供 |
+| `landing_url` | 链接 | 点击后去的地址。 | `standard` | 有 |
 | `advertiser` | 对象 | 广告主。 | `compact` | 有 |
 | `advertiser.id` | 文本 | 广告主编号。 | `compact` | 平台没有 |
 | `advertiser.name` | 文本 | 广告主名称。 | `compact` | 有 |
@@ -65,13 +64,32 @@
 | `ext.ctr_rank` | 数字 | 创意中心的点击率排名，0.87 表示 CTR Top 87%。 | `full` | 有 |
 | `ext.budget` | 文本 | 创意中心的预算档，low、medium 或 high。取值：`low`、`medium`、`high`。 | `full` | 有 |
 | `ext.region` | 文本 | 此次查询的创意中心国家或地区代码。 | `full` | 有 |
+| `ext.comments` | 整数 | 广告视频的评论数。 | `full` | 有 |
+| `ext.shares` | 整数 | 广告视频的分享数。 | `full` | 有 |
+| `ext.regions` | 文本列表 | 投放的国家或地区代码。 | `full` | 有 |
+| `ext.landing_domain` | 文本 | 落地页的域名，多数时候能认出是哪家广告主；没有落地页则为 null。 | `full` | 有 |
+| `ext.objectives` | 文本列表 | 素材关联的所有投放目标代号。取值：`traffic`、`app_install`、`conversion`、`video_view`、`reach`、`lead_generation`、`product_sales`、`app_promotion`。 | `full` | 有 |
+| `ext.keywords` | 文本列表 | 创意中心给出的素材关键词。 | `full` | 有 |
+| `ext.source` | 文本 | 创意中心给素材标注的来源名称。 | `full` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 303 B、`standard` 303 B、`full` 766 B（按 2026-12-04 08:10 UTC 录下的那次返回量的）。
+带 `region`, `window=7d`, `order=for_you` 时：不返回 `ext.pattern_labels`、`ext.voice_over`。
+
+带 `region`, `window=7d`, `order=ctr` 时：不返回 `ext.pattern_labels`、`ext.voice_over`。
+
+带 `region`, `window=30d`, `order=for_you` 时：不返回 `ext.pattern_labels`、`ext.voice_over`。
+
+带 `region`, `window=30d`, `order=ctr` 时：不返回 `ext.pattern_labels`、`ext.voice_over`。
+
+带 `region`, `window=180d`, `order=for_you` 时：不返回 `ext.pattern_labels`、`ext.voice_over`。
+
+带 `region`, `window=180d`, `order=ctr` 时：不返回 `ext.pattern_labels`、`ext.voice_over`。
+
+每条数据的典型体积：`compact` 315 B、`standard` 447 B、`full` 1.1 KB（按 2026-12-08 16:02 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -79,17 +97,17 @@
 
 一次给全，不发游标。
 
-创意中心公开列表只返回第一页。调整周期、排序、行业、语言或投放目标可看到不同的素材。该列表按筛选条件浏览，不支持关键词。
+每次给排行的前 20 条，不翻页。调整周期、排序、行业、语言或投放目标可看到不同的素材。该列表按筛选条件浏览，不支持关键词。
 
 ## 什么时候收费
 
 | 情况 | 收费 |
 | --- | --- |
-| 返回了数据 | $0.0020，每次调用收一次 |
+| 返回了数据 | $0.0700，每次调用收一次 |
 | 参数不合法、出错、超时 | 不收费 |
-| 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 单次最高扣费 | $0.0700 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-08 06:18 UTC，按价目版本 73，2026-12-08 04:01 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-09 06:19 UTC，按价目版本 77，2026-12-08 21:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -186,9 +204,9 @@ dataxapi call tiktok.creative_center.ads.top.list region=MX
 
 ### 200
 
-取自 2026-12-04 08:10 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
+取自 2026-12-08 16:02 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 1.2 KB（精简 1.2 KB，完整 2.1 KB）。
+返回大小：标准档 7.6 KB（精简 5.6 KB，完整 17.8 KB）。
 
 ```jsonc
 {
@@ -201,22 +219,23 @@ dataxapi call tiktok.creative_center.ads.top.list region=MX
         "url": "https://library.tiktok.com/ads/detail/?ad_id=1815818868738038",
         "format": "video",
         "text": "Weekend hiking essentials, 20% off this week only",
+        "landing_url": "https://www.lumenoutdoor-shop.com/starter-kit?utm_source=tiktok",
         "advertiser": { "name": null }
       },
-      // … 另有 1 条
+      // … 另有 15 条
     ]
   },
   "page": {
     "next_cursor": null,
     "cursor_expires_at": null,
     "has_more": false,
-    "returned": 2
+    "returned": 16
   },
   "warnings": [],
   "meta": {
     "capability": "tiktok.creative_center.ads.top.list",
     "result_status": "complete",
-    "fetched_at": "2026-12-04T08:10:48.000Z",
+    "fetched_at": "2026-12-08T16:02:50.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
@@ -227,12 +246,13 @@ dataxapi call tiktok.creative_center.ads.top.list region=MX
       "images": "platform",
       "first_shown_at": "platform",
       "last_shown_at": "platform",
-      "landing_url": "capability"
+      "ext.pattern_labels": "capability",
+      "ext.voice_over": "capability"
     },
     "billing": {
-      "amount": "0.002",
+      "amount": "0.07",
       "currency": "USD",
-      "balance_after": "9.998"
+      "balance_after": "9.93"
     }
   }
 }
@@ -240,9 +260,9 @@ dataxapi call tiktok.creative_center.ads.top.list region=MX
 
 ### 空结果
 
-取自 2026-12-04 08:10 UTC 录下的真实返回。请求号和余额是示意。
+取自 2026-12-08 16:03 UTC 录下的真实返回。请求号和余额是示意。
 
-返回大小：标准档 628 B（精简 628 B，完整 628 B）。
+返回大小：标准档 665 B（精简 665 B，完整 665 B）。
 
 ```jsonc
 {
@@ -259,7 +279,7 @@ dataxapi call tiktok.creative_center.ads.top.list region=MX
   "meta": {
     "capability": "tiktok.creative_center.ads.top.list",
     "result_status": "empty",
-    "fetched_at": "2026-12-04T08:10:54.000Z",
+    "fetched_at": "2026-12-08T16:03:05.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
@@ -270,12 +290,13 @@ dataxapi call tiktok.creative_center.ads.top.list region=MX
       "images": "platform",
       "first_shown_at": "platform",
       "last_shown_at": "platform",
-      "landing_url": "capability"
+      "ext.pattern_labels": "capability",
+      "ext.voice_over": "capability"
     },
     "billing": {
-      "amount": "0.002",
+      "amount": "0.07",
       "currency": "USD",
-      "balance_after": "9.998"
+      "balance_after": "9.93"
     }
   }
 }
@@ -314,11 +335,11 @@ dataxapi call tiktok.creative_center.ads.top.list region=MX
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.002",
+  "required": "0.07",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.002). Top up at top_up_url: $10 at least, about 5,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.002）。到 top_up_url 充值：最低 $10，按这次的价格约够 5,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.07). Top up at top_up_url: $10 at least, about 142 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.07）。到 top_up_url 充值：最低 $10，按这次的价格约够 142 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -373,7 +394,7 @@ TikTok Shop的接口：[TikTok Shop 商品详情](https://dataxapi.com/zh/apis/t
 
 ### TikTok 创意中心按国家查热门广告 API 多少钱？
 
-$0.0020 一次。单次最高扣费 $0.0020。
+$0.0700 一次。单次最高扣费 $0.0700。
 
 ### 什么情况下不收费？
 
@@ -385,4 +406,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-08 06:18 UTC。目录修订号 f063a443a14d701d。 [网页版](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/list/)
+最后核对于 2026-12-09 06:19 UTC。目录修订号 8de67855f8801344。 [网页版](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/list/)
