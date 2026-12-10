@@ -6,7 +6,7 @@ For machines: [review schema](https://dataxapi.com/openapi.json#/components/sche
 
 A Review is what a buyer wrote about a product and the `rating` they gave it, out of 5, with the variant bought and any pictures attached. A review with a rating and no words has `text` set to `null`.
 
-It hangs under a product, not a post: on TikTok Shop `product_id` names the product, while Xiaohongshu's reviews do not name theirs, so keep the ID you asked with. It is not a Comment: a comment is under a post and carries no rating.
+It hangs under a [Product](https://dataxapi.com/docs/objects/product/), not a post: on TikTok Shop `product_id` names the product, while Xiaohongshu's reviews do not name theirs, so keep the ID you asked with. It is not a Comment: a comment is under a post and carries no rating. What a visitor wrote about a shop or landmark on Google Maps is a [Place review](https://dataxapi.com/docs/objects/place_review/): 1 to 5 stars, with `text` `null` when no words were written, and it hangs under a place, not a product.
 
 ## Fields
 
@@ -87,4 +87,4 @@ One item from `tiktok.shop.products.reviews.list`, as recorded 2026-10-12 21:49 
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/review/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/review/)

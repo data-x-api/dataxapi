@@ -66,7 +66,7 @@ One object per call: there is nothing to page.
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | Called by name | one lookup more: `wechat.accounts.search`, $0.0200 now; with it, $0.0400 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-10 06:22 UTC, under price book 82, in effect since 2026-12-10 05:15 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -331,4 +331,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/get/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/get/)

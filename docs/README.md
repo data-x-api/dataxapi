@@ -12,7 +12,7 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | [WeChat Channels API](#wechat-channels-api) | 17 | [`apis/wechat_channels.md`](apis/wechat_channels.md) |
 | [WeChat Search API](#wechat-search-api) | 6 | [`apis/wechat.md`](apis/wechat.md) |
 | [Xiaohongshu (RedNote) API](#xiaohongshu-rednote-api) | 33 | [`apis/xiaohongshu.md`](apis/xiaohongshu.md) |
-| [Douyin API](#douyin-api) | 56 | [`apis/douyin.md`](apis/douyin.md) |
+| [Douyin API](#douyin-api) | 59 | [`apis/douyin.md`](apis/douyin.md) |
 | [TikTok API](#tiktok-api) | 29 | [`apis/tiktok.md`](apis/tiktok.md) |
 | [X (Twitter) API](#x-twitter-api) | 23 | [`apis/x.md`](apis/x.md) |
 | [Instagram API](#instagram-api) | 19 | [`apis/instagram.md`](apis/instagram.md) |
@@ -141,6 +141,9 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | [Douyin live search API](apis/douyin/lives/search.md) | `douyin.lives.search` | $0.0200 / call |
 | [Douyin music detail API](apis/douyin/music/get.md) | `douyin.music.get` | $0.0020 / call |
 | [Douyin music search API](apis/douyin/music/search.md) | `douyin.music.search` | $0.0200 / call |
+| [Douyin product detail API](apis/douyin/shop/products/get.md) | `douyin.shop.products.get` | $0.0250 / call |
+| [Douyin product reviews API](apis/douyin/shop/products/reviews/list.md) | `douyin.shop.products.reviews.list` | $0.0250 / call |
+| [Douyin product search API](apis/douyin/shop/products/search.md) | `douyin.shop.products.search` | $0.0250 / call |
 | [Douyin hot search API](apis/douyin/trends/list/hot_search.md) | `douyin.trends.list` | $0.0020 / call |
 | [Douyin music chart API](apis/douyin/trends/list/music.md) | `douyin.trends.list` | $0.0020 / call |
 | [Douyin rising trends API](apis/douyin/trends/list/rising.md) | `douyin.trends.list` | $0.0020 / call |
@@ -422,7 +425,7 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | Endpoint | ID | Price |
 |---|---|---|
 | [Google ad detail API](apis/google/ads/get.md) | `google.ads.get` | $0.0020 / call |
-| [Google Ads Transparency Center video links API](apis/google/ads/media/get.md) | `google.ads.media.get` | $0.0020 / call |
+| [Google Ads Transparency Center video links API](apis/google/ads/media/get.md) | `google.ads.media.get` | $0.0030 / call |
 | [Google advertiser's ads API](apis/google/advertisers/ads/list.md) | `google.advertisers.ads.list` | $0.0020 / call |
 | [Google advertiser search API](apis/google/advertisers/search.md) | `google.advertisers.search` | $0.0020 / call |
 | [Google ads by website domain API](apis/google/domains/ads/list.md) | `google.domains.ads.list` | $0.0020 / call |

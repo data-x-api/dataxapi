@@ -100,4 +100,4 @@
 
 ---
 
-按目录修订号 8de67855f8801344、价目版本 77生成。 [网页版](https://dataxapi.com/zh/mcp/weibo/)
+按目录修订号 0440afb9812c0ce9、价目版本 82生成。 [网页版](https://dataxapi.com/zh/mcp/weibo/)

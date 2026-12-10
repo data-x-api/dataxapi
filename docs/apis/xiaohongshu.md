@@ -4,7 +4,7 @@
 
 > 33 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 8de67855f8801344, price book 77.
+Generated from catalog revision 0440afb9812c0ce9, price book 82.
 
 ## xiaohongshu.images.search
 
@@ -75,7 +75,7 @@ Get the trending notes under a Xiaohongshu topic by its page ID: title, text, au
 
 - Name: Xiaohongshu (RedNote) topic notes API
 - Request: `GET /v1/xiaohongshu/topics/notes/list`
-- Parameters: `id` (required), `view`, `fields`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/topics/notes/list.md
 
 ## xiaohongshu.topics.get

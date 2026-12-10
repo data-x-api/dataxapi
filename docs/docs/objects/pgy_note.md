@@ -60,8 +60,8 @@ One item from `xiaohongshu.pgy.notes.get`, as recorded 2026-11-10 19:33 UTC. Nam
     // … 13 more
   ],
   "creator_id": "6a72df4700000000f893a8a0",
-  "creator_name": "周末露营这件事，越简单越好",
-  "brand": "把周末露营从头到尾讲清楚，看完少走弯路",
+  "creator_name": "南边的风",
+  "brand": "轻山户外",
   "brand_id": "6659928c00000000428fe21c",
   "metrics": {
     "impressions": 24405,
@@ -92,4 +92,4 @@ One item from `xiaohongshu.pgy.notes.get`, as recorded 2026-11-10 19:33 UTC. Nam
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/pgy_note/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/pgy_note/)

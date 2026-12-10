@@ -12,7 +12,7 @@
 | [微信视频号 API](#微信视频号-api) | 17 | [`apis/wechat_channels.md`](apis/wechat_channels.md) |
 | [微信搜一搜 API](#微信搜一搜-api) | 6 | [`apis/wechat.md`](apis/wechat.md) |
 | [小红书 API](#小红书-api) | 33 | [`apis/xiaohongshu.md`](apis/xiaohongshu.md) |
-| [抖音 API](#抖音-api) | 56 | [`apis/douyin.md`](apis/douyin.md) |
+| [抖音 API](#抖音-api) | 59 | [`apis/douyin.md`](apis/douyin.md) |
 | [TikTok API](#tiktok-api) | 29 | [`apis/tiktok.md`](apis/tiktok.md) |
 | [X（推特）API](#x推特api) | 23 | [`apis/x.md`](apis/x.md) |
 | [Instagram API](#instagram-api) | 19 | [`apis/instagram.md`](apis/instagram.md) |
@@ -141,6 +141,9 @@
 | [抖音直播搜索 API](apis/douyin/lives/search.md) | `douyin.lives.search` | $0.0200 / 次 |
 | [抖音音乐详情（背景音乐 MP3 和使用人数）API](apis/douyin/music/get.md) | `douyin.music.get` | $0.0020 / 次 |
 | [抖音音乐搜索 API](apis/douyin/music/search.md) | `douyin.music.search` | $0.0200 / 次 |
+| [抖音商品详情 API](apis/douyin/shop/products/get.md) | `douyin.shop.products.get` | $0.0250 / 次 |
+| [抖音商品评价 API](apis/douyin/shop/products/reviews/list.md) | `douyin.shop.products.reviews.list` | $0.0250 / 次 |
+| [抖音商品搜索 API](apis/douyin/shop/products/search.md) | `douyin.shop.products.search` | $0.0250 / 次 |
 | [抖音热搜榜 API](apis/douyin/trends/list/hot_search.md) | `douyin.trends.list` | $0.0020 / 次 |
 | [抖音音乐榜 API](apis/douyin/trends/list/music.md) | `douyin.trends.list` | $0.0020 / 次 |
 | [抖音实时上升热点 API](apis/douyin/trends/list/rising.md) | `douyin.trends.list` | $0.0020 / 次 |
@@ -422,7 +425,7 @@
 | 接口 | 编号 | 价格 |
 |---|---|---|
 | [Google 广告详情 API](apis/google/ads/get.md) | `google.ads.get` | $0.0020 / 次 |
-| [Google 广告透明度中心视频原片链接 API](apis/google/ads/media/get.md) | `google.ads.media.get` | $0.0020 / 次 |
+| [Google 广告透明度中心视频原片链接 API](apis/google/ads/media/get.md) | `google.ads.media.get` | $0.0030 / 次 |
 | [Google 广告主的广告 API](apis/google/advertisers/ads/list.md) | `google.advertisers.ads.list` | $0.0020 / 次 |
 | [Google 广告主搜索 API](apis/google/advertisers/search.md) | `google.advertisers.search` | $0.0020 / 次 |
 | [Google 官网域名广告查询 API](apis/google/domains/ads/list.md) | `google.domains.ads.list` | $0.0020 / 次 |

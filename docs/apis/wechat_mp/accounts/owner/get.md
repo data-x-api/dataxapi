@@ -14,12 +14,14 @@ Get who a WeChat Official Account is registered to, by its original ID: the owne
 
 ## What you get
 
-The first 4 rows of a response recorded 2026-10-29 09:49 UTC.
+The first 6 rows of a response recorded 2026-10-29 09:49 UTC.
 
 | Field | Value |
 | --- | --- |
 | type | company |
+| country | 中国 |
 | verification | verified |
+| verification_type | 企业认证 |
 | verified_at | 2025-11-13 |
 | account_created_at | 2017-12-18 |
 
@@ -70,7 +72,7 @@ One object per call: there is nothing to page.
 | The most one call can cost | $0.1 (send `X-Max-Price` to refuse anything above your own limit) |
 | Called by name | one lookup more: `wechat.accounts.search`, $0.0200 now; with it, $0.12 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-10 06:22 UTC, under price book 82, in effect since 2026-12-10 05:15 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -185,9 +187,9 @@ Size as sent: 615 B in the standard view (472 B compact, 855 B full).
       "name": "阿杰爱折腾",
       "type": "company",
       "registration_id": null,
-      "country": "周末的周末露营日常，随手记录一下",
+      "country": "中国",
       "verification": "verified",
-      "verification_type": "把周末露营从头到尾讲清楚，看完少走弯路",
+      "verification_type": "企业认证",
       "verified_at": "2025-11-13T00:00:00.000Z",
       "account_id": "gh_9ceb787f0519",
       "account_created_at": "2017-12-18T00:00:00.000Z"
@@ -334,4 +336,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/owner/get/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/owner/get/)

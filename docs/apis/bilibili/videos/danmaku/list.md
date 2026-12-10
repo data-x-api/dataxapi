@@ -14,13 +14,14 @@ Get the danmaku (bullet comments) of a Bilibili video, one part by its cid, all 
 
 ## What you get
 
-The first 3 rows of a response recorded 2026-11-29 03:15 UTC.
+The first 4 rows of a response recorded 2026-11-29 03:15 UTC.
 
 | Field | Value |
 | --- | --- |
 | start | 11.07 |
 | published_at | 2025-09-05 08:51 UTC |
 | mode | scroll |
+| color | #FFFFFF |
 
 ## Parameters
 
@@ -70,7 +71,7 @@ These are the danmaku the platform has on show: all of them on a video with few,
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-10 06:22 UTC, under price book 82, in effect since 2026-12-10 05:15 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -188,7 +189,7 @@ Size as sent: 3.2 KB in the standard view (2.5 KB compact, 3.6 KB full).
         "start": 11.073,
         "published_at": "2025-09-05T08:51:45.000Z",
         "mode": "scroll",
-        "color": "周末露营这件事，越简单越好"
+        "color": "#FFFFFF"
       },
       // … 19 more
     ]
@@ -373,4 +374,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/bilibili/videos/danmaku/list/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/apis/bilibili/videos/danmaku/list/)

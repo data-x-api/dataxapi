@@ -7,7 +7,7 @@
 - 也叫：小红书话题页、话题下的笔记
 - 价格：$0.0200 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
-- 返回：每页 10 条, 一次给全，不翻页
+- 返回：每页 10 条, 一页，带翻下一页的游标
 - 返回标准的内容结构，各平台相同
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=xiaohongshu.topics.notes.list&params=%7B%22id%22%3A%225eb2e2ffbd997100014327bc%22%7D)
 - 英文名：[Xiaohongshu topic notes API](https://dataxapi.com/apis/xiaohongshu/topics/notes/list/)
@@ -30,6 +30,8 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `id` | 文本 | 是 | 话题页编号，24 位十六进制。示例：`5eb2e2ffbd997100014327bc`。 |
+| `cursor` | 文本 |  | 上一页返回的游标。把上一页的 `page.next_cursor` 原样带上。每翻一页按一次调用收费。 |
+| `limit` | 整数 |  | 要多少条，1 到 100。超过一页时服务端替你翻：按 limit ÷ 10 向上取整翻页，最多 10 页，每翻一页按一次调用收费。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
@@ -82,19 +84,21 @@
 
 ## 翻页
 
-每页 10 条。每页条数由平台决定，不收 `limit`。
+每页 10 条。每页条数由平台决定；带 `limit` 一次请求可以多拿几页，最多 10 页，每翻一页按一次调用收费（$0.02），最多 $0.2。
 
-一次给全，不发游标。
+取下一页时把 `page.next_cursor` 作为 `cursor` 带上；游标有效期 1 小时。最后一页的 `page.has_more` 是 false。
 
 ## 什么时候收费
 
 | 情况 | 收费 |
 | --- | --- |
 | 返回了数据 | $0.0200，每次调用收一次 |
+| 每翻一页 | 按一次调用另收 |
 | 参数不合法、出错、超时 | 不收费 |
-| 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 一次调用（一页）最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 10 页：一次请求最多 $0.2；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-09 06:19 UTC，按价目版本 77，2026-12-08 21:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-10 06:22 UTC，按价目版本 82，2026-12-10 05:15 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -109,6 +113,8 @@
 | 400 | `invalid_params` | 参数不合法 | 未扣费 | 改了再试 |
 | 400 | `request_not_served` | 这种参数组合现在取不了 | 未扣费 | 改了再试 |
 | 400 | `max_price_exceeded` | 这次调用的最高价超过了你设的上限 | 未扣费 | 改了再试 |
+| 400 | `cursor_invalid` | 游标不存在 | 未扣费 | 不能 |
+| 400 | `cursor_mismatch` | 游标不是用这个接口和这组参数取得的 | 未扣费 | 改了再试 |
 | 401 | `unauthorized` | 没有带凭证，或凭证无效、已停用、已过期 | 未扣费 | 不能 |
 | 402 | `insufficient_balance` | 余额不足 | 未扣费 | 改了再试 |
 | 402 | `key_budget_exceeded` | 超出这把 Key 的金额上限 | 未扣费 | 改了再试 |
@@ -119,6 +125,7 @@
 | 404 | `run_not_found` | 没有这个运行编号 | 未扣费 | 不能 |
 | 409 | `call_in_progress` | 这个幂等键的调用还在执行，稍后用同一个键再取 | 未扣费 | 只能用同一个幂等键 |
 | 409 | `idempotency_conflict` | 这个幂等键已用于另一个请求 | 未扣费 | 改了再试 |
+| 410 | `cursor_expired` | 游标已过期，请从第一页重新开始 | 未扣费 | 不能 |
 | 410 | `run_expired` | 这一轮任务已到期，不能再发起调用 | 未扣费 | 不能 |
 | 429 | `rate_limited` | 请求过快或同时进行的调用过多 | 未扣费 | 能 |
 | 429 | `cost_cap_exceeded` | 这个账户今天的额度已用完 | 未扣费 | 能 |
@@ -126,6 +133,7 @@
 | 500 | `settlement_unknown` | 这次调用的结算状态未知，请用同一个幂等键或请求号查询 | 待确认：按请求号查询 | 只能用同一个幂等键 |
 | 500 | `internal_error` | 服务内部出错 | 未扣费 | 能 |
 | 502 | `upstream_failed` | 这次没有取到结果，没有扣费，可以稍后重试 | 未扣费 | 能 |
+| 502 | `cursor_unavailable` | 这个游标现在不可用，稍后重试或从第一页重新开始 | 未扣费 | 能 |
 | 503 | `upstream_busy` | 现在请求较多，请稍后重试 | 未扣费 | 能 |
 | 503 | `capability_paused` | 这个接口已暂停 | 未扣费 | 能 |
 | 503 | `overloaded` | 服务繁忙，请稍后重试 | 未扣费 | 能 |
@@ -197,7 +205,7 @@ dataxapi call xiaohongshu.topics.notes.list id=5eb2e2ffbd997100014327bc
 
 取自 2026-10-12 18:43 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 31.3 KB（精简 12.3 KB，完整 31.3 KB）。
+返回大小：标准档 31.4 KB（精简 12.3 KB，完整 31.4 KB）。
 
 ```jsonc
 {
@@ -243,9 +251,9 @@ dataxapi call xiaohongshu.topics.notes.list id=5eb2e2ffbd997100014327bc
     ]
   },
   "page": {
-    "next_cursor": null,
-    "cursor_expires_at": null,
-    "has_more": false,
+    "next_cursor": "c1.Lz_0XLjynVjkqLdQscnHI33u9nk9u7THJfzKvMVJ",
+    "cursor_expires_at": "2026-10-12T19:43:56.000Z",
+    "has_more": true,
     "returned": 10
   },
   "warnings": [],
@@ -417,7 +425,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ### 小红书话题笔记 API 多少钱？
 
-$0.0200 一次。单次最高扣费 $0.0200。
+$0.0200 一次。一次调用（一页）最高扣费 $0.0200。带 limit 一次请求最多翻 10 页、$0.2。
 
 ### 什么情况下不收费？
 
@@ -425,7 +433,7 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ### 一次返回多少条？怎么翻页？
 
-每页 10 条。每页条数由平台决定，不收 limit。一次给全，不发游标。
+每页 10 条。每页条数由平台决定；带 limit 一次请求可以多拿几页，最多 10 页，每翻一页按一次调用收费（$0.02），最多 $0.2。取下一页时把 page.next_cursor 作为 cursor 带上；游标有效期 1 小时。最后一页的 page.has_more 是 false。
 
 ### 对象不存在会怎样？
 
@@ -433,4 +441,4 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ---
 
-最后核对于 2026-12-09 06:19 UTC。目录修订号 8de67855f8801344。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/topics/notes/list/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/topics/notes/list/)

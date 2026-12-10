@@ -6,7 +6,7 @@ For machines: [place_review schema](https://dataxapi.com/openapi.json#/component
 
 A Place review is what a visitor wrote about a place on Google Maps and the stars they gave it, 1 to 5, with when it was posted, who wrote it under their public name on the map, how many found it helpful, and the owner's reply. A review with stars and no words has `text` set to `null`.
 
-It hangs under a Place, asked for by the place's `id`; the review does not repeat it, so keep the ID you asked with. It is not a Review: that one is a buyer's of a product and names the product.
+It hangs under a Place, asked for by the place's `id`; the review does not repeat it, so keep the ID you asked with. It is not a Review: that one is a buyer's of a product; on TikTok Shop it names the product with `product_id`, while Xiaohongshu's does not.
 
 ## Fields
 
@@ -74,4 +74,4 @@ One item from `google_maps.places.reviews.list`, as recorded 2026-12-02 06:45 UT
 
 ---
 
-Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/docs/objects/place_review/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/place_review/)

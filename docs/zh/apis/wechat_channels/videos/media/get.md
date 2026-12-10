@@ -95,7 +95,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-09 06:19 UTC，按价目版本 77，2026-12-08 21:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-10 06:22 UTC，按价目版本 82，2026-12-10 05:15 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -199,6 +199,8 @@ dataxapi call wechat_channels.videos.media.get id=14559898883113486609
 
 取自 2026-10-12 19:04 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
+解密密钥也是示意值，和示例链接一样，不能用来下载或解密。
+
 返回大小：标准档 2.7 KB（精简 2.7 KB，完整 2.7 KB）。
 
 ```jsonc
@@ -239,7 +241,7 @@ dataxapi call wechat_channels.videos.media.get id=14559898883113486609
       ],
       "decrypt": {
         "method": "isaac64_xor_head",
-        "key": "把周末露营从头到尾讲清楚，看完少走弯路",
+        "key": "441143331",
         "bytes": 131072
       }
     }
@@ -417,4 +419,4 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ---
 
-最后核对于 2026-12-09 06:19 UTC。目录修订号 8de67855f8801344。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/videos/media/get/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/videos/media/get/)

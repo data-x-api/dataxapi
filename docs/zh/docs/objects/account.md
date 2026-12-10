@@ -6,7 +6,7 @@
 
 账号（Account）是平台上的一个用户、频道、主页或公众号：账号名、显示名、简介，以及粉丝数、关注数、发布数。账号资料、用户搜索，还有粉丝、点赞者、转推者、成员这些列表，返回的都是它。
 
-内容和评论的 `author` 用 `id` 和 `username` 指向账号。星图、蒲公英上的达人是另一个对象“达人”，用 `account_id` 指向它的平台账号。
+内容和评论的 `author` 用 `id` 和 `username` 指向账号。星图、蒲公英上的达人是另一个对象“达人”，用 `account_id` 指向它的平台账号。有些东西带名字却不是账号：LinkedIn 上的一个招聘空缺是[职位](https://dataxapi.com/zh/docs/objects/job/)，它的 `company.username` 才指向招聘公司的账号；Google 地图上的商家是[地点](https://dataxapi.com/zh/docs/objects/place/)，按关键词和位置找，不按账号名找。
 
 ## 字段
 
@@ -225,4 +225,4 @@
 
 ---
 
-最后核对于 2026-12-02 06:19 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/docs/objects/account/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/docs/objects/account/)

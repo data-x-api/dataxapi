@@ -95,7 +95,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-10 06:22 UTC, under price book 82, in effect since 2026-12-10 05:15 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -199,6 +199,8 @@ Add this to your MCP client, then ask your agent to call `wechat_channels.videos
 
 From a response recorded 2026-10-12 19:04 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
+The decryption key is made up as well: with the example links it neither fetches nor decrypts anything.
+
 Size as sent: 2.7 KB in the standard view (2.7 KB compact, 2.7 KB full).
 
 ```jsonc
@@ -239,7 +241,7 @@ Size as sent: 2.7 KB in the standard view (2.7 KB compact, 2.7 KB full).
       ],
       "decrypt": {
         "method": "isaac64_xor_head",
-        "key": "把周末露营从头到尾讲清楚，看完少走弯路",
+        "key": "441143331",
         "bytes": 131072
       }
     }
@@ -417,4 +419,4 @@ Connect DataXAPI once (one prompt with your key, on the agents page), then ask i
 
 ---
 
-Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/wechat_channels/videos/media/get/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/apis/wechat_channels/videos/media/get/)

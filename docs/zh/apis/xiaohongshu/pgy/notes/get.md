@@ -86,7 +86,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0400 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-09 06:19 UTC，按价目版本 77，2026-12-08 21:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-10 06:22 UTC，按价目版本 82，2026-12-10 05:15 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -210,8 +210,8 @@ dataxapi call xiaohongshu.pgy.notes.get id=6a20edfa0000000021020951
         // … 另有 13 条
       ],
       "creator_id": "6a72df4700000000f893a8a0",
-      "creator_name": "周末露营这件事，越简单越好",
-      "brand": "把周末露营从头到尾讲清楚，看完少走弯路",
+      "creator_name": "南边的风",
+      "brand": "轻山户外",
       "brand_id": "6659928c00000000428fe21c",
       "metrics": {
         "impressions": 24405,
@@ -370,4 +370,4 @@ $0.0400 一次。单次最高扣费 $0.0400。
 
 ---
 
-最后核对于 2026-12-09 06:19 UTC。目录修订号 8de67855f8801344。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/get/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/get/)

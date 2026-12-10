@@ -6,7 +6,7 @@ For machines: [comment schema](https://dataxapi.com/openapi.json#/components/sch
 
 A Comment is what someone wrote under a post: its text, who wrote it, when, and its likes and reply count. A reply to a comment is a comment too, read with each platform's replies endpoint.
 
-`post_id` is the post it is under; `parent_id` is the comment it answers directly and `root_id` the top-level comment of its thread, both `null` on a top-level comment. It shares these fields and `author`, `text` and `metrics` with Post, so an X (Twitter) reply, which comes back as a post, reads as a comment too; a buyer's review of a product is a Review, not a comment.
+`post_id` is the post it is under; `parent_id` is the comment it answers directly and `root_id` the top-level comment of its thread, both `null` on a top-level comment. It shares these fields and `author`, `text` and `metrics` with Post, so an X (Twitter) reply, which comes back as a post, reads as a comment too; a buyer's review of a product is a Review, not a comment. The bullet comments that fly over a Bilibili video at a given second are another object again, [Danmaku](https://dataxapi.com/docs/objects/danmaku/): an item gives its text, the second it appears at and when it was sent, with no fields for a sender, likes or replies.
 
 ## Fields
 
@@ -184,4 +184,4 @@ One item from `douyin.comments.replies.list`, as recorded 2026-10-12 18:59 UTC. 
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/comment/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/comment/)

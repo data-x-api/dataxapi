@@ -14,12 +14,14 @@
 
 ## 能拿到什么
 
-2026-10-29 09:49 UTC 录下的真实返回，这里是前 4 行。
+2026-10-29 09:49 UTC 录下的真实返回，这里是前 6 行。
 
 | 字段 | 值 |
 | --- | --- |
 | type | company |
+| country | 中国 |
 | verification | verified |
+| verification_type | 企业认证 |
 | verified_at | 2025-11-13 |
 | account_created_at | 2017-12-18 |
 
@@ -70,7 +72,7 @@
 | 单次最高扣费 | $0.1 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 按名字调用 | 另加一次查找：`wechat.accounts.search` 现价 $0.0200；连同查找单次最高 $0.12，`X-Max-Price` 要够这个数 |
 
-价格读取于 2026-12-09 06:19 UTC，按价目版本 77，2026-12-08 21:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-10 06:22 UTC，按价目版本 82，2026-12-10 05:15 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -185,9 +187,9 @@ dataxapi call wechat_mp.accounts.owner.get id=gh_3707d9541c3f
       "name": "阿杰爱折腾",
       "type": "company",
       "registration_id": null,
-      "country": "周末的周末露营日常，随手记录一下",
+      "country": "中国",
       "verification": "verified",
-      "verification_type": "把周末露营从头到尾讲清楚，看完少走弯路",
+      "verification_type": "企业认证",
       "verified_at": "2025-11-13T00:00:00.000Z",
       "account_id": "gh_9ceb787f0519",
       "account_created_at": "2017-12-18T00:00:00.000Z"
@@ -334,4 +336,4 @@ $0.1 一次。单次最高扣费 $0.1。
 
 ---
 
-最后核对于 2026-12-09 06:19 UTC。目录修订号 8de67855f8801344。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/accounts/owner/get/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/accounts/owner/get/)

@@ -14,13 +14,14 @@
 
 ## 能拿到什么
 
-2026-11-29 03:15 UTC 录下的真实返回，这里是前 3 行。
+2026-11-29 03:15 UTC 录下的真实返回，这里是前 4 行。
 
 | 字段 | 值 |
 | --- | --- |
 | start | 11.07 |
 | published_at | 2025-09-05 08:51 UTC |
 | mode | scroll |
+| color | #FFFFFF |
 
 ## 参数
 
@@ -70,7 +71,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-09 06:19 UTC，按价目版本 77，2026-12-08 21:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-10 06:22 UTC，按价目版本 82，2026-12-10 05:15 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -188,7 +189,7 @@ dataxapi call bilibili.videos.danmaku.list cid=41919578150
         "start": 11.073,
         "published_at": "2025-09-05T08:51:45.000Z",
         "mode": "scroll",
-        "color": "周末露营这件事，越简单越好"
+        "color": "#FFFFFF"
       },
       // … 另有 19 条
     ]
@@ -373,4 +374,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-09 06:19 UTC。目录修订号 8de67855f8801344。 [网页版](https://dataxapi.com/zh/apis/bilibili/videos/danmaku/list/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/apis/bilibili/videos/danmaku/list/)

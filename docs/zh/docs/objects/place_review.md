@@ -6,7 +6,7 @@ Place review（地点评价）对象有 13 个字段，由Google 地图的 1 个
 
 地点评价（Place review）是访客在 Google 地图上对一个地点写的话和给的星级（1 到 5），带发表时间、评价者在地图上公开的名字、觉得有用的人数和商家的回复。只打星没写字的评价，`text` 为 `null`。
 
-它挂在地点下面，按地点的 `id` 取；评价本身不重复地点编号，自己记住请求时用的那个。它也不是商品评价（Review）：那是买家对商品写的，带商品编号。
+它挂在地点下面，按地点的 `id` 取；评价本身不重复地点编号，自己记住请求时用的那个。它也不是商品评价（Review）：那是买家对商品写的；TikTok Shop 的商品评价用 `product_id` 写明是哪件商品，小红书的不带。
 
 ## 字段
 
@@ -74,4 +74,4 @@ Place review（地点评价）对象有 13 个字段，由Google 地图的 1 个
 
 ---
 
-最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/docs/objects/place_review/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/docs/objects/place_review/)

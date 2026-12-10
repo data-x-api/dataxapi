@@ -39,7 +39,7 @@ One item from `wechat.miniprograms.search`, as recorded 2026-10-29 09:50 UTC. Na
   "name": "山野咖啡馆",
   "description": "把外卖从头到尾讲清楚，看完少走弯路",
   "icon_url": "https://www.dataxapi.com/examples/1922257064798686",
-  "owner_name": "周末的外卖日常，随手记录一下",
+  "owner_name": "上海木与光家居有限公司",
   "owner_verified": true,
   "recent_users": null,
   "is_game": false
@@ -58,4 +58,4 @@ One item from `wechat.miniprograms.search`, as recorded 2026-10-29 09:50 UTC. Na
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/miniprogram/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/miniprogram/)

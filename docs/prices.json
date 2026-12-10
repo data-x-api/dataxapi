@@ -1,9 +1,9 @@
 {
- "revision": "8de67855f8801344",
- "generated_from": "catalog revision 8de67855f8801344, price book 77",
+ "revision": "0440afb9812c0ce9",
+ "generated_from": "catalog revision 0440afb9812c0ce9, price book 82",
  "prices": {
-  "version": "77",
-  "effective_at": "2026-12-08T21:25:49.621Z",
+  "version": "82",
+  "effective_at": "2026-12-10T05:15:47.561Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -545,8 +545,8 @@
    "id": "google.ads.media.get",
    "path": "/v1/google/ads/media/get",
    "unit": "call",
-   "price": "0.002",
-   "max_charge": "0.002",
+   "price": "0.003",
+   "max_charge": "0.003",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/google/ads/media/get/"
   },
@@ -2359,6 +2359,33 @@
    "max_charge": "0.02",
    "charge_when_empty": "0.02",
    "docs": "https://dataxapi.com/apis/douyin/music/search/"
+  },
+  {
+   "id": "douyin.shop.products.search",
+   "path": "/v1/douyin/shop/products/search",
+   "unit": "call",
+   "price": "0.025",
+   "max_charge": "0.025",
+   "charge_when_empty": "0.025",
+   "docs": "https://dataxapi.com/apis/douyin/shop/products/search/"
+  },
+  {
+   "id": "douyin.shop.products.get",
+   "path": "/v1/douyin/shop/products/get",
+   "unit": "call",
+   "price": "0.025",
+   "max_charge": "0.025",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/douyin/shop/products/get/"
+  },
+  {
+   "id": "douyin.shop.products.reviews.list",
+   "path": "/v1/douyin/shop/products/reviews/list",
+   "unit": "call",
+   "price": "0.025",
+   "max_charge": "0.025",
+   "charge_when_empty": "0.025",
+   "docs": "https://dataxapi.com/apis/douyin/shop/products/reviews/list/"
   },
   {
    "id": "weibo.posts.reposts.list",

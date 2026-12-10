@@ -6,7 +6,7 @@
 
 评价（Review）是买家对一件商品写的话和打的分（`rating`，满分 5），带买的是哪个规格和晒的图。只打分没写字的评价，`text` 为 `null`。
 
-它挂在商品下面，不是挂在内容下面：TikTok Shop 的评价用 `product_id` 写明是哪件商品，小红书的评价不带商品编号，自己记住请求时用的那个。它也不是评论：评论挂在内容下面，没有评分。
+它挂在[商品](https://dataxapi.com/zh/docs/objects/product/)下面，不是挂在内容下面：TikTok Shop 的评价用 `product_id` 写明是哪件商品，小红书的评价不带商品编号，自己记住请求时用的那个。它也不是评论：评论挂在内容下面，没有评分。访客在 Google 地图上给商家或地标打的星（1 到 5）和写的话是[地点评价](https://dataxapi.com/zh/docs/objects/place_review/)，只打星没写字的 `text` 为 `null`；它挂在地点下面，不挂在商品下面。
 
 ## 字段
 
@@ -87,4 +87,4 @@
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/review/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/docs/objects/review/)

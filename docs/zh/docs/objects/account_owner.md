@@ -38,9 +38,9 @@ Account owner（账号主体）对象有 10 个字段，由微信公众号的 1 
   "name": "阿杰爱折腾",
   "type": "company",
   "registration_id": null,
-  "country": "周末的周末露营日常，随手记录一下",
+  "country": "中国",
   "verification": "verified",
-  "verification_type": "把周末露营从头到尾讲清楚，看完少走弯路",
+  "verification_type": "企业认证",
   "verified_at": "2025-11-13T00:00:00.000Z",
   "account_id": "gh_9ceb787f0519",
   "account_created_at": "2017-12-18T00:00:00.000Z"
@@ -59,4 +59,4 @@ Account owner（账号主体）对象有 10 个字段，由微信公众号的 1 
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/account_owner/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/docs/objects/account_owner/)

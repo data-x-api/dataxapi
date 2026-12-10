@@ -1,11 +1,11 @@
 # Google Ads Transparency Center video links API
 
-Get a Google Ads Transparency Center ad's available YouTube IDs and watch links, or its still images and their text. Ask by the ad's ID or link, with view=full. Not every variation has a YouTube video: one the center plays itself comes with no address, and one of words alone with its words only; length, headline, description and button text come where the variation has them. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+Get a Google Ads Transparency Center ad's available YouTube IDs and watch links, or its still images and their text. Ask by the ad's ID or link, with view=full. Not every variation has a YouTube video: one the center plays itself comes with its video file's address where that address lasts, and with none where it is good only for the one who asked; one of words alone comes with its words only; length, headline, description and button text come where the variation has them. Some ads take about 15 seconds. One object a call; $0.0030 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/google/ads/media/get`
 - ID: `google.ads.media.get`
 - Also known as: google video ad links, google ads transparency center video, google ad image text
-- Price: $0.0020 / call
+- Price: $0.0030 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 1 object, one ad object
 - Returns ad, a preview structure that may still change
@@ -57,10 +57,11 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `first_shown_at` | time | When the ad was first shown. | `compact` | Yes |
 | `last_shown_at` | time | When the ad was last shown; for an ad still running, when the platform last saw it. | `compact` | Yes |
 | `ext.previews` | list of object | What the center's page shows for each variation, in the page's order; read each one by its kind. A video ad can have still variations, and one YouTube video can be in several variations. | `full` | Yes |
-| `ext.previews[].kind` | text | How the variation is shown: youtube is a YouTube video; video is a video file the center plays itself, with no YouTube ID and no address to give; picture is a still image; text is words alone. Values: `youtube`, `video`, `picture`, `text`. | `full` | Yes |
+| `ext.previews[].kind` | text | How the variation is shown: youtube is a YouTube video; video is a video file the center plays itself, with no YouTube ID, its address in video_url where that address lasts; picture is a still image; text has no video or image, with its words where it has any. Values: `youtube`, `video`, `picture`, `text`. | `full` | Yes |
 | `ext.previews[].youtube_id` | text | The YouTube video's ID, as in https://www.youtube.com/watch?v=ID. | `full` | Yes |
 | `ext.previews[].youtube_url` | link | The YouTube video's watch page. | `full` | Yes |
 | `ext.previews[].thumbnail_url` | link | The YouTube video's thumbnail. | `full` | Yes |
+| `ext.previews[].video_url` | link | The address of the video file the center plays itself: a lasting link on Google's ad CDN, an MP4 or an HLS playlist; null where there is no such link (a temporary address good only for whoever asked is not given). | `full` | Yes |
 | `ext.previews[].duration` | integer | Length of the video, in seconds. | `full` | Yes |
 | `ext.previews[].title` | text | The variation's headline. | `full` | Yes |
 | `ext.previews[].text` | text | The variation's description. | `full` | Yes |
@@ -84,12 +85,12 @@ One object per call: there is nothing to page.
 
 | Case | Charged |
 | --- | --- |
-| A result with data | $0.0020, once per call |
+| A result with data | $0.0030, once per call |
 | The object does not exist (404) | not charged |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call can cost | $0.0030 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-10 06:22 UTC, under price book 82, in effect since 2026-12-10 05:15 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -224,6 +225,7 @@ Size as sent: 825 B in the standard view (754 B compact, 2.8 KB full).
             "youtube_id": "1EDEF45-ySz",
             "youtube_url": "https://www.youtube.com/watch?v=1EDEF45-ySz",
             "thumbnail_url": "https://i.ytimg.com/vi/1EDEF45-ySz/hqdefault.jpg",
+            "video_url": null,
             "duration": null,
             "title": "Weekend hiking essentials, 20% off this week only",
             "text": null,
@@ -237,6 +239,7 @@ Size as sent: 825 B in the standard view (754 B compact, 2.8 KB full).
             "youtube_id": "QcDXrHBNGNt",
             "youtube_url": "https://www.youtube.com/watch?v=QcDXrHBNGNt",
             "thumbnail_url": "https://i.ytimg.com/vi/QcDXrHBNGNt/hqdefault.jpg",
+            "video_url": null,
             "duration": null,
             "title": "Weekend hiking essentials, 20% off this week only",
             "text": null,
@@ -263,9 +266,9 @@ Size as sent: 825 B in the standard view (754 B compact, 2.8 KB full).
       "advertiser.avatar_url": "platform"
     },
     "billing": {
-      "amount": "0.002",
+      "amount": "0.003",
       "currency": "USD",
-      "balance_after": "9.998"
+      "balance_after": "9.997"
     }
   }
 }
@@ -304,11 +307,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.002",
+  "required": "0.003",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.002). Top up at top_up_url: $10 at least, about 5,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.002）。到 top_up_url 充值：最低 $10，按这次的价格约够 5,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.003). Top up at top_up_url: $10 at least, about 3,333 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.003）。到 top_up_url 充值：最低 $10，按这次的价格约够 3,333 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -378,7 +381,7 @@ Related: [All Google Ads endpoints](https://dataxapi.com/apis/google/), [Ads dat
 
 ### How much does the Google Ads Transparency Center video links API cost?
 
-$0.0020 per call. The most one call can cost is $0.0020.
+$0.0030 per call. The most one call can cost is $0.0030.
 
 ### When am I not charged?
 
@@ -394,4 +397,4 @@ Its variation's kind is picture, with the image in image_url and the text captur
 
 ---
 
-Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/google/ads/media/get/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/apis/google/ads/media/get/)

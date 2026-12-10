@@ -7,7 +7,7 @@ Get the trending notes under a Xiaohongshu topic by its page ID: title, text, au
 - Also known as: rednote topic feed, xhs hashtag notes
 - Price: $0.0200 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: 10 a page, everything in one answer, no paging
+- Returns: 10 a page, a page, with a cursor for the next
 - Returns the standard post object, the same on every platform
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=xiaohongshu.topics.notes.list&params=%7B%22id%22%3A%225eb2e2ffbd997100014327bc%22%7D)
 - In Chinese: [小红书话题笔记 API](https://dataxapi.com/zh/apis/xiaohongshu/topics/notes/list/)
@@ -30,6 +30,8 @@ The first 6 rows of a response recorded 2026-10-12 18:43 UTC.
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `id` | text | Yes | Topic page ID, 24 hexadecimal characters. Example: `5eb2e2ffbd997100014327bc`. |
+| `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 10) pages, at most 10, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -82,19 +84,21 @@ Typical size of one item: `compact` 1.2 KB, `standard` 3.1 KB, `full` 3.1 KB (me
 
 ## Paging
 
-10 items a page. The page size is the platform's; `limit` is not accepted.
+10 items a page. The page size is the platform's; with `limit` one request gets several pages, at most 10, each charged as one call ($0.02), so at most $0.2.
 
-Everything comes in one page; no cursor is issued.
+For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
 ## When you are charged
 
 | Case | Charged |
 | --- | --- |
 | A result with data | $0.0200, once per call |
+| Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
+| A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.2 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-10 06:22 UTC, under price book 82, in effect since 2026-12-10 05:15 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -109,6 +113,8 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 400 | `invalid_params` | A parameter is invalid | No | After a fix |
 | 400 | `request_not_served` | This combination of parameters cannot be served at present | No | After a fix |
 | 400 | `max_price_exceeded` | The most this call could cost is above the limit you set | No | After a fix |
+| 400 | `cursor_invalid` | The cursor does not exist | No | No |
+| 400 | `cursor_mismatch` | The cursor was issued for another endpoint or other parameters | No | After a fix |
 | 401 | `unauthorized` | No credential was sent, or it is invalid, disabled or expired | No | No |
 | 402 | `insufficient_balance` | The balance is too low | No | After a fix |
 | 402 | `key_budget_exceeded` | This key's spending limit does not cover the call | No | After a fix |
@@ -119,6 +125,7 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 404 | `run_not_found` | No run under this run ID | No | No |
 | 409 | `call_in_progress` | The call under this idempotency key is still running; ask again with the same key shortly | No | With the same idempotency key |
 | 409 | `idempotency_conflict` | This idempotency key was used for a different request | No | After a fix |
+| 410 | `cursor_expired` | The cursor expired; start again from the first page | No | No |
 | 410 | `run_expired` | This run has expired and starts no more calls | No | No |
 | 429 | `rate_limited` | Too many requests, or too many calls in progress | No | Yes |
 | 429 | `cost_cap_exceeded` | This account's allowance for today is used up | No | Yes |
@@ -126,6 +133,7 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 500 | `settlement_unknown` | Whether this call settled is not known; ask again with the same idempotency key, or look it up by request ID | Unknown: look the call up | With the same idempotency key |
 | 500 | `internal_error` | The service failed | No | Yes |
 | 502 | `upstream_failed` | No result came back this time and nothing was charged; retry shortly | No | Yes |
+| 502 | `cursor_unavailable` | This cursor is unavailable just now; retry later or start again from the first page | No | Yes |
 | 503 | `upstream_busy` | Busy just now; retry shortly | No | Yes |
 | 503 | `capability_paused` | This endpoint is paused | No | Yes |
 | 503 | `overloaded` | The service is busy; retry shortly | No | Yes |
@@ -197,7 +205,7 @@ Add this to your MCP client, then ask your agent to call `xiaohongshu.topics.not
 
 From a response recorded 2026-10-12 18:43 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 31.3 KB in the standard view (12.3 KB compact, 31.3 KB full).
+Size as sent: 31.4 KB in the standard view (12.3 KB compact, 31.4 KB full).
 
 ```jsonc
 {
@@ -243,9 +251,9 @@ Size as sent: 31.3 KB in the standard view (12.3 KB compact, 31.3 KB full).
     ]
   },
   "page": {
-    "next_cursor": null,
-    "cursor_expires_at": null,
-    "has_more": false,
+    "next_cursor": "c1.Lz_0XLjynVjkqLdQscnHI33u9nk9u7THJfzKvMVJ",
+    "cursor_expires_at": "2026-10-12T19:43:56.000Z",
+    "has_more": true,
     "returned": 10
   },
   "warnings": [],
@@ -417,7 +425,7 @@ Related: [All Xiaohongshu (RedNote) endpoints](https://dataxapi.com/apis/xiaohon
 
 ### How much does the Xiaohongshu (RedNote) topic notes API cost?
 
-$0.0200 per call. The most one call can cost is $0.0200.
+$0.0200 per call. The most one call (one page) can cost is $0.0200. With limit, one request is at most 10 pages, $0.2.
 
 ### When am I not charged?
 
@@ -425,7 +433,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-10 items a page. The page size is the platform's; limit is not accepted. Everything comes in one page; no cursor is issued.
+10 items a page. The page size is the platform's; with limit one request gets several pages, at most 10, each charged as one call ($0.02), so at most $0.2. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -433,4 +441,4 @@ A topic that does not exist cannot be told from a topic without notes: both retu
 
 ---
 
-Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/xiaohongshu/topics/notes/list/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/apis/xiaohongshu/topics/notes/list/)

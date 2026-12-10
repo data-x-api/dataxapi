@@ -16,10 +16,10 @@ Get what a Xiaohongshu creator is expected to cost, by PGY creator ID: the estim
 
 The first 2 rows of a response recorded 2026-11-10 09:54 UTC.
 
-| share |
-| --- |
-| 39.5% |
-| 39.5% |
+| category | share |
+| --- | --- |
+| 科技数码 | 39.5% |
+| 音乐 | 39.5% |
 
 ## Parameters
 
@@ -98,7 +98,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0400 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-10 06:22 UTC, under price book 82, in effect since 2026-12-10 05:15 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -244,11 +244,11 @@ Size as sent: 1.5 KB in the standard view (725 B compact, 1.5 KB full).
       "active_days_7d": 7,
       "is_active": true,
       "notes_30d": 38,
-      "highlight": "周末的周末露营日常，随手记录一下",
-      "highlight_reason": "周末露营｜第一次尝试就爱上了，清单放评论区",
+      "highlight": "品效型博主",
+      "highlight_reason": "外溢指标处于前20%水位",
       "content_mix": [
-        { "category": "周末露营｜第一次尝试就爱上了，清单放评论区", "share": 0.395 },
-        { "category": "周末露营这件事，越简单越好", "share": 0.395 }
+        { "category": "科技数码", "share": 0.395 },
+        { "category": "音乐", "share": 0.395 }
       ],
       "industries": []
     }
@@ -394,4 +394,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/creators/costs/metrics/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/creators/costs/metrics/)

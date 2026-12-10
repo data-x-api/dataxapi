@@ -107,7 +107,7 @@ Each call gives the top 20 of the ranking, with no further pages. Change the per
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0700 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-10 06:22 UTC, under price book 82, in effect since 2026-12-10 05:15 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -406,4 +406,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/tiktok/creative_center/ads/top/list/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/apis/tiktok/creative_center/ads/top/list/)

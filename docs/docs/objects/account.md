@@ -6,7 +6,7 @@ For machines: [account schema](https://dataxapi.com/openapi.json#/components/sch
 
 An Account is a user, a channel, a page or an official account on a platform: handle, display name, bio, and its counts of followers, following and posts. Profiles, user searches and the lists of followers, likers, retweeters and members all return it.
 
-The `author` of a post or a comment points to an account by its `id` and `username`. A creator on Xingtu (星图) or PGY (蒲公英) is a separate object, Creator, which points to its account with `account_id`.
+The `author` of a post or a comment points to an account by its `id` and `username`. A creator on Xingtu (星图) or PGY (蒲公英) is a separate object, Creator, which points to its account with `account_id`. Some things a platform lists by name are not accounts: an opening on LinkedIn is a [Job](https://dataxapi.com/docs/objects/job/), whose `company.username` leads to the hiring company's account, and a business on Google Maps is a [Place](https://dataxapi.com/docs/objects/place/), found by words and location rather than by a handle.
 
 ## Fields
 
@@ -225,4 +225,4 @@ One item from `bilibili.users.get`, as recorded 2026-10-12 18:43 UTC. Names, tex
 
 ---
 
-Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/docs/objects/account/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/account/)

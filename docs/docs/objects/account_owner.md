@@ -38,9 +38,9 @@ One item from `wechat_mp.accounts.owner.get`, as recorded 2026-10-29 09:49 UTC. 
   "name": "阿杰爱折腾",
   "type": "company",
   "registration_id": null,
-  "country": "周末的周末露营日常，随手记录一下",
+  "country": "中国",
   "verification": "verified",
-  "verification_type": "把周末露营从头到尾讲清楚，看完少走弯路",
+  "verification_type": "企业认证",
   "verified_at": "2025-11-13T00:00:00.000Z",
   "account_id": "gh_9ceb787f0519",
   "account_created_at": "2017-12-18T00:00:00.000Z"
@@ -59,4 +59,4 @@ One item from `wechat_mp.accounts.owner.get`, as recorded 2026-10-29 09:49 UTC. 
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/account_owner/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/account_owner/)

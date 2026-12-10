@@ -39,7 +39,7 @@ Mini program（小程序）对象有 9 个字段，由微信搜一搜的 1 个�
   "name": "山野咖啡馆",
   "description": "把外卖从头到尾讲清楚，看完少走弯路",
   "icon_url": "https://www.dataxapi.com/examples/1922257064798686",
-  "owner_name": "周末的外卖日常，随手记录一下",
+  "owner_name": "上海木与光家居有限公司",
   "owner_verified": true,
   "recent_users": null,
   "is_game": false
@@ -58,4 +58,4 @@ Mini program（小程序）对象有 9 个字段，由微信搜一搜的 1 个�
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/miniprogram/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/docs/objects/miniprogram/)

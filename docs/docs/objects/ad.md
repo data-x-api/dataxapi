@@ -6,7 +6,7 @@ For machines: [ad schema](https://dataxapi.com/openapi.json#/components/schemas/
 
 An Ad is one ad as a platform's public ad library, or TikTok's Creative Center showcase, lists it: format, headline, text, images and videos, where it leads and who ran it, and in the libraries when it was first and last shown. Nothing in its standard fields says what the ad cost; impression ranges, engagement counts and targeting, where a platform gives them, are under `ext`.
 
-`advertiser` names who ran it, with an `id` on the libraries that keep one, and an Advertiser found by name leads to its ads. What is said in a Meta Ad Library ad's video is its Transcript.
+`advertiser` names who ran it, with an `id` on the libraries that keep one, and an Advertiser found by name leads to its ads. What is said in a Meta Ad Library ad's video is its Transcript. For a TikTok Creative Center Top Ad, how the material does second by second is its [Ad time analysis](https://dataxapi.com/docs/objects/ad_time_analysis/), asked for with the same `id`.
 
 ## Fields
 
@@ -112,4 +112,4 @@ One item from `google.ads.get`, as recorded 2026-10-12 21:59 UTC. Names, text, I
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/ad/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/ad/)

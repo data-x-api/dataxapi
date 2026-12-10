@@ -68,7 +68,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.1 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-09 06:19 UTC, under price book 77, in effect since 2026-12-08 21:25 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-10 06:22 UTC, under price book 82, in effect since 2026-12-10 05:15 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -181,7 +181,7 @@ Size as sent: 13.5 KB in the standard view (8.1 KB compact, 13.5 KB full).
         "name": "山野咖啡馆",
         "description": "把外卖从头到尾讲清楚，看完少走弯路",
         "icon_url": "https://www.dataxapi.com/examples/1922257064798686",
-        "owner_name": "周末的外卖日常，随手记录一下",
+        "owner_name": "上海木与光家居有限公司",
         "owner_verified": true,
         "recent_users": null,
         "is_game": false
@@ -350,4 +350,4 @@ About 25 items a page, 40 at most. The page size is the platform's; limit is not
 
 ---
 
-Last checked 2026-12-09 06:19 UTC. Catalog revision 8de67855f8801344. [HTML version](https://dataxapi.com/apis/wechat/miniprograms/search/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/apis/wechat/miniprograms/search/)

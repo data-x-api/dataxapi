@@ -2,7 +2,7 @@
 
 > Market data over one HTTP interface, paid per call. Every endpoint shares one set of parameter names, one envelope and one error structure. 254 endpoints on 21 platforms. Free trial: up to 333 calls, no card.
 
-Generated from catalog revision 8de67855f8801344, price book 77. In Chinese: https://dataxapi.com/zh/llms.txt
+Generated from catalog revision 0440afb9812c0ce9, price book 82. In Chinese: https://dataxapi.com/zh/llms.txt
 
 ## Call it
 

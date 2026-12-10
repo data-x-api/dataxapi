@@ -60,8 +60,8 @@ PGY note detail（蒲公英笔记详情）对象有 21 个字段，由小红书�
     // … 另有 13 条
   ],
   "creator_id": "6a72df4700000000f893a8a0",
-  "creator_name": "周末露营这件事，越简单越好",
-  "brand": "把周末露营从头到尾讲清楚，看完少走弯路",
+  "creator_name": "南边的风",
+  "brand": "轻山户外",
   "brand_id": "6659928c00000000428fe21c",
   "metrics": {
     "impressions": 24405,
@@ -92,4 +92,4 @@ PGY note detail（蒲公英笔记详情）对象有 21 个字段，由小红书�
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/pgy_note/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/docs/objects/pgy_note/)

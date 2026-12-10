@@ -41,7 +41,7 @@ Danmaku（弹幕）对象有 7 个字段，由B站的 1 个接口返回。每次
   "start": 11.073,
   "published_at": "2025-09-05T08:51:45.000Z",
   "mode": "scroll",
-  "color": "周末露营这件事，越简单越好"
+  "color": "#FFFFFF"
 }
 ```
 
@@ -57,4 +57,4 @@ Danmaku（弹幕）对象有 7 个字段，由B站的 1 个接口返回。每次
 
 ---
 
-最后核对于 2026-11-29 06:23 UTC。目录修订号 69ca01375924c99b。 [网页版](https://dataxapi.com/zh/docs/objects/danmaku/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/docs/objects/danmaku/)

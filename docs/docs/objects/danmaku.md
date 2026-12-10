@@ -41,7 +41,7 @@ One item from `bilibili.videos.danmaku.list`, as recorded 2026-11-29 03:15 UTC. 
   "start": 11.073,
   "published_at": "2025-09-05T08:51:45.000Z",
   "mode": "scroll",
-  "color": "周末露营这件事，越简单越好"
+  "color": "#FFFFFF"
 }
 ```
 
@@ -57,4 +57,4 @@ One item from `bilibili.videos.danmaku.list`, as recorded 2026-11-29 03:15 UTC. 
 
 ---
 
-Last checked 2026-11-29 06:23 UTC. Catalog revision 69ca01375924c99b. [HTML version](https://dataxapi.com/docs/objects/danmaku/)
+Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/danmaku/)

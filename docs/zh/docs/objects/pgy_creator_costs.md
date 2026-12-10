@@ -99,11 +99,11 @@ PGY creator costs and summary（蒲公英博主合作成本和数据概览）对
   "active_days_7d": 7,
   "is_active": true,
   "notes_30d": 38,
-  "highlight": "周末的周末露营日常，随手记录一下",
-  "highlight_reason": "周末露营｜第一次尝试就爱上了，清单放评论区",
+  "highlight": "品效型博主",
+  "highlight_reason": "外溢指标处于前20%水位",
   "content_mix": [
-    { "category": "周末露营｜第一次尝试就爱上了，清单放评论区", "share": 0.395 },
-    { "category": "周末露营这件事，越简单越好", "share": 0.395 }
+    { "category": "科技数码", "share": 0.395 },
+    { "category": "音乐", "share": 0.395 }
   ],
   "industries": []
 }
@@ -121,4 +121,4 @@ PGY creator costs and summary（蒲公英博主合作成本和数据概览）对
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/pgy_creator_costs/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/docs/objects/pgy_creator_costs/)

@@ -16,10 +16,10 @@
 
 2026-11-10 09:54 UTC 录下的真实返回，这里是前 2 行。
 
-| share |
-| --- |
-| 39.5% |
-| 39.5% |
+| category | share |
+| --- | --- |
+| 科技数码 | 39.5% |
+| 音乐 | 39.5% |
 
 ## 参数
 
@@ -98,7 +98,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0400 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-09 06:19 UTC，按价目版本 77，2026-12-08 21:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-10 06:22 UTC，按价目版本 82，2026-12-10 05:15 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -244,11 +244,11 @@ dataxapi call xiaohongshu.pgy.creators.costs.metrics id=5c0017ef6b58b740c92463fb
       "active_days_7d": 7,
       "is_active": true,
       "notes_30d": 38,
-      "highlight": "周末的周末露营日常，随手记录一下",
-      "highlight_reason": "周末露营｜第一次尝试就爱上了，清单放评论区",
+      "highlight": "品效型博主",
+      "highlight_reason": "外溢指标处于前20%水位",
       "content_mix": [
-        { "category": "周末露营｜第一次尝试就爱上了，清单放评论区", "share": 0.395 },
-        { "category": "周末露营这件事，越简单越好", "share": 0.395 }
+        { "category": "科技数码", "share": 0.395 },
+        { "category": "音乐", "share": 0.395 }
       ],
       "industries": []
     }
@@ -394,4 +394,4 @@ $0.0400 一次。单次最高扣费 $0.0400。
 
 ---
 
-最后核对于 2026-12-09 06:19 UTC。目录修订号 8de67855f8801344。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/costs/metrics/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/costs/metrics/)

@@ -1,11 +1,11 @@
 # Google 广告透明度中心视频原片链接 API
 
-按编号或链接查 Google 广告透明度中心里的一条广告，请求带 view=full 时给出能取到的 YouTube 视频编号和观看链接，或静态图和图上识别出的文字。不是每个版本都有 YouTube 视频：透明度中心自己播放的视频没有能给的地址，只有文字的版本只给文字；时长、标题、描述、按钮文字按每个版本能读到的给。每次取一个对象；$0.0020 一次。出错、超时、对象不存在都不收费。
+按编号或链接查 Google 广告透明度中心里的一条广告，请求带 view=full 时给出能取到的 YouTube 视频编号和观看链接，或静态图和图上识别出的文字。不是每个版本都有 YouTube 视频：透明度中心自己播放的视频，地址长期有效的给出视频文件地址，只对请求方当时有效的临时地址不给；只有文字的版本只给文字；时长、标题、描述、按钮文字按每个版本能读到的给。有的广告一次要 15 秒左右。每次取一个对象；$0.0030 一次。出错、超时、对象不存在都不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/google/ads/media/get`
 - 编号：`google.ads.media.get`
 - 也叫：谷歌视频广告原片链接、谷歌广告透明度中心视频、谷歌广告图片文字
-- 价格：$0.0020 / 次
+- 价格：$0.0030 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：1 个对象, 一个广告对象
 - 返回广告，预览结构，以后可能调整
@@ -57,10 +57,11 @@
 | `first_shown_at` | 时间 | 开始投放的时间。 | `compact` | 有 |
 | `last_shown_at` | 时间 | 最近一次投放的时间；还在投的广告是平台最近一次看到它的时间。 | `compact` | 有 |
 | `ext.previews` | 对象列表 | 透明度中心页面上每个版本展示的内容，按页面上的顺序；按每一项的 kind 读字段。视频广告也可能有静态图版本，同一条 YouTube 视频可能出现在几个版本里。 | `full` | 有 |
-| `ext.previews[].kind` | 文本 | 这一版怎么展示：youtube 是 YouTube 视频；video 是透明度中心自己播放的视频文件，没有 YouTube 编号，文件地址取不到；picture 是一张静态图；text 只有文字。取值：`youtube`、`video`、`picture`、`text`。 | `full` | 有 |
+| `ext.previews[].kind` | 文本 | 这一版怎么展示：youtube 是 YouTube 视频；video 是透明度中心自己播放的视频文件，没有 YouTube 编号，地址长期有效时在 video_url；picture 是一张静态图；text 没有视频和图片，有文字时给文字。取值：`youtube`、`video`、`picture`、`text`。 | `full` | 有 |
 | `ext.previews[].youtube_id` | 文本 | YouTube 视频编号，可拼成 https://www.youtube.com/watch?v=编号。 | `full` | 有 |
 | `ext.previews[].youtube_url` | 链接 | YouTube 视频的观看页链接。 | `full` | 有 |
 | `ext.previews[].thumbnail_url` | 链接 | YouTube 视频的封面图。 | `full` | 有 |
+| `ext.previews[].video_url` | 链接 | 透明度中心自己播放的视频文件地址：谷歌广告 CDN 上长期有效的链接，可能是 MP4 或 HLS 播放列表；没有这样的链接时为 null（只对请求方当时有效的临时地址不给）。 | `full` | 有 |
 | `ext.previews[].duration` | 整数 | 视频时长，秒。 | `full` | 有 |
 | `ext.previews[].title` | 文本 | 这一版的标题。 | `full` | 有 |
 | `ext.previews[].text` | 文本 | 这一版的描述。 | `full` | 有 |
@@ -84,12 +85,12 @@
 
 | 情况 | 收费 |
 | --- | --- |
-| 返回了数据 | $0.0020，每次调用收一次 |
+| 返回了数据 | $0.0030，每次调用收一次 |
 | 对象不存在（404） | 不收费 |
 | 参数不合法、出错、超时 | 不收费 |
-| 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 单次最高扣费 | $0.0030 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-09 06:19 UTC，按价目版本 77，2026-12-08 21:25 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-10 06:22 UTC，按价目版本 82，2026-12-10 05:15 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -224,6 +225,7 @@ dataxapi call google.ads.media.get id=AR00793796405402533889/CR12678228104666152
             "youtube_id": "1EDEF45-ySz",
             "youtube_url": "https://www.youtube.com/watch?v=1EDEF45-ySz",
             "thumbnail_url": "https://i.ytimg.com/vi/1EDEF45-ySz/hqdefault.jpg",
+            "video_url": null,
             "duration": null,
             "title": "Weekend hiking essentials, 20% off this week only",
             "text": null,
@@ -237,6 +239,7 @@ dataxapi call google.ads.media.get id=AR00793796405402533889/CR12678228104666152
             "youtube_id": "QcDXrHBNGNt",
             "youtube_url": "https://www.youtube.com/watch?v=QcDXrHBNGNt",
             "thumbnail_url": "https://i.ytimg.com/vi/QcDXrHBNGNt/hqdefault.jpg",
+            "video_url": null,
             "duration": null,
             "title": "Weekend hiking essentials, 20% off this week only",
             "text": null,
@@ -263,9 +266,9 @@ dataxapi call google.ads.media.get id=AR00793796405402533889/CR12678228104666152
       "advertiser.avatar_url": "platform"
     },
     "billing": {
-      "amount": "0.002",
+      "amount": "0.003",
       "currency": "USD",
-      "balance_after": "9.998"
+      "balance_after": "9.997"
     }
   }
 }
@@ -304,11 +307,11 @@ dataxapi call google.ads.media.get id=AR00793796405402533889/CR12678228104666152
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.002",
+  "required": "0.003",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.002). Top up at top_up_url: $10 at least, about 5,000 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.002）。到 top_up_url 充值：最低 $10，按这次的价格约够 5,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.003). Top up at top_up_url: $10 at least, about 3,333 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.003）。到 top_up_url 充值：最低 $10，按这次的价格约够 3,333 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -378,7 +381,7 @@ Google 广告的接口：[Google 广告详情](https://dataxapi.com/zh/apis/goog
 
 ### Google 广告透明度中心视频原片链接 API 多少钱？
 
-$0.0020 一次。单次最高扣费 $0.0020。
+$0.0030 一次。单次最高扣费 $0.0030。
 
 ### 什么情况下不收费？
 
@@ -394,4 +397,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-09 06:19 UTC。目录修订号 8de67855f8801344。 [网页版](https://dataxapi.com/zh/apis/google/ads/media/get/)
+最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/apis/google/ads/media/get/)
