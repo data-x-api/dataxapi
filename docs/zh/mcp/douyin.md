@@ -131,4 +131,4 @@
 
 ---
 
-按目录修订号 0440afb9812c0ce9、价目版本 82生成。 [网页版](https://dataxapi.com/zh/mcp/douyin/)
+按目录修订号 d3786b1319213c5f、价目版本 91生成。 [网页版](https://dataxapi.com/zh/mcp/douyin/)

@@ -99,7 +99,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.1 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $1 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-10 06:22 UTC, under price book 82, in effect since 2026-12-10 05:15 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-11 06:23 UTC, under price book 91, in effect since 2026-12-11 03:04 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -427,4 +427,4 @@ About 10 items a page, 20 at most. The page size is the platform's; with limit o
 
 ---
 
-Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/apis/wechat_channels/backup/videos/search/)
+Last checked 2026-12-11 06:23 UTC. Catalog revision d3786b1319213c5f. [HTML version](https://dataxapi.com/apis/wechat_channels/backup/videos/search/)

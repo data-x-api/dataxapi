@@ -76,7 +76,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-10 06:22 UTC, under price book 82, in effect since 2026-12-10 05:15 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-11 06:23 UTC, under price book 91, in effect since 2026-12-11 03:04 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -379,4 +379,4 @@ A comment that does not exist is usually a 404; it may also read like a comment 
 
 ---
 
-Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/apis/wechat_mp/comments/replies/list/)
+Last checked 2026-12-11 06:23 UTC. Catalog revision d3786b1319213c5f. [HTML version](https://dataxapi.com/apis/wechat_mp/comments/replies/list/)

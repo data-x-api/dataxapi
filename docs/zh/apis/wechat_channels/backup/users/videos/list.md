@@ -100,7 +100,7 @@ wechat_channels.users.videos.list 的备用版：参数和返回相同，另一�
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 7 页：一次请求最多 $0.42；带 `X-Max-Price` 时只翻它够的页数 |
 | 按名字调用 | 另加一次查找：`wechat_channels.users.search` 现价 $0.0600；连同查找单次最高 $0.12，`X-Max-Price` 要够这个数 |
 
-价格读取于 2026-12-10 06:22 UTC，按价目版本 82，2026-12-10 05:15 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-11 06:23 UTC，按价目版本 91，2026-12-11 03:04 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -456,4 +456,4 @@ $0.0600 一次。一次调用（一页）最高扣费 $0.0600。带 limit 一次
 
 ---
 
-最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/backup/users/videos/list/)
+最后核对于 2026-12-11 06:23 UTC。目录修订号 d3786b1319213c5f。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/backup/users/videos/list/)
