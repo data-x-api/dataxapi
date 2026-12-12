@@ -1,9 +1,9 @@
 {
- "revision": "d3786b1319213c5f",
- "generated_from": "catalog revision d3786b1319213c5f, price book 91",
+ "revision": "1d27249d1e569a77",
+ "generated_from": "catalog revision 1d27249d1e569a77, price book 95",
  "prices": {
-  "version": "91",
-  "effective_at": "2026-12-11T03:04:00.516Z",
+  "version": "95",
+  "effective_at": "2026-12-12T05:20:55.375Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -2575,6 +2575,69 @@
    "max_charge": "0.021",
    "charge_when_empty": "0.021",
    "docs": "https://dataxapi.com/apis/tieba/posts/search/"
+  },
+  {
+   "id": "toutiao.posts.search",
+   "path": "/v1/toutiao/posts/search",
+   "unit": "call",
+   "price": "0.03",
+   "max_charge": "0.03",
+   "charge_when_empty": "0.03",
+   "docs": "https://dataxapi.com/apis/toutiao/posts/search/"
+  },
+  {
+   "id": "toutiao.posts.get",
+   "path": "/v1/toutiao/posts/get",
+   "unit": "call",
+   "price": "0.03",
+   "max_charge": "0.03",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/toutiao/posts/get/"
+  },
+  {
+   "id": "toutiao.posts.comments.list",
+   "path": "/v1/toutiao/posts/comments/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/toutiao/posts/comments/list/"
+  },
+  {
+   "id": "toutiao.comments.replies.list",
+   "path": "/v1/toutiao/comments/replies/list",
+   "unit": "call",
+   "price": "0.03",
+   "max_charge": "0.03",
+   "charge_when_empty": "0.03",
+   "docs": "https://dataxapi.com/apis/toutiao/comments/replies/list/"
+  },
+  {
+   "id": "toutiao.users.get",
+   "path": "/v1/toutiao/users/get",
+   "unit": "call",
+   "price": "0.03",
+   "max_charge": "0.03",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/toutiao/users/get/"
+  },
+  {
+   "id": "toutiao.users.posts.list",
+   "path": "/v1/toutiao/users/posts/list",
+   "unit": "call",
+   "price": "0.03",
+   "max_charge": "0.03",
+   "charge_when_empty": "0.03",
+   "docs": "https://dataxapi.com/apis/toutiao/users/posts/list/"
+  },
+  {
+   "id": "toutiao.trends.list",
+   "path": "/v1/toutiao/trends/list",
+   "unit": "call",
+   "price": "0.03",
+   "max_charge": "0.03",
+   "charge_when_empty": "0.03",
+   "docs": "https://dataxapi.com/apis/toutiao/trends/list/"
   },
   {
    "id": "instagram.users.followers.list",

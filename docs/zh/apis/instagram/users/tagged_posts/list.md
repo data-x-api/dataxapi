@@ -100,7 +100,7 @@
 | 一次调用（一页）最高扣费 | $0.0030 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.0150；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-11 06:23 UTC，按价目版本 91，2026-12-11 03:04 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-12 06:17 UTC，按价目版本 95，2026-12-12 05:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -355,7 +355,7 @@ dataxapi call instagram.users.tagged_posts.list username=nasa
   "required": "0.003",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.003). Top up at top_up_url: $10 at least, about 3,333 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step": "The balance does not cover this call ($0.003). Top up at top_up_url: $10 at least, about 3,333 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
   "next_step_zh": "余额不够这次调用（$0.003）。到 top_up_url 充值：最低 $10，按这次的价格约够 3,333 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
@@ -423,4 +423,4 @@ $0.0030 一次。一次调用（一页）最高扣费 $0.0030。带 limit 一次
 
 ---
 
-最后核对于 2026-12-11 06:23 UTC。目录修订号 d3786b1319213c5f。 [网页版](https://dataxapi.com/zh/apis/instagram/users/tagged_posts/list/)
+最后核对于 2026-12-12 06:17 UTC。目录修订号 1d27249d1e569a77。 [网页版](https://dataxapi.com/zh/apis/instagram/users/tagged_posts/list/)

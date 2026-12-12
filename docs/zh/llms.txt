@@ -2,7 +2,7 @@
 
 > 一个 HTTP 接口取市场数据，按次付费。所有接口的参数名、返回格式、报错结构都统一。21 个平台，254 个接口。免费试用最多 333 次，不用绑卡。
 
-生成自 catalog revision d3786b1319213c5f, price book 91。英文版：https://dataxapi.com/llms.txt
+生成自 catalog revision 1d27249d1e569a77, price book 95。英文版：https://dataxapi.com/llms.txt
 
 ## 怎么调用
 

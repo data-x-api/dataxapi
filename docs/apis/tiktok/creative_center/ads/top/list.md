@@ -107,7 +107,7 @@ Each call gives the top 20 of the ranking, with no further pages. Change the per
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0700 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-11 06:23 UTC, under price book 91, in effect since 2026-12-11 03:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-12 06:17 UTC, under price book 95, in effect since 2026-12-12 05:20 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -338,7 +338,7 @@ An example written to the specification, not a recorded response.
   "required": "0.07",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.07). Top up at top_up_url: $10 at least, about 142 calls at this price; Alipay or a card, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step": "The balance does not cover this call ($0.07). Top up at top_up_url: $10 at least, about 142 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
   "next_step_zh": "余额不够这次调用（$0.07）。到 top_up_url 充值：最低 $10，按这次的价格约够 142 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
@@ -406,4 +406,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-11 06:23 UTC. Catalog revision d3786b1319213c5f. [HTML version](https://dataxapi.com/apis/tiktok/creative_center/ads/top/list/)
+Last checked 2026-12-12 06:17 UTC. Catalog revision 1d27249d1e569a77. [HTML version](https://dataxapi.com/apis/tiktok/creative_center/ads/top/list/)

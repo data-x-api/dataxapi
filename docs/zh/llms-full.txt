@@ -1,8 +1,8 @@
 # DataXAPI：全部接口
 
-> 310 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
+> 317 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision d3786b1319213c5f, price book 91。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision 1d27249d1e569a77, price book 95。英文版：https://dataxapi.com/llms-full.txt
 
 ## 抖音
 
@@ -382,6 +382,16 @@
 ## 百度贴吧
 
 - [百度贴吧帖子搜索](https://dataxapi.com/zh/apis/tieba/posts/search.md) `GET /v1/tieba/posts/search` $0.021 一次。按关键词搜百度贴吧的帖子，按贴吧的最新或相关排序：标题、摘要、所在的吧、发帖和更新时间、点赞和分享数、作者、帖子链接和图片。
+
+## 今日头条
+
+- [今日头条内容搜索](https://dataxapi.com/zh/apis/toutiao/posts/search.md) `GET /v1/toutiao/posts/search` $0.03 一次。按关键词搜今日头条上的文章和视频：标题、摘要、发布时间、阅读数、点赞数、评论数、作者和封面；编号可直接取详情和评论。
+- [今日头条内容详情](https://dataxapi.com/zh/apis/toutiao/posts/get.md) `GET /v1/toutiao/posts/get` $0.03 一次。按编号取一篇今日头条文章、视频或微头条：全文、图片、封面、作者、发布时间，阅读、点赞、评论、分享和收藏数；视频另给播放地址和时长。
+- [今日头条评论](https://dataxapi.com/zh/apis/toutiao/posts/comments/list.md) `GET /v1/toutiao/posts/comments/list` $0.002 一次。按内容编号取一页今日头条文章、视频或微头条下的评论，按评论区的顺序：正文、评论者、点赞数、回复数、发布时间和 IP 属地；评论编号可接着取回复。
+- [今日头条评论回复](https://dataxapi.com/zh/apis/toutiao/comments/replies/list.md) `GET /v1/toutiao/comments/replies/list` $0.03 一次。按评论编号取一页今日头条评论下的回复：正文、回复者、点赞数、发布时间和 IP 属地。
+- [今日头条账号资料](https://dataxapi.com/zh/apis/toutiao/users/get.md) `GET /v1/toutiao/users/get` $0.03 一次。按账号编号取今日头条账号资料：名字、简介、头像、是否认证和认证说明、IP 属地、粉丝数、关注数、获赞总数。
+- [今日头条账号作品](https://dataxapi.com/zh/apis/toutiao/users/posts/list.md) `GET /v1/toutiao/users/posts/list` $0.03 一次。按账号编号取一页这个账号发的文章、视频和微头条，按主页上的顺序（置顶的可能排在最前），可只看一种：全文、图片、封面、阅读、点赞、评论数、是否置顶；视频另给播放地址和时长。
+- [今日头条热榜](https://dataxapi.com/zh/apis/toutiao/trends/list.md) `GET /v1/toutiao/trends/list` $0.03 一次。取今日头条热榜，一次 50 条，按榜上顺序：名次、标题、热度值、分类、标签（如解读、辟谣）、配图和链接。
 
 ## 热榜
 

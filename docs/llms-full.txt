@@ -1,8 +1,8 @@
 # DataXAPI: every endpoint
 
-> 310 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 317 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision d3786b1319213c5f, price book 91.
+Generated from catalog revision 1d27249d1e569a77, price book 95.
 
 ## Douyin
 
@@ -382,6 +382,16 @@ Generated from catalog revision d3786b1319213c5f, price book 91.
 ## Baidu Tieba
 
 - [Baidu Tieba post search](https://dataxapi.com/apis/tieba/posts/search.md) `GET /v1/tieba/posts/search` $0.021 per call. Search Baidu Tieba threads by keyword, in Tieba's latest or relevance order: title, excerpt, the forum (吧) it is in, when it was posted and last updated, likes and shares, author, link and pictures.
+
+## Toutiao
+
+- [Toutiao post search](https://dataxapi.com/apis/toutiao/posts/search.md) `GET /v1/toutiao/posts/search` $0.03 per call. Search Toutiao articles and videos by keyword: title, excerpt, time posted, reads, likes, comments, author and cover; a result's ID goes straight to the post and comment endpoints.
+- [Toutiao post details](https://dataxapi.com/apis/toutiao/posts/get.md) `GET /v1/toutiao/posts/get` $0.03 per call. Get one Toutiao article, video or micro post by its ID: whole text, pictures, cover, author, time posted, and reads, likes, comments, shares and saves; a video also gives where it plays from and its length.
+- [Toutiao comments](https://dataxapi.com/apis/toutiao/posts/comments/list.md) `GET /v1/toutiao/posts/comments/list` $0.002 per call. Get a page of the comments under a Toutiao article, video or micro post by its ID, in the comment section's order: text, commenter, likes, reply count, time posted and IP location; a comment's ID goes on to its replies.
+- [Toutiao comment replies](https://dataxapi.com/apis/toutiao/comments/replies/list.md) `GET /v1/toutiao/comments/replies/list` $0.03 per call. Get a page of the replies under a Toutiao comment by the comment's ID: text, replier, likes, time posted and IP location.
+- [Toutiao account profile](https://dataxapi.com/apis/toutiao/users/get.md) `GET /v1/toutiao/users/get` $0.03 per call. Get a Toutiao account's profile by its ID: name, bio, avatar, verification and what it says, IP location, follower, following and like counts.
+- [Toutiao account posts](https://dataxapi.com/apis/toutiao/users/posts/list.md) `GET /v1/toutiao/users/posts/list` $0.03 per call. Get a page of the articles, videos and micro posts a Toutiao account published, in its profile's order (a pinned post may come first), or of one kind: whole text, pictures, cover, reads, likes, comments, whether pinned; a video also gives where it plays from and its length.
+- [Toutiao hot list](https://dataxapi.com/apis/toutiao/trends/list.md) `GET /v1/toutiao/trends/list` $0.03 per call. Get Toutiao's hot list, 50 entries in one call in the list's order: rank, title, heat score, category, a label (an interpretation or a rumour check, say), picture and link.
 
 ## Trend boards
 

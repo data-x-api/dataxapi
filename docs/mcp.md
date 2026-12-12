@@ -107,4 +107,4 @@ Yes, on the web and in the desktop apps: add a custom connector with the address
 
 ---
 
-Generated from catalog revision d3786b1319213c5f, price book 91. [Page](https://dataxapi.com/mcp/)
+Generated from catalog revision 1d27249d1e569a77, price book 95. [Page](https://dataxapi.com/mcp/)
