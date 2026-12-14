@@ -171,6 +171,7 @@ Small projects, one task each: one script or one file, no dependencies, with the
 | 公众号历史文章批量导出 / Export a WeChat Official Account's articles | [wechat-article-export](https://github.com/data-x-api/wechat-article-export) |
 | 把公众号变成 RSS 订阅 / WeChat Official Accounts as RSS feeds | [wechat-rss](https://github.com/data-x-api/wechat-rss) |
 | 不用登录的小红书 MCP / Xiaohongshu MCP with no login | [xiaohongshu-mcp-no-login](https://github.com/data-x-api/xiaohongshu-mcp-no-login) |
+| 小红书按关键词搜笔记，再取同一篇的详情和评论 / Xiaohongshu (RedNote) search, note details and comments to CSV | [xiaohongshu-search-comments](https://github.com/data-x-api/xiaohongshu-search-comments) |
 | 查蒲公英达人的报价和数据 / Xiaohongshu PGY creator rates and data | [pugongying-api](https://github.com/data-x-api/pugongying-api) |
 | 查抖音指数和巨量算数 / Douyin index keyword trends | [douyin-index-api](https://github.com/data-x-api/douyin-index-api) |
 | 自媒体数据技能合集：找爆款选题、导评论、视频转文字、盯同行 / Skills for Chinese social media data | [zimeiti-skills](https://github.com/data-x-api/zimeiti-skills) |
