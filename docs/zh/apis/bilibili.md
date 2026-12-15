@@ -33,7 +33,7 @@
 | [B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search.md) | `GET /v1/bilibili/videos/search` | 内容列表 | $0.0020 / 次 |
 | [B站视频详情](https://dataxapi.com/zh/apis/bilibili/videos/get.md) | `GET /v1/bilibili/videos/get` | 内容 | $0.0020 / 次 |
 | [B 站视频和音频下载地址](https://dataxapi.com/zh/apis/bilibili/videos/media/get.md) | `GET /v1/bilibili/videos/media/get` | 视频和图片文件 | $0.0020 / 次 |
-| [B站视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/bilibili/videos/transcript/get.md) | `GET /v1/bilibili/videos/transcript/get` | 逐字稿 | $0.0040 / 次 |
+| [B站视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/bilibili/videos/transcript/get.md) | `GET /v1/bilibili/videos/transcript/get` | 逐字稿 | $0.0040 / 次 + 识别 $0.0038 / 分钟 |
 | [B站视频评论](https://dataxapi.com/zh/apis/bilibili/videos/comments/list.md) | `GET /v1/bilibili/videos/comments/list` | 评论列表 | $0.0020 / 次 |
 | [B站综合热门](https://dataxapi.com/zh/apis/bilibili/videos/trending.md) | `GET /v1/bilibili/videos/trending` | 内容列表 | $0.0020 / 次 |
 
@@ -130,4 +130,4 @@ B站的 9 个接口各取一份录制的真实返回，平台原始 JSON 合计 
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/apis/bilibili/)
+最后核对于 2026-12-15 06:18 UTC。目录修订号 645070b367e79e9e。 [网页版](https://dataxapi.com/zh/apis/bilibili/)

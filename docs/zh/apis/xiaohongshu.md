@@ -48,7 +48,7 @@
 | --- | --- | --- | --- |
 | [小红书视频笔记详情（视频地址和字幕）](https://dataxapi.com/zh/apis/xiaohongshu/videos/get.md) | `GET /v1/xiaohongshu/videos/get` | 内容 | $0.0200 / 次 |
 | [小红书无水印视频下载地址（各档清晰度和字幕）](https://dataxapi.com/zh/apis/xiaohongshu/videos/media/get.md) | `GET /v1/xiaohongshu/videos/media/get` | 视频和图片文件 | $0.0200 / 次 |
-| [小红书视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/xiaohongshu/videos/transcript/get.md) | `GET /v1/xiaohongshu/videos/transcript/get` | 逐字稿 | $0.0200 / 次 |
+| [小红书视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/xiaohongshu/videos/transcript/get.md) | `GET /v1/xiaohongshu/videos/transcript/get` | 逐字稿 | $0.0200 / 次 + 识别 $0.0038 / 分钟 |
 
 ### 笔记 (4)
 
@@ -268,4 +268,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/)
+最后核对于 2026-12-15 06:18 UTC。目录修订号 645070b367e79e9e。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/)
