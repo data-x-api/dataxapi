@@ -174,6 +174,9 @@ Small projects, one task each: one script or one file, no dependencies, with the
 | 小红书按关键词搜笔记，再取同一篇的详情和评论 / Xiaohongshu (RedNote) search, note details and comments to CSV | [xiaohongshu-search-comments](https://github.com/data-x-api/xiaohongshu-search-comments) |
 | 查蒲公英达人的报价和数据 / Xiaohongshu PGY creator rates and data | [pugongying-api](https://github.com/data-x-api/pugongying-api) |
 | 查抖音指数和巨量算数 / Douyin index keyword trends | [douyin-index-api](https://github.com/data-x-api/douyin-index-api) |
+| B 站视频评论导出，可带楼中楼回复 / Export Bilibili video comments and replies to CSV | [bilibili-comments-export](https://github.com/data-x-api/bilibili-comments-export) |
+| 抖音博主作品导出 / Export a Douyin creator's videos to CSV | [douyin-user-videos-export](https://github.com/data-x-api/douyin-user-videos-export) |
+| 抖音评论批量导出，可带楼中楼回复 / Export Douyin comments and replies in bulk to CSV | [douyin-comments-export](https://github.com/data-x-api/douyin-comments-export) |
 | 自媒体数据技能合集：找爆款选题、导评论、视频转文字、盯同行 / Skills for Chinese social media data | [zimeiti-skills](https://github.com/data-x-api/zimeiti-skills) |
 
 ## Links
