@@ -102,7 +102,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call can cost | $0.0060 (send `X-Max-Price` to refuse anything above your own limit) |
 | With `sort=popular` | $0.0020 per call; at most $0.0020 a call |
 
-Prices as read 2026-12-12 06:17 UTC, under price book 95, in effect since 2026-12-12 05:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-17 06:18 UTC, under price book 101, in effect since 2026-12-16 19:05 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -425,4 +425,4 @@ A post that does not exist cannot be told from a post nobody quoted: both return
 
 ---
 
-Last checked 2026-12-12 06:17 UTC. Catalog revision 1d27249d1e569a77. [HTML version](https://dataxapi.com/apis/x/posts/quotes/list/)
+Last checked 2026-12-17 06:18 UTC. Catalog revision 9252c09379a84abe. [HTML version](https://dataxapi.com/apis/x/posts/quotes/list/)

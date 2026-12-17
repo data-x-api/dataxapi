@@ -86,7 +86,7 @@ Up to 50 objects come back in one call with `ids`; there is no next page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0040 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-12 06:17 UTC, under price book 95, in effect since 2026-12-12 05:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-17 06:18 UTC, under price book 101, in effect since 2026-12-16 19:05 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -402,4 +402,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-12 06:17 UTC. Catalog revision 1d27249d1e569a77. [HTML version](https://dataxapi.com/apis/douyin/xingtu/creators/get/)
+Last checked 2026-12-17 06:18 UTC. Catalog revision 9252c09379a84abe. [HTML version](https://dataxapi.com/apis/douyin/xingtu/creators/get/)

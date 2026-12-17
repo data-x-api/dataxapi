@@ -103,7 +103,7 @@ A search goes as far as 50 pages; for more, split the span into shorter ones and
 | The most one call (one page) can cost | $0.0300 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.3 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-12 06:17 UTC, under price book 95, in effect since 2026-12-12 05:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-17 06:18 UTC, under price book 101, in effect since 2026-12-16 19:05 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -426,4 +426,4 @@ About 10 items a page, 20 at most. The page size is the platform's; with limit o
 
 ---
 
-Last checked 2026-12-12 06:17 UTC. Catalog revision 1d27249d1e569a77. [HTML version](https://dataxapi.com/apis/weibo/posts/timerange/search/)
+Last checked 2026-12-17 06:18 UTC. Catalog revision 9252c09379a84abe. [HTML version](https://dataxapi.com/apis/weibo/posts/timerange/search/)

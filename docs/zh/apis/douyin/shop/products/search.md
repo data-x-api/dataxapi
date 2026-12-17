@@ -82,7 +82,7 @@
 | 一次调用（一页）最高扣费 | $0.0250 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 10 页：一次请求最多 $0.25；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-12 06:17 UTC，按价目版本 95，2026-12-12 05:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-17 06:18 UTC，按价目版本 101，2026-12-16 19:05 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -358,4 +358,4 @@ sort=most_sold 销量从高到低，lowest_price、highest_price 按价格从低
 
 ---
 
-最后核对于 2026-12-12 06:17 UTC。目录修订号 1d27249d1e569a77。 [网页版](https://dataxapi.com/zh/apis/douyin/shop/products/search/)
+最后核对于 2026-12-17 06:18 UTC。目录修订号 9252c09379a84abe。 [网页版](https://dataxapi.com/zh/apis/douyin/shop/products/search/)

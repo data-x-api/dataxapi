@@ -100,7 +100,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | A request with `limit` (several pages) | each page charged as one call, at most 7 pages: $0.42 at most; with `X-Max-Price`, only the pages it covers |
 | Called by name | one lookup more: `wechat_channels.users.search`, $0.0600 now; with it, $0.12 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-12 06:17 UTC, under price book 95, in effect since 2026-12-12 05:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-17 06:18 UTC, under price book 101, in effect since 2026-12-16 19:05 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -456,4 +456,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-12 06:17 UTC. Catalog revision 1d27249d1e569a77. [HTML version](https://dataxapi.com/apis/wechat_channels/backup/users/videos/list/)
+Last checked 2026-12-17 06:18 UTC. Catalog revision 9252c09379a84abe. [HTML version](https://dataxapi.com/apis/wechat_channels/backup/users/videos/list/)
