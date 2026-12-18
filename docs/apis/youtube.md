@@ -4,7 +4,7 @@
 
 > 10 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 9252c09379a84abe, price book 101.
+Generated from catalog revision e7d080cc3a1115dc, price book 104.
 
 ## youtube.channels.get
 

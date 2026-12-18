@@ -94,7 +94,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost, a video of up to 5 minutes | $0.0210 (a longer video, up to 2 hours, by its actual minutes; send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-17 06:18 UTC, under price book 101, in effect since 2026-12-16 19:05 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-18 06:25 UTC, under price book 104, in effect since 2026-12-17 15:57 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -410,4 +410,4 @@ Connect DataXAPI once (one prompt with your key, on the agents page), then ask i
 
 ---
 
-Last checked 2026-12-17 06:18 UTC. Catalog revision 9252c09379a84abe. [HTML version](https://dataxapi.com/apis/douyin/videos/transcript/get/)
+Last checked 2026-12-18 06:25 UTC. Catalog revision e7d080cc3a1115dc. [HTML version](https://dataxapi.com/apis/douyin/videos/transcript/get/)

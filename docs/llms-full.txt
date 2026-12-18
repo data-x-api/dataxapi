@@ -1,8 +1,8 @@
 # DataXAPI: every endpoint
 
-> 317 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 318 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 9252c09379a84abe, price book 101.
+Generated from catalog revision e7d080cc3a1115dc, price book 104.
 
 ## Douyin
 
@@ -124,6 +124,7 @@ Generated from catalog revision 9252c09379a84abe, price book 101.
 - [Facebook group posts](https://dataxapi.com/apis/facebook/groups/posts/list.md) `GET /v1/facebook/groups/posts/list` $0.002 per call. Get a page of the posts of a public Facebook group, by its number, the name in its link or its link: text, poster, time, reaction count, comment count, picture. Three or four a page, in the order the group shows them, with more pages behind a cursor.
 - [Facebook event search](https://dataxapi.com/apis/facebook/events/search.md) `GET /v1/facebook/events/search` $0.002 per call. Search public Facebook events by keyword, five a page with more pages behind a cursor: name, start, the time as the page words it in local time, place, whether online, going and interested counts, cover. Events already over are found too.
 - [Facebook event detail](https://dataxapi.com/apis/facebook/events/get.md) `GET /v1/facebook/events/get` $0.0007 per call. Get a public Facebook event by its ID or link: name, description, start and end, the time as the page words it in local time, place (name, address, city, latitude and longitude), whether online, whether canceled, going and interested counts, cover.
+- [Facebook post search](https://dataxapi.com/apis/facebook/posts/search.md) `GET /v1/facebook/posts/search` $0.025 per call. Search public Facebook posts by keyword, as Facebook's own search box does: text, poster, time, reaction, comment and share counts, pictures; can be narrowed by publication date. Up to 20 posts, one page.
 - [Facebook video transcript](https://dataxapi.com/apis/facebook/posts/transcript/get.md) `GET /v1/facebook/posts/transcript/get` $0.002 per call. Get what is said in a Facebook reel or video post by the post's ID, as one text, with the video's length.
 
 ## Google Ads

@@ -91,4 +91,4 @@
 
 ---
 
-按目录修订号 9252c09379a84abe、价目版本 101生成。 [网页版](https://dataxapi.com/zh/mcp/facebook/)
+按目录修订号 e7d080cc3a1115dc、价目版本 104生成。 [网页版](https://dataxapi.com/zh/mcp/facebook/)

@@ -22,8 +22,8 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | [Reddit API](#reddit-api) | 13 | [`apis/reddit.md`](apis/reddit.md) |
 | [LinkedIn API](#linkedin-api) | 12 | [`apis/linkedin.md`](apis/linkedin.md) |
 | [YouTube API](#youtube-api) | 11 | [`apis/youtube.md`](apis/youtube.md) |
+| [Facebook API](#facebook-api) | 10 | [`apis/facebook.md`](apis/facebook.md) |
 | [Kuaishou API](#kuaishou-api) | 10 | [`apis/kuaishou.md`](apis/kuaishou.md) |
-| [Facebook API](#facebook-api) | 9 | [`apis/facebook.md`](apis/facebook.md) |
 | [Meta Ad Library API](#meta-ad-library-api) | 7 | [`apis/meta.md`](apis/meta.md) |
 | [Google Ads API](#google-ads-api) | 5 | [`apis/google.md`](apis/google.md) |
 | [Threads API](#threads-api) | 5 | [`apis/threads.md`](apis/threads.md) |
@@ -379,6 +379,21 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | [YouTube video search API](apis/youtube/videos/search.md) | `youtube.videos.search` | $0.0010 / call |
 | [YouTube video transcript API](apis/youtube/videos/transcript/get.md) | `youtube.videos.transcript.get` | $0.0020 / call |
 
+## Facebook API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Facebook event detail API](apis/facebook/events/get.md) | `facebook.events.get` | $0.0007 / call |
+| [Facebook event search API](apis/facebook/events/search.md) | `facebook.events.search` | $0.0020 / call |
+| [Facebook group posts API](apis/facebook/groups/posts/list.md) | `facebook.groups.posts.list` | $0.0020 / call |
+| [Facebook page profile API](apis/facebook/pages/get.md) | `facebook.pages.get` | $0.0020 / call |
+| [Facebook page posts API](apis/facebook/pages/posts/list.md) | `facebook.pages.posts.list` | $0.0020 / call |
+| [Facebook page reels API](apis/facebook/pages/reels/list.md) | `facebook.pages.reels.list` | $0.0020 / call |
+| [Facebook post comments API](apis/facebook/posts/comments/list.md) | `facebook.posts.comments.list` | $0.0020 / call |
+| [Facebook post detail API](apis/facebook/posts/get.md) | `facebook.posts.get` | $0.0020 / call |
+| [Facebook post search API](apis/facebook/posts/search.md) | `facebook.posts.search` | $0.0250 / call |
+| [Facebook video transcript API](apis/facebook/posts/transcript/get.md) | `facebook.posts.transcript.get` | $0.0020 / call |
+
 ## Kuaishou API
 
 | Endpoint | ID | Price |
@@ -393,20 +408,6 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | [Kuaishou video downloader API](apis/kuaishou/videos/media/get.md) | `kuaishou.videos.media.get` | $0.0020 / call |
 | [Kuaishou video search API](apis/kuaishou/videos/search.md) | `kuaishou.videos.search` | $0.0200 / call |
 | [Kuaishou video transcript (video to text) API](apis/kuaishou/videos/transcript/get.md) | `kuaishou.videos.transcript.get` | $0.0020 / call, plus each minute recognised |
-
-## Facebook API
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [Facebook event detail API](apis/facebook/events/get.md) | `facebook.events.get` | $0.0007 / call |
-| [Facebook event search API](apis/facebook/events/search.md) | `facebook.events.search` | $0.0020 / call |
-| [Facebook group posts API](apis/facebook/groups/posts/list.md) | `facebook.groups.posts.list` | $0.0020 / call |
-| [Facebook page profile API](apis/facebook/pages/get.md) | `facebook.pages.get` | $0.0020 / call |
-| [Facebook page posts API](apis/facebook/pages/posts/list.md) | `facebook.pages.posts.list` | $0.0020 / call |
-| [Facebook page reels API](apis/facebook/pages/reels/list.md) | `facebook.pages.reels.list` | $0.0020 / call |
-| [Facebook post comments API](apis/facebook/posts/comments/list.md) | `facebook.posts.comments.list` | $0.0020 / call |
-| [Facebook post detail API](apis/facebook/posts/get.md) | `facebook.posts.get` | $0.0020 / call |
-| [Facebook video transcript API](apis/facebook/posts/transcript/get.md) | `facebook.posts.transcript.get` | $0.0020 / call |
 
 ## Meta Ad Library API
 

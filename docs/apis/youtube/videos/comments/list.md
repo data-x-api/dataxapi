@@ -83,7 +83,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0100 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-17 06:18 UTC, under price book 101, in effect since 2026-12-16 19:05 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-18 06:25 UTC, under price book 104, in effect since 2026-12-17 15:57 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -412,4 +412,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-17 06:18 UTC. Catalog revision 9252c09379a84abe. [HTML version](https://dataxapi.com/apis/youtube/videos/comments/list/)
+Last checked 2026-12-18 06:25 UTC. Catalog revision e7d080cc3a1115dc. [HTML version](https://dataxapi.com/apis/youtube/videos/comments/list/)

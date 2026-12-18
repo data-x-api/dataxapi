@@ -1,9 +1,9 @@
 {
- "revision": "9252c09379a84abe",
- "generated_from": "catalog revision 9252c09379a84abe, price book 101",
+ "revision": "e7d080cc3a1115dc",
+ "generated_from": "catalog revision e7d080cc3a1115dc, price book 104",
  "prices": {
-  "version": "101",
-  "effective_at": "2026-12-16T19:05:53.555Z",
+  "version": "104",
+  "effective_at": "2026-12-17T15:57:56.276Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -2728,6 +2728,15 @@
    "max_charge": "0.0007",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/facebook/events/get/"
+  },
+  {
+   "id": "facebook.posts.search",
+   "path": "/v1/facebook/posts/search",
+   "unit": "call",
+   "price": "0.025",
+   "max_charge": "0.025",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/facebook/posts/search/"
   },
   {
    "id": "tiktok.music.get",

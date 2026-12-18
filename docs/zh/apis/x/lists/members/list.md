@@ -76,7 +76,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0080 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-17 06:18 UTC，按价目版本 101，2026-12-16 19:05 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-18 06:25 UTC，按价目版本 104，2026-12-17 15:57 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -372,4 +372,4 @@ X（推特）的接口：[X 长文详情](https://dataxapi.com/zh/apis/x/posts/a
 
 ---
 
-最后核对于 2026-12-17 06:18 UTC。目录修订号 9252c09379a84abe。 [网页版](https://dataxapi.com/zh/apis/x/lists/members/list/)
+最后核对于 2026-12-18 06:25 UTC。目录修订号 e7d080cc3a1115dc。 [网页版](https://dataxapi.com/zh/apis/x/lists/members/list/)

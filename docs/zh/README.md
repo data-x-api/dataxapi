@@ -22,8 +22,8 @@
 | [Reddit API](#reddit-api) | 13 | [`apis/reddit.md`](apis/reddit.md) |
 | [LinkedIn API](#linkedin-api) | 12 | [`apis/linkedin.md`](apis/linkedin.md) |
 | [YouTube API](#youtube-api) | 11 | [`apis/youtube.md`](apis/youtube.md) |
+| [Facebook API](#facebook-api) | 10 | [`apis/facebook.md`](apis/facebook.md) |
 | [快手 API](#快手-api) | 10 | [`apis/kuaishou.md`](apis/kuaishou.md) |
-| [Facebook API](#facebook-api) | 9 | [`apis/facebook.md`](apis/facebook.md) |
 | [Meta 广告库 API](#meta-广告库-api) | 7 | [`apis/meta.md`](apis/meta.md) |
 | [Google 广告 API](#google-广告-api) | 5 | [`apis/google.md`](apis/google.md) |
 | [Threads API](#threads-api) | 5 | [`apis/threads.md`](apis/threads.md) |
@@ -379,6 +379,21 @@
 | [YouTube 视频搜索 API](apis/youtube/videos/search.md) | `youtube.videos.search` | $0.0010 / 次 |
 | [YouTube 视频字幕 API](apis/youtube/videos/transcript/get.md) | `youtube.videos.transcript.get` | $0.0020 / 次 |
 
+## Facebook API
+
+| 接口 | 编号 | 价格 |
+|---|---|---|
+| [Facebook 活动详情 API](apis/facebook/events/get.md) | `facebook.events.get` | $0.0007 / 次 |
+| [Facebook 活动搜索 API](apis/facebook/events/search.md) | `facebook.events.search` | $0.0020 / 次 |
+| [Facebook 群组帖子 API](apis/facebook/groups/posts/list.md) | `facebook.groups.posts.list` | $0.0020 / 次 |
+| [Facebook 主页资料 API](apis/facebook/pages/get.md) | `facebook.pages.get` | $0.0020 / 次 |
+| [Facebook 主页帖子 API](apis/facebook/pages/posts/list.md) | `facebook.pages.posts.list` | $0.0020 / 次 |
+| [Facebook 主页 Reels API](apis/facebook/pages/reels/list.md) | `facebook.pages.reels.list` | $0.0020 / 次 |
+| [Facebook 帖子评论 API](apis/facebook/posts/comments/list.md) | `facebook.posts.comments.list` | $0.0020 / 次 |
+| [Facebook 帖子详情 API](apis/facebook/posts/get.md) | `facebook.posts.get` | $0.0020 / 次 |
+| [Facebook 帖子搜索 API](apis/facebook/posts/search.md) | `facebook.posts.search` | $0.0250 / 次 |
+| [Facebook 视频字幕 API](apis/facebook/posts/transcript/get.md) | `facebook.posts.transcript.get` | $0.0020 / 次 |
+
 ## 快手 API
 
 | 接口 | 编号 | 价格 |
@@ -393,20 +408,6 @@
 | [快手视频和图集下载地址 API](apis/kuaishou/videos/media/get.md) | `kuaishou.videos.media.get` | $0.0020 / 次 |
 | [快手视频搜索 API](apis/kuaishou/videos/search.md) | `kuaishou.videos.search` | $0.0200 / 次 |
 | [快手视频转文字（文案提取、逐字稿）API](apis/kuaishou/videos/transcript/get.md) | `kuaishou.videos.transcript.get` | $0.0020 / 次，识别另按分钟 |
-
-## Facebook API
-
-| 接口 | 编号 | 价格 |
-|---|---|---|
-| [Facebook 活动详情 API](apis/facebook/events/get.md) | `facebook.events.get` | $0.0007 / 次 |
-| [Facebook 活动搜索 API](apis/facebook/events/search.md) | `facebook.events.search` | $0.0020 / 次 |
-| [Facebook 群组帖子 API](apis/facebook/groups/posts/list.md) | `facebook.groups.posts.list` | $0.0020 / 次 |
-| [Facebook 主页资料 API](apis/facebook/pages/get.md) | `facebook.pages.get` | $0.0020 / 次 |
-| [Facebook 主页帖子 API](apis/facebook/pages/posts/list.md) | `facebook.pages.posts.list` | $0.0020 / 次 |
-| [Facebook 主页 Reels API](apis/facebook/pages/reels/list.md) | `facebook.pages.reels.list` | $0.0020 / 次 |
-| [Facebook 帖子评论 API](apis/facebook/posts/comments/list.md) | `facebook.posts.comments.list` | $0.0020 / 次 |
-| [Facebook 帖子详情 API](apis/facebook/posts/get.md) | `facebook.posts.get` | $0.0020 / 次 |
-| [Facebook 视频字幕 API](apis/facebook/posts/transcript/get.md) | `facebook.posts.transcript.get` | $0.0020 / 次 |
 
 ## Meta 广告库 API
 

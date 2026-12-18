@@ -93,7 +93,7 @@ The API starts with up to 80 worldwide keyword matches, checks up to 70 distinct
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.12 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-17 06:18 UTC, under price book 101, in effect since 2026-12-16 19:05 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-18 06:25 UTC, under price book 104, in effect since 2026-12-17 15:57 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -395,4 +395,4 @@ Response time varies with the number of creatives checked. One Mexico keyword se
 
 ---
 
-Last checked 2026-12-17 06:18 UTC. Catalog revision 9252c09379a84abe. [HTML version](https://dataxapi.com/apis/tiktok/creative_center/ads/top/search/)
+Last checked 2026-12-18 06:25 UTC. Catalog revision e7d080cc3a1115dc. [HTML version](https://dataxapi.com/apis/tiktok/creative_center/ads/top/search/)
