@@ -1,9 +1,9 @@
 {
- "revision": "e7d080cc3a1115dc",
- "generated_from": "catalog revision e7d080cc3a1115dc, price book 104",
+ "revision": "eae222991b12bc68",
+ "generated_from": "catalog revision eae222991b12bc68, price book 110",
  "prices": {
-  "version": "104",
-  "effective_at": "2026-12-17T15:57:56.276Z",
+  "version": "110",
+  "effective_at": "2026-12-18T23:04:02.319Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",

@@ -66,7 +66,7 @@ Answers come from a shared snapshot refreshed every 10 minutes; `meta.cached` sa
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-18 06:25 UTC, under price book 104, in effect since 2026-12-17 15:57 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-19 06:16 UTC, under price book 110, in effect since 2026-12-18 23:04 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -345,4 +345,4 @@ About 50 items a page, 51 at most. The page size is the platform's; limit is not
 
 ---
 
-Last checked 2026-12-18 06:25 UTC. Catalog revision e7d080cc3a1115dc. [HTML version](https://dataxapi.com/apis/weibo/trends/list/)
+Last checked 2026-12-19 06:16 UTC. Catalog revision eae222991b12bc68. [HTML version](https://dataxapi.com/apis/weibo/trends/list/)
