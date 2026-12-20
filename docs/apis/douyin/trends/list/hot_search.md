@@ -84,7 +84,7 @@ Answers come from a shared snapshot refreshed every 10 minutes; `meta.cached` sa
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-19 06:16 UTC, under price book 110, in effect since 2026-12-18 23:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-20 06:22 UTC, under price book 115, in effect since 2026-12-19 13:13 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -375,4 +375,4 @@ About 50 items a page, 51 at most. With this value everything comes in one page;
 
 ---
 
-Last checked 2026-12-19 06:16 UTC. Catalog revision eae222991b12bc68. [HTML version](https://dataxapi.com/apis/douyin/trends/list/hot_search/)
+Last checked 2026-12-20 06:22 UTC. Catalog revision e5365bff7e040616. [HTML version](https://dataxapi.com/apis/douyin/trends/list/hot_search/)

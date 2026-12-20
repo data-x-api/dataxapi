@@ -90,4 +90,4 @@
 
 ---
 
-按目录修订号 eae222991b12bc68、价目版本 110生成。 [网页版](https://dataxapi.com/zh/mcp/google/)
+按目录修订号 e5365bff7e040616、价目版本 115生成。 [网页版](https://dataxapi.com/zh/mcp/google/)

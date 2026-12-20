@@ -95,7 +95,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-19 06:16 UTC, under price book 110, in effect since 2026-12-18 23:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-20 06:22 UTC, under price book 115, in effect since 2026-12-19 13:13 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -422,4 +422,4 @@ This endpoint does not check that the video exists: an ID of no video is not a 4
 
 ---
 
-Last checked 2026-12-19 06:16 UTC. Catalog revision eae222991b12bc68. [HTML version](https://dataxapi.com/apis/douyin/videos/related/)
+Last checked 2026-12-20 06:22 UTC. Catalog revision e5365bff7e040616. [HTML version](https://dataxapi.com/apis/douyin/videos/related/)

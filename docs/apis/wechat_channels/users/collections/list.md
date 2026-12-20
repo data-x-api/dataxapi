@@ -67,7 +67,7 @@ Everything comes in one page; no cursor is issued.
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | Called by name | one lookup more: `wechat_channels.users.search`, $0.0600 now; with it, $0.0800 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-19 06:16 UTC, under price book 110, in effect since 2026-12-18 23:04 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-20 06:22 UTC, under price book 115, in effect since 2026-12-19 13:13 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -375,4 +375,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-19 06:16 UTC. Catalog revision eae222991b12bc68. [HTML version](https://dataxapi.com/apis/wechat_channels/users/collections/list/)
+Last checked 2026-12-20 06:22 UTC. Catalog revision e5365bff7e040616. [HTML version](https://dataxapi.com/apis/wechat_channels/users/collections/list/)

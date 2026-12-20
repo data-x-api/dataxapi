@@ -2,7 +2,7 @@
 
 > 318 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision eae222991b12bc68, price book 110.
+Generated from catalog revision e5365bff7e040616, price book 115.
 
 ## Douyin
 
