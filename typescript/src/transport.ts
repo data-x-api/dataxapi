@@ -22,9 +22,35 @@ export interface ErrorBody {
   param: string | null;
   problems?: string[];
   reason?: string;
+  // Why the object cannot be had, where the platform said: self_only, partial, deleted, withheld, no_such, closed, link_refused, no_video, no_speech.
+  why?: string;
+  // The platform's own sentence for it, as it gave it, where its answer carried one.
+  platform_says?: string;
   required?: string;
   available?: string;
+  // What was charged, where `charged` is true: the endpoint's price, for an
+  // object not there or input refused that its source billed.
+  amount?: string;
+  // The endpoint's backup version, when its source failed and the backup can
+  // be called: the same parameters and fields, at its own price. Call it with
+  // a new idempotency key.
+  alternative?: Alternative;
+  // insufficient_balance: where to top up (the account's language), and what to do next, in English and Chinese.
+  top_up_url?: string;
+  next_step?: string;
+  next_step_zh?: string;
   docs_url: string;
+}
+
+export interface Alternative {
+  capability: string;
+  path: string;
+  per: "call" | "item" | "minute";
+  price: string;
+  minimum?: string;
+  per_minute?: string;
+  note: string;
+  note_zh: string;
 }
 
 // What a call that failed is asked for again with: the same capability, the
@@ -73,8 +99,13 @@ export class DataXAPIError extends Error {
   readonly status: number;
   readonly requestId: string;
   // false: nothing was charged. null: not known (settlement_unknown); look
-  // the call up by `requestId` before assuming either.
+  // the call up by `requestId` before assuming either. true: `amount` was
+  // charged, for an answer the endpoint's source billed (not there, refused).
   readonly charged: boolean | null;
+  readonly amount: string | undefined;
+  // The backup version to call instead, where the error names one:
+  //   catch (error) { if (error instanceof DataXAPIError && error.alternative) page = await client.call(error.alternative.capability, params); }
+  readonly alternative: Alternative | undefined;
   readonly retry: Retry;
   readonly retryAfterSeconds: number | null;
   readonly param: string | null;
@@ -95,6 +126,8 @@ export class DataXAPIError extends Error {
     this.status = status;
     this.requestId = body.request_id;
     this.charged = body.charged;
+    this.amount = body.amount;
+    this.alternative = body.alternative;
     this.retry = body.retry;
     this.retryAfterSeconds = body.retry_after_seconds;
     this.param = body.param;
@@ -286,7 +319,7 @@ export class Transport {
         if (isErrorBody(body)) {
           failure = new (this.#errors[body.code] ?? DataXAPIError)(response.status, body);
           // The service's own word on this answer, which can be stricter
-          // than the code's usual one (an unclear answer the second time).
+          // than the code's usual one (an answer nobody could read, the second time).
           again = body.retry === "yes" || (body.retry === "once" && !triedOnce) || (body.retry === "same_key" && sent.safe);
           triedOnce ||= body.retry === "once";
           if (body.retry_after_seconds !== null) waitMs = body.retry_after_seconds * 1000;

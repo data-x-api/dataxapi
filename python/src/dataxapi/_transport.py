@@ -84,8 +84,17 @@ class DataXAPIError(Exception):
         self.status = status
         self.request_id: str = body["request_id"]
         # False: nothing was charged. None: not known (settlement_unknown);
-        # look the call up by `request_id` before assuming either.
+        # look the call up by `request_id` before assuming either. True:
+        # `amount` was charged (below).
         self.charged: Optional[bool] = body.get("charged")
+        # What was charged, where `charged` is True: the endpoint's price, for
+        # an object not there or input refused that its source billed.
+        self.amount: Optional[str] = body.get("amount")
+        # The endpoint's backup version, when its source failed and the backup
+        # can be called: capability, path, per, price, note, note_zh. The same
+        # parameters and fields at its own price; call it with a new
+        # idempotency key.
+        self.alternative: Optional[Dict[str, Any]] = body.get("alternative")
         self.retry: str = body["retry"]
         self.retry_after_seconds: Optional[int] = body.get("retry_after_seconds")
         self.param: Optional[str] = body.get("param")

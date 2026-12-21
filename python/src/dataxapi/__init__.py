@@ -15,4 +15,4 @@ from ._generated import DataXAPI, ERRORS, REVISION, ROLES
 from ._runtime import CallOptions, Client, Envelope, KeyTooLongError, Meta, Page, PlatformOutcome, RunRef, UnknownRoleError
 from ._transport import APIConnectionError, DataXAPIError, FailedCall
 
-__version__ = "1.0.0"
+__version__ = "1.2.5"

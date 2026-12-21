@@ -52,15 +52,27 @@ Make a key in the [console](https://dataxapi.com/console/keys/?ref=gh-dataxapi).
 
 ## Connect an AI agent
 
-Paste this into your agent, with your own key in it:
+Keep the key in the client’s connection settings. For setup instructions, see [agents.md](https://dataxapi.com/agents.md?ref=gh-dataxapi).
 
-```text
-Read https://dataxapi.com/agents.md and set up DataXAPI in this agent. My API key is dx_…; use it for every DataXAPI call.
-```
-
-Or add the MCP server: `https://api.dataxapi.com/mcp` (streamable HTTP), header `Authorization: Bearer <your key>`;
+Add the MCP server: `https://api.dataxapi.com/mcp` (streamable HTTP), header `Authorization: Bearer <your key>`;
 ChatGPT and Claude connect by OAuth with the address alone. Five tools: `find` and `describe` (free, no key), `call`
 (charged), `read_more` and `account` (free). Guides for each client: [dataxapi.com/mcp](https://dataxapi.com/mcp/?ref=gh-dataxapi).
+
+### WorkBuddy 里列出三个账号的作品
+
+第一次用，在「插件 → MCP 服务器 → 配置 MCP」添加远程地址 `https://api.dataxapi.com/mcp`，在配置的请求头里填 `Authorization: Bearer <你的 Key>`。不用安装本地桥。配过就复用现有连接，先用免费的 `describe` 核对参数和最高单价。密钥只填在连接配置里。
+
+把下面的占位符换成三个公开账号的信息，再交给助手。
+
+> 列出抖音 <主页链接>、小红书 <主页链接>、B 站 <数字 mid> 各自第一页作品，按平台、作品编号、标题或文案、发布时间列成表。先报总价上限，等我确认。每个平台最多调用一次，不翻页、不重试，遇到错误保留已有结果。最后列出每次实收。
+
+| 平台 | `call` 接口 | 输入 | 每次 `max_price`（美元） |
+|---|---|---|---|
+| 抖音 | `douyin.users.videos.list` | `url` | `"0.002"` |
+| 小红书 | `xiaohongshu.users.notes.list` | `url` | `"0.02"` |
+| B 站 | `bilibili.users.videos.list` | `id` | `"0.002"` |
+
+按表中上限各取一页，一轮最多 $0.024。请把表格一起交给助手，要求每次传入对应的 `max_price`。它只限制单次调用。若报价提高、需要补查或翻页，先停下，重新确认预算。
 
 ## Download a video, or get what is said in it (下载无水印视频、视频转文字)
 
@@ -168,7 +180,7 @@ Small projects, one task each: one script or one file, no dependencies, with the
 
 | 要办的事 / Task | Project |
 |---|---|
-| 公众号历史文章批量导出 / Export a WeChat Official Account's articles | [wechat-article-export](https://github.com/data-x-api/wechat-article-export) |
+| 公众号历史文章批量导出，按词和按号查漏 / Export a WeChat Official Account's articles | [wechat-article-export](https://github.com/data-x-api/wechat-article-export) |
 | 把公众号变成 RSS 订阅 / WeChat Official Accounts as RSS feeds | [wechat-rss](https://github.com/data-x-api/wechat-rss) |
 | 不用登录的小红书 MCP / Xiaohongshu MCP with no login | [xiaohongshu-mcp-no-login](https://github.com/data-x-api/xiaohongshu-mcp-no-login) |
 | 小红书按关键词搜笔记，再取同一篇的详情和评论 / Xiaohongshu (RedNote) search, note details and comments to CSV | [xiaohongshu-search-comments](https://github.com/data-x-api/xiaohongshu-search-comments) |
@@ -177,6 +189,8 @@ Small projects, one task each: one script or one file, no dependencies, with the
 | B 站视频评论导出，可带楼中楼回复 / Export Bilibili video comments and replies to CSV | [bilibili-comments-export](https://github.com/data-x-api/bilibili-comments-export) |
 | 抖音博主作品导出 / Export a Douyin creator's videos to CSV | [douyin-user-videos-export](https://github.com/data-x-api/douyin-user-videos-export) |
 | 抖音评论批量导出，可带楼中楼回复 / Export Douyin comments and replies in bulk to CSV | [douyin-comments-export](https://github.com/data-x-api/douyin-comments-export) |
+| 按视频号作品导出评论和回复，支持断点续取 / Export WeChat Channels comments and replies to CSV | [wechat-channels-video-comments](https://github.com/data-x-api/wechat-channels-video-comments) |
+| 导出 Reddit 原帖和讨论，保留回复层级和原文链接 / Export a Reddit thread to CSV with reply depth and source links | [reddit-thread-export](https://github.com/data-x-api/reddit-thread-export) |
 | 自媒体数据技能合集：找爆款选题、导评论、视频转文字、盯同行 / Skills for Chinese social media data | [zimeiti-skills](https://github.com/data-x-api/zimeiti-skills) |
 
 ## Links

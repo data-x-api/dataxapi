@@ -5,8 +5,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dataxapi"
-version = "1.0.0"
-description = "DataXAPI for Python: market data from 21 platforms (Douyin, Xiaohongshu/RedNote, TikTok, WeChat, X, YouTube...) over one interface, paid per call."
+version = "1.2.5"
+description = "DataXAPI for Python: the pay-per-call API and MCP server for public data from social and content platforms (WeChat Official Accounts and Channels, Xiaohongshu/RedNote, Douyin, TikTok, X and more), one method per endpoint. Every endpoint: dataxapi.com/apis, or the MCP find tool."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -23,12 +23,12 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://dataxapi.com"
-Documentation = "https://dataxapi.com/docs/sdk/"
-"All endpoints" = "https://dataxapi.com/apis/"
-Pricing = "https://dataxapi.com/pricing/"
-"MCP server" = "https://dataxapi.com/mcp/"
-Changelog = "https://dataxapi.com/changelog/"
+Homepage = "https://dataxapi.com/?ref=pypi-dataxapi"
+Documentation = "https://dataxapi.com/docs/sdk/?ref=pypi-dataxapi"
+"All endpoints" = "https://dataxapi.com/apis/?ref=pypi-dataxapi"
+Pricing = "https://dataxapi.com/pricing/?ref=pypi-dataxapi"
+"MCP server" = "https://dataxapi.com/mcp/?ref=pypi-dataxapi"
+Changelog = "https://dataxapi.com/changelog/?ref=pypi-dataxapi"
 
 [tool.setuptools.packages.find]
 where = ["src"]

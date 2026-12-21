@@ -97,7 +97,8 @@ export interface CallReceipt {
 //                  under the key answers the same error and starts nothing
 //   retryable      its call ended without a charge in a way that may be
 //                  retried: the same request under the key starts a new call
-//   retry_refused  its last two calls both ended unclear: a third is refused
+//   retry_refused  its last two calls both ended on an answer nobody could
+//                  read (told as upstream_failed): a third is refused
 // Everything but the key and the state is null while the state is free.
 export interface KeyStanding {
   idempotency_key: string;
@@ -124,14 +125,19 @@ export interface AccountStanding {
 
 // What one kind of request costs. Amounts are dollars as decimal strings.
 export interface Quote {
-  per: "call" | "item";
+  per: "call" | "item" | "minute";
   price: string;
   // Per item only: the least a call that is charged at all costs.
   minimum?: string;
+  // By the minute only: what each minute recognised adds to the call.
+  per_minute?: string;
   // The most one call can be charged.
   max_charge: string;
   // What a call that finds nothing is charged: "0" where it is free.
   charge_when_empty: string;
+  // What a call answered "not there" or "input refused" is charged, where
+  // its source bills such an answer. Absent: never charged.
+  charge_when_not_found?: string;
 }
 export interface Pricing extends Quote {
   // Parameter values priced on their own.
@@ -152,6 +158,8 @@ export interface CatalogMatch {
   one_of?: string[];
   pricing?: Pricing | null;
   example?: { method: "GET" | "POST"; path: string; params: { [name: string]: string | number | string[] } };
+  // Asked with a link: the parameters to call it with, the link as `url`.
+  params?: { url: string };
 }
 export interface CatalogSearch {
   revision: string;
@@ -163,7 +171,10 @@ export interface CatalogSearch {
   // Words of the request that nothing in the catalog has.
   unknown: string[];
   // With no match on a platform that was named: everything that platform has.
-  nearest: { id: string; name: Names; summary?: Names }[];
+  nearest: { id: string; name: Names; summary?: Names; backup?: true }[];
+  // The link the request held (a post's link, or a share text's): its
+  // platform, null for one the catalog has none of, and what was asked of it.
+  link?: { url: string; platform: string | null; intent: "download" | "transcript" | null };
   namespaces: { [key: string]: Names };
   live: { as_of: string; status: { [id: string]: string } };
 }
@@ -488,7 +499,8 @@ export class Client<C extends CapabilityMap = CapabilityMap, R extends RoleMap =
     // Which capability, from a need in words (Chinese or English), a platform
     // by any of its names, or both: at most five, best first. A platform alone
     // lists everything it has.
-    search: (params: { query?: string; platform?: string; category?: string }): Promise<CatalogSearch> => this.#transport.told("GET", "/v1/catalog/search", { query: params }),
+    search: (params: { query?: string; platform?: string; category?: string }): Promise<CatalogSearch> =>
+      this.#transport.told("GET", "/v1/catalog/search", { query: params, ...(this.#transport.options.entry === "cli" ? { headers: { "x-entry": "cli" } } : {}) }),
   };
 
   readonly calls = {

@@ -1,7 +1,7 @@
 {
   "name": "@dataxapi/sdk",
-  "version": "1.0.0",
-  "description": "DataXAPI for TypeScript: market data from 21 platforms (Douyin, Xiaohongshu/RedNote, TikTok, WeChat, X, YouTube...) over one interface, paid per call.",
+  "version": "1.2.5",
+  "description": "DataXAPI for TypeScript: the pay-per-call API and MCP server for public data from social and content platforms (WeChat Official Accounts and Channels, Xiaohongshu/RedNote, Douyin, TikTok, X and more), one typed method per endpoint. Every endpoint: dataxapi.com/apis, or the MCP find tool.",
   "keywords": [
     "dataxapi",
     "market data",
@@ -19,6 +19,11 @@
   ],
   "license": "MIT",
   "homepage": "https://dataxapi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/data-x-api/dataxapi.git",
+    "directory": "typescript"
+  },
   "type": "module",
   "exports": {
     ".": {

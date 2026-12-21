@@ -480,7 +480,8 @@ class _Calls:
         failed (ended without a charge, for good), retryable (ended without
         a charge in a way that may be retried: the same request under the
         key starts a new call), retry_refused (its last two calls both ended
-        unclear: a third is refused).
+        on an answer nobody could read, told as upstream_failed: a third is
+        refused).
         """
         return self._client._told("GET", "/v1/calls", query={"idempotency_key": idempotency_key}, timeout=timeout, max_retries=max_retries)
 

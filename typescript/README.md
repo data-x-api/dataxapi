@@ -1,13 +1,32 @@
 # DataXAPI for TypeScript
 
-[DataXAPI](https://dataxapi.com) is market data infrastructure for developers and AI agents: 204 endpoints across 20
-platforms (Douyin, Xiaohongshu (RedNote), TikTok, WeChat, X, YouTube and more) behind one key and one response
-shape, paid per call from $0.0003, with failed calls free and $0.10 of free credit on sign-up. Social media is the
-largest category; creator rate cards, ad libraries and shop products are the others. Figures as of version 1.0.0
-(October 2026); the live catalog is at [dataxapi.com/apis](https://dataxapi.com/apis/).
+[DataXAPI](https://dataxapi.com/?ref=gh-dataxapi) is market data infrastructure for developers and AI agents: public
+data from social and content platforms (Douyin, Xiaohongshu (RedNote), TikTok, WeChat, X, YouTube and more) behind one
+key and one response shape, paid per call from $0.0003, with failed calls free and $0.10 of free credit on sign-up.
+Social media is the largest category; creator rate cards, ad libraries and shop products are the others. Every
+endpoint is in the live catalog at [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-dataxapi), and the MCP
+server's `find` tool looks one up from a need put in words.
 
 `@dataxapi/sdk` is the TypeScript client: every endpoint is a typed method, generated from the catalog, with its price
 in its comment.
+
+## 中文说明
+
+怎么用程序或 AI 读小红书、抖音、公众号、视频号的公开数据？DataXAPI 一把 Key 就能调各大社媒和内容平台的公开数据，
+比如搜小红书笔记和导出评论、取公众号历史文章和阅读数、查视频号作品数据、看抖音指数（巨量算数）、把视频转成文字。
+不用登录平台账号，不用 Cookie；按次付费，$0.0003 起，失败不扣费。免费试用最多 333 次，不用绑卡。
+
+TypeScript SDK：每个接口都是一个带类型的方法，注释里写着价格。
+
+```sh
+npm install @dataxapi/sdk
+```
+
+[全部接口](https://dataxapi.com/zh/apis/?ref=gh-dataxapi) · [价格](https://dataxapi.com/zh/pricing/?ref=gh-dataxapi) ·
+现成的小工具：[公众号历史文章批量导出](https://github.com/data-x-api/wechat-article-export)、
+[公众号转 RSS](https://github.com/data-x-api/wechat-rss)、
+[不用登录的小红书 MCP](https://github.com/data-x-api/xiaohongshu-mcp-no-login)、
+[查抖音指数](https://github.com/data-x-api/douyin-index-api)
 
 ## Install
 
@@ -18,11 +37,11 @@ npm install @dataxapi/sdk
 Node 20 or later; ES module only; no dependencies.
 
 Version 1 is a new client for the new interface. Code written for `@dataxapi/sdk` 0.x does not carry over: see the
-[guide](https://dataxapi.com/docs/sdk/).
+[guide](https://dataxapi.com/docs/sdk/?ref=gh-dataxapi).
 
 ## Quick start
 
-Make a key in the [console](https://dataxapi.com/console/keys/) and put it in the environment variable
+Make a key in the [console](https://dataxapi.com/console/keys/?ref=gh-dataxapi) and put it in the environment variable
 `DATAXAPI_API_KEY`.
 
 ```ts
@@ -39,16 +58,12 @@ could cost more. `dx.pages(…)` and `dx.items(…)` walk pages within limits on
 
 ## Connect an AI agent
 
-Paste this into Claude Code, Codex, Cursor or any agent that can read a web page, with your own key in it:
+Keep the key in the client’s connection settings. For setup instructions, see [agents.md](https://dataxapi.com/agents.md?ref=gh-dataxapi).
 
-```text
-Read https://dataxapi.com/agents.md and set up DataXAPI in this agent. My API key is dx_…; use it for every DataXAPI call.
-```
-
-Or add the MCP server yourself: `https://api.dataxapi.com/mcp` (streamable HTTP), with the header
+Add the MCP server yourself: `https://api.dataxapi.com/mcp` (streamable HTTP), with the header
 `Authorization: Bearer <your key>`; clients that sign in by OAuth (ChatGPT, Claude) need only the address. Five tools:
 `find`, `describe`, `call`, `read_more`, `account`. `npx dataxapi setup` writes the MCP entry and the base skill for
-Claude Code, Codex and Cursor. Setup guides: [dataxapi.com/mcp](https://dataxapi.com/mcp/).
+Claude Code, Codex and Cursor. Setup guides: [dataxapi.com/mcp](https://dataxapi.com/mcp/?ref=gh-dataxapi).
 
 ## Platforms and example endpoints
 
@@ -68,12 +83,12 @@ give is listed as missing, not silently dropped.
 
 ## Links
 
-- Pricing: [dataxapi.com/pricing](https://dataxapi.com/pricing/) (every endpoint's price, as a file: [prices.json](https://dataxapi.com/prices.json))
-- Docs: [dataxapi.com/docs](https://dataxapi.com/docs/); this SDK: [dataxapi.com/docs/sdk](https://dataxapi.com/docs/sdk/)
-- All endpoints: [dataxapi.com/apis](https://dataxapi.com/apis/); for agents: [llms.txt](https://dataxapi.com/llms.txt), [openapi.json](https://dataxapi.com/openapi.json)
-- MCP server: [dataxapi.com/mcp](https://dataxapi.com/mcp/); Skills: [dataxapi.com/skills](https://dataxapi.com/skills/)
+- Pricing: [dataxapi.com/pricing](https://dataxapi.com/pricing/?ref=gh-dataxapi) (every endpoint's price, as a file: [prices.json](https://dataxapi.com/prices.json))
+- Docs: [dataxapi.com/docs](https://dataxapi.com/docs/?ref=gh-dataxapi); this SDK: [dataxapi.com/docs/sdk](https://dataxapi.com/docs/sdk/?ref=gh-dataxapi)
+- All endpoints: [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-dataxapi); for agents: [llms.txt](https://dataxapi.com/llms.txt), [openapi.json](https://dataxapi.com/openapi.json)
+- MCP server: [dataxapi.com/mcp](https://dataxapi.com/mcp/?ref=gh-dataxapi); Skills: [dataxapi.com/skills](https://dataxapi.com/skills/?ref=gh-dataxapi)
 - The Python SDK is `dataxapi` on PyPI; the command line is `dataxapi` on npm (`npx dataxapi --help`).
-- 中文：[dataxapi.com/zh](https://dataxapi.com/zh/)
+- 中文：[dataxapi.com/zh](https://dataxapi.com/zh/?ref=gh-dataxapi)
 
 ## Licence
 
