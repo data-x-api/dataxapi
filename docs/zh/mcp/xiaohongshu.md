@@ -120,4 +120,4 @@
 
 ---
 
-按目录修订号 e5365bff7e040616、价目版本 115生成。 [网页版](https://dataxapi.com/zh/mcp/xiaohongshu/)
+按目录修订号 ade5a521af1ab953、价目版本 118生成。 [网页版](https://dataxapi.com/zh/mcp/xiaohongshu/)

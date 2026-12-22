@@ -14,7 +14,7 @@ Get a page of the newest Instagram posts under a hashtag, by its name, about 33 
 
 ## What you get
 
-The first 4 rows of a response recorded 2026-10-12 18:58 UTC.
+The first 6 rows of a response recorded 2026-10-12 18:58 UTC.
 
 | Field | Value |
 | --- | --- |
@@ -22,6 +22,8 @@ The first 4 rows of a response recorded 2026-10-12 18:58 UTC.
 | published_at | 2026-10-12 18:50 UTC |
 | metrics.likes | 3 |
 | metrics.comments | 0 |
+| images | 1 |
+| ext.match_type | hashtag |
 
 ## Parameters
 
@@ -37,7 +39,7 @@ The first 4 rows of a response recorded 2026-10-12 18:58 UTC.
 
 `data.items` is a list of post objects. Stable: fields are only ever added.
 
-Three views: `compact` (the most used fields, long text cut short), `standard` (the default: every standard field) and `full` (adds `ext`, the platform's own fields). A field is in the view named and in every larger one.
+All three views include `ext.match_type`. The `compact` view keeps common fields and shortens long text. The default `standard` view includes all standard fields. The `full` view also includes `ext.media_id`. The table shows the first view that includes each field.
 
 | Field | Type | Description | From view | This endpoint |
 | --- | --- | --- | --- | --- |
@@ -73,13 +75,14 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `parent_id` | text | ID of the item it replies to directly; otherwise null. | `compact` | The platform has none |
 | `root_id` | text | ID of the first-level reply its thread hangs under. | `compact` | The platform has none |
 | `ext.media_id` | text | The platform's numeric ID of the post. | `full` | Yes |
+| `ext.match_type` | text | Caption match. hashtag means an exact tag, text a caption match, and other an unverified result. Values: `hashtag`, `text`, `other`. | `compact` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 662 B, `standard` 1.5 KB, `full` 1.5 KB (measured on the response recorded 2026-10-12 18:58 UTC).
+Typical size of one item: `compact` 693 B, `standard` 1.5 KB, `full` 1.5 KB (measured on the response recorded 2026-10-12 18:58 UTC).
 
 ## Paging
 
@@ -97,7 +100,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 4 pages: $0.0080 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-20 06:22 UTC, under price book 115, in effect since 2026-12-19 13:13 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -205,7 +208,7 @@ Add this to your MCP client, then ask your agent to call `instagram.hashtags.pos
 
 From a response recorded 2026-10-12 18:58 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 46.7 KB in the standard view (22.0 KB compact, 48.0 KB full).
+Size as sent: 47.7 KB in the standard view (22.9 KB compact, 48.7 KB full).
 
 ```jsonc
 {
@@ -217,13 +220,14 @@ Size as sent: 46.7 KB in the standard view (22.0 KB compact, 48.0 KB full).
         "id": "Dbw-HFjFxMQ",
         "url": "https://www.instagram.com/p/Dbw-HFjFxMQ/",
         "type": "image",
-        "text": "My honest take on weekend hiking, a month in.",
+        "text": "A view from orbit. #nasa",
         "published_at": "2026-10-12T18:50:56.000Z",
         "author": { "id": "57780703994" },
         "metrics": { "likes": 3, "comments": 0 },
         "images": [
           "https://scontent.cdninstagram.com/v/t51.29350-15/482820246_16668511378605382_n.jpg"
-        ]
+        ],
+        "ext": { "match_type": "hashtag" }
       },
       // … 30 more
     ]
@@ -449,4 +453,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-20 06:22 UTC. Catalog revision e5365bff7e040616. [HTML version](https://dataxapi.com/apis/instagram/hashtags/posts/list/)
+Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/instagram/hashtags/posts/list/)

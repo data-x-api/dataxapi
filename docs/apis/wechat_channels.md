@@ -4,7 +4,7 @@
 
 > 17 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision e5365bff7e040616, price book 115.
+Generated from catalog revision ade5a521af1ab953, price book 118.
 
 ## wechat_channels.users.get
 

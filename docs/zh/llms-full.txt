@@ -2,7 +2,7 @@
 
 > 318 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision e5365bff7e040616, price book 115。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision ade5a521af1ab953, price book 118。英文版：https://dataxapi.com/llms-full.txt
 
 ## 抖音
 

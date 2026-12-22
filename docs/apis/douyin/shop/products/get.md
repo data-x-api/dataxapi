@@ -93,7 +93,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0250 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-20 06:22 UTC, under price book 115, in effect since 2026-12-19 13:13 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -378,4 +378,4 @@ In ext, in the full view (view=full): ext.variants gives the variant groups and 
 
 ---
 
-Last checked 2026-12-20 06:22 UTC. Catalog revision e5365bff7e040616. [HTML version](https://dataxapi.com/apis/douyin/shop/products/get/)
+Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/douyin/shop/products/get/)

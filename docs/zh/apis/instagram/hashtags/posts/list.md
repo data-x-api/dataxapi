@@ -14,7 +14,7 @@
 
 ## 能拿到什么
 
-2026-10-12 18:58 UTC 录下的真实返回，这里是前 4 行。
+2026-10-12 18:58 UTC 录下的真实返回，这里是前 6 行。
 
 | 字段 | 值 |
 | --- | --- |
@@ -22,6 +22,8 @@
 | published_at | 2026-10-12 18:50 UTC |
 | metrics.likes | 3 |
 | metrics.comments | 0 |
+| images | 1 |
+| ext.match_type | hashtag |
 
 ## 参数
 
@@ -37,7 +39,7 @@
 
 `data.items` 是内容对象的列表。稳定：字段只增不改。
 
-返回分三档：精简 `compact`（最常用的字段，长文本截短）、标准 `standard`（默认，全部标准字段）、完整 `full`（再加 `ext`，也就是这个平台特有的字段）。字段从表里写的那一档起出现，更大的档位也带。
+三档均包含 `ext.match_type`。精简档 `compact` 保留常用字段并截短长文本，默认的标准档 `standard` 包含全部标准字段，完整档 `full` 另含 `ext.media_id`。表中标明每个字段从哪一档开始出现。
 
 | 字段 | 类型 | 说明 | 起始档位 | 这个接口 |
 | --- | --- | --- | --- | --- |
@@ -73,13 +75,14 @@
 | `parent_id` | 文本 | 它直接回复的那一条的编号；不是回复则为 null。 | `compact` | 平台没有 |
 | `root_id` | 文本 | 所在回复串里第一层那一条的编号。 | `compact` | 平台没有 |
 | `ext.media_id` | 文本 | 平台的数字编号。 | `full` | 有 |
+| `ext.match_type` | 文本 | 正文匹配。hashtag 为完整标签，text 为正文文字匹配，other 为其余结果。取值：`hashtag`、`text`、`other`。 | `compact` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 662 B、`standard` 1.5 KB、`full` 1.5 KB（按 2026-10-12 18:58 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 693 B、`standard` 1.5 KB、`full` 1.5 KB（按 2026-10-12 18:58 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -97,7 +100,7 @@
 | 一次调用（一页）最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 4 页：一次请求最多 $0.0080；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-20 06:22 UTC，按价目版本 115，2026-12-19 13:13 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -205,7 +208,7 @@ dataxapi call instagram.hashtags.posts.list id=nasa
 
 取自 2026-10-12 18:58 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 46.7 KB（精简 22.0 KB，完整 48.0 KB）。
+返回大小：标准档 47.7 KB（精简 22.9 KB，完整 48.7 KB）。
 
 ```jsonc
 {
@@ -217,13 +220,14 @@ dataxapi call instagram.hashtags.posts.list id=nasa
         "id": "Dbw-HFjFxMQ",
         "url": "https://www.instagram.com/p/Dbw-HFjFxMQ/",
         "type": "image",
-        "text": "My honest take on weekend hiking, a month in.",
+        "text": "A view from orbit. #nasa",
         "published_at": "2026-10-12T18:50:56.000Z",
         "author": { "id": "57780703994" },
         "metrics": { "likes": 3, "comments": 0 },
         "images": [
           "https://scontent.cdninstagram.com/v/t51.29350-15/482820246_16668511378605382_n.jpg"
-        ]
+        ],
+        "ext": { "match_type": "hashtag" }
       },
       // … 另有 30 条
     ]
@@ -449,4 +453,4 @@ $0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次
 
 ---
 
-最后核对于 2026-12-20 06:22 UTC。目录修订号 e5365bff7e040616。 [网页版](https://dataxapi.com/zh/apis/instagram/hashtags/posts/list/)
+最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/instagram/hashtags/posts/list/)
