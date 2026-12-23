@@ -24,7 +24,7 @@ DataXAPI 把你的问题发给网页版 Gemini，取回用户看到的回答全�
 
 57 道买家问题各问两遍，拿回 114 条回答，每条中位引用 4 个网站。两遍都带来源的 51 题里，引用的网站平均只有 23% 相同，15 题一个都不重合；同样的测法，ChatGPT 是 47%，Perplexity 是 56%。它点名的品牌稳一些，是 46%。
 
-所以看 Gemini 要多问几遍：算品牌的整体占比，每题问 2 到 3 遍；只盯一道题，问 8 遍。[怎么算出来的](/zh/answers/how-much-ai-answers-change/)。
+所以看 Gemini 要多问几遍：算品牌的整体占比，每题问 2 到 3 遍；只盯一道题，问 8 遍。[怎么算出来的](https://dataxapi.com/zh/answers/how-much-ai-answers-change/)。
 
 | 回答引用了哪类网站 | 中文题 70 条 | 英文题 44 条 |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Gemini API 打开 Google 搜索工具后，也能返回带引用的回答：付�
 | --- | --- | --- |
 | 用户在 Gemini 里看到的回答 | 返回模型在你设定下的回答 | `gemini.answers.get`，每次 $0.0027 |
 | 换个国家问 | 自己写进提示词 | 传 `country`，比如 `DE`；美国再传 `region`，比如 `TX` |
-| 给客户看的截图 | 没有 | 加 `screenshot=true`，[怎么设](/zh/answers/ai-answer-screenshot-api/) |
+| 给客户看的截图 | 没有 | 加 `screenshot=true`，[怎么设](https://dataxapi.com/zh/answers/ai-answer-screenshot-api/) |
 
 读取于 2026-12-22，来自平台自己的文档：[Google：Gemini API 的搜索工具](https://ai.google.dev/gemini-api/docs/google-search) · [Google：Gemini API 价格](https://ai.google.dev/gemini-api/docs/pricing)
 

@@ -59,7 +59,7 @@ Volcano Engine sells the Doubao models with a web search plugin: the answer come
 | --- | --- | --- |
 | The answer in the app | Returns the model's own answer | `doubao.app.answers.get`, $0.02292 an answer |
 | What people in one province see | None | `doubao.web.answers.get`, from any of 31 provinces, $0.02292 an answer |
-| A screenshot for a client | None | Add `screenshot=true` on the app or the website, $0.02292 more each: [how](/answers/ai-answer-screenshot-api/) |
+| A screenshot for a client | None | Add `screenshot=true` on the app or the website, $0.02292 more each: [how](https://dataxapi.com/answers/ai-answer-screenshot-api/) |
 | Trends in bulk | Charged by model use | `doubao.answers.get`, $0.0075 an answer |
 
 Read on 2026-12-22 in the platform's own documents: Volcano Engine Ark documents: web search plugin

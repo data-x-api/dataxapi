@@ -59,7 +59,7 @@ DataXAPI 把你的问题发给豆包，取回用户看到的回答全文、引�
 | --- | --- | --- |
 | 豆包 App 里的回答 | 返回模型接口的回答 | `doubao.app.answers.get`，每次 $0.02292 |
 | 某个省的用户看到什么 | 没有 | `doubao.web.answers.get`，可选 31 个省级地区，每次 $0.02292 |
-| 给客户看的截图 | 没有 | App 或网页版加 `screenshot=true`，每张另加 $0.02292，[怎么设](/zh/answers/ai-answer-screenshot-api/) |
+| 给客户看的截图 | 没有 | App 或网页版加 `screenshot=true`，每张另加 $0.02292，[怎么设](https://dataxapi.com/zh/answers/ai-answer-screenshot-api/) |
 | 大批量看趋势 | 按模型用量计费 | `doubao.answers.get`，每次 $0.0075 |
 
 读取于 2026-12-22，来自平台自己的文档：火山方舟文档：联网内容插件

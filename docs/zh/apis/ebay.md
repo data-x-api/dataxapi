@@ -34,7 +34,7 @@ DataXAPI 用关键词查 eBay 美国站：一次最多 60 个在售商品，每�
 
 用 `ebay.sold.list` 查 `canon eos m50`，花了 $0.0060，拿到 60 条成交，全部在 12 月 12 日到 17 日之间卖出，成交价 $50 到 $650，中位 $352.50。里面混着单机身、套机和一台坏机，分开算的办法见问答“eBay 有查已成交价格的 API 吗”。成交时间在 `ext.sold_at`、成色在 `ext.condition`，请求里加 `view=full` 就会带上。
 
-同样的结果可以在网页上直接筛：[eBay 成交价查询](/zh/tools/ebay-sold-prices/)，每天免费 3 个词。
+同样的结果可以在网页上直接筛：[eBay 成交价查询](https://dataxapi.com/zh/tools/ebay-sold-prices/)，每天免费 3 个词。
 
 同一个关键词的在售商品用 `ebay.products.search` 查，每次 $0.0003，一次最多 60 个。两边一比，就知道现在挂的价比真成交高多少。
 

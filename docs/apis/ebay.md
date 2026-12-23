@@ -34,7 +34,7 @@ Also known as: 易贝, ebay.com
 
 `ebay.sold.list` with `canon eos m50` cost $0.0060 and returned 60 sales, all between December 12 and 17, from $50 to $650 with a median of $352.50. Bodies, kits and one broken camera are mixed in it; the answer “Does eBay have a sold listings API?” shows how to split them. The time of each sale is in `ext.sold_at` and its condition in `ext.condition`: add `view=full` to the request.
 
-You can sort the same result on the page: the [eBay sold price checker](/tools/ebay-sold-prices/), 3 searches a day free.
+You can sort the same result on the page: the [eBay sold price checker](https://dataxapi.com/tools/ebay-sold-prices/), 3 searches a day free.
 
 The live listings of the same keyword come from `ebay.products.search`, $0.0003 for up to 60. Set the two side by side and you see how far asking prices sit above sales.
 

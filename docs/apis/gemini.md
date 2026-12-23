@@ -24,7 +24,7 @@ DataXAPI puts your question to Gemini on the web and returns the answer people s
 
 We asked 57 buyer's questions twice and got 114 answers, each citing 4 sites at the median. On the 51 where both had sources, on average 23% of the sites were the same and on 15 none were; ChatGPT had 47% and Perplexity 56% in the same test. The brands it names are steadier, at 46%.
 
-So Gemini needs more runs: 2 or 3 of each question for your share overall, and 8 when you watch a single question. [How we worked it out](/answers/how-much-ai-answers-change/).
+So Gemini needs more runs: 2 or 3 of each question for your share overall, and 8 when you watch a single question. [How we worked it out](https://dataxapi.com/answers/how-much-ai-answers-change/).
 
 | Kinds of site cited | 70 answers in Chinese | 44 in English |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ With its Google Search tool on, the Gemini API also answers with citations: on t
 | --- | --- | --- |
 | The answer people see in Gemini | The model's answer under your settings | `gemini.answers.get`, $0.0027 an answer |
 | Asking from another country | Say it in your prompt | Send `country`, such as `DE`, and for the US `region`, such as `TX` |
-| A screenshot for a client | None | Add `screenshot=true`: [how](/answers/ai-answer-screenshot-api/) |
+| A screenshot for a client | None | Add `screenshot=true`: [how](https://dataxapi.com/answers/ai-answer-screenshot-api/) |
 
 Read on 2026-12-22 in the platform's own documents: [Google: grounding with Google Search](https://ai.google.dev/gemini-api/docs/google-search) · [Google: Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
 

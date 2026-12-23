@@ -32,7 +32,7 @@ DataXAPI puts your question to ChatGPT on the web and returns the answer people 
 
 We asked ChatGPT on the web 57 buyer's questions of the “which data API is best” kind, twice each, and got 114 answers. Every one cited pages, 4 sites at the median, after 2 searches. Between the two answers to one question, on average 47% of the cited sites were the same.
 
-So one question says little about whether ChatGPT mentions you. For your share, ask more questions: [on this data](/answers/how-much-ai-answers-change/), 100 questions asked once carry a margin of about ±8 points and come to $0.216. To watch a single question, ask it 4 times.
+So one question says little about whether ChatGPT mentions you. For your share, ask more questions: [on this data](https://dataxapi.com/answers/how-much-ai-answers-change/), 100 questions asked once carry a margin of about ±8 points and come to $0.216. To watch a single question, ask it 4 times.
 
 | Of ChatGPT's 114 answers | Answers |
 | --- | --- |
@@ -50,7 +50,7 @@ OpenAI's Responses API with its web search tool also returns answers with citati
 | --- | --- | --- |
 | The answer people see in ChatGPT | The model's answer under your settings | `chatgpt.answers.get`, $0.00216 an answer |
 | The mobile web version, with a full screenshot | None | `chatgpt.full.answers.get`, $0.0027 an answer, a screenshot $0.0006 more |
-| The country it is asked from | An approximate location for the search tool | Any of 151 countries and territories; [in four of them](/answers/does-chatgpt-recommend-different-brands-by-country/) the first pick differed widely |
+| The country it is asked from | An approximate location for the search tool | Any of 151 countries and territories; [in four of them](https://dataxapi.com/answers/does-chatgpt-recommend-different-brands-by-country/) the first pick differed widely |
 
 Read on 2026-12-22 in the platform's own documents: [OpenAI: web search tool](https://developers.openai.com/api/docs/guides/tools-web-search)
 

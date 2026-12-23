@@ -32,7 +32,7 @@ DataXAPI 把你的问题发给网页版 ChatGPT，取回用户真正看到的回
 
 我们用 57 道“哪个数据接口好”之类的买家问题，每题问网页版 ChatGPT 两遍，拿回 114 条回答。每条都带引用，中位引用 4 个网站，平均搜 2 个词。同一题的两遍之间，引用的网站平均只有 47% 相同。
 
-所以查“ChatGPT 有没有提到我”，只问一道题说明不了什么。要看比例就多出题：[按这次的数据算](/zh/answers/how-much-ai-answers-change/)，100 道题各问 1 遍，误差约 ±8 个百分点，合计 $0.216；只盯一道题，就问 4 遍。
+所以查“ChatGPT 有没有提到我”，只问一道题说明不了什么。要看比例就多出题：[按这次的数据算](https://dataxapi.com/zh/answers/how-much-ai-answers-change/)，100 道题各问 1 遍，误差约 ±8 个百分点，合计 $0.216；只盯一道题，就问 4 遍。
 
 | ChatGPT 的 114 条回答里 | 回答数 |
 | --- | --- |
@@ -50,7 +50,7 @@ OpenAI 的 Responses API 加上联网搜索工具，也能返回带引用的回�
 | --- | --- | --- |
 | 用户在 ChatGPT 里看到的回答 | 返回的是模型在你设定下的回答 | `chatgpt.answers.get`，每次 $0.00216 |
 | 手机网页版，带整屏截图 | 没有 | `chatgpt.full.answers.get`，每次 $0.0027，截图另加 $0.0006 |
-| 从哪个国家问 | 可以传大致位置给搜索工具 | 151 个国家和地区任选；[四国实测](/zh/answers/does-chatgpt-recommend-different-brands-by-country/)，首推品牌差很多 |
+| 从哪个国家问 | 可以传大致位置给搜索工具 | 151 个国家和地区任选；[四国实测](https://dataxapi.com/zh/answers/does-chatgpt-recommend-different-brands-by-country/)，首推品牌差很多 |
 
 读取于 2026-12-22，来自平台自己的文档：[OpenAI：联网搜索工具](https://developers.openai.com/api/docs/guides/tools-web-search)
 
