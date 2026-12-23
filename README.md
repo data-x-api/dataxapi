@@ -22,19 +22,22 @@
 | 在 Dify、扣子、n8n 里用小红书、抖音、公众号数据 | [三个工具各怎么接](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/social-data-in-dify-coze-n8n.md) | 每天取三页，一个月 $1.80 |
 | 让 WorkBuddy、Claude Code、Cursor、DeepSeek Harness 自己取数 | [一段话四处用](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/data-for-ai-assistants.md) | 一份竞品日报 $0.06，模型费另算 |
 | **电商** | | |
+| 每天盯淘宝、京东、1688、闲鱼的竞品价格 | [一个词查四个平台，再固定几件看涨跌](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/price-monitoring-taobao-jd-1688-xianyu.md) | 一个词四个平台 $0.072；盯 30 件一个月 $7.50 |
 | 比较同款商品在亚马逊和 eBay 的标价 | [示例脚本](https://github.com/data-x-api/dataxapi/tree/main/examples/marketplace-prices/) | 两站各一页 $0.0006 |
 | 查 eBay 最近卖出的价格 | [网页工具](https://dataxapi.com/zh/tools/ebay-sold-prices/?ref=gh-dataxapi) | 每天免费查 3 个词 |
 | 盯亚马逊竞品的价格、跟卖和搜索排名 | [官网教程](https://dataxapi.com/zh/guides/track-amazon-competitor-prices/?ref=gh-dataxapi) | 示例 41 次调用 $0.11 |
 | 一个 Key 查亚马逊、沃尔玛、eBay、Temu、Shopee | [官网问答](https://dataxapi.com/zh/answers/one-api-for-amazon-walmart-ebay-temu-shopee/?ref=gh-dataxapi) | 七家各搜一次 $0.031 |
 | **AI 回答** | | |
+| 查品牌有没有被豆包、DeepSeek、ChatGPT 推荐，引用了谁 | [一条命令问三家](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/is-my-brand-recommended-by-ai.md) | 20 个问题问三家 $0.65 |
 | 看 ChatGPT 回答一个问题时引用了哪些网页 | [示例脚本](https://github.com/data-x-api/dataxapi/tree/main/examples/ai-answers/) | 一个问题 $0.00216 |
 | 查 AI 的回答里有没有引用我的网站 | [网页工具](https://dataxapi.com/zh/tools/ai-citation-checker/?ref=gh-dataxapi) | 每天免费问 3 次 |
 | 每周测一次豆包、元宝、ChatGPT 提没提到我的品牌 | [官网教程](https://dataxapi.com/zh/guides/check-brand-in-ai-answers-weekly/?ref=gh-dataxapi) | 30 道题问三家 $1.44 |
 | **搜索和网页** | | |
 | 给 AI Agent 加联网搜索 | [官网问答](https://dataxapi.com/zh/answers/web-search-api-for-ai-agents/?ref=gh-dataxapi) | 每千次 $0.90 起 |
-| 必应搜索 API 停了，换一个 | [官网问答](https://dataxapi.com/zh/answers/bing-search-api-alternative/?ref=gh-dataxapi) | 必应结果一次 $0.0045，Google 结果 $0.0009 |
+| 必应搜索 API 停了，换一个 | [20 行代码换掉旧接口](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/bing-search-api-alternative.md) | 每千次：Google 或 Brave 结果 $0.90，必应结果 $4.50 |
 | 给一个网址，截整页长图 | [官网问答](https://dataxapi.com/zh/answers/website-screenshot-api/?ref=gh-dataxapi) | 一张 $0.00234 |
 | **应用评价** | | |
+| 批量导出 App Store、Google Play 评价，按版本看差评 | [一条命令存成 CSV](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/export-app-store-google-play-reviews.md) | Google Play 200 条 $0.015；App Store 500 条 $0.051 |
 | 导出一个应用最近 100 条评价 | [网页工具](https://dataxapi.com/zh/tools/app-review-export/?ref=gh-dataxapi) | 每天免费 3 次 |
 | 从一二星评价里找竞品的短板 | [官网教程](https://dataxapi.com/zh/guides/find-complaints-in-app-reviews/?ref=gh-dataxapi) | 示例 60 次调用 $0.18 |
 <!-- tasks:end -->

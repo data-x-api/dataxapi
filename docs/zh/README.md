@@ -17,6 +17,10 @@
 - [蝉妈妈、千瓜、新榜、飞瓜、灰豚有没有 API？没有的话怎么拿到同类数据](answers/chanmama-qiangua-newrank-feigua-huitun-api.md)
 - [Dify、扣子、n8n 里怎么接小红书、抖音、公众号数据](guides/social-data-in-dify-coze-n8n.md)
 - [给 AI 助手接数据：同一个任务，WorkBuddy、Claude Code、Cursor、DeepSeek Harness 里怎么说、花多少](guides/data-for-ai-assistants.md)
+- [怎么批量查淘宝、京东、1688、闲鱼的商品价格，每天盯竞品涨跌](guides/price-monitoring-taobao-jd-1688-xianyu.md)
+- [怎么知道品牌有没有被豆包、DeepSeek、ChatGPT 推荐，引用了哪些网页](guides/is-my-brand-recommended-by-ai.md)
+- [必应搜索 API 停了用什么替代？Google 搜索结果接口怎么选](answers/bing-search-api-alternative.md)
+- [App Store 和 Google Play 的用户评价怎么批量导出，按版本看差评](guides/export-app-store-google-play-reviews.md)
 <!-- tasks:end -->
 
 ## 平台
