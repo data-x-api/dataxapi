@@ -11,6 +11,7 @@ requests are:
     the same call and is never charged twice;
   - a walk over pages, one call per page, within limits the caller sets;
   - a call by role, and one role across several platforms;
+  - a job, for a capability marked async: quoted, submitted, read until done;
   - the fixed routes: the catalog, a call's record, the account, runs.
 
 Standard library only: nothing to install besides the package itself.
@@ -18,6 +19,8 @@ Standard library only: nothing to install besides the package itself.
 
 from __future__ import annotations
 
+import json
+import time
 import urllib.parse
 import uuid
 from decimal import Decimal
@@ -99,6 +102,44 @@ class CallOptions(TypedDict, total=False):
     # Seconds one attempt may take, and how many times it is sent again.
     timeout: float
     max_retries: int
+
+
+class JobOptions(TypedDict, total=False):
+    # Default: a new key. The same key sent again finds the same job, never a
+    # second purchase; a submit that failed says which key it went under (`error.call`).
+    idempotency_key: str
+    # Default: the quote's total_max_charge.
+    max_price: str
+    run: RunRef
+    source: str
+    end_user: str
+    # Seconds to keep reading the job, in all; past it the job is returned as it stands.
+    max_wait: float
+
+
+class JobRef(TypedDict):
+    """How a job bought, or perhaps bought, is found again: `jobs.resume(ref)` finds it and waits; it never buys."""
+
+    idempotency_key: str
+    job_id: Optional[str]
+    quote_ref: str
+    max_price: str
+
+
+class JobInterruptedError(Exception):
+    """A job that was submitted, and may have been bought, whose following stopped on an error.
+
+    No answer to the submit, a reading that failed, or an interruption:
+    `job` finds it again with `jobs.resume(error.job)`; `last` is how it stood
+    when last read; the error is `__cause__`. Submitting it again under a new
+    key would buy it twice.
+    """
+
+    def __init__(self, job: JobRef, cause: BaseException, last: Optional[Dict[str, Any]] = None) -> None:
+        where = f"whether the job was bought is not known (key {job['idempotency_key']})" if job["job_id"] is None else f"job {job['job_id']} goes on"
+        super().__init__(f"{where}: following it stopped on {cause}. jobs.resume(error.job) finds it again, and never buys it twice")
+        self.job = job
+        self.last = last
 
 
 class PlatformOutcome(TypedDict):
@@ -199,6 +240,7 @@ class Client:
         self.catalog = _Catalog(self)
         self.calls = _Calls(self)
         self.runs = _Runs(self)
+        self.jobs = _Jobs(self)
 
     def _send(self, method: str, path: str, **more: Any) -> Any:
         return self._transport.send(method, path, **more)
@@ -455,11 +497,17 @@ class _Catalog:
     def status(self) -> Dict[str, Any]:
         return self._client._told("GET", "/v1/catalog/status")
 
-    def search(self, query: Optional[str] = None, *, platform: Optional[str] = None, category: Optional[str] = None) -> Dict[str, Any]:
+    def search(self, query: Optional[str] = None, *, platform: Optional[str] = None, category: Optional[str] = None, topic: Optional[str] = None, input: Union[str, Sequence[str], None] = None) -> Dict[str, Any]:
         """Which capability, from a need in words (Chinese or English), a platform
-        by any of its names, or both: at most five, best first. A platform alone
-        lists everything it has."""
-        return self._client._told("GET", "/v1/catalog/search", query={"query": query, "platform": platform, "category": category})
+        by any of its names, a category, a topic (one of the groups) or what
+        the caller has in hand (`input`: link, keyword, image, product, shop,
+        account, id; one kind, or a list of them, a kind twice for two of it):
+        any of them alone, together narrowing it. At most five matches, best
+        first; filters without words list everything inside them. `topic` and
+        `input` since 1.3.0; an empty list is no filter, an empty kind is
+        refused."""
+        kinds = [input] if isinstance(input, str) else (list(input) if input else None)
+        return self._client._told("GET", "/v1/catalog/search", query={"query": query, "platform": platform, "category": category, "topic": topic, "input": kinds})
 
 
 class _Calls:
@@ -509,3 +557,238 @@ class _Runs:
     def release(self, run_id: str) -> Dict[str, Any]:
         """Internal accounts only: gives back what the run reserved and did not use."""
         return self._client._told("POST", "/v1/runs/" + urllib.parse.quote(run_id, safe="") + "/release")
+
+
+_UNFINISHED = ("queued", "running")
+
+
+def _same_job(items: Sequence[Mapping[str, Any]], key: str, data: Dict[str, Any]) -> Optional[bool]:
+    """Compare wire values in order, with the service's repeat groups and typed defaults."""
+    job, groups = data.get("job"), data.get("check")
+    if not isinstance(job, dict) or not job.get("job_id") or job.get("idempotency_key") != key or not job.get("max_charge"):
+        return None
+    saved = job.get("items")
+    if not isinstance(saved, list) or not saved or not isinstance(groups, list) or not groups:
+        return None
+    if any(not isinstance(row, dict) or row.get("seq") != i or not row.get("capability")
+           or not isinstance(row.get("params"), dict) for i, row in enumerate(saved, 1)):
+        return None
+    if len(items) != len(groups):
+        return False
+    at = 0
+    for item, group in zip(items, groups):
+        if not isinstance(group, dict) or not isinstance(group.get("defaults"), dict):
+            return None
+        count, defaults = group.get("repeat"), group["defaults"]
+        if type(count) is not int or count < 1 or at + count > len(saved):
+            return None
+        if not isinstance(item, Mapping) or set(item) - {"capability", "params", "repeat"}:
+            return False
+        repeat = item.get("repeat")
+        if repeat is None:
+            repeat = 1
+        if type(repeat) not in (int, float) or repeat != count:
+            return False
+        params = item.get("params")
+        if params is not None and not isinstance(params, Mapping):
+            return False
+        # As in quote(), a tuple goes over JSON as a list. True is not the integer 1.
+        given = {**defaults, **json.loads(json.dumps(params or {}))}
+        for row in saved[at:at + count]:
+            bought = {**defaults, **row["params"]}
+            if item.get("capability") != row["capability"] or given != bought:
+                return False
+            if any(isinstance(value, bool) != isinstance(bought[name], bool) for name, value in given.items()):
+                return False
+        at += count
+    return True if at == len(saved) else None
+
+
+class _Jobs:
+    """A capability marked async in the catalog is bought as a job.
+
+    Quoted (free, nothing held), submitted under a key of the buyer's (each
+    item held on its own), then read until it is done. Several capabilities,
+    prompts and repeats go in one job; an item that fails is released, one
+    delivered is charged once, and a submit sent again under its key is the
+    same job. A job's `status` is queued, running, completed (every item
+    delivered), partial (some delivered, the others failed) or failed (none
+    delivered: nothing charged); each item's result is read with
+    `calls.result(item["request_id"])`.
+    """
+
+    def __init__(self, client: Client) -> None:
+        self._client = client
+
+    def quote(self, items: Sequence[Mapping[str, Any]], *, quote_ref: Optional[str] = None) -> Dict[str, Any]:
+        """What these items would cost: each {"capability", "params", "repeat"?}.
+
+        With `quote_ref`, they are added to that quote: one job of both,
+        lasting no longer than the earlier one.
+        """
+        body: Dict[str, Any] = {"items": [dict(each) for each in items]}
+        if quote_ref is not None:
+            body["quote_ref"] = quote_ref
+        return self._client._told("POST", "/v1/jobs/quote", body=body)
+
+    def submit(
+        self,
+        quote: Mapping[str, Any],
+        *,
+        idempotency_key: Optional[str] = None,
+        max_price: Optional[str] = None,
+        run: Optional[RunRef] = None,
+        source: Optional[str] = None,
+        end_user: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Buys a quote. Answered at once with the job, before anything is sent upstream."""
+        client = self._client
+        key = idempotency_key if idempotency_key is not None else str(uuid.uuid4())
+        cap = max_price if max_price is not None else quote["total_max_charge"]
+        body = {"quote_ref": quote["quote_ref"]}
+        # What an error carries: the same submit again, or `jobs.by_key(error.call["options"]["idempotency_key"])`.
+        sent: Dict[str, Any] = {"idempotency_key": key, "method": "POST", "max_price": cap}
+        headers = {"Idempotency-Key": key, "X-Max-Price": cap, "X-Entry": client._entry}
+        if run:
+            headers["X-Run-Id"] = run["id"]
+            sent["run"] = {"id": run["id"]}
+        source = source if source is not None else client._source
+        end_user = end_user if end_user is not None else client._end_user
+        if source is not None:
+            headers["X-Source"] = sent["source"] = source
+        if end_user is not None:
+            headers["X-End-User"] = sent["end_user"] = end_user
+        first = quote["items"][0]["capability"] if quote.get("items") else ""
+        return client._send("POST", quote["submit"]["path"], body=body, headers=headers, safe=True, call={"capability": first, "params": body, "options": sent})["data"]
+
+    def get(self, job_id: str) -> Dict[str, Any]:
+        return self._client._told("GET", "/v1/jobs/" + urllib.parse.quote(job_id, safe=""))
+
+    def by_key(self, idempotency_key: str) -> Dict[str, Any]:
+        """The job a key was submitted under: how a submit that got no answer is found again."""
+        return self._client._told("GET", "/v1/jobs", query={"idempotency_key": idempotency_key})
+
+    def _match(self, items: Sequence[Mapping[str, Any]], key: str, cap: Optional[str], run: Optional[RunRef]) -> Optional[Dict[str, Any]]:
+        headers = {"X-Job-Check": "1"}
+        if cap is not None:
+            headers["X-Max-Price"] = cap
+        if run:
+            headers["X-Run-Id"] = run["id"]
+        try:
+            answer = self._client._send("GET", "/v1/jobs", query={"idempotency_key": key}, headers=headers, safe=True)
+        except DataXAPIError as error:
+            if error.code == "result_not_found":
+                return None
+            raise
+        data = answer.get("data") or {}
+        same = _same_job(items, key, data)
+        if same:
+            return data["job"]
+        code = "idempotency_conflict" if same is False else "invalid_params"
+        body: Dict[str, Any] = dict(code=code, request_id=answer.get("request_id", ""), param="Idempotency-Key",
+                                    charged=False, retry="after_fix", retry_after_seconds=None, docs_url="")
+        if same is False:
+            body.update(message="This idempotency key was used for a different request", message_zh="这个幂等键已用于另一个请求")
+        else:
+            body.update(reason="resume_explicitly", message="Cannot verify the original request. Read it explicitly with jobs.by_key(key).",
+                        message_zh="无法核对原请求，请用 jobs.by_key(key) 按号找回。")
+        raise self._client._tables["errors"].get(code, DataXAPIError)(409 if same is False else 400, body)
+
+    def wait(self, job: Union[str, Mapping[str, Any]], *, max_wait: Optional[float] = None) -> Dict[str, Any]:
+        """Reads the job, as often as it asks, until every item is delivered or failed."""
+        until = None if max_wait is None else time.monotonic() + max_wait
+        current = self.get(job) if isinstance(job, str) else dict(job)
+        while current["status"] in _UNFINISHED:
+            pause = float(current.get("retry_after_seconds") or 1)
+            if until is not None:
+                pause = min(pause, until - time.monotonic())
+            if pause <= 0:
+                return current
+            time.sleep(pause)
+            current = self.get(current["job_id"])
+        return current
+
+    def run(self, items: Sequence[Mapping[str, Any]], *, options: Optional[JobOptions] = None) -> Dict[str, Any]:
+        """Quote, submit and wait, in one: what a capability's own method does.
+
+        Only a matching request follows an existing job without buying
+        again. Once submitted, an error on the way (no
+        answer, a reading that failed, an interruption) is a JobInterruptedError
+        that finds the job again.
+        """
+        options = options or {}
+        given = options.get("idempotency_key")
+        key = given if given is not None else str(uuid.uuid4())
+        cap = options.get("max_price")
+        if given is not None:
+            known = self._match(items, key, cap, options.get("run"))
+            if known is not None:
+                return self.resume({"idempotency_key": key, "job_id": known["job_id"], "quote_ref": "", "max_price": cap if cap is not None else known["max_charge"]}, max_wait=options.get("max_wait"), first=known)
+        quote = self.quote(items)
+        ref: JobRef = {"idempotency_key": key, "job_id": None, "quote_ref": quote["quote_ref"], "max_price": options.get("max_price") or quote["total_max_charge"]}
+        try:
+            job = self.submit(
+                quote,
+                idempotency_key=key,
+                max_price=options.get("max_price"),
+                run=options.get("run"),
+                source=options.get("source"),
+                end_user=options.get("end_user"),
+            )
+        except DataXAPIError as error:
+            # Refused, nothing held: the error as it is. Anything else may have bought it.
+            if error.charged is not False or error.unsettled:
+                raise JobInterruptedError(ref, error) from error
+            if error.code != "idempotency_conflict" or given is None:
+                raise
+            # Concurrent first calls can have different quote references.
+            # Check the winner under the original key, never submit again.
+            found = self._match(items, key, ref["max_price"], options.get("run"))
+            if found is None:
+                raise
+            job = found
+        except KeyboardInterrupt as error:
+            # Stopped by hand: stopped as it is, with how to find the job on it.
+            error.job = ref  # type: ignore[attr-defined]
+            raise
+        except Exception as error:
+            raise JobInterruptedError(ref, error) from error
+        return self.resume({**ref, "job_id": job["job_id"]}, max_wait=options.get("max_wait"), first=job)
+
+    def resume(self, ref: JobRef, *, max_wait: Optional[float] = None, first: Optional[Mapping[str, Any]] = None) -> Dict[str, Any]:
+        """A job found again by its ID, or else the key it was submitted under, and waited for.
+
+        It never buys: a key that bought nothing is result_not_found, and the
+        same submit under that same key is then safe to send.
+        """
+        last: Optional[Dict[str, Any]] = dict(first) if first is not None else None
+        try:
+            if last is None:
+                last = self.get(ref["job_id"]) if ref["job_id"] is not None else self.by_key(ref["idempotency_key"])
+            found: JobRef = {**ref, "job_id": last["job_id"]}
+        except DataXAPIError as error:
+            if error.code == "result_not_found":
+                raise
+            raise JobInterruptedError(ref, error, last) from error
+        except KeyboardInterrupt as error:
+            error.job = ref  # type: ignore[attr-defined]
+            raise
+        except Exception as error:
+            raise JobInterruptedError(ref, error, last) from error
+        try:
+            return self.wait(last, max_wait=max_wait)
+        except KeyboardInterrupt as error:
+            error.job = found  # type: ignore[attr-defined]
+            raise
+        except Exception as error:
+            raise JobInterruptedError(found, error, last) from error
+
+    def requote(self, job: Union[str, Mapping[str, Any]]) -> Dict[str, Any]:
+        """A new quote of the items of a finished job that failed, and only those.
+
+        The service keeps what each asked; the same question failed twice is
+        one item asked twice. Nothing is bought until it is submitted, which is
+        to be confirmed again.
+        """
+        job_id = job if isinstance(job, str) else job["job_id"]
+        return self._client._told("POST", "/v1/jobs/quote", body={"again_of": job_id})

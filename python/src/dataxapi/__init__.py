@@ -12,7 +12,7 @@ for what is asked, _transport.py for how one request is sent).
 
 from ._generated import *  # noqa: F401,F403
 from ._generated import DataXAPI, ERRORS, REVISION, ROLES
-from ._runtime import CallOptions, Client, Envelope, KeyTooLongError, Meta, Page, PlatformOutcome, RunRef, UnknownRoleError
+from ._runtime import CallOptions, Client, Envelope, JobInterruptedError, JobOptions, JobRef, KeyTooLongError, Meta, Page, PlatformOutcome, RunRef, UnknownRoleError
 from ._transport import APIConnectionError, DataXAPIError, FailedCall
 
-__version__ = "1.2.5"
+__version__ = "1.3.0"

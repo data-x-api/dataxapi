@@ -1,6 +1,6 @@
 {
   "name": "@dataxapi/sdk",
-  "version": "1.2.5",
+  "version": "1.3.0",
   "description": "DataXAPI for TypeScript: the pay-per-call API and MCP server for public data from social and content platforms (WeChat Official Accounts and Channels, Xiaohongshu/RedNote, Douyin, TikTok, X and more), one typed method per endpoint. Every endpoint: dataxapi.com/apis, or the MCP find tool.",
   "keywords": [
     "dataxapi",
