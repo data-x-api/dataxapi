@@ -28,6 +28,11 @@ our main repository at every release. Questions and bugs: open an issue.
 
 ## Quick start
 
+Python 示例 / Runnable Python examples (with the DataXAPI SDK)
+
+- [比较 Amazon 和 eBay 同款商品价格 / Compare listings and export a CSV](examples/marketplace-prices/)
+- [保存 ChatGPT 回答，区分检索和引用 / Export an answer and its cited links](examples/ai-answers/)
+
 TypeScript:
 
 ```ts
