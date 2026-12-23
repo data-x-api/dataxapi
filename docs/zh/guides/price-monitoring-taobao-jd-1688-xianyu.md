@@ -141,6 +141,6 @@ print(f"两次都有 {len(both)} 件，新出现 {len(new.keys() - old.keys())} 
 
 亚马逊、eBay、Temu、Shopee 等也在同一个脚本里，`--site` 换成 `amazon,ebay` 就行。更多平台盯 100 件的月费见[竞品价格监控用什么接口](https://dataxapi.com/zh/answers/competitor-price-monitoring-api/?ref=gh-guide-price-monitoring)。
 
-更多：[按任务找教程](README.md) · [淘宝商品搜索](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/taobao/products/search.md) · [京东](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/jd.md)、[1688](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/alibaba_1688.md)、[闲鱼](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/xianyu.md)全部接口 · [电商数据脚本仓库](https://github.com/data-x-api/ecommerce-data-api)
+更多：[按任务找教程](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides) · [淘宝商品搜索](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/taobao/products/search.md) · [京东](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/jd.md)、[1688](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/alibaba_1688.md)、[闲鱼](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/xianyu.md)全部接口 · [电商数据脚本仓库](https://github.com/data-x-api/ecommerce-data-api)
 
 DataXAPI 团队

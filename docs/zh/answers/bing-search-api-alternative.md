@@ -129,6 +129,6 @@ DataXAPI 这几个接口的编号和单价：
 - Web IQ [价格](https://learn.microsoft.com/en-us/web-iq/resources/pricing)和[使用条款](https://www.microsoft.com/en-us/webiq/webiq-legal)（2.5 节、3.2.15、附件 A）
 - Google Custom Search JSON API 停止时间：[Google 文档](https://developers.google.com/custom-search/v1/overview)
 
-更多：[按任务找教程](../guides/README.md) · [必应搜索 API 替代，官网版](https://dataxapi.com/zh/answers/bing-search-api-alternative/?ref=gh-answer-bing) · [5 家 Google 结果服务按每月 1 万次对比](https://dataxapi.com/zh/compare/google-serp-apis/?ref=gh-answer-bing)
+更多：[按任务找教程](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides) · [必应搜索 API 替代，官网版](https://dataxapi.com/zh/answers/bing-search-api-alternative/?ref=gh-answer-bing) · [5 家 Google 结果服务按每月 1 万次对比](https://dataxapi.com/zh/compare/google-serp-apis/?ref=gh-answer-bing)
 
 DataXAPI 团队

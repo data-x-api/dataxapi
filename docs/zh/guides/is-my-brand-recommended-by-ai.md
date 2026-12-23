@@ -133,6 +133,6 @@ print(f"写了 {len(seen)} 行到 sources.csv")
 
 它能告诉你现在有没有被提到、AI 在读谁的网页，不能保证照着改了就会被推荐。每周固定同一套题、同几家 AI 来跑，变化才有得比。
 
-更多：[按任务找教程](README.md) · [豆包](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/doubao.md)、[DeepSeek](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/deepseek.md)、[ChatGPT](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/chatgpt.md)全部接口 · [AI 回答脚本仓库](https://github.com/data-x-api/ai-answers-api)
+更多：[按任务找教程](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides) · [豆包](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/doubao.md)、[DeepSeek](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/deepseek.md)、[ChatGPT](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/chatgpt.md)全部接口 · [AI 回答脚本仓库](https://github.com/data-x-api/ai-answers-api)
 
 DataXAPI 团队

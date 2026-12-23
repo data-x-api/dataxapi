@@ -129,6 +129,6 @@ python3 app_reviews.py https://apps.apple.com/cn/app/id414478124 --pages 20 --ou
 
 **差评太多怎么归类？** 在 Excel 里筛出 1 到 2 星，把正文那一列交给 AI 按问题分组，再回到原文核对每组的例子。[从应用评价里找抱怨](https://dataxapi.com/zh/guides/find-complaints-in-app-reviews/?ref=gh-guide-app-reviews)有完整做法。
 
-更多：[按任务找教程](README.md) · [App Store](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/app_store.md)、[Google Play](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/google_play.md)全部接口
+更多：[按任务找教程](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides) · [App Store](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/app_store.md)、[Google Play](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/google_play.md)全部接口
 
 DataXAPI 团队
