@@ -4,7 +4,7 @@
 
 ## 你想做什么
 
-先找到你的任务，再看花多少。教程里都有能直接复制运行的脚本和一次真实运行的结果；同一张表也在 [docs/zh/guides](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides)。
+先找到你的任务，再看花多少。教程里都有能直接复制的脚本、命令或配置；同一张表也在 [docs/zh/guides](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides)。
 
 <!-- tasks:start -->
 | 你想做什么 | 看这里 | 大约花多少 |
@@ -13,10 +13,10 @@
 | 订阅一批公众号，转成 RSS，更新推到飞书 | [wewe-rss 失效后怎么换](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/wechat-to-rss-and-feishu.md) | 每个号查一次 $0.02；20 个号每天一次，一个月约 $12 |
 | 把抖音、微博、知乎、B 站、小红书、快手的热榜存成一张表 | [热榜存成一张表](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/hot-lists-to-one-table.md) | 6 张榜一次 $0.03 |
 | 导出一个 Instagram 账号的帖子和评论 | [导出 Instagram 账号](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/export-instagram-posts-and-comments.md) | 100 篇帖子、每篇 3 页评论约 $0.62 |
-| 弄清官方开放平台够不够用 | [抖音、小红书、微信官方能拿到什么](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/official-open-platforms.md) | 官方接口多数免费；数据接口一页 $0.002~$0.02 |
+| 弄清官方开放平台够不够用 | [抖音、小红书、微信官方能拿到什么](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/official-open-platforms.md) | 数据接口一页 $0.002~$0.02 |
 | 下载无水印视频，把视频里说的话转成文字 | [一条命令下载、转文字](https://github.com/data-x-api/dataxapi#download-a-video-or-get-what-is-said-in-it-下载无水印视频视频转文字) | 抖音下载一条 $0.002 |
 | **达人投放** | | |
-| 批量查星图、蒲公英达人的报价和数据 | [一次查一批博主](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/creator-rates-xingtu-pgy.md) | 200 位：星图 $0.016 起，蒲公英 $0.40 起 |
+| 批量查星图、蒲公英达人的报价和数据 | [一次查一批博主](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/creator-rates-xingtu-pgy.md) | 已有 200 个编号：星图 $0.016，蒲公英 $8；按词搜 10 页（最多 200 位）：$0.04 / $0.40 |
 | 蝉妈妈、千瓜、新榜、飞瓜、灰豚的数据想用程序取 | [五家有没有 API，换什么取](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/chanmama-qiangua-newrank-feigua-huitun-api.md) | 四个来源各取一页 $0.085 |
 | **接进工具和 AI** | | |
 | 在 Dify、扣子、n8n 里用小红书、抖音、公众号数据 | [三个工具各怎么接](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/social-data-in-dify-coze-n8n.md) | 每天取三页，一个月 $1.80 |
@@ -44,7 +44,7 @@
 ## 分平台起价
 
 <!-- prices:start -->
-价格来自线上接口目录，2026-12-23 的价目，单位美元；全部接口和价格见[价格页](https://dataxapi.com/zh/pricing/?ref=gh-dataxapi)。
+价格来自线上接口目录，2026-12-23 的价目，单位美元；起价是这个平台最便宜的一个接口调用一次的价格，Google 那行只算自然结果。全部接口和价格见[价格页](https://dataxapi.com/zh/pricing/?ref=gh-dataxapi)。
 
 | 平台 | 起价（一次） | 常用的一次多少钱 |
 |---|---:|---|

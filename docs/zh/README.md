@@ -7,7 +7,7 @@
 <!-- tasks:start -->
 ## 按任务找教程
 
-每篇都有能复制运行的脚本、真实输出和总价。电商、AI 回答、搜索、应用评价的入口也在[全部任务](guides/README.md)里。
+每篇都有能直接复制的脚本、命令或配置，还有总价。电商、AI 回答、搜索、应用评价的入口也在[全部任务](guides/README.md)里。
 
 - [wewe-rss 失效了，公众号还能怎么订阅：转成 RSS，更新推到飞书](guides/wechat-to-rss-and-feishu.md)
 - [一次拿到抖音、微博、知乎、B 站、小红书、快手的热榜，存成一张表](guides/hot-lists-to-one-table.md)
