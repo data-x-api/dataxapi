@@ -4,6 +4,21 @@
 
 这里还有：[`apis.md`](apis.md)（全部接口一页看完）、[`llms.txt`](llms.txt)（给模型读的索引）、[`agents.md`](agents.md)（AI 怎么自己接上）、[`mcp.md`](mcp.md)（MCP 服务器）、[`docs/objects/`](docs/objects/)（各平台相同的返回结构）。English: [`../`](../README.md).
 
+<!-- tasks:start -->
+## 按任务找教程
+
+每篇都有能复制运行的脚本、真实输出和总价。电商、AI 回答、搜索、应用评价的入口也在[全部任务](guides/README.md)里。
+
+- [wewe-rss 失效了，公众号还能怎么订阅：转成 RSS，更新推到飞书](guides/wechat-to-rss-and-feishu.md)
+- [一次拿到抖音、微博、知乎、B 站、小红书、快手的热榜，存成一张表](guides/hot-lists-to-one-table.md)
+- [导出一个 Instagram 账号的帖子，连评论一起](guides/export-instagram-posts-and-comments.md)
+- [抖音、小红书、微信的官方开放平台各能拿到什么、拿不到什么、要什么资质](answers/official-open-platforms.md)
+- [批量查达人报价和数据：星图、蒲公英一次查一批博主](guides/creator-rates-xingtu-pgy.md)
+- [蝉妈妈、千瓜、新榜、飞瓜、灰豚有没有 API？没有的话怎么拿到同类数据](answers/chanmama-qiangua-newrank-feigua-huitun-api.md)
+- [Dify、扣子、n8n 里怎么接小红书、抖音、公众号数据](guides/social-data-in-dify-coze-n8n.md)
+- [给 AI 助手接数据：同一个任务，WorkBuddy、Claude Code、Cursor、DeepSeek Harness 里怎么说、花多少](guides/data-for-ai-assistants.md)
+<!-- tasks:end -->
+
 ## 平台
 
 | 平台 | 接口数 | 平台页 |

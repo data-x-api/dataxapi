@@ -2,6 +2,102 @@
 
 **小红书数据接口、抖音数据 API、公众号和视频号接口，以及微博、B站、知乎、快手、TikTok、X、YouTube**：给 AI 和代码用的公开数据接口。一个 Key、一种返回格式，按次付费，出错不收费；新账户免费试用最多 333 次，不用绑卡。每个接口一页中文说明：[docs/zh/apis.md](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis.md)；全部接口和价格：[dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-dataxapi)。
 
+## 你想做什么
+
+先找到你的任务，再看花多少。教程里都有能直接复制运行的脚本和一次真实运行的结果；同一张表也在 [docs/zh/guides](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides)。
+
+<!-- tasks:start -->
+| 你想做什么 | 看这里 | 大约花多少 |
+|---|---|---|
+| **社交媒体** | | |
+| 订阅一批公众号，转成 RSS，更新推到飞书 | [wewe-rss 失效后怎么换](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/wechat-to-rss-and-feishu.md) | 每个号查一次 $0.02；20 个号每天一次，一个月约 $12 |
+| 把抖音、微博、知乎、B 站、小红书、快手的热榜存成一张表 | [热榜存成一张表](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/hot-lists-to-one-table.md) | 6 张榜一次 $0.03 |
+| 导出一个 Instagram 账号的帖子和评论 | [导出 Instagram 账号](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/export-instagram-posts-and-comments.md) | 100 篇帖子、每篇 3 页评论约 $0.62 |
+| 弄清官方开放平台够不够用 | [抖音、小红书、微信官方能拿到什么](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/official-open-platforms.md) | 官方接口多数免费；数据接口一页 $0.002~$0.02 |
+| 下载无水印视频，把视频里说的话转成文字 | [一条命令下载、转文字](https://github.com/data-x-api/dataxapi#download-a-video-or-get-what-is-said-in-it-下载无水印视频视频转文字) | 抖音下载一条 $0.002 |
+| **达人投放** | | |
+| 批量查星图、蒲公英达人的报价和数据 | [一次查一批博主](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/creator-rates-xingtu-pgy.md) | 200 位：星图 $0.016 起，蒲公英 $0.40 起 |
+| 蝉妈妈、千瓜、新榜、飞瓜、灰豚的数据想用程序取 | [五家有没有 API，换什么取](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/chanmama-qiangua-newrank-feigua-huitun-api.md) | 四个来源各取一页 $0.085 |
+| **接进工具和 AI** | | |
+| 在 Dify、扣子、n8n 里用小红书、抖音、公众号数据 | [三个工具各怎么接](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/social-data-in-dify-coze-n8n.md) | 每天取三页，一个月 $1.80 |
+| 让 WorkBuddy、Claude Code、Cursor、DeepSeek Harness 自己取数 | [一段话四处用](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/data-for-ai-assistants.md) | 一份竞品日报 $0.06，模型费另算 |
+| **电商** | | |
+| 比较同款商品在亚马逊和 eBay 的标价 | [示例脚本](https://github.com/data-x-api/dataxapi/tree/main/examples/marketplace-prices/) | 两站各一页 $0.0006 |
+| 查 eBay 最近卖出的价格 | [网页工具](https://dataxapi.com/zh/tools/ebay-sold-prices/?ref=gh-dataxapi) | 每天免费查 3 个词 |
+| 盯亚马逊竞品的价格、跟卖和搜索排名 | [官网教程](https://dataxapi.com/zh/guides/track-amazon-competitor-prices/?ref=gh-dataxapi) | 示例 41 次调用 $0.11 |
+| 一个 Key 查亚马逊、沃尔玛、eBay、Temu、Shopee | [官网问答](https://dataxapi.com/zh/answers/one-api-for-amazon-walmart-ebay-temu-shopee/?ref=gh-dataxapi) | 七家各搜一次 $0.031 |
+| **AI 回答** | | |
+| 看 ChatGPT 回答一个问题时引用了哪些网页 | [示例脚本](https://github.com/data-x-api/dataxapi/tree/main/examples/ai-answers/) | 一个问题 $0.00216 |
+| 查 AI 的回答里有没有引用我的网站 | [网页工具](https://dataxapi.com/zh/tools/ai-citation-checker/?ref=gh-dataxapi) | 每天免费问 3 次 |
+| 每周测一次豆包、元宝、ChatGPT 提没提到我的品牌 | [官网教程](https://dataxapi.com/zh/guides/check-brand-in-ai-answers-weekly/?ref=gh-dataxapi) | 30 道题问三家 $1.44 |
+| **搜索和网页** | | |
+| 给 AI Agent 加联网搜索 | [官网问答](https://dataxapi.com/zh/answers/web-search-api-for-ai-agents/?ref=gh-dataxapi) | 每千次 $0.90 起 |
+| 必应搜索 API 停了，换一个 | [官网问答](https://dataxapi.com/zh/answers/bing-search-api-alternative/?ref=gh-dataxapi) | 必应结果一次 $0.0045，Google 结果 $0.0009 |
+| 给一个网址，截整页长图 | [官网问答](https://dataxapi.com/zh/answers/website-screenshot-api/?ref=gh-dataxapi) | 一张 $0.00234 |
+| **应用评价** | | |
+| 导出一个应用最近 100 条评价 | [网页工具](https://dataxapi.com/zh/tools/app-review-export/?ref=gh-dataxapi) | 每天免费 3 次 |
+| 从一二星评价里找竞品的短板 | [官网教程](https://dataxapi.com/zh/guides/find-complaints-in-app-reviews/?ref=gh-dataxapi) | 示例 60 次调用 $0.18 |
+<!-- tasks:end -->
+
+第一次用：在[控制台](https://dataxapi.com/zh/console/keys/?ref=gh-dataxapi)建一把 Key，免费试用不用绑卡；正式用 $10 起充，余额不过期，用多少扣多少。
+
+## 分平台起价
+
+<!-- prices:start -->
+价格来自线上接口目录，2026-12-23 的价目，单位美元；全部接口和价格见[价格页](https://dataxapi.com/zh/pricing/?ref=gh-dataxapi)。
+
+| 平台 | 起价（一次） | 常用的一次多少钱 |
+|---|---:|---|
+| **社交媒体** | | |
+| 抖音 | $0.0015 | 抖音视频搜索 $0.02；抖音用户视频 $0.002；抖音热榜 $0.002 |
+| 小红书 | $0.02 | 小红书笔记搜索 $0.02；小红书用户笔记 $0.02 |
+| 微信公众号 | $0.02 | 微信公众号文章列表 $0.02；微信公众号文章详情 $0.02 |
+| 微信视频号 | $0.015 | 微信搜一搜视频号视频搜索 $0.02；微信视频号用户作品 $0.02 |
+| 快手 | $0.002 | 快手视频搜索 $0.02；快手热榜 $0.002 |
+| B 站 | $0.002 | B站视频搜索 $0.002；B站用户投稿 $0.002 |
+| 微博 | $0.002 | 微博实时搜索 $0.002；微博热搜榜 $0.002 |
+| 知乎 | $0.002 | 知乎内容搜索 $0.002；知乎问题回答 $0.002 |
+| TikTok | $0.001 | TikTok 用户作品 $0.002；TikTok 视频评论 $0.002 |
+| Instagram | $0.0011 | Instagram 用户帖子 $0.002；Instagram 帖子评论 $0.002 |
+| X（推特） | $0.0003 | X 帖子搜索 $0.002；X 用户帖子列表 $0.002 |
+| YouTube | $0.001 | YouTube 视频搜索 $0.001；YouTube 视频字幕 $0.002 |
+| Reddit | $0.0008 | Reddit 帖子搜索 $0.002；Reddit 帖子评论 $0.002 |
+| LinkedIn | $0.0008 | LinkedIn 帖子搜索 $0.002；LinkedIn 公司帖子 $0.002 |
+| **达人投放** | | |
+| 抖音星图 | $0.002 | 抖音星图达人搜索 $0.004；抖音星图达人传播数据 $0.004 |
+| 小红书蒲公英 | $0.035 | 小红书蒲公英博主搜索 $0.04；小红书蒲公英博主详情 $0.04 |
+| 巨量算数（抖音指数） | $0.002 | 抖音巨量算数关键词热度趋势 $0.006 |
+| **电商** | | |
+| 淘宝 | $0.015 | 淘宝商品搜索 $0.03 |
+| 京东 | $0.005 | 京东商品搜索 $0.02；京东商品详情 $0.005 |
+| 1688 | $0.002 | 1688 货源搜索 $0.002；1688 商品详情 $0.005 |
+| 闲鱼 | $0.002 | 闲鱼商品搜索 $0.02；闲鱼商品详情 $0.015 |
+| 抖音商城 | $0.025 | 抖音商品搜索 $0.025；抖音商品详情 $0.025 |
+| 亚马逊 | $0.0003 | 亚马逊商品搜索 $0.0003；亚马逊商品详情 $0.003 |
+| eBay | $0.0003 | eBay 在售商品搜索 $0.0003；eBay 已售商品记录 $0.006 |
+| TikTok Shop | $0.0015 | TikTok Shop 商品搜索 $0.002；TikTok Shop 商品详情 $0.002 |
+| Shopee | $0.0015 | Shopee 虾皮商品搜索 $0.015 |
+| Temu | $0.003 | Temu 商品搜索 $0.003；Temu 商品详情 $0.005 |
+| **AI 回答** | | |
+| ChatGPT | $0.00216 | ChatGPT 网页版回答与引用 $0.00216 |
+| 豆包 | $0.0075 | 豆包网页版回答（未登录） $0.0075；豆包网页版回答与引用 $0.02292 |
+| DeepSeek | $0.00768 | DeepSeek 联网回答（官方接口） $0.00768；DeepSeek 网页版回答与引用 $0.02292 |
+| 元宝 | $0.02292 | 元宝网页版回答与引用 $0.02292 |
+| 千问 | $0.0075 | 千问网页版回答与引用 $0.0075 |
+| Perplexity | $0.00384 | Perplexity 网页版回答与引用 $0.00384 |
+| **搜索和网页** | | |
+| Google 搜索 | $0.0009 | Google 搜索结果 $0.0009；Google 搜索并读取网页正文 $0.0075；Google AI 概览（AI Overviews） $0.00192 |
+| 必应 | $0.0045 | 必应搜索结果整页（SERP） $0.0045 |
+| 百度 | $0.005 | 百度搜索结果 $0.005 |
+| 任意网页 | $0.0015 | 网页转 Markdown $0.0015；网页整页长截图 $0.00234 |
+| **应用评价** | | |
+| App Store | $0.0009 | App Store 应用评价 $0.003；App Store 应用详情 $0.0009 |
+| Google Play | $0.0009 | Google Play 应用评价 $0.003；Google Play 应用详情 $0.0009 |
+| Google 地图 | $0.0012 | Google 地图地点搜索 $0.002；Google 地图地点评价 $0.0012 |
+<!-- prices:end -->
+
+## 安装和接入 / Install
+
 [DataXAPI](https://dataxapi.com/?ref=gh-dataxapi) is the market data layer for AI: public data from Douyin, Xiaohongshu (RedNote),
 TikTok, WeChat, X, YouTube and more, read live by your AI and your code with one key and one response shape. Paid per
 call from $0.0003; failed calls are free. New accounts can try it free: up to 333 calls, no card. Social media is the
@@ -153,6 +249,7 @@ Every endpoint, with its parameters, fields, price and a recorded example answer
 | `docs/docs/objects/` | The shared objects: post, comment, account, creator, ad, product… |
 | `docs/mcp.md`, `docs/mcp/`, `docs/mcp-tools.json` | The MCP server, per platform, and its tool list |
 | `docs/prices.json` | Every endpoint's unit and price |
+| `docs/zh/guides/`, `docs/zh/answers/` | 按任务写的中文教程和问答 / Guides by task, in Chinese, each with a script and a real run |
 | `docs/zh/` | The same documents in Chinese (中文): `docs/zh/apis.md` and `docs/zh/apis/`, one page per endpoint |
 
 ## By platform
