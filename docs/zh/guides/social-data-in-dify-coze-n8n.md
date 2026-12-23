@@ -177,6 +177,6 @@ DataXAPI 适合要在工作流里定时取公开数据、又要能算清每次�
 
 2026-12-23 读取：[Dify 的工具文档](https://docs.dify.ai/zh/cloud/use-dify/workspace/tools)、[扣子：基于 MCP 创建插件](https://docs.coze.cn/guides_create_a_plugin_based_on_mcp)、[MediaCrawler 仓库](https://github.com/NanmiCoder/MediaCrawler)。
 
-更多：[按任务找教程](README.md) · [给 AI 助手接同样的数据](data-for-ai-assistants.md) · 官网的分步说明：[Dify](https://dataxapi.com/zh/integrations/dify/?ref=gh-guide-workflow)、[扣子](https://dataxapi.com/zh/integrations/coze/?ref=gh-guide-workflow)、[n8n](https://dataxapi.com/zh/integrations/n8n/?ref=gh-guide-workflow)
+更多：[按任务找教程](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides) · [给 AI 助手接同样的数据](data-for-ai-assistants.md) · 官网的分步说明：[Dify](https://dataxapi.com/zh/integrations/dify/?ref=gh-guide-workflow)、[扣子](https://dataxapi.com/zh/integrations/coze/?ref=gh-guide-workflow)、[n8n](https://dataxapi.com/zh/integrations/n8n/?ref=gh-guide-workflow)
 
 DataXAPI 团队

@@ -211,6 +211,6 @@ DataXAPI 适合要把几个平台的榜单定时存进表格、数据库，或�
 
 2026-12-23 读取：[DailyHotApi](https://github.com/imsyy/DailyHotApi) 和 [TrendRadar](https://github.com/sansan0/TrendRadar) 的 README。
 
-更多：[按任务找教程](README.md) · [每个榜的接口和返回字段](https://dataxapi.com/zh/answers/china-trending-api/?ref=gh-guide-hot-lists)
+更多：[按任务找教程](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides) · [每个榜的接口和返回字段](https://dataxapi.com/zh/answers/china-trending-api/?ref=gh-guide-hot-lists)
 
 DataXAPI 团队

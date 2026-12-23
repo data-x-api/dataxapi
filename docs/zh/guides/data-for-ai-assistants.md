@@ -163,6 +163,6 @@ DataXAPI 适合要让助手天天取同一批公开数据、又要算清每次�
 
 Cursor 的配置写法按命令行版 2026-12-23 实跑通过的写（它的 [MCP 文档](https://cursor.com/docs/context/mcp)现在会跳到别的网址）；[dsh-dataxapi 插件](https://github.com/data-x-api/dsh-dataxapi)，2026-12-23 读取；其他助手的接法见 [agents.md](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/agents.md)。
 
-更多：[按任务找教程](README.md) · 官网的分步说明：[WorkBuddy](https://dataxapi.com/zh/integrations/workbuddy/?ref=gh-guide-ai-assistants)、[Claude Code](https://dataxapi.com/zh/integrations/claude-code/?ref=gh-guide-ai-assistants)、[Cursor](https://dataxapi.com/zh/integrations/cursor/?ref=gh-guide-ai-assistants)、[DeepSeek Harness](https://dataxapi.com/zh/integrations/deepseek-harness/?ref=gh-guide-ai-assistants)
+更多：[按任务找教程](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides) · 官网的分步说明：[WorkBuddy](https://dataxapi.com/zh/integrations/workbuddy/?ref=gh-guide-ai-assistants)、[Claude Code](https://dataxapi.com/zh/integrations/claude-code/?ref=gh-guide-ai-assistants)、[Cursor](https://dataxapi.com/zh/integrations/cursor/?ref=gh-guide-ai-assistants)、[DeepSeek Harness](https://dataxapi.com/zh/integrations/deepseek-harness/?ref=gh-guide-ai-assistants)
 
 DataXAPI 团队

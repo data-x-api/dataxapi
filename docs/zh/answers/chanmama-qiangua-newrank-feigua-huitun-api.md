@@ -185,6 +185,6 @@ python3 market.py 便携咖啡机
 
 2026-12-23 读取：[蝉妈妈开放平台](https://www.chanmama.com/open-platform/)、[蝉妈妈数据查询 Skill](https://work.chanmama.com/skills)、[新榜首页](https://www.newrank.cn/)、[千瓜](https://www.qian-gua.com/)、飞瓜[抖音版](https://dy.feigua.cn/)和[快手版](https://ks.feigua.cn/)、[灰豚帮助](https://huitun.com/help)。
 
-更多：[按任务找教程](../guides/README.md) · [官方开放平台各能拿到什么](official-open-platforms.md) · [官网上的对照页](https://dataxapi.com/zh/answers/chanmama-qiangua-newrank-api/?ref=gh-answer-vendor-api)
+更多：[按任务找教程](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides) · [官方开放平台各能拿到什么](official-open-platforms.md) · [官网上的对照页](https://dataxapi.com/zh/answers/chanmama-qiangua-newrank-api/?ref=gh-answer-vendor-api)
 
 DataXAPI 团队

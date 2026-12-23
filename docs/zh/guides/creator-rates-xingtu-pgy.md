@@ -283,6 +283,6 @@ sys.exit(1 if left else 0)
 
 2026-12-23 读取：[星图新客户入驻必读手册](https://www.xingtu.cn/help-center/demander/109046)（2026-12-11 更新）、蒲公英帮助中心《博主广场使用指南》（2026-10-20 更新）、[小红书商业开放平台文档](https://ad-market.xiaohongshu.com/docs-center)。
 
-更多：[按任务找教程](README.md) · 只查蒲公英、还要粉丝画像报告：[pugongying-api](https://github.com/data-x-api/pugongying-api) · 不写代码先看一眼：[蒲公英博主查询](https://dataxapi.com/zh/tools/pgy-creator-search/?ref=gh-guide-creator-rates)
+更多：[按任务找教程](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides) · 只查蒲公英、还要粉丝画像报告：[pugongying-api](https://github.com/data-x-api/pugongying-api) · 不写代码先看一眼：[蒲公英博主查询](https://dataxapi.com/zh/tools/pgy-creator-search/?ref=gh-guide-creator-rates)
 
 DataXAPI 团队

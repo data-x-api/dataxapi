@@ -243,6 +243,6 @@ sys.exit(1 if short or todo else 0)
 
 2026-12-23 读取：[Business Discovery 文档](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/business-discovery)（2026-08-12 更新）、[Instaloader 仓库](https://github.com/instaloader/instaloader)和[限流说明](https://instaloader.github.io/troubleshooting.html)、Apify 的 [Instagram Scraper](https://apify.com/apify/instagram-scraper) 和 [Comment Scraper](https://apify.com/apify/instagram-comment-scraper) 价格。
 
-更多：[按任务找教程](README.md) · [Instagram 数据的 5 种采集办法](https://dataxapi.com/zh/answers/how-to-collect-instagram-data/?ref=gh-guide-instagram) · [Instagram 全部接口](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/instagram.md)
+更多：[按任务找教程](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides) · [Instagram 数据的 5 种采集办法](https://dataxapi.com/zh/answers/how-to-collect-instagram-data/?ref=gh-guide-instagram) · [Instagram 全部接口](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/instagram.md)
 
 DataXAPI 团队

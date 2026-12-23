@@ -286,6 +286,6 @@ sys.exit(1 if failed else 0)
 
 2026-12-23 读取：[wewe-rss 仓库](https://github.com/cooderl/wewe-rss)、[we-mp-rss 仓库](https://github.com/rachelos/we-mp-rss)、[Wechat2RSS 部署说明](https://wechat2rss.xlab.app/deploy/)、[RSSHub 的公众号路由](https://github.com/DIYgod/RSSHub/blob/master/lib/routes/wechat/namespace.ts)、[飞书自定义机器人文档](https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot)。
 
-更多：[按任务找教程](README.md) · [wewe-rss 常见故障](https://dataxapi.com/zh/answers/wewe-rss-not-working/?ref=gh-guide-wechat-rss) · [公众号全部接口](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/wechat_mp.md)
+更多：[按任务找教程](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides) · [wewe-rss 常见故障](https://dataxapi.com/zh/answers/wewe-rss-not-working/?ref=gh-guide-wechat-rss) · [公众号全部接口](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/wechat_mp.md)
 
 DataXAPI 团队

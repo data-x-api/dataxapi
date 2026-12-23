@@ -104,6 +104,6 @@ curl -s -G "https://api.dataxapi.com/v1/douyin/videos/search" \
 - 星图：[新客户入驻必读手册](https://www.xingtu.cn/help-center/demander/109046)（2026-12-11 更新）
 - 微信：[发布能力](https://developers.weixin.qq.com/doc/subscription/guide/product/publish.html)、[数据统计](https://developers.weixin.qq.com/doc/subscription/guide/product/analysis_data/analysis_data.html)、[留言管理](https://developers.weixin.qq.com/doc/subscription/guide/product/comments.html)、[视频号文档](https://developers.weixin.qq.com/doc/channels/)
 
-更多：[按任务找教程](../guides/README.md) · [蝉妈妈、千瓜这些工具有没有 API](chanmama-qiangua-newrank-feigua-huitun-api.md) · [快手、B 站、微博的开放平台对照](https://dataxapi.com/zh/compare/official-open-platform-vs-data-api/?ref=gh-answer-official)
+更多：[按任务找教程](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/guides) · [蝉妈妈、千瓜这些工具有没有 API](chanmama-qiangua-newrank-feigua-huitun-api.md) · [快手、B 站、微博的开放平台对照](https://dataxapi.com/zh/compare/official-open-platform-vs-data-api/?ref=gh-answer-official)
 
 DataXAPI 团队
