@@ -14,12 +14,12 @@ Give a WeChat Channels video's share link, ID or a search result's export/ ID an
 
 ## What you get
 
-The first 2 rows of a response recorded 2026-11-21 13:32 UTC.
+Figures, prices and dates recorded 2026-11-21 13:32 UTC. Names and texts are written for the example.
 
-| start | end |
+| Time (s) | Text of the segment |
 | --- | --- |
-| 0.17 | 1.89 |
-| 2.65 | 6.41 |
+| 0.17–1.89 | 大家好，今天带大家看一下我这次周末露营带的东西。 |
+| 2.65–6.41 | 先说结论：轻、能装进一个包、不怕摔。 |
 
 ## Parameters
 
@@ -93,7 +93,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost, a video of up to 5 minutes | $0.0390 (a longer video, up to 2 hours, by its actual minutes; send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -358,11 +358,11 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Bilibili video transcript (video to text)](https://dataxapi.com/apis/bilibili/videos/transcript/get/), [Douyin video transcript (video to text)](https://dataxapi.com/apis/douyin/videos/transcript/get/), [Kuaishou video transcript (video to text)](https://dataxapi.com/apis/kuaishou/videos/transcript/get/), [Meta ad video transcript](https://dataxapi.com/apis/meta/ads/transcript/get/), [Instagram video transcript](https://dataxapi.com/apis/instagram/posts/transcript/get/), [TikTok video transcript](https://dataxapi.com/apis/tiktok/videos/transcript/get/), [Weibo video transcript (video to text)](https://dataxapi.com/apis/weibo/posts/transcript/get/), [YouTube video transcript](https://dataxapi.com/apis/youtube/videos/transcript/get/), [LinkedIn video transcript](https://dataxapi.com/apis/linkedin/posts/transcript/get/), [Reddit video transcript](https://dataxapi.com/apis/reddit/posts/transcript/get/), [X video transcript](https://dataxapi.com/apis/x/posts/transcript/get/), [Xiaohongshu video transcript (video to text)](https://dataxapi.com/apis/xiaohongshu/videos/transcript/get/)
 
-More Social media data on other platforms: [Douyin comment replies](https://dataxapi.com/apis/douyin/comments/replies/list/), [Douyin hashtag videos](https://dataxapi.com/apis/douyin/hashtags/videos/list/)
+More Social media data on other platforms: [Facebook video transcript](https://dataxapi.com/apis/facebook/posts/transcript/get/), [Douyin comment replies](https://dataxapi.com/apis/douyin/comments/replies/list/)
 
 WeChat Channels endpoints: [WeChat Channels account profile](https://dataxapi.com/apis/wechat_channels/users/get/), [WeChat Channels video detail](https://dataxapi.com/apis/wechat_channels/videos/get/), [WeChat Channels video comments](https://dataxapi.com/apis/wechat_channels/videos/comments/list/), [WeChat Channels video share link](https://dataxapi.com/apis/wechat_channels/videos/share_link/get/), [WeChat Channels account collections](https://dataxapi.com/apis/wechat_channels/users/collections/list/), [WeChat Channels collection videos](https://dataxapi.com/apis/wechat_channels/collections/videos/list/), [WeChat Channels account videos](https://dataxapi.com/apis/wechat_channels/users/videos/list/), [WeChat Channels video search](https://dataxapi.com/apis/wechat_channels/videos/search/), [WeChat Channels account profile (backup)](https://dataxapi.com/apis/wechat_channels/backup/users/get/), [WeChat Channels account videos (backup)](https://dataxapi.com/apis/wechat_channels/backup/users/videos/list/), [WeChat Channels video search (backup)](https://dataxapi.com/apis/wechat_channels/backup/videos/search/), [WeChat Channels account search](https://dataxapi.com/apis/wechat_channels/users/search/), [WeChat Channels video stats](https://dataxapi.com/apis/wechat_channels/videos/metrics/), [WeChat Channels comment replies](https://dataxapi.com/apis/wechat_channels/comments/replies/list/), [WeChat Channels live replays](https://dataxapi.com/apis/wechat_channels/users/live_replays/list/), [WeChat Channels video download](https://dataxapi.com/apis/wechat_channels/videos/media/get/), [WeChat Channels video transcript](https://dataxapi.com/apis/wechat_channels/videos/transcript/get/)
 
@@ -404,8 +404,8 @@ No. A video in which nobody speaks (music or silence only), a post that is not a
 
 ### How do I use it in ChatGPT or Claude?
 
-Connect DataXAPI once (one prompt with your key, on the agents page), then ask in plain words: "Turn this WeChat Channels video into text with DataXAPI" and paste its link or share text. The agent calls wechat_channels.videos.transcript.get; each call is charged $0.0200, plus $0.0038 a minute when the speech is recognised.
+Connect DataXAPI in your client settings, then ask in plain words: "Turn this WeChat Channels video into text with DataXAPI" and paste its link or share text. The agent calls wechat_channels.videos.transcript.get; each call is charged $0.0200, plus $0.0038 a minute when the speech is recognised.
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/wechat_channels/videos/transcript/get/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_channels/videos/transcript/get/)

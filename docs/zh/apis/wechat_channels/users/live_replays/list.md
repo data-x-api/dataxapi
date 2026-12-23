@@ -9,21 +9,19 @@
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页最多 50 条, 一次给全，不翻页
 - 返回标准的内容结构，各平台相同
+- 没有用户编号？[微信视频号账号搜索](https://dataxapi.com/zh/apis/wechat_channels/users/search/) → `id` · 两步各调一次共 $0.0800
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=wechat_channels.users.live_replays.list&params=%7B%22id%22%3A%22v2_060000231003b20faec8c5e5811dc3ddce02ec30b0772029a703e1b9f446ba147658bbcfab81%40finder%22%7D)
 - 英文名：[WeChat Channels live replays API](https://dataxapi.com/apis/wechat_channels/users/live_replays/list/)
 
 ## 能拿到什么
 
-2026-10-29 09:51 UTC 录下的真实返回，这里是前 6 行。
+2026-10-29 09:51 UTC 录制的样例，不随输入变化。名称已脱敏，— 表示样例中没有该值。
 
-| 字段 | 值 |
-| --- | --- |
-| type | video |
-| published_at | 2026-09-23 08:49 UTC |
-| metrics.likes | 3 |
-| metrics.comments | 0 |
-| metrics.shares | 3 |
-| metrics.favorites | 3 |
+| 标题或正文 | 作者 | 赞 | 评论 | 分享 | 发布时间 (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| 智启万物：AI原生硬件… | 虎… | 3 | 0 | 3 | 2026-09-23 08:49 |
+| 开幕式｜云栖主… | 虎… | 2 | 0 | 6 | 2026-09-22 04:13 |
+| 新物种爆炸20… | 虎… | 0 | 0 | 9 | 2026-08-08 08:57 |
 
 ## 参数
 
@@ -97,7 +95,7 @@
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 按名字调用 | 另加一次查找：`wechat_channels.users.search` 现价 $0.0600；连同查找单次最高 $0.0800，`X-Max-Price` 要够这个数 |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -396,7 +394,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商。
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 其他平台的社交媒体数据：[抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/)、[B站用户投稿](https://dataxapi.com/zh/apis/bilibili/users/videos/list/)、[B站视频详情](https://dataxapi.com/zh/apis/bilibili/videos/get/)、[B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search/)、[B站综合热门](https://dataxapi.com/zh/apis/bilibili/videos/trending/)、[抖音巨量算数达人热门视频](https://dataxapi.com/zh/apis/douyin/index/creators/videos/list/)、[抖音巨量算数关键词热门视频](https://dataxapi.com/zh/apis/douyin/index/videos/search/)、[抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list/)、[抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get/)、[抖音视频播放量](https://dataxapi.com/zh/apis/douyin/videos/metrics/)、[抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related/)、[抖音视频搜索](https://dataxapi.com/zh/apis/douyin/videos/search/)、[抖音视频榜](https://dataxapi.com/zh/apis/douyin/videos/trending/)、[快手用户作品](https://dataxapi.com/zh/apis/kuaishou/users/videos/list/)
 
@@ -426,4 +424,4 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/users/live_replays/list/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/users/live_replays/list/)

@@ -1,10 +1,19 @@
 # 小红书 API
 
-33 个接口读小红书：视频、笔记、图片、话题、用户、评论、热榜、关键词、蒲公英、小红书商城。一次 $0.0200 起。不用登录小红书，不用 Cookie；失败不收费。
+37 个接口读小红书：视频、笔记、图片、话题、用户、评论、热榜、关键词、蒲公英、小红书商城。一次 $0.0200 起。不用登录小红书，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [小红书笔记搜索](https://dataxapi.com/zh/apis/xiaohongshu/notes/search.md) | 关键词 · `GET /v1/xiaohongshu/notes/search` | 内容列表 | $0.0200/次 |
+| [小红书笔记评论](https://dataxapi.com/zh/apis/xiaohongshu/notes/comments/list.md) | 笔记编号 或 链接 · `GET /v1/xiaohongshu/notes/comments/list` | 评论列表 | $0.0200/次 |
+| [小红书笔记详情](https://dataxapi.com/zh/apis/xiaohongshu/notes/get.md) | 笔记编号 或 链接 · `GET /v1/xiaohongshu/notes/get` | 内容 | $0.0200/次 |
+| [小红书用户笔记](https://dataxapi.com/zh/apis/xiaohongshu/users/notes/list.md) | 用户编号 或 链接 · `GET /v1/xiaohongshu/users/notes/list` | 内容列表 | $0.0200/次 |
 
 也叫：Xiaohongshu (RedNote)、小红薯
 
-## 小红书的 33 个接口，各取什么
+## 小红书的 37 个接口，各取什么
 
 - [小红书图片搜索](https://dataxapi.com/zh/apis/xiaohongshu/images/search.md)：按搜索词取一页小红书图片，每条是一张图片和它所在的笔记：图片地址、笔记的标题、正文、作者、点赞、评论、收藏、分享数。分享数在这里给不了（总是 0，不交付），要看分享数请用笔记详情 xiaohongshu.notes.get。
 - [小红书笔记详情](https://dataxapi.com/zh/apis/xiaohongshu/notes/get.md)：按笔记编号或链接取一篇小红书笔记：标题、正文、作者、互动数、图片，以及是不是报备过的品牌合作笔记。
@@ -39,95 +48,113 @@
 - [小红书蒲公英笔记数据](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/get.md)：按笔记编号取蒲公英给品牌看的这篇小红书笔记的数据：曝光、阅读、点赞、收藏、评论、分享、带来的涨粉，报备的合作品牌，品牌组件（评论区、正文、底部）的点击率档位，以及标题、正文、图片、发布时间和博主编号。合作笔记结案、核对博主交付用。蒲公英只给自己博主的笔记数据，取不到数据的笔记（如品牌自己发的）返回 404。
 - [小红书无水印原图和实况图下载地址](https://dataxapi.com/zh/apis/xiaohongshu/notes/media/get.md)：给一篇小红书图文笔记的编号、链接或分享文字，返回每张图片的无水印原图地址（平台保存的最大尺寸，带宽高和格式），实况图另给那段视频的地址；地址不用带请求头，过期了再调一次即可。只用于图文笔记，视频笔记用 xiaohongshu.videos.media.get。
 - [小红书无水印视频下载地址（各档清晰度和字幕）](https://dataxapi.com/zh/apis/xiaohongshu/videos/media/get.md)：给一篇小红书视频笔记的编号、链接或分享文字，返回无水印视频的全部文件地址：每种编码（H.264、H.265 等）的每档清晰度，带宽高、码率和大小，另有备用地址，以及封面和平台生成的字幕文件（SRT，按语言给）；地址不用带请求头，取不到了再调一次即可。只用于视频笔记，图文笔记用 xiaohongshu.notes.media.get。
+- [小红书蒲公英内容广场搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/posts/search.md)：按关键词搜蒲公英内容广场的笔记：标题、类型、发布日期、阅读量和收藏量，看什么内容正在跑量。
+- [小红书点点网页版回答](https://dataxapi.com/zh/apis/xiaohongshu/diandian/get.md)：把问题发给网页版小红书点点，取回回答全文和它引用的小红书笔记。官方分享链接拿到才给。
+- [小红书点点 App 回答](https://dataxapi.com/zh/apis/xiaohongshu/app/diandian/get.md)：把问题发给小红书点点的手机 App 端，取回回答全文和它引用的小红书笔记。可选整屏截图或仅提到品牌时截图。用登录账号采集，回答可能受账号习惯影响。
+- [小红书点点网页版回答与截图](https://dataxapi.com/zh/apis/xiaohongshu/web/diandian/get.md)：取网页版小红书点点的回答和来源，查看引用笔记的标题和摘要。可选整屏截图或仅提到品牌时截图。
 
 ## 接口
 
 ### 视频 (3)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [小红书视频笔记详情（视频地址和字幕）](https://dataxapi.com/zh/apis/xiaohongshu/videos/get.md) | `GET /v1/xiaohongshu/videos/get` | 内容 | $0.0200 / 次 |
-| [小红书无水印视频下载地址（各档清晰度和字幕）](https://dataxapi.com/zh/apis/xiaohongshu/videos/media/get.md) | `GET /v1/xiaohongshu/videos/media/get` | 视频和图片文件 | $0.0200 / 次 |
-| [小红书视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/xiaohongshu/videos/transcript/get.md) | `GET /v1/xiaohongshu/videos/transcript/get` | 逐字稿 | $0.0200 / 次 + 识别 $0.0038 / 分钟 |
+| [小红书视频笔记详情（视频地址和字幕）](https://dataxapi.com/zh/apis/xiaohongshu/videos/get.md) | 视频编号 或 链接 · `GET /v1/xiaohongshu/videos/get` | 内容 | $0.0200/次 |
+| [小红书无水印视频下载地址（各档清晰度和字幕）](https://dataxapi.com/zh/apis/xiaohongshu/videos/media/get.md) | 视频编号 或 链接 · `GET /v1/xiaohongshu/videos/media/get` | 视频和图片文件 | $0.0200/次 |
+| [小红书视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/xiaohongshu/videos/transcript/get.md) | 视频编号 或 链接 · `GET /v1/xiaohongshu/videos/transcript/get` | 逐字稿 | $0.0200 / 次 + 识别 $0.0038 / 分钟 |
 
 ### 笔记 (4)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [小红书笔记搜索](https://dataxapi.com/zh/apis/xiaohongshu/notes/search.md) | `GET /v1/xiaohongshu/notes/search` | 内容列表 | $0.0200 / 次 |
-| [小红书笔记详情](https://dataxapi.com/zh/apis/xiaohongshu/notes/get.md) | `GET /v1/xiaohongshu/notes/get` | 内容 | $0.0200 / 次 |
-| [小红书无水印原图和实况图下载地址](https://dataxapi.com/zh/apis/xiaohongshu/notes/media/get.md) | `GET /v1/xiaohongshu/notes/media/get` | 视频和图片文件 | $0.0200 / 次 |
-| [小红书笔记评论](https://dataxapi.com/zh/apis/xiaohongshu/notes/comments/list.md) | `GET /v1/xiaohongshu/notes/comments/list` | 评论列表 | $0.0200 / 次 |
+| [小红书笔记搜索](https://dataxapi.com/zh/apis/xiaohongshu/notes/search.md) | 关键词 · `GET /v1/xiaohongshu/notes/search` | 内容列表 | $0.0200/次 |
+| [小红书笔记详情](https://dataxapi.com/zh/apis/xiaohongshu/notes/get.md) | 笔记编号 或 链接 · `GET /v1/xiaohongshu/notes/get` | 内容 | $0.0200/次 |
+| [小红书无水印原图和实况图下载地址](https://dataxapi.com/zh/apis/xiaohongshu/notes/media/get.md) | 笔记编号 或 链接 · `GET /v1/xiaohongshu/notes/media/get` | 视频和图片文件 | $0.0200/次 |
+| [小红书笔记评论](https://dataxapi.com/zh/apis/xiaohongshu/notes/comments/list.md) | 笔记编号 或 链接 · `GET /v1/xiaohongshu/notes/comments/list` | 评论列表 | $0.0200/次 |
 
 ### 图片 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [小红书图片搜索](https://dataxapi.com/zh/apis/xiaohongshu/images/search.md) | `GET /v1/xiaohongshu/images/search` | 内容列表 | $0.0200 / 次 |
+| [小红书图片搜索](https://dataxapi.com/zh/apis/xiaohongshu/images/search.md) | 关键词 · `GET /v1/xiaohongshu/images/search` | 内容列表 | $0.0200/次 |
 
 ### 话题 (2)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [小红书话题详情](https://dataxapi.com/zh/apis/xiaohongshu/topics/get.md) | `GET /v1/xiaohongshu/topics/get` | 话题 | $0.0200 / 次 |
-| [小红书话题笔记](https://dataxapi.com/zh/apis/xiaohongshu/topics/notes/list.md) | `GET /v1/xiaohongshu/topics/notes/list` | 内容列表 | $0.0200 / 次 |
+| [小红书话题详情](https://dataxapi.com/zh/apis/xiaohongshu/topics/get.md) | 编号 · `GET /v1/xiaohongshu/topics/get` | 话题 | $0.0200/次 |
+| [小红书话题笔记](https://dataxapi.com/zh/apis/xiaohongshu/topics/notes/list.md) | 编号 · `GET /v1/xiaohongshu/topics/notes/list` | 内容列表 | $0.0200/次 |
 
 ### 用户 (3)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [小红书用户搜索](https://dataxapi.com/zh/apis/xiaohongshu/users/search.md) | `GET /v1/xiaohongshu/users/search` | 账号列表 | $0.0200 / 次 |
-| [小红书用户资料](https://dataxapi.com/zh/apis/xiaohongshu/users/get.md) | `GET /v1/xiaohongshu/users/get` | 账号 | $0.0200 / 次 |
-| [小红书用户笔记](https://dataxapi.com/zh/apis/xiaohongshu/users/notes/list.md) | `GET /v1/xiaohongshu/users/notes/list` | 内容列表 | $0.0200 / 次 |
+| [小红书用户搜索](https://dataxapi.com/zh/apis/xiaohongshu/users/search.md) | 关键词 · `GET /v1/xiaohongshu/users/search` | 账号列表 | $0.0200/次 |
+| [小红书用户资料](https://dataxapi.com/zh/apis/xiaohongshu/users/get.md) | 用户编号 或 链接 · `GET /v1/xiaohongshu/users/get` | 账号 | $0.0200/次 |
+| [小红书用户笔记](https://dataxapi.com/zh/apis/xiaohongshu/users/notes/list.md) | 用户编号 或 链接 · `GET /v1/xiaohongshu/users/notes/list` | 内容列表 | $0.0200/次 |
 
 ### 评论 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [小红书评论回复](https://dataxapi.com/zh/apis/xiaohongshu/comments/replies/list.md) | `GET /v1/xiaohongshu/comments/replies/list` | 评论列表 | $0.0200 / 次 |
+| [小红书评论回复](https://dataxapi.com/zh/apis/xiaohongshu/comments/replies/list.md) | 评论编号 + 所属内容的编号 · `GET /v1/xiaohongshu/comments/replies/list` | 评论列表 | $0.0200/次 |
 
 ### 热榜 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [小红书热点](https://dataxapi.com/zh/apis/xiaohongshu/trends/list.md) | `GET /v1/xiaohongshu/trends/list` | 热点列表 | $0.0200 / 次 |
+| [小红书热点](https://dataxapi.com/zh/apis/xiaohongshu/trends/list.md) | 无需参数 · `GET /v1/xiaohongshu/trends/list` | 热点列表 | $0.0200/次 |
 
 ### 关键词 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [小红书搜索框联想词](https://dataxapi.com/zh/apis/xiaohongshu/keywords/related.md) | `GET /v1/xiaohongshu/keywords/related` | 关联词列表 | $0.0200 / 次 |
+| [小红书搜索框联想词](https://dataxapi.com/zh/apis/xiaohongshu/keywords/related.md) | 要查的关键词 · `GET /v1/xiaohongshu/keywords/related` | 关联词列表 | $0.0200/次 |
 
-### [蒲公英](https://dataxapi.com/zh/apis/xiaohongshu/pgy.md) (14)
+### 点点 (2)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [小红书点点网页版回答](https://dataxapi.com/zh/apis/xiaohongshu/diandian/get.md) | 问题 · `POST /v1/xiaohongshu/diandian/get` | AI 回答与来源 | $0.12684/次 |
+| [小红书点点 App 回答](https://dataxapi.com/zh/apis/xiaohongshu/app/diandian/get.md) | 问题 · `POST /v1/xiaohongshu/app/diandian/get` | AI 回答与来源 | $0.25356/次 |
+
+### 网页版 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [小红书点点网页版回答与截图](https://dataxapi.com/zh/apis/xiaohongshu/web/diandian/get.md) | 问题 · `POST /v1/xiaohongshu/web/diandian/get` | AI 回答与来源 | $0.25356/次 |
+
+### [蒲公英](https://dataxapi.com/zh/apis/xiaohongshu/pgy.md) (15)
 
 小红书官方的博主合作平台：博主搜索、报价、粉丝画像和数据表现，以及关键词搜索指数。
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [小红书蒲公英博主搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/search.md) | `GET /v1/xiaohongshu/pgy/creators/search` | 达人列表 | $0.0400 / 次 |
-| [小红书蒲公英博主粉丝画像](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/audience/get.md) | `GET /v1/xiaohongshu/pgy/creators/audience/get` | 粉丝画像 | $0.0400 / 次 |
-| [小红书蒲公英博主详情](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/get.md) | `GET /v1/xiaohongshu/pgy/creators/get` | 达人 | $0.0400 / 次 |
-| [小红书蒲公英笔记数据](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/get.md) | `GET /v1/xiaohongshu/pgy/notes/get` | 蒲公英笔记详情 | $0.0400 / 次 |
-| [小红书蒲公英博主核心数据趋势](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/costs/history.md) | `GET /v1/xiaohongshu/pgy/creators/costs/history` | 蒲公英博主核心数据趋势 | $0.0400 / 次 |
-| [小红书蒲公英博主合作成本和数据概览](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/costs/metrics.md) | `GET /v1/xiaohongshu/pgy/creators/costs/metrics` | 蒲公英博主合作成本和数据概览 | $0.0400 / 次 |
-| [小红书蒲公英博主粉丝趋势](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/followers/history.md) | `GET /v1/xiaohongshu/pgy/creators/followers/history` | 粉丝数变化 | $0.0400 / 次 |
-| [小红书蒲公英博主粉丝概览](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/followers/metrics.md) | `GET /v1/xiaohongshu/pgy/creators/followers/metrics` | 蒲公英博主粉丝概览 | $0.0400 / 次 |
-| [小红书蒲公英博主数据表现](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/metrics.md) | `GET /v1/xiaohongshu/pgy/creators/metrics` | 蒲公英博主数据表现 | $0.0400 / 次 |
-| [小红书蒲公英博主笔记](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/notes/list.md) | `GET /v1/xiaohongshu/pgy/creators/notes/list` | 蒲公英博主笔记列表 | $0.0400 / 次 |
-| [小红书蒲公英相似博主](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/related.md) | `GET /v1/xiaohongshu/pgy/creators/related` | 达人列表 | $0.0400 / 次 |
-| [小红书蒲公英关键词逐日搜索指数](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/history.md) | `GET /v1/xiaohongshu/pgy/keywords/history` | 关键词指数历史 | $0.0400 / 次 |
-| [小红书蒲公英关联词](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/related.md) | `GET /v1/xiaohongshu/pgy/keywords/related` | 关联词列表 | $0.0400 / 次 |
-| [小红书蒲公英内容广场热门笔记](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/trending.md) | `GET /v1/xiaohongshu/pgy/notes/trending` | 内容列表 | $0.0400 / 次 |
+| [小红书蒲公英博主搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/search.md) | 无需参数 · `GET /v1/xiaohongshu/pgy/creators/search` | 达人列表 | $0.0400/次 |
+| [小红书蒲公英内容广场搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/posts/search.md) | 关键词 · `GET /v1/xiaohongshu/pgy/posts/search` | 蒲公英博主笔记列表 | $0.0350/次 |
+| [小红书蒲公英博主粉丝画像](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/audience/get.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/audience/get` | 粉丝画像 | $0.0400/次 |
+| [小红书蒲公英博主详情](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/get.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/get` | 达人 | $0.0400/次 |
+| [小红书蒲公英笔记数据](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/get.md) | 编号 · `GET /v1/xiaohongshu/pgy/notes/get` | 蒲公英笔记详情 | $0.0400/次 |
+| [小红书蒲公英博主核心数据趋势](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/costs/history.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/costs/history` | 蒲公英博主核心数据趋势 | $0.0400/次 |
+| [小红书蒲公英博主合作成本和数据概览](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/costs/metrics.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/costs/metrics` | 蒲公英博主合作成本和数据概览 | $0.0400/次 |
+| [小红书蒲公英博主粉丝趋势](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/followers/history.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/followers/history` | 粉丝数变化 | $0.0400/次 |
+| [小红书蒲公英博主粉丝概览](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/followers/metrics.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/followers/metrics` | 蒲公英博主粉丝概览 | $0.0400/次 |
+| [小红书蒲公英博主数据表现](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/metrics.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/metrics` | 蒲公英博主数据表现 | $0.0400/次 |
+| [小红书蒲公英博主笔记](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/notes/list.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/notes/list` | 蒲公英博主笔记列表 | $0.0400/次 |
+| [小红书蒲公英相似博主](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/related.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/related` | 达人列表 | $0.0400/次 |
+| [小红书蒲公英关键词逐日搜索指数](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/history.md) | 要查的关键词 · `GET /v1/xiaohongshu/pgy/keywords/history` | 关键词指数历史 | $0.0400/次 |
+| [小红书蒲公英关联词](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/related.md) | 要查的关键词 · `GET /v1/xiaohongshu/pgy/keywords/related` | 关联词列表 | $0.0400/次 |
+| [小红书蒲公英内容广场热门笔记](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/trending.md) | 无需参数 · `GET /v1/xiaohongshu/pgy/notes/trending` | 内容列表 | $0.0400/次 |
 
 ### [小红书商城](https://dataxapi.com/zh/apis/xiaohongshu/shop.md) (3)
 
 小红书商城的公开商品数据：商品搜索、商品详情和买家评价。
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [小红书商品搜索](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/search.md) | `GET /v1/xiaohongshu/shop/products/search` | 商品列表 | $0.0200 / 次 |
-| [小红书商品详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/get.md) | `GET /v1/xiaohongshu/shop/products/get` | 商品 | $0.0200 / 次 |
-| [小红书商品评价](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/reviews/list.md) | `GET /v1/xiaohongshu/shop/products/reviews/list` | 评价列表 | $0.0200 / 次 |
+| [小红书商品搜索](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/search.md) | 关键词 · `GET /v1/xiaohongshu/shop/products/search` | 商品列表 | $0.0200/次 |
+| [小红书商品详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/get.md) | 商品编号 · `GET /v1/xiaohongshu/shop/products/get` | 商品 | $0.0200/次 |
+| [小红书商品评价](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/reviews/list.md) | 商品编号 · `GET /v1/xiaohongshu/shop/products/reviews/list` | 评价列表 | $0.0200/次 |
 
 ## 调用前要知道的
 
@@ -165,7 +192,7 @@
 
 ### 小红书 API 怎么收费？
 
-按次收费，没有订阅。一次 $0.0200 到 $0.0400，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0200 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 需要小红书账号或 Cookie 吗？
 
@@ -268,4 +295,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-15 06:18 UTC。目录修订号 645070b367e79e9e。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/)

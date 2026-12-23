@@ -9,6 +9,7 @@
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：1 个对象, 一个内容对象
 - 返回标准的内容结构，各平台相同
+- 没有视频编号？[YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search/) → `id` · 两步各调一次共 $0.0020
 - `id` 就在链接里：`youtube.com/watch?v=<id>`。也可以把整条链接传给 `url`。
 - [不写代码：用「YouTube 视频数据查询（贴链接）」直接查 →](https://dataxapi.com/zh/tools/link-youtube/)
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=youtube.videos.get&params=%7B%22id%22%3A%22dQw4w9WgXcQ%22%7D)
@@ -16,15 +17,16 @@
 
 ## 能拿到什么
 
-2026-10-12 18:49 UTC 录下的真实返回，这里是前 5 行。
+2026-10-12 18:49 UTC 录制的样例，不随输入变化。名称已脱敏，— 表示样例中没有该值。
 
-| 字段 | 值 |
+| 字段 | 结果 |
 | --- | --- |
-| type | video |
-| published_at | 2021-02-22 19:16 UTC |
-| metrics.likes | 388,123 |
-| metrics.comments | 26,000 |
-| metrics.views | 17,954,533 |
+| 标题或正文 | … Rover’s Descent and… |
+| 作者 | N… |
+| 赞 | 388,123 |
+| 评论 | 26,000 |
+| 播放 | 17,954,533 |
+| 发布时间 (UTC) | 2021-02-22 19:16 |
 
 ## 参数
 
@@ -98,7 +100,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0010 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -356,13 +358,11 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商。
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 同一件事的其他平台：[B站视频详情](https://dataxapi.com/zh/apis/bilibili/videos/get/)、[抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get/)、[快手作品详情](https://dataxapi.com/zh/apis/kuaishou/videos/get/)、[Telegram 单条消息](https://dataxapi.com/zh/apis/telegram/messages/get/)、[X 帖子详情](https://dataxapi.com/zh/apis/x/posts/get/)、[Facebook 帖子详情](https://dataxapi.com/zh/apis/facebook/posts/get/)、[LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get/)、[Threads 帖子详情](https://dataxapi.com/zh/apis/threads/posts/get/)、[Instagram 帖子详情](https://dataxapi.com/zh/apis/instagram/posts/get/)、[TikTok 视频详情](https://dataxapi.com/zh/apis/tiktok/videos/get/)、[微博详情](https://dataxapi.com/zh/apis/weibo/posts/get/)、[小红书笔记详情](https://dataxapi.com/zh/apis/xiaohongshu/notes/get/)、[微信视频号作品详情](https://dataxapi.com/zh/apis/wechat_channels/videos/get/)、[微信公众号文章详情](https://dataxapi.com/zh/apis/wechat_mp/articles/get/)、[Reddit 帖子详情](https://dataxapi.com/zh/apis/reddit/posts/get/)、[知乎回答详情](https://dataxapi.com/zh/apis/zhihu/answers/get/)、[知乎文章详情](https://dataxapi.com/zh/apis/zhihu/articles/get/)、[知乎想法详情](https://dataxapi.com/zh/apis/zhihu/pins/get/)、[知乎问题详情](https://dataxapi.com/zh/apis/zhihu/questions/get/)、[Pinterest 图钉详情](https://dataxapi.com/zh/apis/pinterest/pins/get/)
 
-其他平台的社交媒体数据：[抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/)
-
-YouTube的接口：[YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get/)、[YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search/)、[YouTube 频道视频](https://dataxapi.com/zh/apis/youtube/channels/videos/list/)、[YouTube 评论回复](https://dataxapi.com/zh/apis/youtube/comments/replies/list/)、[YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list/)、[YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get/)、[YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search/)、[YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get/)、[YouTube 频道帖子](https://dataxapi.com/zh/apis/youtube/channels/posts/list/)、[YouTube 帖子详情](https://dataxapi.com/zh/apis/youtube/posts/get/)
+YouTube的接口：[YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get/)、[YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search/)、[YouTube 频道视频](https://dataxapi.com/zh/apis/youtube/channels/videos/list/)、[YouTube 评论回复](https://dataxapi.com/zh/apis/youtube/comments/replies/list/)、[YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list/)、[YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get/)、[YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search/)、[YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get/)、[YouTube 频道帖子](https://dataxapi.com/zh/apis/youtube/channels/posts/list/)、[YouTube 帖子详情](https://dataxapi.com/zh/apis/youtube/posts/get/)、[YouTube Shorts 搜索](https://dataxapi.com/zh/apis/youtube/shorts/search/)、[YouTube 视频音频文件地址](https://dataxapi.com/zh/apis/youtube/videos/media/get/)
 
 用到这个接口的 Skills：[爆款拆解](https://dataxapi.com/zh/skills/viral/)
 
@@ -386,4 +386,4 @@ $0.0010 一次。单次最高扣费 $0.0010。
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/youtube/videos/get/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/youtube/videos/get/)

@@ -1,6 +1,6 @@
 # Douyin Xingtu API (星图)
 
-13 endpoints read Douyin Xingtu (星图): creator search, rate cards, audience profiles, reach and conversion. From $0.0020 to $0.0400 a call. No Douyin login and no cookie; a failed call is free.
+13 endpoints read Douyin Xingtu (星图): creator search, rate cards, audience profiles, reach and conversion. From $0.0020 a call. No Douyin login and no cookie; a failed call is free.
 
 Also known as: 巨量星图, 抖音星图
 
@@ -30,7 +30,7 @@ Updates: Live, read from Xingtu at the moment of the call
 | [Douyin Xingtu creator audience](https://dataxapi.com/apis/douyin/xingtu/creators/audience/get.md) | `GET /v1/douyin/xingtu/creators/audience/get` | Audience | $0.0040 / call |
 | [Douyin Xingtu creator content mix](https://dataxapi.com/apis/douyin/xingtu/creators/content_mix/get.md) | `GET /v1/douyin/xingtu/creators/content_mix/get` | Xingtu creator content mix | $0.0040 / call |
 | [Douyin Xingtu creator conversion](https://dataxapi.com/apis/douyin/xingtu/creators/conversion/get.md) | `GET /v1/douyin/xingtu/creators/conversion/get` | Xingtu creator conversion | $0.0040 / call |
-| [Douyin Xingtu creator profile](https://dataxapi.com/apis/douyin/xingtu/creators/get.md) | `GET /v1/douyin/xingtu/creators/get` | Creator | $0.0040 / call |
+| [Douyin Xingtu creator profile](https://dataxapi.com/apis/douyin/xingtu/creators/get.md) | `GET/POST /v1/douyin/xingtu/creators/get` | Creator | $0.0040 / call |
 | [Douyin Xingtu creator content keywords](https://dataxapi.com/apis/douyin/xingtu/creators/keywords/get.md) | `GET /v1/douyin/xingtu/creators/keywords/get` | Xingtu creator content keywords | $0.0020 / call |
 | [Douyin Xingtu creator rate card](https://dataxapi.com/apis/douyin/xingtu/creators/rates/get.md) | `GET /v1/douyin/xingtu/creators/rates/get` | Creator rates | $0.0400 / call |
 | [Douyin Xingtu creator index scores](https://dataxapi.com/apis/douyin/xingtu/creators/scores/get.md) | `GET /v1/douyin/xingtu/creators/scores/get` | Xingtu creator scores | $0.0080 / call |
@@ -76,7 +76,7 @@ Updates: Live, read from Xingtu at the moment of the call
 
 ### How much does it cost?
 
-Per call, no subscription. From $0.0020 to $0.0400 a call; each endpoint's page shows its own price. You are charged when data comes back; a failed call costs nothing.
+Per call, no subscription. From $0.0020 a call; each endpoint's page shows its own price. You are charged when data comes back; a failed call costs nothing.
 
 ### What currency are the rates in?
 
@@ -129,4 +129,4 @@ No. You hold one DataXAPI key: no Douyin login, no cookie, no advertiser account
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-01 06:41 UTC. Catalog revision 89184f60447002f5. [HTML version](https://dataxapi.com/apis/douyin/xingtu/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/douyin/xingtu/)

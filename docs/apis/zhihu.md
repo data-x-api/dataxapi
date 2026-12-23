@@ -1,10 +1,19 @@
 # Zhihu API
 
-16 endpoints read Zhihu: posts, articles, pins (想法), questions, answers, users, columns, comments. From $0.0020 a call. No Zhihu login and no cookie; a failed call is free.
+19 endpoints read Zhihu: posts, articles, pins (想法), questions, answers, users, columns, comments. From $0.0020 a call. No Zhihu login and no cookie; a failed call is free.
 
-> 16 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 19 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| Zhihu content search | Keyword · `GET /v1/zhihu/posts/search` | Post list | $0.0020/call |
+| Zhihu user search | Keyword · `GET /v1/zhihu/users/search` | Account list | $0.0020/call |
+| Zhihu topic search | Keyword · `GET /v1/zhihu/topics/search` | Topic list | $0.0020/call |
+| Zhihu Zhida answers and quotes | Question · `POST /v1/zhihu/zhida/get` | AI answer and sources | $0.00918/call |
 
 ## zhihu.answers.comments.list
 
@@ -32,6 +41,15 @@ Get one Zhihu column article by ID or link: title, text, author, upvotes, commen
 - Request: `GET /v1/zhihu/articles/get`
 - Parameters: `id`, `url`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/zhihu/articles/get.md
+
+## zhihu.keywords.related
+
+Get the suggestions Zhihu's search box lists as a keyword is typed into it (autocomplete), in the order it lists them, about 10 at a time. The words and their places only, with no index. About 10 items a call, 20 at most; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: Zhihu search suggestions API
+- Request: `GET /v1/zhihu/keywords/related`
+- Parameters: `keyword` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/zhihu/keywords/related.md
 
 ## zhihu.columns.articles.list
 
@@ -149,3 +167,21 @@ Get a page of Zhihu users matching a search: name, follower count, answer and ar
 - Request: `GET /v1/zhihu/users/search`
 - Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/zhihu/users/search.md
+
+## zhihu.topics.search
+
+Search Zhihu topics by terms, the 20 or so that match best: the topic's ID, name, introduction, views, questions and followers. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: Zhihu topic search API
+- Request: `GET /v1/zhihu/topics/search`
+- Parameters: `query` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/zhihu/topics/search.md
+
+## zhihu.zhida.get
+
+Read a Zhihu Zhida answer with its sources, quoted passages and suggested follow-ups. One object a call; $0.00918 per call. Errors and timeouts are not charged.
+
+- Name: Zhihu Zhida answers and quotes API
+- Request: `POST /v1/zhihu/zhida/get`
+- Parameters: `prompt` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/zhihu/zhida/get.md

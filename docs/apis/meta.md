@@ -1,10 +1,19 @@
 # Meta Ad Library API
 
-5 endpoints read Meta Ad Library: ad library, advertisers. From $0.0020 a call. No Meta Ad Library login and no cookie; a failed call is free.
+7 endpoints read Meta Ad Library: ad library, advertisers. From $0.0020 a call. No Meta Ad Library login and no cookie; a failed call is free.
 
-> 5 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 7 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| Meta Ad Library search | Keyword · `GET /v1/meta/ads/search` | Ad list | $0.0020/call |
+| Meta advertiser search | Keyword · `GET /v1/meta/advertisers/search` | Advertiser list | $0.0020/call |
+| Meta ad video transcript | Ad ID or URL · `GET /v1/meta/ads/transcript/get` | Transcript | $0.0020/call |
+| Meta Ad Library history search | Keyword · `GET /v1/meta/ads/history/search` | Ad list | $0.0020/call |
 
 ## meta.ads.get
 
@@ -24,6 +33,15 @@ Search the ads running now in the Meta Ad Library (Facebook, Instagram and Meta'
 - Parameters: `query` (required), `region`, `sort`, `type`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/meta/ads/search.md
 
+## meta.ads.history.search
+
+Search running and stopped ads in the Meta Ad Library by keyword. Filter by campaign status, dates shown, country and creative type, or match an exact phrase. Up to 30 ads per page. Up to 30 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: Meta Ad Library history search API
+- Request: `GET /v1/meta/ads/history/search`
+- Parameters: `query` (required), `region`, `sort`, `type`, `status`, `since`, `until`, `match`, `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/meta/ads/history/search.md
+
 ## meta.ads.transcript.get
 
 Get what is said in the video of a Meta Ad Library ad by its library ID or link, as one text. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
@@ -41,6 +59,15 @@ Get the ads an advertiser (a Facebook page) is running now in the Meta Ad Librar
 - Request: `GET /v1/meta/advertisers/ads/list`
 - Parameters: `id` (required), `region`, `sort`, `type`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/meta/advertisers/ads/list.md
+
+## meta.advertisers.ads.history.list
+
+Find an advertiser's running and stopped ads in the Meta Ad Library by its page ID. Filter by campaign status, dates shown, country and creative type. Up to 30 ads per page. Up to 30 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: Meta advertiser ad history API
+- Request: `GET /v1/meta/advertisers/ads/history/list`
+- Parameters: `id` (required), `region`, `sort`, `type`, `status`, `since`, `until`, `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/meta/advertisers/ads/history/list.md
 
 ## meta.advertisers.search
 

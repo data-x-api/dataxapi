@@ -1,6 +1,6 @@
 # 抖音星图 API（巨量星图）
 
-13 个接口读抖音星图：达人搜索、报价、粉丝画像、传播和转化。一次 $0.0020 到 $0.0400。不用登录抖音，不用 Cookie；失败不收费。
+13 个接口读抖音星图：达人搜索、报价、粉丝画像、传播和转化。一次 $0.0020 起。不用登录抖音，不用 Cookie；失败不收费。
 
 也叫：Xingtu
 
@@ -30,7 +30,7 @@
 | [抖音星图达人粉丝画像](https://dataxapi.com/zh/apis/douyin/xingtu/creators/audience/get.md) | `GET /v1/douyin/xingtu/creators/audience/get` | 粉丝画像 | $0.0040 / 次 |
 | [抖音星图达人内容分布](https://dataxapi.com/zh/apis/douyin/xingtu/creators/content_mix/get.md) | `GET /v1/douyin/xingtu/creators/content_mix/get` | 星图达人内容分布 | $0.0040 / 次 |
 | [抖音星图达人转化能力](https://dataxapi.com/zh/apis/douyin/xingtu/creators/conversion/get.md) | `GET /v1/douyin/xingtu/creators/conversion/get` | 星图达人转化能力 | $0.0040 / 次 |
-| [抖音星图达人资料](https://dataxapi.com/zh/apis/douyin/xingtu/creators/get.md) | `GET /v1/douyin/xingtu/creators/get` | 达人 | $0.0040 / 次 |
+| [抖音星图达人资料](https://dataxapi.com/zh/apis/douyin/xingtu/creators/get.md) | `GET/POST /v1/douyin/xingtu/creators/get` | 达人 | $0.0040 / 次 |
 | [抖音星图达人内容热词](https://dataxapi.com/zh/apis/douyin/xingtu/creators/keywords/get.md) | `GET /v1/douyin/xingtu/creators/keywords/get` | 星图达人内容热词 | $0.0020 / 次 |
 | [抖音星图达人商业报价](https://dataxapi.com/zh/apis/douyin/xingtu/creators/rates/get.md) | `GET /v1/douyin/xingtu/creators/rates/get` | 达人报价 | $0.0400 / 次 |
 | [抖音星图达人星图指数](https://dataxapi.com/zh/apis/douyin/xingtu/creators/scores/get.md) | `GET /v1/douyin/xingtu/creators/scores/get` | 星图达人指数 | $0.0080 / 次 |
@@ -76,7 +76,7 @@
 
 ### 多少钱？
 
-按次收费，没有订阅。一次 $0.0020 到 $0.0400，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0020 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 报价是什么货币？
 
@@ -125,4 +125,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-01 06:41 UTC。目录修订号 89184f60447002f5。 [网页版](https://dataxapi.com/zh/apis/douyin/xingtu/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/douyin/xingtu/)

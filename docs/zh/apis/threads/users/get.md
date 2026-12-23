@@ -14,12 +14,14 @@
 
 ## 能拿到什么
 
-2026-10-12 18:41 UTC 录下的真实返回，这里是前 2 行。
+数字、价格和日期录制于 2026-10-12 18:41 UTC，名称和文字为示意。
 
-| 字段 | 值 |
+| 字段 | 内容 |
 | --- | --- |
-| verified | true |
-| metrics.followers | 12,770,584 |
+| 显示名 | Sam Okafor |
+| 粉丝数 | 12,770,584 |
+| 简介 | Based in Portland. Mostly outside. |
+| 是否认证 | 是 |
 
 ## 参数
 
@@ -70,7 +72,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -310,13 +312,13 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商。
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
-同一件事的其他平台：[B站用户资料](https://dataxapi.com/zh/apis/bilibili/users/get/)、[抖音用户资料](https://dataxapi.com/zh/apis/douyin/users/get/)、[快手用户资料](https://dataxapi.com/zh/apis/kuaishou/users/get/)、[Telegram 频道资料](https://dataxapi.com/zh/apis/telegram/channels/get/)、[Facebook 主页资料](https://dataxapi.com/zh/apis/facebook/pages/get/)、[LinkedIn 公司主页](https://dataxapi.com/zh/apis/linkedin/companies/get/)、[Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get/)、[TikTok 用户资料](https://dataxapi.com/zh/apis/tiktok/users/get/)、[微博用户资料](https://dataxapi.com/zh/apis/weibo/users/get/)、[X 用户资料](https://dataxapi.com/zh/apis/x/users/get/)、[小红书用户资料](https://dataxapi.com/zh/apis/xiaohongshu/users/get/)、[YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get/)、[微信视频号账号资料](https://dataxapi.com/zh/apis/wechat_channels/users/get/)、[微信公众号资料](https://dataxapi.com/zh/apis/wechat_mp/accounts/get/)、[微信视频号账号资料（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/users/get/)、[Reddit 用户资料](https://dataxapi.com/zh/apis/reddit/users/get/)、[知乎用户资料](https://dataxapi.com/zh/apis/zhihu/users/get/)
+同一件事的其他平台：[B站用户资料](https://dataxapi.com/zh/apis/bilibili/users/get/)、[抖音用户资料](https://dataxapi.com/zh/apis/douyin/users/get/)、[快手用户资料](https://dataxapi.com/zh/apis/kuaishou/users/get/)、[Telegram 频道资料](https://dataxapi.com/zh/apis/telegram/channels/get/)、[Facebook 主页资料](https://dataxapi.com/zh/apis/facebook/pages/get/)、[LinkedIn 公司主页](https://dataxapi.com/zh/apis/linkedin/companies/get/)、[Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get/)、[TikTok 用户资料](https://dataxapi.com/zh/apis/tiktok/users/get/)、[微博用户资料](https://dataxapi.com/zh/apis/weibo/users/get/)、[X 用户资料](https://dataxapi.com/zh/apis/x/users/get/)、[小红书用户资料](https://dataxapi.com/zh/apis/xiaohongshu/users/get/)、[YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get/)、[微信视频号账号资料](https://dataxapi.com/zh/apis/wechat_channels/users/get/)、[微信公众号资料](https://dataxapi.com/zh/apis/wechat_mp/accounts/get/)、[微信视频号账号资料（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/users/get/)、[Reddit 用户资料](https://dataxapi.com/zh/apis/reddit/users/get/)、[知乎用户资料](https://dataxapi.com/zh/apis/zhihu/users/get/)、[LinkedIn 个人主页](https://dataxapi.com/zh/apis/linkedin/users/get/)
 
-其他平台的社交媒体数据：[抖音用户搜索](https://dataxapi.com/zh/apis/douyin/users/search/)、[快手用户搜索](https://dataxapi.com/zh/apis/kuaishou/users/search/)、[Instagram 用户搜索](https://dataxapi.com/zh/apis/instagram/users/search/)、[TikTok 用户搜索](https://dataxapi.com/zh/apis/tiktok/users/search/)、[微博点赞用户](https://dataxapi.com/zh/apis/weibo/posts/likers/list/)、[微博用户粉丝列表](https://dataxapi.com/zh/apis/weibo/users/followers/list/)、[微博用户搜索](https://dataxapi.com/zh/apis/weibo/users/search/)、[X 帖子转推用户](https://dataxapi.com/zh/apis/x/posts/retweeters/list/)、[X 用户粉丝列表](https://dataxapi.com/zh/apis/x/users/followers/list/)、[X 用户关注列表](https://dataxapi.com/zh/apis/x/users/following/list/)
+其他平台的社交媒体数据：[抖音用户搜索](https://dataxapi.com/zh/apis/douyin/users/search/)、[快手用户搜索](https://dataxapi.com/zh/apis/kuaishou/users/search/)、[Instagram 用户搜索](https://dataxapi.com/zh/apis/instagram/users/search/)、[TikTok 用户搜索](https://dataxapi.com/zh/apis/tiktok/users/search/)、[微博点赞用户](https://dataxapi.com/zh/apis/weibo/posts/likers/list/)、[微博用户粉丝列表](https://dataxapi.com/zh/apis/weibo/users/followers/list/)、[微博用户搜索](https://dataxapi.com/zh/apis/weibo/users/search/)、[X 帖子转推用户](https://dataxapi.com/zh/apis/x/posts/retweeters/list/)
 
-Threads的接口：[Threads 帖子详情](https://dataxapi.com/zh/apis/threads/posts/get/)、[Threads 帖子搜索](https://dataxapi.com/zh/apis/threads/posts/search/)、[Threads 用户资料](https://dataxapi.com/zh/apis/threads/users/get/)、[Threads 用户帖子](https://dataxapi.com/zh/apis/threads/users/posts/list/)
+Threads的接口：[Threads 帖子详情](https://dataxapi.com/zh/apis/threads/posts/get/)、[Threads 帖子搜索](https://dataxapi.com/zh/apis/threads/posts/search/)、[Threads 用户资料](https://dataxapi.com/zh/apis/threads/users/get/)、[Threads 用户帖子](https://dataxapi.com/zh/apis/threads/users/posts/list/)、[Threads 账号搜索](https://dataxapi.com/zh/apis/threads/users/search/)
 
 用到这个接口的 Skills：[账号体检](https://dataxapi.com/zh/skills/account-audit/)
 
@@ -338,4 +340,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/threads/users/get/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/threads/users/get/)

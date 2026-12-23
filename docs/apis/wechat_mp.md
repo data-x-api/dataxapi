@@ -1,10 +1,19 @@
 # WeChat Official Accounts API
 
-8 endpoints read WeChat Official Accounts: articles, accounts, comments. From $0.0200 a call. No WeChat Official Accounts login and no cookie; a failed call is free.
+10 endpoints read WeChat Official Accounts: articles, accounts, comments. From $0.0200 a call. No WeChat Official Accounts login and no cookie; a failed call is free.
 
-> 8 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 10 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| WeChat Official Account name search | Keyword · `GET /v1/wechat_mp/accounts/search` | Account list | $0.05635/item, min. $0.0600 per call |
+| WeChat Official Account articles | Account ID · `GET /v1/wechat_mp/accounts/articles/list` | Post list | $0.0200/call |
+| WeChat Official Account article detail | URL · `GET /v1/wechat_mp/articles/get` | Post | $0.0200/call |
+| WeChat Official Account article comments | URL · `GET /v1/wechat_mp/articles/comments/list` | Comment list | $0.0200/call |
 
 ## wechat_mp.accounts.articles.list
 
@@ -41,6 +50,24 @@ Get one WeChat Official Account article by its link: title, text, time published
 - Request: `GET /v1/wechat_mp/articles/get`
 - Parameters: `url` (required), `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat_mp/articles/get.md
+
+## wechat_mp.articles.full.get
+
+Get a WeChat Official Account article and its current counts in one call by its long link: title, text, time published, the account, and reads, likes, recommends, shares, saves and comments. One object a call; $0.0400 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: WeChat Official Account article with its stats API
+- Request: `GET /v1/wechat_mp/articles/full/get`
+- Parameters: `url` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/wechat_mp/articles/full/get.md
+
+## wechat_mp.articles.trending
+
+Get the day's list of WeChat Official Account articles read far beyond their account's usual readership, from the last 3, 7 or 30 days, ranked, with reads, likes, recommends, shares, comments and how many times the usual reads they got. Up to 50 items a call; $0.0600 per call. Errors and timeouts are not charged.
+
+- Name: WeChat Official Account low-follower viral articles API
+- Request: `GET /v1/wechat_mp/articles/trending`
+- Parameters: `window`, `until`, `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/wechat_mp/articles/trending.md
 
 ## wechat_mp.articles.metrics
 

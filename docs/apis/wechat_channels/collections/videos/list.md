@@ -14,16 +14,13 @@ Get a page of the videos in a WeChat Channels collection by the collection's ID,
 
 ## What you get
 
-The first 6 rows of a response recorded 2026-10-13 03:27 UTC.
+Recorded 2026-10-13 03:27 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
-| --- | --- |
-| type | video |
-| published_at | 2026-02-17 01:50 UTC |
-| metrics.likes | 3,071 |
-| metrics.comments | 59 |
-| metrics.shares | 5,443 |
-| metrics.favorites | 5,986 |
+| Title or text | Author | Likes | Comments | Shares | Posted (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| 国内博物馆馆藏仅有两件，它是其中之一。马年到了，一起走近… | 人… | 3,071 | 59 | 5,443 | 2026-02-17 01:50 |
+| 二月二，龙抬头，一切都是好兆头！一起走近… | 人… | 7,814 | 63 | 24,550 | 2026-03-20 02:29 |
+| 没想到，《清明上河图》还有明代版本！一起“走进”明仇英本《清明上… | 人… | 2,027 | 50 | 4,939 | 2026-04-04 23:33 |
 
 ## Parameters
 
@@ -98,7 +95,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.1 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -422,7 +419,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 More Social media data on other platforms: [Douyin hashtag videos](https://dataxapi.com/apis/douyin/hashtags/videos/list/), [Bilibili user videos](https://dataxapi.com/apis/bilibili/users/videos/list/), [Bilibili video detail](https://dataxapi.com/apis/bilibili/videos/get/), [Bilibili video search](https://dataxapi.com/apis/bilibili/videos/search/), [Bilibili popular videos](https://dataxapi.com/apis/bilibili/videos/trending/), [Douyin trend-index creator top videos](https://dataxapi.com/apis/douyin/index/creators/videos/list/), [Douyin trend-index keyword hot videos](https://dataxapi.com/apis/douyin/index/videos/search/), [Douyin user videos](https://dataxapi.com/apis/douyin/users/videos/list/), [Douyin video detail](https://dataxapi.com/apis/douyin/videos/get/), [Douyin video play count](https://dataxapi.com/apis/douyin/videos/metrics/), [Douyin related videos](https://dataxapi.com/apis/douyin/videos/related/), [Douyin video search](https://dataxapi.com/apis/douyin/videos/search/), [Douyin trending videos](https://dataxapi.com/apis/douyin/videos/trending/), [Kuaishou user videos](https://dataxapi.com/apis/kuaishou/users/videos/list/)
 
@@ -452,4 +449,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/wechat_channels/collections/videos/list/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_channels/collections/videos/list/)

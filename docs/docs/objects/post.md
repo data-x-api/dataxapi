@@ -1,6 +1,6 @@
 # Post object
 
-92 endpoints on 19 platforms return the Post object with the same 28 fields, so code written for one platform reads the others unchanged. A call costs $0.0003 to $0.1.
+92 endpoints on 19 platforms return the Post object with the same 28 fields, so code written for one platform reads the others unchanged. A call costs from $0.0003.
 
 For machines: [post schema](https://dataxapi.com/openapi.json#/components/schemas/post), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -387,4 +387,4 @@ One item from `douyin.hashtags.videos.list`, as recorded 2026-10-12 18:42 UTC. N
 
 ---
 
-Last checked 2026-12-02 06:19 UTC. Catalog revision 81e768470ceac4fe. [HTML version](https://dataxapi.com/docs/objects/post/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/docs/objects/post/)

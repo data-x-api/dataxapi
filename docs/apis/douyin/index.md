@@ -1,6 +1,6 @@
 # Douyin trend-index API (巨量算数)
 
-10 endpoints read Douyin trend-index (巨量算数): keyword trends, related keywords, audiences, brand indexes, live hot topics. From $0.0020 to $0.0060 a call. No Douyin login and no cookie; a failed call is free.
+10 endpoints read Douyin trend-index (巨量算数): keyword trends, related keywords, audiences, brand indexes, live hot topics. From $0.0020 a call. No Douyin login and no cookie; a failed call is free.
 
 Also known as: 抖音指数, 算数指数, 巨量指数, 巨量引擎指数, ocean insights, ocean engine index
 
@@ -25,7 +25,7 @@ Updates: Daily, published a day or two late, China time
 | Endpoint | Request | Returns | Price |
 | --- | --- | --- | --- |
 | [Douyin trend-index keyword audience](https://dataxapi.com/apis/douyin/index/keywords/audience/get.md) | `GET /v1/douyin/index/keywords/audience/get` | Keyword audience | $0.0020 / call |
-| [Douyin trend-index keyword trends](https://dataxapi.com/apis/douyin/index/keywords/history.md) | `GET /v1/douyin/index/keywords/history` | Keyword index history list | $0.0060 / call |
+| [Douyin trend-index keyword trends](https://dataxapi.com/apis/douyin/index/keywords/history.md) | `GET/POST /v1/douyin/index/keywords/history` | Keyword index history list | $0.0060 / call |
 | [Douyin trend-index related keywords](https://dataxapi.com/apis/douyin/index/keywords/related.md) | `GET /v1/douyin/index/keywords/related` | Related keyword list | $0.0020 / call |
 
 ### Brands (2)
@@ -73,7 +73,7 @@ Updates: Daily, published a day or two late, China time
 
 ### How much does it cost?
 
-Per call, no subscription. From $0.0020 to $0.0060 a call; each endpoint's page shows its own price. You are charged when data comes back; a failed call costs nothing.
+Per call, no subscription. From $0.0020 a call; each endpoint's page shows its own price. You are charged when data comes back; a failed call costs nothing.
 
 ### Where does the data come from?
 
@@ -89,7 +89,7 @@ Keyword trends take one to five keywords a call, at one price: five keywords cos
 
 ### How do I use it in ChatGPT or Claude?
 
-Connect DataXAPI once with one prompt that has your key in it (on the agents page), then ask in plain words, for example: “Get the Douyin index of 咖啡 for September 2026 with DataXAPI.” The agent finds the endpoint, calls it and pays per call from your balance.
+Connect DataXAPI in your client settings, then ask in plain words, for example: “Get the Douyin index of 咖啡 for September 2026 with DataXAPI.” The agent finds the endpoint, calls it and pays per call from your balance.
 
 ### Is the index a number of searches?
 
@@ -126,4 +126,4 @@ No. You hold one DataXAPI key: no Douyin login, no cookie, no advertiser account
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-11-20 07:17 UTC. Catalog revision 720fc3ea8dadb865. [HTML version](https://dataxapi.com/apis/douyin/index/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/douyin/index/)

@@ -14,18 +14,13 @@ Get a page of the posts in an X community by the community's ID. Up to 20 items 
 
 ## What you get
 
-The first 8 rows of a response recorded 2026-10-12 18:46 UTC.
+Recorded 2026-10-12 18:46 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
-| --- | --- |
-| type | text |
-| lang | en |
-| published_at | 2026-10-12 16:07 UTC |
-| author.followers | 668 |
-| metrics.likes | 0 |
-| metrics.comments | 0 |
-| metrics.favorites | 0 |
-| metrics.views | 14 |
+| Title or text | Author | Likes | Comments | Views | Posted (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| Can You Trust ChatGPT With Your… | S… | 0 | 0 | 14 | 2026-10-12 16:07 |
+| Huge next week on the orbital hi… | U… | 0 | 0 | 157 | 2026-10-11 19:01 |
+| Reasoning Math Test 👋 60% failed… | S… | 0 | 0 | 72 | 2026-10-11 08:34 |
 
 ## Parameters
 
@@ -99,7 +94,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0060 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -397,7 +392,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Reddit community posts](https://dataxapi.com/apis/reddit/subreddits/posts/list/)
 
@@ -431,4 +426,4 @@ A community that does not exist cannot be told from a community without posts: b
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/x/communities/posts/list/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/x/communities/posts/list/)

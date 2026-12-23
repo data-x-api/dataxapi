@@ -1,8 +1,8 @@
 # DataXAPI: every endpoint
 
-> 318 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 493 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
 
 ## Douyin
 
@@ -51,6 +51,12 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [Douyin product reviews](https://dataxapi.com/apis/douyin/shop/products/reviews/list.md) `GET /v1/douyin/shop/products/reviews/list` $0.025 per call. Page through the buyers' reviews of a product of Douyin's shop by its ID or link, in the platform's order or newest first, all or only the good, middling, bad, with pictures or video, or followed up: text, time, variant bought, pictures, good or bad, helpful votes, views, follow-ups and the shop's reply.
 - [Douyin video downloader, no watermark](https://dataxapi.com/apis/douyin/videos/media/get.md) `GET /v1/douyin/videos/media/get` $0.002 per call. Give a Douyin video or image post by ID, link or share text and get the address of every file it has: the video without watermark in each quality (with the platform's play address beside it), the cover, the background music, and each picture of an image post as a JPEG with its live photo video. The addresses need no headers; where a signature says when one expires, expires_at says so, and another call gives new ones.
 - [Douyin music detail](https://dataxapi.com/apis/douyin/music/get.md) `GET /v1/douyin/music/get` $0.002 per call. Get one piece of Douyin music by its ID: name, author, length, the address of its audio file (mostly an MP3), cover, whether Douyin marks it as commercial music (in its commercial music library), whether it is a video's original sound, and how many people have posted with it. The ID is that of a video's background music, or an id of the music chart.
+- [Douyin live room status](https://dataxapi.com/apis/douyin/live/rooms/get.md) `GET /v1/douyin/live/rooms/get` $0.002 per call. Check a Douyin live room by the number in its address: whether it is live, title, host and viewers.
+- [Douyin videos using a sound](https://dataxapi.com/apis/douyin/tracks/videos/list.md) `GET /v1/douyin/tracks/videos/list` $0.002 per call. List the Douyin videos and image posts that use a sound: caption, author, likes, comments, saves and shares.
+- [Douyin AI Search answers](https://dataxapi.com/apis/douyin/ai_search/get.md) `POST /v1/douyin/ai_search/get` $0.03036 per call; $0.02292 more for a full screenshot; $0.02292 more for deep thinking, only when delivered. Ask Douyin's AI Search a question and get the full answer, with a link to each Douyin video it lists as a source. Options include province, thinking mode, full or mention-only screenshots. Official share links are included when available with screenshots.
+- [Douyin trending keyword history](https://dataxapi.com/apis/douyin/trends/history/list.md) `GET /v1/douyin/trends/history/list` $0.002 per call. Look back 1 to 168 hours (default 24) for first and last sightings, sample counts and peaks. Up to 300 keywords, so longer periods may be incomplete. Empty results are free.
+- [Douyin posts in bulk](https://dataxapi.com/apis/douyin/videos/batch/get.md) `POST /v1/douyin/videos/batch/get` $0.00115 per item returned, at least $0.0015 and at most $0.023 per call. Get authors and engagement for up to 20 posts, with an outcome per input. Pay per distinct post delivered, subject to a minimum.
+- [Douyin creator profiles in bulk](https://dataxapi.com/apis/douyin/users/batch/get.md) `POST /v1/douyin/users/batch/get` $0.00115 per item returned, at least $0.0015 and at most $0.023 per call. Get up to 20 creator profiles and follower counts with an outcome per input. Pay per distinct creator delivered, subject to a minimum.
 - [Douyin user videos (backup)](https://dataxapi.com/apis/douyin/backup/users/videos/list.md) `GET /v1/douyin/backup/users/videos/list` $0.03 per call. The backup of Douyin user videos, to call when the original cannot serve: the same parameters and result, at a higher price.
 - [Douyin video search (backup)](https://dataxapi.com/apis/douyin/backup/videos/search.md) `GET /v1/douyin/backup/videos/search` $0.03 per call. The backup of Douyin video search, to call when the original cannot serve: the same parameters and result, at a higher price.
 - [Douyin Xingtu creator audience (backup)](https://dataxapi.com/apis/douyin/xingtu/backup/creators/audience/get.md) `GET /v1/douyin/xingtu/backup/creators/audience/get` $0.04 per call. The backup of Douyin Xingtu creator audience, to call when the original cannot serve: the same parameters and result, at a higher price.
@@ -69,6 +75,7 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [Bilibili user search](https://dataxapi.com/apis/bilibili/users/search.md) `GET /v1/bilibili/users/search` $0.002 per call. Search Bilibili uploaders by terms, a page at a time: user number (mid), name, avatar, followers. With the mid, get the uploader's profile and videos.
 - [Bilibili video danmaku](https://dataxapi.com/apis/bilibili/videos/danmaku/list.md) `GET /v1/bilibili/videos/danmaku/list` $0.002 per call. Get the danmaku (bullet comments) of a Bilibili video, one part by its cid, all at once in the order they appear: text, the second it appears at, when it was sent, how it is shown, colour. The video detail endpoint gives the cid.
 - [Bilibili video downloader](https://dataxapi.com/apis/bilibili/videos/media/get.md) `GET /v1/bilibili/videos/media/get` $0.002 per call. Give a Bilibili video by BV number or link and get its picture in each quality and its sound in each quality, apart (with width, height, codec, bit rate, backup addresses and when each expires). Fetch every address with the header Referer: https://www.bilibili.com, join picture and sound with ffmpeg, and once they expire, call again.
+- [Bilibili user posts](https://dataxapi.com/apis/bilibili/users/posts/list.md) `GET /v1/bilibili/users/posts/list` $0.002 per call. Page through a Bilibili account's feed by UID: videos, image posts and reposts with text, date, likes, comments and pinned mark.
 - [Bilibili user videos (backup)](https://dataxapi.com/apis/bilibili/backup/users/videos/list.md) `GET /v1/bilibili/backup/users/videos/list` $0.03 per call. The backup of Bilibili user videos, to call when the original cannot serve: the same parameters and result (without the description and the comment count), at a higher price.
 
 ## Kuaishou
@@ -83,6 +90,7 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [Kuaishou video transcript (video to text)](https://dataxapi.com/apis/kuaishou/videos/transcript/get.md) `GET /v1/kuaishou/videos/transcript/get` $0.002 a call, plus $0.0038 a minute when the speech is recognised (a part minute counts as one); none when the platform's own captions are used; at most $0.021 per call for a video of up to 5 minutes, a longer one, up to 2 hours, by its actual minutes. Give a Kuaishou video's link, share text or ID and get what is said in it: the whole text, each sentence with its start and end time, and ready SRT subtitles, with the caption, author and length; speakers can be told apart. Charged a call, plus by the minute of video when its speech is recognised; nothing when nobody speaks. A video of up to 5 minutes comes back as text; one over 5 minutes and up to 2 hours is answered at once with a job: call again with it a little later for the text, charged by its actual minutes and only when the text is delivered.
 - [Kuaishou video search](https://dataxapi.com/apis/kuaishou/videos/search.md) `GET /v1/kuaishou/videos/search` $0.02 per call. Search Kuaishou posts by terms, a page at a time, sorted newest or most liked first and filtered by time posted and video length: caption, author, play and engagement counts, time posted, whether it is a video or a photo set, and a video's length.
 - [Kuaishou video downloader](https://dataxapi.com/apis/kuaishou/videos/media/get.md) `GET /v1/kuaishou/videos/media/get` $0.002 per call. Give a Kuaishou video or photo set by ID, link or share text and get the address of every file it has: the video in each quality (with width, height, bit rate, size and backup addresses) and its cover; for a photo set, each picture and the music under it. The addresses need no headers; once one stops working, another call gives new ones.
+- [Kuaishou shop best sellers](https://dataxapi.com/apis/kuaishou/shop/products/trending.md) `GET /v1/kuaishou/shop/products/trending` $0.002 per call. Get the 50 products selling best in Kuaishou shops now: title, price, images and shop ID.
 
 ## Telegram
 
@@ -126,6 +134,8 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [Facebook event detail](https://dataxapi.com/apis/facebook/events/get.md) `GET /v1/facebook/events/get` $0.0007 per call. Get a public Facebook event by its ID or link: name, description, start and end, the time as the page words it in local time, place (name, address, city, latitude and longitude), whether online, whether canceled, going and interested counts, cover.
 - [Facebook post search](https://dataxapi.com/apis/facebook/posts/search.md) `GET /v1/facebook/posts/search` $0.025 per call. Search public Facebook posts by keyword, as Facebook's own search box does: text, poster, time, reaction, comment and share counts, pictures; can be narrowed by publication date. Up to 20 posts, one page.
 - [Facebook video transcript](https://dataxapi.com/apis/facebook/posts/transcript/get.md) `GET /v1/facebook/posts/transcript/get` $0.002 per call. Get what is said in a Facebook reel or video post by the post's ID, as one text, with the video's length.
+- [Facebook page search](https://dataxapi.com/apis/facebook/pages/search.md) `GET /v1/facebook/pages/search` $0.0035 per call. Search Facebook pages by keyword: name, username, picture, verified mark and followers.
+- [Facebook Marketplace listing details](https://dataxapi.com/apis/facebook/marketplace/products/get.md) `GET /v1/facebook/marketplace/products/get` $0.002 per call. Look up asking price, currency, condition, location and sold or pending flags by listing ID. Sold listings are billed normally. No charge if not found.
 
 ## Google Ads
 
@@ -149,6 +159,7 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [LinkedIn job search](https://dataxapi.com/apis/linkedin/jobs/search.md) `GET /v1/linkedin/jobs/search` $0.0008 per call. Search LinkedIn's public job listings by keyword, optionally in a place: title, the company hiring with its page and logo, where the work is, and the listing's link. Ten a page, with more pages behind a cursor. No description, pay or date posted.
 - [LinkedIn company search](https://dataxapi.com/apis/linkedin/companies/search.md) `GET /v1/linkedin/companies/search` $0.008 per call. Search LinkedIn company pages by keyword, up to 20 in one answer and no further pages: ID, handle, name, logo, industry and place. The handle goes unchanged to the company page and company posts endpoints.
 - [LinkedIn post comments](https://dataxapi.com/apis/linkedin/posts/comments/list.md) `GET /v1/linkedin/posts/comments/list` $0.005 per call. Get the newest 20 comments on a LinkedIn post, by the post's link, no further pages: text, time, likes, replies, whether pinned or edited, and the commenter's name, handle, picture and profile headline.
+- [LinkedIn job details](https://dataxapi.com/apis/linkedin/jobs/get.md) `GET /v1/linkedin/jobs/get` $0.003 per call. Look up one LinkedIn job by ID: company, location, full description, date posted and apply link.
 
 ## Meta Ad Library
 
@@ -188,6 +199,9 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [Instagram location](https://dataxapi.com/apis/instagram/locations/get.md) `GET /v1/instagram/locations/get` $0.002 per call. Get an Instagram location, the page that gathers the posts tagged at a place, by its ID or the page's link: name, kind of place, latitude and longitude, number of posts tagged there.
 - [Instagram location posts](https://dataxapi.com/apis/instagram/locations/posts/list.md) `GET /v1/instagram/locations/posts/list` $0.002 per call. Get a page of the posts tagged at an Instagram location, by its ID or the page's link, top or newest first: caption, poster, likes and comments, time posted, picture, a reel's video address, hashtags, and the place each post is tagged at. About 60 a page newest first and about 25 top, with more pages behind a cursor.
 - [Instagram video and photo downloader](https://dataxapi.com/apis/instagram/posts/media/get.md) `GET /v1/instagram/posts/media/get` $0.002 per call. Give an Instagram post or reel by shortcode or link and get the address of every file it has: the video and its still, or each picture and video of a carousel, numbered in order, with width, height and when each address expires; once they have, another call gives new ones.
+- [Instagram hashtag posts by date](https://dataxapi.com/apis/instagram/hashtags/search.md) `GET /v1/instagram/hashtags/search` $0.0025 per call. Search Instagram posts and Reels under a hashtag from the last day, week, month or year: caption, author, likes and comments.
+- [Instagram account history](https://dataxapi.com/apis/instagram/users/history/get.md) `GET /v1/instagram/users/history/get` $0.0015 per call. Check when an Instagram account was created, its country and how many times it changed its username.
+- [Instagram profiles in bulk](https://dataxapi.com/apis/instagram/users/batch/get.md) `POST /v1/instagram/users/batch/get` $0.00115 per item returned, at least $0.0015 and at most $0.023 per call. Look up up to 20 profiles with an outcome per input. Pay per distinct profile delivered, subject to a minimum. Some profiles may be up to two hours old.
 
 ## TikTok
 
@@ -220,6 +234,16 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [TikTok sound detail](https://dataxapi.com/apis/tiktok/music/get.md) `GET /v1/tiktok/music/get` $0.001 per call. Get one TikTok sound (music) by its ID or the link to its music page: name, author, length, album, cover, and the number of videos posted with it as TikTok counts them. A song of the library or a video's original sound.
 - [TikTok sound videos](https://dataxapi.com/apis/tiktok/music/videos/list.md) `GET /v1/tiktok/music/videos/list` $0.001 per call. Get a page of the TikTok videos posted with a sound, as its music page lists them, by the sound's ID or the link to its music page, about 12 a page with more pages behind a cursor: caption, author, views, likes, comments, shares and saves, time posted, length, hashtags, cover and video address.
 - [TikTok video downloader, no watermark](https://dataxapi.com/apis/tiktok/videos/media/get.md) `GET /v1/tiktok/videos/media/get` $0.002 per call. Give a TikTok video or photo post by ID or link and get the address of every file it has: the video without watermark in each quality (with width, height, codec, bit rate, size and when it expires), the cover, the background music, and each picture of a photo post. Where a signature says when an address expires, expires_at says so; another call gives new ones.
+- [TikTok Shop categories](https://dataxapi.com/apis/tiktok/shop/categories/list.md) `GET /v1/tiktok/shop/categories/list` $0.002 per call. Get a market's whole TikTok Shop category tree in one call: category ID, name and parent.
+- [TikTok Shop category products](https://dataxapi.com/apis/tiktok/shop/categories/products/list.md) `GET /v1/tiktok/shop/categories/products/list` $0.002 per call. List TikTok Shop products by market and category ID: units sold, price, shop and images.
+- [TikTok Shop creator sales](https://dataxapi.com/apis/tiktok/shop/creators/get.md) `GET /v1/tiktok/shop/creators/get` $0.0015 per call. Look up a TikTok creator's shop by username: followers, products promoted and total units sold.
+- [TikTok Shop creator showcase](https://dataxapi.com/apis/tiktok/shop/creators/products/list.md) `GET /v1/tiktok/shop/creators/products/list` $0.0025 per call. List the products in a TikTok creator's showcase by username: title, price, images and shop ID.
+- [TikTok Shop keyword suggestions](https://dataxapi.com/apis/tiktok/shop/keywords/related.md) `GET /v1/tiktok/shop/keywords/related` $0.002 per call. Enter a word and get what the TikTok Shop US search box suggests, in order.
+- [TikTok Shop variant prices](https://dataxapi.com/apis/tiktok/shop/products/skus/list.md) `GET /v1/tiktok/shop/products/skus/list` $0.002 per call. Look up a TikTok Shop US product by ID to get each SKU’s ID, price and currency.
+- [TikTok Shop best sellers](https://dataxapi.com/apis/tiktok/shop/products/trending.md) `GET /v1/tiktok/shop/products/trending` $0.002 per call. Get the best-selling TikTok Shop products of a market with units sold, price and shop: Malaysia, Thailand, the Philippines, Singapore and Vietnam.
+- [TikTok audience by country](https://dataxapi.com/apis/tiktok/users/audience/metrics.md) `GET /v1/tiktok/users/audience/metrics` $0.035 per call. See which countries a TikTok creator's audience comes from and each country's share, by username.
+- [TikTok account region](https://dataxapi.com/apis/tiktok/users/region/get.md) `GET /v1/tiktok/users/region/get` $0.0025 per call. Look up the region code TikTok holds for an account, by username.
+- [TikTok hashtag ranking snapshots](https://dataxapi.com/apis/tiktok/trends/history/list.md) `GET /v1/tiktok/trends/history/list` $0.002 per call. Up to three hashtags per daily market and industry ranking. Ranks may have gaps. Snapshots start on 2026-12-03 and coverage varies. Each ranking measures 7, 30 or 90 days. Up to 50 snapshots per page. Empty pages are free.
 
 ## Weibo
 
@@ -238,6 +262,7 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [Weibo post reposts](https://dataxapi.com/apis/weibo/posts/reposts/list.md) `GET /v1/weibo/posts/reposts/list` $0.002 per call. Get a page of the reposts of a Weibo post by ID or link, newest first: who reposted it, what they said, when and from where, the reposter's followers and verification, the repost's own reposts, comments and likes, and which repost it was made from (enough to draw how the post spread).
 - [Weibo search by date](https://dataxapi.com/apis/weibo/posts/timerange/search.md) `GET /v1/weibo/posts/timerange/search` $0.03 per call. Search Weibo by keyword within a start and end time, any span since 2018: text (long posts in full), author, time, likes, comments, reposts, pictures and topics. Newest or most popular first.
 - [Weibo video and image downloader](https://dataxapi.com/apis/weibo/posts/media/get.md) `GET /v1/weibo/posts/media/get` $0.002 per call. Give a Weibo post by ID, link or share text and get its video in each quality the platform has (up to 4K where there is one, each with width, height, bit rate, size, whether it is watermarked and when it expires) and its cover, or each picture at its largest size. Video and picture posts only: a text post is answered as having no files. The addresses need no headers; once they expire, another call gives new ones.
+- [Weibo AI Search answers and videos](https://dataxapi.com/apis/weibo/ai_search/get.md) `POST /v1/weibo/ai_search/get` $0.02292 per call; $0.02292 more for a full screenshot, only when delivered. See which videos Weibo AI Search recommends alongside the answer and its sources. Options include full or mention-only screenshots.
 - [Weibo hot search board (backup)](https://dataxapi.com/apis/weibo/backup/trends/list.md) `GET /v1/weibo/backup/trends/list` $0.03 per call. The backup of the Weibo hot search board, to call when the original cannot serve: the same parameters and result, at a higher price.
 
 ## Xiaohongshu (RedNote)
@@ -275,6 +300,10 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [Xiaohongshu PGY note metrics](https://dataxapi.com/apis/xiaohongshu/pgy/notes/get.md) `GET /v1/xiaohongshu/pgy/notes/get` $0.04 per call. Get the figures PGY shows a brand for one Xiaohongshu note, by note ID: impressions, reads, likes, saves, comments, shares and the follows it brought, the brand it was reported for, the click-through band of the brand's components (comment area, text, bottom), and its title, text, pictures, time published and creator ID. For closing a sponsored note's campaign and checking what a creator delivered. PGY keeps figures for its creators' notes only; a note it has none for (such as a brand's own) is a 404.
 - [RedNote (Xiaohongshu) image downloader, originals and live photos](https://dataxapi.com/apis/xiaohongshu/notes/media/get.md) `GET /v1/xiaohongshu/notes/media/get` $0.02 per call. Give a RedNote (Xiaohongshu) image note by ID, link or share text and get each picture's address without watermark, at the largest size the platform keeps, with its width, height and format, and for a live photo the address of its video. The addresses need no headers; once they expire, another call gives new ones. Image notes only; a video note's files are xiaohongshu.videos.media.get's.
 - [RedNote (Xiaohongshu) video downloader](https://dataxapi.com/apis/xiaohongshu/videos/media/get.md) `GET /v1/xiaohongshu/videos/media/get` $0.02 per call. Give a RedNote (Xiaohongshu) video note by ID, link or share text and get the address of every file of its video, without watermark: each quality in each codec (H.264, H.265 and the like) with its width, height, bit rate and size and backup addresses, the cover, and the subtitle files the platform made (SRT, by language). The addresses need no headers; once one stops working, another call gives new ones. Video notes only; an image note's pictures are xiaohongshu.notes.media.get's.
+- [Xiaohongshu PGY content search](https://dataxapi.com/apis/xiaohongshu/pgy/posts/search.md) `GET /v1/xiaohongshu/pgy/posts/search` $0.035 per call. Search the notes in Xiaohongshu's PGY (蒲公英) content square: title, type, date, reads and saves.
+- [Xiaohongshu Diandian answers](https://dataxapi.com/apis/xiaohongshu/diandian/get.md) `POST /v1/xiaohongshu/diandian/get` $0.12684 per call. Send a question to Diandian, Xiaohongshu's AI assistant, on the web and get the answer and the notes it cites. Official share links are included when available.
+- [Xiaohongshu Diandian app answers](https://dataxapi.com/apis/xiaohongshu/app/diandian/get.md) `POST /v1/xiaohongshu/app/diandian/get` $0.25356 per call; $0.02292 more for a full screenshot, only when delivered. Send a question to Diandian, Xiaohongshu's AI assistant, in its app and get the answer and the notes it cites. Options include full or mention-only screenshots. Collected while signed in. Account history may affect the answer.
+- [Xiaohongshu Diandian web answers with screenshots](https://dataxapi.com/apis/xiaohongshu/web/diandian/get.md) `POST /v1/xiaohongshu/web/diandian/get` $0.25356 per call; $0.02292 more for a full screenshot, only when delivered. Get Diandian’s web answer on Xiaohongshu with the titles and snippets of its sources. Options include full or mention-only screenshots.
 
 ## YouTube
 
@@ -288,6 +317,8 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [YouTube video transcript](https://dataxapi.com/apis/youtube/videos/transcript/get.md) `GET /v1/youtube/videos/transcript/get` $0.002 per call. Get the transcript of a YouTube video by ID or link: the whole text and timed segments. lang chooses the language of the captions.
 - [YouTube channel posts](https://dataxapi.com/apis/youtube/channels/posts/list.md) `GET /v1/youtube/channels/posts/list` $0.002 per call. Get a page of the posts on a YouTube channel's Posts tab (once Community) by channel ID or handle, newest first: text, pictures, likes, the video a post carries.
 - [YouTube post detail](https://dataxapi.com/apis/youtube/posts/get.md) `GET /v1/youtube/posts/get` $0.002 per call. Get one YouTube channel post (once a Community post) by ID or link: text, channel, pictures, likes, the video it carries.
+- [YouTube Shorts search](https://dataxapi.com/apis/youtube/shorts/search.md) `GET /v1/youtube/shorts/search` $0.002 per call. Search only YouTube Shorts by keyword: title, views and link, up to 50 a call.
+- [YouTube video and audio files](https://dataxapi.com/apis/youtube/videos/media/get.md) `GET /v1/youtube/videos/media/get` $0.0015 per call. Get the file of every video and audio quality of a YouTube video by ID: address, resolution, bitrate, size and expiry.
 
 ## WeChat Channels
 
@@ -317,6 +348,7 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [WeChat Index](https://dataxapi.com/apis/wechat/index/keywords/history.md) `GET /v1/wechat/index/keywords/history` $0.1 per call. Get a keyword's WeChat Index over the last 30 days, one figure a day. The WeChat Index is WeChat's score of attention across its search, articles, Moments and more, not a count of searches, and is not comparable with Douyin's or Xiaohongshu's; days are calendar days in China time (UTC+8).
 - [WeChat Search suggestions](https://dataxapi.com/apis/wechat/keywords/related.md) `GET /v1/wechat/keywords/related` $0.1 per call. Get the suggestions WeChat Search lists in its search box for a keyword, in the order it lists them, about 10 at a time. The words and their places only, with no index.
 - [WeChat mini program search](https://dataxapi.com/apis/wechat/miniprograms/search.md) `GET /v1/wechat/miniprograms/search` $0.1 per call. Find WeChat mini programs for search terms through WeChat Search, the first page (about 25): name, description, icon, original ID and AppID, the owner's name and whether it is verified, how many used it lately as the platform shows it, and whether it is a mini game.
+- [WeChat AI Search answers (beta)](https://dataxapi.com/apis/wechat/ai_search/get.md) `POST /v1/wechat/ai_search/get` $0.25356 per call; $0.02292 more for a full screenshot, only when delivered. Get WeChat AI Search answers with sources and follow-ups. Allow about 43 minutes for slow responses and submit one at a time. Options include full or mention-only screenshots. Collected while signed in. Account history may affect the answer.
 
 ## WeChat Official Accounts
 
@@ -367,6 +399,7 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [Zhihu user pins](https://dataxapi.com/apis/zhihu/users/pins/list.md) `GET /v1/zhihu/users/pins/list` $0.002 per call. Get a page of the pins (short posts) a Zhihu user has posted, newest first: text, pictures, time posted, likes, comments, saves, reposts.
 - [Zhihu user search](https://dataxapi.com/apis/zhihu/users/search.md) `GET /v1/zhihu/users/search` $0.002 per call. Get a page of Zhihu users matching a search: name, follower count, answer and article counts. Each also says whether verified, whether an organisation, upvotes received and when they last posted. The headline is in the profile.
 - [Zhihu topic search](https://dataxapi.com/apis/zhihu/topics/search.md) `GET /v1/zhihu/topics/search` $0.002 per call. Search Zhihu topics by terms, the 20 or so that match best: the topic's ID, name, introduction, views, questions and followers.
+- [Zhihu Zhida answers and quotes](https://dataxapi.com/apis/zhihu/zhida/get.md) `POST /v1/zhihu/zhida/get` $0.00918 per call. Read a Zhihu Zhida answer with its sources, quoted passages and suggested follow-ups.
 
 ## Pinterest
 
@@ -393,6 +426,343 @@ Generated from catalog revision ade5a521af1ab953, price book 118.
 - [Toutiao account profile](https://dataxapi.com/apis/toutiao/users/get.md) `GET /v1/toutiao/users/get` $0.03 per call. Get a Toutiao account's profile by its ID: name, bio, avatar, verification and what it says, IP location, follower, following and like counts.
 - [Toutiao account posts](https://dataxapi.com/apis/toutiao/users/posts/list.md) `GET /v1/toutiao/users/posts/list` $0.03 per call. Get a page of the articles, videos and micro posts a Toutiao account published, in its profile's order (a pinned post may come first), or of one kind: whole text, pictures, cover, reads, likes, comments, whether pinned; a video also gives where it plays from and its length.
 - [Toutiao hot list](https://dataxapi.com/apis/toutiao/trends/list.md) `GET /v1/toutiao/trends/list` $0.03 per call. Get Toutiao's hot list, 50 entries in one call in the list's order: rank, title, heat score, category, a label (an interpretation or a rumour check, say), picture and link.
+
+## Alibaba.com
+
+- [Alibaba.com product search](https://dataxapi.com/apis/alibaba/products/search.md) `GET /v1/alibaba/products/search` $0.002 per call. Search Alibaba.com by keyword: quoted price, seller and images, up to 25 a call, and with view=full the minimum order.
+
+## 1688
+
+- [1688 product details](https://dataxapi.com/apis/alibaba_1688/products/get.md) `GET /v1/alibaba_1688/products/get` $0.005 per call. Look up a 1688 offer by ID or link: price, images, seller and units sold, and with view=full the minimum order, each variant's price and stock, ship-from and shipping fee.
+- [1688 search by image](https://dataxapi.com/apis/alibaba_1688/products/image/search.md) `POST /v1/alibaba_1688/products/image/search` $0.015 per call. Find similar offers on 1688 from the link of a product photo: the 5 closest, with price, seller and offer ID, and with view=full the minimum order when available.
+- [1688 product reviews](https://dataxapi.com/apis/alibaba_1688/products/reviews/list.md) `GET /v1/alibaba_1688/products/reviews/list` $0.015 per call. Get buyer reviews of a 1688 offer by ID or link: text, rating, the variant bought and date.
+- [1688 product search](https://dataxapi.com/apis/alibaba_1688/products/search.md) `GET /v1/alibaba_1688/products/search` $0.002 per call. Search 1688 wholesale offers by keyword: up to 60 a page with CNY price, seller and offer ID, each offer once, and with view=full the minimum order.
+
+## AliExpress
+
+- [AliExpress product details](https://dataxapi.com/apis/aliexpress/products/get.md) `GET /v1/aliexpress/products/get` $0.003 per call. Look up one AliExpress product by ID: title, description, price, review count, images and shop.
+- [AliExpress product reviews](https://dataxapi.com/apis/aliexpress/products/reviews/list.md) `GET /v1/aliexpress/products/reviews/list` $0.003 per call. Page through the buyer reviews of an AliExpress product: text, star rating and date, 20 a page.
+- [AliExpress product search](https://dataxapi.com/apis/aliexpress/products/search.md) `GET /v1/aliexpress/products/search` $0.002 per call. Search AliExpress by keyword: up to 60 products a call with price, images, shop name and product ID.
+
+## Amazon
+
+- [Amazon product details](https://dataxapi.com/apis/amazon/products/get.md) `GET /v1/amazon/products/get` $0.003 per call. Look up one Amazon US product by ASIN: title, description, current price, currency and every image.
+- [Amazon seller offers](https://dataxapi.com/apis/amazon/products/offers/list.md) `GET /v1/amazon/products/offers/list` $0.002 per call. List who else sells an ASIN: each seller's name, price, currency and condition, with the Buy Box offer first.
+- [Amazon product reviews](https://dataxapi.com/apis/amazon/products/reviews/list.md) `GET /v1/amazon/products/reviews/list` $0.003 per call. Get the customer reviews on an Amazon product page by ASIN: text, star rating and date posted.
+- [Amazon product search](https://dataxapi.com/apis/amazon/products/search.md) `GET /v1/amazon/products/search` $0.0003 per call. Search Amazon US by keyword: up to 60 products a page, each with its ASIN, title, image and link, and with view=full the price shown.
+- [Amazon stock level](https://dataxapi.com/apis/amazon/products/stock/get.md) `GET /v1/amazon/products/stock/get` $0.015 per call. Check by ASIN how many units of an Amazon product can be bought now, and whether a purchase limit applies.
+- [Amazon Best Sellers](https://dataxapi.com/apis/amazon/products/trending.md) `GET /v1/amazon/products/trending` $0.003 per call. Get the Amazon US Best Sellers of a category: products in rank order with price, review count and images.
+- [Amazon AI shopping assistant answers](https://dataxapi.com/apis/amazon/assistant/get.md) `POST /v1/amazon/assistant/get` $0.01356 per call. Ask the AI shopping assistant on Amazon a question and get its full answer with any sources it gives: see what it recommends, and whether you are in it. Options include country.
+- [Amazon search results with sponsored slots](https://dataxapi.com/apis/amazon/enhanced/products/search.md) `GET /v1/amazon/enhanced/products/search` $0.00594 per call. See how an Amazon US search ranks: position, sponsored or organic, price, rating and review count, up to 250 products a call.
+
+## eBay
+
+- [eBay product search](https://dataxapi.com/apis/ebay/products/search.md) `GET /v1/ebay/products/search` $0.0003 per call. Search live eBay US listings by keyword: up to 60 a call with item ID, title, price, image and link, and with view=full the condition and the top of a price range.
+- [eBay sold listings](https://dataxapi.com/apis/ebay/sold/list.md) `GET /v1/ebay/sold/list` $0.006 per call. Search eBay items that have already sold: up to 60 a call, each with its sold price, currency and link, and with view=full the time of sale, the condition and whether an offer was accepted.
+
+## Dewu
+
+- [Dewu (POIZON) product price](https://dataxapi.com/apis/dewu/products/get.md) `GET /v1/dewu/products/get` $0.015 per call. Look up one Dewu (POIZON) product by ID: title, images and its lowest price in CNY, and with view=full the highest of the style.
+
+## Xianyu
+
+- [Xianyu listing details](https://dataxapi.com/apis/xianyu/products/get.md) `GET /v1/xianyu/products/get` $0.015 per call. Look up one Xianyu (Goofish) listing by ID: asking price, the seller's description and images, and with view=full whether shipping is free.
+- [Xianyu trending searches](https://dataxapi.com/apis/xianyu/keywords/trending.md) `GET /v1/xianyu/keywords/trending` $0.002 per call. Get the terms trending on Xianyu (Goofish) right now, in rank order: what second-hand buyers are looking for.
+- [Xianyu product search](https://dataxapi.com/apis/xianyu/products/search.md) `GET /v1/xianyu/products/search` $0.02 per call. Search second-hand listings on Xianyu (Goofish) by keyword: 20 a call with asking price, images, ID and link.
+- [Xianyu seller listings](https://dataxapi.com/apis/xianyu/sellers/products/list.md) `GET /v1/xianyu/sellers/products/list` $0.004 per call. Page through everything one Xianyu (Goofish) seller has listed: title, asking price and images.
+
+## Etsy
+
+- [Etsy listing details](https://dataxapi.com/apis/etsy/products/get.md) `GET /v1/etsy/products/get` $0.0003 per call. Look up one Etsy listing by its ID: title, base price, currency and every image.
+- [Etsy product search](https://dataxapi.com/apis/etsy/products/search.md) `GET /v1/etsy/products/search` $0.002 per call. Search Etsy listings by keyword: title, price, currency, images, and the shop's name and ID.
+
+## JD.com
+
+- [JD.com product details](https://dataxapi.com/apis/jd/products/get.md) `GET /v1/jd/products/get` $0.005 per call. Look up one JD.com product by ID: title, current price, every image and the shop's ID.
+- [JD.com product reviews](https://dataxapi.com/apis/jd/products/reviews/list.md) `GET /v1/jd/products/reviews/list` $0.02 per call. Page through the buyer reviews of a JD.com product: text, rating and date, up to 10 a page.
+- [JD.com product search](https://dataxapi.com/apis/jd/products/search.md) `GET /v1/jd/products/search` $0.02 per call. Search JD.com by keyword: 20 products a page with price, review count, shop and product ID.
+- [JD.com variant prices and stock](https://dataxapi.com/apis/jd/products/skus/list.md) `GET /v1/jd/products/skus/list` $0.025 per call. List the variants of a JD.com product by ID: name, price and whether each is in stock.
+
+## Shopee
+
+- [Shopee product search](https://dataxapi.com/apis/shopee/products/search.md) `GET /v1/shopee/products/search` $0.015 per call. Search Shopee Singapore by keyword: product ID, shop ID, price and images.
+- [Shopee product variants](https://dataxapi.com/apis/shopee/products/skus/list.md) `GET /v1/shopee/products/skus/list` $0.0015 per call. List every variant of a Shopee product by product and shop ID, and whether each can be bought now.
+
+## Shopify
+
+- [Shopify store products](https://dataxapi.com/apis/shopify/sellers/products/list.md) `GET /v1/shopify/sellers/products/list` $0.002 per call. Enter a Shopify store's domain and get up to 250 of its products in one call: title, price and images.
+
+## Taobao
+
+- [Taobao product search](https://dataxapi.com/apis/taobao/products/search.md) `GET /v1/taobao/products/search` $0.03 per call. Search Taobao and Tmall by keyword: title, price in CNY, images, shop name and product ID.
+- [Taobao shop products](https://dataxapi.com/apis/taobao/sellers/products/list.md) `GET /v1/taobao/sellers/products/list` $0.015 per call. List what one Taobao shop sells by its shop ID, up to 20 a call: title, list price, images and product ID.
+
+## Temu
+
+- [Temu product details](https://dataxapi.com/apis/temu/products/get.md) `GET /v1/temu/products/get` $0.005 per call. Look up one Temu product by ID: title, price, review count, images and the shop selling it.
+- [Temu product search](https://dataxapi.com/apis/temu/products/search.md) `GET /v1/temu/products/search` $0.003 per call. Search Temu by keyword: up to 40 products a call with price, review count, images and product ID.
+
+## Walmart
+
+- [Walmart product search](https://dataxapi.com/apis/walmart/products/search.md) `GET /v1/walmart/products/search` $0.003 per call. Search Walmart US by keyword: title, price, review count, images and item ID, up to 40 products a call.
+
+## Douban
+
+- [Douban book and music reviews](https://dataxapi.com/apis/douban/subjects/comments/list.md) `GET /v1/douban/subjects/comments/list` $0.003 per call. Page through the short reviews of a book or album on Douban from its link: text, stars, useful votes and date.
+- [Douban group topic replies](https://dataxapi.com/apis/douban/topics/comments/list.md) `GET /v1/douban/topics/comments/list` $0.003 per call. Get the replies to a Douban group topic from its link: text, author, likes and date, 10 a call.
+
+## Hongguo
+
+- [Hongguo short drama details](https://dataxapi.com/apis/hongguo/series/get.md) `GET /v1/hongguo/series/get` $0.0035 per call. Look up a short drama on Hongguo (红果) by ID: title, genre tags, synopsis, total episodes and how many are out.
+
+## Web
+
+- [URL to Markdown](https://dataxapi.com/apis/web/pages/get.md) `GET /v1/web/pages/get` $0.0015 per call. Give a URL and get the page back as Markdown with its title and description, ready for an AI to read.
+- [Web page HTML](https://dataxapi.com/apis/web/html/get.md) `GET /v1/web/html/get` $0.0015 per call. Give a URL and get the page's HTML, title, description and final address after redirects.
+- [Site crawl](https://dataxapi.com/apis/web/pages/list.md) `GET /v1/web/pages/list` $0.0015 per call. Give one address and get the title and text of up to 10 pages of the same site in one call.
+- [Site URL discovery](https://dataxapi.com/apis/web/urls/list.md) `GET /v1/web/urls/list` $0.0015 per call. Give one address and list the pages found on the same site, up to 10 a call.
+- [Web search](https://dataxapi.com/apis/web/results/search.md) `GET /v1/web/results/search` $0.0015 per call. Search the web by keyword and get up to 10 pages: title, link and snippet. Made for giving an AI assistant the web.
+- [Full-page screenshot](https://dataxapi.com/apis/web/screenshots/get.md) `GET /v1/web/screenshots/get` $0.00234 per call. Give a URL and get a PNG of the whole page from top to bottom, with its size.
+
+## DuckDuckGo
+
+- [DuckDuckGo search results](https://dataxapi.com/apis/duckduckgo/results/search.md) `GET /v1/duckduckgo/results/search` $0.0015 per call. Get DuckDuckGo's web results for a query: position, title, link and snippet, 20 a call. Works with site: to stay on one site.
+
+## Brave
+
+- [Brave search results](https://dataxapi.com/apis/brave/results/search.md) `GET /v1/brave/results/search` $0.0009 per call. Get Brave Search's web results for a query: position, title, link and snippet, by country, 20 a call.
+
+## Google Search
+
+- [Google search with page text](https://dataxapi.com/apis/google_search/sources/search.md) `GET /v1/google_search/sources/search` $0.0075 per call. Search Google and get the text of up to five result pages as Markdown in the same call, ready for an AI to read.
+- [Google search results](https://dataxapi.com/apis/google_search/results/search.md) `GET /v1/google_search/results/search` $0.0009 per call. Get Google's organic results for a query: position, title, link and snippet, by country, language and city, up to two pages.
+- [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related.md) `GET /v1/google_search/keywords/related` $0.0009 per call. Enter a word and get what the Google search box suggests now, in order, by country and language.
+- [Google Images search](https://dataxapi.com/apis/google_search/images/search.md) `GET /v1/google_search/images/search` $0.0009 per call. Search Google Images by keyword: image link, size, thumbnail and the page each is on, 20 a call.
+- [Google Scholar search](https://dataxapi.com/apis/google_search/scholar/search.md) `GET /v1/google_search/scholar/search` $0.002 per call. Search Google Scholar by keyword: paper title, year, publication, citation count, snippet and PDF link.
+- [Google Patents search](https://dataxapi.com/apis/google_search/patents/search.md) `GET /v1/google_search/patents/search` $0.0009 per call. Search Google Patents by keyword: publication number, title, assignee, inventor, filing and publication dates, and PDF link.
+- [Google local results](https://dataxapi.com/apis/google_search/local_results/search.md) `GET /v1/google_search/local_results/search` $0.0003 per call. Get the local businesses Google shows for a keyword and city: 20 a call with address, rating, review count and coordinates.
+- [Google News search](https://dataxapi.com/apis/google_search/news/search.md) `GET /v1/google_search/news/search` $0.0003 per call. Search Google News by keyword: headline, publisher, time published, link and snippet, 20 a call.
+- [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history.md) `GET /v1/google_search/keywords/history` $0.004 per call. See how searches for a term moved on Google over the last 12 months (0 to 100), by country.
+- [Google Jobs search](https://dataxapi.com/apis/google_search/jobs/search.md) `GET /v1/google_search/jobs/search` $0.002 per call. Search the openings Google gathers from job sites: title, company, location, description and every apply link.
+- [Google AI Overviews](https://dataxapi.com/apis/google_search/ai_overviews/get.md) `POST /v1/google_search/ai_overviews/get` $0.00192 per call. See the AI Overview Google shows for a search: its full text and the pages it cites. Options include country, US state, city.
+- [Google AI Mode answers](https://dataxapi.com/apis/google_search/ai_mode/get.md) `POST /v1/google_search/ai_mode/get` $0.00372 per call; $0.0006 more for a full screenshot, only when delivered. Ask Google's AI Mode a question and get the full answer and the pages it cites. Options include country, US state, city, full screenshots.
+- [Google AI Overviews (full)](https://dataxapi.com/apis/google_search/full/ai_overviews/get.md) `POST /v1/google_search/full/ai_overviews/get` $0.00564 per call. Get the expanded AI Overview from Google US with all of its citations, for questions up to 2,000 characters.
+- [Google SERP](https://dataxapi.com/apis/google_search/full/results/search.md) `GET /v1/google_search/full/results/search` $0.00138 per call. Get a whole Google US results page in one call: ranked organic results plus People Also Ask, related searches, videos and products.
+- [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list.md) `POST /v1/google_search/links/list` $0.00018 per call. Turn up to 20 Google redirect links into the addresses they point to, in one call.
+- [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get.md) `POST /v1/google_search/keywords/volume/get` $0.162 per call. Get the US monthly search volume of up to 1,000 keywords in one call, with month-by-month figures.
+
+## Baidu
+
+- [Baidu search results](https://dataxapi.com/apis/baidu/results/search.md) `POST /v1/baidu/results/search` $0.005 per call. Get Baidu's web results for a query: position, title, link and snippet, each marked as an ad or organic.
+- [Baidu AI Search answers](https://dataxapi.com/apis/baidu/answers/get.md) `POST /v1/baidu/answers/get` $0.0075 per call. Ask Baidu AI Search a question and get the full answer and the pages it cites: what Baidu users read first.
+
+## App Store
+
+- [App Store app details](https://dataxapi.com/apis/app_store/apps/get.md) `GET /v1/app_store/apps/get` $0.0009 per call. Look up one app on the US App Store by ID: description, developer, rating, price, current version and last update.
+- [App Store search](https://dataxapi.com/apis/app_store/apps/search.md) `GET /v1/app_store/apps/search` $0.0009 per call. Search the App Store by keyword and country: developer, rating, number of ratings, price, version and app ID.
+- [App Store reviews](https://dataxapi.com/apis/app_store/apps/reviews/list.md) `GET /v1/app_store/apps/reviews/list` $0.003 per call. Page through an app's App Store reviews by country: title, text, stars, app version and date, 30 a page.
+
+## Google Play
+
+- [Google Play app details](https://dataxapi.com/apis/google_play/apps/get.md) `GET /v1/google_play/apps/get` $0.0009 per call. Look up one Google Play app by package name: description, developer, rating, review count, installs and last update, by country.
+- [Google Play search](https://dataxapi.com/apis/google_play/apps/search.md) `GET /v1/google_play/apps/search` $0.0009 per call. Search Google Play by keyword and country: developer, rating, price, installs and package name.
+- [Google Play reviews](https://dataxapi.com/apis/google_play/apps/reviews/list.md) `GET /v1/google_play/apps/reviews/list` $0.003 per call. Page through an app's Google Play reviews: text, stars, app version, date and the developer's reply, 40 a page, by country and language.
+
+## Trustpilot
+
+- [Trustpilot reviews](https://dataxapi.com/apis/trustpilot/companies/reviews/list.md) `GET /v1/trustpilot/companies/reviews/list` $0.002 per call. Enter a company's website domain and get its 20 latest Trustpilot reviews: title, text, stars and date.
+
+## Airbnb
+
+- [Airbnb reviews](https://dataxapi.com/apis/airbnb/listings/reviews/list.md) `GET /v1/airbnb/listings/reviews/list` $0.003 per call. Get an Airbnb listing's guest reviews by ID: text, rating, date and the host's reply, optionally only those since a day.
+- [Airbnb listings search](https://dataxapi.com/apis/airbnb/listings/search.md) `GET /v1/airbnb/listings/search` $0.003 per call. Search Airbnb by destination: title, price shown, check-in and check-out dates, rating, review count and image.
+
+## Tripadvisor
+
+- [Tripadvisor reviews](https://dataxapi.com/apis/tripadvisor/places/reviews/list.md) `GET /v1/tripadvisor/places/reviews/list` $0.0009 per call. Page through the Tripadvisor reviews of a hotel, restaurant or attraction from its link: title, text, rating and date.
+
+## Company data
+
+- [Company search](https://dataxapi.com/apis/company/profiles/search.md) `GET /v1/company/profiles/search` $0.0065 per call. Describe a business in words and find the companies that match: name, domain, description, city, headcount and year founded, by country.
+- [Company data by domain](https://dataxapi.com/apis/company/profiles/get.md) `GET /v1/company/profiles/get` $0.025 per call. Look up a company by its website domain: name, description, industry, size, year founded and LinkedIn page.
+
+## Similarweb
+
+- [Similarweb website traffic](https://dataxapi.com/apis/similarweb/sites/metrics.md) `GET /v1/similarweb/sites/metrics` $0.002 per call. Look up a website's monthly visits, global rank, bounce rate and visit time by domain, with the share from direct, organic, paid and referral.
+
+## SEO data
+
+- [Domain rating and organic traffic](https://dataxapi.com/apis/seo/domains/metrics.md) `GET /v1/seo/domains/metrics` $0.0075 per call. Look up a domain's rating (DR), monthly organic traffic, traffic value, backlinks and referring domains in one call.
+- [Backlinks of a domain](https://dataxapi.com/apis/seo/domains/backlinks/list.md) `GET /v1/seo/domains/backlinks/list` $0.015 per call. List the links pointing to a domain: source page, target page, title, anchor text and the source's domain rating.
+- [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list.md) `GET /v1/seo/domains/ranked_keywords/list` $0.065 per call. List the keywords a domain ranks for on Google US: position, monthly volume, difficulty and landing page, up to 100 a call.
+- [Keyword ideas and difficulty](https://dataxapi.com/apis/seo/keywords/related.md) `GET /v1/seo/keywords/related` $0.0055 per call. Enter a keyword and country and get related keywords and the questions people ask, each with a volume range and difficulty, up to 40 a call.
+
+## Indeed
+
+- [Indeed job details](https://dataxapi.com/apis/indeed/jobs/get.md) `GET /v1/indeed/jobs/get` $0.002 per call. Look up one Indeed job by ID: company, location, full description, salary range and apply link.
+- [Indeed job search](https://dataxapi.com/apis/indeed/jobs/search.md) `GET /v1/indeed/jobs/search` $0.0003 per call. Search Indeed US jobs by keyword and city: title, company, location, description, salary range and apply link.
+
+## Glassdoor
+
+- [Glassdoor jobs by company](https://dataxapi.com/apis/glassdoor/jobs/search.md) `GET /v1/glassdoor/jobs/search` $0.003 per call. List a company's openings from its Glassdoor page: location, description, salary range and apply link.
+
+## Yelp
+
+- [Yelp reviews](https://dataxapi.com/apis/yelp/places/reviews/list.md) `GET /v1/yelp/places/reviews/list` $0.0003 per call. Page through a business's Yelp reviews by ID: text, stars and date, or only the reviews that mention a word.
+
+## Zillow
+
+- [Zillow property search](https://dataxapi.com/apis/zillow/listings/search.md) `GET /v1/zillow/listings/search` $0.003 per call. Search Zillow homes by city and state: address, beds, baths, area and link, 20 a page.
+- [Zillow property details and Zestimate](https://dataxapi.com/apis/zillow/listings/get.md) `GET /v1/zillow/listings/get` $0.002 per call. Look up one Zillow home by link: address, beds, baths, area, price and status, with its Zestimate and rent estimate.
+
+## ChatGPT
+
+- [ChatGPT answers with citations](https://dataxapi.com/apis/chatgpt/answers/get.md) `POST /v1/chatgpt/answers/get` $0.00216 per call. Send a question to ChatGPT on the web and get back the answer users see, the pages it cites and what it searched for. Options include country.
+- [ChatGPT mobile web answers (full)](https://dataxapi.com/apis/chatgpt/full/answers/get.md) `POST /v1/chatgpt/full/answers/get` $0.0027 per call; $0.0006 more for a full screenshot, only when delivered. Get the answer ChatGPT's mobile web page gives to a question, with the pages it cites and its searches. Options include country, US state, full screenshots.
+
+## Gemini
+
+- [Gemini answers with citations](https://dataxapi.com/apis/gemini/answers/get.md) `POST /v1/gemini/answers/get` $0.0027 per call; $0.0006 more for a full screenshot, only when delivered. Send a question to Gemini on the web and get back the full answer and the pages it cites. Options include country, US state, full screenshots.
+
+## Perplexity
+
+- [Perplexity answers with citations](https://dataxapi.com/apis/perplexity/answers/get.md) `POST /v1/perplexity/answers/get` $0.00384 per call; $0.0006 more for a full screenshot, only when delivered. Send a question to Perplexity on the web and get back the full answer and every source it lists. Options include country, full screenshots. Collected while signed in. Account history may affect the answer.
+- [Perplexity Sonar API answers](https://dataxapi.com/apis/perplexity/api/answers/get.md) `POST /v1/perplexity/api/answers/get` $0.01104 per call. Ask Perplexity's own Sonar API a question with web search: answer and sources in seconds, to compare with the web version.
+
+## DeepSeek
+
+- [DeepSeek API answers with web search](https://dataxapi.com/apis/deepseek/answers/get.md) `POST /v1/deepseek/answers/get` $0.00768 per call. Have DeepSeek answer a question with web search over its official API: text and sources, usually within ten seconds, searching as from Guangzhou or Chengdu.
+- [DeepSeek app answers](https://dataxapi.com/apis/deepseek/app/answers/get.md) `POST /v1/deepseek/app/answers/get` $0.02652 per call; $0.02292 more for a full screenshot; $0.02292 more for deep thinking, only when delivered. Send a question to the DeepSeek app and get the answer users see and the pages it cites, which is not what the official API returns. Options include thinking mode, full or mention-only screenshots. Official share links are included when available with screenshots. Collected while signed in. Account history may affect the answer.
+- [DeepSeek web answers](https://dataxapi.com/apis/deepseek/web/answers/get.md) `POST /v1/deepseek/web/answers/get` $0.02292 per call; $0.02292 more for a full screenshot; $0.02292 more for deep thinking, only when delivered. Read DeepSeek’s web answer, cited pages and snippets, with reasoning when available. Options include province, thinking mode, full or mention-only screenshots. Official share links are included when available with screenshots.
+
+## Qwen
+
+- [Qwen web answers](https://dataxapi.com/apis/qwen/answers/get.md) `POST /v1/qwen/answers/get` $0.0075 per call. Send a question to Alibaba's Qwen on the web and get the full answer, the pages it cites and its searches.
+- [Qwen app answers](https://dataxapi.com/apis/qwen/app/answers/get.md) `POST /v1/qwen/app/answers/get` $0.02292 per call; $0.02292 more for a full screenshot, only when delivered. Send a question to Alibaba's Qwen app and get the answer users see and the pages it cites. Options include full or mention-only screenshots. Collected while signed in. Account history may affect the answer.
+- [Qwen web answers with optional screenshots](https://dataxapi.com/apis/qwen/web/answers/get.md) `POST /v1/qwen/web/answers/get` $0.02292 per call; $0.02292 more for a full screenshot; $0.02292 more for deep thinking, only when delivered. See how Qwen answers on the web in a given province, including searches and sources. Options include province, thinking mode, full or mention-only screenshots.
+
+## ERNIE
+
+- [ERNIE web answers](https://dataxapi.com/apis/ernie/answers/get.md) `POST /v1/ernie/answers/get` $0.00252 per call. Send a question to Baidu's ERNIE on the web and get the full answer and the pages it cites.
+- [ERNIE app answers](https://dataxapi.com/apis/ernie/app/answers/get.md) `POST /v1/ernie/app/answers/get` $0.02652 per call; $0.02292 more for a full screenshot, only when delivered. Send a question to Baidu's ERNIE app and get the answer users see and the pages it cites. Options include full or mention-only screenshots. Official share links are included when available with screenshots. Collected while signed in. Account history may affect the answer.
+- [ERNIE web answers (full)](https://dataxapi.com/apis/ernie/full/answers/get.md) `POST /v1/ernie/full/answers/get` $0.0075 per call. Get the complete ERNIE web answer with all of its citations, for questions up to 1,000 characters.
+- [ERNIE web answers with optional screenshots](https://dataxapi.com/apis/ernie/web/answers/get.md) `POST /v1/ernie/web/answers/get` $0.02292 per call; $0.02292 more for a full screenshot, only when delivered. Get ERNIE’s web response with sources, follow-ups and any product, video or consultation cards shown. Options include province, full or mention-only screenshots. Official share links are included when available with screenshots.
+
+## Doubao
+
+- [Doubao web answers, signed out](https://dataxapi.com/apis/doubao/answers/get.md) `POST /v1/doubao/answers/get` $0.0075 per call. Get what Doubao's website answers without signing in, with the pages it cites, at about a third of the signed-in price.
+- [Doubao web answers](https://dataxapi.com/apis/doubao/web/answers/get.md) `POST /v1/doubao/web/answers/get` $0.02292 per call; $0.02292 more for a full screenshot; $0.02292 more for deep thinking, only when delivered. Send a question to Doubao on the web, signed in, and get the answer, the pages it cites and its searches. Options include province, thinking mode, full or mention-only screenshots. Official share links are included when available with screenshots. Collected while signed in. Account history may affect the answer.
+- [Doubao app answers](https://dataxapi.com/apis/doubao/app/answers/get.md) `POST /v1/doubao/app/answers/get` $0.02292 per call; $0.02292 more for a full screenshot; $0.02292 more for deep thinking, only when delivered. Send a question to the Doubao app and get back the answer users see, the pages it cites and its searches. Options include thinking mode, full or mention-only screenshots. Official share links are included when available with screenshots. Collected while signed in. Account history may affect the answer.
+
+## Copilot
+
+- [Copilot answers with citations](https://dataxapi.com/apis/copilot/answers/get.md) `POST /v1/copilot/answers/get` $0.00498 per call. Send a question to Copilot on the web and get back the full answer and the pages it cites. Options include country.
+
+## Claude
+
+- [Claude answers with web search](https://dataxapi.com/apis/claude/answers/get.md) `POST /v1/claude/answers/get` $0.02268 per call. Have Claude answer a question with web search over its official API: text, cited pages and searches, usually within ten seconds.
+- [Claude web answers](https://dataxapi.com/apis/claude/web/answers/get.md) `POST /v1/claude/web/answers/get` $0.00936 per call. See Claude’s full web response, with sources when it searches the web. Options include country.
+
+## Yuanbao
+
+- [Yuanbao web answers](https://dataxapi.com/apis/yuanbao/answers/get.md) `POST /v1/yuanbao/answers/get` $0.02292 per call; $0.02292 more for a full screenshot; $0.02292 more for deep thinking, only when delivered. Send a question to Tencent Yuanbao on the web and get the answer with the WeChat articles and pages it cites. Options include province, thinking mode, full or mention-only screenshots. Official share links are included when available with screenshots.
+- [Yuanbao app answers](https://dataxapi.com/apis/yuanbao/app/answers/get.md) `POST /v1/yuanbao/app/answers/get` $0.02292 per call; $0.02292 more for a full screenshot; $0.02292 more for deep thinking, only when delivered. Send a question to Tencent's Yuanbao app and get the full answer with the WeChat articles and pages it cites. Options include thinking mode, full or mention-only screenshots. Official share links are included when available with screenshots. Collected while signed in. Account history may affect the answer.
+
+## Meta AI
+
+- [Meta AI answers](https://dataxapi.com/apis/meta_ai/answers/get.md) `POST /v1/meta_ai/answers/get` $0.0045 per call. Send a question to Meta AI on the web and get the full answer and its sources: what the assistant behind Facebook and Instagram says.
+- [Meta AI web answers (full)](https://dataxapi.com/apis/meta_ai/full/answers/get.md) `POST /v1/meta_ai/full/answers/get` $0.0045 per call; $0.0006 more for a full screenshot, only when delivered. Get Meta AI’s local answer, cited sources and any place cards with addresses and ratings. Options include country, US state, full screenshots.
+
+## Bing
+
+- [Bing Copilot Search answers](https://dataxapi.com/apis/bing/copilot_search/get.md) `POST /v1/bing/copilot_search/get` $0.00156 per call. Get the answer Copilot gives inside Bing search and the pages it cites: the AI answer Bing users see first.
+- [Bing Copilot Search answers (full)](https://dataxapi.com/apis/bing/full/copilot_search/get.md) `POST /v1/bing/full/copilot_search/get` $0.00564 per call; $0.0006 more for a full screenshot, only when delivered. Get the complete Bing Copilot Search answer with all of its citations. Options include country, US state, full screenshots.
+- [Bing SERP](https://dataxapi.com/apis/bing/full/results/search.md) `GET /v1/bing/full/results/search` $0.0045 per call. Get a whole Bing US results page in one call: organic results, ads, related searches, and the AI summary with its citations.
+
+## Naver
+
+- [Naver AI Briefing](https://dataxapi.com/apis/naver/ai_briefing/get.md) `POST /v1/naver/ai_briefing/get` $0.00252 per call. Get the AI Briefing at the top of Naver, Korea's search engine: its full text and the pages it cites.
+- [Naver AI Tab answers](https://dataxapi.com/apis/naver/ai_tab/get.md) `POST /v1/naver/ai_tab/get` $0.00252 per call. Ask Naver's AI Tab a question and get the full answer and the pages it cites.
+- [Naver AI Briefing (full)](https://dataxapi.com/apis/naver/full/ai_briefing/get.md) `POST /v1/naver/full/ai_briefing/get` $0.00564 per call. Get the expanded Naver AI Briefing with all of its citations, for questions up to 2,000 characters.
+- [Naver AI Tab answers (full)](https://dataxapi.com/apis/naver/full/ai_tab/get.md) `POST /v1/naver/full/ai_tab/get` $0.00564 per call. Get the complete Naver AI Tab answer with all of its citations, for questions up to 2,000 characters.
+- [Naver search results](https://dataxapi.com/apis/naver/results/search.md) `GET /v1/naver/results/search` $0.00108 per call. Get the results page of Naver, Korea's search engine: position, title, link, snippet and date, plus the ads shown.
+
+## Zhipu
+
+- [Zhipu AI answers](https://dataxapi.com/apis/zhipu/answers/get.md) `POST /v1/zhipu/answers/get` $0.07608 per call. Send a question to Zhipu's assistant on the web and get the full answer and the pages it cites. Official share links are included when available.
+
+## Metaso
+
+- [Metaso AI search answers](https://dataxapi.com/apis/metaso/answers/get.md) `POST /v1/metaso/answers/get` $0.07608 per call. Ask Metaso, a Chinese AI search engine, a question and get the full answer and the sources it lists. Official share links are included when available.
+
+## Ant Afu
+
+- [Ant Afu answers](https://dataxapi.com/apis/afu/answers/get.md) `POST /v1/afu/answers/get` $0.02652 per call; $0.02292 more for a full screenshot; $0.02292 more for deep thinking, only when delivered. Send a health question to Ant Group's Afu on the web and get the full answer and its sources. Options include province, thinking mode, full or mention-only screenshots. Official share links are included when available with screenshots.
+
+## Quark
+
+- [Quark AI search answers](https://dataxapi.com/apis/quark/search/get.md) `POST /v1/quark/search/get` $0.02292 per call; $0.02292 more for a full screenshot, only when delivered. Get the AI answer inside Quark search, Alibaba's search app, and the pages it cites. Options include province, full or mention-only screenshots.
+- [Quark chat answers](https://dataxapi.com/apis/quark/chat/get.md) `POST /v1/quark/chat/get` $0.02292 per call; $0.02292 more for a full screenshot, only when delivered. Send a question to Quark's AI chat and get the full answer and the pages it cites. Options include province, full or mention-only screenshots. Official share links are included when available with screenshots.
+
+## Grok
+
+- [Grok web answers](https://dataxapi.com/apis/grok/answers/get.md) `POST /v1/grok/answers/get` $0.00522 per call; $0.0006 more for a full screenshot, only when delivered. Get Grok’s web response along with its searches, sources and suggested follow-up questions. Options include country, full screenshots.
+
+## Kimi
+
+- [Kimi app answers](https://dataxapi.com/apis/kimi/app/answers/get.md) `POST /v1/kimi/app/answers/get` $0.02292 per call; $0.02292 more for a full screenshot; $0.02292 more for deep thinking, only when delivered. See the response in the Kimi mobile app, including the sources it cites and the searches it ran. Options include thinking mode, full or mention-only screenshots. Official share links are included when available with screenshots. Collected while signed in. Account history may affect the answer.
+
+## iFLYTEK Spark
+
+- [iFLYTEK Spark web answers](https://dataxapi.com/apis/spark/answers/get.md) `POST /v1/spark/answers/get` $0.07608 per call. Get Spark’s web answer, source snippets, search steps and any reasoning it provides. Official share links are included when available.
+
+## Bing China
+
+- [Bing China AI Search answers](https://dataxapi.com/apis/bing_cn/ai_search/get.md) `POST /v1/bing_cn/ai_search/get` $0.02292 per call; $0.02292 more for a full screenshot, only when delivered. Check whether Bing China shows an AI answer and get its text and sources. Most queries return no_answer, billed at the usual price. Options include province, full or mention-only screenshots.
+
+## Yahoo
+
+- [Yahoo search results](https://dataxapi.com/apis/yahoo/results/search.md) `GET /v1/yahoo/results/search` $0.0036 per call. Get Yahoo's results page for a query: position, title, link, snippet, related searches and ads.
+
+## AI prompt volume
+
+- [AI search volume](https://dataxapi.com/apis/ai_search/keywords/volume/get.md) `POST /v1/ai_search/keywords/volume/get` $0.0180/call + $0.00018/keyword. Estimate how often people in the US ask AI assistants about a keyword each month, up to 1,000 keywords a call, with month-by-month figures.
+
+## GPT Image
+
+- [GPT Image API](https://dataxapi.com/apis/gpt_image/images/generate.md) `POST /v1/gpt_image/images/generate` From $0.00474/image. Generate images from a prompt with GPT Image 2.6, 2.5 or 2, with reference images and three quality levels, and fetch the original file by job ID.
+
+## Nano Banana
+
+- [Nano Banana API](https://dataxapi.com/apis/nano_banana/images/generate.md) `POST /v1/nano_banana/images/generate` From $0.0336/image. Generate or edit images from a prompt with Nano Banana 3, from 1K to 8K, with reference images, and fetch the original file by job ID.
+
+## Upwork
+
+- [Upwork freelance project search](https://dataxapi.com/apis/upwork/jobs/search.md) `GET /v1/upwork/jobs/search` $0.003 per call. Search projects by keyword and contract type for posting times and available budgets or rates. Get and pay for whole pages of up to 20 projects. Empty pages are free. Pages may overlap in time.
+
+## Seedream
+
+- [Seedream API](https://dataxapi.com/apis/seedream/images/generate.md) `POST /v1/seedream/images/generate` From $0.0350/image. Generate 1K or 2K images from a prompt with ByteDance's Seedream 5.5 or 5.0 Pro, and fetch the original file by job ID.
+
+## Seedance
+
+- [Seedance API](https://dataxapi.com/apis/seedance/videos/generate.md) `POST /v1/seedance/videos/generate` From $0.03402/second. Generate video from a prompt or from first and last frames with ByteDance's Seedance 2.0 to 2.6, from 480p to 4K by version, billed by the second.
+
+## Wan
+
+- [Wan video API](https://dataxapi.com/apis/wan/videos/generate.md) `POST /v1/wan/videos/generate` From $0.0500/second. Generate video from a prompt or from first and last frames with Alibaba's Wan 3.0, from 480p to 1080p by version, billed by the second.
+
+## Hailuo
+
+- [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate.md) `POST /v1/hailuo/videos/generate` From $0.0800/second. Generate 768p video from a prompt or from first and last frames with MiniMax's Hailuo H3, billed by the second.
+
+## PixVerse
+
+- [PixVerse API](https://dataxapi.com/apis/pixverse/videos/generate.md) `POST /v1/pixverse/videos/generate` From $0.035556/second. Generate video from a prompt or from first and last frames with PixVerse V7, 480p to 2K, billed by the second.
+
+## Kling
+
+- [Kling API](https://dataxapi.com/apis/kling/videos/generate.md) `POST /v1/kling/videos/generate` From $0.0940/second. Generate video from a prompt or from first and last frames with Kling 4.5, 4.0 or 4.0 Flash, at 720p or 1080p by version, billed by the second.
 
 ## Trend boards
 

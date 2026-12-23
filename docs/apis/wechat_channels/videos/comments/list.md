@@ -9,17 +9,19 @@ Get a page of top-level comments on a WeChat Channels video by its ID: text, com
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: up to 30 a page, a page, with a cursor for the next
 - Returns the standard comment object, the same on every platform
+- Need the video ID? [WeChat Channels video search](https://dataxapi.com/apis/wechat_channels/videos/search/) → `id` · $0.0400 for one call each
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=wechat_channels.videos.comments.list&params=%7B%22id%22%3A%2214559898883113486609%22%7D)
 - In Chinese: [微信视频号作品评论 API](https://dataxapi.com/zh/apis/wechat_channels/videos/comments/list/)
 
 ## What you get
 
-The first 2 rows of a response recorded 2026-10-13 03:25 UTC.
+Recorded 2026-10-13 03:25 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
-| --- | --- |
-| published_at | 2024-12-31 20:01 UTC |
-| metrics.likes | 349 |
+| Comment | Author | Likes | Posted (UTC) |
+| --- | --- | --- | --- |
+| 岁序更替 万象更新 你好 2025… | 薯… | 132 | 2024-12-31 23:22 |
+| 刚刚睡醒，谁懂啊… | 芷… | 41 | 2024-12-31 20:36 |
+| 岁序更替，万象更新 心怀暖阳，梦想… | 林… | 10 | 2025-01-01 00:21 |
 
 ## Parameters
 
@@ -79,7 +81,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.1 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -373,7 +375,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Bilibili video comments](https://dataxapi.com/apis/bilibili/videos/comments/list/), [Douyin video comments](https://dataxapi.com/apis/douyin/videos/comments/list/), [Kuaishou video comments](https://dataxapi.com/apis/kuaishou/videos/comments/list/), [Facebook post comments](https://dataxapi.com/apis/facebook/posts/comments/list/), [Instagram post comments](https://dataxapi.com/apis/instagram/posts/comments/list/), [TikTok video comments](https://dataxapi.com/apis/tiktok/videos/comments/list/), [Weibo post comments](https://dataxapi.com/apis/weibo/posts/comments/list/), [X post replies](https://dataxapi.com/apis/x/posts/replies/list/), [Xiaohongshu note comments](https://dataxapi.com/apis/xiaohongshu/notes/comments/list/), [YouTube video comments](https://dataxapi.com/apis/youtube/videos/comments/list/), [Reddit post comments](https://dataxapi.com/apis/reddit/posts/comments/list/), [Zhihu answer comments](https://dataxapi.com/apis/zhihu/answers/comments/list/)
 
@@ -407,4 +409,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/wechat_channels/videos/comments/list/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_channels/videos/comments/list/)

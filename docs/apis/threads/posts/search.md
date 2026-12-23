@@ -14,17 +14,13 @@ Find Threads posts by search terms: text, author, time, likes, replies, reposts;
 
 ## What you get
 
-The first 7 rows of a response recorded 2026-10-12 19:14 UTC.
+Recorded 2026-10-12 19:14 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
-| --- | --- |
-| type | image |
-| published_at | 2025-03-07 01:13 UTC |
-| author.verified | true |
-| metrics.likes | 43,152 |
-| metrics.comments | 3,630 |
-| metrics.shares | 1,775 |
-| metrics.reposts | 3,369 |
+| Title or text | Author | Likes | Comments | Shares | Posted (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| IT’S GONE. Elon’s failed “starsh… | J… | 43,152 | 3,630 | 1,775 | 2025-03-07 01:13 |
+| Sino nasa qc now… | J… | 5 | 1 | — | 2026-10-12 18:44 |
+| Which brand of Zinc Supplements… | u… | 3 | 4 | — | 2026-10-12 17:04 |
 
 ## Parameters
 
@@ -99,7 +95,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -389,13 +385,13 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Bilibili video search](https://dataxapi.com/apis/bilibili/videos/search/), [Douyin video search](https://dataxapi.com/apis/douyin/videos/search/), [Kuaishou video search](https://dataxapi.com/apis/kuaishou/videos/search/), [LinkedIn post search](https://dataxapi.com/apis/linkedin/posts/search/), [TikTok video search](https://dataxapi.com/apis/tiktok/videos/search/), [Weibo realtime search](https://dataxapi.com/apis/weibo/posts/search/), [X post search](https://dataxapi.com/apis/x/posts/search/), [Xiaohongshu note search](https://dataxapi.com/apis/xiaohongshu/notes/search/), [YouTube video search](https://dataxapi.com/apis/youtube/videos/search/), [WeChat Channels video search](https://dataxapi.com/apis/wechat_channels/videos/search/), [WeChat Search articles and videos](https://dataxapi.com/apis/wechat/posts/search/), [WeChat Search articles and videos (backup)](https://dataxapi.com/apis/wechat/backup/posts/search/), [WeChat Channels video search (backup)](https://dataxapi.com/apis/wechat_channels/backup/videos/search/), [Reddit post search](https://dataxapi.com/apis/reddit/posts/search/), [Zhihu content search](https://dataxapi.com/apis/zhihu/posts/search/), [Pinterest pin search](https://dataxapi.com/apis/pinterest/pins/search/), [Douyin video search (backup)](https://dataxapi.com/apis/douyin/backup/videos/search/)
 
-More Social media data on other platforms: [Douyin hashtag videos](https://dataxapi.com/apis/douyin/hashtags/videos/list/), [Bilibili user videos](https://dataxapi.com/apis/bilibili/users/videos/list/), [Bilibili video detail](https://dataxapi.com/apis/bilibili/videos/get/), [Bilibili popular videos](https://dataxapi.com/apis/bilibili/videos/trending/), [Douyin trend-index creator top videos](https://dataxapi.com/apis/douyin/index/creators/videos/list/), [Douyin trend-index keyword hot videos](https://dataxapi.com/apis/douyin/index/videos/search/), [Douyin user videos](https://dataxapi.com/apis/douyin/users/videos/list/), [Douyin video detail](https://dataxapi.com/apis/douyin/videos/get/), [Douyin video play count](https://dataxapi.com/apis/douyin/videos/metrics/), [Douyin related videos](https://dataxapi.com/apis/douyin/videos/related/)
+More Social media data on other platforms: [Douyin hashtag videos](https://dataxapi.com/apis/douyin/hashtags/videos/list/), [Bilibili user videos](https://dataxapi.com/apis/bilibili/users/videos/list/), [Bilibili video detail](https://dataxapi.com/apis/bilibili/videos/get/), [Bilibili popular videos](https://dataxapi.com/apis/bilibili/videos/trending/), [Douyin trend-index creator top videos](https://dataxapi.com/apis/douyin/index/creators/videos/list/), [Douyin trend-index keyword hot videos](https://dataxapi.com/apis/douyin/index/videos/search/), [Douyin user videos](https://dataxapi.com/apis/douyin/users/videos/list/), [Douyin video detail](https://dataxapi.com/apis/douyin/videos/get/), [Douyin video play count](https://dataxapi.com/apis/douyin/videos/metrics/)
 
-Threads endpoints: [Threads post detail](https://dataxapi.com/apis/threads/posts/get/), [Threads post search](https://dataxapi.com/apis/threads/posts/search/), [Threads user profile](https://dataxapi.com/apis/threads/users/get/), [Threads user posts](https://dataxapi.com/apis/threads/users/posts/list/)
+Threads endpoints: [Threads post detail](https://dataxapi.com/apis/threads/posts/get/), [Threads post search](https://dataxapi.com/apis/threads/posts/search/), [Threads user profile](https://dataxapi.com/apis/threads/users/get/), [Threads user posts](https://dataxapi.com/apis/threads/users/posts/list/), [Threads user search](https://dataxapi.com/apis/threads/users/search/)
 
 Skills that use this endpoint: [Keyword search and mentions](https://dataxapi.com/skills/mentions/)
 
@@ -417,4 +413,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/threads/posts/search/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/threads/posts/search/)

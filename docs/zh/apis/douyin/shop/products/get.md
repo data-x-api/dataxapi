@@ -9,6 +9,7 @@
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：1 个对象, 一个商品对象
 - 返回商品，预览结构，以后可能调整
+- 没有商品编号？[抖音商品搜索](https://dataxapi.com/zh/apis/douyin/shop/products/search/) → `id` · 两步各调一次共 $0.0500
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=douyin.shop.products.get&params=%7B%22id%22%3A%223844860747389731062%22%7D)
 - 英文名：[Douyin product detail API](https://dataxapi.com/apis/douyin/shop/products/get/)
 
@@ -44,39 +45,35 @@
 | `url` | 链接 | 能直接打开的链接。 | `compact` | 有 |
 | `title` | 文本 | 商品标题。 | `compact` | 有 |
 | `description` | 文本 | 商品详情里的文字说明。长文本：精简档只保留前 500 个字符，并在 `warnings` 里写明。 | `standard` | 这个接口不提供 |
-| `price` | 金额 | 现价；有多个规格时是最低的那一档。在这个平台上：商品页上显示的优惠后价格，有多个规格时是最低的那一档；不一定是下单时实付的价。 | `compact` | 可能没有 |
-| `original_price` | 金额 | 打折前的价格；没有折扣时为 null。在这个平台上：优惠前的价格；页面上没有优惠时为 null。 | `standard` | 可能没有 |
+| `price` | 金额 | 现价；有多个规格时是最低的那一档。在这个平台上：商品页上显示的优惠后价格，有多个规格时是最低的那一档；不一定是下单时实付的价。 | `compact` | 有 |
+| `original_price` | 金额 | 打折前的价格；没有折扣时为 null。在这个平台上：优惠前的价格；页面上没有优惠时为 null。 | `standard` | 有 |
 | `currency` | 文本 | 价格的货币，ISO 4217 代码。 | `compact` | 有 |
 | `images` | 链接列表 | 商品图片地址。在这个平台上：商品页顶部的主图。 | `standard` | 有 |
 | `rating` | 数字 | 买家评分，满分 5。 | `compact` | 这个接口不提供 |
 | `metrics` | 对象 | 商品的数字。 | `compact` | 有 |
 | `metrics.sold` | 整数 | 已售件数。在这个平台上：商品页上显示的已售件数；“万”级的数是约数（见 approximate）。 | `compact` | 有 |
-| `metrics.reviews` | 整数 | 评价数。在这个平台上：商品页上显示的评价数；带“+”的是下限（见 approximate）。 | `compact` | 可能没有 |
+| `metrics.reviews` | 整数 | 评价数。在这个平台上：商品页上显示的评价数；带“+”的是下限（见 approximate）。 | `compact` | 有 |
 | `shop` | 对象 | 卖这件商品的店铺。 | `compact` | 有 |
 | `shop.id` | 文本 | 店铺编号。 | `compact` | 有 |
 | `shop.name` | 文本 | 店铺名。 | `compact` | 有 |
 | `ext.detail_images` | 链接列表 | 商品详情页里的长图（商家的图文说明，全是图片）。 | `full` | 有 |
 | `ext.assurances` | 文本列表 | 商品页上列的保障服务，平台的原话，如运费险、七天无理由退货；空列表只说明这次没取到，不说明没有。 | `full` | 有 |
-| `ext.shipping_shown` | 文本 | 商品页上显示的运费，平台的原话，如“免运费”；没显示时为 null。 | `full` | 可能没有 |
-| `ext.dispatch_shown` | 文本 | 商品页上显示的发货或送达时效，平台的原话：有的写几天内发货，有的写预计哪天送达，要分清是发货还是送达请看原话；没显示时为 null。 | `full` | 可能没有 |
-| `ext.ships_from` | 文本 | 商品页上显示的发货地，平台的原话，一般是省市，不是精确地址；没显示时为 null。 | `full` | 可能没有 |
-| `ext.variants` | 对象列表 | 规格组和每组的选项，按商品页的顺序，如颜色、尺码。 | `full` | 可能没有 |
-| `ext.variants[].name` | 文本 | 规格组的名字，如“颜色”。 | `full` | 可能没有 |
-| `ext.variants[].options` | 文本列表 | 这一组的选项，平台的原话。 | `full` | 可能没有 |
-| `ext.properties` | 对象列表 | 商品属性（参数表），如品牌、材质；值可能被平台省略了一部分。 | `full` | 可能没有 |
-| `ext.properties[].name` | 文本 | 属性名。 | `full` | 可能没有 |
-| `ext.properties[].value` | 文本 | 属性值，平台的原话。 | `full` | 可能没有 |
+| `ext.shipping_shown` | 文本 | 商品页上显示的运费，平台的原话，如“免运费”；没显示时为 null。 | `full` | 有 |
+| `ext.dispatch_shown` | 文本 | 商品页上显示的发货或送达时效，平台的原话：有的写几天内发货，有的写预计哪天送达，要分清是发货还是送达请看原话；没显示时为 null。 | `full` | 有 |
+| `ext.ships_from` | 文本 | 商品页上显示的发货地，平台的原话，一般是省市，不是精确地址；没显示时为 null。 | `full` | 有 |
+| `ext.variants` | 对象列表 | 规格组和每组的选项，按商品页的顺序，如颜色、尺码。 | `full` | 有 |
+| `ext.variants[].name` | 文本 | 规格组的名字，如“颜色”。 | `full` | 有 |
+| `ext.variants[].options` | 文本列表 | 这一组的选项，平台的原话。 | `full` | 有 |
+| `ext.properties` | 对象列表 | 商品属性（参数表），如品牌、材质；值可能被平台省略了一部分。 | `full` | 有 |
+| `ext.properties[].name` | 文本 | 属性名。 | `full` | 有 |
+| `ext.properties[].value` | 文本 | 属性值，平台的原话。 | `full` | 有 |
 | `ext.positive_rate` | 数字 | 好评率，0 到 1（0.904 是 90.4%）；平台没显示时为 null，不等于 0。 | `full` | 有 |
-| `ext.on_sale` | 是否 | 取数时是否在售；不等于每个规格都有货。 | `full` | 可能没有 |
+| `ext.on_sale` | 是否 | 取数时是否在售；不等于每个规格都有货。 | `full` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
-
-带 `id` 时：`price`、`original_price`、`metrics.reviews`、`ext.shipping_shown`、`ext.dispatch_shown`、`ext.ships_from`、`ext.variants`、`ext.properties`、`ext.on_sale` 可能没有；每次返回的 `meta.unavailable` 写明这一次给不了哪些。
-
-带 `url` 时：`price`、`original_price`、`metrics.reviews`、`ext.shipping_shown`、`ext.dispatch_shown`、`ext.ships_from`、`ext.variants`、`ext.properties`、`ext.on_sale` 可能没有；每次返回的 `meta.unavailable` 写明这一次给不了哪些。
 
 每条数据的典型体积：`compact` 454 B、`standard` 1.4 KB、`full` 5.1 KB（按 2026-12-09 13:06 UTC 录下的那次返回量的）。
 
@@ -93,7 +90,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0250 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -336,9 +333,9 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 电商数据的一部分。同一把 Key 还能用：社交媒体、达人、广告。
+这是 DataXAPI 电商数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
-抖音的接口：[抖音评论回复](https://dataxapi.com/zh/apis/douyin/comments/replies/list/)、[抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/)、[抖音热榜](https://dataxapi.com/zh/apis/douyin/trends/list/)、[抖音用户资料](https://dataxapi.com/zh/apis/douyin/users/get/)、[抖音达人互动与粉丝趋势](https://dataxapi.com/zh/apis/douyin/users/history/)、[抖音用户搜索](https://dataxapi.com/zh/apis/douyin/users/search/)、[抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list/)、[抖音视频评论](https://dataxapi.com/zh/apis/douyin/videos/comments/list/)、[抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get/)、[抖音视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/douyin/videos/transcript/get/)、[抖音视频播放量](https://dataxapi.com/zh/apis/douyin/videos/metrics/)、[抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related/)、[抖音视频搜索](https://dataxapi.com/zh/apis/douyin/videos/search/)、[抖音视频榜](https://dataxapi.com/zh/apis/douyin/videos/trending/)、[抖音搜索框联想词](https://dataxapi.com/zh/apis/douyin/keywords/related/)、[抖音无水印视频和图片下载地址](https://dataxapi.com/zh/apis/douyin/videos/media/get/)、[抖音音乐详情（背景音乐 MP3 和使用人数）](https://dataxapi.com/zh/apis/douyin/music/get/)、[抖音用户视频（备用版）](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list/)、[抖音视频搜索（备用版）](https://dataxapi.com/zh/apis/douyin/backup/videos/search/)
+抖音的接口：[抖音评论回复](https://dataxapi.com/zh/apis/douyin/comments/replies/list/)、[抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/)、[抖音热榜](https://dataxapi.com/zh/apis/douyin/trends/list/)、[抖音用户资料](https://dataxapi.com/zh/apis/douyin/users/get/)、[抖音达人互动与粉丝趋势](https://dataxapi.com/zh/apis/douyin/users/history/)、[抖音用户搜索](https://dataxapi.com/zh/apis/douyin/users/search/)、[抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list/)、[抖音视频评论](https://dataxapi.com/zh/apis/douyin/videos/comments/list/)、[抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get/)、[抖音视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/douyin/videos/transcript/get/)、[抖音视频播放量](https://dataxapi.com/zh/apis/douyin/videos/metrics/)、[抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related/)、[抖音视频搜索](https://dataxapi.com/zh/apis/douyin/videos/search/)、[抖音视频榜](https://dataxapi.com/zh/apis/douyin/videos/trending/)、[抖音搜索框联想词](https://dataxapi.com/zh/apis/douyin/keywords/related/)、[抖音直播搜索](https://dataxapi.com/zh/apis/douyin/lives/search/)、[抖音话题搜索](https://dataxapi.com/zh/apis/douyin/hashtags/search/)、[抖音音乐搜索](https://dataxapi.com/zh/apis/douyin/music/search/)、[抖音商品搜索](https://dataxapi.com/zh/apis/douyin/shop/products/search/)、[抖音商品详情](https://dataxapi.com/zh/apis/douyin/shop/products/get/)、[抖音商品评价](https://dataxapi.com/zh/apis/douyin/shop/products/reviews/list/)、[抖音无水印视频和图片下载地址](https://dataxapi.com/zh/apis/douyin/videos/media/get/)、[抖音音乐详情（背景音乐 MP3 和使用人数）](https://dataxapi.com/zh/apis/douyin/music/get/)、[抖音直播间状态](https://dataxapi.com/zh/apis/douyin/live/rooms/get/)、[抖音同款音乐作品](https://dataxapi.com/zh/apis/douyin/tracks/videos/list/)、[抖音 AI 搜索回答](https://dataxapi.com/zh/apis/douyin/ai_search/get/)、[抖音热词上榜历史](https://dataxapi.com/zh/apis/douyin/trends/history/list/)、[抖音批量作品详情](https://dataxapi.com/zh/apis/douyin/videos/batch/get/)、[抖音批量作者资料](https://dataxapi.com/zh/apis/douyin/users/batch/get/)、[抖音用户视频（备用版）](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list/)、[抖音视频搜索（备用版）](https://dataxapi.com/zh/apis/douyin/backup/videos/search/)
 
 抖音巨量算数的接口：[抖音巨量算数品牌指数趋势](https://dataxapi.com/zh/apis/douyin/index/brands/history/)、[抖音巨量算数品牌指数对比](https://dataxapi.com/zh/apis/douyin/index/brands/metrics/)、[抖音巨量算数达人热门视频](https://dataxapi.com/zh/apis/douyin/index/creators/videos/list/)、[抖音巨量算数达人粉丝画像](https://dataxapi.com/zh/apis/douyin/index/creators/audience/get/)、[抖音巨量算数达人核心指标](https://dataxapi.com/zh/apis/douyin/index/creators/metrics/)、[抖音巨量算数关键词人群画像](https://dataxapi.com/zh/apis/douyin/index/keywords/audience/get/)、[抖音巨量算数关键词热度趋势](https://dataxapi.com/zh/apis/douyin/index/keywords/history/)、[抖音巨量算数关联词](https://dataxapi.com/zh/apis/douyin/index/keywords/related/)、[抖音巨量算数实时热点](https://dataxapi.com/zh/apis/douyin/index/trends/list/)、[抖音巨量算数关键词热门视频](https://dataxapi.com/zh/apis/douyin/index/videos/search/)
 
@@ -378,4 +375,4 @@ $0.0250 一次。单次最高扣费 $0.0250。
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/douyin/shop/products/get/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/douyin/shop/products/get/)

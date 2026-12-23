@@ -1,10 +1,19 @@
 # LinkedIn API
 
-7 endpoints read LinkedIn: posts, companies, ad library. From $0.0020 a call. No LinkedIn login and no cookie; a failed call is free.
+13 endpoints read LinkedIn: posts, companies, ad library. From $0.0008 a call. No LinkedIn login and no cookie; a failed call is free.
 
-> 7 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 13 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| LinkedIn Ad Library search | Keyword · `GET /v1/linkedin/ads/search` | Ad list | $0.0020/call |
+| LinkedIn post search | Keyword · `GET /v1/linkedin/posts/search` | Post list | $0.0020/call |
+| LinkedIn job search | Keyword · `GET /v1/linkedin/jobs/search` | Job list | $0.0008/call |
+| LinkedIn company search | Keyword · `GET /v1/linkedin/companies/search` | Account list | $0.0080/call |
 
 ## linkedin.ads.get
 
@@ -68,3 +77,57 @@ Get what is said in the video of a LinkedIn post by its activity ID or link, as 
 - Request: `GET /v1/linkedin/posts/transcript/get`
 - Parameters: `id`, `url`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/linkedin/posts/transcript/get.md
+
+## linkedin.users.get
+
+Get a person's public LinkedIn profile by the handle in its link: name, headline, about, location, followers, connections, work history, education and skills. Only what the profile shows publicly; no email, phone or other contact details. One object a call; $0.0040 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: LinkedIn profile API
+- Request: `GET /v1/linkedin/users/get`
+- Parameters: `username`, `url`, `view`, `fields`; give exactly one of username, url
+- Whole contract: https://dataxapi.com/apis/linkedin/users/get.md
+
+## linkedin.users.posts.list
+
+Get the posts a person published on LinkedIn, newest first, by the handle in their profile's link: text, time, reactions, comments, reposts and pictures. Up to 50 a page, with more pages behind a cursor. Their own posts only, not others' posts they reposted. Up to 50 items a call; $0.0080 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: LinkedIn profile posts API
+- Request: `GET /v1/linkedin/users/posts/list`
+- Parameters: `username`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of username, url
+- Whole contract: https://dataxapi.com/apis/linkedin/users/posts/list.md
+
+## linkedin.jobs.search
+
+Search LinkedIn's public job listings by keyword, optionally in a place: title, the company hiring with its page and logo, where the work is, and the listing's link. Ten a page, with more pages behind a cursor. No description, pay or date posted. Up to 10 items a call; $0.0008 per call. Errors and timeouts are not charged.
+
+- Name: LinkedIn job search API
+- Request: `GET /v1/linkedin/jobs/search`
+- Parameters: `query` (required), `location`, `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/linkedin/jobs/search.md
+
+## linkedin.companies.search
+
+Search LinkedIn company pages by keyword, up to 20 in one answer and no further pages: ID, handle, name, logo, industry and place. The handle goes unchanged to the company page and company posts endpoints. Up to 20 items a call; $0.0080 per call. Errors and timeouts are not charged.
+
+- Name: LinkedIn company search API
+- Request: `GET /v1/linkedin/companies/search`
+- Parameters: `query` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/linkedin/companies/search.md
+
+## linkedin.posts.comments.list
+
+Get the newest 20 comments on a LinkedIn post, by the post's link, no further pages: text, time, likes, replies, whether pinned or edited, and the commenter's name, handle, picture and profile headline. Up to 20 items a call; $0.0050 per call. Errors and timeouts are not charged.
+
+- Name: LinkedIn post comments API
+- Request: `GET /v1/linkedin/posts/comments/list`
+- Parameters: `url` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/linkedin/posts/comments/list.md
+
+## linkedin.jobs.get
+
+Look up one LinkedIn job by ID: company, location, full description, date posted and apply link. One object a call; $0.0030 per call. Errors and timeouts are not charged.
+
+- Name: LinkedIn job details API
+- Request: `GET /v1/linkedin/jobs/get`
+- Parameters: `id` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/linkedin/jobs/get.md

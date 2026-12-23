@@ -1,6 +1,6 @@
 # Product（商品）对象
 
-2 个平台的 5 个接口都返回 Product（商品）对象，13 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0020 到 $0.0200。它是预览结构，之后可能调整。
+2 个平台的 5 个接口都返回 Product（商品）对象，13 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0020 起。它是预览结构，之后可能调整。
 
 给机器读：[product schema](https://dataxapi.com/openapi.json#/components/schemas/product)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -104,4 +104,4 @@
 
 ---
 
-最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/docs/objects/product/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/docs/objects/product/)

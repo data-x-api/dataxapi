@@ -1,10 +1,19 @@
 # TikTok API
 
-19 endpoints read TikTok: videos, hashtags, users, comments, ad library, Creative Center, TikTok Shop. From $0.0020 a call. No TikTok login and no cookie; a failed call is free.
+39 endpoints read TikTok: videos, hashtags, users, comments, ad library, Creative Center, TikTok Shop. From $0.0010 a call. No TikTok login and no cookie; a failed call is free.
 
-> 19 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 39 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| TikTok Ads Library search | Keyword · `GET /v1/tiktok/ads/search` | Ad list | $0.0020/call |
+| TikTok user search | Keyword · `GET /v1/tiktok/users/search` | Account list | $0.0020/call |
+| TikTok video search | Keyword · `GET /v1/tiktok/videos/search` | Post list | $0.0020/call |
+| TikTok Shop product search | Keyword · `GET /v1/tiktok/shop/products/search` | Product list | $0.0020/call |
 
 ## tiktok.ads.search
 
@@ -14,6 +23,15 @@ Search TikTok's public Ads Library (ads shown in Europe) by keyword or by the ad
 - Request: `GET /v1/tiktok/ads/search`
 - Parameters: `query`, `advertiser`, `cursor`, `limit`, `view`, `fields`; give exactly one of query, advertiser
 - Whole contract: https://dataxapi.com/apis/tiktok/ads/search.md
+
+## tiktok.ads.region.search
+
+Search a country's TikTok Ads Library by keyword or advertiser name. Covers the EU, EEA, United Kingdom, Brazil and Turkey, returning ad headlines, advertiser names, dates shown and reach brackets. Up to 12 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: TikTok Ads Library search by country API
+- Request: `GET /v1/tiktok/ads/region/search`
+- Parameters: `region` (required), `query`, `advertiser`, `window`, `cursor`, `limit`, `view`, `fields`; give exactly one of query, advertiser
+- Whole contract: https://dataxapi.com/apis/tiktok/ads/region/search.md
 
 ## tiktok.ads.get
 
@@ -41,6 +59,42 @@ Get one Top Ad of TikTok's Creative Center by its ID: the ad's video, caption, b
 - Request: `GET /v1/tiktok/creative_center/ads/get`
 - Parameters: `id` (required), `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/tiktok/creative_center/ads/get.md
+
+## tiktok.creative_center.ads.metrics
+
+Get one Top Ad of TikTok's Creative Center second by second (its page's "Interactive time analysis"): the click-through rate, conversion rate, clicks, conversions or viewer retention at each second of the video (one of the five), the seconds the Creative Center marks as highlights, and where the material stands in its industry. One object a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: TikTok Creative Center Top Ad second by second API
+- Request: `GET /v1/tiktok/creative_center/ads/metrics`
+- Parameters: `id` (required), `metric`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/creative_center/ads/metrics.md
+
+## tiktok.creative_center.ads.top.get
+
+Get TikTok Creative Center Top Ad details by material ID, including where it ran, its landing page, budget tier, click-through rank, campaign objectives and engagement counts. Includes Creative Center's keywords, creative pattern labels and voice-over flag when available. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: TikTok Creative Center Top Ads material detail API
+- Request: `GET /v1/tiktok/creative_center/ads/top/get`
+- Parameters: `id` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/creative_center/ads/top/get.md
+
+## tiktok.creative_center.ads.top.list
+
+Get TikTok Creative Center Top Ads for a selected country, including video, caption, likes, click-through rank, budget tier, campaign objective, the landing page and its domain, and the countries each ad ran in. Filter by industry, objective and language. A call takes 10–25 seconds. Up to 20 items a call; $0.0700 per call. Errors and timeouts are not charged.
+
+- Name: TikTok Creative Center Top Ads by country API
+- Request: `GET /v1/tiktok/creative_center/ads/top/list`
+- Parameters: `region` (required), `window`, `order`, `industry_code`, `objective`, `lang`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/creative_center/ads/top/list.md
+
+## tiktok.creative_center.ads.top.search
+
+Up to 20 TikTok Top Ads a call that ran in one country, by keyword; view=full adds any videos, engagement and markets. $0.12 per call. Errors and timeouts are not charged.
+
+- Name: TikTok Top Ads search by keyword and country API
+- Request: `GET /v1/tiktok/creative_center/ads/top/search`
+- Parameters: `query` (required), `region` (required), `window`, `sort`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/creative_center/ads/top/search.md
 
 ## tiktok.creative_center.ads.search
 
@@ -168,6 +222,51 @@ Get a page of the accounts following a TikTok user, by handle, 50 a page, newest
 - Parameters: `username` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/tiktok/users/followers/list.md
 
+## tiktok.trends.list
+
+Get the top 20 trending hashtags on TikTok in one country over the last 7 or 30 days: rank, name, ID, views and the number of videos posted with each. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: TikTok trending hashtags API
+- Request: `GET /v1/tiktok/trends/list`
+- Parameters: `board`, `region`, `window`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/trends/list.md
+
+## tiktok.users.following.list
+
+Get a page of the accounts a TikTok user follows, by handle, 20 a page with more pages behind a cursor: handle, name, avatar, when the account was made, follower, following and video counts, likes received, and the account's country or region. Up to 20 items a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: TikTok user following API
+- Request: `GET /v1/tiktok/users/following/list`
+- Parameters: `username` (required), `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/users/following/list.md
+
+## tiktok.videos.trending
+
+Get a batch of the videos TikTok's For You feed serves a viewer in one country, about 16, no further pages: caption, author, views, likes, comments, shares and saves, time posted, length, hashtags, cover and video address. It is a sample of the feed, different each time, not a ranked chart. About 16 items a call, 20 at most; $0.0015 per call. Errors and timeouts are not charged.
+
+- Name: TikTok For You feed sample API
+- Request: `GET /v1/tiktok/videos/trending`
+- Parameters: `region`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/videos/trending.md
+
+## tiktok.music.get
+
+Get one TikTok sound (music) by its ID or the link to its music page: name, author, length, album, cover, and the number of videos posted with it as TikTok counts them. A song of the library or a video's original sound. One object a call; $0.0010 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: TikTok sound detail API
+- Request: `GET /v1/tiktok/music/get`
+- Parameters: `id`, `url`, `view`, `fields`; give exactly one of id, url
+- Whole contract: https://dataxapi.com/apis/tiktok/music/get.md
+
+## tiktok.music.videos.list
+
+Get a page of the TikTok videos posted with a sound, as its music page lists them, by the sound's ID or the link to its music page, about 12 a page with more pages behind a cursor: caption, author, views, likes, comments, shares and saves, time posted, length, hashtags, cover and video address. About 12 items a call, 15 at most; $0.0010 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: TikTok sound videos API
+- Request: `GET /v1/tiktok/music/videos/list`
+- Parameters: `id`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
+- Whole contract: https://dataxapi.com/apis/tiktok/music/videos/list.md
+
 ## tiktok.videos.media.get
 
 Give a TikTok video or photo post by ID or link and get the address of every file it has: the video without watermark in each quality (with width, height, codec, bit rate, size and when it expires), the cover, the background music, and each picture of a photo post. Where a signature says when an address expires, expires_at says so; another call gives new ones. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
@@ -176,3 +275,93 @@ Give a TikTok video or photo post by ID or link and get the address of every fil
 - Request: `GET /v1/tiktok/videos/media/get`
 - Parameters: `id`, `url`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/tiktok/videos/media/get.md
+
+## tiktok.shop.categories.list
+
+Get a market's whole TikTok Shop category tree in one call: category ID, name and parent. About 240 items a call, 1000 at most; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: TikTok Shop categories API
+- Request: `GET /v1/tiktok/shop/categories/list`
+- Parameters: `region` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/shop/categories/list.md
+
+## tiktok.shop.categories.products.list
+
+List TikTok Shop products by market and category ID: units sold, price, shop and images. Up to 15 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: TikTok Shop category products API
+- Request: `GET /v1/tiktok/shop/categories/products/list`
+- Parameters: `region` (required), `category_id` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/shop/categories/products/list.md
+
+## tiktok.shop.creators.get
+
+Look up a TikTok creator's shop by username: followers, products promoted and total units sold. One object a call; $0.0015 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: TikTok Shop creator sales API
+- Request: `GET /v1/tiktok/shop/creators/get`
+- Parameters: `username` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/shop/creators/get.md
+
+## tiktok.shop.creators.products.list
+
+List the products in a TikTok creator's showcase by username: title, price, images and shop ID. Up to 20 items a call; $0.0025 per call. Errors and timeouts are not charged.
+
+- Name: TikTok Shop creator showcase API
+- Request: `GET /v1/tiktok/shop/creators/products/list`
+- Parameters: `username` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/shop/creators/products/list.md
+
+## tiktok.shop.keywords.related
+
+Enter a word and get what the TikTok Shop US search box suggests, in order. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: TikTok Shop keyword suggestions API
+- Request: `GET /v1/tiktok/shop/keywords/related`
+- Parameters: `query` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/shop/keywords/related.md
+
+## tiktok.shop.products.skus.list
+
+Look up a TikTok Shop US product by ID to get each SKU’s ID, price and currency. About 3 items a call, 500 at most; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: TikTok Shop variant prices API
+- Request: `GET /v1/tiktok/shop/products/skus/list`
+- Parameters: `id` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/shop/products/skus/list.md
+
+## tiktok.shop.products.trending
+
+Get the best-selling TikTok Shop products of a market with units sold, price and shop: Malaysia, Thailand, the Philippines, Singapore and Vietnam. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: TikTok Shop best sellers API
+- Request: `GET /v1/tiktok/shop/products/trending`
+- Parameters: `region` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/shop/products/trending.md
+
+## tiktok.users.audience.metrics
+
+See which countries a TikTok creator's audience comes from and each country's share, by username. One object a call; $0.0350 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: TikTok audience by country API
+- Request: `GET /v1/tiktok/users/audience/metrics`
+- Parameters: `username` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/users/audience/metrics.md
+
+## tiktok.users.region.get
+
+Look up the region code TikTok holds for an account, by username. One object a call; $0.0025 per call. Errors and timeouts are not charged.
+
+- Name: TikTok account region API
+- Request: `GET /v1/tiktok/users/region/get`
+- Parameters: `username` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/users/region/get.md
+
+## tiktok.trends.history.list
+
+Up to three hashtags per daily market and industry ranking. Ranks may have gaps. Snapshots start on 2026-12-03 and coverage varies. Each ranking measures 7, 30 or 90 days. Up to 50 snapshots per page. Empty pages are free. Up to 50 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: TikTok hashtag ranking snapshots API
+- Request: `GET /v1/tiktok/trends/history/list`
+- Parameters: `region`, `industry`, `window`, `start_date`, `end_date`, `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/tiktok/trends/history/list.md

@@ -1,10 +1,19 @@
 # Douyin API
 
-39 endpoints read Douyin: videos, hashtags, users, comments, trends, keywords, trend-index, Xingtu. From $0.0020 a call. No Douyin login and no cookie; a failed call is free.
+54 endpoints read Douyin: videos, hashtags, users, comments, trends, keywords, trend-index, Xingtu. From $0.0015 a call. No Douyin login and no cookie; a failed call is free.
 
-> 42 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 54 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| Douyin video search | Keyword · `GET /v1/douyin/videos/search` | Post list | $0.0200/call |
+| Douyin video comments | Video ID or URL · `GET /v1/douyin/videos/comments/list` | Comment list | $0.0020/call |
+| Douyin user videos | User ID or URL · `GET /v1/douyin/users/videos/list` | Post list | $0.0020/call |
+| Douyin video transcript (video to text) | Video ID or URL · `GET /v1/douyin/videos/transcript/get` | Transcript | $0.0020 / call + $0.0038 / minute recognised |
 
 ## douyin.comments.replies.list
 
@@ -339,6 +348,60 @@ Get the suggestions Douyin's search box lists as a keyword is typed into it (aut
 - Parameters: `keyword` (required), `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/douyin/keywords/related.md
 
+## douyin.lives.search
+
+Find Douyin streamers by Douyin ID or nickname and whether they are live right now: account ID, Douyin ID, nickname, avatar, followers, whether live, and while live the room's ID and title. A topic word (games, say) usually finds nothing. Up to 10 items a call; $0.0200 per call. Errors and timeouts are not charged.
+
+- Name: Douyin live search API
+- Request: `GET /v1/douyin/lives/search`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/douyin/lives/search.md
+
+## douyin.hashtags.search
+
+Search Douyin hashtags (challenges) by terms, a page at a time: the hashtag's ID, name, description, views and people taking part. With the ID, list the videos under it. About 19 items a call, 20 at most; $0.0200 per call. Errors and timeouts are not charged.
+
+- Name: Douyin hashtag search API
+- Request: `GET /v1/douyin/hashtags/search`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/douyin/hashtags/search.md
+
+## douyin.music.search
+
+Search Douyin music by song, performer or style, about 10 a page: ID, name, author, length, the address of its audio file (mostly an MP3), cover, how many people have posted with it, whether Douyin marks it as commercial music, and whether it is a video's original sound. About 10 items a call, 20 at most; $0.0200 per call. Errors and timeouts are not charged.
+
+- Name: Douyin music search API
+- Request: `GET /v1/douyin/music/search`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/douyin/music/search.md
+
+## douyin.shop.products.search
+
+Search the products of Douyin's shop by keyword, in the platform's order, most sold first, or by price either way: product ID, title, the price the card shows in yuan, main picture, shop ID, and whether the card is a plain product, one sold in a video or one sold in a live stream (with the video's or the room's ID). About 10 items a call, 20 at most; $0.0250 per call. Errors and timeouts are not charged.
+
+- Name: Douyin product search API
+- Request: `GET /v1/douyin/shop/products/search`
+- Parameters: `query` (required), `sort`, `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/douyin/shop/products/search.md
+
+## douyin.shop.products.get
+
+Get a product of Douyin's shop by its ID or link: title, current and original price in yuan, units sold, review count, main and detail pictures, shop, variant options, product properties, buyer protections, shipping and where it ships from. One object a call; $0.0250 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: Douyin product detail API
+- Request: `GET /v1/douyin/shop/products/get`
+- Parameters: `id`, `url`, `view`, `fields`; give exactly one of id, url
+- Whole contract: https://dataxapi.com/apis/douyin/shop/products/get.md
+
+## douyin.shop.products.reviews.list
+
+Page through the buyers' reviews of a product of Douyin's shop by its ID or link, in the platform's order or newest first, all or only the good, middling, bad, with pictures or video, or followed up: text, time, variant bought, pictures, good or bad, helpful votes, views, follow-ups and the shop's reply. Up to 20 items a call; $0.0250 per call. Errors and timeouts are not charged.
+
+- Name: Douyin product reviews API
+- Request: `GET /v1/douyin/shop/products/reviews/list`
+- Parameters: `id`, `url`, `sort`, `filter`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
+- Whole contract: https://dataxapi.com/apis/douyin/shop/products/reviews/list.md
+
 ## douyin.videos.media.get
 
 Give a Douyin video or image post by ID, link or share text and get the address of every file it has: the video without watermark in each quality (with the platform's play address beside it), the cover, the background music, and each picture of an image post as a JPEG with its live photo video. The addresses need no headers; where a signature says when one expires, expires_at says so, and another call gives new ones. One object a call; $0.0020 per call. Errors and timeouts are not charged.
@@ -356,6 +419,60 @@ Get one piece of Douyin music by its ID: name, author, length, the address of it
 - Request: `GET /v1/douyin/music/get`
 - Parameters: `id` (required), `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/douyin/music/get.md
+
+## douyin.live.rooms.get
+
+Check a Douyin live room by the number in its address: whether it is live, title, host and viewers. One object a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: Douyin live room status API
+- Request: `GET /v1/douyin/live/rooms/get`
+- Parameters: `id` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/douyin/live/rooms/get.md
+
+## douyin.tracks.videos.list
+
+List the Douyin videos and image posts that use a sound: caption, author, likes, comments, saves and shares. About 9 items a call, 20 at most; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: Douyin videos using a sound API
+- Request: `GET /v1/douyin/tracks/videos/list`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/douyin/tracks/videos/list.md
+
+## douyin.ai_search.get
+
+Ask Douyin's AI Search a question and get the full answer, with a link to each Douyin video it lists as a source. Options include province, thinking mode, full or mention-only screenshots. Official share links are included when available with screenshots. One object a call; $0.03036 per call. Errors and timeouts are not charged.
+
+- Name: Douyin AI Search answers API
+- Request: `POST /v1/douyin/ai_search/get`
+- Parameters: `prompt` (required), `region`, `thinking`, `screenshot`, `screenshot_if_mentioned`, `brands`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/douyin/ai_search/get.md
+
+## douyin.trends.history.list
+
+Look back 1 to 168 hours (default 24) for first and last sightings, sample counts and peaks. Up to 300 keywords, so longer periods may be incomplete. Empty results are free. About 150 items a call, 300 at most; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: Douyin trending keyword history API
+- Request: `GET /v1/douyin/trends/history/list`
+- Parameters: `board`, `hours`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/douyin/trends/history/list.md
+
+## douyin.videos.batch.get
+
+Get authors and engagement for up to 20 posts, with an outcome per input. Pay per distinct post delivered, subject to a minimum. One object a call; up to 20 in one request with ids; $0.00115 per item returned, at least $0.0015 and at most $0.0230 a call. Errors and timeouts are not charged.
+
+- Name: Douyin posts in bulk API
+- Request: `POST /v1/douyin/videos/batch/get`
+- Parameters: `ids` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/douyin/videos/batch/get.md
+
+## douyin.users.batch.get
+
+Get up to 20 creator profiles and follower counts with an outcome per input. Pay per distinct creator delivered, subject to a minimum. One object a call; up to 20 in one request with ids; $0.00115 per item returned, at least $0.0015 and at most $0.0230 a call. Errors and timeouts are not charged.
+
+- Name: Douyin creator profiles in bulk API
+- Request: `POST /v1/douyin/users/batch/get`
+- Parameters: `ids` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/douyin/users/batch/get.md
 
 ## douyin.backup.users.videos.list
 

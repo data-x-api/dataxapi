@@ -9,6 +9,7 @@ Get a product of Douyin's shop by its ID or link: title, current and original pr
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 1 object, one product object
 - Returns product, a preview structure that may still change
+- Need the product ID? [Douyin product search](https://dataxapi.com/apis/douyin/shop/products/search/) → `id` · $0.0500 for one call each
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=douyin.shop.products.get&params=%7B%22id%22%3A%223844860747389731062%22%7D)
 - In Chinese: [抖音商品详情 API](https://dataxapi.com/zh/apis/douyin/shop/products/get/)
 
@@ -44,39 +45,35 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `url` | link | Link that opens the product. | `compact` | Yes |
 | `title` | text | Title of the product. | `compact` | Yes |
 | `description` | text | The text of the product's description. Long text: the compact view keeps the first 500 characters and says so in `warnings`. | `standard` | Not provided here |
-| `price` | amount | Current price; the lowest one when its variants are priced differently. On this platform: The price after discount the product's page shows, the lowest variant's; not necessarily what a buyer pays at checkout. | `compact` | May be absent |
-| `original_price` | amount | The price before the discount; null when there is none. On this platform: The price before the discount; null where the page shows none. | `standard` | May be absent |
+| `price` | amount | Current price; the lowest one when its variants are priced differently. On this platform: The price after discount the product's page shows, the lowest variant's; not necessarily what a buyer pays at checkout. | `compact` | Yes |
+| `original_price` | amount | The price before the discount; null when there is none. On this platform: The price before the discount; null where the page shows none. | `standard` | Yes |
 | `currency` | text | Currency of the prices, an ISO 4217 code. | `compact` | Yes |
 | `images` | list of link | Addresses of the product's pictures. On this platform: The main pictures at the top of the product's page. | `standard` | Yes |
 | `rating` | number | Buyers' rating, out of 5. | `compact` | Not provided here |
 | `metrics` | object | Product counts. | `compact` | Yes |
 | `metrics.sold` | integer | Units sold. On this platform: Units sold as the product's page shows them; a figure in 万 (ten thousands) is approximate (see approximate). | `compact` | Yes |
-| `metrics.reviews` | integer | Reviews. On this platform: Reviews as the product's page counts them; one shown with + is a lower bound (see approximate). | `compact` | May be absent |
+| `metrics.reviews` | integer | Reviews. On this platform: Reviews as the product's page counts them; one shown with + is a lower bound (see approximate). | `compact` | Yes |
 | `shop` | object | The shop that sells it. | `compact` | Yes |
 | `shop.id` | text | Shop ID. | `compact` | Yes |
 | `shop.name` | text | Name of the shop. | `compact` | Yes |
 | `ext.detail_images` | list of link | The long pictures of the product's description (the seller's description is all pictures). | `full` | Yes |
 | `ext.assurances` | list of text | The buyer protections the product's page lists, in the platform's words (return-shipping insurance, seven-day returns and the like); an empty list says none came back, not that there are none. | `full` | Yes |
-| `ext.shipping_shown` | text | The shipping charge as the product's page shows it, in the platform's words (免运费, free shipping); null where none is shown. | `full` | May be absent |
-| `ext.dispatch_shown` | text | When it ships or arrives, as the product's page says, in the platform's words: some say within how many days it ships, some the day it is expected to arrive; read the words to tell which; null where none is shown. | `full` | May be absent |
-| `ext.ships_from` | text | Where it ships from, as the product's page says, usually a province and city, not an exact address; null where none is shown. | `full` | May be absent |
-| `ext.variants` | list of object | The variant groups and the options of each, in the order of the product's page, such as colour and size. | `full` | May be absent |
-| `ext.variants[].name` | text | Name of the group, such as 颜色 (colour). | `full` | May be absent |
-| `ext.variants[].options` | list of text | The group's options, in the platform's words. | `full` | May be absent |
-| `ext.properties` | list of object | The product's properties (its specification table), such as brand and material; a value may be cut short by the platform. | `full` | May be absent |
-| `ext.properties[].name` | text | Name of the property. | `full` | May be absent |
-| `ext.properties[].value` | text | Its value, in the platform's words. | `full` | May be absent |
+| `ext.shipping_shown` | text | The shipping charge as the product's page shows it, in the platform's words (免运费, free shipping); null where none is shown. | `full` | Yes |
+| `ext.dispatch_shown` | text | When it ships or arrives, as the product's page says, in the platform's words: some say within how many days it ships, some the day it is expected to arrive; read the words to tell which; null where none is shown. | `full` | Yes |
+| `ext.ships_from` | text | Where it ships from, as the product's page says, usually a province and city, not an exact address; null where none is shown. | `full` | Yes |
+| `ext.variants` | list of object | The variant groups and the options of each, in the order of the product's page, such as colour and size. | `full` | Yes |
+| `ext.variants[].name` | text | Name of the group, such as 颜色 (colour). | `full` | Yes |
+| `ext.variants[].options` | list of text | The group's options, in the platform's words. | `full` | Yes |
+| `ext.properties` | list of object | The product's properties (its specification table), such as brand and material; a value may be cut short by the platform. | `full` | Yes |
+| `ext.properties[].name` | text | Name of the property. | `full` | Yes |
+| `ext.properties[].value` | text | Its value, in the platform's words. | `full` | Yes |
 | `ext.positive_rate` | number | Share of good reviews, 0 to 1 (0.904 is 90.4%); null where the platform shows none, which is not 0. | `full` | Yes |
-| `ext.on_sale` | yes/no | Whether it was on sale when fetched; not that every variant is in stock. | `full` | May be absent |
+| `ext.on_sale` | yes/no | Whether it was on sale when fetched; not that every variant is in stock. | `full` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
-
-With `id`: `price`, `original_price`, `metrics.reviews`, `ext.shipping_shown`, `ext.dispatch_shown`, `ext.ships_from`, `ext.variants`, `ext.properties`, `ext.on_sale` may be absent; `meta.unavailable` of each answer says what that answer could not give.
-
-With `url`: `price`, `original_price`, `metrics.reviews`, `ext.shipping_shown`, `ext.dispatch_shown`, `ext.ships_from`, `ext.variants`, `ext.properties`, `ext.on_sale` may be absent; `meta.unavailable` of each answer says what that answer could not give.
 
 Typical size of one item: `compact` 454 B, `standard` 1.4 KB, `full` 5.1 KB (measured on the response recorded 2026-12-09 13:06 UTC).
 
@@ -93,7 +90,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0250 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -336,9 +333,9 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's E-commerce data. The same key also works for: Social media, Creators, Ads.
+Part of DataXAPI's E-commerce data. The same key also works for: Social media, Creators, Ads, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
-Douyin endpoints: [Douyin comment replies](https://dataxapi.com/apis/douyin/comments/replies/list/), [Douyin hashtag videos](https://dataxapi.com/apis/douyin/hashtags/videos/list/), [Douyin hot search board](https://dataxapi.com/apis/douyin/trends/list/), [Douyin user profile](https://dataxapi.com/apis/douyin/users/get/), [Douyin creator engagement and follower trends](https://dataxapi.com/apis/douyin/users/history/), [Douyin user search](https://dataxapi.com/apis/douyin/users/search/), [Douyin user videos](https://dataxapi.com/apis/douyin/users/videos/list/), [Douyin video comments](https://dataxapi.com/apis/douyin/videos/comments/list/), [Douyin video detail](https://dataxapi.com/apis/douyin/videos/get/), [Douyin video transcript (video to text)](https://dataxapi.com/apis/douyin/videos/transcript/get/), [Douyin video play count](https://dataxapi.com/apis/douyin/videos/metrics/), [Douyin related videos](https://dataxapi.com/apis/douyin/videos/related/), [Douyin video search](https://dataxapi.com/apis/douyin/videos/search/), [Douyin trending videos](https://dataxapi.com/apis/douyin/videos/trending/), [Douyin search suggestions](https://dataxapi.com/apis/douyin/keywords/related/), [Douyin video downloader, no watermark](https://dataxapi.com/apis/douyin/videos/media/get/), [Douyin music detail](https://dataxapi.com/apis/douyin/music/get/), [Douyin user videos (backup)](https://dataxapi.com/apis/douyin/backup/users/videos/list/), [Douyin video search (backup)](https://dataxapi.com/apis/douyin/backup/videos/search/)
+Douyin endpoints: [Douyin comment replies](https://dataxapi.com/apis/douyin/comments/replies/list/), [Douyin hashtag videos](https://dataxapi.com/apis/douyin/hashtags/videos/list/), [Douyin hot search board](https://dataxapi.com/apis/douyin/trends/list/), [Douyin user profile](https://dataxapi.com/apis/douyin/users/get/), [Douyin creator engagement and follower trends](https://dataxapi.com/apis/douyin/users/history/), [Douyin user search](https://dataxapi.com/apis/douyin/users/search/), [Douyin user videos](https://dataxapi.com/apis/douyin/users/videos/list/), [Douyin video comments](https://dataxapi.com/apis/douyin/videos/comments/list/), [Douyin video detail](https://dataxapi.com/apis/douyin/videos/get/), [Douyin video transcript (video to text)](https://dataxapi.com/apis/douyin/videos/transcript/get/), [Douyin video play count](https://dataxapi.com/apis/douyin/videos/metrics/), [Douyin related videos](https://dataxapi.com/apis/douyin/videos/related/), [Douyin video search](https://dataxapi.com/apis/douyin/videos/search/), [Douyin trending videos](https://dataxapi.com/apis/douyin/videos/trending/), [Douyin search suggestions](https://dataxapi.com/apis/douyin/keywords/related/), [Douyin live search](https://dataxapi.com/apis/douyin/lives/search/), [Douyin hashtag search](https://dataxapi.com/apis/douyin/hashtags/search/), [Douyin music search](https://dataxapi.com/apis/douyin/music/search/), [Douyin product search](https://dataxapi.com/apis/douyin/shop/products/search/), [Douyin product detail](https://dataxapi.com/apis/douyin/shop/products/get/), [Douyin product reviews](https://dataxapi.com/apis/douyin/shop/products/reviews/list/), [Douyin video downloader, no watermark](https://dataxapi.com/apis/douyin/videos/media/get/), [Douyin music detail](https://dataxapi.com/apis/douyin/music/get/), [Douyin live room status](https://dataxapi.com/apis/douyin/live/rooms/get/), [Douyin videos using a sound](https://dataxapi.com/apis/douyin/tracks/videos/list/), [Douyin AI Search answers](https://dataxapi.com/apis/douyin/ai_search/get/), [Douyin trending keyword history](https://dataxapi.com/apis/douyin/trends/history/list/), [Douyin posts in bulk](https://dataxapi.com/apis/douyin/videos/batch/get/), [Douyin creator profiles in bulk](https://dataxapi.com/apis/douyin/users/batch/get/), [Douyin user videos (backup)](https://dataxapi.com/apis/douyin/backup/users/videos/list/), [Douyin video search (backup)](https://dataxapi.com/apis/douyin/backup/videos/search/)
 
 Douyin trend-index endpoints: [Douyin trend-index brand trends](https://dataxapi.com/apis/douyin/index/brands/history/), [Douyin trend-index brand comparison](https://dataxapi.com/apis/douyin/index/brands/metrics/), [Douyin trend-index creator top videos](https://dataxapi.com/apis/douyin/index/creators/videos/list/), [Douyin trend-index creator follower profile](https://dataxapi.com/apis/douyin/index/creators/audience/get/), [Douyin trend-index creator core metrics](https://dataxapi.com/apis/douyin/index/creators/metrics/), [Douyin trend-index keyword audience](https://dataxapi.com/apis/douyin/index/keywords/audience/get/), [Douyin trend-index keyword trends](https://dataxapi.com/apis/douyin/index/keywords/history/), [Douyin trend-index related keywords](https://dataxapi.com/apis/douyin/index/keywords/related/), [Douyin trend-index live hot topics](https://dataxapi.com/apis/douyin/index/trends/list/), [Douyin trend-index keyword hot videos](https://dataxapi.com/apis/douyin/index/videos/search/)
 
@@ -378,4 +375,4 @@ In ext, in the full view (view=full): ext.variants gives the variant groups and 
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/douyin/shop/products/get/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/douyin/shop/products/get/)

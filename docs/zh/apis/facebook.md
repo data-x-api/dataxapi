@@ -1,31 +1,71 @@
 # Facebook API
 
-4 个接口读 Facebook：帖子、主页。一次 $0.0020 起。不用登录 Facebook，不用 Cookie；失败不收费。
+12 个接口读 Facebook：帖子、主页。一次 $0.0007 起。不用登录 Facebook，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Facebook 活动搜索](https://dataxapi.com/zh/apis/facebook/events/search.md) | 关键词 · `GET /v1/facebook/events/search` | 活动列表 | $0.0020/次 |
+| [Facebook 帖子搜索](https://dataxapi.com/zh/apis/facebook/posts/search.md) | 关键词 · `GET /v1/facebook/posts/search` | 内容列表 | $0.0250/次 |
+| [Facebook 主页搜索](https://dataxapi.com/zh/apis/facebook/pages/search.md) | 关键词 · `GET /v1/facebook/pages/search` | 账号列表 | $0.0035/次 |
+| [Facebook 视频字幕](https://dataxapi.com/zh/apis/facebook/posts/transcript/get.md) | 帖子编号 · `GET /v1/facebook/posts/transcript/get` | 逐字稿 | $0.0020/次 |
 
 也叫：脸书、脸谱
 
-## Facebook 的 4 个接口，各取什么
+## Facebook 的 12 个接口，各取什么
 
 - [Facebook 主页资料](https://dataxapi.com/zh/apis/facebook/pages/get.md)：按主页的账号名、编号或链接取 Facebook 公共主页资料：名称、简介、粉丝数、点赞数、类别、网站、创建日期，以及它在 Meta 广告库里的编号（查它投的广告要用）。
 - [Facebook 主页帖子](https://dataxapi.com/zh/apis/facebook/pages/posts/list.md)：按主页的编号、账号名或链接取一页 Facebook 主页发的帖子：正文、发布时间、点赞（全部心情）数、评论数、图片；分享数和播放数用帖子详情取。一页 3 条，可往前翻。
 - [Facebook 帖子评论](https://dataxapi.com/zh/apis/facebook/posts/comments/list.md)：按帖子编号取一页 Facebook 帖子或 Reel 下的评论：正文、评论者、心情数、回复数、发布时间。
 - [Facebook 帖子详情](https://dataxapi.com/zh/apis/facebook/posts/get.md)：按链接取一条 Facebook 帖子或 Reel：正文、作者、发布时间、点赞（全部心情）数、评论数、分享数、播放数、图片。
+- [Facebook 主页 Reels](https://dataxapi.com/zh/apis/facebook/pages/reels/list.md)：按账号名或链接取一页 Facebook 主页发的 Reels 短视频：文案、发布时间、播放数、时长、封面和视频地址。一页 10 条，可往前翻。
+- [Facebook 群组帖子](https://dataxapi.com/zh/apis/facebook/groups/posts/list.md)：按群组编号、链接里的群组名或链接取一页公开 Facebook 群组里的帖子：正文、发帖人、发布时间、心情数、评论数、图片。一页 3 到 4 条，按群组显示的顺序，可往后翻。
+- [Facebook 活动搜索](https://dataxapi.com/zh/apis/facebook/events/search.md)：按关键词搜索 Facebook 上的公开活动，每页 5 个，可往后翻：活动名称、开始时间、当地时间的原文、地点、是否线上、“去”和“感兴趣”的人数、封面。已结束的活动也会搜到。
+- [Facebook 活动详情](https://dataxapi.com/zh/apis/facebook/events/get.md)：按活动编号或链接取一个 Facebook 公开活动：名称、介绍、开始和结束时间、当地时间的原文、地点（名称、地址、城市、经纬度）、是否线上、是否取消、“去”和“感兴趣”的人数、封面。
+- [Facebook 帖子搜索](https://dataxapi.com/zh/apis/facebook/posts/search.md)：按关键词搜索 Facebook 上的公开帖子，像 Facebook 自己的搜索框那样：正文、发帖人、发布时间、心情数、评论数、分享数、图片；可按发布日期缩小范围。一次最多 20 条，只有一页。
+- [Facebook 视频字幕](https://dataxapi.com/zh/apis/facebook/posts/transcript/get.md)：按帖子编号取 Facebook Reel 或视频帖里说的话，全文，连同视频时长。
+- [Facebook 主页搜索](https://dataxapi.com/zh/apis/facebook/pages/search.md)：按关键词搜 Facebook 主页：名称、用户名、头像、是否认证和关注人数。
+- [Facebook 市集商品详情](https://dataxapi.com/zh/apis/facebook/marketplace/products/get.md)：按商品编号查挂牌价、币种、成色、地点和已售或待成交标志。已售商品也按次收费，查无免费。
 
 ## 接口
 
-### 帖子 (2)
+### 帖子 (4)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Facebook 帖子详情](https://dataxapi.com/zh/apis/facebook/posts/get.md) | `GET /v1/facebook/posts/get` | 内容 | $0.0020 / 次 |
-| [Facebook 帖子评论](https://dataxapi.com/zh/apis/facebook/posts/comments/list.md) | `GET /v1/facebook/posts/comments/list` | 评论列表 | $0.0020 / 次 |
+| [Facebook 帖子搜索](https://dataxapi.com/zh/apis/facebook/posts/search.md) | 关键词 · `GET /v1/facebook/posts/search` | 内容列表 | $0.0250/次 |
+| [Facebook 帖子详情](https://dataxapi.com/zh/apis/facebook/posts/get.md) | 链接 · `GET /v1/facebook/posts/get` | 内容 | $0.0020/次 |
+| [Facebook 视频字幕](https://dataxapi.com/zh/apis/facebook/posts/transcript/get.md) | 帖子编号 · `GET /v1/facebook/posts/transcript/get` | 逐字稿 | $0.0020/次 |
+| [Facebook 帖子评论](https://dataxapi.com/zh/apis/facebook/posts/comments/list.md) | 帖子编号 · `GET /v1/facebook/posts/comments/list` | 评论列表 | $0.0020/次 |
 
-### 主页 (2)
+### 主页 (4)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Facebook 主页资料](https://dataxapi.com/zh/apis/facebook/pages/get.md) | `GET /v1/facebook/pages/get` | 账号 | $0.0020 / 次 |
-| [Facebook 主页帖子](https://dataxapi.com/zh/apis/facebook/pages/posts/list.md) | `GET /v1/facebook/pages/posts/list` | 内容列表 | $0.0020 / 次 |
+| [Facebook 主页搜索](https://dataxapi.com/zh/apis/facebook/pages/search.md) | 关键词 · `GET /v1/facebook/pages/search` | 账号列表 | $0.0035/次 |
+| [Facebook 主页资料](https://dataxapi.com/zh/apis/facebook/pages/get.md) | 编号 或 用户名 或 链接 · `GET /v1/facebook/pages/get` | 账号 | $0.0020/次 |
+| [Facebook 主页帖子](https://dataxapi.com/zh/apis/facebook/pages/posts/list.md) | 编号 或 用户名 或 链接 · `GET /v1/facebook/pages/posts/list` | 内容列表 | $0.0020/次 |
+| [Facebook 主页 Reels](https://dataxapi.com/zh/apis/facebook/pages/reels/list.md) | 用户名 或 链接 · `GET /v1/facebook/pages/reels/list` | 内容列表 | $0.0020/次 |
+
+### 群组 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Facebook 群组帖子](https://dataxapi.com/zh/apis/facebook/groups/posts/list.md) | 编号 或 链接 · `GET /v1/facebook/groups/posts/list` | 内容列表 | $0.0020/次 |
+
+### 活动 (2)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Facebook 活动搜索](https://dataxapi.com/zh/apis/facebook/events/search.md) | 关键词 · `GET /v1/facebook/events/search` | 活动列表 | $0.0020/次 |
+| [Facebook 活动详情](https://dataxapi.com/zh/apis/facebook/events/get.md) | 编号 或 链接 · `GET /v1/facebook/events/get` | 活动 | $0.0007/次 |
+
+### Marketplace (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Facebook 市集商品详情](https://dataxapi.com/zh/apis/facebook/marketplace/products/get.md) | 商品编号 · `GET /v1/facebook/marketplace/products/get` | 市集商品 | $0.0020/次 |
 
 ## 调用前要知道的
 
@@ -77,4 +117,4 @@ Facebook 的 4 个接口各取一份录制的真实返回，平台原始 JSON �
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/facebook/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/facebook/)

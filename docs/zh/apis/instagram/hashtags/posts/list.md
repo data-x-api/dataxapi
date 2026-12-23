@@ -14,16 +14,13 @@
 
 ## 能拿到什么
 
-2026-10-12 18:58 UTC 录下的真实返回，这里是前 6 行。
+2026-10-12 18:58 UTC 录制的样例，不随输入变化。名称已脱敏，— 表示样例中没有该值。
 
-| 字段 | 值 |
-| --- | --- |
-| type | image |
-| published_at | 2026-10-12 18:50 UTC |
-| metrics.likes | 3 |
-| metrics.comments | 0 |
-| images | 1 |
-| ext.match_type | hashtag |
+| 标题或正文 | 作者 | 赞 | 评论 | 发布时间 (UTC) |
+| --- | --- | --- | --- | --- |
+| Geographers in Action Senior Spo… | 1… | 3 | 0 | 2026-10-12 18:50 |
+| 🚀 NASA’S CRS-35 LAUNCHING TOMORR… | 7… | 1 | 1 | 2026-10-12 18:50 |
+| Has NASA really released ALL its… | 4… | 1 | 0 | 2026-10-12 18:47 |
 
 ## 参数
 
@@ -100,7 +97,7 @@
 | 一次调用（一页）最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 4 页：一次请求最多 $0.0080；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -423,13 +420,13 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商。
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 同一件事的其他平台：[抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/)、[TikTok 话题作品](https://dataxapi.com/zh/apis/tiktok/hashtags/videos/list/)、[小红书话题笔记](https://dataxapi.com/zh/apis/xiaohongshu/topics/notes/list/)
 
-其他平台的社交媒体数据：[B站用户投稿](https://dataxapi.com/zh/apis/bilibili/users/videos/list/)、[B站视频详情](https://dataxapi.com/zh/apis/bilibili/videos/get/)、[B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search/)、[B站综合热门](https://dataxapi.com/zh/apis/bilibili/videos/trending/)、[抖音巨量算数达人热门视频](https://dataxapi.com/zh/apis/douyin/index/creators/videos/list/)、[抖音巨量算数关键词热门视频](https://dataxapi.com/zh/apis/douyin/index/videos/search/)、[抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list/)、[抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get/)、[抖音视频播放量](https://dataxapi.com/zh/apis/douyin/videos/metrics/)、[抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related/)、[抖音视频搜索](https://dataxapi.com/zh/apis/douyin/videos/search/)、[抖音视频榜](https://dataxapi.com/zh/apis/douyin/videos/trending/)、[快手用户作品](https://dataxapi.com/zh/apis/kuaishou/users/videos/list/)、[快手作品详情](https://dataxapi.com/zh/apis/kuaishou/videos/get/)、[快手视频搜索](https://dataxapi.com/zh/apis/kuaishou/videos/search/)、[Telegram 频道消息](https://dataxapi.com/zh/apis/telegram/channels/messages/list/)、[Telegram 单条消息](https://dataxapi.com/zh/apis/telegram/messages/get/)、[X 社群帖子](https://dataxapi.com/zh/apis/x/communities/posts/list/)、[X 列表帖子](https://dataxapi.com/zh/apis/x/lists/posts/list/)
+其他平台的社交媒体数据：[B站用户投稿](https://dataxapi.com/zh/apis/bilibili/users/videos/list/)、[B站视频详情](https://dataxapi.com/zh/apis/bilibili/videos/get/)、[B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search/)、[B站综合热门](https://dataxapi.com/zh/apis/bilibili/videos/trending/)、[抖音巨量算数达人热门视频](https://dataxapi.com/zh/apis/douyin/index/creators/videos/list/)、[抖音巨量算数关键词热门视频](https://dataxapi.com/zh/apis/douyin/index/videos/search/)、[抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list/)
 
-Instagram的接口：[Instagram 评论回复](https://dataxapi.com/zh/apis/instagram/comments/replies/list/)、[Instagram 话题帖子](https://dataxapi.com/zh/apis/instagram/hashtags/posts/list/)、[Instagram 帖子评论](https://dataxapi.com/zh/apis/instagram/posts/comments/list/)、[Instagram 帖子详情](https://dataxapi.com/zh/apis/instagram/posts/get/)、[Instagram 视频字幕](https://dataxapi.com/zh/apis/instagram/posts/transcript/get/)、[Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get/)、[Instagram 用户帖子](https://dataxapi.com/zh/apis/instagram/users/posts/list/)、[Instagram 用户搜索](https://dataxapi.com/zh/apis/instagram/users/search/)、[Instagram 视频和图片下载地址](https://dataxapi.com/zh/apis/instagram/posts/media/get/)
+Instagram的接口：[Instagram 评论回复](https://dataxapi.com/zh/apis/instagram/comments/replies/list/)、[Instagram 话题帖子](https://dataxapi.com/zh/apis/instagram/hashtags/posts/list/)、[Instagram 帖子评论](https://dataxapi.com/zh/apis/instagram/posts/comments/list/)、[Instagram 帖子详情](https://dataxapi.com/zh/apis/instagram/posts/get/)、[Instagram 视频字幕](https://dataxapi.com/zh/apis/instagram/posts/transcript/get/)、[Instagram 用户资料](https://dataxapi.com/zh/apis/instagram/users/get/)、[Instagram 用户帖子](https://dataxapi.com/zh/apis/instagram/users/posts/list/)、[Instagram 用户搜索](https://dataxapi.com/zh/apis/instagram/users/search/)、[Instagram Reels 搜索](https://dataxapi.com/zh/apis/instagram/reels/search/)、[Instagram 用户被标记的帖子](https://dataxapi.com/zh/apis/instagram/users/tagged_posts/list/)、[Instagram 用户快拍](https://dataxapi.com/zh/apis/instagram/users/stories/list/)、[Instagram 帖子点赞用户](https://dataxapi.com/zh/apis/instagram/posts/likers/list/)、[Instagram 相似账号](https://dataxapi.com/zh/apis/instagram/users/related/)、[Instagram 粉丝列表](https://dataxapi.com/zh/apis/instagram/users/followers/list/)、[Instagram 关注列表](https://dataxapi.com/zh/apis/instagram/users/following/list/)、[Instagram 地点详情](https://dataxapi.com/zh/apis/instagram/locations/get/)、[Instagram 地点下的帖子](https://dataxapi.com/zh/apis/instagram/locations/posts/list/)、[Instagram 视频和图片下载地址](https://dataxapi.com/zh/apis/instagram/posts/media/get/)、[Instagram 话题帖子搜索（按时间）](https://dataxapi.com/zh/apis/instagram/hashtags/search/)、[Instagram 账号注册时间和改名次数](https://dataxapi.com/zh/apis/instagram/users/history/get/)、[Instagram 批量账号资料](https://dataxapi.com/zh/apis/instagram/users/batch/get/)
 
 相关：[Instagram的全部接口](https://dataxapi.com/zh/apis/instagram/)、[社交媒体数据](https://dataxapi.com/zh/categories/social/)、[这件事在 4 个平台上的对照](https://dataxapi.com/zh/roles/topics-posts-list/)、[内容对象的字段](https://dataxapi.com/zh/docs/objects/post/)
 
@@ -453,4 +450,4 @@ $0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/instagram/hashtags/posts/list/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/instagram/hashtags/posts/list/)

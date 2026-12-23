@@ -1,60 +1,23 @@
 # DataXAPI：在这个 agent 里接好它
 
-你是一个 AI agent，用户让你接好 DataXAPI：一把 Key 取 21 个平台的市场数据，254 个接口，按次付费，一次 $0.0003 起。按顺序做下面四步；哪一步不成，停下来告诉用户是哪一步、为什么。
+你是一个 AI agent，用户让你接入 DataXAPI：一把 Key 取 89 个平台的市场数据，493 个接口，按次付费，一次 $0.0003 起。先在这次对话里把用户要的数据取到，再把连接存好，下次直接能用。
 
-## 1. 收好 Key
+## 1. 现在就用，在这次对话里
 
-- 用户给了你一把 API Key，以 `dx_` 开头。把它放进你运行环境的环境变量 `DATAXAPI_API_KEY`。
-- 不要写进项目或仓库里的文件，不要打印、不要写进日志，不要在回答里复述，更不要放进网址。
-- 没有 Key 也能找接口、看接口的约定和价格、看状态：第 4 步的验证不用 Key。
+- 用户给了你一把 API Key，以 `dx_` 开头。走 HTTP（见下面）马上能用：不用安装，不用重启。用户已经说了要什么数据，现在就去取。
+- 不要在回答里复述这把 Key，不要打印、写进日志，也不要放进网址，或者项目、仓库里的任何文件。
+- 用户发来的话里没有 Key：让他到 https://dataxapi.com/zh/console/connect/ 免费拿一句带 Key 的话；或者照下面加 MCP 服务，不写请求头，由他在浏览器里登录 DataXAPI。没有 Key 也能找接口、看接口的约定和价格、看状态。
 
-## 2. 按你所在的环境选一种接法
+## 2. 存好连接，下次直接能用
 
-**能添加 MCP 服务**
-
-- 地址：`https://api.dataxapi.com/mcp`（Streamable HTTP）。
-- 一个请求头：`Authorization: Bearer <key>`。客户端能读环境变量的，让它从 `DATAXAPI_API_KEY` 读 Key。
-
-Claude Code，写在 `~/.claude.json`：
-
-```json
-{
-  "mcpServers": {
-    "dataxapi": {
-      "type": "http",
-      "url": "https://api.dataxapi.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${DATAXAPI_API_KEY}"
-      }
-    }
-  }
-}
-```
-
-Cursor，写在 `~/.cursor/mcp.json`：
-
-```json
-{
-  "mcpServers": {
-    "dataxapi": {
-      "url": "https://api.dataxapi.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${env:DATAXAPI_API_KEY}"
-      }
-    }
-  }
-}
-```
-
-Codex，写在 `~/.codex/config.toml`：
-
-```toml
-[mcp_servers.dataxapi]
-url = "https://api.dataxapi.com/mcp"
-bearer_token_env_var = "DATAXAPI_API_KEY"
-```
-
-能运行命令、装有 Node 20 及以上的，`npx dataxapi setup`（npm 上的 `dataxapi` 命令行）会替你写好这些条目，并装上基础技能（用 `--client claude-code,cursor,codex` 指定写哪几个；它不写入 Key）。
+- 这个 agent 里已经有能用的 DataXAPI 连接，就留着，什么都不改。
+- 没有的话，把 MCP 服务加进这个 agent 自己的用户设置（在用户的主目录里），Key 直接写在里面。agent 的其他凭据也存在那里；不要让用户去设环境变量，也不要改 shell 配置文件。
+- Claude Code：`claude mcp add --scope user --transport http dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer <key>"`
+- Codex，写在 `~/.codex/config.toml`：`[mcp_servers.dataxapi]`、`url = "https://api.dataxapi.com/mcp"`、`http_headers = { "Authorization" = "Bearer <key>" }`
+- Cursor，写在 `~/.cursor/mcp.json`：`mcpServers.dataxapi` 下面的 `url` 和 `headers.Authorization`。
+- 其他客户端：地址 `https://api.dataxapi.com/mcp`（Streamable HTTP），请求头 `Authorization: Bearer <key>`。
+- ChatGPT、Claude 网页版这类没有地方填请求头的：由用户把同一个地址加成连接器，在浏览器里登录 DataXAPI。
+- 新开的对话会加载它。在那之前，这次对话继续走 HTTP。
 
 这个服务有 5 个工具：
 
@@ -64,11 +27,12 @@ bearer_token_env_var = "DATAXAPI_API_KEY"
 - `read_more`: 读一次结果里被截掉的部分，或换一种详略再读。要发起那次调用的 Key；不收费。
 - `account`: 余额、某次调用的扣费、用量、哪些接口现在可用。不收费。
 
-**不能添加 MCP 服务，就直接调 HTTP 接口**
+**HTTP 接口**
 
-- 基础地址 `https://api.dataxapi.com`。Key 放在 `Authorization: Bearer $DATAXAPI_API_KEY` 里。
+- 基础地址 `https://api.dataxapi.com`。Key 放在 `Authorization: Bearer <key>` 里。
 - 接口的路径就是把编号里的点换成斜杠，放在 `/v1` 下：`douyin.videos.comments.list` 是 `GET /v1/douyin/videos/comments/list`，参数放在查询串里。
-- 带 `ids`或`keywords` 的请求用 POST 加 JSON 请求体，其余都是 GET。
+- 不确定用哪个接口：`GET https://api.dataxapi.com/v1/catalog/search?query=douyin+video+comments`，免费，不用 Key，会给出合适的接口编号、参数和价格。
+- 带 `urls`或`ids`或`keywords`或`brands`或`image_urls` 的请求用 POST 加 JSON 请求体，其余都是 GET。
 - 一次调用返回一页：`data.item` 或 `data.items`，`page.next_cursor`（下一页把它作为 `cursor` 传回；下一页是一次新调用，单独计费），`meta.billing.amount` 是这次扣的美元。
 
 ## 3. 每次调用都守的规矩
@@ -83,11 +47,10 @@ bearer_token_env_var = "DATAXAPI_API_KEY"
 - 把数据交给用户时写明来源：`数据来源：DataXAPI，取数时间 <时间>`。
 - 额度按账户：免费试用每秒 1 次、同时最多 2 个调用，充值后每秒 5 次、同时 10 个；量大可以提。按这个速度发，429 按 `retry_after_seconds` 等。数据在调用时去取，`meta.fetched_at` 是取数时间。
 
-## 4. 验证，然后告诉用户
+## 4. 告诉用户
 
-- 不花钱、不用 Key 验证连接：调 `find` 工具，说一句需求（“抖音视频评论”），或者 `GET https://api.dataxapi.com/v1/catalog/search?query=douyin+video+comments`。返回了接口和价格，就是连上了。
-- 免费验证 Key：调 `account` 工具，或者带着 Key `GET https://api.dataxapi.com/v1/account`，会返回余额。
-- 然后告诉用户三件事：DataXAPI 接好了、用的是哪种接法（MCP 还是 HTTP）；余额是多少；第一次调用大概多少钱（你打算调的那个接口在 `find` 里的价格）。不要为了测试去发一次收费的调用。
+- 用两句话说清：DataXAPI 在这次对话里已经能用，这个 agent 以后新开的对话也能用。报一下余额（`GET https://api.dataxapi.com/v1/account`，免费）。再建议一件用户可以问的事。
+- 不要为了测试去发一次收费的调用。
 
 ## 各种入口
 
@@ -98,4 +61,4 @@ bearer_token_env_var = "DATAXAPI_API_KEY"
 - [目录](https://api.dataxapi.com/v1/catalog/capabilities)、[状态](https://api.dataxapi.com/v1/catalog/status)、[错误码](https://api.dataxapi.com/v1/catalog/errors)：都不用 Key。
 - [技能包](https://dataxapi.com/skills/manifest.json)，以及 agent 用来发现服务的几个文件：[API 目录](https://dataxapi.com/.well-known/api-catalog)、[MCP 服务卡片](https://dataxapi.com/.well-known/mcp/server-card.json)、[技能索引](https://dataxapi.com/.well-known/agent-skills/index.json)、[AI 目录](https://dataxapi.com/.well-known/ai-catalog.json)。
 
-按目录修订号 ade5a521af1ab953、价目版本 118生成。English: https://dataxapi.com/agents.md
+按目录修订号 973ccc0e2a65106f、价目版本 120生成。English: https://dataxapi.com/agents.md

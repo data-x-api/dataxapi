@@ -1,29 +1,40 @@
 # Threads API
 
-4 个接口读 Threads：帖子、用户。一次 $0.0020 起。不用登录 Threads，不用 Cookie；失败不收费。
+5 个接口读 Threads：帖子、用户。一次 $0.0020 起。不用登录 Threads，不用 Cookie；失败不收费。
 
-## Threads 的 4 个接口，各取什么
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Threads 帖子搜索](https://dataxapi.com/zh/apis/threads/posts/search.md) | 关键词 · `GET /v1/threads/posts/search` | 内容列表 | $0.0020/次 |
+| [Threads 账号搜索](https://dataxapi.com/zh/apis/threads/users/search.md) | 关键词 · `GET /v1/threads/users/search` | 账号列表 | $0.0020/次 |
+| [Threads 帖子详情](https://dataxapi.com/zh/apis/threads/posts/get.md) | 帖子编号 或 链接 · `GET /v1/threads/posts/get` | 内容 | $0.0020/次 |
+| [Threads 用户资料](https://dataxapi.com/zh/apis/threads/users/get.md) | 用户名 · `GET /v1/threads/users/get` | 账号 | $0.0020/次 |
+
+## Threads 的 5 个接口，各取什么
 
 - [Threads 帖子详情](https://dataxapi.com/zh/apis/threads/posts/get.md)：按帖子代码或链接取一条 Threads 帖子：正文、作者、发布时间、点赞、回复、转发、图片。
 - [Threads 帖子搜索](https://dataxapi.com/zh/apis/threads/posts/search.md)：按搜索词找 Threads 帖子：正文、作者、发布时间、点赞、回复、转发；可限定发布日期。只有一页结果。
 - [Threads 用户资料](https://dataxapi.com/zh/apis/threads/users/get.md)：按账号名取 Threads 用户资料：显示名、简介、粉丝数、是否认证、头像。
 - [Threads 用户帖子](https://dataxapi.com/zh/apis/threads/users/posts/list.md)：按账号名取一个 Threads 用户最近发的帖子：正文、发布时间、点赞、回复、转发、图片。只有最近的一页，不能往前翻。
+- [Threads 账号搜索](https://dataxapi.com/zh/apis/threads/users/search.md)：按名字或账号名搜索 Threads 账号，一次约 10 个，不翻页：账号编号、账号名、显示名、头像、是否认证。
 
 ## 接口
 
 ### 帖子 (2)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Threads 帖子搜索](https://dataxapi.com/zh/apis/threads/posts/search.md) | `GET /v1/threads/posts/search` | 内容列表 | $0.0020 / 次 |
-| [Threads 帖子详情](https://dataxapi.com/zh/apis/threads/posts/get.md) | `GET /v1/threads/posts/get` | 内容 | $0.0020 / 次 |
+| [Threads 帖子搜索](https://dataxapi.com/zh/apis/threads/posts/search.md) | 关键词 · `GET /v1/threads/posts/search` | 内容列表 | $0.0020/次 |
+| [Threads 帖子详情](https://dataxapi.com/zh/apis/threads/posts/get.md) | 帖子编号 或 链接 · `GET /v1/threads/posts/get` | 内容 | $0.0020/次 |
 
-### 用户 (2)
+### 用户 (3)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Threads 用户资料](https://dataxapi.com/zh/apis/threads/users/get.md) | `GET /v1/threads/users/get` | 账号 | $0.0020 / 次 |
-| [Threads 用户帖子](https://dataxapi.com/zh/apis/threads/users/posts/list.md) | `GET /v1/threads/users/posts/list` | 内容列表 | $0.0020 / 次 |
+| [Threads 账号搜索](https://dataxapi.com/zh/apis/threads/users/search.md) | 关键词 · `GET /v1/threads/users/search` | 账号列表 | $0.0020/次 |
+| [Threads 用户资料](https://dataxapi.com/zh/apis/threads/users/get.md) | 用户名 · `GET /v1/threads/users/get` | 账号 | $0.0020/次 |
+| [Threads 用户帖子](https://dataxapi.com/zh/apis/threads/users/posts/list.md) | 用户名 · `GET /v1/threads/users/posts/list` | 内容列表 | $0.0020/次 |
 
 ## 调用前要知道的
 
@@ -72,4 +83,4 @@ Threads 的 4 个接口各取一份录制的真实返回，平台原始 JSON 合
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/threads/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/threads/)

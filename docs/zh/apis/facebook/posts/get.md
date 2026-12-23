@@ -14,17 +14,17 @@
 
 ## 能拿到什么
 
-2026-10-12 19:17 UTC 录下的真实返回，这里是前 7 行。
+2026-10-12 19:17 UTC 录制的样例，不随输入变化。名称已脱敏，— 表示样例中没有该值。
 
-| 字段 | 值 |
+| 字段 | 结果 |
 | --- | --- |
-| type | video |
-| published_at | 2025-09-15 16:01 UTC |
-| author.verified | true |
-| metrics.likes | 8,287 |
-| metrics.comments | 2,668 |
-| metrics.shares | 1,100 |
-| metrics.views | 3,601,010 |
+| 标题或正文 | Leave your limits at the surface… |
+| 作者 | N… |
+| 赞 | 8,287 |
+| 评论 | 2,668 |
+| 分享 | 1,100 |
+| 浏览 | 3,601,010 |
+| 发布时间 (UTC) | 2025-09-15 16:01 |
 
 ## 参数
 
@@ -94,7 +94,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -353,13 +353,11 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商。
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 同一件事的其他平台：[B站视频详情](https://dataxapi.com/zh/apis/bilibili/videos/get/)、[抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get/)、[快手作品详情](https://dataxapi.com/zh/apis/kuaishou/videos/get/)、[Telegram 单条消息](https://dataxapi.com/zh/apis/telegram/messages/get/)、[X 帖子详情](https://dataxapi.com/zh/apis/x/posts/get/)、[LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get/)、[Threads 帖子详情](https://dataxapi.com/zh/apis/threads/posts/get/)、[Instagram 帖子详情](https://dataxapi.com/zh/apis/instagram/posts/get/)、[TikTok 视频详情](https://dataxapi.com/zh/apis/tiktok/videos/get/)、[微博详情](https://dataxapi.com/zh/apis/weibo/posts/get/)、[小红书笔记详情](https://dataxapi.com/zh/apis/xiaohongshu/notes/get/)、[YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get/)、[微信视频号作品详情](https://dataxapi.com/zh/apis/wechat_channels/videos/get/)、[微信公众号文章详情](https://dataxapi.com/zh/apis/wechat_mp/articles/get/)、[Reddit 帖子详情](https://dataxapi.com/zh/apis/reddit/posts/get/)、[知乎回答详情](https://dataxapi.com/zh/apis/zhihu/answers/get/)、[知乎文章详情](https://dataxapi.com/zh/apis/zhihu/articles/get/)、[知乎想法详情](https://dataxapi.com/zh/apis/zhihu/pins/get/)、[知乎问题详情](https://dataxapi.com/zh/apis/zhihu/questions/get/)、[Pinterest 图钉详情](https://dataxapi.com/zh/apis/pinterest/pins/get/)
 
-其他平台的社交媒体数据：[抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/)、[B站用户投稿](https://dataxapi.com/zh/apis/bilibili/users/videos/list/)、[B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search/)、[B站综合热门](https://dataxapi.com/zh/apis/bilibili/videos/trending/)、[抖音巨量算数达人热门视频](https://dataxapi.com/zh/apis/douyin/index/creators/videos/list/)、[抖音巨量算数关键词热门视频](https://dataxapi.com/zh/apis/douyin/index/videos/search/)、[抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list/)
-
-Facebook的接口：[Facebook 主页资料](https://dataxapi.com/zh/apis/facebook/pages/get/)、[Facebook 主页帖子](https://dataxapi.com/zh/apis/facebook/pages/posts/list/)、[Facebook 帖子评论](https://dataxapi.com/zh/apis/facebook/posts/comments/list/)、[Facebook 帖子详情](https://dataxapi.com/zh/apis/facebook/posts/get/)
+Facebook的接口：[Facebook 主页资料](https://dataxapi.com/zh/apis/facebook/pages/get/)、[Facebook 主页帖子](https://dataxapi.com/zh/apis/facebook/pages/posts/list/)、[Facebook 帖子评论](https://dataxapi.com/zh/apis/facebook/posts/comments/list/)、[Facebook 帖子详情](https://dataxapi.com/zh/apis/facebook/posts/get/)、[Facebook 主页 Reels](https://dataxapi.com/zh/apis/facebook/pages/reels/list/)、[Facebook 群组帖子](https://dataxapi.com/zh/apis/facebook/groups/posts/list/)、[Facebook 活动搜索](https://dataxapi.com/zh/apis/facebook/events/search/)、[Facebook 活动详情](https://dataxapi.com/zh/apis/facebook/events/get/)、[Facebook 帖子搜索](https://dataxapi.com/zh/apis/facebook/posts/search/)、[Facebook 视频字幕](https://dataxapi.com/zh/apis/facebook/posts/transcript/get/)、[Facebook 主页搜索](https://dataxapi.com/zh/apis/facebook/pages/search/)、[Facebook 市集商品详情](https://dataxapi.com/zh/apis/facebook/marketplace/products/get/)
 
 用到这个接口的 Skills：[爆款拆解](https://dataxapi.com/zh/skills/viral/)
 
@@ -381,4 +379,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/facebook/posts/get/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/facebook/posts/get/)

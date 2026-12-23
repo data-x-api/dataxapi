@@ -15,18 +15,13 @@ Get the posts of an X thread by the ID of any post in it: the root post, the aut
 
 ## What you get
 
-The first 8 rows of a response recorded 2026-10-12 18:46 UTC.
+Recorded 2026-10-12 18:46 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
-| --- | --- |
-| type | video |
-| lang | en |
-| published_at | 2026-10-08 14:10 UTC |
-| author.verified | true |
-| author.followers | 932,621 |
-| metrics.likes | 155 |
-| metrics.comments | 7 |
-| metrics.favorites | 11 |
+| Title or text | Author | Likes | Comments | Views | Posted (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| Human eyes and brains 🤝 Satellit… | N… | 155 | 7 | 10,637 | 2026-10-08 14:10 |
+| — | N… | 14 | 1 | 1,418 | 2026-10-08 14:10 |
+| — | ⊕… | 0 | 0 | 3 | 2026-10-09 05:52 |
 
 ## Parameters
 
@@ -100,7 +95,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0150 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -397,7 +392,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 More Social media data on other platforms: [Douyin hashtag videos](https://dataxapi.com/apis/douyin/hashtags/videos/list/), [Bilibili user videos](https://dataxapi.com/apis/bilibili/users/videos/list/), [Bilibili video detail](https://dataxapi.com/apis/bilibili/videos/get/), [Bilibili video search](https://dataxapi.com/apis/bilibili/videos/search/), [Bilibili popular videos](https://dataxapi.com/apis/bilibili/videos/trending/), [Douyin trend-index creator top videos](https://dataxapi.com/apis/douyin/index/creators/videos/list/), [Douyin trend-index keyword hot videos](https://dataxapi.com/apis/douyin/index/videos/search/), [Douyin user videos](https://dataxapi.com/apis/douyin/users/videos/list/), [Douyin video detail](https://dataxapi.com/apis/douyin/videos/get/), [Douyin video play count](https://dataxapi.com/apis/douyin/videos/metrics/)
 
@@ -429,4 +424,4 @@ A post that does not exist cannot be told from a post with no thread: both retur
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/x/threads/posts/list/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/x/threads/posts/list/)

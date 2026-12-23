@@ -1,10 +1,19 @@
 # Weibo API
 
-13 endpoints read Weibo: posts, users, comments, trends. From $0.0020 a call. No Weibo login and no cookie; a failed call is free.
+17 endpoints read Weibo: posts, users, comments, trends. From $0.0020 a call. No Weibo login and no cookie; a failed call is free.
 
-> 13 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 17 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| Weibo realtime search | Keyword · `GET /v1/weibo/posts/search` | Post list | $0.0020/call |
+| Weibo user search | Keyword · `GET /v1/weibo/users/search` | Account list | $0.0020/call |
+| Weibo topic search | Keyword · `GET /v1/weibo/topics/search` | Topic list | $0.0020/call |
+| Weibo video transcript (video to text) | Post ID or URL · `GET /v1/weibo/posts/transcript/get` | Transcript | $0.0020 / call + $0.0038 / minute recognised |
 
 ## weibo.comments.replies.list
 
@@ -105,6 +114,33 @@ Get a page of Weibo users for search terms: ID, name, avatar, profile link. Up t
 - Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/weibo/users/search.md
 
+## weibo.topics.search
+
+Search Weibo topics by terms, a page at a time: the topic's name, its page, what it is about, reads, discussions and cover. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: Weibo topic search API
+- Request: `GET /v1/weibo/topics/search`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/weibo/topics/search.md
+
+## weibo.posts.reposts.list
+
+Get a page of the reposts of a Weibo post by ID or link, newest first: who reposted it, what they said, when and from where, the reposter's followers and verification, the repost's own reposts, comments and likes, and which repost it was made from (enough to draw how the post spread). Up to 20 items a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: Weibo post reposts API
+- Request: `GET /v1/weibo/posts/reposts/list`
+- Parameters: `id`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
+- Whole contract: https://dataxapi.com/apis/weibo/posts/reposts/list.md
+
+## weibo.posts.timerange.search
+
+Search Weibo by keyword within a start and end time, any span since 2018: text (long posts in full), author, time, likes, comments, reposts, pictures and topics. Newest or most popular first. About 10 items a call, 20 at most; $0.0300 per call. Errors and timeouts are not charged.
+
+- Name: Weibo search by date API
+- Request: `GET /v1/weibo/posts/timerange/search`
+- Parameters: `query` (required), `since` (required), `until` (required), `sort`, `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/weibo/posts/timerange/search.md
+
 ## weibo.posts.media.get
 
 Give a Weibo post by ID, link or share text and get its video in each quality the platform has (up to 4K where there is one, each with width, height, bit rate, size, whether it is watermarked and when it expires) and its cover, or each picture at its largest size. Video and picture posts only: a text post is answered as having no files. The addresses need no headers; once they expire, another call gives new ones. One object a call; $0.0020 per call. Errors and timeouts are not charged.
@@ -113,6 +149,15 @@ Give a Weibo post by ID, link or share text and get its video in each quality th
 - Request: `GET /v1/weibo/posts/media/get`
 - Parameters: `id`, `url`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/weibo/posts/media/get.md
+
+## weibo.ai_search.get
+
+See which videos Weibo AI Search recommends alongside the answer and its sources. Options include full or mention-only screenshots. One object a call; $0.02292 per call. Errors and timeouts are not charged.
+
+- Name: Weibo AI Search answers and videos API
+- Request: `POST /v1/weibo/ai_search/get`
+- Parameters: `prompt` (required), `screenshot`, `screenshot_if_mentioned`, `brands`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/weibo/ai_search/get.md
 
 ## weibo.backup.trends.list
 

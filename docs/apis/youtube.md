@@ -1,10 +1,19 @@
 # YouTube API
 
-10 endpoints read YouTube: videos, posts, channels, comments. From $0.0010 a call. No YouTube login and no cookie; a failed call is free.
+12 endpoints read YouTube: videos, posts, channels, comments. From $0.0010 a call. No YouTube login and no cookie; a failed call is free.
 
-> 10 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 12 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| YouTube channel search | Keyword · `GET /v1/youtube/channels/search` | Account list | $0.0020/call |
+| YouTube video search | Keyword · `GET /v1/youtube/videos/search` | Post list | $0.0010/call |
+| YouTube video transcript | Video ID or URL · `GET /v1/youtube/videos/transcript/get` | Transcript | $0.0020/call |
+| YouTube video and audio files | Video ID · `GET /v1/youtube/videos/media/get` | Media files | $0.0015/call |
 
 ## youtube.channels.get
 
@@ -95,3 +104,21 @@ Get one YouTube channel post (once a Community post) by ID or link: text, channe
 - Request: `GET /v1/youtube/posts/get`
 - Parameters: `id`, `url`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/youtube/posts/get.md
+
+## youtube.shorts.search
+
+Search only YouTube Shorts by keyword: title, views and link, up to 50 a call. About 25 items a call, 50 at most; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: YouTube Shorts search API
+- Request: `GET /v1/youtube/shorts/search`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/youtube/shorts/search.md
+
+## youtube.videos.media.get
+
+Get the file of every video and audio quality of a YouTube video by ID: address, resolution, bitrate, size and expiry. One object a call; $0.0015 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: YouTube video and audio files API
+- Request: `GET /v1/youtube/videos/media/get`
+- Parameters: `id` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/youtube/videos/media/get.md

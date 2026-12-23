@@ -9,16 +9,20 @@
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页 20 条, 一页，带翻下一页的游标
 - 返回评价，预览结构，以后可能调整
+- 没有商品编号？[抖音商品搜索](https://dataxapi.com/zh/apis/douyin/shop/products/search/) → `id` · 两步各调一次共 $0.0500
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=douyin.shop.products.reviews.list&params=%7B%22id%22%3A%223846910479511454147%22%7D)
 - 英文名：[Douyin product reviews API](https://dataxapi.com/apis/douyin/shop/products/reviews/list/)
 
 ## 能拿到什么
 
-2026-12-09 13:09 UTC 录下的真实返回，这里是前 1 行。
+数字、价格和日期录制于 2026-12-09 13:09 UTC，名称和文字为示意。
 
-| 字段 | 值 |
+| 字段 | 内容 |
 | --- | --- |
-| published_at | 2024-10-03 03:24 UTC |
+| 评价正文 | 物流很快，尺寸刚好 |
+| 评价者的显示名 | 橘子汽水不加冰 |
+| 评价时间 | 2024-10-03 03:24 UTC |
+| 买的是哪个规格 | 规格：单杯装 |
 
 ## 参数
 
@@ -52,9 +56,9 @@
 | `author.avatar_url` | 链接 | 评价者头像。 | `standard` | 有 |
 | `images` | 链接列表 | 买家晒的图片地址。 | `standard` | 有 |
 | `variant` | 文本 | 买的是哪个规格，按平台的原文。 | `standard` | 有 |
-| `ext.sentiment` | 文本 | 平台给这条评价的归类：positive 好评、neutral 中评、negative 差评。取值：`positive`、`neutral`、`negative`。 | `full` | 可能没有 |
-| `ext.helpful` | 整数 | 觉得这条评价有用的人数。 | `full` | 可能没有 |
-| `ext.views` | 整数 | 这条评价被看过的次数，平台显示的数。 | `full` | 可能没有 |
+| `ext.sentiment` | 文本 | 平台给这条评价的归类：positive 好评、neutral 中评、negative 差评。取值：`positive`、`neutral`、`negative`。 | `full` | 有 |
+| `ext.helpful` | 整数 | 觉得这条评价有用的人数。 | `full` | 有 |
+| `ext.views` | 整数 | 这条评价被看过的次数，平台显示的数。 | `full` | 有 |
 | `ext.shop_reply` | 文本 | 商家对这条评价的回复；没有回复为 null。 | `full` | 有 |
 | `ext.anonymous` | 是否 | 是否匿名评价（匿名时名字是打码的）。 | `full` | 有 |
 | `ext.video_urls` | 链接列表 | 买家晒的视频地址；没有视频为空列表。 | `full` | 有 |
@@ -68,8 +72,6 @@
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-带 `id`, `sort=relevance` 时：`rating`、`ext.sentiment`、`ext.helpful`、`ext.views` 可能没有；每次返回的 `meta.unavailable` 写明这一次给不了哪些。
-
 带 `id`, `sort=relevance`, `filter=positive` 时：不返回 `rating`。
 
 带 `id`, `sort=relevance`, `filter=neutral` 时：不返回 `rating`。
@@ -79,8 +81,6 @@
 带 `id`, `sort=relevance`, `filter=with_media` 时：不返回 `rating`。
 
 带 `id`, `sort=relevance`, `filter=with_followups` 时：不返回 `rating`。
-
-带 `id`, `sort=latest` 时：`rating`、`ext.sentiment`、`ext.helpful`、`ext.views` 可能没有；每次返回的 `meta.unavailable` 写明这一次给不了哪些。
 
 带 `id`, `sort=latest`, `filter=positive` 时：不返回 `rating`。
 
@@ -92,8 +92,6 @@
 
 带 `id`, `sort=latest`, `filter=with_followups` 时：不返回 `rating`。
 
-带 `url`, `sort=relevance` 时：`rating`、`ext.sentiment`、`ext.helpful`、`ext.views` 可能没有；每次返回的 `meta.unavailable` 写明这一次给不了哪些。
-
 带 `url`, `sort=relevance`, `filter=positive` 时：不返回 `rating`。
 
 带 `url`, `sort=relevance`, `filter=neutral` 时：不返回 `rating`。
@@ -103,8 +101,6 @@
 带 `url`, `sort=relevance`, `filter=with_media` 时：不返回 `rating`。
 
 带 `url`, `sort=relevance`, `filter=with_followups` 时：不返回 `rating`。
-
-带 `url`, `sort=latest` 时：`rating`、`ext.sentiment`、`ext.helpful`、`ext.views` 可能没有；每次返回的 `meta.unavailable` 写明这一次给不了哪些。
 
 带 `url`, `sort=latest`, `filter=positive` 时：不返回 `rating`。
 
@@ -134,7 +130,7 @@
 | 一次调用（一页）最高扣费 | $0.0250 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.125；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -401,9 +397,9 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 电商数据的一部分。同一把 Key 还能用：社交媒体、达人、广告。
+这是 DataXAPI 电商数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
-抖音的接口：[抖音评论回复](https://dataxapi.com/zh/apis/douyin/comments/replies/list/)、[抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/)、[抖音热榜](https://dataxapi.com/zh/apis/douyin/trends/list/)、[抖音用户资料](https://dataxapi.com/zh/apis/douyin/users/get/)、[抖音达人互动与粉丝趋势](https://dataxapi.com/zh/apis/douyin/users/history/)、[抖音用户搜索](https://dataxapi.com/zh/apis/douyin/users/search/)、[抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list/)、[抖音视频评论](https://dataxapi.com/zh/apis/douyin/videos/comments/list/)、[抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get/)、[抖音视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/douyin/videos/transcript/get/)、[抖音视频播放量](https://dataxapi.com/zh/apis/douyin/videos/metrics/)、[抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related/)、[抖音视频搜索](https://dataxapi.com/zh/apis/douyin/videos/search/)、[抖音视频榜](https://dataxapi.com/zh/apis/douyin/videos/trending/)、[抖音搜索框联想词](https://dataxapi.com/zh/apis/douyin/keywords/related/)、[抖音无水印视频和图片下载地址](https://dataxapi.com/zh/apis/douyin/videos/media/get/)、[抖音音乐详情（背景音乐 MP3 和使用人数）](https://dataxapi.com/zh/apis/douyin/music/get/)、[抖音用户视频（备用版）](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list/)、[抖音视频搜索（备用版）](https://dataxapi.com/zh/apis/douyin/backup/videos/search/)
+抖音的接口：[抖音评论回复](https://dataxapi.com/zh/apis/douyin/comments/replies/list/)、[抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/)、[抖音热榜](https://dataxapi.com/zh/apis/douyin/trends/list/)、[抖音用户资料](https://dataxapi.com/zh/apis/douyin/users/get/)、[抖音达人互动与粉丝趋势](https://dataxapi.com/zh/apis/douyin/users/history/)、[抖音用户搜索](https://dataxapi.com/zh/apis/douyin/users/search/)、[抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list/)、[抖音视频评论](https://dataxapi.com/zh/apis/douyin/videos/comments/list/)、[抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get/)、[抖音视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/douyin/videos/transcript/get/)、[抖音视频播放量](https://dataxapi.com/zh/apis/douyin/videos/metrics/)、[抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related/)、[抖音视频搜索](https://dataxapi.com/zh/apis/douyin/videos/search/)、[抖音视频榜](https://dataxapi.com/zh/apis/douyin/videos/trending/)、[抖音搜索框联想词](https://dataxapi.com/zh/apis/douyin/keywords/related/)、[抖音直播搜索](https://dataxapi.com/zh/apis/douyin/lives/search/)、[抖音话题搜索](https://dataxapi.com/zh/apis/douyin/hashtags/search/)、[抖音音乐搜索](https://dataxapi.com/zh/apis/douyin/music/search/)、[抖音商品搜索](https://dataxapi.com/zh/apis/douyin/shop/products/search/)、[抖音商品详情](https://dataxapi.com/zh/apis/douyin/shop/products/get/)、[抖音商品评价](https://dataxapi.com/zh/apis/douyin/shop/products/reviews/list/)、[抖音无水印视频和图片下载地址](https://dataxapi.com/zh/apis/douyin/videos/media/get/)、[抖音音乐详情（背景音乐 MP3 和使用人数）](https://dataxapi.com/zh/apis/douyin/music/get/)、[抖音直播间状态](https://dataxapi.com/zh/apis/douyin/live/rooms/get/)、[抖音同款音乐作品](https://dataxapi.com/zh/apis/douyin/tracks/videos/list/)、[抖音 AI 搜索回答](https://dataxapi.com/zh/apis/douyin/ai_search/get/)、[抖音热词上榜历史](https://dataxapi.com/zh/apis/douyin/trends/history/list/)、[抖音批量作品详情](https://dataxapi.com/zh/apis/douyin/videos/batch/get/)、[抖音批量作者资料](https://dataxapi.com/zh/apis/douyin/users/batch/get/)、[抖音用户视频（备用版）](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list/)、[抖音视频搜索（备用版）](https://dataxapi.com/zh/apis/douyin/backup/videos/search/)
 
 抖音巨量算数的接口：[抖音巨量算数品牌指数趋势](https://dataxapi.com/zh/apis/douyin/index/brands/history/)、[抖音巨量算数品牌指数对比](https://dataxapi.com/zh/apis/douyin/index/brands/metrics/)、[抖音巨量算数达人热门视频](https://dataxapi.com/zh/apis/douyin/index/creators/videos/list/)、[抖音巨量算数达人粉丝画像](https://dataxapi.com/zh/apis/douyin/index/creators/audience/get/)、[抖音巨量算数达人核心指标](https://dataxapi.com/zh/apis/douyin/index/creators/metrics/)、[抖音巨量算数关键词人群画像](https://dataxapi.com/zh/apis/douyin/index/keywords/audience/get/)、[抖音巨量算数关键词热度趋势](https://dataxapi.com/zh/apis/douyin/index/keywords/history/)、[抖音巨量算数关联词](https://dataxapi.com/zh/apis/douyin/index/keywords/related/)、[抖音巨量算数实时热点](https://dataxapi.com/zh/apis/douyin/index/trends/list/)、[抖音巨量算数关键词热门视频](https://dataxapi.com/zh/apis/douyin/index/videos/search/)
 
@@ -439,8 +435,8 @@ filter=negative 只看差评，positive 好评、neutral 中评、with_media 带
 
 ### 怎么在 AI 里用？
 
-先接入 DataXAPI（在“给 AI 代理”页复制一段带 Key 的提示词，贴给你的 AI），然后直接用中文问，再贴上商品链接：“用 DataXAPI 取这件抖音商品最近 60 条差评，归纳买家最常抱怨的三件事。”它会调用 douyin.shop.products.reviews.list，每页扣 $0.0250。
+先在客户端设置中接入 DataXAPI，然后直接用中文问，再贴上商品链接：“用 DataXAPI 取这件抖音商品最近 60 条差评，归纳买家最常抱怨的三件事。”它会调用 douyin.shop.products.reviews.list，每页扣 $0.0250。
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/douyin/shop/products/reviews/list/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/douyin/shop/products/reviews/list/)

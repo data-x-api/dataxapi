@@ -1,9 +1,9 @@
 {
- "revision": "ade5a521af1ab953",
- "generated_from": "catalog revision ade5a521af1ab953, price book 118",
+ "revision": "973ccc0e2a65106f",
+ "generated_from": "catalog revision 973ccc0e2a65106f, price book 120",
  "prices": {
-  "version": "118",
-  "effective_at": "2026-12-21T18:52:22.122Z",
+  "version": "120",
+  "effective_at": "2026-12-22T23:23:50.487Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -13,7 +13,8 @@
   "next_page": "a new call, charged on its own",
   "name_lookup": "where an endpoint takes a name or a video link in place of an ID, the ID is looked up first by a call of the search endpoint its docs name, charged at that endpoint's price; `meta.lookups` says what each lookup cost. A lookup the same account made within the hour is used again, free",
   "empty_result": "charged what `charge_when_empty` says for the endpoint",
-  "unit_minute": "`price` for each transcript delivered, plus `per_minute` for each minute of video whose speech is recognised (a part minute counts as one); nothing a minute when the platform's own captions are used. An answer that is still `processing`, and a transcript fetched again after it was paid for, are free. `max_charge` is the most for a video of up to 5 minutes; a longer one, up to 2 hours, is charged by its actual minutes"
+  "unit_minute": "`price` for each transcript delivered, plus `per_minute` for each minute of video whose speech is recognised (a part minute counts as one); nothing a minute when the platform's own captions are used. An answer that is still `processing`, and a transcript fetched again after it was paid for, are free. `max_charge` is the most for a video of up to 5 minutes; a longer one, up to 2 hours, is charged by its actual minutes",
+  "unit_unit": "for each image, or each second of video, at the tier the request asks for: `tiers` has them all, keyed by the values of `priced_by`; `price` is the dearest"
  },
  "endpoints": [
   {
@@ -2968,6 +2969,1715 @@
    "charge_when_empty": "0",
    "charge_when_not_found": "0.002",
    "docs": "https://dataxapi.com/apis/douyin/music/get/"
+  },
+  {
+   "id": "alibaba.products.search",
+   "path": "/v1/alibaba/products/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/alibaba/products/search/"
+  },
+  {
+   "id": "alibaba_1688.products.get",
+   "path": "/v1/alibaba_1688/products/get",
+   "unit": "call",
+   "price": "0.005",
+   "max_charge": "0.005",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/alibaba_1688/products/get/"
+  },
+  {
+   "id": "alibaba_1688.products.image.search",
+   "path": "/v1/alibaba_1688/products/image/search",
+   "unit": "call",
+   "price": "0.015",
+   "max_charge": "0.015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/alibaba_1688/products/image/search/"
+  },
+  {
+   "id": "alibaba_1688.products.reviews.list",
+   "path": "/v1/alibaba_1688/products/reviews/list",
+   "unit": "call",
+   "price": "0.015",
+   "max_charge": "0.015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/alibaba_1688/products/reviews/list/"
+  },
+  {
+   "id": "alibaba_1688.products.search",
+   "path": "/v1/alibaba_1688/products/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/alibaba_1688/products/search/"
+  },
+  {
+   "id": "aliexpress.products.get",
+   "path": "/v1/aliexpress/products/get",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/aliexpress/products/get/"
+  },
+  {
+   "id": "aliexpress.products.reviews.list",
+   "path": "/v1/aliexpress/products/reviews/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/aliexpress/products/reviews/list/"
+  },
+  {
+   "id": "aliexpress.products.search",
+   "path": "/v1/aliexpress/products/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/aliexpress/products/search/"
+  },
+  {
+   "id": "amazon.products.get",
+   "path": "/v1/amazon/products/get",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/amazon/products/get/"
+  },
+  {
+   "id": "amazon.products.offers.list",
+   "path": "/v1/amazon/products/offers/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/amazon/products/offers/list/"
+  },
+  {
+   "id": "amazon.products.reviews.list",
+   "path": "/v1/amazon/products/reviews/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/amazon/products/reviews/list/"
+  },
+  {
+   "id": "amazon.products.search",
+   "path": "/v1/amazon/products/search",
+   "unit": "call",
+   "price": "0.0003",
+   "max_charge": "0.0003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/amazon/products/search/"
+  },
+  {
+   "id": "amazon.products.stock.get",
+   "path": "/v1/amazon/products/stock/get",
+   "unit": "call",
+   "price": "0.015",
+   "max_charge": "0.015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/amazon/products/stock/get/"
+  },
+  {
+   "id": "amazon.products.trending",
+   "path": "/v1/amazon/products/trending",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/amazon/products/trending/"
+  },
+  {
+   "id": "ebay.products.search",
+   "path": "/v1/ebay/products/search",
+   "unit": "call",
+   "price": "0.0003",
+   "max_charge": "0.0003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/ebay/products/search/"
+  },
+  {
+   "id": "ebay.sold.list",
+   "path": "/v1/ebay/sold/list",
+   "unit": "call",
+   "price": "0.006",
+   "max_charge": "0.006",
+   "charge_when_empty": "0.006",
+   "docs": "https://dataxapi.com/apis/ebay/sold/list/"
+  },
+  {
+   "id": "dewu.products.get",
+   "path": "/v1/dewu/products/get",
+   "unit": "call",
+   "price": "0.015",
+   "max_charge": "0.015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/dewu/products/get/"
+  },
+  {
+   "id": "xianyu.products.get",
+   "path": "/v1/xianyu/products/get",
+   "unit": "call",
+   "price": "0.015",
+   "max_charge": "0.015",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.015",
+   "docs": "https://dataxapi.com/apis/xianyu/products/get/"
+  },
+  {
+   "id": "etsy.products.get",
+   "path": "/v1/etsy/products/get",
+   "unit": "call",
+   "price": "0.0003",
+   "max_charge": "0.0003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/etsy/products/get/"
+  },
+  {
+   "id": "etsy.products.search",
+   "path": "/v1/etsy/products/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/etsy/products/search/"
+  },
+  {
+   "id": "jd.products.get",
+   "path": "/v1/jd/products/get",
+   "unit": "call",
+   "price": "0.005",
+   "max_charge": "0.005",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/jd/products/get/"
+  },
+  {
+   "id": "jd.products.reviews.list",
+   "path": "/v1/jd/products/reviews/list",
+   "unit": "call",
+   "price": "0.02",
+   "max_charge": "0.02",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/jd/products/reviews/list/"
+  },
+  {
+   "id": "jd.products.search",
+   "path": "/v1/jd/products/search",
+   "unit": "call",
+   "price": "0.02",
+   "max_charge": "0.02",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/jd/products/search/"
+  },
+  {
+   "id": "jd.products.skus.list",
+   "path": "/v1/jd/products/skus/list",
+   "unit": "call",
+   "price": "0.025",
+   "max_charge": "0.025",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/jd/products/skus/list/"
+  },
+  {
+   "id": "kuaishou.shop.products.trending",
+   "path": "/v1/kuaishou/shop/products/trending",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/kuaishou/shop/products/trending/"
+  },
+  {
+   "id": "shopee.products.search",
+   "path": "/v1/shopee/products/search",
+   "unit": "call",
+   "price": "0.015",
+   "max_charge": "0.015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/shopee/products/search/"
+  },
+  {
+   "id": "shopee.products.skus.list",
+   "path": "/v1/shopee/products/skus/list",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/shopee/products/skus/list/"
+  },
+  {
+   "id": "shopify.sellers.products.list",
+   "path": "/v1/shopify/sellers/products/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/shopify/sellers/products/list/"
+  },
+  {
+   "id": "taobao.products.search",
+   "path": "/v1/taobao/products/search",
+   "unit": "call",
+   "price": "0.03",
+   "max_charge": "0.03",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/taobao/products/search/"
+  },
+  {
+   "id": "taobao.sellers.products.list",
+   "path": "/v1/taobao/sellers/products/list",
+   "unit": "call",
+   "price": "0.015",
+   "max_charge": "0.015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/taobao/sellers/products/list/"
+  },
+  {
+   "id": "temu.products.get",
+   "path": "/v1/temu/products/get",
+   "unit": "call",
+   "price": "0.005",
+   "max_charge": "0.005",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/temu/products/get/"
+  },
+  {
+   "id": "temu.products.search",
+   "path": "/v1/temu/products/search",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/temu/products/search/"
+  },
+  {
+   "id": "tiktok.shop.categories.list",
+   "path": "/v1/tiktok/shop/categories/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/tiktok/shop/categories/list/"
+  },
+  {
+   "id": "tiktok.shop.categories.products.list",
+   "path": "/v1/tiktok/shop/categories/products/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/tiktok/shop/categories/products/list/"
+  },
+  {
+   "id": "tiktok.shop.creators.get",
+   "path": "/v1/tiktok/shop/creators/get",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/tiktok/shop/creators/get/"
+  },
+  {
+   "id": "tiktok.shop.creators.products.list",
+   "path": "/v1/tiktok/shop/creators/products/list",
+   "unit": "call",
+   "price": "0.0025",
+   "max_charge": "0.0025",
+   "charge_when_empty": "0.0025",
+   "docs": "https://dataxapi.com/apis/tiktok/shop/creators/products/list/"
+  },
+  {
+   "id": "tiktok.shop.keywords.related",
+   "path": "/v1/tiktok/shop/keywords/related",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/tiktok/shop/keywords/related/"
+  },
+  {
+   "id": "tiktok.shop.products.skus.list",
+   "path": "/v1/tiktok/shop/products/skus/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "charge_when_not_found": "0.002",
+   "docs": "https://dataxapi.com/apis/tiktok/shop/products/skus/list/"
+  },
+  {
+   "id": "tiktok.shop.products.trending",
+   "path": "/v1/tiktok/shop/products/trending",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/tiktok/shop/products/trending/"
+  },
+  {
+   "id": "walmart.products.search",
+   "path": "/v1/walmart/products/search",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/walmart/products/search/"
+  },
+  {
+   "id": "xianyu.keywords.trending",
+   "path": "/v1/xianyu/keywords/trending",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/xianyu/keywords/trending/"
+  },
+  {
+   "id": "xianyu.products.search",
+   "path": "/v1/xianyu/products/search",
+   "unit": "call",
+   "price": "0.02",
+   "max_charge": "0.02",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/xianyu/products/search/"
+  },
+  {
+   "id": "xianyu.sellers.products.list",
+   "path": "/v1/xianyu/sellers/products/list",
+   "unit": "call",
+   "price": "0.004",
+   "max_charge": "0.004",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/xianyu/sellers/products/list/"
+  },
+  {
+   "id": "xiaohongshu.pgy.posts.search",
+   "path": "/v1/xiaohongshu/pgy/posts/search",
+   "unit": "call",
+   "price": "0.035",
+   "max_charge": "0.035",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/xiaohongshu/pgy/posts/search/"
+  },
+  {
+   "id": "bilibili.users.posts.list",
+   "path": "/v1/bilibili/users/posts/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/bilibili/users/posts/list/"
+  },
+  {
+   "id": "douban.subjects.comments.list",
+   "path": "/v1/douban/subjects/comments/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/douban/subjects/comments/list/"
+  },
+  {
+   "id": "douban.topics.comments.list",
+   "path": "/v1/douban/topics/comments/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/douban/topics/comments/list/"
+  },
+  {
+   "id": "douyin.live.rooms.get",
+   "path": "/v1/douyin/live/rooms/get",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.002",
+   "docs": "https://dataxapi.com/apis/douyin/live/rooms/get/"
+  },
+  {
+   "id": "douyin.tracks.videos.list",
+   "path": "/v1/douyin/tracks/videos/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/douyin/tracks/videos/list/"
+  },
+  {
+   "id": "facebook.pages.search",
+   "path": "/v1/facebook/pages/search",
+   "unit": "call",
+   "price": "0.0035",
+   "max_charge": "0.0035",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/facebook/pages/search/"
+  },
+  {
+   "id": "hongguo.series.get",
+   "path": "/v1/hongguo/series/get",
+   "unit": "call",
+   "price": "0.0035",
+   "max_charge": "0.0035",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/hongguo/series/get/"
+  },
+  {
+   "id": "instagram.hashtags.search",
+   "path": "/v1/instagram/hashtags/search",
+   "unit": "call",
+   "price": "0.0025",
+   "max_charge": "0.0025",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/instagram/hashtags/search/"
+  },
+  {
+   "id": "instagram.users.history.get",
+   "path": "/v1/instagram/users/history/get",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/instagram/users/history/get/"
+  },
+  {
+   "id": "tiktok.users.audience.metrics",
+   "path": "/v1/tiktok/users/audience/metrics",
+   "unit": "call",
+   "price": "0.035",
+   "max_charge": "0.035",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/tiktok/users/audience/metrics/"
+  },
+  {
+   "id": "tiktok.users.region.get",
+   "path": "/v1/tiktok/users/region/get",
+   "unit": "call",
+   "price": "0.0025",
+   "max_charge": "0.0025",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.0025",
+   "docs": "https://dataxapi.com/apis/tiktok/users/region/get/"
+  },
+  {
+   "id": "youtube.shorts.search",
+   "path": "/v1/youtube/shorts/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/youtube/shorts/search/"
+  },
+  {
+   "id": "youtube.videos.media.get",
+   "path": "/v1/youtube/videos/media/get",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/youtube/videos/media/get/"
+  },
+  {
+   "id": "web.pages.get",
+   "path": "/v1/web/pages/get",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.0015",
+   "docs": "https://dataxapi.com/apis/web/pages/get/"
+  },
+  {
+   "id": "web.html.get",
+   "path": "/v1/web/html/get",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.0015",
+   "docs": "https://dataxapi.com/apis/web/html/get/"
+  },
+  {
+   "id": "web.pages.list",
+   "path": "/v1/web/pages/list",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/web/pages/list/"
+  },
+  {
+   "id": "web.urls.list",
+   "path": "/v1/web/urls/list",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/web/urls/list/"
+  },
+  {
+   "id": "web.results.search",
+   "path": "/v1/web/results/search",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/web/results/search/"
+  },
+  {
+   "id": "duckduckgo.results.search",
+   "path": "/v1/duckduckgo/results/search",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/duckduckgo/results/search/"
+  },
+  {
+   "id": "brave.results.search",
+   "path": "/v1/brave/results/search",
+   "unit": "call",
+   "price": "0.0009",
+   "max_charge": "0.0009",
+   "charge_when_empty": "0.0009",
+   "docs": "https://dataxapi.com/apis/brave/results/search/"
+  },
+  {
+   "id": "google_search.sources.search",
+   "path": "/v1/google_search/sources/search",
+   "unit": "call",
+   "price": "0.0075",
+   "max_charge": "0.0075",
+   "charge_when_empty": "0.0075",
+   "docs": "https://dataxapi.com/apis/google_search/sources/search/"
+  },
+  {
+   "id": "google_search.results.search",
+   "path": "/v1/google_search/results/search",
+   "unit": "call",
+   "price": "0.0009",
+   "max_charge": "0.0009",
+   "charge_when_empty": "0.0009",
+   "docs": "https://dataxapi.com/apis/google_search/results/search/"
+  },
+  {
+   "id": "google_search.keywords.related",
+   "path": "/v1/google_search/keywords/related",
+   "unit": "call",
+   "price": "0.0009",
+   "max_charge": "0.0009",
+   "charge_when_empty": "0.0009",
+   "docs": "https://dataxapi.com/apis/google_search/keywords/related/"
+  },
+  {
+   "id": "google_search.images.search",
+   "path": "/v1/google_search/images/search",
+   "unit": "call",
+   "price": "0.0009",
+   "max_charge": "0.0009",
+   "charge_when_empty": "0.0009",
+   "docs": "https://dataxapi.com/apis/google_search/images/search/"
+  },
+  {
+   "id": "google_search.scholar.search",
+   "path": "/v1/google_search/scholar/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/google_search/scholar/search/"
+  },
+  {
+   "id": "google_search.patents.search",
+   "path": "/v1/google_search/patents/search",
+   "unit": "call",
+   "price": "0.0009",
+   "max_charge": "0.0009",
+   "charge_when_empty": "0.0009",
+   "docs": "https://dataxapi.com/apis/google_search/patents/search/"
+  },
+  {
+   "id": "baidu.results.search",
+   "path": "/v1/baidu/results/search",
+   "unit": "call",
+   "price": "0.005",
+   "max_charge": "0.005",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/baidu/results/search/"
+  },
+  {
+   "id": "google_search.local_results.search",
+   "path": "/v1/google_search/local_results/search",
+   "unit": "call",
+   "price": "0.0003",
+   "max_charge": "0.0003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google_search/local_results/search/"
+  },
+  {
+   "id": "google_search.news.search",
+   "path": "/v1/google_search/news/search",
+   "unit": "call",
+   "price": "0.0003",
+   "max_charge": "0.0003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google_search/news/search/"
+  },
+  {
+   "id": "app_store.apps.get",
+   "path": "/v1/app_store/apps/get",
+   "unit": "call",
+   "price": "0.0009",
+   "max_charge": "0.0009",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/app_store/apps/get/"
+  },
+  {
+   "id": "app_store.apps.search",
+   "path": "/v1/app_store/apps/search",
+   "unit": "call",
+   "price": "0.0009",
+   "max_charge": "0.0009",
+   "charge_when_empty": "0.0009",
+   "docs": "https://dataxapi.com/apis/app_store/apps/search/"
+  },
+  {
+   "id": "google_play.apps.get",
+   "path": "/v1/google_play/apps/get",
+   "unit": "call",
+   "price": "0.0009",
+   "max_charge": "0.0009",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google_play/apps/get/"
+  },
+  {
+   "id": "google_play.apps.search",
+   "path": "/v1/google_play/apps/search",
+   "unit": "call",
+   "price": "0.0009",
+   "max_charge": "0.0009",
+   "charge_when_empty": "0.0009",
+   "docs": "https://dataxapi.com/apis/google_play/apps/search/"
+  },
+  {
+   "id": "app_store.apps.reviews.list",
+   "path": "/v1/app_store/apps/reviews/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/app_store/apps/reviews/list/"
+  },
+  {
+   "id": "google_play.apps.reviews.list",
+   "path": "/v1/google_play/apps/reviews/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google_play/apps/reviews/list/"
+  },
+  {
+   "id": "trustpilot.companies.reviews.list",
+   "path": "/v1/trustpilot/companies/reviews/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/trustpilot/companies/reviews/list/"
+  },
+  {
+   "id": "airbnb.listings.reviews.list",
+   "path": "/v1/airbnb/listings/reviews/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/airbnb/listings/reviews/list/"
+  },
+  {
+   "id": "tripadvisor.places.reviews.list",
+   "path": "/v1/tripadvisor/places/reviews/list",
+   "unit": "call",
+   "price": "0.0009",
+   "max_charge": "0.0009",
+   "charge_when_empty": "0.0009",
+   "docs": "https://dataxapi.com/apis/tripadvisor/places/reviews/list/"
+  },
+  {
+   "id": "company.profiles.search",
+   "path": "/v1/company/profiles/search",
+   "unit": "call",
+   "price": "0.0065",
+   "max_charge": "0.0065",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/company/profiles/search/"
+  },
+  {
+   "id": "company.profiles.get",
+   "path": "/v1/company/profiles/get",
+   "unit": "call",
+   "price": "0.025",
+   "max_charge": "0.025",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/company/profiles/get/"
+  },
+  {
+   "id": "google_search.keywords.history",
+   "path": "/v1/google_search/keywords/history",
+   "unit": "call",
+   "price": "0.004",
+   "max_charge": "0.004",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.004",
+   "docs": "https://dataxapi.com/apis/google_search/keywords/history/"
+  },
+  {
+   "id": "similarweb.sites.metrics",
+   "path": "/v1/similarweb/sites/metrics",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.002",
+   "docs": "https://dataxapi.com/apis/similarweb/sites/metrics/"
+  },
+  {
+   "id": "seo.domains.metrics",
+   "path": "/v1/seo/domains/metrics",
+   "unit": "call",
+   "price": "0.0075",
+   "max_charge": "0.0075",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/seo/domains/metrics/"
+  },
+  {
+   "id": "seo.domains.backlinks.list",
+   "path": "/v1/seo/domains/backlinks/list",
+   "unit": "call",
+   "price": "0.015",
+   "max_charge": "0.015",
+   "charge_when_empty": "0.015",
+   "docs": "https://dataxapi.com/apis/seo/domains/backlinks/list/"
+  },
+  {
+   "id": "seo.domains.ranked_keywords.list",
+   "path": "/v1/seo/domains/ranked_keywords/list",
+   "unit": "call",
+   "price": "0.065",
+   "max_charge": "0.065",
+   "charge_when_empty": "0.065",
+   "docs": "https://dataxapi.com/apis/seo/domains/ranked_keywords/list/"
+  },
+  {
+   "id": "seo.keywords.related",
+   "path": "/v1/seo/keywords/related",
+   "unit": "call",
+   "price": "0.0055",
+   "max_charge": "0.0055",
+   "charge_when_empty": "0.0055",
+   "docs": "https://dataxapi.com/apis/seo/keywords/related/"
+  },
+  {
+   "id": "google_search.jobs.search",
+   "path": "/v1/google_search/jobs/search",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/google_search/jobs/search/"
+  },
+  {
+   "id": "linkedin.jobs.get",
+   "path": "/v1/linkedin/jobs/get",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.003",
+   "docs": "https://dataxapi.com/apis/linkedin/jobs/get/"
+  },
+  {
+   "id": "indeed.jobs.get",
+   "path": "/v1/indeed/jobs/get",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/indeed/jobs/get/"
+  },
+  {
+   "id": "glassdoor.jobs.search",
+   "path": "/v1/glassdoor/jobs/search",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/glassdoor/jobs/search/"
+  },
+  {
+   "id": "yelp.places.reviews.list",
+   "path": "/v1/yelp/places/reviews/list",
+   "unit": "call",
+   "price": "0.0003",
+   "max_charge": "0.0003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/yelp/places/reviews/list/"
+  },
+  {
+   "id": "indeed.jobs.search",
+   "path": "/v1/indeed/jobs/search",
+   "unit": "call",
+   "price": "0.0003",
+   "max_charge": "0.0003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/indeed/jobs/search/"
+  },
+  {
+   "id": "zillow.listings.search",
+   "path": "/v1/zillow/listings/search",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/zillow/listings/search/"
+  },
+  {
+   "id": "zillow.listings.get",
+   "path": "/v1/zillow/listings/get",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/zillow/listings/get/"
+  },
+  {
+   "id": "airbnb.listings.search",
+   "path": "/v1/airbnb/listings/search",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/airbnb/listings/search/"
+  },
+  {
+   "id": "chatgpt.answers.get",
+   "path": "/v1/chatgpt/answers/get",
+   "unit": "call",
+   "price": "0.00216",
+   "max_charge": "0.00216",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/chatgpt/answers/get/"
+  },
+  {
+   "id": "gemini.answers.get",
+   "path": "/v1/gemini/answers/get",
+   "unit": "call",
+   "price": "0.0027",
+   "max_charge": "0.0033",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/gemini/answers/get/"
+  },
+  {
+   "id": "perplexity.answers.get",
+   "path": "/v1/perplexity/answers/get",
+   "unit": "call",
+   "price": "0.00384",
+   "max_charge": "0.00444",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/perplexity/answers/get/"
+  },
+  {
+   "id": "google_search.ai_overviews.get",
+   "path": "/v1/google_search/ai_overviews/get",
+   "unit": "call",
+   "price": "0.00192",
+   "max_charge": "0.00192",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google_search/ai_overviews/get/"
+  },
+  {
+   "id": "deepseek.answers.get",
+   "path": "/v1/deepseek/answers/get",
+   "unit": "call",
+   "price": "0.00768",
+   "max_charge": "0.00768",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/deepseek/answers/get/"
+  },
+  {
+   "id": "qwen.answers.get",
+   "path": "/v1/qwen/answers/get",
+   "unit": "call",
+   "price": "0.0075",
+   "max_charge": "0.0075",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/qwen/answers/get/"
+  },
+  {
+   "id": "ernie.answers.get",
+   "path": "/v1/ernie/answers/get",
+   "unit": "call",
+   "price": "0.00252",
+   "max_charge": "0.00252",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/ernie/answers/get/"
+  },
+  {
+   "id": "doubao.answers.get",
+   "path": "/v1/doubao/answers/get",
+   "unit": "call",
+   "price": "0.0075",
+   "max_charge": "0.0075",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/doubao/answers/get/"
+  },
+  {
+   "id": "baidu.answers.get",
+   "path": "/v1/baidu/answers/get",
+   "unit": "call",
+   "price": "0.0075",
+   "max_charge": "0.0075",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/baidu/answers/get/"
+  },
+  {
+   "id": "google_search.ai_mode.get",
+   "path": "/v1/google_search/ai_mode/get",
+   "unit": "call",
+   "price": "0.00372",
+   "max_charge": "0.00432",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google_search/ai_mode/get/"
+  },
+  {
+   "id": "copilot.answers.get",
+   "path": "/v1/copilot/answers/get",
+   "unit": "call",
+   "price": "0.00498",
+   "max_charge": "0.00498",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/copilot/answers/get/"
+  },
+  {
+   "id": "claude.answers.get",
+   "path": "/v1/claude/answers/get",
+   "unit": "call",
+   "price": "0.02268",
+   "max_charge": "0.02268",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/claude/answers/get/"
+  },
+  {
+   "id": "yuanbao.answers.get",
+   "path": "/v1/yuanbao/answers/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.06876",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/yuanbao/answers/get/"
+  },
+  {
+   "id": "perplexity.api.answers.get",
+   "path": "/v1/perplexity/api/answers/get",
+   "unit": "call",
+   "price": "0.01104",
+   "max_charge": "0.01104",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/perplexity/api/answers/get/"
+  },
+  {
+   "id": "meta_ai.answers.get",
+   "path": "/v1/meta_ai/answers/get",
+   "unit": "call",
+   "price": "0.0045",
+   "max_charge": "0.0045",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/meta_ai/answers/get/"
+  },
+  {
+   "id": "bing.copilot_search.get",
+   "path": "/v1/bing/copilot_search/get",
+   "unit": "call",
+   "price": "0.00156",
+   "max_charge": "0.00156",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/bing/copilot_search/get/"
+  },
+  {
+   "id": "naver.ai_briefing.get",
+   "path": "/v1/naver/ai_briefing/get",
+   "unit": "call",
+   "price": "0.00252",
+   "max_charge": "0.00252",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/naver/ai_briefing/get/"
+  },
+  {
+   "id": "naver.ai_tab.get",
+   "path": "/v1/naver/ai_tab/get",
+   "unit": "call",
+   "price": "0.00252",
+   "max_charge": "0.00252",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/naver/ai_tab/get/"
+  },
+  {
+   "id": "amazon.assistant.get",
+   "path": "/v1/amazon/assistant/get",
+   "unit": "call",
+   "price": "0.01356",
+   "max_charge": "0.01356",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/amazon/assistant/get/"
+  },
+  {
+   "id": "doubao.web.answers.get",
+   "path": "/v1/doubao/web/answers/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.06876",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/doubao/web/answers/get/"
+  },
+  {
+   "id": "zhipu.answers.get",
+   "path": "/v1/zhipu/answers/get",
+   "unit": "call",
+   "price": "0.07608",
+   "max_charge": "0.07608",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/zhipu/answers/get/"
+  },
+  {
+   "id": "metaso.answers.get",
+   "path": "/v1/metaso/answers/get",
+   "unit": "call",
+   "price": "0.07608",
+   "max_charge": "0.07608",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/metaso/answers/get/"
+  },
+  {
+   "id": "afu.answers.get",
+   "path": "/v1/afu/answers/get",
+   "unit": "call",
+   "price": "0.02652",
+   "max_charge": "0.07236",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/afu/answers/get/"
+  },
+  {
+   "id": "quark.search.get",
+   "path": "/v1/quark/search/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.04584",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/quark/search/get/"
+  },
+  {
+   "id": "quark.chat.get",
+   "path": "/v1/quark/chat/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.04584",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/quark/chat/get/"
+  },
+  {
+   "id": "douyin.ai_search.get",
+   "path": "/v1/douyin/ai_search/get",
+   "unit": "call",
+   "price": "0.03036",
+   "max_charge": "0.0762",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/douyin/ai_search/get/"
+  },
+  {
+   "id": "xiaohongshu.diandian.get",
+   "path": "/v1/xiaohongshu/diandian/get",
+   "unit": "call",
+   "price": "0.12684",
+   "max_charge": "0.12684",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/xiaohongshu/diandian/get/"
+  },
+  {
+   "id": "doubao.app.answers.get",
+   "path": "/v1/doubao/app/answers/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.06876",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/doubao/app/answers/get/"
+  },
+  {
+   "id": "yuanbao.app.answers.get",
+   "path": "/v1/yuanbao/app/answers/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.06876",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/yuanbao/app/answers/get/"
+  },
+  {
+   "id": "qwen.app.answers.get",
+   "path": "/v1/qwen/app/answers/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.04584",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/qwen/app/answers/get/"
+  },
+  {
+   "id": "deepseek.app.answers.get",
+   "path": "/v1/deepseek/app/answers/get",
+   "unit": "call",
+   "price": "0.02652",
+   "max_charge": "0.07236",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/deepseek/app/answers/get/"
+  },
+  {
+   "id": "ernie.app.answers.get",
+   "path": "/v1/ernie/app/answers/get",
+   "unit": "call",
+   "price": "0.02652",
+   "max_charge": "0.04944",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/ernie/app/answers/get/"
+  },
+  {
+   "id": "xiaohongshu.app.diandian.get",
+   "path": "/v1/xiaohongshu/app/diandian/get",
+   "unit": "call",
+   "price": "0.25356",
+   "max_charge": "0.27648",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/xiaohongshu/app/diandian/get/"
+  },
+  {
+   "id": "chatgpt.full.answers.get",
+   "path": "/v1/chatgpt/full/answers/get",
+   "unit": "call",
+   "price": "0.0027",
+   "max_charge": "0.0033",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/chatgpt/full/answers/get/"
+  },
+  {
+   "id": "google_search.full.ai_overviews.get",
+   "path": "/v1/google_search/full/ai_overviews/get",
+   "unit": "call",
+   "price": "0.00564",
+   "max_charge": "0.00564",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google_search/full/ai_overviews/get/"
+  },
+  {
+   "id": "bing.full.copilot_search.get",
+   "path": "/v1/bing/full/copilot_search/get",
+   "unit": "call",
+   "price": "0.00564",
+   "max_charge": "0.00624",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/bing/full/copilot_search/get/"
+  },
+  {
+   "id": "naver.full.ai_briefing.get",
+   "path": "/v1/naver/full/ai_briefing/get",
+   "unit": "call",
+   "price": "0.00564",
+   "max_charge": "0.00564",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/naver/full/ai_briefing/get/"
+  },
+  {
+   "id": "naver.full.ai_tab.get",
+   "path": "/v1/naver/full/ai_tab/get",
+   "unit": "call",
+   "price": "0.00564",
+   "max_charge": "0.00564",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/naver/full/ai_tab/get/"
+  },
+  {
+   "id": "ernie.full.answers.get",
+   "path": "/v1/ernie/full/answers/get",
+   "unit": "call",
+   "price": "0.0075",
+   "max_charge": "0.0075",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/ernie/full/answers/get/"
+  },
+  {
+   "id": "grok.answers.get",
+   "path": "/v1/grok/answers/get",
+   "unit": "call",
+   "price": "0.00522",
+   "max_charge": "0.00582",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/grok/answers/get/"
+  },
+  {
+   "id": "deepseek.web.answers.get",
+   "path": "/v1/deepseek/web/answers/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.06876",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/deepseek/web/answers/get/"
+  },
+  {
+   "id": "qwen.web.answers.get",
+   "path": "/v1/qwen/web/answers/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.06876",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/qwen/web/answers/get/"
+  },
+  {
+   "id": "ernie.web.answers.get",
+   "path": "/v1/ernie/web/answers/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.04584",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/ernie/web/answers/get/"
+  },
+  {
+   "id": "kimi.app.answers.get",
+   "path": "/v1/kimi/app/answers/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.06876",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/kimi/app/answers/get/"
+  },
+  {
+   "id": "spark.answers.get",
+   "path": "/v1/spark/answers/get",
+   "unit": "call",
+   "price": "0.07608",
+   "max_charge": "0.07608",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/spark/answers/get/"
+  },
+  {
+   "id": "bing_cn.ai_search.get",
+   "path": "/v1/bing_cn/ai_search/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.04584",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/bing_cn/ai_search/get/"
+  },
+  {
+   "id": "weibo.ai_search.get",
+   "path": "/v1/weibo/ai_search/get",
+   "unit": "call",
+   "price": "0.02292",
+   "max_charge": "0.04584",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/weibo/ai_search/get/"
+  },
+  {
+   "id": "xiaohongshu.web.diandian.get",
+   "path": "/v1/xiaohongshu/web/diandian/get",
+   "unit": "call",
+   "price": "0.25356",
+   "max_charge": "0.27648",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/xiaohongshu/web/diandian/get/"
+  },
+  {
+   "id": "zhihu.zhida.get",
+   "path": "/v1/zhihu/zhida/get",
+   "unit": "call",
+   "price": "0.00918",
+   "max_charge": "0.00918",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/zhihu/zhida/get/"
+  },
+  {
+   "id": "wechat.ai_search.get",
+   "path": "/v1/wechat/ai_search/get",
+   "unit": "call",
+   "price": "0.25356",
+   "max_charge": "0.27648",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/wechat/ai_search/get/"
+  },
+  {
+   "id": "claude.web.answers.get",
+   "path": "/v1/claude/web/answers/get",
+   "unit": "call",
+   "price": "0.00936",
+   "max_charge": "0.00936",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/claude/web/answers/get/"
+  },
+  {
+   "id": "meta_ai.full.answers.get",
+   "path": "/v1/meta_ai/full/answers/get",
+   "unit": "call",
+   "price": "0.0045",
+   "max_charge": "0.0051",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/meta_ai/full/answers/get/"
+  },
+  {
+   "id": "google_search.full.results.search",
+   "path": "/v1/google_search/full/results/search",
+   "unit": "call",
+   "price": "0.00138",
+   "max_charge": "0.00138",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google_search/full/results/search/"
+  },
+  {
+   "id": "bing.full.results.search",
+   "path": "/v1/bing/full/results/search",
+   "unit": "call",
+   "price": "0.0045",
+   "max_charge": "0.0045",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/bing/full/results/search/"
+  },
+  {
+   "id": "naver.results.search",
+   "path": "/v1/naver/results/search",
+   "unit": "call",
+   "price": "0.00108",
+   "max_charge": "0.00108",
+   "charge_when_empty": "0.00108",
+   "docs": "https://dataxapi.com/apis/naver/results/search/"
+  },
+  {
+   "id": "yahoo.results.search",
+   "path": "/v1/yahoo/results/search",
+   "unit": "call",
+   "price": "0.0036",
+   "max_charge": "0.0036",
+   "charge_when_empty": "0.0036",
+   "docs": "https://dataxapi.com/apis/yahoo/results/search/"
+  },
+  {
+   "id": "web.screenshots.get",
+   "path": "/v1/web/screenshots/get",
+   "unit": "call",
+   "price": "0.00234",
+   "max_charge": "0.00234",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/web/screenshots/get/"
+  },
+  {
+   "id": "google_search.links.list",
+   "path": "/v1/google_search/links/list",
+   "unit": "call",
+   "price": "0.00018",
+   "max_charge": "0.00018",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google_search/links/list/"
+  },
+  {
+   "id": "ai_search.keywords.volume.get",
+   "path": "/v1/ai_search/keywords/volume/get",
+   "unit": "input_item",
+   "price": "0.018",
+   "per_input_item": "0.00018",
+   "input_count": "trim_then_distinct_case_sensitive",
+   "max_charge": "0.198",
+   "charge_when_empty": "0.018 + 0.00018 * input_count",
+   "docs": "https://dataxapi.com/apis/ai_search/keywords/volume/get/"
+  },
+  {
+   "id": "google_search.keywords.volume.get",
+   "path": "/v1/google_search/keywords/volume/get",
+   "unit": "call",
+   "price": "0.162",
+   "max_charge": "0.162",
+   "charge_when_empty": "0.162",
+   "docs": "https://dataxapi.com/apis/google_search/keywords/volume/get/"
+  },
+  {
+   "id": "amazon.enhanced.products.search",
+   "path": "/v1/amazon/enhanced/products/search",
+   "unit": "call",
+   "price": "0.00594",
+   "max_charge": "0.00594",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/amazon/enhanced/products/search/"
+  },
+  {
+   "id": "gpt_image.images.generate",
+   "path": "/v1/gpt_image/images/generate",
+   "unit": "unit",
+   "price": "0.21072",
+   "priced_by": [
+    "version",
+    "size",
+    "quality"
+   ],
+   "tiers": {
+    "2_6/1024x1024/low": "0.02472",
+    "2_6/1024x1024/medium": "0.04347",
+    "2_6/1024x1024/high": "0.05268",
+    "2_6/1536x1024/low": "0.01992",
+    "2_6/1536x1024/medium": "0.03396",
+    "2_6/1536x1024/high": "0.04116",
+    "2_6/1024x1536/low": "0.01992",
+    "2_6/1024x1536/medium": "0.03396",
+    "2_6/1024x1536/high": "0.04116",
+    "2_5/1024x1024/low": "0.00588",
+    "2_5/1024x1024/medium": "0.01317",
+    "2_5/1024x1024/high": "0.05268",
+    "2_5/1536x1024/low": "0.00474",
+    "2_5/1536x1024/medium": "0.01029",
+    "2_5/1536x1024/high": "0.04116",
+    "2_5/1024x1536/low": "0.00474",
+    "2_5/1024x1536/medium": "0.01029",
+    "2_5/1024x1536/high": "0.04116",
+    "2/1024x1024/low": "0.00588",
+    "2/1024x1024/medium": "0.05268",
+    "2/1024x1024/high": "0.21072",
+    "2/1536x1024/low": "0.00474",
+    "2/1536x1024/medium": "0.04116",
+    "2/1536x1024/high": "0.16464",
+    "2/1024x1536/low": "0.00474",
+    "2/1024x1536/medium": "0.04116",
+    "2/1024x1536/high": "0.16464"
+   },
+   "max_charge": "0.21072",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/gpt_image/images/generate/"
+  },
+  {
+   "id": "nano_banana.images.generate",
+   "path": "/v1/nano_banana/images/generate",
+   "unit": "unit",
+   "price": "0.3402",
+   "priced_by": [
+    "version",
+    "size"
+   ],
+   "tiers": {
+    "3/1k": "0.0336",
+    "3/2k": "0.0504",
+    "3/4k": "0.1134",
+    "3/8k": "0.3402"
+   },
+   "max_charge": "0.3402",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/nano_banana/images/generate/"
+  },
+  {
+   "id": "douyin.trends.history.list",
+   "path": "/v1/douyin/trends/history/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/douyin/trends/history/list/"
+  },
+  {
+   "id": "tiktok.trends.history.list",
+   "path": "/v1/tiktok/trends/history/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/tiktok/trends/history/list/"
+  },
+  {
+   "id": "upwork.jobs.search",
+   "path": "/v1/upwork/jobs/search",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/upwork/jobs/search/"
+  },
+  {
+   "id": "facebook.marketplace.products.get",
+   "path": "/v1/facebook/marketplace/products/get",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/facebook/marketplace/products/get/"
+  },
+  {
+   "id": "instagram.users.batch.get",
+   "path": "/v1/instagram/users/batch/get",
+   "unit": "item",
+   "price": "0.00115",
+   "minimum": "0.0015",
+   "max_charge": "0.023",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/instagram/users/batch/get/"
+  },
+  {
+   "id": "douyin.videos.batch.get",
+   "path": "/v1/douyin/videos/batch/get",
+   "unit": "item",
+   "price": "0.00115",
+   "minimum": "0.0015",
+   "max_charge": "0.023",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/douyin/videos/batch/get/"
+  },
+  {
+   "id": "douyin.users.batch.get",
+   "path": "/v1/douyin/users/batch/get",
+   "unit": "item",
+   "price": "0.00115",
+   "minimum": "0.0015",
+   "max_charge": "0.023",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/douyin/users/batch/get/"
+  },
+  {
+   "id": "seedream.images.generate",
+   "path": "/v1/seedream/images/generate",
+   "unit": "unit",
+   "price": "0.09",
+   "priced_by": [
+    "version",
+    "size"
+   ],
+   "tiers": {
+    "5_5/2k": "0.035",
+    "5_0_pro/1k": "0.045",
+    "5_0_pro/2k": "0.09"
+   },
+   "max_charge": "0.09",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/seedream/images/generate/"
+  },
+  {
+   "id": "seedance.videos.generate",
+   "path": "/v1/seedance/videos/generate",
+   "unit": "unit",
+   "price": "1.01088",
+   "priced_by": [
+    "version",
+    "resolution"
+   ],
+   "tiers": {
+    "2_0/480p": "0.06804",
+    "2_0/720p": "0.1512",
+    "2_0/1080p": "0.37422",
+    "2_0/4k": "0.7776",
+    "2_0_fast/480p": "0.054432",
+    "2_0_fast/720p": "0.12096",
+    "2_0_mini/480p": "0.03402",
+    "2_0_mini/720p": "0.0756",
+    "2_5/480p": "0.104004",
+    "2_5/720p": "0.23112",
+    "2_5/1080p": "0.56862",
+    "2_5/4k": "0.91368",
+    "2_5_flash/480p": "0.06804",
+    "2_5_flash/720p": "0.1512",
+    "2_6/720p": "0.25272",
+    "2_6/1080p": "0.62208",
+    "2_6/4k": "1.01088",
+    "2_6_flash/720p": "0.10152",
+    "2_6_flash/1080p": "0.20412"
+   },
+   "max_charge": "30.3264",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/seedance/videos/generate/"
+  },
+  {
+   "id": "wan.videos.generate",
+   "path": "/v1/wan/videos/generate",
+   "unit": "unit",
+   "price": "0.28",
+   "priced_by": [
+    "version",
+    "resolution"
+   ],
+   "tiers": {
+    "3_0/480p": "0.05",
+    "3_0/720p": "0.1",
+    "3_0/1080p": "0.2",
+    "3_0_prime/480p": "0.068",
+    "3_0_prime/720p": "0.14",
+    "3_0_prime/1080p": "0.28",
+    "happywan/480p": "0.05",
+    "happywan/720p": "0.1",
+    "happywan/1080p": "0.2"
+   },
+   "max_charge": "9",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/wan/videos/generate/"
+  },
+  {
+   "id": "hailuo.videos.generate",
+   "path": "/v1/hailuo/videos/generate",
+   "unit": "unit",
+   "price": "0.08",
+   "priced_by": [
+    "version",
+    "resolution"
+   ],
+   "tiers": {
+    "h3/768p": "0.08"
+   },
+   "max_charge": "1.2",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/hailuo/videos/generate/"
+  },
+  {
+   "id": "pixverse.videos.generate",
+   "path": "/v1/pixverse/videos/generate",
+   "unit": "unit",
+   "price": "0.266667",
+   "priced_by": [
+    "version",
+    "resolution"
+   ],
+   "tiers": {
+    "v7/480p": "0.035556",
+    "v7/720p": "0.071112",
+    "v7/1080p": "0.142223",
+    "v7/2k": "0.266667"
+   },
+   "max_charge": "16",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/pixverse/videos/generate/"
+  },
+  {
+   "id": "kling.videos.generate",
+   "path": "/v1/kling/videos/generate",
+   "unit": "unit",
+   "price": "0.246",
+   "priced_by": [
+    "version",
+    "resolution"
+   ],
+   "tiers": {
+    "4_5/1080p": "0.246",
+    "4_0/720p": "0.157",
+    "4_0/1080p": "0.235",
+    "4_0_flash/720p": "0.094"
+   },
+   "max_charge": "2.46",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/kling/videos/generate/"
   },
   {
    "id": "bilibili.backup.users.videos.list",

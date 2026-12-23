@@ -14,18 +14,13 @@ Find X posts by search terms, most popular or newest first; the terms may use X'
 
 ## What you get
 
-The first 8 rows of a response recorded 2026-10-12 19:10 UTC.
+Recorded 2026-10-12 19:10 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
-| --- | --- |
-| type | video |
-| lang | en |
-| published_at | 2026-10-12 00:44 UTC |
-| author.verified | true |
-| author.followers | 7,425 |
-| metrics.likes | 238 |
-| metrics.comments | 37 |
-| metrics.favorites | 145 |
+| Title or text | Author | Likes | Comments | Views | Posted (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| Our Earth Atmosphere 🌐🌏 50 websi… | T… | 238 | 37 | 8,357 | 2026-10-12 00:44 |
+| There is a… | 🆅… | 74 | 7 | 1,041 | 2026-10-05 14:02 |
+| Today’s weather forecast … Extre… | 🏛… | 24,819 | 819 | 1,645,722 | 2026-03-18 19:03 |
 
 ## Parameters
 
@@ -68,26 +63,22 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `metrics.views` | integer | Views. | `compact` | Yes |
 | `metrics.reposts` | integer | Reposts. On this platform: Retweets; quotes are counted apart, in ext.quotes. | `compact` | Yes |
 | `images` | list of link | Image addresses. | `standard` | Yes |
-| `hashtags` | list of text | Hashtags, without the #. | `standard` | May be absent |
-| `mentions` | list of object | Accounts mentioned in the text. | `standard` | May be absent |
-| `mentions[].id` | text | Account ID. | `standard` | May be absent |
-| `mentions[].username` | text | Handle. | `standard` | May be absent |
-| `mentions[].name` | text | Display name. | `standard` | May be absent |
+| `hashtags` | list of text | Hashtags, without the #. | `standard` | Yes |
+| `mentions` | list of object | Accounts mentioned in the text. | `standard` | Yes |
+| `mentions[].id` | text | Account ID. | `standard` | Yes |
+| `mentions[].username` | text | Handle. | `standard` | Yes |
+| `mentions[].name` | text | Display name. | `standard` | Yes |
 | `is_pinned` | yes/no | Whether the author pinned it. | `standard` | Not provided here |
 | `post_id` | text | ID of the thread's root post when this is a reply; otherwise null. | `compact` | Yes |
 | `parent_id` | text | ID of the item it replies to directly; otherwise null. | `compact` | Yes |
 | `root_id` | text | ID of the first-level reply its thread hangs under. | `compact` | The platform has none |
 | `ext.quotes` | integer | Times it was quoted. | `full` | Yes |
-| `ext.quoted_id` | text | ID of the post it quotes. | `full` | May be absent |
+| `ext.quoted_id` | text | ID of the post it quotes. | `full` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
-
-With `query`, `sort=popular`: `hashtags`, `mentions`, `ext.quoted_id` may be absent; `meta.unavailable` of each answer says what that answer could not give.
-
-With `query`, `sort=latest`: `hashtags`, `mentions`, `ext.quoted_id` may be absent; `meta.unavailable` of each answer says what that answer could not give.
 
 Typical size of one item: `compact` 707 B, `standard` 1.8 KB, `full` 1.8 KB (measured on the response recorded 2026-10-12 19:10 UTC).
 
@@ -107,7 +98,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0100 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -400,7 +391,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Bilibili video search](https://dataxapi.com/apis/bilibili/videos/search/), [Douyin video search](https://dataxapi.com/apis/douyin/videos/search/), [Kuaishou video search](https://dataxapi.com/apis/kuaishou/videos/search/), [LinkedIn post search](https://dataxapi.com/apis/linkedin/posts/search/), [Threads post search](https://dataxapi.com/apis/threads/posts/search/), [TikTok video search](https://dataxapi.com/apis/tiktok/videos/search/), [Weibo realtime search](https://dataxapi.com/apis/weibo/posts/search/), [Xiaohongshu note search](https://dataxapi.com/apis/xiaohongshu/notes/search/), [YouTube video search](https://dataxapi.com/apis/youtube/videos/search/), [WeChat Channels video search](https://dataxapi.com/apis/wechat_channels/videos/search/), [WeChat Search articles and videos](https://dataxapi.com/apis/wechat/posts/search/), [WeChat Search articles and videos (backup)](https://dataxapi.com/apis/wechat/backup/posts/search/), [WeChat Channels video search (backup)](https://dataxapi.com/apis/wechat_channels/backup/videos/search/), [Reddit post search](https://dataxapi.com/apis/reddit/posts/search/), [Zhihu content search](https://dataxapi.com/apis/zhihu/posts/search/), [Pinterest pin search](https://dataxapi.com/apis/pinterest/pins/search/), [Douyin video search (backup)](https://dataxapi.com/apis/douyin/backup/videos/search/)
 
@@ -432,4 +423,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/x/posts/search/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/x/posts/search/)

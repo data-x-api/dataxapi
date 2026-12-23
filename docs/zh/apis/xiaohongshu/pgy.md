@@ -1,6 +1,6 @@
 # 小红书蒲公英 API（小红书博主）
 
-14 个接口读小红书蒲公英：博主搜索、报价、粉丝画像、数据表现、关键词搜索指数。一次 $0.0400。不用登录小红书，不用 Cookie；失败不收费。
+15 个接口读小红书蒲公英：博主搜索、报价、粉丝画像、数据表现、关键词搜索指数。一次 $0.0350 起。不用登录小红书，不用 Cookie；失败不收费。
 
 也叫：PGY、小红书博主合作平台
 
@@ -20,7 +20,7 @@
 
 更新：当场取，调用那一刻去蒲公英读
 
-## 这 14 个接口
+## 这 15 个接口
 
 ### 关键词 (2)
 
@@ -50,6 +50,12 @@
 | --- | --- | --- | --- |
 | [小红书蒲公英笔记数据](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/get.md) | `GET /v1/xiaohongshu/pgy/notes/get` | 蒲公英笔记详情 | $0.0400 / 次 |
 | [小红书蒲公英内容广场热门笔记](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/trending.md) | `GET /v1/xiaohongshu/pgy/notes/trending` | 内容列表 | $0.0400 / 次 |
+
+### 帖子 (1)
+
+| 接口 | 请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [小红书蒲公英内容广场搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/posts/search.md) | `GET /v1/xiaohongshu/pgy/posts/search` | 蒲公英博主笔记列表 | $0.0350 / 次 |
 
 ## 一个典型用法，和它的账单
 
@@ -108,4 +114,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/pgy/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/pgy/)

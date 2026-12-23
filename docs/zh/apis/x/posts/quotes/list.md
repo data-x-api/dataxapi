@@ -14,18 +14,13 @@
 
 ## 能拿到什么
 
-2026-10-10 13:58 UTC 录下的真实返回，这里是前 8 行。
+2026-10-10 13:58 UTC 录制的样例，不随输入变化。名称已脱敏，— 表示样例中没有该值。
 
-| 字段 | 值 |
-| --- | --- |
-| type | text |
-| lang | ja |
-| published_at | 2026-10-10 13:35 UTC |
-| author.verified | false |
-| author.followers | 177 |
-| metrics.likes | 0 |
-| metrics.comments | 0 |
-| metrics.favorites | 0 |
+| 标题或正文 | 作者 | 赞 | 评论 | 浏览 | 发布时间 (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| ミルキーウェイは、赤ちゃん製… | 乂… | 0 | 0 | 4 | 2026-10-10 13:35 |
+| Those bright spikes are the tele… | M… | 4 | 0 | 2,029 | 2026-10-10 12:55 |
+| Star… | G… | 0 | 0 | 22 | 2026-10-10 09:45 |
 
 ## 参数
 
@@ -102,7 +97,7 @@
 | 单次最高扣费 | $0.0060 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `sort=popular` 时 | $0.0020 一次；单次最高 $0.0020 |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -393,7 +388,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商。
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 其他平台的社交媒体数据：[抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/)、[B站用户投稿](https://dataxapi.com/zh/apis/bilibili/users/videos/list/)、[B站视频详情](https://dataxapi.com/zh/apis/bilibili/videos/get/)、[B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search/)、[B站综合热门](https://dataxapi.com/zh/apis/bilibili/videos/trending/)、[抖音巨量算数达人热门视频](https://dataxapi.com/zh/apis/douyin/index/creators/videos/list/)、[抖音巨量算数关键词热门视频](https://dataxapi.com/zh/apis/douyin/index/videos/search/)、[抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list/)、[抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get/)、[抖音视频播放量](https://dataxapi.com/zh/apis/douyin/videos/metrics/)
 
@@ -425,4 +420,4 @@ X 列表的接口：[X 列表帖子](https://dataxapi.com/zh/apis/x/lists/posts/
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/x/posts/quotes/list/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/x/posts/quotes/list/)

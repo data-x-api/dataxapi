@@ -9,21 +9,19 @@ Get the replays of a WeChat Channels account's live streams by the account's ID,
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: up to 50 a page, everything in one answer, no paging
 - Returns the standard post object, the same on every platform
+- Need the user ID? [WeChat Channels account search](https://dataxapi.com/apis/wechat_channels/users/search/) → `id` · $0.0800 for one call each
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=wechat_channels.users.live_replays.list&params=%7B%22id%22%3A%22v2_060000231003b20faec8c5e5811dc3ddce02ec30b0772029a703e1b9f446ba147658bbcfab81%40finder%22%7D)
 - In Chinese: [微信视频号直播回放 API](https://dataxapi.com/zh/apis/wechat_channels/users/live_replays/list/)
 
 ## What you get
 
-The first 6 rows of a response recorded 2026-10-29 09:51 UTC.
+Recorded 2026-10-29 09:51 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
-| --- | --- |
-| type | video |
-| published_at | 2026-09-23 08:49 UTC |
-| metrics.likes | 3 |
-| metrics.comments | 0 |
-| metrics.shares | 3 |
-| metrics.favorites | 3 |
+| Title or text | Author | Likes | Comments | Shares | Posted (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| 智启万物：AI原生硬件… | 虎… | 3 | 0 | 3 | 2026-09-23 08:49 |
+| 开幕式｜云栖主… | 虎… | 2 | 0 | 6 | 2026-09-22 04:13 |
+| 新物种爆炸20… | 虎… | 0 | 0 | 9 | 2026-08-08 08:57 |
 
 ## Parameters
 
@@ -97,7 +95,7 @@ Everything comes in one page; no cursor is issued.
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | Called by name | one lookup more: `wechat_channels.users.search`, $0.0600 now; with it, $0.0800 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -396,7 +394,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 More Social media data on other platforms: [Douyin hashtag videos](https://dataxapi.com/apis/douyin/hashtags/videos/list/), [Bilibili user videos](https://dataxapi.com/apis/bilibili/users/videos/list/), [Bilibili video detail](https://dataxapi.com/apis/bilibili/videos/get/), [Bilibili video search](https://dataxapi.com/apis/bilibili/videos/search/), [Bilibili popular videos](https://dataxapi.com/apis/bilibili/videos/trending/), [Douyin trend-index creator top videos](https://dataxapi.com/apis/douyin/index/creators/videos/list/), [Douyin trend-index keyword hot videos](https://dataxapi.com/apis/douyin/index/videos/search/), [Douyin user videos](https://dataxapi.com/apis/douyin/users/videos/list/), [Douyin video detail](https://dataxapi.com/apis/douyin/videos/get/), [Douyin video play count](https://dataxapi.com/apis/douyin/videos/metrics/), [Douyin related videos](https://dataxapi.com/apis/douyin/videos/related/), [Douyin video search](https://dataxapi.com/apis/douyin/videos/search/), [Douyin trending videos](https://dataxapi.com/apis/douyin/videos/trending/), [Kuaishou user videos](https://dataxapi.com/apis/kuaishou/users/videos/list/)
 
@@ -426,4 +424,4 @@ An account that does not exist cannot be told from one with no live replays: bot
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/wechat_channels/users/live_replays/list/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_channels/users/live_replays/list/)

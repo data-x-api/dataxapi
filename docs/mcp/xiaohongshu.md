@@ -96,7 +96,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 
 ### What does it cost to ask about Xiaohongshu (RedNote)?
 
-Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0200 to $0.0400, each Xiaohongshu (RedNote) endpoint at its own price. A call that fails is never charged.
+Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0200, each Xiaohongshu (RedNote) endpoint at its own price. A call that fails is never charged.
 
 ### Do I need a Xiaohongshu (RedNote) account?
 
@@ -104,7 +104,7 @@ No. There is no Xiaohongshu (RedNote) login and no cookie to hand over: your AI 
 
 ### Which AI clients work?
 
-Any client that speaks MCP. Pasting the prompt sets up Claude Code, Cursor, Codex by itself; others take the server's address and your key by hand.
+Any client that speaks MCP. Pasting the prompt sets up Claude Code, Cursor, Codex by itself; it holds your key, so send it only to your own AI. Connectors on the web sign in through the browser, and other clients take the server's address and your key by hand.
 
 ### Do I need the skill package as well as MCP?
 
@@ -120,4 +120,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision ade5a521af1ab953, price book 118. [Page](https://dataxapi.com/mcp/xiaohongshu/)
+Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/xiaohongshu/)

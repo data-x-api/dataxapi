@@ -1,6 +1,6 @@
 # TikTok Shop API（TikTok 商城）
 
-4 个接口读 TikTok Shop：商品搜索、商品详情、买家评价、店铺商品。一次 $0.0020。不用登录 TikTok，不用 Cookie；失败不收费。
+11 个接口读 TikTok Shop：商品搜索、商品详情、买家评价、店铺商品。一次 $0.0015 起。不用登录 TikTok，不用 Cookie；失败不收费。
 
 也叫：TikTok 小店、TikTok 电商
 
@@ -14,14 +14,43 @@
 - **满分 5 分**：`rating` 是买家评分，满分 5。没人评过分的商品是 `null`，不会写成 0。
 - **已售和评价数**：`metrics.sold` 是平台显示的已售件数。`metrics.reviews` 在商品详情和店铺商品列表里有，搜索结果里没有。
 
-## 这 4 个接口
+## 这 11 个接口
+
+### 关键词 (1)
+
+| 接口 | 请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [TikTok Shop 搜索联想词](https://dataxapi.com/zh/apis/tiktok/shop/keywords/related.md) | `GET /v1/tiktok/shop/keywords/related` | 购物搜索词列表 | $0.0020 / 次 |
+
+### 达人 (2)
+
+| 接口 | 请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [TikTok Shop 达人带货数据](https://dataxapi.com/zh/apis/tiktok/shop/creators/get.md) | `GET /v1/tiktok/shop/creators/get` | 带货达人 | $0.0015 / 次 |
+| [TikTok Shop 达人橱窗商品](https://dataxapi.com/zh/apis/tiktok/shop/creators/products/list.md) | `GET /v1/tiktok/shop/creators/products/list` | 商品列表 | $0.0025 / 次 |
+
+### 商品 (5)
 
 | 接口 | 请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [TikTok Shop 商品搜索](https://dataxapi.com/zh/apis/tiktok/shop/products/search.md) | `GET /v1/tiktok/shop/products/search` | 商品列表 | $0.0020 / 次 |
 | [TikTok Shop 商品详情](https://dataxapi.com/zh/apis/tiktok/shop/products/get.md) | `GET /v1/tiktok/shop/products/get` | 商品 | $0.0020 / 次 |
 | [TikTok Shop 商品评价](https://dataxapi.com/zh/apis/tiktok/shop/products/reviews/list.md) | `GET /v1/tiktok/shop/products/reviews/list` | 评价列表 | $0.0020 / 次 |
+| [TikTok Shop 商品规格价格](https://dataxapi.com/zh/apis/tiktok/shop/products/skus/list.md) | `GET /v1/tiktok/shop/products/skus/list` | 商品规格价格列表 | $0.0020 / 次 |
+| [TikTok Shop 热销榜](https://dataxapi.com/zh/apis/tiktok/shop/products/trending.md) | `GET /v1/tiktok/shop/products/trending` | 商品列表 | $0.0020 / 次 |
+
+### 店铺 (1)
+
+| 接口 | 请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
 | [TikTok Shop 店铺商品](https://dataxapi.com/zh/apis/tiktok/shop/sellers/products/list.md) | `GET /v1/tiktok/shop/sellers/products/list` | 商品列表 | $0.0020 / 次 |
+
+### 类目 (2)
+
+| 接口 | 请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [TikTok Shop 类目列表](https://dataxapi.com/zh/apis/tiktok/shop/categories/list.md) | `GET /v1/tiktok/shop/categories/list` | 商品类目列表 | $0.0020 / 次 |
+| [TikTok Shop 类目商品](https://dataxapi.com/zh/apis/tiktok/shop/categories/products/list.md) | `GET /v1/tiktok/shop/categories/products/list` | 商品列表 | $0.0020 / 次 |
 
 ## 一个典型用法，和它的账单
 
@@ -75,4 +104,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/tiktok/shop/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/tiktok/shop/)

@@ -9,21 +9,22 @@ Get one WeChat Channels video by its ID, a search result's export/ ID or its sha
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 1 object, one post object
 - Returns the standard post object, the same on every platform
+- Need the video ID? [WeChat Channels video search](https://dataxapi.com/apis/wechat_channels/videos/search/) → `id` · $0.0400 for one call each
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=wechat_channels.videos.get&params=%7B%22id%22%3A%2214559898883113486609%22%7D)
 - In Chinese: [微信视频号作品详情 API](https://dataxapi.com/zh/apis/wechat_channels/videos/get/)
 
 ## What you get
 
-The first 6 rows of a response recorded 2026-10-12 19:04 UTC.
+Recorded 2026-10-12 19:04 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
+| Field | Result |
 | --- | --- |
-| type | video |
-| published_at | 2024-12-31 20:00 UTC |
-| metrics.likes | 42,702 |
-| metrics.comments | 140 |
-| metrics.shares | 576,642 |
-| metrics.favorites | 100,002 |
+| Title or text | 1月1日，星期三。今天是2025年的第一天。曙光初照，晨曦辉映。… |
+| Author | 人… |
+| Likes | 42,702 |
+| Comments | 140 |
+| Shares | 576,642 |
+| Posted (UTC) | 2024-12-31 20:00 |
 
 ## Parameters
 
@@ -98,7 +99,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -361,7 +362,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Bilibili video detail](https://dataxapi.com/apis/bilibili/videos/get/), [Douyin video detail](https://dataxapi.com/apis/douyin/videos/get/), [Kuaishou video detail](https://dataxapi.com/apis/kuaishou/videos/get/), [Telegram message detail](https://dataxapi.com/apis/telegram/messages/get/), [X post detail](https://dataxapi.com/apis/x/posts/get/), [Facebook post detail](https://dataxapi.com/apis/facebook/posts/get/), [LinkedIn post detail](https://dataxapi.com/apis/linkedin/posts/get/), [Threads post detail](https://dataxapi.com/apis/threads/posts/get/), [Instagram post detail](https://dataxapi.com/apis/instagram/posts/get/), [TikTok video detail](https://dataxapi.com/apis/tiktok/videos/get/), [Weibo post detail](https://dataxapi.com/apis/weibo/posts/get/), [Xiaohongshu note detail](https://dataxapi.com/apis/xiaohongshu/notes/get/), [YouTube video detail](https://dataxapi.com/apis/youtube/videos/get/), [WeChat Official Account article detail](https://dataxapi.com/apis/wechat_mp/articles/get/), [Reddit post detail](https://dataxapi.com/apis/reddit/posts/get/), [Zhihu answer detail](https://dataxapi.com/apis/zhihu/answers/get/), [Zhihu article detail](https://dataxapi.com/apis/zhihu/articles/get/), [Zhihu pin detail](https://dataxapi.com/apis/zhihu/pins/get/), [Zhihu question detail](https://dataxapi.com/apis/zhihu/questions/get/), [Pinterest pin detail](https://dataxapi.com/apis/pinterest/pins/get/)
 
@@ -389,4 +390,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/wechat_channels/videos/get/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_channels/videos/get/)

@@ -1,10 +1,19 @@
 # WeChat Search API
 
-6 endpoints read WeChat Search: posts, accounts, keywords, index, miniprograms. From $0.0200 a call. No WeChat Search login and no cookie; a failed call is free.
+7 endpoints read WeChat Search: posts, accounts, keywords, index, miniprograms. From $0.0200 a call. No WeChat Search login and no cookie; a failed call is free.
 
-> 6 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 7 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| WeChat Search articles and videos | Keyword · `GET /v1/wechat/posts/search` | Post list | $0.0200/call |
+| WeChat Official Account live search | Keyword · `GET /v1/wechat/accounts/search` | Account list | $0.0200/call |
+| WeChat mini program search | Keyword · `GET /v1/wechat/miniprograms/search` | Mini program list | $0.1/call |
+| WeChat AI Search answers (beta) | Question · `POST /v1/wechat/ai_search/get` | AI answer and sources | $0.25356/call |
 
 ## wechat.posts.search
 
@@ -59,3 +68,12 @@ Find WeChat mini programs for search terms through WeChat Search, the first page
 - Request: `GET /v1/wechat/miniprograms/search`
 - Parameters: `query` (required), `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat/miniprograms/search.md
+
+## wechat.ai_search.get
+
+Get WeChat AI Search answers with sources and follow-ups. Allow about 43 minutes for slow responses and submit one at a time. Options include full or mention-only screenshots. Collected while signed in. Account history may affect the answer. One object a call; $0.25356 per call. Errors and timeouts are not charged.
+
+- Name: WeChat AI Search answers (beta) API
+- Request: `POST /v1/wechat/ai_search/get`
+- Parameters: `prompt` (required), `screenshot`, `screenshot_if_mentioned`, `brands`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/wechat/ai_search/get.md

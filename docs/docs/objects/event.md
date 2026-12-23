@@ -1,6 +1,6 @@
 # Event object
 
-The Event object has 18 fields and is returned by 2 endpoints on Facebook. A call costs $0.0007 to $0.0020. It is a preview structure and may still change.
+The Event object has 18 fields and is returned by 2 endpoints on Facebook. A call costs from $0.0007. It is a preview structure and may still change.
 
 For machines: [event schema](https://dataxapi.com/openapi.json#/components/schemas/event), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -74,4 +74,4 @@ One item from `facebook.events.search`, as recorded 2026-12-02 08:23 UTC. Names,
 
 ---
 
-Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/docs/objects/event/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/docs/objects/event/)

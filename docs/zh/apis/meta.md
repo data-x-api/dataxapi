@@ -1,33 +1,46 @@
 # Meta 广告库 API
 
-5 个接口读 Meta 广告库：广告库、广告主。一次 $0.0020 起。不用登录 Meta 广告库，不用 Cookie；失败不收费。
+7 个接口读 Meta 广告库：广告库、广告主。一次 $0.0020 起。不用登录 Meta 广告库，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Meta 广告库搜索](https://dataxapi.com/zh/apis/meta/ads/search.md) | 关键词 · `GET /v1/meta/ads/search` | 广告列表 | $0.0020/次 |
+| [Meta 广告主搜索](https://dataxapi.com/zh/apis/meta/advertisers/search.md) | 关键词 · `GET /v1/meta/advertisers/search` | 广告主列表 | $0.0020/次 |
+| [Meta 广告视频字幕](https://dataxapi.com/zh/apis/meta/ads/transcript/get.md) | 广告编号 或 链接 · `GET /v1/meta/ads/transcript/get` | 逐字稿 | $0.0020/次 |
+| [Meta 广告库历史搜索](https://dataxapi.com/zh/apis/meta/ads/history/search.md) | 关键词 · `GET /v1/meta/ads/history/search` | 广告列表 | $0.0020/次 |
 
 也叫：Meta Ad Library、facebook 广告库
 
-## Meta 广告库的 5 个接口，各取什么
+## Meta 广告库的 7 个接口，各取什么
 
 - [Meta 广告详情](https://dataxapi.com/zh/apis/meta/ads/get.md)：按广告库编号或链接取 Meta 广告库里的一条广告：广告主、文案、标题、图片和视频素材、落地页、投放起止时间、投放到哪些平台、是否还在投。
 - [Meta 广告库搜索](https://dataxapi.com/zh/apis/meta/ads/search.md)：按关键词搜 Meta 广告库（Facebook、Instagram 等）里正在投放的广告：广告主、文案、标题、图片和视频素材、落地页、投放起止时间；可限定国家、只看图片或视频、按展示量或最新排序。一页 30 条。
+- [Meta 广告库历史搜索](https://dataxapi.com/zh/apis/meta/ads/history/search.md)：按关键词搜 Meta 广告库里的在投和已停投广告。可只查停投、限定展示日期、国家和素材类型，也可匹配精确短语。一页最多 30 条。
 - [Meta 广告视频字幕](https://dataxapi.com/zh/apis/meta/ads/transcript/get.md)：按广告库编号或链接取 Meta 广告库里一条视频广告说的话，全文。
 - [Meta 广告主的广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/list.md)：按广告主（Facebook 主页）的编号取它在 Meta 广告库里正在投放的广告：文案、标题、图片和视频素材、落地页、投放起止时间；可限定国家、只看图片或视频、按展示量或最新排序。一页 30 条。
+- [Meta 广告主历史广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/history/list.md)：按广告主编号查 Meta 广告库里的在投和已停投广告。可只查停投、限定展示日期、国家和素材类型。一页最多 30 条。
 - [Meta 广告主搜索](https://dataxapi.com/zh/apis/meta/advertisers/search.md)：按名称在 Meta 广告库里找广告主（Facebook 主页）：编号、名称、头像、类别、主页点赞数、关联的 Instagram 账号。拿到的编号用来取这个广告主的广告。
 
 ## 接口
 
-### 广告库 (3)
+### 广告库 (4)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Meta 广告库搜索](https://dataxapi.com/zh/apis/meta/ads/search.md) | `GET /v1/meta/ads/search` | 广告列表 | $0.0020 / 次 |
-| [Meta 广告详情](https://dataxapi.com/zh/apis/meta/ads/get.md) | `GET /v1/meta/ads/get` | 广告 | $0.0020 / 次 |
-| [Meta 广告视频字幕](https://dataxapi.com/zh/apis/meta/ads/transcript/get.md) | `GET /v1/meta/ads/transcript/get` | 逐字稿 | $0.0020 / 次 |
+| [Meta 广告库历史搜索](https://dataxapi.com/zh/apis/meta/ads/history/search.md) | 关键词 · `GET /v1/meta/ads/history/search` | 广告列表 | $0.0020/次 |
+| [Meta 广告库搜索](https://dataxapi.com/zh/apis/meta/ads/search.md) | 关键词 · `GET /v1/meta/ads/search` | 广告列表 | $0.0020/次 |
+| [Meta 广告详情](https://dataxapi.com/zh/apis/meta/ads/get.md) | 广告编号 或 链接 · `GET /v1/meta/ads/get` | 广告 | $0.0020/次 |
+| [Meta 广告视频字幕](https://dataxapi.com/zh/apis/meta/ads/transcript/get.md) | 广告编号 或 链接 · `GET /v1/meta/ads/transcript/get` | 逐字稿 | $0.0020/次 |
 
-### 广告主 (2)
+### 广告主 (3)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Meta 广告主搜索](https://dataxapi.com/zh/apis/meta/advertisers/search.md) | `GET /v1/meta/advertisers/search` | 广告主列表 | $0.0020 / 次 |
-| [Meta 广告主的广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/list.md) | `GET /v1/meta/advertisers/ads/list` | 广告列表 | $0.0020 / 次 |
+| [Meta 广告主搜索](https://dataxapi.com/zh/apis/meta/advertisers/search.md) | 关键词 · `GET /v1/meta/advertisers/search` | 广告主列表 | $0.0020/次 |
+| [Meta 广告主历史广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/history/list.md) | 编号 · `GET /v1/meta/advertisers/ads/history/list` | 广告列表 | $0.0020/次 |
+| [Meta 广告主的广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/list.md) | 编号 · `GET /v1/meta/advertisers/ads/list` | 广告列表 | $0.0020/次 |
 
 ## 调用前要知道的
 
@@ -82,4 +95,4 @@ Meta 广告库的 5 个接口各取一份录制的真实返回，平台原始 JS
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/meta/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/meta/)

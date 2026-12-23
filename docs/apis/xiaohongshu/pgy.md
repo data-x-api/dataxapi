@@ -1,6 +1,6 @@
 # Xiaohongshu PGY API (蒲公英)
 
-14 endpoints read Xiaohongshu PGY (蒲公英): creator search, rate cards, audience profiles, performance, keyword search index. $0.0400 a call. No Xiaohongshu login and no cookie; a failed call is free.
+15 endpoints read Xiaohongshu PGY (蒲公英): creator search, rate cards, audience profiles, performance, keyword search index. From $0.0350 a call. No Xiaohongshu login and no cookie; a failed call is free.
 
 Also known as: 小红书蒲公英, 小红书博主, 小红书博主合作平台
 
@@ -20,7 +20,7 @@ The creator endpoints also read what a creator's PGY page shows beyond that: the
 
 Updates: Live, read from PGY at the moment of the call
 
-## The 14 endpoints
+## The 15 endpoints
 
 ### Keywords (2)
 
@@ -50,6 +50,12 @@ Updates: Live, read from PGY at the moment of the call
 | --- | --- | --- | --- |
 | [Xiaohongshu PGY note metrics](https://dataxapi.com/apis/xiaohongshu/pgy/notes/get.md) | `GET /v1/xiaohongshu/pgy/notes/get` | PGY note detail | $0.0400 / call |
 | [Xiaohongshu PGY trending notes](https://dataxapi.com/apis/xiaohongshu/pgy/notes/trending.md) | `GET /v1/xiaohongshu/pgy/notes/trending` | Post list | $0.0400 / call |
+
+### Posts (1)
+
+| Endpoint | Request | Returns | Price |
+| --- | --- | --- | --- |
+| [Xiaohongshu PGY content search](https://dataxapi.com/apis/xiaohongshu/pgy/posts/search.md) | `GET /v1/xiaohongshu/pgy/posts/search` | PGY creator note list | $0.0350 / call |
 
 ## A typical use, with its bill
 
@@ -108,4 +114,4 @@ No. You hold one DataXAPI key: no Xiaohongshu login, no cookie, no advertiser ac
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-11-20 07:17 UTC. Catalog revision 720fc3ea8dadb865. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/)

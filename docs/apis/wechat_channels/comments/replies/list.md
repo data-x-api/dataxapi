@@ -9,17 +9,19 @@ Get a page of the replies under a comment on a WeChat Channels video, by the com
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: up to 20 a page, a page, with a cursor for the next
 - Returns the standard comment object, the same on every platform
+- Need the top-level comment ID? [WeChat Channels video comments](https://dataxapi.com/apis/wechat_channels/videos/comments/list/) → `id` · $0.0350 for one call each
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=wechat_channels.comments.replies.list&params=%7B%22id%22%3A%2214462557903411284138%22%2C%22post_id%22%3A%2214462543356698040491%22%7D)
 - In Chinese: [微信视频号评论回复 API](https://dataxapi.com/zh/apis/wechat_channels/comments/replies/list/)
 
 ## What you get
 
-The first 2 rows of a response recorded 2026-10-29 10:24 UTC.
+Recorded 2026-10-29 10:24 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
-| --- | --- |
-| published_at | 2024-08-26 06:23 UTC |
-| metrics.likes | 0 |
+| Comment | Author | Likes | Posted (UTC) |
+| --- | --- | --- | --- |
+| 给你点赞… | 小… | 0 | 2024-08-26 06:23 |
+| 对 加钱才是… | 思… | 0 | 2024-08-27 03:17 |
+| 为什么不网… | 乐… | 2 | 2024-08-21 04:56 |
 
 ## Parameters
 
@@ -80,7 +82,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0150 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.15 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -356,7 +358,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Douyin comment replies](https://dataxapi.com/apis/douyin/comments/replies/list/), [Bilibili comment replies](https://dataxapi.com/apis/bilibili/comments/replies/list/), [Kuaishou comment replies](https://dataxapi.com/apis/kuaishou/comments/replies/list/), [Instagram comment replies](https://dataxapi.com/apis/instagram/comments/replies/list/), [TikTok comment replies](https://dataxapi.com/apis/tiktok/comments/replies/list/), [Weibo comment replies](https://dataxapi.com/apis/weibo/comments/replies/list/), [Xiaohongshu comment replies](https://dataxapi.com/apis/xiaohongshu/comments/replies/list/), [YouTube comment replies](https://dataxapi.com/apis/youtube/comments/replies/list/), [Zhihu comment replies](https://dataxapi.com/apis/zhihu/comments/replies/list/)
 
@@ -388,4 +390,4 @@ A comment that does not exist cannot be told from one with no replies: both retu
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/wechat_channels/comments/replies/list/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_channels/comments/replies/list/)

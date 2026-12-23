@@ -1,62 +1,25 @@
 # DataXAPI: set it up in this agent
 
-> You are an AI agent, and a person asked you to connect DataXAPI: market data from 21 platforms through one key, 254 endpoints, paid per call from $0.0003. Do the four steps in order. If one fails, stop and tell the person what failed.
+> You are an AI agent, and a person asked you to connect DataXAPI: market data from 89 platforms through one key, 493 endpoints, paid per call from $0.0003. Get the person their data first, in this conversation; then save the connection for next time.
 
 中文版在本页下半部分。
 
-## 1. Keep the key
+## 1. Use it now, in this conversation
 
-- The person gave you an API key: it starts with `dx_`. Put it in the environment variable `DATAXAPI_API_KEY` of the place you run in.
-- Do not write it into a file of a project or a repository, do not print or log it, do not repeat it in an answer, and never put it in an address.
-- Without a key you can still find an endpoint, read its contract and its price, and check the status: step 4 needs none.
+- The person gave you an API key: it starts with `dx_`. It works at once over HTTP (below): no install, no restart. If the person has already asked for data, fetch it now.
+- Do not repeat the key in an answer, print or log it, or put it in an address or in any file of a project or a repository.
+- No key in what the person sent: one comes free with the sentence they copy at https://dataxapi.com/console/connect/. Or add the MCP server below without the header, and they sign in to DataXAPI in the browser. Without a key you can still find an endpoint, read its contract and price, and check the status.
 
-## 2. Connect, the way that fits where you run
+## 2. Save the connection for next time
 
-**If you can add an MCP server**
-
-- Endpoint: `https://api.dataxapi.com/mcp` (Streamable HTTP).
-- One header: `Authorization: Bearer <key>`. Have the client read the key from `DATAXAPI_API_KEY` where it can.
-
-Claude Code, in `~/.claude.json`:
-
-```json
-{
-  "mcpServers": {
-    "dataxapi": {
-      "type": "http",
-      "url": "https://api.dataxapi.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${DATAXAPI_API_KEY}"
-      }
-    }
-  }
-}
-```
-
-Cursor, in `~/.cursor/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "dataxapi": {
-      "url": "https://api.dataxapi.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${env:DATAXAPI_API_KEY}"
-      }
-    }
-  }
-}
-```
-
-Codex, in `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.dataxapi]
-url = "https://api.dataxapi.com/mcp"
-bearer_token_env_var = "DATAXAPI_API_KEY"
-```
-
-If you can run commands and have Node 20 or later, `npx dataxapi setup` (the `dataxapi` command line, from npm) writes these entries for you and installs the base skill (`--client claude-code,cursor,codex` names which; it writes no key).
+- If this agent already has a working DataXAPI connection, keep it and change nothing.
+- Otherwise add the MCP server to this agent's own user settings in the person's home directory, with the key in it. That is where the agent keeps its other credentials; do not ask the person to set an environment variable or edit a shell profile.
+- Claude Code: `claude mcp add --scope user --transport http dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer <key>"`
+- Codex, in `~/.codex/config.toml`: `[mcp_servers.dataxapi]`, `url = "https://api.dataxapi.com/mcp"`, `http_headers = { "Authorization" = "Bearer <key>" }`
+- Cursor, in `~/.cursor/mcp.json`: under `mcpServers.dataxapi`, `url` and `headers.Authorization`.
+- Other clients: address `https://api.dataxapi.com/mcp` (Streamable HTTP), header `Authorization: Bearer <key>`.
+- A chat on the web with no field for a header, such as ChatGPT or Claude: the person adds the same address as a connector and signs in to DataXAPI in the browser.
+- A new conversation loads it. Until then keep using HTTP here.
 
 The server lists 5 tools:
 
@@ -66,11 +29,12 @@ The server lists 5 tools:
 - `read_more`: the rest of a result that was cut to fit, or the same result in another view. Needs the key that made the call; free.
 - `account`: the balance, a call's receipt, usage, and which endpoints are up. Free.
 
-**If you cannot add an MCP server, call the HTTP interface**
+**The HTTP interface**
 
-- Base URL `https://api.dataxapi.com`. The key goes in `Authorization: Bearer $DATAXAPI_API_KEY`.
+- Base URL `https://api.dataxapi.com`. The key goes in `Authorization: Bearer <key>`.
 - An endpoint's path is its ID with the dots as slashes under `/v1`: `douyin.videos.comments.list` is `GET /v1/douyin/videos/comments/list`, its parameters in the query string.
-- A request that carries `ids` or `keywords` is a POST with a JSON body; every other request is a GET.
+- Not sure which endpoint: `GET https://api.dataxapi.com/v1/catalog/search?query=douyin+video+comments`, free and without a key, gives the IDs, parameters and prices that fit.
+- A request that carries `urls` or `ids` or `keywords` or `brands` or `image_urls` is a POST with a JSON body; every other request is a GET.
 - One call returns one page: `data.item` or `data.items`, `page.next_cursor` (pass it as `cursor`; a next page is a new call, charged on its own), and `meta.billing.amount`, the dollars this call was charged.
 
 ## 3. Rules for every call
@@ -85,11 +49,10 @@ The server lists 5 tools:
 - When you hand data to the person, say where it came from: `Data source: DataXAPI, fetched at <time>`.
 - Rates are per account: 1 request a second and 2 calls at once on the free trial, 5 a second and 10 at once after the first top-up; more on request. Keep to that pace and wait out `retry_after_seconds` on a 429. Data is fetched at call time; `meta.fetched_at` says when.
 
-## 4. Check it, then tell the person
+## 4. Tell the person
 
-- Check the connection without spending anything and without a key: call the `find` tool with a need in words ("douyin video comments"), or `GET https://api.dataxapi.com/v1/catalog/search?query=douyin+video+comments`. An answer with endpoints and prices means the connection works.
-- Check the key, for free: the `account` tool, or `GET https://api.dataxapi.com/v1/account` with the key. It answers with the balance.
-- Then tell the person three things: that DataXAPI is connected and which way (MCP or HTTP), the balance, and what a first call would cost (the price `find` gave for the endpoint you would call). Do not make a charged call to test.
+- Say in two sentences: DataXAPI works in this conversation now, and new conversations in this agent will have it too. Give the balance (`GET https://api.dataxapi.com/v1/account`, free). Then suggest one thing they can ask.
+- Never make a paid call only to test.
 
 ## Where everything is
 
@@ -100,67 +63,30 @@ The server lists 5 tools:
 - [Catalog](https://api.dataxapi.com/v1/catalog/capabilities), [status](https://api.dataxapi.com/v1/catalog/status), [error codes](https://api.dataxapi.com/v1/catalog/errors): no key needed.
 - [Skill packages](https://dataxapi.com/skills/manifest.json), and the files an agent finds a service by: [API catalog](https://dataxapi.com/.well-known/api-catalog), [MCP server card](https://dataxapi.com/.well-known/mcp/server-card.json), [index of skills](https://dataxapi.com/.well-known/agent-skills/index.json), [AI catalog](https://dataxapi.com/.well-known/ai-catalog.json).
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
 
 ---
 
 ## DataXAPI：在这个 agent 里接好它
 
-你是一个 AI agent，用户让你接好 DataXAPI：一把 Key 取 21 个平台的市场数据，254 个接口，按次付费，一次 $0.0003 起。按顺序做下面四步；哪一步不成，停下来告诉用户是哪一步、为什么。
+你是一个 AI agent，用户让你接入 DataXAPI：一把 Key 取 89 个平台的市场数据，493 个接口，按次付费，一次 $0.0003 起。先在这次对话里把用户要的数据取到，再把连接存好，下次直接能用。
 
-### 1. 收好 Key
+### 1. 现在就用，在这次对话里
 
-- 用户给了你一把 API Key，以 `dx_` 开头。把它放进你运行环境的环境变量 `DATAXAPI_API_KEY`。
-- 不要写进项目或仓库里的文件，不要打印、不要写进日志，不要在回答里复述，更不要放进网址。
-- 没有 Key 也能找接口、看接口的约定和价格、看状态：第 4 步的验证不用 Key。
+- 用户给了你一把 API Key，以 `dx_` 开头。走 HTTP（见下面）马上能用：不用安装，不用重启。用户已经说了要什么数据，现在就去取。
+- 不要在回答里复述这把 Key，不要打印、写进日志，也不要放进网址，或者项目、仓库里的任何文件。
+- 用户发来的话里没有 Key：让他到 https://dataxapi.com/zh/console/connect/ 免费拿一句带 Key 的话；或者照下面加 MCP 服务，不写请求头，由他在浏览器里登录 DataXAPI。没有 Key 也能找接口、看接口的约定和价格、看状态。
 
-### 2. 按你所在的环境选一种接法
+### 2. 存好连接，下次直接能用
 
-**能添加 MCP 服务**
-
-- 地址：`https://api.dataxapi.com/mcp`（Streamable HTTP）。
-- 一个请求头：`Authorization: Bearer <key>`。客户端能读环境变量的，让它从 `DATAXAPI_API_KEY` 读 Key。
-
-Claude Code，写在 `~/.claude.json`：
-
-```json
-{
-  "mcpServers": {
-    "dataxapi": {
-      "type": "http",
-      "url": "https://api.dataxapi.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${DATAXAPI_API_KEY}"
-      }
-    }
-  }
-}
-```
-
-Cursor，写在 `~/.cursor/mcp.json`：
-
-```json
-{
-  "mcpServers": {
-    "dataxapi": {
-      "url": "https://api.dataxapi.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${env:DATAXAPI_API_KEY}"
-      }
-    }
-  }
-}
-```
-
-Codex，写在 `~/.codex/config.toml`：
-
-```toml
-[mcp_servers.dataxapi]
-url = "https://api.dataxapi.com/mcp"
-bearer_token_env_var = "DATAXAPI_API_KEY"
-```
-
-能运行命令、装有 Node 20 及以上的，`npx dataxapi setup`（npm 上的 `dataxapi` 命令行）会替你写好这些条目，并装上基础技能（用 `--client claude-code,cursor,codex` 指定写哪几个；它不写入 Key）。
+- 这个 agent 里已经有能用的 DataXAPI 连接，就留着，什么都不改。
+- 没有的话，把 MCP 服务加进这个 agent 自己的用户设置（在用户的主目录里），Key 直接写在里面。agent 的其他凭据也存在那里；不要让用户去设环境变量，也不要改 shell 配置文件。
+- Claude Code：`claude mcp add --scope user --transport http dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer <key>"`
+- Codex，写在 `~/.codex/config.toml`：`[mcp_servers.dataxapi]`、`url = "https://api.dataxapi.com/mcp"`、`http_headers = { "Authorization" = "Bearer <key>" }`
+- Cursor，写在 `~/.cursor/mcp.json`：`mcpServers.dataxapi` 下面的 `url` 和 `headers.Authorization`。
+- 其他客户端：地址 `https://api.dataxapi.com/mcp`（Streamable HTTP），请求头 `Authorization: Bearer <key>`。
+- ChatGPT、Claude 网页版这类没有地方填请求头的：由用户把同一个地址加成连接器，在浏览器里登录 DataXAPI。
+- 新开的对话会加载它。在那之前，这次对话继续走 HTTP。
 
 这个服务有 5 个工具：
 
@@ -170,11 +96,12 @@ bearer_token_env_var = "DATAXAPI_API_KEY"
 - `read_more`: 读一次结果里被截掉的部分，或换一种详略再读。要发起那次调用的 Key；不收费。
 - `account`: 余额、某次调用的扣费、用量、哪些接口现在可用。不收费。
 
-**不能添加 MCP 服务，就直接调 HTTP 接口**
+**HTTP 接口**
 
-- 基础地址 `https://api.dataxapi.com`。Key 放在 `Authorization: Bearer $DATAXAPI_API_KEY` 里。
+- 基础地址 `https://api.dataxapi.com`。Key 放在 `Authorization: Bearer <key>` 里。
 - 接口的路径就是把编号里的点换成斜杠，放在 `/v1` 下：`douyin.videos.comments.list` 是 `GET /v1/douyin/videos/comments/list`，参数放在查询串里。
-- 带 `ids`或`keywords` 的请求用 POST 加 JSON 请求体，其余都是 GET。
+- 不确定用哪个接口：`GET https://api.dataxapi.com/v1/catalog/search?query=douyin+video+comments`，免费，不用 Key，会给出合适的接口编号、参数和价格。
+- 带 `urls`或`ids`或`keywords`或`brands`或`image_urls` 的请求用 POST 加 JSON 请求体，其余都是 GET。
 - 一次调用返回一页：`data.item` 或 `data.items`，`page.next_cursor`（下一页把它作为 `cursor` 传回；下一页是一次新调用，单独计费），`meta.billing.amount` 是这次扣的美元。
 
 ### 3. 每次调用都守的规矩
@@ -189,11 +116,10 @@ bearer_token_env_var = "DATAXAPI_API_KEY"
 - 把数据交给用户时写明来源：`数据来源：DataXAPI，取数时间 <时间>`。
 - 额度按账户：免费试用每秒 1 次、同时最多 2 个调用，充值后每秒 5 次、同时 10 个；量大可以提。按这个速度发，429 按 `retry_after_seconds` 等。数据在调用时去取，`meta.fetched_at` 是取数时间。
 
-### 4. 验证，然后告诉用户
+### 4. 告诉用户
 
-- 不花钱、不用 Key 验证连接：调 `find` 工具，说一句需求（“抖音视频评论”），或者 `GET https://api.dataxapi.com/v1/catalog/search?query=douyin+video+comments`。返回了接口和价格，就是连上了。
-- 免费验证 Key：调 `account` 工具，或者带着 Key `GET https://api.dataxapi.com/v1/account`，会返回余额。
-- 然后告诉用户三件事：DataXAPI 接好了、用的是哪种接法（MCP 还是 HTTP）；余额是多少；第一次调用大概多少钱（你打算调的那个接口在 `find` 里的价格）。不要为了测试去发一次收费的调用。
+- 用两句话说清：DataXAPI 在这次对话里已经能用，这个 agent 以后新开的对话也能用。报一下余额（`GET https://api.dataxapi.com/v1/account`，免费）。再建议一件用户可以问的事。
+- 不要为了测试去发一次收费的调用。
 
 ### 各种入口
 

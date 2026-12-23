@@ -9,19 +9,19 @@ Get a page of the videos a Bilibili user uploaded, newest first: title, descript
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 30 a page, a page, with a cursor for the next
 - Returns the standard post object, the same on every platform
+- Need the user ID? [Bilibili user search](https://dataxapi.com/apis/bilibili/users/search/) → `id` · $0.0040 for one call each
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=bilibili.users.videos.list&params=%7B%22id%22%3A%228047632%22%7D)
 - In Chinese: [B站用户投稿 API](https://dataxapi.com/zh/apis/bilibili/users/videos/list/)
 
 ## What you get
 
-The first 4 rows of a response recorded 2026-10-12 18:47 UTC.
+Recorded 2026-10-12 18:47 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
-| --- | --- |
-| type | video |
-| published_at | 2026-10-09 09:00 UTC |
-| metrics.comments | 2,707 |
-| metrics.views | 2,166,840 |
+| Title or text | Author | Comments | Views | Posted (UTC) |
+| --- | --- | --- | --- | --- |
+| 影视飓风的直升机？怪东西分享9… | 影… | 2,707 | 2,166,840 | 2026-10-09 09:00 |
+| 面具比命还重要？墨西哥摔跤手的生活，有多疯… | 影… | 3,700 | 4,974,461 | 2026-09-29 09:00 |
+| 三个两亿像素？OPPO Find X10 Pro Max… | 影… | 1,544 | 1,266,614 | 2026-09-28 09:00 |
 
 ## Parameters
 
@@ -45,11 +45,11 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `url` | link | Link that opens the post. | `compact` | Yes |
 | `type` | text | Content format. Values: `video`, `image`, `text`, `article`. | `compact` | Yes |
 | `title` | text | Title. | `compact` | Yes |
-| `text` | text | Body text. Long text: the compact view keeps the first 500 characters and says so in `warnings`. | `compact` | May be absent |
+| `text` | text | Body text. Long text: the compact view keeps the first 500 characters and says so in `warnings`. | `compact` | Yes |
 | `lang` | text | Language of the text. | `standard` | Not provided here |
 | `published_at` | time | When it was published. | `compact` | Yes |
 | `author` | object | Author. | `compact` | Yes |
-| `author.id` | text | Author's account ID. | `compact` | May be absent |
+| `author.id` | text | Author's account ID. | `compact` | Yes |
 | `author.username` | text | Author's handle. | `compact` | The platform has none |
 | `author.name` | text | Author's display name. | `compact` | Yes |
 | `author.avatar_url` | link | Author's avatar. | `standard` | Not provided here |
@@ -57,7 +57,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `author.followers` | integer | Author's follower count. | `standard` | Not provided here |
 | `metrics` | object | Engagement counts. | `compact` | Yes |
 | `metrics.likes` | integer | Likes. | `compact` | Not provided here |
-| `metrics.comments` | integer | Comments. | `compact` | May be absent |
+| `metrics.comments` | integer | Comments. | `compact` | Yes |
 | `metrics.shares` | integer | Shares. | `compact` | Not provided here |
 | `metrics.favorites` | integer | Saves. | `compact` | Not provided here |
 | `metrics.views` | integer | Views. | `compact` | Yes |
@@ -82,8 +82,6 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-With `id`: `text`, `metrics.comments`, `author.id` may be absent; `meta.unavailable` of each answer says what that answer could not give.
-
 Typical size of one item: `compact` 648 B, `standard` 648 B, `full` 802 B (measured on the response recorded 2026-10-12 18:47 UTC).
 
 ## Paging
@@ -102,7 +100,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 4 pages: $0.0080 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -401,11 +399,11 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Douyin user videos](https://dataxapi.com/apis/douyin/users/videos/list/), [Kuaishou user videos](https://dataxapi.com/apis/kuaishou/users/videos/list/), [Telegram channel messages](https://dataxapi.com/apis/telegram/channels/messages/list/), [Facebook page posts](https://dataxapi.com/apis/facebook/pages/posts/list/), [LinkedIn company posts](https://dataxapi.com/apis/linkedin/companies/posts/list/), [Threads user posts](https://dataxapi.com/apis/threads/users/posts/list/), [Instagram user posts](https://dataxapi.com/apis/instagram/users/posts/list/), [TikTok user videos](https://dataxapi.com/apis/tiktok/users/videos/list/), [Weibo user posts](https://dataxapi.com/apis/weibo/users/posts/list/), [X user posts](https://dataxapi.com/apis/x/users/posts/list/), [Xiaohongshu user notes](https://dataxapi.com/apis/xiaohongshu/users/notes/list/), [YouTube channel videos](https://dataxapi.com/apis/youtube/channels/videos/list/), [WeChat Channels account videos](https://dataxapi.com/apis/wechat_channels/users/videos/list/), [WeChat Official Account articles](https://dataxapi.com/apis/wechat_mp/accounts/articles/list/), [WeChat Channels account videos (backup)](https://dataxapi.com/apis/wechat_channels/backup/users/videos/list/), [Reddit user posts](https://dataxapi.com/apis/reddit/users/posts/list/), [Zhihu user answers](https://dataxapi.com/apis/zhihu/users/answers/list/), [Zhihu user articles](https://dataxapi.com/apis/zhihu/users/articles/list/), [Zhihu user pins](https://dataxapi.com/apis/zhihu/users/pins/list/), [Bilibili user videos (backup)](https://dataxapi.com/apis/bilibili/backup/users/videos/list/), [Douyin user videos (backup)](https://dataxapi.com/apis/douyin/backup/users/videos/list/)
 
-Bilibili endpoints: [Bilibili comment replies](https://dataxapi.com/apis/bilibili/comments/replies/list/), [Bilibili hot searches](https://dataxapi.com/apis/bilibili/trends/list/), [Bilibili user profile](https://dataxapi.com/apis/bilibili/users/get/), [Bilibili user videos](https://dataxapi.com/apis/bilibili/users/videos/list/), [Bilibili video comments](https://dataxapi.com/apis/bilibili/videos/comments/list/), [Bilibili video detail](https://dataxapi.com/apis/bilibili/videos/get/), [Bilibili video transcript (video to text)](https://dataxapi.com/apis/bilibili/videos/transcript/get/), [Bilibili video search](https://dataxapi.com/apis/bilibili/videos/search/), [Bilibili popular videos](https://dataxapi.com/apis/bilibili/videos/trending/), [Bilibili video downloader](https://dataxapi.com/apis/bilibili/videos/media/get/), [Bilibili user videos (backup)](https://dataxapi.com/apis/bilibili/backup/users/videos/list/)
+Bilibili endpoints: [Bilibili comment replies](https://dataxapi.com/apis/bilibili/comments/replies/list/), [Bilibili hot searches](https://dataxapi.com/apis/bilibili/trends/list/), [Bilibili user profile](https://dataxapi.com/apis/bilibili/users/get/), [Bilibili user videos](https://dataxapi.com/apis/bilibili/users/videos/list/), [Bilibili video comments](https://dataxapi.com/apis/bilibili/videos/comments/list/), [Bilibili video detail](https://dataxapi.com/apis/bilibili/videos/get/), [Bilibili video transcript (video to text)](https://dataxapi.com/apis/bilibili/videos/transcript/get/), [Bilibili video search](https://dataxapi.com/apis/bilibili/videos/search/), [Bilibili popular videos](https://dataxapi.com/apis/bilibili/videos/trending/), [Bilibili user search](https://dataxapi.com/apis/bilibili/users/search/), [Bilibili video danmaku](https://dataxapi.com/apis/bilibili/videos/danmaku/list/), [Bilibili video downloader](https://dataxapi.com/apis/bilibili/videos/media/get/), [Bilibili user posts](https://dataxapi.com/apis/bilibili/users/posts/list/), [Bilibili user videos (backup)](https://dataxapi.com/apis/bilibili/backup/users/videos/list/)
 
 How-to guides and answers: [What are Bilibili's 412 error and wbi? (2026)](https://dataxapi.com/answers/bilibili-412-wbi/), [How do I export Bilibili comments in bulk? (2026)](https://dataxapi.com/answers/export-bilibili-comments/), [What does Bilibili's -352 error mean? (2026)](https://dataxapi.com/answers/bilibili-352-risk-control/), [What does Bilibili's API校验密匙错误 (code -3) mean? (2026)](https://dataxapi.com/answers/bilibili-api-key-error-minus-3/), [Bilibili API: videos, comments and uploader data (2026)](https://dataxapi.com/answers/bilibili-data-apis/), [Bilibili MCP server for Claude and Cursor (2026)](https://dataxapi.com/answers/bilibili-mcp/), [What are Bilibili BV ids, aids and mids? (2026)](https://dataxapi.com/answers/bilibili-bv-aid-mid/), [Bilibili API for AI agents and LLMs: fewer tokens, called from Claude and Cursor (2026)](https://dataxapi.com/answers/bilibili-api-for-ai-agents/)
 
@@ -433,4 +431,4 @@ A user that does not exist cannot be told from a user without videos: both retur
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/bilibili/users/videos/list/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/bilibili/users/videos/list/)

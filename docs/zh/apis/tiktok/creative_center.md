@@ -1,6 +1,6 @@
 # TikTok 创意中心 API（TikTok 热门广告）
 
-2 个接口读 TikTok 创意中心：热门广告搜索、广告详情和表现。一次 $0.0020。不用登录 TikTok，不用 Cookie；失败不收费。
+6 个接口读 TikTok 创意中心：热门广告搜索、广告详情和表现。一次 $0.0020 起。不用登录 TikTok，不用 Cookie；失败不收费。
 
 也叫：Creative Center
 
@@ -15,12 +15,16 @@
 - **投放目标**：`ext.objective` 是投放目标，写的是平台自己的代号。
 - **视频地址会过期**：`videos` 和 `ext.cover_url` 是带签名的地址，每次返回都会重新签发，会过期；要留存就自己把文件存下来。
 
-## 这 2 个接口
+## 这 6 个接口
 
 | 接口 | 请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [TikTok 创意中心热门广告搜索](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/search.md) | `GET /v1/tiktok/creative_center/ads/search` | 广告列表 | $0.0020 / 次 |
+| [TikTok 热门广告搜索（关键词与投放国家）](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/search.md) | `GET /v1/tiktok/creative_center/ads/top/search` | 广告列表 | $0.12 / 次 |
 | [TikTok 创意中心热门广告详情](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/get.md) | `GET /v1/tiktok/creative_center/ads/get` | 广告 | $0.0020 / 次 |
+| [TikTok 创意中心热门广告素材详情](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/get.md) | `GET /v1/tiktok/creative_center/ads/top/get` | 广告 | $0.0020 / 次 |
+| [TikTok 创意中心热门广告逐秒表现](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/metrics.md) | `GET /v1/tiktok/creative_center/ads/metrics` | 广告逐秒分析 | $0.0020 / 次 |
+| [TikTok 创意中心按国家查热门广告](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/list.md) | `GET /v1/tiktok/creative_center/ads/top/list` | 广告列表 | $0.0700 / 次 |
 
 ## 一个典型用法，和它的账单
 
@@ -68,4 +72,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-01 06:41 UTC。目录修订号 89184f60447002f5。 [网页版](https://dataxapi.com/zh/apis/tiktok/creative_center/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/tiktok/creative_center/)

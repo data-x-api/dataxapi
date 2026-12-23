@@ -1,6 +1,6 @@
 # Creator object
 
-5 endpoints on 2 platforms return the Creator object with the same 9 fields, so code written for one platform reads the others unchanged. A call costs $0.0040 to $0.0400. It is a preview structure and may still change.
+5 endpoints on 2 platforms return the Creator object with the same 9 fields, so code written for one platform reads the others unchanged. A call costs from $0.0040. It is a preview structure and may still change.
 
 For machines: [creator schema](https://dataxapi.com/openapi.json#/components/schemas/creator), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -72,4 +72,4 @@ One item from `douyin.xingtu.creators.search`, as recorded 2026-10-12 22:06 UTC.
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/creator/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/docs/objects/creator/)

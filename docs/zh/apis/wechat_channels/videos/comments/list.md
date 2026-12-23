@@ -9,17 +9,19 @@
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页最多 30 条, 一页，带翻下一页的游标
 - 返回标准的评论结构，各平台相同
+- 没有视频编号？[微信搜一搜视频号视频搜索](https://dataxapi.com/zh/apis/wechat_channels/videos/search/) → `id` · 两步各调一次共 $0.0400
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=wechat_channels.videos.comments.list&params=%7B%22id%22%3A%2214559898883113486609%22%7D)
 - 英文名：[WeChat Channels video comments API](https://dataxapi.com/apis/wechat_channels/videos/comments/list/)
 
 ## 能拿到什么
 
-2026-10-13 03:25 UTC 录下的真实返回，这里是前 2 行。
+2026-10-13 03:25 UTC 录制的样例，不随输入变化。名称已脱敏，— 表示样例中没有该值。
 
-| 字段 | 值 |
-| --- | --- |
-| published_at | 2024-12-31 20:01 UTC |
-| metrics.likes | 349 |
+| 评论节选 | 作者 | 赞 | 发布时间 (UTC) |
+| --- | --- | --- | --- |
+| 岁序更替 万象更新 你好 2025… | 薯… | 132 | 2024-12-31 23:22 |
+| 刚刚睡醒，谁懂啊… | 芷… | 41 | 2024-12-31 20:36 |
+| 岁序更替，万象更新 心怀暖阳，梦想… | 林… | 10 | 2025-01-01 00:21 |
 
 ## 参数
 
@@ -79,7 +81,7 @@
 | 一次调用（一页）最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.1；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -373,7 +375,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商。
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 同一件事的其他平台：[B站视频评论](https://dataxapi.com/zh/apis/bilibili/videos/comments/list/)、[抖音视频评论](https://dataxapi.com/zh/apis/douyin/videos/comments/list/)、[快手作品评论](https://dataxapi.com/zh/apis/kuaishou/videos/comments/list/)、[Facebook 帖子评论](https://dataxapi.com/zh/apis/facebook/posts/comments/list/)、[Instagram 帖子评论](https://dataxapi.com/zh/apis/instagram/posts/comments/list/)、[TikTok 视频评论](https://dataxapi.com/zh/apis/tiktok/videos/comments/list/)、[微博评论](https://dataxapi.com/zh/apis/weibo/posts/comments/list/)、[X 帖子回复列表](https://dataxapi.com/zh/apis/x/posts/replies/list/)、[小红书笔记评论](https://dataxapi.com/zh/apis/xiaohongshu/notes/comments/list/)、[YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list/)、[Reddit 帖子评论](https://dataxapi.com/zh/apis/reddit/posts/comments/list/)、[知乎回答评论](https://dataxapi.com/zh/apis/zhihu/answers/comments/list/)
 
@@ -407,4 +409,4 @@ $0.0200 一次。一次调用（一页）最高扣费 $0.0200。带 limit 一次
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/videos/comments/list/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/videos/comments/list/)

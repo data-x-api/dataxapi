@@ -9,6 +9,7 @@ Get one ad of the LinkedIn Ad Library by its ID or link: advertiser, text, headl
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 1 object, one ad object
 - Returns ad, a preview structure that may still change
+- Need the ad ID? [LinkedIn Ad Library search](https://dataxapi.com/apis/linkedin/ads/search/) → `id` · $0.0040 for one call each
 - `id` is in the link: `linkedin.com/ad-library/detail/<id>`. Or pass the whole link as `url`.
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=linkedin.ads.get&params=%7B%22id%22%3A%221588761774%22%7D)
 - In Chinese: [LinkedIn 广告详情 API](https://dataxapi.com/zh/apis/linkedin/ads/get/)
@@ -81,7 +82,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -326,13 +327,13 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Ads data. The same key also works for: Social media, Creators, E-commerce.
+Part of DataXAPI's Ads data. The same key also works for: Social media, Creators, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Google ad detail](https://dataxapi.com/apis/google/ads/get/), [Meta ad detail](https://dataxapi.com/apis/meta/ads/get/), [TikTok Ads Library ad detail](https://dataxapi.com/apis/tiktok/ads/get/), [TikTok Creative Center Top Ad detail](https://dataxapi.com/apis/tiktok/creative_center/ads/get/)
 
-More Ads data on other platforms: [Google advertiser's ads](https://dataxapi.com/apis/google/advertisers/ads/list/), [Meta Ad Library search](https://dataxapi.com/apis/meta/ads/search/), [Meta advertiser's ads](https://dataxapi.com/apis/meta/advertisers/ads/list/), [TikTok Ads Library search](https://dataxapi.com/apis/tiktok/ads/search/), [TikTok Creative Center Top Ads search](https://dataxapi.com/apis/tiktok/creative_center/ads/search/), [Google advertiser search](https://dataxapi.com/apis/google/advertisers/search/), [Meta advertiser search](https://dataxapi.com/apis/meta/advertisers/search/)
+More Ads data on other platforms: [Google Ads Transparency Center video links](https://dataxapi.com/apis/google/ads/media/get/), [Google advertiser's ads](https://dataxapi.com/apis/google/advertisers/ads/list/), [Google ads by website domain](https://dataxapi.com/apis/google/domains/ads/list/), [Meta Ad Library search](https://dataxapi.com/apis/meta/ads/search/), [Meta Ad Library history search](https://dataxapi.com/apis/meta/ads/history/search/), [Meta advertiser's ads](https://dataxapi.com/apis/meta/advertisers/ads/list/), [Meta advertiser ad history](https://dataxapi.com/apis/meta/advertisers/ads/history/list/), [TikTok Ads Library search](https://dataxapi.com/apis/tiktok/ads/search/), [TikTok Ads Library search by country](https://dataxapi.com/apis/tiktok/ads/region/search/), [TikTok Creative Center Top Ads material detail](https://dataxapi.com/apis/tiktok/creative_center/ads/top/get/), [TikTok Creative Center Top Ads by country](https://dataxapi.com/apis/tiktok/creative_center/ads/top/list/), [TikTok Top Ads search by keyword and country](https://dataxapi.com/apis/tiktok/creative_center/ads/top/search/), [TikTok Creative Center Top Ads search](https://dataxapi.com/apis/tiktok/creative_center/ads/search/), [Google advertiser search](https://dataxapi.com/apis/google/advertisers/search/)
 
-LinkedIn endpoints: [LinkedIn ad detail](https://dataxapi.com/apis/linkedin/ads/get/), [LinkedIn Ad Library search](https://dataxapi.com/apis/linkedin/ads/search/), [LinkedIn company page](https://dataxapi.com/apis/linkedin/companies/get/), [LinkedIn company posts](https://dataxapi.com/apis/linkedin/companies/posts/list/), [LinkedIn post detail](https://dataxapi.com/apis/linkedin/posts/get/), [LinkedIn post search](https://dataxapi.com/apis/linkedin/posts/search/), [LinkedIn video transcript](https://dataxapi.com/apis/linkedin/posts/transcript/get/)
+LinkedIn endpoints: [LinkedIn ad detail](https://dataxapi.com/apis/linkedin/ads/get/), [LinkedIn Ad Library search](https://dataxapi.com/apis/linkedin/ads/search/), [LinkedIn company page](https://dataxapi.com/apis/linkedin/companies/get/), [LinkedIn company posts](https://dataxapi.com/apis/linkedin/companies/posts/list/), [LinkedIn post detail](https://dataxapi.com/apis/linkedin/posts/get/), [LinkedIn post search](https://dataxapi.com/apis/linkedin/posts/search/), [LinkedIn video transcript](https://dataxapi.com/apis/linkedin/posts/transcript/get/), [LinkedIn profile](https://dataxapi.com/apis/linkedin/users/get/), [LinkedIn profile posts](https://dataxapi.com/apis/linkedin/users/posts/list/), [LinkedIn job search](https://dataxapi.com/apis/linkedin/jobs/search/), [LinkedIn company search](https://dataxapi.com/apis/linkedin/companies/search/), [LinkedIn post comments](https://dataxapi.com/apis/linkedin/posts/comments/list/), [LinkedIn job details](https://dataxapi.com/apis/linkedin/jobs/get/)
 
 How-to guides and answers: [LinkedIn Ad Library API: search a company's ads by keyword or name (2026)](https://dataxapi.com/answers/linkedin-ad-library-api/)
 
@@ -354,4 +355,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/linkedin/ads/get/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/linkedin/ads/get/)

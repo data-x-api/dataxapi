@@ -1,10 +1,19 @@
 # Kuaishou API
 
-10 endpoints read Kuaishou: videos, users, comments, trends. From $0.0020 a call. No Kuaishou login and no cookie; a failed call is free.
+11 endpoints read Kuaishou: videos, users, comments, trends. From $0.0020 a call. No Kuaishou login and no cookie; a failed call is free.
 
-> 10 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 11 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| Kuaishou user search | Keyword · `GET /v1/kuaishou/users/search` | Account list | $0.0200/call |
+| Kuaishou video search | Keyword · `GET /v1/kuaishou/videos/search` | Post list | $0.0200/call |
+| Kuaishou video transcript (video to text) | Video ID or URL · `GET /v1/kuaishou/videos/transcript/get` | Transcript | $0.0020 / call + $0.0038 / minute recognised |
+| Kuaishou video downloader | Video ID or URL · `GET /v1/kuaishou/videos/media/get` | Media files | $0.0020/call |
 
 ## kuaishou.comments.replies.list
 
@@ -95,6 +104,15 @@ Give a Kuaishou video or photo set by ID, link or share text and get the address
 - Request: `GET /v1/kuaishou/videos/media/get`
 - Parameters: `id`, `url`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/kuaishou/videos/media/get.md
+
+## kuaishou.shop.products.trending
+
+Get the 50 products selling best in Kuaishou shops now: title, price, images and shop ID. Up to 50 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: Kuaishou shop best sellers API
+- Request: `GET /v1/kuaishou/shop/products/trending`
+- Parameters: `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/kuaishou/shop/products/trending.md
 
 ## How this differs from Kuaishou's official open platform
 

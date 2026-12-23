@@ -9,19 +9,20 @@ Get a page of the accounts that retweeted an X post, by the post's ID: handle, n
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 100 a page, a page, with a cursor for the next
 - Returns the standard account object, the same on every platform
+- Need the post ID? [X post search](https://dataxapi.com/apis/x/posts/search/) → `id` · $0.0040 for one call each
 - `id` is in the link: `x.com/i/status/<id>`.
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=x.posts.retweeters.list&params=%7B%22id%22%3A%222108198226532708497%22%7D)
 - In Chinese: [X 帖子转推用户 API](https://dataxapi.com/zh/apis/x/posts/retweeters/list/)
 
 ## What you get
 
-The first 3 rows of a response recorded 2026-10-12 19:10 UTC.
+Recorded 2026-10-12 19:10 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
-| --- | --- |
-| metrics.followers | 1,047 |
-| metrics.following | 4,461 |
-| metrics.posts | 29,045 |
+| Name | Followers | Posts | Following |
+| --- | --- | --- | --- |
+| M… | 1,047 | 29,045 | 4,461 |
+| A… | 12 | 2,123 | 120 |
+| テ… | 1,403 | 276,916 | 4,970 |
 
 ## Parameters
 
@@ -76,7 +77,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -343,7 +344,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 More Social media data on other platforms: [Bilibili user profile](https://dataxapi.com/apis/bilibili/users/get/), [Douyin user profile](https://dataxapi.com/apis/douyin/users/get/), [Douyin user search](https://dataxapi.com/apis/douyin/users/search/), [Kuaishou user profile](https://dataxapi.com/apis/kuaishou/users/get/), [Kuaishou user search](https://dataxapi.com/apis/kuaishou/users/search/), [Telegram channel profile](https://dataxapi.com/apis/telegram/channels/get/), [Facebook page profile](https://dataxapi.com/apis/facebook/pages/get/), [LinkedIn company page](https://dataxapi.com/apis/linkedin/companies/get/), [Threads user profile](https://dataxapi.com/apis/threads/users/get/), [Instagram user profile](https://dataxapi.com/apis/instagram/users/get/)
 
@@ -375,4 +376,4 @@ A post that does not exist cannot be told from a post nobody retweeted: both ret
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/x/posts/retweeters/list/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/x/posts/retweeters/list/)

@@ -14,11 +14,13 @@ Find WeChat Official Accounts and service accounts for search terms through WeCh
 
 ## What you get
 
-The first row of a response recorded 2026-11-02 11:25 UTC.
+Recorded 2026-11-02 11:25 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
-| --- | --- |
-| verified | true |
+| Name | Original ID (id) | Original articles |
+| --- | --- | --- |
+| 3… | gh_… | 4,885 |
+| 3… | gh_… | 3,219 |
+| 后… | gh_… | 863 |
 
 ## Parameters
 
@@ -76,7 +78,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.2 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -341,13 +343,13 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Douyin user search](https://dataxapi.com/apis/douyin/users/search/), [Kuaishou user search](https://dataxapi.com/apis/kuaishou/users/search/), [Instagram user search](https://dataxapi.com/apis/instagram/users/search/), [TikTok user search](https://dataxapi.com/apis/tiktok/users/search/), [Weibo user search](https://dataxapi.com/apis/weibo/users/search/), [X user search](https://dataxapi.com/apis/x/users/search/), [Xiaohongshu user search](https://dataxapi.com/apis/xiaohongshu/users/search/), [YouTube channel search](https://dataxapi.com/apis/youtube/channels/search/), [WeChat Official Account name search](https://dataxapi.com/apis/wechat_mp/accounts/search/), [WeChat Channels account search](https://dataxapi.com/apis/wechat_channels/users/search/), [Zhihu user search](https://dataxapi.com/apis/zhihu/users/search/)
 
-More Social media data on other platforms: [Bilibili user profile](https://dataxapi.com/apis/bilibili/users/get/), [Douyin user profile](https://dataxapi.com/apis/douyin/users/get/), [Kuaishou user profile](https://dataxapi.com/apis/kuaishou/users/get/), [Telegram channel profile](https://dataxapi.com/apis/telegram/channels/get/), [Facebook page profile](https://dataxapi.com/apis/facebook/pages/get/), [LinkedIn company page](https://dataxapi.com/apis/linkedin/companies/get/), [Threads user profile](https://dataxapi.com/apis/threads/users/get/), [Instagram user profile](https://dataxapi.com/apis/instagram/users/get/), [TikTok user profile](https://dataxapi.com/apis/tiktok/users/get/), [Weibo post likers](https://dataxapi.com/apis/weibo/posts/likers/list/), [Weibo user followers](https://dataxapi.com/apis/weibo/users/followers/list/), [Weibo user profile](https://dataxapi.com/apis/weibo/users/get/), [X post retweeters](https://dataxapi.com/apis/x/posts/retweeters/list/), [X user followers](https://dataxapi.com/apis/x/users/followers/list/)
+More Social media data on other platforms: [Bilibili user profile](https://dataxapi.com/apis/bilibili/users/get/), [Douyin user profile](https://dataxapi.com/apis/douyin/users/get/), [Kuaishou user profile](https://dataxapi.com/apis/kuaishou/users/get/), [Telegram channel profile](https://dataxapi.com/apis/telegram/channels/get/), [Facebook page profile](https://dataxapi.com/apis/facebook/pages/get/), [LinkedIn company page](https://dataxapi.com/apis/linkedin/companies/get/), [Threads user profile](https://dataxapi.com/apis/threads/users/get/), [Instagram user profile](https://dataxapi.com/apis/instagram/users/get/), [TikTok user profile](https://dataxapi.com/apis/tiktok/users/get/), [Weibo post likers](https://dataxapi.com/apis/weibo/posts/likers/list/), [Weibo user followers](https://dataxapi.com/apis/weibo/users/followers/list/), [Weibo user profile](https://dataxapi.com/apis/weibo/users/get/), [X post retweeters](https://dataxapi.com/apis/x/posts/retweeters/list/)
 
-WeChat Search endpoints: [WeChat Search articles and videos](https://dataxapi.com/apis/wechat/posts/search/), [WeChat Search articles and videos (backup)](https://dataxapi.com/apis/wechat/backup/posts/search/), [WeChat Official Account live search](https://dataxapi.com/apis/wechat/accounts/search/), [WeChat Index](https://dataxapi.com/apis/wechat/index/keywords/history/), [WeChat Search suggestions](https://dataxapi.com/apis/wechat/keywords/related/), [WeChat mini program search](https://dataxapi.com/apis/wechat/miniprograms/search/)
+WeChat Search endpoints: [WeChat Search articles and videos](https://dataxapi.com/apis/wechat/posts/search/), [WeChat Search articles and videos (backup)](https://dataxapi.com/apis/wechat/backup/posts/search/), [WeChat Official Account live search](https://dataxapi.com/apis/wechat/accounts/search/), [WeChat Index](https://dataxapi.com/apis/wechat/index/keywords/history/), [WeChat Search suggestions](https://dataxapi.com/apis/wechat/keywords/related/), [WeChat mini program search](https://dataxapi.com/apis/wechat/miniprograms/search/), [WeChat AI Search answers (beta)](https://dataxapi.com/apis/wechat/ai_search/get/)
 
 How-to guides and answers: [WeChat Official Account articles API in Python: history and reads (third-party, 2026)](https://dataxapi.com/guides/wechat-official-account-api-python/), [What WeChat data APIs are there? Official Accounts, Channels and WeChat Search (2026)](https://dataxapi.com/answers/wechat-data-apis/), [WeChat returns ret=200013 freq control when listing an account's articles: what now? (2026)](https://dataxapi.com/answers/wechat-ret-200013-freq-control/), [wechat-article-exporter has stopped: what else exports WeChat articles in bulk? (2026)](https://dataxapi.com/answers/wechat-article-exporter-alternative/), [How do I export a WeChat Official Account's past articles in bulk? (2026)](https://dataxapi.com/answers/export-wechat-history-articles/), [How do I let my AI read WeChat Official Accounts? (ChatGPT, Claude, Codex, 2026)](https://dataxapi.com/answers/let-your-ai-read-wechat/), [How do I turn a WeChat Official Account into RSS? (2026)](https://dataxapi.com/answers/wechat-official-account-rss/), [wewe-rss has stopped working: what now? (2026)](https://dataxapi.com/answers/wewe-rss-not-working/), [How do I watch dozens of WeChat Official Accounts and push updates to Feishu? (2026)](https://dataxapi.com/answers/monitor-wechat-accounts-feishu/), [How do I add WeChat Official Accounts and Xiaohongshu to TrendRadar? (2026)](https://dataxapi.com/answers/trendradar-wechat-xiaohongshu/), [A miner turned up in a we-mp-rss container: what now for WeChat RSS? (2026)](https://dataxapi.com/answers/we-mp-rss-mining-alternative/), [What is fakeid for a WeChat Official Account? (2026)](https://dataxapi.com/answers/wechat-fakeid/), [How do I collect WeChat Official Account articles in n8n? (2026)](https://dataxapi.com/answers/wechat-official-account-n8n/), [How do I connect WeChat Official Account data to Coze (扣子)? (2026)](https://dataxapi.com/answers/wechat-official-account-coze/), [How do I send WeChat Official Account articles to an ima knowledge base automatically? (2026)](https://dataxapi.com/answers/wechat-articles-to-ima-knowledge-base/), [How do I save WeChat Official Account articles to Obsidian automatically? (2026)](https://dataxapi.com/answers/wechat-articles-to-obsidian/), [How do I connect WeChat Official Account data to Dify? (MCP, 2026)](https://dataxapi.com/answers/wechat-official-account-dify/), [WeChat MCP server: Official Accounts and Channels in Claude and Cursor (2026)](https://dataxapi.com/answers/wechat-mcp/), [Getting a WeChat account's Videos and Pictures tabs in bulk (2026)](https://dataxapi.com/answers/wechat-official-account-videos-images/), [WeChat Official Account follower count: estimated followers, lead-article reads and posting rate (2026)](https://dataxapi.com/answers/wechat-official-account-follower-count/), [Which company is behind a WeChat Official Account? Owner, verification and registration date (2026)](https://dataxapi.com/answers/wechat-official-account-owner/), [How does WorkBuddy get WeChat, Douyin and Xiaohongshu data? Connect one MCP server (2026)](https://dataxapi.com/answers/workbuddy-social-media-data/), [How do I get the comments on someone else's WeChat article? Featured comments and replies by link (2026)](https://dataxapi.com/answers/wechat-official-account-comments-api/), [Is there an API for a WeChat article's read count? Reads, likes, recommends and shares by its link (2026)](https://dataxapi.com/answers/wechat-article-read-count-api/), [How do I collect WeChat Official Account data? Past articles, reads and comments in bulk (2026)](https://dataxapi.com/answers/how-to-collect-wechat-official-account-data/)
 
@@ -371,4 +373,4 @@ About 8 items a page, 14 at most. The page size is the platform's; with limit on
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/wechat/accounts/search/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat/accounts/search/)

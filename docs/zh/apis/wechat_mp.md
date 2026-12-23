@@ -1,33 +1,44 @@
 # 微信公众号 API
 
-8 个接口读微信公众号：文章、公众号、评论。一次 $0.0200 起。不用登录微信公众号，不用 Cookie；失败不收费。
+10 个接口读微信公众号：文章、公众号、评论。一次 $0.0200 起。不用登录微信公众号，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [微信公众号账号搜索](https://dataxapi.com/zh/apis/wechat_mp/accounts/search.md) | 关键词 · `GET /v1/wechat_mp/accounts/search` | 账号列表 | $0.05635/条，每次最低 $0.0600 |
+| [微信公众号文章列表](https://dataxapi.com/zh/apis/wechat_mp/accounts/articles/list.md) | 账号编号 · `GET /v1/wechat_mp/accounts/articles/list` | 内容列表 | $0.0200/次 |
+| [微信公众号文章详情](https://dataxapi.com/zh/apis/wechat_mp/articles/get.md) | 链接 · `GET /v1/wechat_mp/articles/get` | 内容 | $0.0200/次 |
+| [微信公众号文章评论](https://dataxapi.com/zh/apis/wechat_mp/articles/comments/list.md) | 链接 · `GET /v1/wechat_mp/articles/comments/list` | 评论列表 | $0.0200/次 |
 
 也叫：WeChat Official Accounts
 
 ## 接口
 
-### 文章 (3)
+### 文章 (5)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微信公众号文章详情](https://dataxapi.com/zh/apis/wechat_mp/articles/get.md) | `GET /v1/wechat_mp/articles/get` | 内容 | $0.0200 / 次 |
-| [微信公众号文章评论](https://dataxapi.com/zh/apis/wechat_mp/articles/comments/list.md) | `GET /v1/wechat_mp/articles/comments/list` | 评论列表 | $0.0200 / 次 |
-| [微信公众号文章互动数据](https://dataxapi.com/zh/apis/wechat_mp/articles/metrics.md) | `GET /v1/wechat_mp/articles/metrics` | 内容 | $0.0200 / 次 |
+| [微信公众号文章详情和互动数据](https://dataxapi.com/zh/apis/wechat_mp/articles/full/get.md) | 链接 · `GET /v1/wechat_mp/articles/full/get` | 内容 | $0.0400/次 |
+| [微信公众号文章详情](https://dataxapi.com/zh/apis/wechat_mp/articles/get.md) | 链接 · `GET /v1/wechat_mp/articles/get` | 内容 | $0.0200/次 |
+| [微信公众号文章评论](https://dataxapi.com/zh/apis/wechat_mp/articles/comments/list.md) | 链接 · `GET /v1/wechat_mp/articles/comments/list` | 评论列表 | $0.0200/次 |
+| [微信公众号文章互动数据](https://dataxapi.com/zh/apis/wechat_mp/articles/metrics.md) | 链接 · `GET /v1/wechat_mp/articles/metrics` | 内容 | $0.0200/次 |
+| [微信公众号低粉爆文榜](https://dataxapi.com/zh/apis/wechat_mp/articles/trending.md) | 发布时间不晚于 · `GET /v1/wechat_mp/articles/trending` | 内容列表 | $0.0600/次 |
 
 ### 公众号 (4)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微信公众号账号搜索](https://dataxapi.com/zh/apis/wechat_mp/accounts/search.md) | `GET /v1/wechat_mp/accounts/search` | 账号列表 | $0.05635 / 条 |
-| [微信公众号资料](https://dataxapi.com/zh/apis/wechat_mp/accounts/get.md) | `GET /v1/wechat_mp/accounts/get` | 账号 | $0.0200 / 次 |
-| [微信公众号主体信息](https://dataxapi.com/zh/apis/wechat_mp/accounts/owner/get.md) | `GET /v1/wechat_mp/accounts/owner/get` | 账号主体 | $0.1 / 次 |
-| [微信公众号文章列表](https://dataxapi.com/zh/apis/wechat_mp/accounts/articles/list.md) | `GET /v1/wechat_mp/accounts/articles/list` | 内容列表 | $0.0200 / 次 |
+| [微信公众号账号搜索](https://dataxapi.com/zh/apis/wechat_mp/accounts/search.md) | 关键词 · `GET /v1/wechat_mp/accounts/search` | 账号列表 | $0.05635/条，每次最低 $0.0600 |
+| [微信公众号资料](https://dataxapi.com/zh/apis/wechat_mp/accounts/get.md) | 账号编号 · `GET /v1/wechat_mp/accounts/get` | 账号 | $0.0200/次 |
+| [微信公众号主体信息](https://dataxapi.com/zh/apis/wechat_mp/accounts/owner/get.md) | 账号编号 · `GET /v1/wechat_mp/accounts/owner/get` | 账号主体 | $0.1/次 |
+| [微信公众号文章列表](https://dataxapi.com/zh/apis/wechat_mp/accounts/articles/list.md) | 账号编号 · `GET /v1/wechat_mp/accounts/articles/list` | 内容列表 | $0.0200/次 |
 
 ### 评论 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微信公众号评论回复](https://dataxapi.com/zh/apis/wechat_mp/comments/replies/list.md) | `GET /v1/wechat_mp/comments/replies/list` | 评论列表 | $0.0200 / 次 |
+| [微信公众号评论回复](https://dataxapi.com/zh/apis/wechat_mp/comments/replies/list.md) | 评论编号 + 所属内容的编号 · `GET /v1/wechat_mp/comments/replies/list` | 评论列表 | $0.0200/次 |
 
 ## 调用前要知道的
 
@@ -48,7 +59,7 @@
 
 ### 微信公众号 API 怎么收费？
 
-按次收费，没有订阅。一次 $0.0200 到 $0.84525，每个接口的页面写明自己的价格。有 1 个接口按返回的条数计费，每次有最低和最高。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0200 起，每个接口的页面写明自己的价格。有 1 个接口按返回的条数计费，每次有最低和最高。拿到数据才扣费，失败不收。
 
 ### 需要微信公众号账号或 Cookie 吗？
 
@@ -80,4 +91,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/)

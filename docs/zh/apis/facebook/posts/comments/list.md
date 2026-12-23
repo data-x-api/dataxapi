@@ -9,18 +9,19 @@
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页 10 条, 一页，带翻下一页的游标
 - 返回标准的评论结构，各平台相同
+- 没有帖子编号？[Facebook 帖子搜索](https://dataxapi.com/zh/apis/facebook/posts/search/) → `id` · 两步各调一次共 $0.0270
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=facebook.posts.comments.list&params=%7B%22id%22%3A%221650176549811048%22%7D)
 - 英文名：[Facebook post comments API](https://dataxapi.com/apis/facebook/posts/comments/list/)
 
 ## 能拿到什么
 
-2026-10-12 19:17 UTC 录下的真实返回，这里是前 3 行。
+2026-10-12 19:17 UTC 录制的样例，不随输入变化。名称已脱敏，— 表示样例中没有该值。
 
-| 字段 | 值 |
-| --- | --- |
-| published_at | 2026-10-08 14:48 UTC |
-| metrics.likes | 10 |
-| metrics.comments | 2 |
+| 评论节选 | 作者 | 赞 | 回复 | 发布时间 (UTC) |
+| --- | --- | --- | --- | --- |
+| Any room for a healthy 72 years… | S… | 10 | 2 | 2026-10-08 14:48 |
+| Ever since I was young, I have h… | S… | 2 | 0 | 2026-10-08 20:49 |
+| I would get fired for playing Ma… | A… | 1 | 0 | 2026-10-10 14:02 |
 
 ## 参数
 
@@ -80,7 +81,7 @@
 | 一次调用（一页）最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 10 页：一次请求最多 $0.0200；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -375,13 +376,13 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商。
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 同一件事的其他平台：[B站视频评论](https://dataxapi.com/zh/apis/bilibili/videos/comments/list/)、[抖音视频评论](https://dataxapi.com/zh/apis/douyin/videos/comments/list/)、[快手作品评论](https://dataxapi.com/zh/apis/kuaishou/videos/comments/list/)、[Instagram 帖子评论](https://dataxapi.com/zh/apis/instagram/posts/comments/list/)、[TikTok 视频评论](https://dataxapi.com/zh/apis/tiktok/videos/comments/list/)、[微博评论](https://dataxapi.com/zh/apis/weibo/posts/comments/list/)、[X 帖子回复列表](https://dataxapi.com/zh/apis/x/posts/replies/list/)、[小红书笔记评论](https://dataxapi.com/zh/apis/xiaohongshu/notes/comments/list/)、[YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list/)、[微信视频号作品评论](https://dataxapi.com/zh/apis/wechat_channels/videos/comments/list/)、[Reddit 帖子评论](https://dataxapi.com/zh/apis/reddit/posts/comments/list/)、[知乎回答评论](https://dataxapi.com/zh/apis/zhihu/answers/comments/list/)
 
-其他平台的社交媒体数据：[抖音评论回复](https://dataxapi.com/zh/apis/douyin/comments/replies/list/)、[B站评论回复](https://dataxapi.com/zh/apis/bilibili/comments/replies/list/)、[快手评论回复](https://dataxapi.com/zh/apis/kuaishou/comments/replies/list/)、[Instagram 评论回复](https://dataxapi.com/zh/apis/instagram/comments/replies/list/)、[TikTok 评论回复](https://dataxapi.com/zh/apis/tiktok/comments/replies/list/)、[微博评论回复](https://dataxapi.com/zh/apis/weibo/comments/replies/list/)、[小红书评论回复](https://dataxapi.com/zh/apis/xiaohongshu/comments/replies/list/)、[YouTube 评论回复](https://dataxapi.com/zh/apis/youtube/comments/replies/list/)、[微信公众号文章评论](https://dataxapi.com/zh/apis/wechat_mp/articles/comments/list/)、[微信公众号评论回复](https://dataxapi.com/zh/apis/wechat_mp/comments/replies/list/)、[微信视频号评论回复](https://dataxapi.com/zh/apis/wechat_channels/comments/replies/list/)、[知乎评论回复](https://dataxapi.com/zh/apis/zhihu/comments/replies/list/)、[抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/)、[B站热搜榜](https://dataxapi.com/zh/apis/bilibili/trends/list/)、[B站用户资料](https://dataxapi.com/zh/apis/bilibili/users/get/)
+其他平台的社交媒体数据：[抖音评论回复](https://dataxapi.com/zh/apis/douyin/comments/replies/list/)、[B站评论回复](https://dataxapi.com/zh/apis/bilibili/comments/replies/list/)、[快手评论回复](https://dataxapi.com/zh/apis/kuaishou/comments/replies/list/)、[Instagram 评论回复](https://dataxapi.com/zh/apis/instagram/comments/replies/list/)、[TikTok 评论回复](https://dataxapi.com/zh/apis/tiktok/comments/replies/list/)、[微博评论回复](https://dataxapi.com/zh/apis/weibo/comments/replies/list/)、[小红书评论回复](https://dataxapi.com/zh/apis/xiaohongshu/comments/replies/list/)
 
-Facebook的接口：[Facebook 主页资料](https://dataxapi.com/zh/apis/facebook/pages/get/)、[Facebook 主页帖子](https://dataxapi.com/zh/apis/facebook/pages/posts/list/)、[Facebook 帖子评论](https://dataxapi.com/zh/apis/facebook/posts/comments/list/)、[Facebook 帖子详情](https://dataxapi.com/zh/apis/facebook/posts/get/)
+Facebook的接口：[Facebook 主页资料](https://dataxapi.com/zh/apis/facebook/pages/get/)、[Facebook 主页帖子](https://dataxapi.com/zh/apis/facebook/pages/posts/list/)、[Facebook 帖子评论](https://dataxapi.com/zh/apis/facebook/posts/comments/list/)、[Facebook 帖子详情](https://dataxapi.com/zh/apis/facebook/posts/get/)、[Facebook 主页 Reels](https://dataxapi.com/zh/apis/facebook/pages/reels/list/)、[Facebook 群组帖子](https://dataxapi.com/zh/apis/facebook/groups/posts/list/)、[Facebook 活动搜索](https://dataxapi.com/zh/apis/facebook/events/search/)、[Facebook 活动详情](https://dataxapi.com/zh/apis/facebook/events/get/)、[Facebook 帖子搜索](https://dataxapi.com/zh/apis/facebook/posts/search/)、[Facebook 视频字幕](https://dataxapi.com/zh/apis/facebook/posts/transcript/get/)、[Facebook 主页搜索](https://dataxapi.com/zh/apis/facebook/pages/search/)、[Facebook 市集商品详情](https://dataxapi.com/zh/apis/facebook/marketplace/products/get/)
 
 用到这个接口的 Skills：[评论与口碑](https://dataxapi.com/zh/skills/comments/)
 
@@ -407,4 +408,4 @@ $0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/facebook/posts/comments/list/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/facebook/posts/comments/list/)

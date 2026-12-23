@@ -4,7 +4,16 @@
 
 > 17 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| WeChat Channels video search | Keyword · `GET /v1/wechat_channels/videos/search` | Post list | $0.0200/call |
+| WeChat Channels account search | Keyword · `GET /v1/wechat_channels/users/search` | Account list | $0.0600/call |
+| WeChat Channels video share link | Video ID · `GET /v1/wechat_channels/videos/share_link/get` | Channels share link | $0.0200/call |
+| WeChat Channels video download | Video ID or URL · `GET /v1/wechat_channels/videos/media/get` | Media files | $0.0200/call |
 
 ## wechat_channels.users.get
 

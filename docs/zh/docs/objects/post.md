@@ -1,6 +1,6 @@
 # Post（内容）对象
 
-19 个平台的 92 个接口都返回 Post（内容）对象，28 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0003 到 $0.1。
+19 个平台的 92 个接口都返回 Post（内容）对象，28 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0003 起。
 
 给机器读：[post schema](https://dataxapi.com/openapi.json#/components/schemas/post)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -387,4 +387,4 @@
 
 ---
 
-最后核对于 2026-12-02 06:19 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/docs/objects/post/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/docs/objects/post/)

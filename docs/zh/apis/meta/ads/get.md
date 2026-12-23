@@ -9,6 +9,7 @@
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：1 个对象, 一个广告对象
 - 返回广告，预览结构，以后可能调整
+- 没有广告编号？[Meta 广告库搜索](https://dataxapi.com/zh/apis/meta/ads/search/) → `id` · 两步各调一次共 $0.0040
 - `id` 就在链接里：`facebook.com/ads/library/?id=<id>`。也可以把整条链接传给 `url`。
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=meta.ads.get&params=%7B%22id%22%3A%221466307095509411%22%7D)
 - 英文名：[Meta ad detail API](https://dataxapi.com/apis/meta/ads/get/)
@@ -92,7 +93,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -339,13 +340,13 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 广告数据的一部分。同一把 Key 还能用：社交媒体、达人、电商。
+这是 DataXAPI 广告数据的一部分。同一把 Key 还能用：社交媒体、达人、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 同一件事的其他平台：[Google 广告详情](https://dataxapi.com/zh/apis/google/ads/get/)、[LinkedIn 广告详情](https://dataxapi.com/zh/apis/linkedin/ads/get/)、[TikTok 广告库广告详情](https://dataxapi.com/zh/apis/tiktok/ads/get/)、[TikTok 创意中心热门广告详情](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/get/)
 
-其他平台的广告数据：[Google 广告主的广告](https://dataxapi.com/zh/apis/google/advertisers/ads/list/)、[LinkedIn 广告库搜索](https://dataxapi.com/zh/apis/linkedin/ads/search/)、[TikTok 广告库搜索](https://dataxapi.com/zh/apis/tiktok/ads/search/)、[TikTok 创意中心热门广告搜索](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/search/)、[Google 广告主搜索](https://dataxapi.com/zh/apis/google/advertisers/search/)
+其他平台的广告数据：[Google 广告透明度中心视频原片链接](https://dataxapi.com/zh/apis/google/ads/media/get/)、[Google 广告主的广告](https://dataxapi.com/zh/apis/google/advertisers/ads/list/)、[Google 官网域名广告查询](https://dataxapi.com/zh/apis/google/domains/ads/list/)、[LinkedIn 广告库搜索](https://dataxapi.com/zh/apis/linkedin/ads/search/)、[TikTok 广告库搜索](https://dataxapi.com/zh/apis/tiktok/ads/search/)、[TikTok 广告库按国家搜索](https://dataxapi.com/zh/apis/tiktok/ads/region/search/)、[TikTok 创意中心热门广告素材详情](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/get/)、[TikTok 创意中心按国家查热门广告](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/list/)、[TikTok 热门广告搜索（关键词与投放国家）](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/search/)、[TikTok 创意中心热门广告搜索](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/search/)、[Google 广告主搜索](https://dataxapi.com/zh/apis/google/advertisers/search/)、[TikTok 创意中心热门广告逐秒表现](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/metrics/)
 
-Meta 广告库的接口：[Meta 广告详情](https://dataxapi.com/zh/apis/meta/ads/get/)、[Meta 广告库搜索](https://dataxapi.com/zh/apis/meta/ads/search/)、[Meta 广告视频字幕](https://dataxapi.com/zh/apis/meta/ads/transcript/get/)、[Meta 广告主的广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/list/)、[Meta 广告主搜索](https://dataxapi.com/zh/apis/meta/advertisers/search/)
+Meta 广告库的接口：[Meta 广告详情](https://dataxapi.com/zh/apis/meta/ads/get/)、[Meta 广告库搜索](https://dataxapi.com/zh/apis/meta/ads/search/)、[Meta 广告库历史搜索](https://dataxapi.com/zh/apis/meta/ads/history/search/)、[Meta 广告视频字幕](https://dataxapi.com/zh/apis/meta/ads/transcript/get/)、[Meta 广告主的广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/list/)、[Meta 广告主历史广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/history/list/)、[Meta 广告主搜索](https://dataxapi.com/zh/apis/meta/advertisers/search/)
 
 怎么做和常见问题：[Meta 广告库 API：按关键词搜广告、查一个 Facebook 主页投的全部广告（2026）](https://dataxapi.com/zh/answers/meta-ad-library-api/)
 
@@ -367,4 +368,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/meta/ads/get/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/meta/ads/get/)

@@ -1,10 +1,19 @@
 # YouTube API
 
-10 个接口读 YouTube：视频、帖子、频道、评论。一次 $0.0010 起。不用登录 YouTube，不用 Cookie；失败不收费。
+12 个接口读 YouTube：视频、帖子、频道、评论。一次 $0.0010 起。不用登录 YouTube，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search.md) | 关键词 · `GET /v1/youtube/channels/search` | 账号列表 | $0.0020/次 |
+| [YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search.md) | 关键词 · `GET /v1/youtube/videos/search` | 内容列表 | $0.0010/次 |
+| [YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get.md) | 视频编号 或 链接 · `GET /v1/youtube/videos/transcript/get` | 逐字稿 | $0.0020/次 |
+| [YouTube 视频音频文件地址](https://dataxapi.com/zh/apis/youtube/videos/media/get.md) | 视频编号 · `GET /v1/youtube/videos/media/get` | 视频和图片文件 | $0.0015/次 |
 
 也叫：油管
 
-## YouTube 的 10 个接口，各取什么
+## YouTube 的 12 个接口，各取什么
 
 - [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get.md)：按频道编号或账号名取 YouTube 频道资料：名称、简介、订阅数、视频数、总播放数，以及“关于”里列的链接（官网、其他社交账号）。
 - [YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search.md)：按搜索词找 YouTube 频道：名称、账号名、简介、订阅数、是否认证。
@@ -16,38 +25,47 @@
 - [YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get.md)：按视频编号或链接取 YouTube 视频的字幕全文和带时间的分段，可用 lang 指定字幕语言。
 - [YouTube 频道帖子](https://dataxapi.com/zh/apis/youtube/channels/posts/list.md)：按频道编号或账号名取一页该 YouTube 频道“帖子”栏（原“社区”）里的帖子，从最新的开始：正文、图片、点赞数、附带的视频。
 - [YouTube 帖子详情](https://dataxapi.com/zh/apis/youtube/posts/get.md)：按帖子编号或链接取一条 YouTube 频道帖子（原“社区”帖）：正文、频道、图片、点赞数、附带的视频。
+- [YouTube Shorts 搜索](https://dataxapi.com/zh/apis/youtube/shorts/search.md)：按关键词只搜 YouTube Shorts 短视频：标题、播放量和链接，一次最多 50 条，可翻页。
+- [YouTube 视频音频文件地址](https://dataxapi.com/zh/apis/youtube/videos/media/get.md)：用视频编号取 YouTube 视频每一档画质和音频的文件地址、分辨率、码率、大小和过期时间。
 
 ## 接口
 
-### 视频 (4)
+### 视频 (5)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search.md) | `GET /v1/youtube/videos/search` | 内容列表 | $0.0010 / 次 |
-| [YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get.md) | `GET /v1/youtube/videos/get` | 内容 | $0.0010 / 次 |
-| [YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get.md) | `GET /v1/youtube/videos/transcript/get` | 逐字稿 | $0.0020 / 次 |
-| [YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list.md) | `GET /v1/youtube/videos/comments/list` | 评论列表 | $0.0020 / 次 |
+| [YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search.md) | 关键词 · `GET /v1/youtube/videos/search` | 内容列表 | $0.0010/次 |
+| [YouTube 视频详情](https://dataxapi.com/zh/apis/youtube/videos/get.md) | 视频编号 或 链接 · `GET /v1/youtube/videos/get` | 内容 | $0.0010/次 |
+| [YouTube 视频音频文件地址](https://dataxapi.com/zh/apis/youtube/videos/media/get.md) | 视频编号 · `GET /v1/youtube/videos/media/get` | 视频和图片文件 | $0.0015/次 |
+| [YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get.md) | 视频编号 或 链接 · `GET /v1/youtube/videos/transcript/get` | 逐字稿 | $0.0020/次 |
+| [YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list.md) | 视频编号 或 链接 · `GET /v1/youtube/videos/comments/list` | 评论列表 | $0.0020/次 |
 
 ### 帖子 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [YouTube 帖子详情](https://dataxapi.com/zh/apis/youtube/posts/get.md) | `GET /v1/youtube/posts/get` | 内容 | $0.0020 / 次 |
+| [YouTube 帖子详情](https://dataxapi.com/zh/apis/youtube/posts/get.md) | 帖子编号 或 链接 · `GET /v1/youtube/posts/get` | 内容 | $0.0020/次 |
 
 ### 频道 (4)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search.md) | `GET /v1/youtube/channels/search` | 账号列表 | $0.0020 / 次 |
-| [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get.md) | `GET /v1/youtube/channels/get` | 账号 | $0.0010 / 次 |
-| [YouTube 频道帖子](https://dataxapi.com/zh/apis/youtube/channels/posts/list.md) | `GET /v1/youtube/channels/posts/list` | 内容列表 | $0.0020 / 次 |
-| [YouTube 频道视频](https://dataxapi.com/zh/apis/youtube/channels/videos/list.md) | `GET /v1/youtube/channels/videos/list` | 内容列表 | $0.0020 / 次 |
+| [YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search.md) | 关键词 · `GET /v1/youtube/channels/search` | 账号列表 | $0.0020/次 |
+| [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get.md) | 频道编号 或 用户名 · `GET /v1/youtube/channels/get` | 账号 | $0.0010/次 |
+| [YouTube 频道帖子](https://dataxapi.com/zh/apis/youtube/channels/posts/list.md) | 频道编号 或 用户名 · `GET /v1/youtube/channels/posts/list` | 内容列表 | $0.0020/次 |
+| [YouTube 频道视频](https://dataxapi.com/zh/apis/youtube/channels/videos/list.md) | 频道编号 或 用户名 · `GET /v1/youtube/channels/videos/list` | 内容列表 | $0.0020/次 |
 
 ### 评论 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [YouTube 评论回复](https://dataxapi.com/zh/apis/youtube/comments/replies/list.md) | `GET /v1/youtube/comments/replies/list` | 评论列表 | $0.0020 / 次 |
+| [YouTube 评论回复](https://dataxapi.com/zh/apis/youtube/comments/replies/list.md) | 评论编号 · `GET /v1/youtube/comments/replies/list` | 评论列表 | $0.0020/次 |
+
+### 短视频 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [YouTube Shorts 搜索](https://dataxapi.com/zh/apis/youtube/shorts/search.md) | 关键词 · `GET /v1/youtube/shorts/search` | 内容列表 | $0.0020/次 |
 
 ## 调用前要知道的
 
@@ -79,7 +97,7 @@ YouTube 的 10 个接口各取一份录制的真实返回，平台原始 JSON �
 
 ### YouTube API 怎么收费？
 
-按次收费，没有订阅。一次 $0.0010 到 $0.0020，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0010 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 需要 YouTube 账号或 Cookie 吗？
 
@@ -97,4 +115,4 @@ YouTube 的 10 个接口各取一份录制的真实返回，平台原始 JSON �
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-02 06:19 UTC。目录修订号 81e768470ceac4fe。 [网页版](https://dataxapi.com/zh/apis/youtube/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/youtube/)

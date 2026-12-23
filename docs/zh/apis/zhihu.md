@@ -1,14 +1,24 @@
 # 知乎 API
 
-16 个接口读知乎：帖子、文章、想法、问题、回答、用户、专栏、评论。一次 $0.0020 起。不用登录知乎，不用 Cookie；失败不收费。
+19 个接口读知乎：帖子、文章、想法、问题、回答、用户、专栏、评论。一次 $0.0020 起。不用登录知乎，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [知乎内容搜索](https://dataxapi.com/zh/apis/zhihu/posts/search.md) | 关键词 · `GET /v1/zhihu/posts/search` | 内容列表 | $0.0020/次 |
+| [知乎用户搜索](https://dataxapi.com/zh/apis/zhihu/users/search.md) | 关键词 · `GET /v1/zhihu/users/search` | 账号列表 | $0.0020/次 |
+| [知乎话题搜索](https://dataxapi.com/zh/apis/zhihu/topics/search.md) | 关键词 · `GET /v1/zhihu/topics/search` | 话题列表 | $0.0020/次 |
+| [知乎直答回答与引文](https://dataxapi.com/zh/apis/zhihu/zhida/get.md) | 问题 · `POST /v1/zhihu/zhida/get` | AI 回答与来源 | $0.00918/次 |
 
 也叫：Zhihu、知乎问答、知乎网
 
-## 知乎的 16 个接口，各取什么
+## 知乎的 19 个接口，各取什么
 
 - [知乎回答评论](https://dataxapi.com/zh/apis/zhihu/answers/comments/list.md)：按回答编号取一页知乎评论：正文、评论者、点赞数、回复数、发布时间、IP 属地。
 - [知乎回答详情](https://dataxapi.com/zh/apis/zhihu/answers/get.md)：按回答编号或链接取一条知乎回答：所属问题、正文、作者、发布时间。
 - [知乎文章详情](https://dataxapi.com/zh/apis/zhihu/articles/get.md)：按文章编号或链接取一篇知乎专栏文章：标题、正文、作者、赞同数、评论数、话题。
+- [知乎搜索框联想词](https://dataxapi.com/zh/apis/zhihu/keywords/related.md)：按关键词取知乎搜索框里输入这个词时给的联想词（下拉补全），按知乎列出的顺序排，一次约 10 个。只有词和名次，没有指数。
 - [知乎专栏文章列表](https://dataxapi.com/zh/apis/zhihu/columns/articles/list.md)：按专栏编号取一页知乎专栏里的文章：标题、正文、作者、发布时间、赞同数、评论数。
 - [知乎评论回复](https://dataxapi.com/zh/apis/zhihu/comments/replies/list.md)：按一级评论的编号取一页它下面的回复：正文、回复者、点赞数、回复的是哪一条、IP 属地。
 - [知乎想法详情](https://dataxapi.com/zh/apis/zhihu/pins/get.md)：按想法编号或链接取一条知乎想法：正文、图片、作者、发布时间、点赞、评论、收藏、转发数。
@@ -22,69 +32,89 @@
 - [知乎用户资料](https://dataxapi.com/zh/apis/zhihu/users/get.md)：按主页地址里的用户名取知乎用户资料：显示名、一句话介绍、是否认证、是不是机构号、粉丝数、回答数、文章数、IP 属地。
 - [知乎用户想法](https://dataxapi.com/zh/apis/zhihu/users/pins/list.md)：按主页地址里的用户名取一页该知乎用户发的想法，从最新的开始：正文、图片、发布时间、点赞、评论、收藏、转发数。
 - [知乎用户搜索](https://dataxapi.com/zh/apis/zhihu/users/search.md)：按搜索词取一页知乎用户：显示名、是否认证、是不是机构号、粉丝数、回答数、文章数、获得的赞同数、最近一次发内容的时间。一句话介绍要看用户资料。
+- [知乎话题搜索](https://dataxapi.com/zh/apis/zhihu/topics/search.md)：按搜索词取知乎上最相关的约 20 个话题：话题编号、名称、介绍、浏览数、问题数、关注人数。
+- [知乎直答回答与引文](https://dataxapi.com/zh/apis/zhihu/zhida/get.md)：查看知乎直答怎样回答一个问题，取回来源、引用的原句和推荐追问。
 
 ## 接口
 
 ### 帖子 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [知乎内容搜索](https://dataxapi.com/zh/apis/zhihu/posts/search.md) | `GET /v1/zhihu/posts/search` | 内容列表 | $0.0020 / 次 |
+| [知乎内容搜索](https://dataxapi.com/zh/apis/zhihu/posts/search.md) | 关键词 · `GET /v1/zhihu/posts/search` | 内容列表 | $0.0020/次 |
 
 ### 文章 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [知乎文章详情](https://dataxapi.com/zh/apis/zhihu/articles/get.md) | `GET /v1/zhihu/articles/get` | 内容 | $0.0020 / 次 |
+| [知乎文章详情](https://dataxapi.com/zh/apis/zhihu/articles/get.md) | 编号 或 链接 · `GET /v1/zhihu/articles/get` | 内容 | $0.0020/次 |
 
 ### 想法 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [知乎想法详情](https://dataxapi.com/zh/apis/zhihu/pins/get.md) | `GET /v1/zhihu/pins/get` | 内容 | $0.0020 / 次 |
+| [知乎想法详情](https://dataxapi.com/zh/apis/zhihu/pins/get.md) | 编号 或 链接 · `GET /v1/zhihu/pins/get` | 内容 | $0.0020/次 |
 
 ### 问题 (2)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [知乎问题详情](https://dataxapi.com/zh/apis/zhihu/questions/get.md) | `GET /v1/zhihu/questions/get` | 内容 | $0.0020 / 次 |
-| [知乎问题回答](https://dataxapi.com/zh/apis/zhihu/questions/answers/list.md) | `GET /v1/zhihu/questions/answers/list` | 内容列表 | $0.0020 / 次 |
+| [知乎问题详情](https://dataxapi.com/zh/apis/zhihu/questions/get.md) | 编号 或 链接 · `GET /v1/zhihu/questions/get` | 内容 | $0.0020/次 |
+| [知乎问题回答](https://dataxapi.com/zh/apis/zhihu/questions/answers/list.md) | 编号 或 链接 · `GET /v1/zhihu/questions/answers/list` | 内容列表 | $0.0020/次 |
 
 ### 回答 (2)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [知乎回答详情](https://dataxapi.com/zh/apis/zhihu/answers/get.md) | `GET /v1/zhihu/answers/get` | 内容 | $0.0020 / 次 |
-| [知乎回答评论](https://dataxapi.com/zh/apis/zhihu/answers/comments/list.md) | `GET /v1/zhihu/answers/comments/list` | 评论列表 | $0.0020 / 次 |
+| [知乎回答详情](https://dataxapi.com/zh/apis/zhihu/answers/get.md) | 编号 或 链接 · `GET /v1/zhihu/answers/get` | 内容 | $0.0020/次 |
+| [知乎回答评论](https://dataxapi.com/zh/apis/zhihu/answers/comments/list.md) | 编号 · `GET /v1/zhihu/answers/comments/list` | 评论列表 | $0.0020/次 |
+
+### 话题 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [知乎话题搜索](https://dataxapi.com/zh/apis/zhihu/topics/search.md) | 关键词 · `GET /v1/zhihu/topics/search` | 话题列表 | $0.0020/次 |
 
 ### 用户 (6)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [知乎用户搜索](https://dataxapi.com/zh/apis/zhihu/users/search.md) | `GET /v1/zhihu/users/search` | 账号列表 | $0.0020 / 次 |
-| [知乎用户资料](https://dataxapi.com/zh/apis/zhihu/users/get.md) | `GET /v1/zhihu/users/get` | 账号 | $0.0020 / 次 |
-| [知乎用户回答](https://dataxapi.com/zh/apis/zhihu/users/answers/list.md) | `GET /v1/zhihu/users/answers/list` | 内容列表 | $0.0020 / 次 |
-| [知乎用户文章](https://dataxapi.com/zh/apis/zhihu/users/articles/list.md) | `GET /v1/zhihu/users/articles/list` | 内容列表 | $0.0020 / 次 |
-| [知乎用户粉丝列表](https://dataxapi.com/zh/apis/zhihu/users/followers/list.md) | `GET /v1/zhihu/users/followers/list` | 账号列表 | $0.0020 / 次 |
-| [知乎用户想法](https://dataxapi.com/zh/apis/zhihu/users/pins/list.md) | `GET /v1/zhihu/users/pins/list` | 内容列表 | $0.0020 / 次 |
+| [知乎用户搜索](https://dataxapi.com/zh/apis/zhihu/users/search.md) | 关键词 · `GET /v1/zhihu/users/search` | 账号列表 | $0.0020/次 |
+| [知乎用户资料](https://dataxapi.com/zh/apis/zhihu/users/get.md) | 用户名 · `GET /v1/zhihu/users/get` | 账号 | $0.0020/次 |
+| [知乎用户回答](https://dataxapi.com/zh/apis/zhihu/users/answers/list.md) | 用户名 · `GET /v1/zhihu/users/answers/list` | 内容列表 | $0.0020/次 |
+| [知乎用户文章](https://dataxapi.com/zh/apis/zhihu/users/articles/list.md) | 用户名 · `GET /v1/zhihu/users/articles/list` | 内容列表 | $0.0020/次 |
+| [知乎用户粉丝列表](https://dataxapi.com/zh/apis/zhihu/users/followers/list.md) | 用户名 · `GET /v1/zhihu/users/followers/list` | 账号列表 | $0.0020/次 |
+| [知乎用户想法](https://dataxapi.com/zh/apis/zhihu/users/pins/list.md) | 用户名 · `GET /v1/zhihu/users/pins/list` | 内容列表 | $0.0020/次 |
 
 ### 专栏 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [知乎专栏文章列表](https://dataxapi.com/zh/apis/zhihu/columns/articles/list.md) | `GET /v1/zhihu/columns/articles/list` | 内容列表 | $0.0020 / 次 |
+| [知乎专栏文章列表](https://dataxapi.com/zh/apis/zhihu/columns/articles/list.md) | 编号 · `GET /v1/zhihu/columns/articles/list` | 内容列表 | $0.0020/次 |
 
 ### 评论 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [知乎评论回复](https://dataxapi.com/zh/apis/zhihu/comments/replies/list.md) | `GET /v1/zhihu/comments/replies/list` | 评论列表 | $0.0020 / 次 |
+| [知乎评论回复](https://dataxapi.com/zh/apis/zhihu/comments/replies/list.md) | 评论编号 · `GET /v1/zhihu/comments/replies/list` | 评论列表 | $0.0020/次 |
 
 ### 热榜 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [知乎热榜](https://dataxapi.com/zh/apis/zhihu/trends/list.md) | `GET /v1/zhihu/trends/list` | 热点列表 | $0.0020 / 次 |
+| [知乎热榜](https://dataxapi.com/zh/apis/zhihu/trends/list.md) | 无需参数 · `GET /v1/zhihu/trends/list` | 热点列表 | $0.0020/次 |
+
+### 关键词 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [知乎搜索框联想词](https://dataxapi.com/zh/apis/zhihu/keywords/related.md) | 要查的关键词 · `GET /v1/zhihu/keywords/related` | 关联词列表 | $0.0020/次 |
+
+### Zhida (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [知乎直答回答与引文](https://dataxapi.com/zh/apis/zhihu/zhida/get.md) | 问题 · `POST /v1/zhihu/zhida/get` | AI 回答与来源 | $0.00918/次 |
 
 ## 调用前要知道的
 
@@ -153,4 +183,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/zhihu/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/zhihu/)

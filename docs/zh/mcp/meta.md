@@ -13,7 +13,7 @@
 
 > 读 https://dataxapi.com/agents.md，在这个 agent 里帮我接好 DataXAPI。我的 API Key 是 dx_…，之后所有 DataXAPI 的调用都用它。
 
-贴给你的 agent. 它会去读提示词指向的那一页，自己接好。
+贴给你的 AI. 它会去读提示词指向的那一页，自己接好。
 
 问 Meta 广告库上的事：
 
@@ -76,7 +76,7 @@
 
 ### 哪些 AI 客户端能用？
 
-支持 MCP 的都能用。贴上那段提示词，Claude Code、Cursor、Codex 会自己接好；其他客户端手动填服务地址和 Key。
+支持 MCP 的都能用。贴上那段提示词，Claude Code、Cursor、Codex 会自己接好；提示词里有你的 Key，只发给你自己的 AI。网页版的连接器在浏览器里授权，其他客户端手动填服务地址和 Key。
 
 ### 有了 MCP 还要装技能包吗？
 
@@ -92,4 +92,4 @@
 
 ---
 
-按目录修订号 ade5a521af1ab953、价目版本 118生成。 [网页版](https://dataxapi.com/zh/mcp/meta/)
+按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/meta/)

@@ -1,10 +1,19 @@
 # 快手 API
 
-10 个接口读快手：视频、用户、评论、热榜。一次 $0.0020 起。不用登录快手，不用 Cookie；失败不收费。
+11 个接口读快手：视频、用户、评论、热榜。一次 $0.0020 起。不用登录快手，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [快手用户搜索](https://dataxapi.com/zh/apis/kuaishou/users/search.md) | 关键词 · `GET /v1/kuaishou/users/search` | 账号列表 | $0.0200/次 |
+| [快手视频搜索](https://dataxapi.com/zh/apis/kuaishou/videos/search.md) | 关键词 · `GET /v1/kuaishou/videos/search` | 内容列表 | $0.0200/次 |
+| [快手视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/kuaishou/videos/transcript/get.md) | 视频编号 或 链接 · `GET /v1/kuaishou/videos/transcript/get` | 逐字稿 | $0.0020 / 次 + 识别 $0.0038 / 分钟 |
+| [快手视频和图集下载地址](https://dataxapi.com/zh/apis/kuaishou/videos/media/get.md) | 视频编号 或 链接 · `GET /v1/kuaishou/videos/media/get` | 视频和图片文件 | $0.0020/次 |
 
 也叫：Kuaishou、快手短视频
 
-## 快手的 10 个接口，各取什么
+## 快手的 11 个接口，各取什么
 
 - [快手评论回复](https://dataxapi.com/zh/apis/kuaishou/comments/replies/list.md)：按评论编号和它所在的作品编号取一页这条评论下的回复：正文、回复者、点赞数、发布时间、IP 属地。
 - [快手热榜](https://dataxapi.com/zh/apis/kuaishou/trends/list.md)：取快手热榜：50 个热点词连同平台置顶的条目，带名次和热度。
@@ -16,38 +25,45 @@
 - [快手视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/kuaishou/videos/transcript/get.md)：给一条快手视频的链接、分享文案或作品编号，返回视频里说的话：全文、每一句的起止时间和现成的 SRT 字幕，连同文案、作者和时长；可以区分说话人。每次收费，识别语音的另按视频分钟数收，没人说话不收。5 分钟以内的视频直接返回文字；超过 5 分钟、2 小时以内的先回一个凭证（job），过一会儿带着它再调这个接口取文字，按实际分钟数收，只在取到文字时收。
 - [快手视频搜索](https://dataxapi.com/zh/apis/kuaishou/videos/search.md)：按搜索词取一页快手作品，可按最新或最多点赞排序、按发布时间和视频时长筛选：文案、作者、播放数、互动数、发布时间、是视频还是图集，视频带时长。
 - [快手视频和图集下载地址](https://dataxapi.com/zh/apis/kuaishou/videos/media/get.md)：给一条快手视频或图集的编号、链接或分享文字，返回它的全部文件地址：视频的各档清晰度（带宽高、码率、大小和备用地址）和封面；图集给每张图片和配的音乐。地址不用带请求头，取不到了再调一次即可。
+- [快手小店热销榜](https://dataxapi.com/zh/apis/kuaishou/shop/products/trending.md)：取快手小店当前热销的 50 个商品：标题、价格、图片和店铺编号。
 
 ## 接口
 
 ### 视频 (5)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [快手视频搜索](https://dataxapi.com/zh/apis/kuaishou/videos/search.md) | `GET /v1/kuaishou/videos/search` | 内容列表 | $0.0200 / 次 |
-| [快手作品详情](https://dataxapi.com/zh/apis/kuaishou/videos/get.md) | `GET /v1/kuaishou/videos/get` | 内容 | $0.0020 / 次 |
-| [快手视频和图集下载地址](https://dataxapi.com/zh/apis/kuaishou/videos/media/get.md) | `GET /v1/kuaishou/videos/media/get` | 视频和图片文件 | $0.0020 / 次 |
-| [快手视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/kuaishou/videos/transcript/get.md) | `GET /v1/kuaishou/videos/transcript/get` | 逐字稿 | $0.0020 / 次 + 识别 $0.0038 / 分钟 |
-| [快手作品评论](https://dataxapi.com/zh/apis/kuaishou/videos/comments/list.md) | `GET /v1/kuaishou/videos/comments/list` | 评论列表 | $0.0020 / 次 |
+| [快手视频搜索](https://dataxapi.com/zh/apis/kuaishou/videos/search.md) | 关键词 · `GET /v1/kuaishou/videos/search` | 内容列表 | $0.0200/次 |
+| [快手作品详情](https://dataxapi.com/zh/apis/kuaishou/videos/get.md) | 视频编号 或 链接 · `GET /v1/kuaishou/videos/get` | 内容 | $0.0020/次 |
+| [快手视频和图集下载地址](https://dataxapi.com/zh/apis/kuaishou/videos/media/get.md) | 视频编号 或 链接 · `GET /v1/kuaishou/videos/media/get` | 视频和图片文件 | $0.0020/次 |
+| [快手视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/kuaishou/videos/transcript/get.md) | 视频编号 或 链接 · `GET /v1/kuaishou/videos/transcript/get` | 逐字稿 | $0.0020 / 次 + 识别 $0.0038 / 分钟 |
+| [快手作品评论](https://dataxapi.com/zh/apis/kuaishou/videos/comments/list.md) | 视频编号 或 链接 · `GET /v1/kuaishou/videos/comments/list` | 评论列表 | $0.0020/次 |
 
 ### 用户 (3)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [快手用户搜索](https://dataxapi.com/zh/apis/kuaishou/users/search.md) | `GET /v1/kuaishou/users/search` | 账号列表 | $0.0200 / 次 |
-| [快手用户资料](https://dataxapi.com/zh/apis/kuaishou/users/get.md) | `GET /v1/kuaishou/users/get` | 账号 | $0.0200 / 次 |
-| [快手用户作品](https://dataxapi.com/zh/apis/kuaishou/users/videos/list.md) | `GET /v1/kuaishou/users/videos/list` | 内容列表 | $0.0200 / 次 |
+| [快手用户搜索](https://dataxapi.com/zh/apis/kuaishou/users/search.md) | 关键词 · `GET /v1/kuaishou/users/search` | 账号列表 | $0.0200/次 |
+| [快手用户资料](https://dataxapi.com/zh/apis/kuaishou/users/get.md) | 用户编号 · `GET /v1/kuaishou/users/get` | 账号 | $0.0200/次 |
+| [快手用户作品](https://dataxapi.com/zh/apis/kuaishou/users/videos/list.md) | 用户编号 · `GET /v1/kuaishou/users/videos/list` | 内容列表 | $0.0200/次 |
 
 ### 评论 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [快手评论回复](https://dataxapi.com/zh/apis/kuaishou/comments/replies/list.md) | `GET /v1/kuaishou/comments/replies/list` | 评论列表 | $0.0020 / 次 |
+| [快手评论回复](https://dataxapi.com/zh/apis/kuaishou/comments/replies/list.md) | 评论编号 + 所属内容的编号 · `GET /v1/kuaishou/comments/replies/list` | 评论列表 | $0.0020/次 |
 
 ### 热榜 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [快手热榜](https://dataxapi.com/zh/apis/kuaishou/trends/list.md) | `GET /v1/kuaishou/trends/list` | 热点列表 | $0.0020 / 次 |
+| [快手热榜](https://dataxapi.com/zh/apis/kuaishou/trends/list.md) | 无需参数 · `GET /v1/kuaishou/trends/list` | 热点列表 | $0.0020/次 |
+
+### 商城 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [快手小店热销榜](https://dataxapi.com/zh/apis/kuaishou/shop/products/trending.md) | 无需参数 · `GET /v1/kuaishou/shop/products/trending` | 商品列表 | $0.0020/次 |
 
 ## 调用前要知道的
 
@@ -84,7 +100,7 @@
 
 ### 快手 API 怎么收费？
 
-按次收费，没有订阅。一次 $0.0020 到 $0.0210，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0020 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 需要快手账号或 Cookie 吗？
 
@@ -119,4 +135,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-15 06:18 UTC。目录修订号 645070b367e79e9e。 [网页版](https://dataxapi.com/zh/apis/kuaishou/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/kuaishou/)

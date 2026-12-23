@@ -2,6 +2,15 @@
 
 21 个接口读 X（推特）：帖子、用户、对话串、热榜、X 社群、X 列表。一次 $0.0003 起。不用登录 X，不用 Cookie；失败不收费。
 
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [X 帖子搜索](https://dataxapi.com/zh/apis/x/posts/search.md) | 关键词 · `GET /v1/x/posts/search` | 内容列表 | $0.0020/次 |
+| [X 用户搜索](https://dataxapi.com/zh/apis/x/users/search.md) | 关键词 · `GET /v1/x/users/search` | 账号列表 | $0.0004/条 |
+| [X 社群资料](https://dataxapi.com/zh/apis/x/communities/get.md) | 编号 · `GET /v1/x/communities/get` | 社区 | $0.0004/次 |
+| [X 视频字幕](https://dataxapi.com/zh/apis/x/posts/transcript/get.md) | 帖子编号 或 链接 · `GET /v1/x/posts/transcript/get` | 逐字稿 | $0.0020/次 |
+
 也叫：X (Twitter)
 
 ## X 的 21 个接口，各取什么
@@ -32,58 +41,58 @@
 
 ### 帖子 (7)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [X 帖子搜索](https://dataxapi.com/zh/apis/x/posts/search.md) | `GET /v1/x/posts/search` | 内容列表 | $0.0020 / 次 |
-| [X 长文详情](https://dataxapi.com/zh/apis/x/posts/article/get.md) | `GET /v1/x/posts/article/get` | 内容 | $0.0020 / 次 |
-| [X 帖子详情](https://dataxapi.com/zh/apis/x/posts/get.md) | `GET /v1/x/posts/get` | 内容 | $0.0003 / 次 |
-| [X 视频字幕](https://dataxapi.com/zh/apis/x/posts/transcript/get.md) | `GET /v1/x/posts/transcript/get` | 逐字稿 | $0.0020 / 次 |
-| [X 帖子引用列表](https://dataxapi.com/zh/apis/x/posts/quotes/list.md) | `GET /v1/x/posts/quotes/list` | 内容列表 | $0.0003 / 条 |
-| [X 帖子回复列表](https://dataxapi.com/zh/apis/x/posts/replies/list.md) | `GET /v1/x/posts/replies/list` | 内容列表 | $0.0020 / 次 |
-| [X 帖子转推用户](https://dataxapi.com/zh/apis/x/posts/retweeters/list.md) | `GET /v1/x/posts/retweeters/list` | 账号列表 | $0.0020 / 次 |
+| [X 帖子搜索](https://dataxapi.com/zh/apis/x/posts/search.md) | 关键词 · `GET /v1/x/posts/search` | 内容列表 | $0.0020/次 |
+| [X 长文详情](https://dataxapi.com/zh/apis/x/posts/article/get.md) | 帖子编号 · `GET /v1/x/posts/article/get` | 内容 | $0.0020/次 |
+| [X 帖子详情](https://dataxapi.com/zh/apis/x/posts/get.md) | 帖子编号 或 链接 · `GET /v1/x/posts/get` | 内容 | $0.0003/次 |
+| [X 视频字幕](https://dataxapi.com/zh/apis/x/posts/transcript/get.md) | 帖子编号 或 链接 · `GET /v1/x/posts/transcript/get` | 逐字稿 | $0.0020/次 |
+| [X 帖子引用列表](https://dataxapi.com/zh/apis/x/posts/quotes/list.md) | 帖子编号 · `GET /v1/x/posts/quotes/list` | 内容列表 | $0.0003/条 |
+| [X 帖子回复列表](https://dataxapi.com/zh/apis/x/posts/replies/list.md) | 帖子编号 · `GET /v1/x/posts/replies/list` | 内容列表 | $0.0020/次 |
+| [X 帖子转推用户](https://dataxapi.com/zh/apis/x/posts/retweeters/list.md) | 帖子编号 · `GET /v1/x/posts/retweeters/list` | 账号列表 | $0.0020/次 |
 
 ### 用户 (6)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [X 用户搜索](https://dataxapi.com/zh/apis/x/users/search.md) | `GET /v1/x/users/search` | 账号列表 | $0.0004 / 条 |
-| [X 用户资料](https://dataxapi.com/zh/apis/x/users/get.md) | `GET /v1/x/users/get` | 账号 | $0.0004 / 条 |
-| [X 用户粉丝列表](https://dataxapi.com/zh/apis/x/users/followers/list.md) | `GET /v1/x/users/followers/list` | 账号列表 | $0.0001 / 条 |
-| [X 用户关注列表](https://dataxapi.com/zh/apis/x/users/following/list.md) | `GET /v1/x/users/following/list` | 账号列表 | $0.0001 / 条 |
-| [X 用户提及](https://dataxapi.com/zh/apis/x/users/mentions/list.md) | `GET /v1/x/users/mentions/list` | 内容列表 | $0.0003 / 条 |
-| [X 用户帖子列表](https://dataxapi.com/zh/apis/x/users/posts/list.md) | `GET /v1/x/users/posts/list` | 内容列表 | $0.0020 / 次 |
+| [X 用户搜索](https://dataxapi.com/zh/apis/x/users/search.md) | 关键词 · `GET /v1/x/users/search` | 账号列表 | $0.0004/条 |
+| [X 用户资料](https://dataxapi.com/zh/apis/x/users/get.md) | 用户编号 或 用户名 · `GET/POST /v1/x/users/get` | 账号 | $0.0004/条 |
+| [X 用户粉丝列表](https://dataxapi.com/zh/apis/x/users/followers/list.md) | 用户名 · `GET /v1/x/users/followers/list` | 账号列表 | $0.0001/条，每次最低 $0.0004 |
+| [X 用户关注列表](https://dataxapi.com/zh/apis/x/users/following/list.md) | 用户名 · `GET /v1/x/users/following/list` | 账号列表 | $0.0001/条，每次最低 $0.0004 |
+| [X 用户提及](https://dataxapi.com/zh/apis/x/users/mentions/list.md) | 用户名 · `GET /v1/x/users/mentions/list` | 内容列表 | $0.0003/条 |
+| [X 用户帖子列表](https://dataxapi.com/zh/apis/x/users/posts/list.md) | 用户名 · `GET /v1/x/users/posts/list` | 内容列表 | $0.0020/次 |
 
 ### 对话串 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [X 帖子对话串](https://dataxapi.com/zh/apis/x/threads/posts/list.md) | `GET /v1/x/threads/posts/list` | 内容列表 | $0.0003 / 条 |
+| [X 帖子对话串](https://dataxapi.com/zh/apis/x/threads/posts/list.md) | 编号 · `GET /v1/x/threads/posts/list` | 内容列表 | $0.0003/条 |
 
 ### 热榜 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [X 趋势榜](https://dataxapi.com/zh/apis/x/trends/list.md) | `GET /v1/x/trends/list` | 热点列表 | $0.0090 / 次 |
+| [X 趋势榜](https://dataxapi.com/zh/apis/x/trends/list.md) | 无需参数 · `GET /v1/x/trends/list` | 热点列表 | $0.0090/次 |
 
-### [X 社群](https://dataxapi.com/zh/apis/x/communities.md) (3)
+### [社群](https://dataxapi.com/zh/apis/x/communities.md) (3)
 
 X 的社群（Communities）：社群资料、社群里的帖子和成员。
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [X 社群资料](https://dataxapi.com/zh/apis/x/communities/get.md) | `GET /v1/x/communities/get` | 社区 | $0.0004 / 次 |
-| [X 社群成员](https://dataxapi.com/zh/apis/x/communities/members/list.md) | `GET /v1/x/communities/members/list` | 账号列表 | $0.0004 / 条 |
-| [X 社群帖子](https://dataxapi.com/zh/apis/x/communities/posts/list.md) | `GET /v1/x/communities/posts/list` | 内容列表 | $0.0003 / 条 |
+| [X 社群资料](https://dataxapi.com/zh/apis/x/communities/get.md) | 编号 · `GET /v1/x/communities/get` | 社区 | $0.0004/次 |
+| [X 社群成员](https://dataxapi.com/zh/apis/x/communities/members/list.md) | 编号 · `GET /v1/x/communities/members/list` | 账号列表 | $0.0004/条 |
+| [X 社群帖子](https://dataxapi.com/zh/apis/x/communities/posts/list.md) | 编号 · `GET /v1/x/communities/posts/list` | 内容列表 | $0.0003/条 |
 
-### [X 列表](https://dataxapi.com/zh/apis/x/lists.md) (3)
+### [列表](https://dataxapi.com/zh/apis/x/lists.md) (3)
 
 X 的列表（Lists）：列表里的帖子、成员和关注者。
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [X 列表关注者](https://dataxapi.com/zh/apis/x/lists/followers/list.md) | `GET /v1/x/lists/followers/list` | 账号列表 | $0.0004 / 条 |
-| [X 列表成员](https://dataxapi.com/zh/apis/x/lists/members/list.md) | `GET /v1/x/lists/members/list` | 账号列表 | $0.0004 / 条 |
-| [X 列表帖子](https://dataxapi.com/zh/apis/x/lists/posts/list.md) | `GET /v1/x/lists/posts/list` | 内容列表 | $0.0020 / 次 |
+| [X 列表关注者](https://dataxapi.com/zh/apis/x/lists/followers/list.md) | 编号 · `GET /v1/x/lists/followers/list` | 账号列表 | $0.0004/条 |
+| [X 列表成员](https://dataxapi.com/zh/apis/x/lists/members/list.md) | 编号 · `GET /v1/x/lists/members/list` | 账号列表 | $0.0004/条 |
+| [X 列表帖子](https://dataxapi.com/zh/apis/x/lists/posts/list.md) | 编号 · `GET /v1/x/lists/posts/list` | 内容列表 | $0.0020/次 |
 
 ## 调用前要知道的
 
@@ -118,7 +127,7 @@ X 的 21 个接口各取一份录制的真实返回，平台原始 JSON 合计 2
 
 ### X（推特）API 怎么收费？
 
-按次收费，没有订阅。一次 $0.0003 到 $0.0400，每个接口的页面写明自己的价格。有 11 个接口按返回的条数计费，每次有最低和最高。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0003 起，每个接口的页面写明自己的价格。有 11 个接口按返回的条数计费，每次有最低和最高。拿到数据才扣费，失败不收。
 
 ### 需要 X 账号或 Cookie 吗？
 
@@ -146,4 +155,4 @@ X 的 21 个接口各取一份录制的真实返回，平台原始 JSON 合计 2
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/x/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/x/)

@@ -1,6 +1,6 @@
 # Keyword index history（关键词指数历史）对象
 
-3 个平台的 3 个接口都返回 Keyword index history（关键词指数历史）对象，8 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0060 到 $0.1。它是预览结构，之后可能调整。
+3 个平台的 3 个接口都返回 Keyword index history（关键词指数历史）对象，8 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0060 起。它是预览结构，之后可能调整。
 
 给机器读：[keyword_history schema](https://dataxapi.com/openapi.json#/components/schemas/keyword_history)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -131,4 +131,4 @@
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/keyword_history/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/docs/objects/keyword_history/)

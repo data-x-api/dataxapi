@@ -1,106 +1,142 @@
 # 抖音 API
 
-39 个接口读抖音：视频、话题、用户、评论、热榜、关键词、巨量算数、星图。一次 $0.0020 起。不用登录抖音，不用 Cookie；失败不收费。
+54 个接口读抖音：视频、话题、用户、评论、热榜、关键词、巨量算数、星图。一次 $0.0015 起。不用登录抖音，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [抖音视频搜索](https://dataxapi.com/zh/apis/douyin/videos/search.md) | 关键词 · `GET /v1/douyin/videos/search` | 内容列表 | $0.0200/次 |
+| [抖音视频评论](https://dataxapi.com/zh/apis/douyin/videos/comments/list.md) | 视频编号 或 链接 · `GET /v1/douyin/videos/comments/list` | 评论列表 | $0.0020/次 |
+| [抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list.md) | 用户编号 或 链接 · `GET /v1/douyin/users/videos/list` | 内容列表 | $0.0020/次 |
+| [抖音视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/douyin/videos/transcript/get.md) | 视频编号 或 链接 · `GET /v1/douyin/videos/transcript/get` | 逐字稿 | $0.0020 / 次 + 识别 $0.0038 / 分钟 |
 
 也叫：Douyin、抖音短视频
 
 ## 接口
 
-### 备用版 (2)
+### 视频 (9)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [抖音视频搜索（备用版）](https://dataxapi.com/zh/apis/douyin/backup/videos/search.md) | `GET /v1/douyin/backup/videos/search` | 内容列表 | $0.0300 / 次 |
-| [抖音用户视频（备用版）](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list.md) | `GET /v1/douyin/backup/users/videos/list` | 内容列表 | $0.0300 / 次 |
+| [抖音视频搜索](https://dataxapi.com/zh/apis/douyin/videos/search.md) | 关键词 · `GET /v1/douyin/videos/search` | 内容列表 | $0.0200/次 |
+| [抖音批量作品详情](https://dataxapi.com/zh/apis/douyin/videos/batch/get.md) | 一次查多个编号 · `POST /v1/douyin/videos/batch/get` | 内容 | $0.00115/条，每次最低 $0.0015 |
+| [抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get.md) | 视频编号 或 链接 · `GET /v1/douyin/videos/get` | 内容 | $0.0020/次 |
+| [抖音无水印视频和图片下载地址](https://dataxapi.com/zh/apis/douyin/videos/media/get.md) | 视频编号 或 链接 · `GET /v1/douyin/videos/media/get` | 视频和图片文件 | $0.0020/次 |
+| [抖音视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/douyin/videos/transcript/get.md) | 视频编号 或 链接 · `GET /v1/douyin/videos/transcript/get` | 逐字稿 | $0.0020 / 次 + 识别 $0.0038 / 分钟 |
+| [抖音视频评论](https://dataxapi.com/zh/apis/douyin/videos/comments/list.md) | 视频编号 或 链接 · `GET /v1/douyin/videos/comments/list` | 评论列表 | $0.0020/次 |
+| [抖音视频播放量](https://dataxapi.com/zh/apis/douyin/videos/metrics.md) | 视频编号 或 链接 · `GET /v1/douyin/videos/metrics` | 内容 | $0.0020/次 |
+| [抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related.md) | 视频编号 · `GET /v1/douyin/videos/related` | 内容列表 | $0.0020/次 |
+| [抖音视频榜](https://dataxapi.com/zh/apis/douyin/videos/trending.md) | 无需参数 · `GET /v1/douyin/videos/trending` | 内容列表 | $0.0020/次 |
 
-### 视频 (8)
+### 话题 (2)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [抖音视频搜索](https://dataxapi.com/zh/apis/douyin/videos/search.md) | `GET /v1/douyin/videos/search` | 内容列表 | $0.0200 / 次 |
-| [抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get.md) | `GET /v1/douyin/videos/get` | 内容 | $0.0020 / 次 |
-| [抖音无水印视频和图片下载地址](https://dataxapi.com/zh/apis/douyin/videos/media/get.md) | `GET /v1/douyin/videos/media/get` | 视频和图片文件 | $0.0020 / 次 |
-| [抖音视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/douyin/videos/transcript/get.md) | `GET /v1/douyin/videos/transcript/get` | 逐字稿 | $0.0020 / 次 + 识别 $0.0038 / 分钟 |
-| [抖音视频评论](https://dataxapi.com/zh/apis/douyin/videos/comments/list.md) | `GET /v1/douyin/videos/comments/list` | 评论列表 | $0.0020 / 次 |
-| [抖音视频播放量](https://dataxapi.com/zh/apis/douyin/videos/metrics.md) | `GET /v1/douyin/videos/metrics` | 内容 | $0.0020 / 次 |
-| [抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related.md) | `GET /v1/douyin/videos/related` | 内容列表 | $0.0020 / 次 |
-| [抖音视频榜](https://dataxapi.com/zh/apis/douyin/videos/trending.md) | `GET /v1/douyin/videos/trending` | 内容列表 | $0.0020 / 次 |
+| [抖音话题搜索](https://dataxapi.com/zh/apis/douyin/hashtags/search.md) | 关键词 · `GET /v1/douyin/hashtags/search` | 话题列表 | $0.0200/次 |
+| [抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list.md) | 编号 · `GET /v1/douyin/hashtags/videos/list` | 内容列表 | $0.0020/次 |
 
-### 话题 (1)
+### 用户 (5)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list.md) | `GET /v1/douyin/hashtags/videos/list` | 内容列表 | $0.0020 / 次 |
-
-### 用户 (4)
-
-| 接口 | 请求 | 返回 | 价格 |
-| --- | --- | --- | --- |
-| [抖音用户搜索](https://dataxapi.com/zh/apis/douyin/users/search.md) | `GET /v1/douyin/users/search` | 账号列表 | $0.0020 / 次 |
-| [抖音用户资料](https://dataxapi.com/zh/apis/douyin/users/get.md) | `GET /v1/douyin/users/get` | 账号 | $0.0020 / 次 |
-| [抖音达人互动与粉丝趋势](https://dataxapi.com/zh/apis/douyin/users/history.md) | `GET /v1/douyin/users/history` | 账号近期变化 | $0.0020 / 次 |
-| [抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list.md) | `GET /v1/douyin/users/videos/list` | 内容列表 | $0.0020 / 次 |
+| [抖音用户搜索](https://dataxapi.com/zh/apis/douyin/users/search.md) | 关键词 · `GET /v1/douyin/users/search` | 账号列表 | $0.0020/次 |
+| [抖音批量作者资料](https://dataxapi.com/zh/apis/douyin/users/batch/get.md) | 一次查多个编号 · `POST /v1/douyin/users/batch/get` | 账号 | $0.00115/条，每次最低 $0.0015 |
+| [抖音用户资料](https://dataxapi.com/zh/apis/douyin/users/get.md) | 用户编号 或 链接 · `GET /v1/douyin/users/get` | 账号 | $0.0020/次 |
+| [抖音达人互动与粉丝趋势](https://dataxapi.com/zh/apis/douyin/users/history.md) | 用户编号 · `GET/POST /v1/douyin/users/history` | 账号近期变化 | $0.0020/次 |
+| [抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list.md) | 用户编号 或 链接 · `GET /v1/douyin/users/videos/list` | 内容列表 | $0.0020/次 |
 
 ### 评论 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [抖音评论回复](https://dataxapi.com/zh/apis/douyin/comments/replies/list.md) | `GET /v1/douyin/comments/replies/list` | 评论列表 | $0.0020 / 次 |
+| [抖音评论回复](https://dataxapi.com/zh/apis/douyin/comments/replies/list.md) | 评论编号 + 所属内容的编号 · `GET /v1/douyin/comments/replies/list` | 评论列表 | $0.0020/次 |
 
-### 热榜 (1)
+### 热榜 (2)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [抖音热榜](https://dataxapi.com/zh/apis/douyin/trends/list.md) | `GET /v1/douyin/trends/list` | 热点列表 | $0.0020 / 次 |
+| [抖音热词上榜历史](https://dataxapi.com/zh/apis/douyin/trends/history/list.md) | 无需参数 · `GET /v1/douyin/trends/history/list` | 热词上榜记录列表 | $0.0020/次 |
+| [抖音热榜](https://dataxapi.com/zh/apis/douyin/trends/list.md) | 无需参数 · `GET /v1/douyin/trends/list` | 热点列表 | $0.0020/次 |
 
 ### 关键词 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [抖音搜索框联想词](https://dataxapi.com/zh/apis/douyin/keywords/related.md) | `GET /v1/douyin/keywords/related` | 关联词列表 | $0.0200 / 次 |
+| [抖音搜索框联想词](https://dataxapi.com/zh/apis/douyin/keywords/related.md) | 要查的关键词 · `GET /v1/douyin/keywords/related` | 关联词列表 | $0.0200/次 |
 
-### 音乐 (1)
+### 音乐 (3)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [抖音音乐详情（背景音乐 MP3 和使用人数）](https://dataxapi.com/zh/apis/douyin/music/get.md) | `GET /v1/douyin/music/get` | 音乐 | $0.0020 / 次 |
+| [抖音音乐搜索](https://dataxapi.com/zh/apis/douyin/music/search.md) | 关键词 · `GET /v1/douyin/music/search` | 音乐列表 | $0.0200/次 |
+| [抖音音乐详情（背景音乐 MP3 和使用人数）](https://dataxapi.com/zh/apis/douyin/music/get.md) | 编号 · `GET /v1/douyin/music/get` | 音乐 | $0.0020/次 |
+| [抖音同款音乐作品](https://dataxapi.com/zh/apis/douyin/tracks/videos/list.md) | 编号 · `GET /v1/douyin/tracks/videos/list` | 内容列表 | $0.0020/次 |
+
+### 直播 (2)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [抖音直播搜索](https://dataxapi.com/zh/apis/douyin/lives/search.md) | 关键词 · `GET /v1/douyin/lives/search` | 账号列表 | $0.0200/次 |
+| [抖音直播间状态](https://dataxapi.com/zh/apis/douyin/live/rooms/get.md) | 编号 · `GET /v1/douyin/live/rooms/get` | 直播间 | $0.0020/次 |
+
+### 商城 (3)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [抖音商品搜索](https://dataxapi.com/zh/apis/douyin/shop/products/search.md) | 关键词 · `GET /v1/douyin/shop/products/search` | 商品列表 | $0.0250/次 |
+| [抖音商品详情](https://dataxapi.com/zh/apis/douyin/shop/products/get.md) | 商品编号 或 链接 · `GET /v1/douyin/shop/products/get` | 商品 | $0.0250/次 |
+| [抖音商品评价](https://dataxapi.com/zh/apis/douyin/shop/products/reviews/list.md) | 商品编号 或 链接 · `GET /v1/douyin/shop/products/reviews/list` | 评价列表 | $0.0250/次 |
+
+### 智能搜索 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [抖音 AI 搜索回答](https://dataxapi.com/zh/apis/douyin/ai_search/get.md) | 问题 · `POST /v1/douyin/ai_search/get` | AI 回答与来源 | $0.03036/次 |
 
 ### [巨量算数](https://dataxapi.com/zh/apis/douyin/index.md) (10)
 
 抖音官方的指数工具：关键词和品牌的逐日指数、搜索人群画像、关联词、实时热点和达人指标。
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [抖音巨量算数关键词热门视频](https://dataxapi.com/zh/apis/douyin/index/videos/search.md) | `GET /v1/douyin/index/videos/search` | 内容列表 | $0.0020 / 次 |
-| [抖音巨量算数达人粉丝画像](https://dataxapi.com/zh/apis/douyin/index/creators/audience/get.md) | `GET /v1/douyin/index/creators/audience/get` | 粉丝画像 | $0.0020 / 次 |
-| [抖音巨量算数关键词人群画像](https://dataxapi.com/zh/apis/douyin/index/keywords/audience/get.md) | `GET /v1/douyin/index/keywords/audience/get` | 关键词人群画像 | $0.0020 / 次 |
-| [抖音巨量算数品牌指数趋势](https://dataxapi.com/zh/apis/douyin/index/brands/history.md) | `GET /v1/douyin/index/brands/history` | 品牌指数历史 | $0.0020 / 次 |
-| [抖音巨量算数品牌指数对比](https://dataxapi.com/zh/apis/douyin/index/brands/metrics.md) | `GET /v1/douyin/index/brands/metrics` | 品牌指数均值 | $0.0020 / 次 |
-| [抖音巨量算数达人核心指标](https://dataxapi.com/zh/apis/douyin/index/creators/metrics.md) | `GET /v1/douyin/index/creators/metrics` | 巨量算数达人核心指标 | $0.0020 / 次 |
-| [抖音巨量算数达人热门视频](https://dataxapi.com/zh/apis/douyin/index/creators/videos/list.md) | `GET /v1/douyin/index/creators/videos/list` | 内容列表 | $0.0020 / 次 |
-| [抖音巨量算数关键词热度趋势](https://dataxapi.com/zh/apis/douyin/index/keywords/history.md) | `GET /v1/douyin/index/keywords/history` | 关键词指数历史列表 | $0.0060 / 次 |
-| [抖音巨量算数关联词](https://dataxapi.com/zh/apis/douyin/index/keywords/related.md) | `GET /v1/douyin/index/keywords/related` | 关联词列表 | $0.0020 / 次 |
-| [抖音巨量算数实时热点](https://dataxapi.com/zh/apis/douyin/index/trends/list.md) | `GET /v1/douyin/index/trends/list` | 热点列表 | $0.0020 / 次 |
+| [抖音巨量算数关键词热门视频](https://dataxapi.com/zh/apis/douyin/index/videos/search.md) | 关键词 · `GET /v1/douyin/index/videos/search` | 内容列表 | $0.0020/次 |
+| [抖音巨量算数达人粉丝画像](https://dataxapi.com/zh/apis/douyin/index/creators/audience/get.md) | 编号 · `GET /v1/douyin/index/creators/audience/get` | 粉丝画像 | $0.0020/次 |
+| [抖音巨量算数关键词人群画像](https://dataxapi.com/zh/apis/douyin/index/keywords/audience/get.md) | 要查的关键词 · `GET /v1/douyin/index/keywords/audience/get` | 关键词人群画像 | $0.0020/次 |
+| [抖音巨量算数品牌指数趋势](https://dataxapi.com/zh/apis/douyin/index/brands/history.md) | 要查的品牌名 · `GET /v1/douyin/index/brands/history` | 品牌指数历史 | $0.0020/次 |
+| [抖音巨量算数品牌指数对比](https://dataxapi.com/zh/apis/douyin/index/brands/metrics.md) | 要查的品牌名 · `GET /v1/douyin/index/brands/metrics` | 品牌指数均值 | $0.0020/次 |
+| [抖音巨量算数达人核心指标](https://dataxapi.com/zh/apis/douyin/index/creators/metrics.md) | 编号 · `GET /v1/douyin/index/creators/metrics` | 巨量算数达人核心指标 | $0.0020/次 |
+| [抖音巨量算数达人热门视频](https://dataxapi.com/zh/apis/douyin/index/creators/videos/list.md) | 编号 · `GET /v1/douyin/index/creators/videos/list` | 内容列表 | $0.0020/次 |
+| [抖音巨量算数关键词热度趋势](https://dataxapi.com/zh/apis/douyin/index/keywords/history.md) | 发布时间不早于 · `GET/POST /v1/douyin/index/keywords/history` | 关键词指数历史列表 | $0.0060/次 |
+| [抖音巨量算数关联词](https://dataxapi.com/zh/apis/douyin/index/keywords/related.md) | 要查的关键词 · `GET /v1/douyin/index/keywords/related` | 关联词列表 | $0.0020/次 |
+| [抖音巨量算数实时热点](https://dataxapi.com/zh/apis/douyin/index/trends/list.md) | 无需参数 · `GET /v1/douyin/index/trends/list` | 热点列表 | $0.0020/次 |
 
 ### [星图](https://dataxapi.com/zh/apis/douyin/xingtu.md) (13)
 
 抖音官方的达人合作平台：达人搜索、报价、粉丝画像、传播和转化数据。
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [抖音星图达人搜索](https://dataxapi.com/zh/apis/douyin/xingtu/creators/search.md) | `GET /v1/douyin/xingtu/creators/search` | 达人列表 | $0.0040 / 次 |
-| [抖音星图达人粉丝画像（备用版）](https://dataxapi.com/zh/apis/douyin/xingtu/backup/creators/audience/get.md) | `GET /v1/douyin/xingtu/backup/creators/audience/get` | 粉丝画像 | $0.0400 / 次 |
-| [抖音星图达人粉丝画像](https://dataxapi.com/zh/apis/douyin/xingtu/creators/audience/get.md) | `GET /v1/douyin/xingtu/creators/audience/get` | 粉丝画像 | $0.0040 / 次 |
-| [抖音星图达人内容分布](https://dataxapi.com/zh/apis/douyin/xingtu/creators/content_mix/get.md) | `GET /v1/douyin/xingtu/creators/content_mix/get` | 星图达人内容分布 | $0.0040 / 次 |
-| [抖音星图达人转化能力](https://dataxapi.com/zh/apis/douyin/xingtu/creators/conversion/get.md) | `GET /v1/douyin/xingtu/creators/conversion/get` | 星图达人转化能力 | $0.0040 / 次 |
-| [抖音星图达人资料](https://dataxapi.com/zh/apis/douyin/xingtu/creators/get.md) | `GET /v1/douyin/xingtu/creators/get` | 达人 | $0.0040 / 次 |
-| [抖音星图达人内容热词](https://dataxapi.com/zh/apis/douyin/xingtu/creators/keywords/get.md) | `GET /v1/douyin/xingtu/creators/keywords/get` | 星图达人内容热词 | $0.0020 / 次 |
-| [抖音星图达人商业报价](https://dataxapi.com/zh/apis/douyin/xingtu/creators/rates/get.md) | `GET /v1/douyin/xingtu/creators/rates/get` | 达人报价 | $0.0400 / 次 |
-| [抖音星图达人星图指数](https://dataxapi.com/zh/apis/douyin/xingtu/creators/scores/get.md) | `GET /v1/douyin/xingtu/creators/scores/get` | 星图达人指数 | $0.0080 / 次 |
-| [抖音星图视频数据报告（播放量、完播率）](https://dataxapi.com/zh/apis/douyin/xingtu/videos/get.md) | `GET /v1/douyin/xingtu/videos/get` | 内容 | $0.0040 / 次 |
-| [抖音星图营销活动日历](https://dataxapi.com/zh/apis/douyin/xingtu/campaigns/list.md) | `GET /v1/douyin/xingtu/campaigns/list` | 星图营销活动列表 | $0.0040 / 次 |
-| [抖音星图达人传播数据](https://dataxapi.com/zh/apis/douyin/xingtu/creators/metrics.md) | `GET /v1/douyin/xingtu/creators/metrics` | 星图达人传播数据 | $0.0040 / 次 |
-| [抖音星图达人作品表现](https://dataxapi.com/zh/apis/douyin/xingtu/creators/videos/list.md) | `GET /v1/douyin/xingtu/creators/videos/list` | 星图达人作品列表 | $0.0040 / 次 |
+| [抖音星图达人搜索](https://dataxapi.com/zh/apis/douyin/xingtu/creators/search.md) | 关键词 · `GET /v1/douyin/xingtu/creators/search` | 达人列表 | $0.0040/次 |
+| [抖音星图达人粉丝画像（备用版）](https://dataxapi.com/zh/apis/douyin/xingtu/backup/creators/audience/get.md) | 编号 · `GET /v1/douyin/xingtu/backup/creators/audience/get` | 粉丝画像 | $0.0400/次 |
+| [抖音星图达人粉丝画像](https://dataxapi.com/zh/apis/douyin/xingtu/creators/audience/get.md) | 编号 · `GET /v1/douyin/xingtu/creators/audience/get` | 粉丝画像 | $0.0040/次 |
+| [抖音星图达人内容分布](https://dataxapi.com/zh/apis/douyin/xingtu/creators/content_mix/get.md) | 编号 · `GET /v1/douyin/xingtu/creators/content_mix/get` | 星图达人内容分布 | $0.0040/次 |
+| [抖音星图达人转化能力](https://dataxapi.com/zh/apis/douyin/xingtu/creators/conversion/get.md) | 编号 · `GET /v1/douyin/xingtu/creators/conversion/get` | 星图达人转化能力 | $0.0040/次 |
+| [抖音星图达人资料](https://dataxapi.com/zh/apis/douyin/xingtu/creators/get.md) | 编号 · `GET/POST /v1/douyin/xingtu/creators/get` | 达人 | $0.0040/次 |
+| [抖音星图达人内容热词](https://dataxapi.com/zh/apis/douyin/xingtu/creators/keywords/get.md) | 编号 · `GET /v1/douyin/xingtu/creators/keywords/get` | 星图达人内容热词 | $0.0020/次 |
+| [抖音星图达人商业报价](https://dataxapi.com/zh/apis/douyin/xingtu/creators/rates/get.md) | 编号 · `GET /v1/douyin/xingtu/creators/rates/get` | 达人报价 | $0.0400/次 |
+| [抖音星图达人星图指数](https://dataxapi.com/zh/apis/douyin/xingtu/creators/scores/get.md) | 编号 · `GET /v1/douyin/xingtu/creators/scores/get` | 星图达人指数 | $0.0080/次 |
+| [抖音星图视频数据报告（播放量、完播率）](https://dataxapi.com/zh/apis/douyin/xingtu/videos/get.md) | 编号 或 链接 · `GET /v1/douyin/xingtu/videos/get` | 内容 | $0.0040/次 |
+| [抖音星图营销活动日历](https://dataxapi.com/zh/apis/douyin/xingtu/campaigns/list.md) | 发布时间不早于 + 发布时间不晚于 · `GET /v1/douyin/xingtu/campaigns/list` | 星图营销活动列表 | $0.0040/次 |
+| [抖音星图达人传播数据](https://dataxapi.com/zh/apis/douyin/xingtu/creators/metrics.md) | 编号 · `GET /v1/douyin/xingtu/creators/metrics` | 星图达人传播数据 | $0.0040/次 |
+| [抖音星图达人作品表现](https://dataxapi.com/zh/apis/douyin/xingtu/creators/videos/list.md) | 编号 · `GET /v1/douyin/xingtu/creators/videos/list` | 星图达人作品列表 | $0.0040/次 |
+
+### 备用版 (2)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [抖音视频搜索（备用版）](https://dataxapi.com/zh/apis/douyin/backup/videos/search.md) | 关键词 · `GET /v1/douyin/backup/videos/search` | 内容列表 | $0.0300/次 |
+| [抖音用户视频（备用版）](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list.md) | 编号 或 链接 · `GET /v1/douyin/backup/users/videos/list` | 内容列表 | $0.0300/次 |
 
 ## 调用前要知道的
 
@@ -123,7 +159,7 @@
 
 ### 抖音 API 怎么收费？
 
-按次收费，没有订阅。一次 $0.0020 到 $0.0400，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0020 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 需要抖音账号或 Cookie 吗？
 
@@ -154,4 +190,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-15 06:18 UTC。目录修订号 645070b367e79e9e。 [网页版](https://dataxapi.com/zh/apis/douyin/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/douyin/)

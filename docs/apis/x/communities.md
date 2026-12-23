@@ -1,6 +1,6 @@
 # X Communities API (X 社群)
 
-3 endpoints read X Communities (X 社群): community profile, posts, members. From $0.0003 to $0.0080 a call. No X login and no cookie; a failed call is free.
+3 endpoints read X Communities (X 社群): community profile, posts, members. From $0.0003 a call. No X login and no cookie; a failed call is free.
 
 Also known as: twitter communities, x community, twitter community, 推特社群
 
@@ -41,7 +41,7 @@ The community comes back as the same Community object as a subreddit, its posts 
 
 ### How much does it cost?
 
-Per call, no subscription. From $0.0003 to $0.0080 a call; each endpoint's page shows its own price. 2 endpoints are charged by the item returned, with a least and a most a call. You are charged when data comes back; a failed call costs nothing.
+Per call, no subscription. From $0.0003 a call; each endpoint's page shows its own price. 2 endpoints are charged by the item returned, with a least and a most a call. You are charged when data comes back; a failed call costs nothing.
 
 ### What if the community ID is wrong?
 
@@ -65,4 +65,4 @@ No. You hold one DataXAPI key: no X login, no cookie, no advertiser account.
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-11-20 07:17 UTC. Catalog revision 720fc3ea8dadb865. [HTML version](https://dataxapi.com/apis/x/communities/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/x/communities/)

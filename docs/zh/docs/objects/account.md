@@ -1,6 +1,6 @@
 # Account（账号）对象
 
-18 个平台的 40 个接口都返回 Account（账号）对象，11 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0004 到 $0.84525。
+18 个平台的 40 个接口都返回 Account（账号）对象，11 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0004 起。
 
 给机器读：[account schema](https://dataxapi.com/openapi.json#/components/schemas/account)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -225,4 +225,4 @@
 
 ---
 
-最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/docs/objects/account/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/docs/objects/account/)

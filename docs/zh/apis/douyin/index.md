@@ -1,6 +1,6 @@
 # 抖音巨量算数 API（抖音指数）
 
-10 个接口读抖音巨量算数：关键词热度趋势、关联词、人群画像、品牌指数、实时热点。一次 $0.0020 到 $0.0060。不用登录抖音，不用 Cookie；失败不收费。
+10 个接口读抖音巨量算数：关键词热度趋势、关联词、人群画像、品牌指数、实时热点。一次 $0.0020 起。不用登录抖音，不用 Cookie；失败不收费。
 
 也叫：trend-index、算数指数、巨量指数、巨量引擎指数
 
@@ -25,7 +25,7 @@
 | 接口 | 请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [抖音巨量算数关键词人群画像](https://dataxapi.com/zh/apis/douyin/index/keywords/audience/get.md) | `GET /v1/douyin/index/keywords/audience/get` | 关键词人群画像 | $0.0020 / 次 |
-| [抖音巨量算数关键词热度趋势](https://dataxapi.com/zh/apis/douyin/index/keywords/history.md) | `GET /v1/douyin/index/keywords/history` | 关键词指数历史列表 | $0.0060 / 次 |
+| [抖音巨量算数关键词热度趋势](https://dataxapi.com/zh/apis/douyin/index/keywords/history.md) | `GET/POST /v1/douyin/index/keywords/history` | 关键词指数历史列表 | $0.0060 / 次 |
 | [抖音巨量算数关联词](https://dataxapi.com/zh/apis/douyin/index/keywords/related.md) | `GET /v1/douyin/index/keywords/related` | 关联词列表 | $0.0020 / 次 |
 
 ### 品牌 (2)
@@ -73,7 +73,7 @@
 
 ### 多少钱？
 
-按次收费，没有订阅。一次 $0.0020 到 $0.0060，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0020 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 数据从哪来？
 
@@ -89,7 +89,7 @@
 
 ### 怎么在 AI 里用？
 
-先用一段带 Key 的提示词把 DataXAPI 接进你的 AI（在“给 AI 代理”页），然后直接问，比如：“用 DataXAPI 查‘咖啡’2026 年 9 月的抖音指数。”它会自己找到接口、调用，按次从余额里扣。
+先在客户端设置中接入 DataXAPI，然后直接问，比如：“用 DataXAPI 查‘咖啡’2026 年 9 月的抖音指数。”它会自己找到接口、调用，按次从余额里扣。
 
 ### 指数是搜索次数吗？
 
@@ -126,4 +126,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/douyin/index/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/douyin/index/)

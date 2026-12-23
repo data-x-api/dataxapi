@@ -14,18 +14,13 @@
 
 ## 能拿到什么
 
-2026-10-12 19:10 UTC 录下的真实返回，这里是前 8 行。
+2026-10-12 19:10 UTC 录制的样例，不随输入变化。名称已脱敏，— 表示样例中没有该值。
 
-| 字段 | 值 |
-| --- | --- |
-| type | video |
-| lang | en |
-| published_at | 2026-10-12 00:44 UTC |
-| author.verified | true |
-| author.followers | 7,425 |
-| metrics.likes | 238 |
-| metrics.comments | 37 |
-| metrics.favorites | 145 |
+| 标题或正文 | 作者 | 赞 | 评论 | 浏览 | 发布时间 (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| Our Earth Atmosphere 🌐🌏 50 websi… | T… | 238 | 37 | 8,357 | 2026-10-12 00:44 |
+| There is a… | 🆅… | 74 | 7 | 1,041 | 2026-10-05 14:02 |
+| Today’s weather forecast … Extre… | 🏛… | 24,819 | 819 | 1,645,722 | 2026-03-18 19:03 |
 
 ## 参数
 
@@ -68,26 +63,22 @@
 | `metrics.views` | 整数 | 播放或阅读数。 | `compact` | 有 |
 | `metrics.reposts` | 整数 | 转发数。在这个平台上：转推数；引用另计，在 ext.quotes。 | `compact` | 有 |
 | `images` | 链接列表 | 图片地址。 | `standard` | 有 |
-| `hashtags` | 文本列表 | 话题标签，不带 #。 | `standard` | 可能没有 |
-| `mentions` | 对象列表 | 正文里提及的账号。 | `standard` | 可能没有 |
-| `mentions[].id` | 文本 | 账号编号。 | `standard` | 可能没有 |
-| `mentions[].username` | 文本 | 账号名。 | `standard` | 可能没有 |
-| `mentions[].name` | 文本 | 显示名。 | `standard` | 可能没有 |
+| `hashtags` | 文本列表 | 话题标签，不带 #。 | `standard` | 有 |
+| `mentions` | 对象列表 | 正文里提及的账号。 | `standard` | 有 |
+| `mentions[].id` | 文本 | 账号编号。 | `standard` | 有 |
+| `mentions[].username` | 文本 | 账号名。 | `standard` | 有 |
+| `mentions[].name` | 文本 | 显示名。 | `standard` | 有 |
 | `is_pinned` | 是否 | 是否被作者置顶。 | `standard` | 这个接口不提供 |
 | `post_id` | 文本 | 它回复的那条内容所在的主帖编号；不是回复则为 null。 | `compact` | 有 |
 | `parent_id` | 文本 | 它直接回复的那一条的编号；不是回复则为 null。 | `compact` | 有 |
 | `root_id` | 文本 | 所在回复串里第一层那一条的编号。 | `compact` | 平台没有 |
 | `ext.quotes` | 整数 | 被引用的次数。 | `full` | 有 |
-| `ext.quoted_id` | 文本 | 它引用的那条帖子的编号。 | `full` | 可能没有 |
+| `ext.quoted_id` | 文本 | 它引用的那条帖子的编号。 | `full` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
-
-带 `query`, `sort=popular` 时：`hashtags`、`mentions`、`ext.quoted_id` 可能没有；每次返回的 `meta.unavailable` 写明这一次给不了哪些。
-
-带 `query`, `sort=latest` 时：`hashtags`、`mentions`、`ext.quoted_id` 可能没有；每次返回的 `meta.unavailable` 写明这一次给不了哪些。
 
 每条数据的典型体积：`compact` 707 B、`standard` 1.8 KB、`full` 1.8 KB（按 2026-10-12 19:10 UTC 录下的那次返回量的）。
 
@@ -107,7 +98,7 @@
 | 一次调用（一页）最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.0100；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -400,7 +391,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商。
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 同一件事的其他平台：[B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search/)、[抖音视频搜索](https://dataxapi.com/zh/apis/douyin/videos/search/)、[快手视频搜索](https://dataxapi.com/zh/apis/kuaishou/videos/search/)、[LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search/)、[Threads 帖子搜索](https://dataxapi.com/zh/apis/threads/posts/search/)、[TikTok 视频搜索](https://dataxapi.com/zh/apis/tiktok/videos/search/)、[微博实时搜索](https://dataxapi.com/zh/apis/weibo/posts/search/)、[小红书笔记搜索](https://dataxapi.com/zh/apis/xiaohongshu/notes/search/)、[YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search/)、[微信搜一搜视频号视频搜索](https://dataxapi.com/zh/apis/wechat_channels/videos/search/)、[微信搜一搜综合搜索](https://dataxapi.com/zh/apis/wechat/posts/search/)、[微信搜一搜综合搜索（备用版）](https://dataxapi.com/zh/apis/wechat/backup/posts/search/)、[微信搜一搜视频号视频搜索（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/videos/search/)、[Reddit 帖子搜索](https://dataxapi.com/zh/apis/reddit/posts/search/)、[知乎内容搜索](https://dataxapi.com/zh/apis/zhihu/posts/search/)、[Pinterest 图钉搜索](https://dataxapi.com/zh/apis/pinterest/pins/search/)、[抖音视频搜索（备用版）](https://dataxapi.com/zh/apis/douyin/backup/videos/search/)
 
@@ -432,4 +423,4 @@ $0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/x/posts/search/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/x/posts/search/)

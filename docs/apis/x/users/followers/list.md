@@ -14,14 +14,13 @@ Get a page of the accounts following an X user, up to 200 a page, newest followe
 
 ## What you get
 
-The first 4 rows of a response recorded 2026-10-10 14:28 UTC.
+Recorded 2026-10-10 14:28 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
 
-| Field | Value |
-| --- | --- |
-| created_at | 2026-10-10 14:27 UTC |
-| metrics.followers | 0 |
-| metrics.following | 3 |
-| metrics.posts | 0 |
+| Name | Followers | Posts | Following |
+| --- | --- | --- | --- |
+| V… | 0 | 0 | 3 |
+| B… | 0 | 0 | 5 |
+| V… | 0 | 0 | 3 |
 
 ## Parameters
 
@@ -75,7 +74,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-22 06:21 UTC, under price book 118, in effect since 2026-12-21 18:52 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -338,7 +337,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Weibo user followers](https://dataxapi.com/apis/weibo/users/followers/list/), [Zhihu user followers](https://dataxapi.com/apis/zhihu/users/followers/list/), [TikTok user followers](https://dataxapi.com/apis/tiktok/users/followers/list/)
 
@@ -372,4 +371,4 @@ An account that does not exist cannot be told from an account nobody follows: bo
 
 ---
 
-Last checked 2026-12-22 06:21 UTC. Catalog revision ade5a521af1ab953. [HTML version](https://dataxapi.com/apis/x/users/followers/list/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/x/users/followers/list/)

@@ -1,0 +1,57 @@
+# Live room object
+
+The Live room object has 7 fields and is returned by 1 endpoint on Douyin. A call costs $0.0020. It is a preview structure and may still change.
+
+For machines: [live_room schema](https://dataxapi.com/openapi.json#/components/schemas/live_room), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
+
+## Fields
+
+A field the platform cannot give is left out of the item and named in `meta.unavailable`. It is never filled with a guess or a zero.
+
+| Field | Type | From view | Description |
+| --- | --- | --- | --- |
+| `id` | text | `compact` | Web room ID |
+| `live_id` | text | `compact` | Broadcast ID |
+| `url` | link | `compact` | Live room link |
+| `title` | text | `compact` | Broadcast title |
+| `is_live` | yes/no | `compact` | Currently live |
+| `viewers` | integer | `compact` | Concurrent viewers |
+| `host` | text | `compact` | Host name |
+
+## Endpoints that return Live room
+
+### Douyin
+
+| Endpoint | Path | Returns | Price |
+| --- | --- | --- | --- |
+| [Douyin live room status](https://dataxapi.com/apis/douyin/live/rooms/get.md) | `GET /v1/douyin/live/rooms/get` | Live room | $0.0020 / call |
+
+## Example
+
+One item from `douyin.live.rooms.get`, as recorded 2026-12-17 23:37 UTC. Names, text, IDs and links are examples; the figures are as recorded.
+
+```jsonc
+{
+  "id": "7229605491369906312",
+  "live_id": "7997709037240883471",
+  "url": "https://www.douyin.com/video/7229605491369906312",
+  "title": "周末露营装备清单，新手照着买就行",
+  "is_live": true,
+  "viewers": 30,
+  "host": "一颗柠檬糖"
+}
+```
+
+[The whole response is on the endpoint's page →](https://dataxapi.com/apis/douyin/live/rooms/get.md)
+
+## Related
+
+- [All endpoints](https://dataxapi.com/apis/): The directory lists what every endpoint returns, with its price.
+
+## Other objects
+
+[Post object](https://dataxapi.com/docs/objects/post/), [Comment object](https://dataxapi.com/docs/objects/comment/), [Account object](https://dataxapi.com/docs/objects/account/), [Trend object](https://dataxapi.com/docs/objects/trend/), [Transcript object](https://dataxapi.com/docs/objects/transcript/), [Media files object](https://dataxapi.com/docs/objects/media/), [Music object](https://dataxapi.com/docs/objects/music/), [Creator rates object](https://dataxapi.com/docs/objects/creator_rates/), [Community object](https://dataxapi.com/docs/objects/community/), [Product object](https://dataxapi.com/docs/objects/product/), [Review object](https://dataxapi.com/docs/objects/review/), [Keyword index history object](https://dataxapi.com/docs/objects/keyword_history/), [Related keyword object](https://dataxapi.com/docs/objects/keyword_related/), [Keyword audience object](https://dataxapi.com/docs/objects/keyword_audience/), [Account recent change object](https://dataxapi.com/docs/objects/account_history/), [Brand index history object](https://dataxapi.com/docs/objects/brand_history/), [Brand index averages object](https://dataxapi.com/docs/objects/brand_metrics/), [Creator object](https://dataxapi.com/docs/objects/creator/), [Audience object](https://dataxapi.com/docs/objects/audience/), [Xingtu creator metrics object](https://dataxapi.com/docs/objects/xingtu_creator_metrics/), [Xingtu creator video object](https://dataxapi.com/docs/objects/xingtu_creator_post/), [PGY creator metrics object](https://dataxapi.com/docs/objects/pgy_creator_metrics/), [PGY creator note object](https://dataxapi.com/docs/objects/pgy_creator_post/), [PGY note detail object](https://dataxapi.com/docs/objects/pgy_note/), [Ad object](https://dataxapi.com/docs/objects/ad/), [Advertiser object](https://dataxapi.com/docs/objects/advertiser/), [Douyin trend-index creator metrics object](https://dataxapi.com/docs/objects/index_creator_metrics/), [Xingtu creator content keywords object](https://dataxapi.com/docs/objects/xingtu_creator_keywords/), [Xingtu creator scores object](https://dataxapi.com/docs/objects/xingtu_creator_scores/), [Xingtu creator content mix object](https://dataxapi.com/docs/objects/xingtu_creator_content_mix/), [Xingtu creator conversion object](https://dataxapi.com/docs/objects/xingtu_creator_conversion/), [Xingtu campaign object](https://dataxapi.com/docs/objects/xingtu_campaign/), [Channels collection object](https://dataxapi.com/docs/objects/channels_collection/), [Channels share link object](https://dataxapi.com/docs/objects/channels_share_link/), [Topic object](https://dataxapi.com/docs/objects/topic/), [Account owner object](https://dataxapi.com/docs/objects/account_owner/), [Mini program object](https://dataxapi.com/docs/objects/miniprogram/), [Follower history object](https://dataxapi.com/docs/objects/follower_history/), [PGY creator costs and summary object](https://dataxapi.com/docs/objects/pgy_creator_costs/), [PGY creator follower summary object](https://dataxapi.com/docs/objects/pgy_creator_followers/), [PGY creator core figures history object](https://dataxapi.com/docs/objects/pgy_creator_cost_history/)
+
+---
+
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/docs/objects/live_room/)

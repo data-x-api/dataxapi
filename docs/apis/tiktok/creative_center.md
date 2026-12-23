@@ -1,6 +1,6 @@
 # TikTok Creative Center API (创意中心)
 
-2 endpoints read TikTok Creative Center (创意中心): Top Ads search, ad details and performance. $0.0020 a call. No TikTok login and no cookie; a failed call is free.
+6 endpoints read TikTok Creative Center (创意中心): Top Ads search, ad details and performance. From $0.0020 a call. No TikTok login and no cookie; a failed call is free.
 
 Also known as: TikTok 创意中心, tiktok top ads, TikTok 热门广告
 
@@ -15,12 +15,16 @@ It is not an ad library: a Top Ad has no dates and no advertiser ID, only a bran
 - **Objective**: `ext.objective` is the campaign objective, as the platform's own code.
 - **Video addresses expire**: `videos` and `ext.cover_url` are signed addresses, issued anew with every answer; they expire, so save a file you want to keep.
 
-## The 2 endpoints
+## The 6 endpoints
 
 | Endpoint | Request | Returns | Price |
 | --- | --- | --- | --- |
 | [TikTok Creative Center Top Ads search](https://dataxapi.com/apis/tiktok/creative_center/ads/search.md) | `GET /v1/tiktok/creative_center/ads/search` | Ad list | $0.0020 / call |
+| [TikTok Top Ads search by keyword and country](https://dataxapi.com/apis/tiktok/creative_center/ads/top/search.md) | `GET /v1/tiktok/creative_center/ads/top/search` | Ad list | $0.12 / call |
 | [TikTok Creative Center Top Ad detail](https://dataxapi.com/apis/tiktok/creative_center/ads/get.md) | `GET /v1/tiktok/creative_center/ads/get` | Ad | $0.0020 / call |
+| [TikTok Creative Center Top Ads material detail](https://dataxapi.com/apis/tiktok/creative_center/ads/top/get.md) | `GET /v1/tiktok/creative_center/ads/top/get` | Ad | $0.0020 / call |
+| [TikTok Creative Center Top Ad second by second](https://dataxapi.com/apis/tiktok/creative_center/ads/metrics.md) | `GET /v1/tiktok/creative_center/ads/metrics` | Ad time analysis | $0.0020 / call |
+| [TikTok Creative Center Top Ads by country](https://dataxapi.com/apis/tiktok/creative_center/ads/top/list.md) | `GET /v1/tiktok/creative_center/ads/top/list` | Ad list | $0.0700 / call |
 
 ## A typical use, with its bill
 
@@ -68,4 +72,4 @@ No. You hold one DataXAPI key: no TikTok login, no cookie, no advertiser account
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-01 06:41 UTC. Catalog revision 89184f60447002f5. [HTML version](https://dataxapi.com/apis/tiktok/creative_center/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/tiktok/creative_center/)

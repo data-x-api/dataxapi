@@ -4,7 +4,16 @@
 
 > 21 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| X post search | Keyword · `GET /v1/x/posts/search` | Post list | $0.0020/call |
+| X user search | Keyword · `GET /v1/x/users/search` | Account list | $0.0004/item |
+| X community profile | ID · `GET /v1/x/communities/get` | Community | $0.0004/call |
+| X video transcript | Post ID or URL · `GET /v1/x/posts/transcript/get` | Transcript | $0.0020/call |
 
 ## x.communities.posts.list
 

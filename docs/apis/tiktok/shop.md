@@ -1,6 +1,6 @@
 # TikTok Shop API (TikTok 商城)
 
-4 endpoints read TikTok Shop (TikTok 商城): product search, product details, buyer reviews, seller catalogs. $0.0020 a call. No TikTok login and no cookie; a failed call is free.
+11 endpoints read TikTok Shop (TikTok 商城): product search, product details, buyer reviews, seller catalogs. From $0.0015 a call. No TikTok login and no cookie; a failed call is free.
 
 Also known as: TikTok 小店, TikTok 电商
 
@@ -14,14 +14,43 @@ The answers are the same Product and Review objects as Xiaohongshu's shop, so co
 - **Rating out of 5**: `rating` is the buyers' rating out of 5. A product nobody has rated has `null`, never 0.
 - **Sold and reviewed**: `metrics.sold` is the count the platform shows. `metrics.reviews` comes with the detail and a seller's list, not with search results.
 
-## The 4 endpoints
+## The 11 endpoints
+
+### Keywords (1)
+
+| Endpoint | Request | Returns | Price |
+| --- | --- | --- | --- |
+| [TikTok Shop keyword suggestions](https://dataxapi.com/apis/tiktok/shop/keywords/related.md) | `GET /v1/tiktok/shop/keywords/related` | Shopping search term list | $0.0020 / call |
+
+### Creators (2)
+
+| Endpoint | Request | Returns | Price |
+| --- | --- | --- | --- |
+| [TikTok Shop creator sales](https://dataxapi.com/apis/tiktok/shop/creators/get.md) | `GET /v1/tiktok/shop/creators/get` | Shop creator | $0.0015 / call |
+| [TikTok Shop creator showcase](https://dataxapi.com/apis/tiktok/shop/creators/products/list.md) | `GET /v1/tiktok/shop/creators/products/list` | Product list | $0.0025 / call |
+
+### Products (5)
 
 | Endpoint | Request | Returns | Price |
 | --- | --- | --- | --- |
 | [TikTok Shop product search](https://dataxapi.com/apis/tiktok/shop/products/search.md) | `GET /v1/tiktok/shop/products/search` | Product list | $0.0020 / call |
 | [TikTok Shop product detail](https://dataxapi.com/apis/tiktok/shop/products/get.md) | `GET /v1/tiktok/shop/products/get` | Product | $0.0020 / call |
 | [TikTok Shop product reviews](https://dataxapi.com/apis/tiktok/shop/products/reviews/list.md) | `GET /v1/tiktok/shop/products/reviews/list` | Review list | $0.0020 / call |
+| [TikTok Shop variant prices](https://dataxapi.com/apis/tiktok/shop/products/skus/list.md) | `GET /v1/tiktok/shop/products/skus/list` | Product variant price list | $0.0020 / call |
+| [TikTok Shop best sellers](https://dataxapi.com/apis/tiktok/shop/products/trending.md) | `GET /v1/tiktok/shop/products/trending` | Product list | $0.0020 / call |
+
+### Sellers (1)
+
+| Endpoint | Request | Returns | Price |
+| --- | --- | --- | --- |
 | [TikTok Shop seller products](https://dataxapi.com/apis/tiktok/shop/sellers/products/list.md) | `GET /v1/tiktok/shop/sellers/products/list` | Product list | $0.0020 / call |
+
+### Categories (2)
+
+| Endpoint | Request | Returns | Price |
+| --- | --- | --- | --- |
+| [TikTok Shop categories](https://dataxapi.com/apis/tiktok/shop/categories/list.md) | `GET /v1/tiktok/shop/categories/list` | Product category list | $0.0020 / call |
+| [TikTok Shop category products](https://dataxapi.com/apis/tiktok/shop/categories/products/list.md) | `GET /v1/tiktok/shop/categories/products/list` | Product list | $0.0020 / call |
 
 ## A typical use, with its bill
 
@@ -75,4 +104,4 @@ No. You hold one DataXAPI key: no TikTok login, no cookie, no advertiser account
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-11-20 07:17 UTC. Catalog revision 720fc3ea8dadb865. [HTML version](https://dataxapi.com/apis/tiktok/shop/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/tiktok/shop/)

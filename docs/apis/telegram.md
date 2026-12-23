@@ -4,7 +4,15 @@
 
 > 3 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| Telegram channel profile | Username · `GET /v1/telegram/channels/get` | Account | $0.0020/call |
+| Telegram message detail | ID or URL · `GET /v1/telegram/messages/get` | Post | $0.0020/call |
+| Telegram channel messages | Username · `GET /v1/telegram/channels/messages/list` | Post list | $0.0020/call |
 
 ## telegram.channels.get
 

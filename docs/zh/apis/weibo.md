@@ -1,10 +1,19 @@
 # 微博 API
 
-13 个接口读微博：帖子、用户、评论、热榜。一次 $0.0020 起。不用登录微博，不用 Cookie；失败不收费。
+17 个接口读微博：帖子、用户、评论、热榜。一次 $0.0020 起。不用登录微博，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [微博实时搜索](https://dataxapi.com/zh/apis/weibo/posts/search.md) | 关键词 · `GET /v1/weibo/posts/search` | 内容列表 | $0.0020/次 |
+| [微博用户搜索](https://dataxapi.com/zh/apis/weibo/users/search.md) | 关键词 · `GET /v1/weibo/users/search` | 账号列表 | $0.0020/次 |
+| [微博话题搜索](https://dataxapi.com/zh/apis/weibo/topics/search.md) | 关键词 · `GET /v1/weibo/topics/search` | 话题列表 | $0.0020/次 |
+| [微博视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/weibo/posts/transcript/get.md) | 帖子编号 或 链接 · `GET /v1/weibo/posts/transcript/get` | 逐字稿 | $0.0020 / 次 + 识别 $0.0038 / 分钟 |
 
 也叫：Weibo、新浪微博
 
-## 微博的 13 个接口，各取什么
+## 微博的 17 个接口，各取什么
 
 - [微博评论回复](https://dataxapi.com/zh/apis/weibo/comments/replies/list.md)：按评论编号取一页回复：正文、回复者、点赞数、回复的是哪一条、发布时间、IP 属地。
 - [微博评论](https://dataxapi.com/zh/apis/weibo/posts/comments/list.md)：按微博编号取一页评论：正文、评论者、点赞数、回复数、发布时间、IP 属地。
@@ -17,48 +26,66 @@
 - [微博用户资料](https://dataxapi.com/zh/apis/weibo/users/get.md)：按用户编号取微博用户资料：昵称、简介、头像、是否认证和认证说明、粉丝数、关注数、微博数，主页上的转评赞总数、获赞总数，性别和地区。
 - [微博用户微博](https://dataxapi.com/zh/apis/weibo/users/posts/list.md)：按用户编号取一页该用户主页上的微博（原创和转发），新的在前：正文（长微博在这里是截短的）、点赞、评论、转发数、视频播放数、图片、话题、IP 属地、是否置顶。
 - [微博用户搜索](https://dataxapi.com/zh/apis/weibo/users/search.md)：按搜索词取一页微博用户：编号、昵称、头像、主页链接。
+- [微博话题搜索](https://dataxapi.com/zh/apis/weibo/topics/search.md)：按搜索词取一页微博话题：话题名、话题页链接、简介、阅读数、讨论数、封面。
+- [微博转发列表](https://dataxapi.com/zh/apis/weibo/posts/reposts/list.md)：按微博编号或链接取一页转发，新的在前：谁转的、转发时说了什么、转发时间和 IP 属地，转发者的粉丝数和是否认证，这条转发自己的转、评、赞数，以及它是从哪条转发再转出来的（可以用来画传播路径）。
+- [微博按时间搜索](https://dataxapi.com/zh/apis/weibo/posts/timerange/search.md)：按关键词和起止时间搜微博，可以查 2018 年以来的某段时间：正文（长微博给全文）、作者、发布时间、点赞、评论、转发数、图片、话题。可以按时间或热度排。
 - [微博视频和图片下载地址](https://dataxapi.com/zh/apis/weibo/posts/media/get.md)：给一条微博的编号、链接或分享文字，返回视频的各档清晰度（到 4K 的有几档给几档，带宽高、码率、大小、是否带水印和过期时间）、封面，或者每张图片的最大尺寸地址；只对视频微博和图片微博，纯文字的按没有文件返回。地址不用带请求头，过期了再调一次即可。
+- [微博智搜回答与视频](https://dataxapi.com/zh/apis/weibo/ai_search/get.md)：取微博智搜的回答、引用来源和相关视频，查看推荐了哪些内容。可选整屏截图或仅提到品牌时截图。
 - [微博热搜榜（备用版）](https://dataxapi.com/zh/apis/weibo/backup/trends/list.md)：微博热搜榜的备用版，原接口取不到时改调：参数和返回相同，价格更高。
 
 ## 接口
 
-### 备用版 (1)
+### 帖子 (8)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微博热搜榜（备用版）](https://dataxapi.com/zh/apis/weibo/backup/trends/list.md) | `GET /v1/weibo/backup/trends/list` | 热点列表 | $0.0300 / 次 |
+| [微博实时搜索](https://dataxapi.com/zh/apis/weibo/posts/search.md) | 关键词 · `GET /v1/weibo/posts/search` | 内容列表 | $0.0020/次 |
+| [微博按时间搜索](https://dataxapi.com/zh/apis/weibo/posts/timerange/search.md) | 关键词 + 发布时间不早于 + 发布时间不晚于 · `GET /v1/weibo/posts/timerange/search` | 内容列表 | $0.0300/次 |
+| [微博详情](https://dataxapi.com/zh/apis/weibo/posts/get.md) | 帖子编号 或 链接 · `GET /v1/weibo/posts/get` | 内容 | $0.0020/次 |
+| [微博视频和图片下载地址](https://dataxapi.com/zh/apis/weibo/posts/media/get.md) | 帖子编号 或 链接 · `GET /v1/weibo/posts/media/get` | 视频和图片文件 | $0.0020/次 |
+| [微博视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/weibo/posts/transcript/get.md) | 帖子编号 或 链接 · `GET /v1/weibo/posts/transcript/get` | 逐字稿 | $0.0020 / 次 + 识别 $0.0038 / 分钟 |
+| [微博评论](https://dataxapi.com/zh/apis/weibo/posts/comments/list.md) | 帖子编号 或 链接 · `GET /v1/weibo/posts/comments/list` | 评论列表 | $0.0020/次 |
+| [微博点赞用户](https://dataxapi.com/zh/apis/weibo/posts/likers/list.md) | 帖子编号 或 链接 · `GET /v1/weibo/posts/likers/list` | 账号列表 | $0.0020/次 |
+| [微博转发列表](https://dataxapi.com/zh/apis/weibo/posts/reposts/list.md) | 帖子编号 或 链接 · `GET /v1/weibo/posts/reposts/list` | 内容列表 | $0.0020/次 |
 
-### 帖子 (6)
+### 话题 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微博实时搜索](https://dataxapi.com/zh/apis/weibo/posts/search.md) | `GET /v1/weibo/posts/search` | 内容列表 | $0.0020 / 次 |
-| [微博详情](https://dataxapi.com/zh/apis/weibo/posts/get.md) | `GET /v1/weibo/posts/get` | 内容 | $0.0020 / 次 |
-| [微博视频和图片下载地址](https://dataxapi.com/zh/apis/weibo/posts/media/get.md) | `GET /v1/weibo/posts/media/get` | 视频和图片文件 | $0.0020 / 次 |
-| [微博视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/weibo/posts/transcript/get.md) | `GET /v1/weibo/posts/transcript/get` | 逐字稿 | $0.0020 / 次 + 识别 $0.0038 / 分钟 |
-| [微博评论](https://dataxapi.com/zh/apis/weibo/posts/comments/list.md) | `GET /v1/weibo/posts/comments/list` | 评论列表 | $0.0020 / 次 |
-| [微博点赞用户](https://dataxapi.com/zh/apis/weibo/posts/likers/list.md) | `GET /v1/weibo/posts/likers/list` | 账号列表 | $0.0020 / 次 |
+| [微博话题搜索](https://dataxapi.com/zh/apis/weibo/topics/search.md) | 关键词 · `GET /v1/weibo/topics/search` | 话题列表 | $0.0020/次 |
 
 ### 用户 (4)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微博用户搜索](https://dataxapi.com/zh/apis/weibo/users/search.md) | `GET /v1/weibo/users/search` | 账号列表 | $0.0020 / 次 |
-| [微博用户资料](https://dataxapi.com/zh/apis/weibo/users/get.md) | `GET /v1/weibo/users/get` | 账号 | $0.0020 / 次 |
-| [微博用户粉丝列表](https://dataxapi.com/zh/apis/weibo/users/followers/list.md) | `GET /v1/weibo/users/followers/list` | 账号列表 | $0.0020 / 次 |
-| [微博用户微博](https://dataxapi.com/zh/apis/weibo/users/posts/list.md) | `GET /v1/weibo/users/posts/list` | 内容列表 | $0.0020 / 次 |
+| [微博用户搜索](https://dataxapi.com/zh/apis/weibo/users/search.md) | 关键词 · `GET /v1/weibo/users/search` | 账号列表 | $0.0020/次 |
+| [微博用户资料](https://dataxapi.com/zh/apis/weibo/users/get.md) | 用户编号 · `GET /v1/weibo/users/get` | 账号 | $0.0020/次 |
+| [微博用户粉丝列表](https://dataxapi.com/zh/apis/weibo/users/followers/list.md) | 用户编号 · `GET /v1/weibo/users/followers/list` | 账号列表 | $0.0020/次 |
+| [微博用户微博](https://dataxapi.com/zh/apis/weibo/users/posts/list.md) | 用户编号 · `GET /v1/weibo/users/posts/list` | 内容列表 | $0.0020/次 |
 
 ### 评论 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微博评论回复](https://dataxapi.com/zh/apis/weibo/comments/replies/list.md) | `GET /v1/weibo/comments/replies/list` | 评论列表 | $0.0020 / 次 |
+| [微博评论回复](https://dataxapi.com/zh/apis/weibo/comments/replies/list.md) | 评论编号 · `GET /v1/weibo/comments/replies/list` | 评论列表 | $0.0020/次 |
 
 ### 热榜 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微博热搜榜](https://dataxapi.com/zh/apis/weibo/trends/list.md) | `GET /v1/weibo/trends/list` | 热点列表 | $0.0020 / 次 |
+| [微博热搜榜](https://dataxapi.com/zh/apis/weibo/trends/list.md) | 无需参数 · `GET /v1/weibo/trends/list` | 热点列表 | $0.0020/次 |
+
+### 智能搜索 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [微博智搜回答与视频](https://dataxapi.com/zh/apis/weibo/ai_search/get.md) | 问题 · `POST /v1/weibo/ai_search/get` | AI 回答与来源 | $0.02292/次 |
+
+### 备用版 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [微博热搜榜（备用版）](https://dataxapi.com/zh/apis/weibo/backup/trends/list.md) | 无需参数 · `GET /v1/weibo/backup/trends/list` | 热点列表 | $0.0300/次 |
 
 ## 调用前要知道的
 
@@ -94,7 +121,7 @@
 
 ### 微博 API 怎么收费？
 
-按次收费，没有订阅。一次 $0.0020 到 $0.0300，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0020 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 需要微博账号或 Cookie 吗？
 
@@ -136,4 +163,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-15 06:18 UTC。目录修订号 645070b367e79e9e。 [网页版](https://dataxapi.com/zh/apis/weibo/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/weibo/)

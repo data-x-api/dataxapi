@@ -1,6 +1,6 @@
 # X Lists API (X 列表)
 
-3 endpoints read X Lists (X 列表): list posts, members, followers. From $0.0004 to $0.0080 a call. No X login and no cookie; a failed call is free.
+3 endpoints read X Lists (X 列表): list posts, members, followers. From $0.0004 a call. No X login and no cookie; a failed call is free.
 
 Also known as: twitter lists, 推特列表
 
@@ -40,7 +40,7 @@ Posts come back as Post and accounts as Account, the same objects as everywhere 
 
 ### How much does it cost?
 
-Per call, no subscription. From $0.0004 to $0.0080 a call; each endpoint's page shows its own price. 2 endpoints are charged by the item returned, with a least and a most a call. You are charged when data comes back; a failed call costs nothing.
+Per call, no subscription. From $0.0004 a call; each endpoint's page shows its own price. 2 endpoints are charged by the item returned, with a least and a most a call. You are charged when data comes back; a failed call costs nothing.
 
 ### Can I read every follower of a list?
 
@@ -64,4 +64,4 @@ No. You hold one DataXAPI key: no X login, no cookie, no advertiser account.
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-11-20 07:17 UTC. Catalog revision 720fc3ea8dadb865. [HTML version](https://dataxapi.com/apis/x/lists/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/x/lists/)

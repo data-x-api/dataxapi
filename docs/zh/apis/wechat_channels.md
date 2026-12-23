@@ -2,6 +2,15 @@
 
 17 个接口读微信视频号：视频、用户、合集、评论。一次 $0.0150 起。不用登录微信视频号，不用 Cookie；失败不收费。
 
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [微信搜一搜视频号视频搜索](https://dataxapi.com/zh/apis/wechat_channels/videos/search.md) | 关键词 · `GET /v1/wechat_channels/videos/search` | 内容列表 | $0.0200/次 |
+| [微信视频号账号搜索](https://dataxapi.com/zh/apis/wechat_channels/users/search.md) | 关键词 · `GET /v1/wechat_channels/users/search` | 账号列表 | $0.0600/次 |
+| [微信视频号作品分享链接](https://dataxapi.com/zh/apis/wechat_channels/videos/share_link/get.md) | 视频编号 · `GET /v1/wechat_channels/videos/share_link/get` | 视频号分享链接 | $0.0200/次 |
+| [视频号视频下载（文件地址和解密）](https://dataxapi.com/zh/apis/wechat_channels/videos/media/get.md) | 视频编号 或 链接 · `GET /v1/wechat_channels/videos/media/get` | 视频和图片文件 | $0.0200/次 |
+
 也叫：WeChat Channels
 
 ## 微信视频号的 17 个接口，各取什么
@@ -26,47 +35,47 @@
 
 ## 接口
 
-### 备用版 (3)
-
-| 接口 | 请求 | 返回 | 价格 |
-| --- | --- | --- | --- |
-| [微信搜一搜视频号视频搜索（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/videos/search.md) | `GET /v1/wechat_channels/backup/videos/search` | 内容列表 | $0.1 / 次 |
-| [微信视频号账号资料（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/users/get.md) | `GET /v1/wechat_channels/backup/users/get` | 账号 | $0.0300 / 次 |
-| [微信视频号用户作品（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/users/videos/list.md) | `GET /v1/wechat_channels/backup/users/videos/list` | 内容列表 | $0.0600 / 次 |
-
 ### 视频 (7)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微信搜一搜视频号视频搜索](https://dataxapi.com/zh/apis/wechat_channels/videos/search.md) | `GET /v1/wechat_channels/videos/search` | 内容列表 | $0.0200 / 次 |
-| [微信视频号作品详情](https://dataxapi.com/zh/apis/wechat_channels/videos/get.md) | `GET /v1/wechat_channels/videos/get` | 内容 | $0.0200 / 次 |
-| [视频号视频下载（文件地址和解密）](https://dataxapi.com/zh/apis/wechat_channels/videos/media/get.md) | `GET /v1/wechat_channels/videos/media/get` | 视频和图片文件 | $0.0200 / 次 |
-| [微信视频号作品分享链接](https://dataxapi.com/zh/apis/wechat_channels/videos/share_link/get.md) | `GET /v1/wechat_channels/videos/share_link/get` | 视频号分享链接 | $0.0200 / 次 |
-| [视频号视频转文字（逐字稿）](https://dataxapi.com/zh/apis/wechat_channels/videos/transcript/get.md) | `GET /v1/wechat_channels/videos/transcript/get` | 逐字稿 | $0.0200 / 次 + 识别 $0.0038 / 分钟 |
-| [微信视频号作品评论](https://dataxapi.com/zh/apis/wechat_channels/videos/comments/list.md) | `GET /v1/wechat_channels/videos/comments/list` | 评论列表 | $0.0200 / 次 |
-| [微信视频号作品互动数据](https://dataxapi.com/zh/apis/wechat_channels/videos/metrics.md) | `GET /v1/wechat_channels/videos/metrics` | 内容 | $0.0150 / 次 |
+| [微信搜一搜视频号视频搜索](https://dataxapi.com/zh/apis/wechat_channels/videos/search.md) | 关键词 · `GET /v1/wechat_channels/videos/search` | 内容列表 | $0.0200/次 |
+| [微信视频号作品详情](https://dataxapi.com/zh/apis/wechat_channels/videos/get.md) | 视频编号 或 链接 · `GET /v1/wechat_channels/videos/get` | 内容 | $0.0200/次 |
+| [视频号视频下载（文件地址和解密）](https://dataxapi.com/zh/apis/wechat_channels/videos/media/get.md) | 视频编号 或 链接 · `GET /v1/wechat_channels/videos/media/get` | 视频和图片文件 | $0.0200/次 |
+| [微信视频号作品分享链接](https://dataxapi.com/zh/apis/wechat_channels/videos/share_link/get.md) | 视频编号 · `GET /v1/wechat_channels/videos/share_link/get` | 视频号分享链接 | $0.0200/次 |
+| [视频号视频转文字（逐字稿）](https://dataxapi.com/zh/apis/wechat_channels/videos/transcript/get.md) | 视频编号 或 链接 · `GET /v1/wechat_channels/videos/transcript/get` | 逐字稿 | $0.0200 / 次 + 识别 $0.0038 / 分钟 |
+| [微信视频号作品评论](https://dataxapi.com/zh/apis/wechat_channels/videos/comments/list.md) | 视频编号 · `GET /v1/wechat_channels/videos/comments/list` | 评论列表 | $0.0200/次 |
+| [微信视频号作品互动数据](https://dataxapi.com/zh/apis/wechat_channels/videos/metrics.md) | 视频编号 · `GET /v1/wechat_channels/videos/metrics` | 内容 | $0.0150/次 |
 
 ### 用户 (5)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微信视频号账号搜索](https://dataxapi.com/zh/apis/wechat_channels/users/search.md) | `GET /v1/wechat_channels/users/search` | 账号列表 | $0.0600 / 次 |
-| [微信视频号账号资料](https://dataxapi.com/zh/apis/wechat_channels/users/get.md) | `GET /v1/wechat_channels/users/get` | 账号 | $0.0200 / 次 |
-| [微信视频号账号的合集](https://dataxapi.com/zh/apis/wechat_channels/users/collections/list.md) | `GET /v1/wechat_channels/users/collections/list` | 视频号合集列表 | $0.0200 / 次 |
-| [微信视频号直播回放](https://dataxapi.com/zh/apis/wechat_channels/users/live_replays/list.md) | `GET /v1/wechat_channels/users/live_replays/list` | 内容列表 | $0.0200 / 次 |
-| [微信视频号用户作品](https://dataxapi.com/zh/apis/wechat_channels/users/videos/list.md) | `GET /v1/wechat_channels/users/videos/list` | 内容列表 | $0.0200 / 次 |
+| [微信视频号账号搜索](https://dataxapi.com/zh/apis/wechat_channels/users/search.md) | 关键词 · `GET /v1/wechat_channels/users/search` | 账号列表 | $0.0600/次 |
+| [微信视频号账号资料](https://dataxapi.com/zh/apis/wechat_channels/users/get.md) | 用户编号 · `GET /v1/wechat_channels/users/get` | 账号 | $0.0200/次 |
+| [微信视频号账号的合集](https://dataxapi.com/zh/apis/wechat_channels/users/collections/list.md) | 用户编号 · `GET /v1/wechat_channels/users/collections/list` | 视频号合集列表 | $0.0200/次 |
+| [微信视频号直播回放](https://dataxapi.com/zh/apis/wechat_channels/users/live_replays/list.md) | 用户编号 · `GET /v1/wechat_channels/users/live_replays/list` | 内容列表 | $0.0200/次 |
+| [微信视频号用户作品](https://dataxapi.com/zh/apis/wechat_channels/users/videos/list.md) | 用户编号 · `GET /v1/wechat_channels/users/videos/list` | 内容列表 | $0.0200/次 |
 
 ### 合集 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微信视频号合集里的视频](https://dataxapi.com/zh/apis/wechat_channels/collections/videos/list.md) | `GET /v1/wechat_channels/collections/videos/list` | 内容列表 | $0.0200 / 次 |
+| [微信视频号合集里的视频](https://dataxapi.com/zh/apis/wechat_channels/collections/videos/list.md) | 编号 · `GET /v1/wechat_channels/collections/videos/list` | 内容列表 | $0.0200/次 |
 
 ### 评论 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微信视频号评论回复](https://dataxapi.com/zh/apis/wechat_channels/comments/replies/list.md) | `GET /v1/wechat_channels/comments/replies/list` | 评论列表 | $0.0150 / 次 |
+| [微信视频号评论回复](https://dataxapi.com/zh/apis/wechat_channels/comments/replies/list.md) | 评论编号 + 所属内容的编号 · `GET /v1/wechat_channels/comments/replies/list` | 评论列表 | $0.0150/次 |
+
+### 备用版 (3)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [微信搜一搜视频号视频搜索（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/videos/search.md) | 关键词 · `GET /v1/wechat_channels/backup/videos/search` | 内容列表 | $0.1/次 |
+| [微信视频号账号资料（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/users/get.md) | 编号 · `GET /v1/wechat_channels/backup/users/get` | 账号 | $0.0300/次 |
+| [微信视频号用户作品（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/users/videos/list.md) | 编号 · `GET /v1/wechat_channels/backup/users/videos/list` | 内容列表 | $0.0600/次 |
 
 ## 调用前要知道的
 
@@ -100,7 +109,7 @@
 
 ### 微信视频号 API 怎么收费？
 
-按次收费，没有订阅。一次 $0.0150 到 $0.1，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0150 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 需要微信视频号账号或 Cookie 吗？
 
@@ -183,4 +192,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-15 06:18 UTC。目录修订号 645070b367e79e9e。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/)

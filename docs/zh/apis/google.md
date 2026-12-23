@@ -1,29 +1,47 @@
 # Google 广告 API
 
-3 个接口读 Google 广告：广告库、广告主。一次 $0.0020 起。不用登录 Google 广告，不用 Cookie；失败不收费。
+5 个接口读 Google 广告：广告库、广告主。一次 $0.0020 起。不用登录 Google 广告，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Google 广告主搜索](https://dataxapi.com/zh/apis/google/advertisers/search.md) | 关键词 · `GET /v1/google/advertisers/search` | 广告主列表 | $0.0020/次 |
+| [Google 广告详情](https://dataxapi.com/zh/apis/google/ads/get.md) | 广告编号 或 链接 · `GET /v1/google/ads/get` | 广告 | $0.0020/次 |
+| [Google 广告透明度中心视频原片链接](https://dataxapi.com/zh/apis/google/ads/media/get.md) | 广告编号 或 链接 · `GET /v1/google/ads/media/get` | 广告 | $0.0030/次 |
+| [Google 广告主的广告](https://dataxapi.com/zh/apis/google/advertisers/ads/list.md) | 编号 · `GET /v1/google/advertisers/ads/list` | 广告列表 | $0.0020/次 |
 
 也叫：Google Ads、谷歌、谷歌广告、谷歌广告透明度中心
 
-## Google 广告的 3 个接口，各取什么
+## Google 广告的 5 个接口，各取什么
 
 - [Google 广告详情](https://dataxapi.com/zh/apis/google/ads/get.md)：按编号或链接取 Google 广告透明度中心里的一条广告：形态、标题、描述、落地页、图片和视频素材、首次和最近一次展示的时间、展示过的国家或地区、总展示量区间（平台公布时）。
+- [Google 广告透明度中心视频原片链接](https://dataxapi.com/zh/apis/google/ads/media/get.md)：按编号或链接查 Google 广告透明度中心里的一条广告，请求带 view=full 时给出能取到的 YouTube 视频编号和观看链接，或静态图和图上识别出的文字。不是每个版本都有 YouTube 视频：透明度中心自己播放的视频，地址长期有效的给出视频文件地址，只对请求方当时有效的临时地址不给；只有文字的版本只给文字；时长、标题、描述、按钮文字按每个版本能读到的给。有的广告一次要 15 秒左右。
 - [Google 广告主的广告](https://dataxapi.com/zh/apis/google/advertisers/ads/list.md)：按广告主编号取它在 Google 广告透明度中心里的广告：形态（文字、图片、视频）、首次和最近一次展示的时间、广告截图；可限定国家、只看一种形态。一页 40 条；文案和落地页用“Google 广告详情”取。
+- [Google 官网域名广告查询](https://dataxapi.com/zh/apis/google/domains/ads/list.md)：输入网站域名，查 Google 广告透明度中心里把人带到这个网站的广告。每条写明是谁投的，包括为该网站导流的其他广告主。可限定国家，一页最多 40 条。
 - [Google 广告主搜索](https://dataxapi.com/zh/apis/google/advertisers/search.md)：按名称在 Google 广告透明度中心找广告主：编号、名称、登记的国家或地区、平台估计的广告数。拿到的编号用来取这个广告主的广告。
 
 ## 接口
 
-### 广告库 (1)
+### 广告库 (2)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Google 广告详情](https://dataxapi.com/zh/apis/google/ads/get.md) | `GET /v1/google/ads/get` | 广告 | $0.0020 / 次 |
+| [Google 广告详情](https://dataxapi.com/zh/apis/google/ads/get.md) | 广告编号 或 链接 · `GET /v1/google/ads/get` | 广告 | $0.0020/次 |
+| [Google 广告透明度中心视频原片链接](https://dataxapi.com/zh/apis/google/ads/media/get.md) | 广告编号 或 链接 · `GET /v1/google/ads/media/get` | 广告 | $0.0030/次 |
 
 ### 广告主 (2)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Google 广告主搜索](https://dataxapi.com/zh/apis/google/advertisers/search.md) | `GET /v1/google/advertisers/search` | 广告主列表 | $0.0020 / 次 |
-| [Google 广告主的广告](https://dataxapi.com/zh/apis/google/advertisers/ads/list.md) | `GET /v1/google/advertisers/ads/list` | 广告列表 | $0.0020 / 次 |
+| [Google 广告主搜索](https://dataxapi.com/zh/apis/google/advertisers/search.md) | 关键词 · `GET /v1/google/advertisers/search` | 广告主列表 | $0.0020/次 |
+| [Google 广告主的广告](https://dataxapi.com/zh/apis/google/advertisers/ads/list.md) | 编号 · `GET /v1/google/advertisers/ads/list` | 广告列表 | $0.0020/次 |
+
+### 域名 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Google 官网域名广告查询](https://dataxapi.com/zh/apis/google/domains/ads/list.md) | 网站的域名，如 example.com · `GET /v1/google/domains/ads/list` | 广告列表 | $0.0020/次 |
 
 ## 调用前要知道的
 
@@ -73,4 +91,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/google/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/google/)

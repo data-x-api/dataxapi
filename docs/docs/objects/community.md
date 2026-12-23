@@ -1,6 +1,6 @@
 # Community object
 
-3 endpoints on 2 platforms return the Community object with the same 8 fields, so code written for one platform reads the others unchanged. A call costs $0.0004 to $0.0020. It is a preview structure and may still change.
+3 endpoints on 2 platforms return the Community object with the same 8 fields, so code written for one platform reads the others unchanged. A call costs from $0.0004. It is a preview structure and may still change.
 
 For machines: [community schema](https://dataxapi.com/openapi.json#/components/schemas/community), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -91,4 +91,4 @@ One item from `reddit.subreddits.get`, as recorded 2026-10-12 22:02 UTC. Names, 
 
 ---
 
-Last checked 2026-12-03 06:20 UTC. Catalog revision 19eb75f301ff1b75. [HTML version](https://dataxapi.com/docs/objects/community/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/docs/objects/community/)

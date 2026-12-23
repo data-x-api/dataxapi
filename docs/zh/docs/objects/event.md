@@ -1,6 +1,6 @@
 # Event（活动）对象
 
-Event（活动）对象有 18 个字段，由Facebook的 2 个接口返回。每次调用 $0.0007 到 $0.0020。它是预览结构，之后可能调整。
+Event（活动）对象有 18 个字段，由Facebook的 2 个接口返回。每次调用 $0.0007 起。它是预览结构，之后可能调整。
 
 给机器读：[event schema](https://dataxapi.com/openapi.json#/components/schemas/event)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -74,4 +74,4 @@ Event（活动）对象有 18 个字段，由Facebook的 2 个接口返回。每
 
 ---
 
-最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/docs/objects/event/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/docs/objects/event/)

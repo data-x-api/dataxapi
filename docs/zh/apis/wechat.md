@@ -1,10 +1,19 @@
 # 微信搜一搜 API
 
-6 个接口读微信搜一搜：帖子、公众号、关键词、index、miniprograms。一次 $0.0200 起。不用登录微信搜一搜，不用 Cookie；失败不收费。
+7 个接口读微信搜一搜：帖子、公众号、关键词、index、miniprograms。一次 $0.0200 起。不用登录微信搜一搜，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [微信搜一搜综合搜索](https://dataxapi.com/zh/apis/wechat/posts/search.md) | 关键词 · `GET /v1/wechat/posts/search` | 内容列表 | $0.0200/次 |
+| [微信公众号实时查找](https://dataxapi.com/zh/apis/wechat/accounts/search.md) | 关键词 · `GET /v1/wechat/accounts/search` | 账号列表 | $0.0200/次 |
+| [微信小程序搜索](https://dataxapi.com/zh/apis/wechat/miniprograms/search.md) | 关键词 · `GET /v1/wechat/miniprograms/search` | 小程序列表 | $0.1/次 |
+| [微信搜一搜 AI 回答（测试中）](https://dataxapi.com/zh/apis/wechat/ai_search/get.md) | 问题 · `POST /v1/wechat/ai_search/get` | AI 回答与来源 | $0.25356/次 |
 
 也叫：WeChat Search、微信搜索
 
-## 微信搜一搜的 6 个接口，各取什么
+## 微信搜一搜的 7 个接口，各取什么
 
 - [微信搜一搜综合搜索](https://dataxapi.com/zh/apis/wechat/posts/search.md)：按搜索词在微信搜一搜里取一页结果，公众号文章和视频号视频混在一起，每条用 type 标明是文章还是视频；可按相关、最新或最热排、按发布时间筛，也可只搜文章或只搜视频：标题或文案、来源账号名称、发布时间，文章带链接（有的带阅读数档位），视频带点赞和收藏数。搜一搜不给账号编号。
 - [微信搜一搜综合搜索（备用版）](https://dataxapi.com/zh/apis/wechat/backup/posts/search.md)：wechat.posts.search 的备用版：参数和返回相同，另一来源，单独计价。视频不带收藏数。
@@ -12,44 +21,51 @@
 - [微信指数](https://dataxapi.com/zh/apis/wechat/index/keywords/history.md)：按关键词取它最近 30 天的微信指数，一天一个数。微信指数是微信综合搜索、文章、朋友圈等算出的热度分，不是搜索次数，不能和抖音、小红书的指数比；日期是中国时间（UTC+8）的自然日。
 - [微信搜一搜推荐词](https://dataxapi.com/zh/apis/wechat/keywords/related.md)：按关键词取微信搜一搜在搜索框里给的联想推荐词，按搜一搜列出的顺序排，一次约 10 个。只有词和名次，没有指数。
 - [微信小程序搜索](https://dataxapi.com/zh/apis/wechat/miniprograms/search.md)：按搜索词在微信搜一搜里找小程序，取第一页（约 25 个）：名称、简介、图标、原始编号和 AppID、主体名称和是否认证、平台显示的最近使用人数、是否小游戏。
+- [微信搜一搜 AI 回答（测试中）](https://dataxapi.com/zh/apis/wechat/ai_search/get.md)：取微信搜一搜的 AI 回答、引用来源和推荐追问。实测慢时约 43 分钟，请单独查询。可选整屏截图或仅提到品牌时截图。用登录账号采集，回答可能受账号习惯影响。
 
 ## 接口
 
-### 备用版 (1)
-
-| 接口 | 请求 | 返回 | 价格 |
-| --- | --- | --- | --- |
-| [微信搜一搜综合搜索（备用版）](https://dataxapi.com/zh/apis/wechat/backup/posts/search.md) | `GET /v1/wechat/backup/posts/search` | 内容列表 | $0.1 / 次 |
-
 ### 帖子 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微信搜一搜综合搜索](https://dataxapi.com/zh/apis/wechat/posts/search.md) | `GET /v1/wechat/posts/search` | 内容列表 | $0.0200 / 次 |
+| [微信搜一搜综合搜索](https://dataxapi.com/zh/apis/wechat/posts/search.md) | 关键词 · `GET /v1/wechat/posts/search` | 内容列表 | $0.0200/次 |
 
 ### 公众号 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微信公众号实时查找](https://dataxapi.com/zh/apis/wechat/accounts/search.md) | `GET /v1/wechat/accounts/search` | 账号列表 | $0.0200 / 次 |
+| [微信公众号实时查找](https://dataxapi.com/zh/apis/wechat/accounts/search.md) | 关键词 · `GET /v1/wechat/accounts/search` | 账号列表 | $0.0200/次 |
 
 ### 关键词 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微信搜一搜推荐词](https://dataxapi.com/zh/apis/wechat/keywords/related.md) | `GET /v1/wechat/keywords/related` | 关联词列表 | $0.1 / 次 |
+| [微信搜一搜推荐词](https://dataxapi.com/zh/apis/wechat/keywords/related.md) | 要查的关键词 · `GET /v1/wechat/keywords/related` | 关联词列表 | $0.1/次 |
 
-### Index (1)
+### 微信指数 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微信指数](https://dataxapi.com/zh/apis/wechat/index/keywords/history.md) | `GET /v1/wechat/index/keywords/history` | 关键词指数历史列表 | $0.1 / 次 |
+| [微信指数](https://dataxapi.com/zh/apis/wechat/index/keywords/history.md) | 要查的关键词 · `GET /v1/wechat/index/keywords/history` | 关键词指数历史列表 | $0.1/次 |
 
-### Miniprograms (1)
+### 小程序 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [微信小程序搜索](https://dataxapi.com/zh/apis/wechat/miniprograms/search.md) | `GET /v1/wechat/miniprograms/search` | 小程序列表 | $0.1 / 次 |
+| [微信小程序搜索](https://dataxapi.com/zh/apis/wechat/miniprograms/search.md) | 关键词 · `GET /v1/wechat/miniprograms/search` | 小程序列表 | $0.1/次 |
+
+### 智能搜索 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [微信搜一搜 AI 回答（测试中）](https://dataxapi.com/zh/apis/wechat/ai_search/get.md) | 问题 · `POST /v1/wechat/ai_search/get` | AI 回答与来源 | $0.25356/次 |
+
+### 备用版 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [微信搜一搜综合搜索（备用版）](https://dataxapi.com/zh/apis/wechat/backup/posts/search.md) | 关键词 · `GET /v1/wechat/backup/posts/search` | 内容列表 | $0.1/次 |
 
 ## 调用前要知道的
 
@@ -80,7 +96,7 @@
 
 ### 微信搜一搜 API 怎么收费？
 
-按次收费，没有订阅。一次 $0.0200 到 $0.1，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0200 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 需要微信搜一搜账号或 Cookie 吗？
 
@@ -163,4 +179,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/wechat/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/wechat/)

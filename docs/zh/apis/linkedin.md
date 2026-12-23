@@ -1,10 +1,19 @@
 # LinkedIn API
 
-7 个接口读 LinkedIn：帖子、公司、广告库。一次 $0.0020 起。不用登录 LinkedIn，不用 Cookie；失败不收费。
+13 个接口读 LinkedIn：帖子、公司、广告库。一次 $0.0008 起。不用登录 LinkedIn，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [LinkedIn 广告库搜索](https://dataxapi.com/zh/apis/linkedin/ads/search.md) | 关键词 · `GET /v1/linkedin/ads/search` | 广告列表 | $0.0020/次 |
+| [LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search.md) | 关键词 · `GET /v1/linkedin/posts/search` | 内容列表 | $0.0020/次 |
+| [LinkedIn 职位搜索](https://dataxapi.com/zh/apis/linkedin/jobs/search.md) | 关键词 · `GET /v1/linkedin/jobs/search` | 职位列表 | $0.0008/次 |
+| [LinkedIn 公司搜索](https://dataxapi.com/zh/apis/linkedin/companies/search.md) | 关键词 · `GET /v1/linkedin/companies/search` | 账号列表 | $0.0080/次 |
 
 也叫：领英
 
-## LinkedIn 的 7 个接口，各取什么
+## LinkedIn 的 13 个接口，各取什么
 
 - [LinkedIn 广告详情](https://dataxapi.com/zh/apis/linkedin/ads/get.md)：按编号或链接取 LinkedIn 广告库里的一条广告：广告主、文案、标题、图片和视频素材、落地页、投放起止时间、展示量档位、定向的语言和地区。
 - [LinkedIn 广告库搜索](https://dataxapi.com/zh/apis/linkedin/ads/search.md)：按关键词或公司名搜 LinkedIn 广告库里的广告：广告主、文案、标题、图片和视频素材、落地页、投放起止时间、展示量档位、定向的语言和地区；可限定国家。
@@ -13,30 +22,52 @@
 - [LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get.md)：按帖子编号或链接取一条 LinkedIn 帖子：正文、作者、发布时间、点赞（全部心情）数、评论数、图片。
 - [LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search.md)：按搜索词找公开的 LinkedIn 帖子：正文、作者、发布时间、点赞（全部心情）数、评论数；可限定最近多久之内发布。结果来自网页搜索引擎对 LinkedIn 的收录，不是 LinkedIn 站内搜索，不保证全。
 - [LinkedIn 视频字幕](https://dataxapi.com/zh/apis/linkedin/posts/transcript/get.md)：按帖子编号或链接取 LinkedIn 帖子里的视频说的话，全文。只有平台自己为视频公开了文字稿的帖子才有，多数视频没有。
+- [LinkedIn 个人主页](https://dataxapi.com/zh/apis/linkedin/users/get.md)：按个人主页链接里的账号名取一个人公开的 LinkedIn 主页：姓名、头衔、简介、所在地、关注者数、人脉数、工作经历、教育经历、技能。只有主页上公开的内容，不含邮箱、电话等联系方式。
+- [LinkedIn 个人帖子](https://dataxapi.com/zh/apis/linkedin/users/posts/list.md)：按个人主页链接里的账号名取这个人在 LinkedIn 上发的帖子，从新到旧：正文、发布时间、心情数、评论数、转发数、图片。一页最多 50 条，可往后翻。只给本人发的，不给他转发的别人的帖子。
+- [LinkedIn 职位搜索](https://dataxapi.com/zh/apis/linkedin/jobs/search.md)：按关键词（可加地点）搜 LinkedIn 上公开的职位：职位名称、招聘公司及其主页和标志、工作地点、职位链接。一页 10 个，可往后翻。不带职位描述、薪资和发布日期。
+- [LinkedIn 公司搜索](https://dataxapi.com/zh/apis/linkedin/companies/search.md)：按关键词搜 LinkedIn 公司主页，一次最多 20 家，不翻页：公司编号、账号名、名称、标志、行业、所在地。账号名可直接传给公司主页和公司帖子接口。
+- [LinkedIn 帖子评论](https://dataxapi.com/zh/apis/linkedin/posts/comments/list.md)：按帖子链接取一条 LinkedIn 帖子下最新的 20 条评论，不翻页：正文、发布时间、点赞数、回复数、是否置顶或编辑过，评论者的名字、账号名、头像和主页上的头衔。
+- [领英职位详情](https://dataxapi.com/zh/apis/linkedin/jobs/get.md)：用职位编号查领英（LinkedIn）职位的公司、地点、职位说明、发布时间和申请链接。
 
 ## 接口
 
-### 帖子 (3)
+### 帖子 (4)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search.md) | `GET /v1/linkedin/posts/search` | 内容列表 | $0.0020 / 次 |
-| [LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get.md) | `GET /v1/linkedin/posts/get` | 内容 | $0.0020 / 次 |
-| [LinkedIn 视频字幕](https://dataxapi.com/zh/apis/linkedin/posts/transcript/get.md) | `GET /v1/linkedin/posts/transcript/get` | 逐字稿 | $0.0020 / 次 |
+| [LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search.md) | 关键词 · `GET /v1/linkedin/posts/search` | 内容列表 | $0.0020/次 |
+| [LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get.md) | 帖子编号 或 链接 · `GET /v1/linkedin/posts/get` | 内容 | $0.0020/次 |
+| [LinkedIn 视频字幕](https://dataxapi.com/zh/apis/linkedin/posts/transcript/get.md) | 帖子编号 或 链接 · `GET /v1/linkedin/posts/transcript/get` | 逐字稿 | $0.0020/次 |
+| [LinkedIn 帖子评论](https://dataxapi.com/zh/apis/linkedin/posts/comments/list.md) | 链接 · `GET /v1/linkedin/posts/comments/list` | 评论列表 | $0.0050/次 |
 
-### 公司 (2)
+### 用户 (2)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [LinkedIn 公司主页](https://dataxapi.com/zh/apis/linkedin/companies/get.md) | `GET /v1/linkedin/companies/get` | 账号 | $0.0020 / 次 |
-| [LinkedIn 公司帖子](https://dataxapi.com/zh/apis/linkedin/companies/posts/list.md) | `GET /v1/linkedin/companies/posts/list` | 内容列表 | $0.0020 / 次 |
+| [LinkedIn 个人主页](https://dataxapi.com/zh/apis/linkedin/users/get.md) | 用户名 或 链接 · `GET /v1/linkedin/users/get` | 账号 | $0.0040/次 |
+| [LinkedIn 个人帖子](https://dataxapi.com/zh/apis/linkedin/users/posts/list.md) | 用户名 或 链接 · `GET /v1/linkedin/users/posts/list` | 内容列表 | $0.0080/次 |
+
+### 公司 (3)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [LinkedIn 公司搜索](https://dataxapi.com/zh/apis/linkedin/companies/search.md) | 关键词 · `GET /v1/linkedin/companies/search` | 账号列表 | $0.0080/次 |
+| [LinkedIn 公司主页](https://dataxapi.com/zh/apis/linkedin/companies/get.md) | 用户名 或 链接 · `GET /v1/linkedin/companies/get` | 账号 | $0.0020/次 |
+| [LinkedIn 公司帖子](https://dataxapi.com/zh/apis/linkedin/companies/posts/list.md) | 用户名 或 链接 · `GET /v1/linkedin/companies/posts/list` | 内容列表 | $0.0020/次 |
 
 ### 广告库 (2)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [LinkedIn 广告库搜索](https://dataxapi.com/zh/apis/linkedin/ads/search.md) | `GET /v1/linkedin/ads/search` | 广告列表 | $0.0020 / 次 |
-| [LinkedIn 广告详情](https://dataxapi.com/zh/apis/linkedin/ads/get.md) | `GET /v1/linkedin/ads/get` | 广告 | $0.0020 / 次 |
+| [LinkedIn 广告库搜索](https://dataxapi.com/zh/apis/linkedin/ads/search.md) | 关键词 · `GET /v1/linkedin/ads/search` | 广告列表 | $0.0020/次 |
+| [LinkedIn 广告详情](https://dataxapi.com/zh/apis/linkedin/ads/get.md) | 广告编号 或 链接 · `GET /v1/linkedin/ads/get` | 广告 | $0.0020/次 |
+
+### 职位 (2)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [LinkedIn 职位搜索](https://dataxapi.com/zh/apis/linkedin/jobs/search.md) | 关键词 · `GET /v1/linkedin/jobs/search` | 职位列表 | $0.0008/次 |
+| [领英职位详情](https://dataxapi.com/zh/apis/linkedin/jobs/get.md) | 编号 · `GET /v1/linkedin/jobs/get` | 招聘职位 | $0.0030/次 |
 
 ## 调用前要知道的
 
@@ -90,4 +121,4 @@ LinkedIn 的 7 个接口各取一份录制的真实返回，平台原始 JSON �
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/linkedin/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/linkedin/)

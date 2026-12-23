@@ -14,11 +14,14 @@
 
 ## 能拿到什么
 
-2026-10-12 22:05 UTC 录下的真实返回，这里是前 1 行。
+数字、价格和日期录制于 2026-10-12 22:05 UTC，名称和文字为示意。
 
-| 字段 | 值 |
+| 字段 | 内容 |
 | --- | --- |
-| format | image |
+| 标题 | Start cloud security with the kit made for beginners |
+| 文案 | Start cloud security with the kit made for beginners |
+| 广告主名称 | Northside Coffee |
+| 素材形态 | image |
 
 ## 参数
 
@@ -84,7 +87,7 @@
 | 一次调用（一页）最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.0100；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -352,13 +355,13 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 广告数据的一部分。同一把 Key 还能用：社交媒体、达人、电商。
+这是 DataXAPI 广告数据的一部分。同一把 Key 还能用：社交媒体、达人、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 同一件事的其他平台：[Meta 广告库搜索](https://dataxapi.com/zh/apis/meta/ads/search/)、[TikTok 广告库搜索](https://dataxapi.com/zh/apis/tiktok/ads/search/)、[TikTok 创意中心热门广告搜索](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/search/)
 
-其他平台的广告数据：[Google 广告详情](https://dataxapi.com/zh/apis/google/ads/get/)、[Google 广告主的广告](https://dataxapi.com/zh/apis/google/advertisers/ads/list/)、[Meta 广告详情](https://dataxapi.com/zh/apis/meta/ads/get/)、[Meta 广告主的广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/list/)、[TikTok 广告库广告详情](https://dataxapi.com/zh/apis/tiktok/ads/get/)、[TikTok 创意中心热门广告详情](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/get/)、[Google 广告主搜索](https://dataxapi.com/zh/apis/google/advertisers/search/)、[Meta 广告主搜索](https://dataxapi.com/zh/apis/meta/advertisers/search/)
+其他平台的广告数据：[Google 广告详情](https://dataxapi.com/zh/apis/google/ads/get/)、[Google 广告透明度中心视频原片链接](https://dataxapi.com/zh/apis/google/ads/media/get/)、[Google 广告主的广告](https://dataxapi.com/zh/apis/google/advertisers/ads/list/)、[Google 官网域名广告查询](https://dataxapi.com/zh/apis/google/domains/ads/list/)、[Meta 广告详情](https://dataxapi.com/zh/apis/meta/ads/get/)、[Meta 广告库历史搜索](https://dataxapi.com/zh/apis/meta/ads/history/search/)、[Meta 广告主的广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/list/)、[Meta 广告主历史广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/history/list/)、[TikTok 广告库按国家搜索](https://dataxapi.com/zh/apis/tiktok/ads/region/search/)、[TikTok 广告库广告详情](https://dataxapi.com/zh/apis/tiktok/ads/get/)、[TikTok 创意中心热门广告详情](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/get/)、[TikTok 创意中心热门广告素材详情](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/get/)、[TikTok 创意中心按国家查热门广告](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/list/)、[TikTok 热门广告搜索（关键词与投放国家）](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/search/)、[Google 广告主搜索](https://dataxapi.com/zh/apis/google/advertisers/search/)
 
-LinkedIn的接口：[LinkedIn 广告详情](https://dataxapi.com/zh/apis/linkedin/ads/get/)、[LinkedIn 广告库搜索](https://dataxapi.com/zh/apis/linkedin/ads/search/)、[LinkedIn 公司主页](https://dataxapi.com/zh/apis/linkedin/companies/get/)、[LinkedIn 公司帖子](https://dataxapi.com/zh/apis/linkedin/companies/posts/list/)、[LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get/)、[LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search/)、[LinkedIn 视频字幕](https://dataxapi.com/zh/apis/linkedin/posts/transcript/get/)
+LinkedIn的接口：[LinkedIn 广告详情](https://dataxapi.com/zh/apis/linkedin/ads/get/)、[LinkedIn 广告库搜索](https://dataxapi.com/zh/apis/linkedin/ads/search/)、[LinkedIn 公司主页](https://dataxapi.com/zh/apis/linkedin/companies/get/)、[LinkedIn 公司帖子](https://dataxapi.com/zh/apis/linkedin/companies/posts/list/)、[LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get/)、[LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search/)、[LinkedIn 视频字幕](https://dataxapi.com/zh/apis/linkedin/posts/transcript/get/)、[LinkedIn 个人主页](https://dataxapi.com/zh/apis/linkedin/users/get/)、[LinkedIn 个人帖子](https://dataxapi.com/zh/apis/linkedin/users/posts/list/)、[LinkedIn 职位搜索](https://dataxapi.com/zh/apis/linkedin/jobs/search/)、[LinkedIn 公司搜索](https://dataxapi.com/zh/apis/linkedin/companies/search/)、[LinkedIn 帖子评论](https://dataxapi.com/zh/apis/linkedin/posts/comments/list/)、[领英职位详情](https://dataxapi.com/zh/apis/linkedin/jobs/get/)
 
 怎么做和常见问题：[LinkedIn 广告库 API：按关键词或公司名查广告（2026）](https://dataxapi.com/zh/answers/linkedin-ad-library-api/)
 
@@ -382,4 +385,4 @@ $0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/linkedin/ads/search/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/linkedin/ads/search/)

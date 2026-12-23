@@ -1,10 +1,19 @@
 # Reddit API
 
-11 endpoints read Reddit: posts, users, communities, trends. From $0.0020 a call. No Reddit login and no cookie; a failed call is free.
+13 endpoints read Reddit: posts, users, communities, trends. From $0.0008 a call. No Reddit login and no cookie; a failed call is free.
 
-> 11 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 13 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| Reddit post search | Keyword · `GET /v1/reddit/posts/search` | Post list | $0.0020/call |
+| Reddit user profile | Username · `GET /v1/reddit/users/get` | Account | $0.0020/call |
+| Reddit community profile | ID · `GET /v1/reddit/subreddits/get` | Community | $0.0020/call |
+| Reddit video transcript | Post ID or URL · `GET /v1/reddit/posts/transcript/get` | Transcript | $0.0020/call |
 
 ## reddit.posts.comments.list
 
@@ -104,3 +113,21 @@ Get what is said in the video of a Reddit post by ID or link: the captions Reddi
 - Request: `GET /v1/reddit/posts/transcript/get`
 - Parameters: `id`, `url`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/reddit/posts/transcript/get.md
+
+## reddit.subreddits.posts.search
+
+Search the posts of one Reddit community by keyword, by relevance or newest first: title, author, score, comment count, time posted, link. 25 a page, with more pages behind a cursor. Up to 25 items a call; $0.0008 per call. Errors and timeouts are not charged.
+
+- Name: Reddit community search API
+- Request: `GET /v1/reddit/subreddits/posts/search`
+- Parameters: `id` (required), `query` (required), `sort`, `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/reddit/subreddits/posts/search.md
+
+## reddit.users.comments.list
+
+Get a page of the comments a Reddit user has made, by username, newest or top score first: text, time, score and the ID of the post each is under. 100 a page, with more pages behind a cursor. Up to 100 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: Reddit user comments API
+- Request: `GET /v1/reddit/users/comments/list`
+- Parameters: `username` (required), `sort`, `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/reddit/users/comments/list.md

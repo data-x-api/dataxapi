@@ -1,6 +1,6 @@
 # Media files object
 
-9 endpoints on 8 platforms return the Media files object with the same 29 fields, so code written for one platform reads the others unchanged. A call costs $0.0020 to $0.0200.
+9 endpoints on 8 platforms return the Media files object with the same 29 fields, so code written for one platform reads the others unchanged. A call costs from $0.0020.
 
 For machines: [media schema](https://dataxapi.com/openapi.json#/components/schemas/media), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -197,4 +197,4 @@ One item from `douyin.videos.media.get`, as recorded 2026-10-12 18:41 UTC. Names
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/media/)
+Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/docs/objects/media/)

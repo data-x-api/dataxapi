@@ -9,19 +9,19 @@
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页 30 条, 一页，带翻下一页的游标
 - 返回标准的内容结构，各平台相同
+- 没有用户编号？[B站UP主搜索](https://dataxapi.com/zh/apis/bilibili/users/search/) → `id` · 两步各调一次共 $0.0040
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=bilibili.users.videos.list&params=%7B%22id%22%3A%228047632%22%7D)
 - 英文名：[Bilibili user videos API](https://dataxapi.com/apis/bilibili/users/videos/list/)
 
 ## 能拿到什么
 
-2026-10-12 18:47 UTC 录下的真实返回，这里是前 4 行。
+2026-10-12 18:47 UTC 录制的样例，不随输入变化。名称已脱敏，— 表示样例中没有该值。
 
-| 字段 | 值 |
-| --- | --- |
-| type | video |
-| published_at | 2026-10-09 09:00 UTC |
-| metrics.comments | 2,707 |
-| metrics.views | 2,166,840 |
+| 标题或正文 | 作者 | 评论 | 播放 | 发布时间 (UTC) |
+| --- | --- | --- | --- | --- |
+| 影视飓风的直升机？怪东西分享9… | 影… | 2,707 | 2,166,840 | 2026-10-09 09:00 |
+| 面具比命还重要？墨西哥摔跤手的生活，有多疯… | 影… | 3,700 | 4,974,461 | 2026-09-29 09:00 |
+| 三个两亿像素？OPPO Find X10 Pro Max… | 影… | 1,544 | 1,266,614 | 2026-09-28 09:00 |
 
 ## 参数
 
@@ -45,11 +45,11 @@
 | `url` | 链接 | 能直接打开的链接。 | `compact` | 有 |
 | `type` | 文本 | 内容形态。取值：`video`、`image`、`text`、`article`。 | `compact` | 有 |
 | `title` | 文本 | 标题。 | `compact` | 有 |
-| `text` | 文本 | 正文。长文本：精简档只保留前 500 个字符，并在 `warnings` 里写明。 | `compact` | 可能没有 |
+| `text` | 文本 | 正文。长文本：精简档只保留前 500 个字符，并在 `warnings` 里写明。 | `compact` | 有 |
 | `lang` | 文本 | 正文的语言。 | `standard` | 这个接口不提供 |
 | `published_at` | 时间 | 发布时间。 | `compact` | 有 |
 | `author` | 对象 | 作者。 | `compact` | 有 |
-| `author.id` | 文本 | 作者的账号编号。 | `compact` | 可能没有 |
+| `author.id` | 文本 | 作者的账号编号。 | `compact` | 有 |
 | `author.username` | 文本 | 作者的账号名。 | `compact` | 平台没有 |
 | `author.name` | 文本 | 作者的显示名。 | `compact` | 有 |
 | `author.avatar_url` | 链接 | 作者头像。 | `standard` | 这个接口不提供 |
@@ -57,7 +57,7 @@
 | `author.followers` | 整数 | 作者的粉丝数。 | `standard` | 这个接口不提供 |
 | `metrics` | 对象 | 互动数。 | `compact` | 有 |
 | `metrics.likes` | 整数 | 点赞数。 | `compact` | 这个接口不提供 |
-| `metrics.comments` | 整数 | 评论数。 | `compact` | 可能没有 |
+| `metrics.comments` | 整数 | 评论数。 | `compact` | 有 |
 | `metrics.shares` | 整数 | 分享数。 | `compact` | 这个接口不提供 |
 | `metrics.favorites` | 整数 | 收藏数。 | `compact` | 这个接口不提供 |
 | `metrics.views` | 整数 | 播放或阅读数。 | `compact` | 有 |
@@ -82,8 +82,6 @@
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-带 `id` 时：`text`、`metrics.comments`、`author.id` 可能没有；每次返回的 `meta.unavailable` 写明这一次给不了哪些。
-
 每条数据的典型体积：`compact` 648 B、`standard` 648 B、`full` 802 B（按 2026-10-12 18:47 UTC 录下的那次返回量的）。
 
 ## 翻页
@@ -102,7 +100,7 @@
 | 一次调用（一页）最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 4 页：一次请求最多 $0.0080；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-22 06:21 UTC，按价目版本 118，2026-12-21 18:52 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -401,11 +399,11 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商。
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 同一件事的其他平台：[抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list/)、[快手用户作品](https://dataxapi.com/zh/apis/kuaishou/users/videos/list/)、[Telegram 频道消息](https://dataxapi.com/zh/apis/telegram/channels/messages/list/)、[Facebook 主页帖子](https://dataxapi.com/zh/apis/facebook/pages/posts/list/)、[LinkedIn 公司帖子](https://dataxapi.com/zh/apis/linkedin/companies/posts/list/)、[Threads 用户帖子](https://dataxapi.com/zh/apis/threads/users/posts/list/)、[Instagram 用户帖子](https://dataxapi.com/zh/apis/instagram/users/posts/list/)、[TikTok 用户作品](https://dataxapi.com/zh/apis/tiktok/users/videos/list/)、[微博用户微博](https://dataxapi.com/zh/apis/weibo/users/posts/list/)、[X 用户帖子列表](https://dataxapi.com/zh/apis/x/users/posts/list/)、[小红书用户笔记](https://dataxapi.com/zh/apis/xiaohongshu/users/notes/list/)、[YouTube 频道视频](https://dataxapi.com/zh/apis/youtube/channels/videos/list/)、[微信视频号用户作品](https://dataxapi.com/zh/apis/wechat_channels/users/videos/list/)、[微信公众号文章列表](https://dataxapi.com/zh/apis/wechat_mp/accounts/articles/list/)、[微信视频号用户作品（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/users/videos/list/)、[Reddit 用户帖子](https://dataxapi.com/zh/apis/reddit/users/posts/list/)、[知乎用户回答](https://dataxapi.com/zh/apis/zhihu/users/answers/list/)、[知乎用户文章](https://dataxapi.com/zh/apis/zhihu/users/articles/list/)、[知乎用户想法](https://dataxapi.com/zh/apis/zhihu/users/pins/list/)、[B站用户投稿（备用版）](https://dataxapi.com/zh/apis/bilibili/backup/users/videos/list/)、[抖音用户视频（备用版）](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list/)
 
-B站的接口：[B站评论回复](https://dataxapi.com/zh/apis/bilibili/comments/replies/list/)、[B站热搜榜](https://dataxapi.com/zh/apis/bilibili/trends/list/)、[B站用户资料](https://dataxapi.com/zh/apis/bilibili/users/get/)、[B站用户投稿](https://dataxapi.com/zh/apis/bilibili/users/videos/list/)、[B站视频评论](https://dataxapi.com/zh/apis/bilibili/videos/comments/list/)、[B站视频详情](https://dataxapi.com/zh/apis/bilibili/videos/get/)、[B站视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/bilibili/videos/transcript/get/)、[B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search/)、[B站综合热门](https://dataxapi.com/zh/apis/bilibili/videos/trending/)、[B 站视频和音频下载地址](https://dataxapi.com/zh/apis/bilibili/videos/media/get/)、[B站用户投稿（备用版）](https://dataxapi.com/zh/apis/bilibili/backup/users/videos/list/)
+B站的接口：[B站评论回复](https://dataxapi.com/zh/apis/bilibili/comments/replies/list/)、[B站热搜榜](https://dataxapi.com/zh/apis/bilibili/trends/list/)、[B站用户资料](https://dataxapi.com/zh/apis/bilibili/users/get/)、[B站用户投稿](https://dataxapi.com/zh/apis/bilibili/users/videos/list/)、[B站视频评论](https://dataxapi.com/zh/apis/bilibili/videos/comments/list/)、[B站视频详情](https://dataxapi.com/zh/apis/bilibili/videos/get/)、[B站视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/bilibili/videos/transcript/get/)、[B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search/)、[B站综合热门](https://dataxapi.com/zh/apis/bilibili/videos/trending/)、[B站UP主搜索](https://dataxapi.com/zh/apis/bilibili/users/search/)、[B站视频弹幕](https://dataxapi.com/zh/apis/bilibili/videos/danmaku/list/)、[B 站视频和音频下载地址](https://dataxapi.com/zh/apis/bilibili/videos/media/get/)、[B站用户动态](https://dataxapi.com/zh/apis/bilibili/users/posts/list/)、[B站用户投稿（备用版）](https://dataxapi.com/zh/apis/bilibili/backup/users/videos/list/)
 
 怎么做和常见问题：[B 站 412 和 wbi 是什么（2026）](https://dataxapi.com/zh/answers/bilibili-412-wbi/)、[B 站评论怎么批量导出（2026）](https://dataxapi.com/zh/answers/export-bilibili-comments/)、[B 站 -352 风控校验失败是什么意思（2026）](https://dataxapi.com/zh/answers/bilibili-352-risk-control/)、[B 站 API 校验密匙错误（-3）是什么意思（2026）](https://dataxapi.com/zh/answers/bilibili-api-key-error-minus-3/)、[B站 API 有哪些？视频、评论、UP 主数据怎么取（2026）](https://dataxapi.com/zh/answers/bilibili-data-apis/)、[B站 MCP：在 Claude、Cursor 里查 B站视频和评论（2026）](https://dataxapi.com/zh/answers/bilibili-mcp/)、[B站 BV 号、av 号、mid 是什么？怎么从链接里拿（2026）](https://dataxapi.com/zh/answers/bilibili-bv-aid-mid/)、[给 AI 和 agent 用的B站数据接口：返回省 token、Claude 和 Cursor 直接调（2026）](https://dataxapi.com/zh/answers/bilibili-api-for-ai-agents/)
 
@@ -433,4 +431,4 @@ $0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次
 
 ---
 
-最后核对于 2026-12-22 06:21 UTC。目录修订号 ade5a521af1ab953。 [网页版](https://dataxapi.com/zh/apis/bilibili/users/videos/list/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/bilibili/users/videos/list/)

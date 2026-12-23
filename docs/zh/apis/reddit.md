@@ -1,10 +1,19 @@
 # Reddit API
 
-11 个接口读 Reddit：帖子、用户、社区、热榜。一次 $0.0020 起。不用登录 Reddit，不用 Cookie；失败不收费。
+13 个接口读 Reddit：帖子、用户、社区、热榜。一次 $0.0008 起。不用登录 Reddit，不用 Cookie；失败不收费。
+
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Reddit 帖子搜索](https://dataxapi.com/zh/apis/reddit/posts/search.md) | 关键词 · `GET /v1/reddit/posts/search` | 内容列表 | $0.0020/次 |
+| [Reddit 用户资料](https://dataxapi.com/zh/apis/reddit/users/get.md) | 用户名 · `GET /v1/reddit/users/get` | 账号 | $0.0020/次 |
+| [Reddit 社区资料](https://dataxapi.com/zh/apis/reddit/subreddits/get.md) | 编号 · `GET /v1/reddit/subreddits/get` | 社区 | $0.0020/次 |
+| [Reddit 视频字幕](https://dataxapi.com/zh/apis/reddit/posts/transcript/get.md) | 帖子编号 或 链接 · `GET /v1/reddit/posts/transcript/get` | 逐字稿 | $0.0020/次 |
 
 也叫：红迪
 
-## Reddit 的 11 个接口，各取什么
+## Reddit 的 13 个接口，各取什么
 
 - [Reddit 帖子评论](https://dataxapi.com/zh/apis/reddit/posts/comments/list.md)：按帖子编号或链接取一页 Reddit 评论：正文、评论者、得分、回复数、发布时间，含前几层回复。
 - [Reddit 帖子详情](https://dataxapi.com/zh/apis/reddit/posts/get.md)：按帖子编号或链接取一条 Reddit 帖子：标题、正文、作者、所在社区、得分、评论数。
@@ -17,39 +26,43 @@
 - [Reddit 社区资料](https://dataxapi.com/zh/apis/reddit/subreddits/get.md)：按社区名取 Reddit 社区的资料：简介、成员数、最近一周的活跃用户数和发帖评论数、创建时间。
 - [Reddit 用户活跃社区](https://dataxapi.com/zh/apis/reddit/users/subreddits/list.md)：按用户名取这个 Reddit 用户活跃的社区：社区名、成员数、图标，一次给全（录到过一次 215 个）。
 - [Reddit 视频字幕](https://dataxapi.com/zh/apis/reddit/posts/transcript/get.md)：按帖子编号或链接取 Reddit 帖子里的视频说的话：平台为它自己托管的视频生成的字幕，全文和带时间的分段。
+- [Reddit 社区内搜索](https://dataxapi.com/zh/apis/reddit/subreddits/posts/search.md)：在一个 Reddit 社区里按搜索词找帖子，按相关度或最新排：标题、作者、得分、评论数、发布时间、链接。一页 25 条，可往后翻。
+- [Reddit 用户评论](https://dataxapi.com/zh/apis/reddit/users/comments/list.md)：按用户名取一页这个 Reddit 用户发过的评论，按最新或最高分排：正文、发布时间、得分，和它所在帖子的编号。一页 100 条，可往后翻。
 
 ## 接口
 
 ### 帖子 (5)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Reddit 帖子搜索](https://dataxapi.com/zh/apis/reddit/posts/search.md) | `GET /v1/reddit/posts/search` | 内容列表 | $0.0020 / 次 |
-| [Reddit 帖子详情](https://dataxapi.com/zh/apis/reddit/posts/get.md) | `GET /v1/reddit/posts/get` | 内容 | $0.0020 / 次 |
-| [Reddit 视频字幕](https://dataxapi.com/zh/apis/reddit/posts/transcript/get.md) | `GET /v1/reddit/posts/transcript/get` | 逐字稿 | $0.0020 / 次 |
-| [Reddit 帖子评论](https://dataxapi.com/zh/apis/reddit/posts/comments/list.md) | `GET /v1/reddit/posts/comments/list` | 评论列表 | $0.0020 / 次 |
-| [Reddit 热门帖子](https://dataxapi.com/zh/apis/reddit/posts/trending.md) | `GET /v1/reddit/posts/trending` | 内容列表 | $0.0020 / 次 |
+| [Reddit 帖子搜索](https://dataxapi.com/zh/apis/reddit/posts/search.md) | 关键词 · `GET /v1/reddit/posts/search` | 内容列表 | $0.0020/次 |
+| [Reddit 帖子详情](https://dataxapi.com/zh/apis/reddit/posts/get.md) | 帖子编号 或 链接 · `GET /v1/reddit/posts/get` | 内容 | $0.0020/次 |
+| [Reddit 视频字幕](https://dataxapi.com/zh/apis/reddit/posts/transcript/get.md) | 帖子编号 或 链接 · `GET /v1/reddit/posts/transcript/get` | 逐字稿 | $0.0020/次 |
+| [Reddit 帖子评论](https://dataxapi.com/zh/apis/reddit/posts/comments/list.md) | 帖子编号 或 链接 · `GET /v1/reddit/posts/comments/list` | 评论列表 | $0.0020/次 |
+| [Reddit 热门帖子](https://dataxapi.com/zh/apis/reddit/posts/trending.md) | 无需参数 · `GET /v1/reddit/posts/trending` | 内容列表 | $0.0020/次 |
 
-### 用户 (3)
+### 用户 (4)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Reddit 用户资料](https://dataxapi.com/zh/apis/reddit/users/get.md) | `GET /v1/reddit/users/get` | 账号 | $0.0020 / 次 |
-| [Reddit 用户帖子](https://dataxapi.com/zh/apis/reddit/users/posts/list.md) | `GET /v1/reddit/users/posts/list` | 内容列表 | $0.0020 / 次 |
-| [Reddit 用户活跃社区](https://dataxapi.com/zh/apis/reddit/users/subreddits/list.md) | `GET /v1/reddit/users/subreddits/list` | 社区列表 | $0.0020 / 次 |
+| [Reddit 用户资料](https://dataxapi.com/zh/apis/reddit/users/get.md) | 用户名 · `GET /v1/reddit/users/get` | 账号 | $0.0020/次 |
+| [Reddit 用户评论](https://dataxapi.com/zh/apis/reddit/users/comments/list.md) | 用户名 · `GET /v1/reddit/users/comments/list` | 评论列表 | $0.0020/次 |
+| [Reddit 用户帖子](https://dataxapi.com/zh/apis/reddit/users/posts/list.md) | 用户名 · `GET /v1/reddit/users/posts/list` | 内容列表 | $0.0020/次 |
+| [Reddit 用户活跃社区](https://dataxapi.com/zh/apis/reddit/users/subreddits/list.md) | 用户名 · `GET /v1/reddit/users/subreddits/list` | 社区列表 | $0.0020/次 |
 
-### 社区 (2)
+### 社区 (3)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Reddit 社区资料](https://dataxapi.com/zh/apis/reddit/subreddits/get.md) | `GET /v1/reddit/subreddits/get` | 社区 | $0.0020 / 次 |
-| [Reddit 社区帖子](https://dataxapi.com/zh/apis/reddit/subreddits/posts/list.md) | `GET /v1/reddit/subreddits/posts/list` | 内容列表 | $0.0020 / 次 |
+| [Reddit 社区内搜索](https://dataxapi.com/zh/apis/reddit/subreddits/posts/search.md) | 编号 + 关键词 · `GET /v1/reddit/subreddits/posts/search` | 内容列表 | $0.0008/次 |
+| [Reddit 社区资料](https://dataxapi.com/zh/apis/reddit/subreddits/get.md) | 编号 · `GET /v1/reddit/subreddits/get` | 社区 | $0.0020/次 |
+| [Reddit 社区帖子](https://dataxapi.com/zh/apis/reddit/subreddits/posts/list.md) | 编号 · `GET /v1/reddit/subreddits/posts/list` | 内容列表 | $0.0020/次 |
 
 ### 热榜 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Reddit 趋势搜索词](https://dataxapi.com/zh/apis/reddit/trends/list.md) | `GET /v1/reddit/trends/list` | 热点列表 | $0.0020 / 次 |
+| [Reddit 趋势搜索词](https://dataxapi.com/zh/apis/reddit/trends/list.md) | 无需参数 · `GET /v1/reddit/trends/list` | 热点列表 | $0.0020/次 |
 
 ## 调用前要知道的
 
@@ -106,4 +119,4 @@ Reddit 的 11 个接口各取一份录制的真实返回，平台原始 JSON 合
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/apis/reddit/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/reddit/)

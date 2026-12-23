@@ -4,7 +4,14 @@
 
 > 2 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| Pinterest pin search | Keyword · `GET /v1/pinterest/pins/search` | Post list | $0.0020/call |
+| Pinterest pin detail | ID or URL · `GET /v1/pinterest/pins/get` | Post | $0.0020/call |
 
 ## pinterest.pins.get
 

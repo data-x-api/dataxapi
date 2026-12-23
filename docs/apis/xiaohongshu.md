@@ -1,10 +1,19 @@
 # Xiaohongshu (RedNote) API
 
-33 endpoints read Xiaohongshu (RedNote): videos, notes, images, topics, users, comments, trends, keywords, PGY, Xiaohongshu Shop. From $0.0200 a call. No Xiaohongshu login and no cookie; a failed call is free.
+37 endpoints read Xiaohongshu (RedNote): videos, notes, images, topics, users, comments, trends, keywords, PGY, Xiaohongshu Shop. From $0.0200 a call. No Xiaohongshu login and no cookie; a failed call is free.
 
-> 33 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 37 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| Xiaohongshu note search | Keyword · `GET /v1/xiaohongshu/notes/search` | Post list | $0.0200/call |
+| Xiaohongshu note comments | Note ID or URL · `GET /v1/xiaohongshu/notes/comments/list` | Comment list | $0.0200/call |
+| Xiaohongshu note detail | Note ID or URL · `GET /v1/xiaohongshu/notes/get` | Post | $0.0200/call |
+| Xiaohongshu user notes | User ID or URL · `GET /v1/xiaohongshu/users/notes/list` | Post list | $0.0200/call |
 
 ## xiaohongshu.images.search
 
@@ -302,6 +311,42 @@ Give a RedNote (Xiaohongshu) video note by ID, link or share text and get the ad
 - Request: `GET /v1/xiaohongshu/videos/media/get`
 - Parameters: `id`, `url`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/videos/media/get.md
+
+## xiaohongshu.pgy.posts.search
+
+Search the notes in Xiaohongshu's PGY (蒲公英) content square: title, type, date, reads and saves. Up to 20 items a call; $0.0350 per call. Errors and timeouts are not charged.
+
+- Name: Xiaohongshu (RedNote) PGY content search API
+- Request: `GET /v1/xiaohongshu/pgy/posts/search`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/xiaohongshu/pgy/posts/search.md
+
+## xiaohongshu.diandian.get
+
+Send a question to Diandian, Xiaohongshu's AI assistant, on the web and get the answer and the notes it cites. Official share links are included when available. One object a call; $0.12684 per call. Errors and timeouts are not charged.
+
+- Name: Xiaohongshu (RedNote) Diandian answers API
+- Request: `POST /v1/xiaohongshu/diandian/get`
+- Parameters: `prompt` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/xiaohongshu/diandian/get.md
+
+## xiaohongshu.app.diandian.get
+
+Send a question to Diandian, Xiaohongshu's AI assistant, in its app and get the answer and the notes it cites. Options include full or mention-only screenshots. Collected while signed in. Account history may affect the answer. One object a call; $0.25356 per call. Errors and timeouts are not charged.
+
+- Name: Xiaohongshu (RedNote) Diandian app answers API
+- Request: `POST /v1/xiaohongshu/app/diandian/get`
+- Parameters: `prompt` (required), `screenshot`, `screenshot_if_mentioned`, `brands`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/xiaohongshu/app/diandian/get.md
+
+## xiaohongshu.web.diandian.get
+
+Get Diandian’s web answer on Xiaohongshu with the titles and snippets of its sources. Options include full or mention-only screenshots. One object a call; $0.25356 per call. Errors and timeouts are not charged.
+
+- Name: Xiaohongshu (RedNote) Diandian web answers with screenshots API
+- Request: `POST /v1/xiaohongshu/web/diandian/get`
+- Parameters: `prompt` (required), `screenshot`, `screenshot_if_mentioned`, `brands`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/xiaohongshu/web/diandian/get.md
 
 ## How this differs from Xiaohongshu's official open platform
 

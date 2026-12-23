@@ -1,6 +1,6 @@
 # Trend（热点）对象
 
-8 个平台的 10 个接口都返回 Trend（热点）对象，4 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0020 到 $0.0300。
+8 个平台的 10 个接口都返回 Trend（热点）对象，4 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0020 起。
 
 给机器读：[trend schema](https://dataxapi.com/openapi.json#/components/schemas/trend)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -113,4 +113,4 @@
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/trend/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/docs/objects/trend/)

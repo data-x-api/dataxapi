@@ -2,6 +2,14 @@
 
 3 个接口读 Telegram：频道、消息。一次 $0.0020 起。不用登录 Telegram，不用 Cookie；失败不收费。
 
+## 常用起步
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Telegram 频道资料](https://dataxapi.com/zh/apis/telegram/channels/get.md) | 用户名 · `GET /v1/telegram/channels/get` | 账号 | $0.0020/次 |
+| [Telegram 单条消息](https://dataxapi.com/zh/apis/telegram/messages/get.md) | 编号 或 链接 · `GET /v1/telegram/messages/get` | 内容 | $0.0020/次 |
+| [Telegram 频道消息](https://dataxapi.com/zh/apis/telegram/channels/messages/list.md) | 用户名 · `GET /v1/telegram/channels/messages/list` | 内容列表 | $0.0020/次 |
+
 也叫：电报、纸飞机
 
 ## Telegram 的 3 个接口，各取什么
@@ -14,16 +22,16 @@
 
 ### 频道 (2)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Telegram 频道资料](https://dataxapi.com/zh/apis/telegram/channels/get.md) | `GET /v1/telegram/channels/get` | 账号 | $0.0020 / 次 |
-| [Telegram 频道消息](https://dataxapi.com/zh/apis/telegram/channels/messages/list.md) | `GET /v1/telegram/channels/messages/list` | 内容列表 | $0.0020 / 次 |
+| [Telegram 频道资料](https://dataxapi.com/zh/apis/telegram/channels/get.md) | 用户名 · `GET /v1/telegram/channels/get` | 账号 | $0.0020/次 |
+| [Telegram 频道消息](https://dataxapi.com/zh/apis/telegram/channels/messages/list.md) | 用户名 · `GET /v1/telegram/channels/messages/list` | 内容列表 | $0.0020/次 |
 
 ### 消息 (1)
 
-| 接口 | 请求 | 返回 | 价格 |
+| 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Telegram 单条消息](https://dataxapi.com/zh/apis/telegram/messages/get.md) | `GET /v1/telegram/messages/get` | 内容 | $0.0020 / 次 |
+| [Telegram 单条消息](https://dataxapi.com/zh/apis/telegram/messages/get.md) | 编号 或 链接 · `GET /v1/telegram/messages/get` | 内容 | $0.0020/次 |
 
 ## 调用前要知道的
 
@@ -71,4 +79,4 @@ Telegram 的 3 个接口各取一份录制的真实返回，平台原始 JSON �
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-11-20 07:17 UTC。目录修订号 720fc3ea8dadb865。 [网页版](https://dataxapi.com/zh/apis/telegram/)
+最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/telegram/)

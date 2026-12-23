@@ -1,10 +1,19 @@
 # Bilibili API
 
-11 endpoints read Bilibili: videos, users, comments, trends. From $0.0020 a call. No Bilibili login and no cookie; a failed call is free.
+14 endpoints read Bilibili: videos, users, comments, trends. From $0.0020 a call. No Bilibili login and no cookie; a failed call is free.
 
-> 11 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 14 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision ade5a521af1ab953, price book 118.
+Generated from catalog revision 973ccc0e2a65106f, price book 120.
+
+## Common starting points
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| Bilibili video search | Keyword · `GET /v1/bilibili/videos/search` | Post list | $0.0020/call |
+| Bilibili user search | Keyword · `GET /v1/bilibili/users/search` | Account list | $0.0020/call |
+| Bilibili video transcript (video to text) | Video ID or URL · `GET /v1/bilibili/videos/transcript/get` | Transcript | $0.0040 / call + $0.0038 / minute recognised |
+| Bilibili video downloader | Video ID or URL · `GET /v1/bilibili/videos/media/get` | Media files | $0.0020/call |
 
 ## bilibili.comments.replies.list
 
@@ -87,6 +96,24 @@ Get a page of Bilibili's popular videos: title, description, uploader, views, li
 - Parameters: `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/bilibili/videos/trending.md
 
+## bilibili.users.search
+
+Search Bilibili uploaders by terms, a page at a time: user number (mid), name, avatar, followers. With the mid, get the uploader's profile and videos. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: Bilibili user search API
+- Request: `GET /v1/bilibili/users/search`
+- Parameters: `query` (required), `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/bilibili/users/search.md
+
+## bilibili.videos.danmaku.list
+
+Get the danmaku (bullet comments) of a Bilibili video, one part by its cid, all at once in the order they appear: text, the second it appears at, when it was sent, how it is shown, colour. The video detail endpoint gives the cid. About 1000 items a call, 10000 at most; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+
+- Name: Bilibili video danmaku API
+- Request: `GET /v1/bilibili/videos/danmaku/list`
+- Parameters: `cid` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/bilibili/videos/danmaku/list.md
+
 ## bilibili.videos.media.get
 
 Give a Bilibili video by BV number or link and get its picture in each quality and its sound in each quality, apart (with width, height, codec, bit rate, backup addresses and when each expires). Fetch every address with the header Referer: https://www.bilibili.com, join picture and sound with ffmpeg, and once they expire, call again. One object a call; $0.0020 per call. Errors and timeouts are not charged.
@@ -95,6 +122,15 @@ Give a Bilibili video by BV number or link and get its picture in each quality a
 - Request: `GET /v1/bilibili/videos/media/get`
 - Parameters: `id`, `url`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/bilibili/videos/media/get.md
+
+## bilibili.users.posts.list
+
+Page through a Bilibili account's feed by UID: videos, image posts and reposts with text, date, likes, comments and pinned mark. Up to 12 items a call; $0.0020 per call. Errors and timeouts are not charged.
+
+- Name: Bilibili user posts API
+- Request: `GET /v1/bilibili/users/posts/list`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/bilibili/users/posts/list.md
 
 ## bilibili.backup.users.videos.list
 

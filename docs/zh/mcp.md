@@ -1,6 +1,6 @@
 # DataXAPI MCP 服务：一句话把市场数据接进你的 AI
 
-复制一段带着你 Key 的提示词，贴给你的 agent，然后直接问。它读一个页面就自己接好：5 个工具，21 个平台的 254 个接口，一次 $0.0003 起，失败的调用不收费。
+让 ChatGPT、Claude 等 AI 直接查社媒、电商和广告数据，如小红书评论。无需登录目标平台，接入免费，每次调用 $0.0003 起，失败不收费。
 
 更新于 2026-11-25
 
@@ -8,7 +8,7 @@
 
 > 读 https://dataxapi.com/agents.md，在这个 agent 里帮我接好 DataXAPI。我的 API Key 是 dx_…，之后所有 DataXAPI 的调用都用它。
 
-贴给你的 agent. 它会去读提示词指向的那一页，自己接好。 Claude Code、Cursor、Codex、n8n、Cherry Studio、Trae、扣子 Coze、Dify、ChatGPT、Claude、飞书 都有接入步骤.
+贴给你的 AI. 它会去读提示词指向的那一页，自己接好。 Claude Code、Cursor、Codex、n8n、Cherry Studio、Trae、扣子 Coze、Dify、ChatGPT、Claude、飞书 都有接入步骤.
 
 现在问点什么：
 
@@ -17,6 +17,28 @@
 - 这条视频下面，大家在夸什么、骂什么？
 - 抖音和 TikTok 上，咖啡这个品类该找哪些达人？
 - 现在 Meta 和 TikTok 上，“running shoes”都有哪些广告在投？
+
+## 可以这样问
+
+| 可以问 AI | 接口 | 单次价格 |
+| --- | --- | --- |
+| 抖音热搜榜现在前几名是什么？ | [抖音热榜](https://dataxapi.com/zh/apis/douyin/trends/list/) | $0.0020 |
+| 搜小红书上测评防晒霜的笔记。 | [小红书笔记搜索](https://dataxapi.com/zh/apis/xiaohongshu/notes/search/) | $0.0200 |
+| 找 TikTok 上讲露营咖啡的视频。 | [TikTok 视频搜索](https://dataxapi.com/zh/apis/tiktok/videos/search/) | $0.0020 |
+| 把这个 YouTube 视频的字幕取下来，总结一下。 | [YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get/) | $0.0020 |
+| 今天 X（推特）日本的趋势是什么？ | [X 趋势榜](https://dataxapi.com/zh/apis/x/trends/list/) | $0.0090 |
+| Reddit 上大家怎么评价升降桌？ | [Reddit 帖子搜索](https://dataxapi.com/zh/apis/reddit/posts/search/) | $0.0020 |
+| 读这篇公众号文章，提取标题和正文。 | [微信公众号文章详情](https://dataxapi.com/zh/apis/wechat_mp/articles/get/) | $0.0200 |
+| 在 TikTok Shop 美国站搜瑜伽垫，对比价格和销量。 | [TikTok Shop 商品搜索](https://dataxapi.com/zh/apis/tiktok/shop/products/search/) | $0.0020 |
+| 在 Meta 广告库搜跑鞋，列出广告主和文案。 | [Meta 广告库搜索](https://dataxapi.com/zh/apis/meta/ads/search/) | $0.0020 |
+
+[小红书 MCP 免登录读取](https://dataxapi.com/zh/answers/xiaohongshu-mcp-without-login/) · [用 Cursor 读公众号文章](https://dataxapi.com/zh/answers/wechat-mcp/) · [社媒数据 MCP 怎么选](https://dataxapi.com/zh/compare/social-media-data-mcp-servers/) · [AI 助手能用哪些社媒 MCP](https://dataxapi.com/zh/answers/social-media-data-mcp-for-ai-agents/)
+
+## 数据覆盖
+
+89 个平台 · 493 个接口，统一返回格式
+
+[抖音](https://dataxapi.com/zh/mcp/douyin/) · [B站](https://dataxapi.com/zh/mcp/bilibili/) · [快手](https://dataxapi.com/zh/mcp/kuaishou/) · [Telegram](https://dataxapi.com/zh/mcp/telegram/) · [X（推特）](https://dataxapi.com/zh/mcp/x/) · [Facebook](https://dataxapi.com/zh/mcp/facebook/) · [Google 广告](https://dataxapi.com/zh/mcp/google/) · [LinkedIn](https://dataxapi.com/zh/mcp/linkedin/) · [Meta 广告库](https://dataxapi.com/zh/mcp/meta/) · [Threads](https://dataxapi.com/zh/mcp/threads/) · [Instagram](https://dataxapi.com/zh/mcp/instagram/) · [TikTok](https://dataxapi.com/zh/mcp/tiktok/) · [微博](https://dataxapi.com/zh/mcp/weibo/) · [小红书](https://dataxapi.com/zh/mcp/xiaohongshu/) · [YouTube](https://dataxapi.com/zh/mcp/youtube/) · [微信视频号](https://dataxapi.com/zh/mcp/wechat_channels/) · [微信搜一搜](https://dataxapi.com/zh/mcp/wechat/) · [微信公众号](https://dataxapi.com/zh/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/zh/mcp/reddit/) · [知乎](https://dataxapi.com/zh/mcp/zhihu/) · [Pinterest](https://dataxapi.com/zh/mcp/pinterest/) · [Google 地图](https://dataxapi.com/zh/apis/#p-google_maps) · [百度贴吧](https://dataxapi.com/zh/apis/#p-tieba) · [今日头条](https://dataxapi.com/zh/apis/#p-toutiao) · [阿里巴巴国际站](https://dataxapi.com/zh/apis/#p-alibaba) · [1688](https://dataxapi.com/zh/apis/#p-alibaba_1688) · [速卖通](https://dataxapi.com/zh/apis/#p-aliexpress) · [亚马逊](https://dataxapi.com/zh/apis/#p-amazon) · [eBay](https://dataxapi.com/zh/apis/#p-ebay) · [得物](https://dataxapi.com/zh/apis/#p-dewu) · [闲鱼](https://dataxapi.com/zh/apis/#p-xianyu) · [Etsy](https://dataxapi.com/zh/apis/#p-etsy) · [京东](https://dataxapi.com/zh/apis/#p-jd) · [Shopee](https://dataxapi.com/zh/apis/#p-shopee) · [Shopify](https://dataxapi.com/zh/apis/#p-shopify) · [淘宝](https://dataxapi.com/zh/apis/#p-taobao) · [Temu](https://dataxapi.com/zh/apis/#p-temu) · [沃尔玛](https://dataxapi.com/zh/apis/#p-walmart) · [豆瓣](https://dataxapi.com/zh/apis/#p-douban) · [红果短剧](https://dataxapi.com/zh/apis/#p-hongguo) · [网页](https://dataxapi.com/zh/apis/#p-web) · [DuckDuckGo](https://dataxapi.com/zh/apis/#p-duckduckgo) · [Brave](https://dataxapi.com/zh/apis/#p-brave) · [Google 搜索](https://dataxapi.com/zh/apis/#p-google_search) · [百度](https://dataxapi.com/zh/apis/#p-baidu) · [App Store](https://dataxapi.com/zh/apis/#p-app_store) · [Google Play](https://dataxapi.com/zh/apis/#p-google_play) · [Trustpilot](https://dataxapi.com/zh/apis/#p-trustpilot) · [Airbnb](https://dataxapi.com/zh/apis/#p-airbnb) · [Tripadvisor](https://dataxapi.com/zh/apis/#p-tripadvisor) · [企业数据](https://dataxapi.com/zh/apis/#p-company) · [Similarweb](https://dataxapi.com/zh/apis/#p-similarweb) · [SEO 数据](https://dataxapi.com/zh/apis/#p-seo) · [Indeed](https://dataxapi.com/zh/apis/#p-indeed) · [Glassdoor](https://dataxapi.com/zh/apis/#p-glassdoor) · [Yelp](https://dataxapi.com/zh/apis/#p-yelp) · [Zillow](https://dataxapi.com/zh/apis/#p-zillow) · [ChatGPT](https://dataxapi.com/zh/apis/#p-chatgpt) · [Gemini](https://dataxapi.com/zh/apis/#p-gemini) · [Perplexity](https://dataxapi.com/zh/apis/#p-perplexity) · [DeepSeek](https://dataxapi.com/zh/apis/#p-deepseek) · [千问](https://dataxapi.com/zh/apis/#p-qwen) · [文心](https://dataxapi.com/zh/apis/#p-ernie) · [豆包](https://dataxapi.com/zh/apis/#p-doubao) · [Copilot](https://dataxapi.com/zh/apis/#p-copilot) · [Claude](https://dataxapi.com/zh/apis/#p-claude) · [元宝](https://dataxapi.com/zh/apis/#p-yuanbao) · [Meta AI](https://dataxapi.com/zh/apis/#p-meta_ai) · [必应](https://dataxapi.com/zh/apis/#p-bing) · [Naver](https://dataxapi.com/zh/apis/#p-naver) · [智谱](https://dataxapi.com/zh/apis/#p-zhipu) · [秘塔](https://dataxapi.com/zh/apis/#p-metaso) · [蚂蚁阿福](https://dataxapi.com/zh/apis/#p-afu) · [夸克](https://dataxapi.com/zh/apis/#p-quark) · [Grok](https://dataxapi.com/zh/apis/#p-grok) · [Kimi](https://dataxapi.com/zh/apis/#p-kimi) · [讯飞星火](https://dataxapi.com/zh/apis/#p-spark) · [必应国内版](https://dataxapi.com/zh/apis/#p-bing_cn) · [雅虎](https://dataxapi.com/zh/apis/#p-yahoo) · [AI 提问量](https://dataxapi.com/zh/apis/#p-ai_search) · [GPT Image](https://dataxapi.com/zh/apis/#p-gpt_image) · [Nano Banana](https://dataxapi.com/zh/apis/#p-nano_banana) · [Upwork](https://dataxapi.com/zh/apis/#p-upwork) · [即梦图片](https://dataxapi.com/zh/apis/#p-seedream) · [即梦视频](https://dataxapi.com/zh/apis/#p-seedance) · [万相](https://dataxapi.com/zh/apis/#p-wan) · [海螺](https://dataxapi.com/zh/apis/#p-hailuo) · [PixVerse](https://dataxapi.com/zh/apis/#p-pixverse) · [可灵](https://dataxapi.com/zh/apis/#p-kling)
 
 ## 你的 AI 拿到的 5 个工具
 
@@ -39,14 +61,22 @@
 - **拿到的结果放得下。** 默认精简，约 20 KB 处截断；剩下的用 `read_more` 读，不扣费。
 - **会给出账单。** 两次工具调用，只有一次扣费。
 
-> 这周 TikTok 上讲露营咖啡的视频，哪几条点赞最高？
+> 在小红书搜「咖啡」，前 3 篇笔记里哪篇评论最多？
 
 |  |  |  |
 | --- | --- | --- |
-| `find({ query: "search tiktok videos by keyword" })` | 找到 tiktok.videos.search · 一次 $0.0020 | 免费 |
-| `call({ capability: "tiktok.videos.search", query: "camping coffee", sort: "popular", published_within: "week", max_price: "0.01" })` | 30 条 · 精简档 | $0.0020 |
+| `find({ query: "按关键词搜索小红书笔记" })` | 找到 xiaohongshu.notes.search · 一次 $0.0200 | 免费 |
+| `call({ capability: "xiaohongshu.notes.search", query: "咖啡", max_price: "0.02" })` | 15 条 · 精简档 | $0.0200 |
 
-2 次工具调用 · 1 次扣费 · $0.0020
+2 次工具调用 · 1 次扣费 · $0.0200
+
+第 1 篇笔记评论最多，共 21 条。 (录制于 2026-10-12)
+
+| 笔记节选 | 点赞 | 评论 |
+| --- | --- | --- |
+| 1. 谁再说小黄油美式是瑞幸仙品试… | 48 | 21 |
+| 2. 茉莉花香… | 234 | 6 |
+| 3. 生椰拿铁🥥… | 18 | 1 |
 
 ## 花多少，你说了算
 
@@ -73,9 +103,11 @@
 - [Claude 的接入步骤](https://dataxapi.com/zh/integrations/claude/) (登录授权，不用 Key)
 - [飞书 的接入步骤](https://dataxapi.com/zh/integrations/feishu/) (3 项)
 
-任何 MCP 客户端：一个地址，一个请求头。能读环境变量的客户端从那里取 Key，不用把 Key 写进任何文件。 地址：`https://api.dataxapi.com/mcp`; 请求头：`Authorization: Bearer <key>`.
+手动配置 Bearer Token：一个地址，一个请求头。能读环境变量的客户端从那里取 Key，不用把 Key 写进任何文件。 地址：`https://api.dataxapi.com/mcp`; 请求头：`Authorization: Bearer <key>`.
 
-或者一条命令，替 Claude Code、Cursor、Codex 写好配置，并装上基础技能： `dataxapi setup`
+使用 setup 命令前，在 Node.js 20 或更高版本下运行 npm install -g dataxapi，也可以用 npx dataxapi 代替 dataxapi。客户端进程要能读到 DATAXAPI_API_KEY。
+
+如用命令行配置 Claude Code、Cursor、Codex，这条命令写入配置并安装基础技能： `dataxapi setup`
 
 [agent 自己接入时读的那一页](https://dataxapi.com/zh/agents/) · [Skills 广场](https://dataxapi.com/zh/skills/)
 
@@ -87,7 +119,7 @@
 
 ### 要装什么吗？
 
-不用。它是一个远程服务，只有一个地址。`dataxapi setup` 只是把这一条写进客户端的配置（Claude Code、Cursor、Codex），并装上基础技能；用那段提示词，你的 agent 会替你做这件事。
+ChatGPT 和 Claude 网页版连接器不用安装命令行工具。Claude Code、Cursor、Codex 如果选用 dataxapi setup 方式，先安装命令行工具，并让客户端进程能读到密钥变量。
 
 ### AI 会不问我就花钱吗？
 
@@ -107,4 +139,4 @@
 
 ---
 
-按目录修订号 ade5a521af1ab953、价目版本 118生成。 [网页版](https://dataxapi.com/zh/mcp/)
+按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/)
