@@ -79,7 +79,7 @@
 | [Pinterest API](#pinterest-api) | 2 | [`apis/pinterest.md`](apis/pinterest.md) |
 | [夸克](#夸克) | 2 | — |
 | [Shopee API](#shopee-api) | 2 | [`apis/shopee.md`](apis/shopee.md) |
-| [淘宝](#淘宝) | 2 | — |
+| [淘宝 API](#淘宝-api) | 2 | [`apis/taobao.md`](apis/taobao.md) |
 | [Temu API](#temu-api) | 2 | [`apis/temu.md`](apis/temu.md) |
 | [腾讯元宝回答 API](#腾讯元宝回答-api) | 2 | [`apis/yuanbao.md`](apis/yuanbao.md) |
 | [Zillow API](#zillow-api) | 2 | [`apis/zillow.md`](apis/zillow.md) |
@@ -829,7 +829,7 @@
 | [Shopee 虾皮商品搜索 API](apis/shopee/products/search.md) | `shopee.products.search` | $0.0150 / 次 |
 | [Shopee 虾皮商品规格与库存状态 API](apis/shopee/products/skus/list.md) | `shopee.products.skus.list` | $0.0015 / 次 |
 
-## 淘宝
+## 淘宝 API
 
 | 接口 | 编号 | 价格 |
 |---|---|---|

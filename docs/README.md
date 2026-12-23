@@ -60,7 +60,7 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | [Pinterest API](#pinterest-api) | 2 | [`apis/pinterest.md`](apis/pinterest.md) |
 | [Quark](#quark) | 2 | — |
 | [Shopee API](#shopee-api) | 2 | [`apis/shopee.md`](apis/shopee.md) |
-| [Taobao](#taobao) | 2 | — |
+| [Taobao API](#taobao-api) | 2 | [`apis/taobao.md`](apis/taobao.md) |
 | [Temu API](#temu-api) | 2 | [`apis/temu.md`](apis/temu.md) |
 | [Yuanbao answers API](#yuanbao-answers-api) | 2 | [`apis/yuanbao.md`](apis/yuanbao.md) |
 | [Zillow API](#zillow-api) | 2 | [`apis/zillow.md`](apis/zillow.md) |
@@ -810,7 +810,7 @@ Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.
 | [Shopee product search API](apis/shopee/products/search.md) | `shopee.products.search` | $0.0150 / call |
 | [Shopee product variants API](apis/shopee/products/skus/list.md) | `shopee.products.skus.list` | $0.0015 / call |
 
-## Taobao
+## Taobao API
 
 | Endpoint | ID | Price |
 |---|---|---|
