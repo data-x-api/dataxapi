@@ -59,7 +59,9 @@
 | 从一二星评价里找竞品的短板 | [官网教程](https://dataxapi.com/zh/guides/find-complaints-in-app-reviews/?ref=gh-dataxapi) | 示例 60 次调用 $0.18 |
 <!-- tasks:end -->
 
-按别的方式找：[250 多篇常见问题](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/answers)（小红书、抖音、公众号等平台能取什么、多少钱） · [按数据类型](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/data-types)（评论、达人报价、热榜、视频转文字、广告库、商品、AI 回答，各平台一张表） · [对比和选型](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/compare) · [接进 Claude、Cursor、Dify、扣子、n8n](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/integrations)
+按别的方式找：[250 多篇常见问题](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/answers)（小红书、抖音、公众号等平台能取什么、多少钱） · [按数据类型](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/data-types)（评论、达人报价、热榜、视频转文字、广告库、商品、AI 回答，各平台一张表） · [对比和选型](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/compare) · [技能](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/skills)（评论分析、达人筛选、竞品监测等，跑一轮多少钱） · [接进 Claude、Cursor、Dify、扣子、n8n](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/integrations)
+
+In English: [250 questions](https://github.com/data-x-api/dataxapi/tree/main/docs/answers) · [by type of data](https://github.com/data-x-api/dataxapi/tree/main/docs/data-types) (comments, transcripts, trends, ad libraries, products, AI answers) · [comparisons and prices](https://github.com/data-x-api/dataxapi/tree/main/docs/compare) · [guides by task](https://github.com/data-x-api/dataxapi/tree/main/docs/guides) · [set-up for Claude, Cursor, ChatGPT, n8n](https://github.com/data-x-api/dataxapi/tree/main/docs/integrations)
 
 第一次用：在[控制台](https://dataxapi.com/zh/console/keys/?ref=gh-dataxapi)建一把 Key，免费试用不用绑卡；正式用 $10 起充，余额不过期，用多少扣多少。
 

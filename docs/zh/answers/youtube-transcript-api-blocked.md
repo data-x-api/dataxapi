@@ -7,7 +7,7 @@
 ## 改一行
 
 ```bash
-pip install youtube-transcript-fallback
+pip install https://github.com/data-x-api/youtube-transcript-fallback/archive/refs/heads/main.tar.gz
 export DATAXAPI_API_KEY=你的Key
 ```
 
