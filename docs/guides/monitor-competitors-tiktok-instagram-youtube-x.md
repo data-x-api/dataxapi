@@ -13,30 +13,37 @@ Checked on December 24, 2026.
 
 ## What you get
 
-A real run on the evening of December 24, 2026, four minutes after the one before it; run once a day, it says “in 24 hours”. The list had eight accounts of four news outlets on TikTok, Instagram, YouTube and X, and two Starbucks videos. It took about two minutes and $0.055.
+A real run on the evening of December 24, 2026, 54 minutes after the one before it; run once a day, it says “in 24 hours”. The list had accounts and posts of Starbucks, Dunkin’ and CNN and two keywords. It cost $0.0273.
 
 ```text
-Competitor watch Dec 24 20:04
+Competitor watch Dec 24 20:36
 
-Look at first: “Heavy rain and wind head for the Northeast after winter storm slams the Midwest…” views 41,153 → 210,977 in 4 minutes. In all: 1 new, 1 growing fast, 1 found late. Checked: every account read in full, every post found.
+Nothing big. 8 new. Checked: every account read in full, every keyword read back to the last check, every post found.
 
-This run cost $0.055. This month: $0.442 of $0.8.
+This run cost $0.0273. This month: $0.1458 of $1.
+
+TikTok · post “five iconic dance and cheer teams. one road to Na…”
+
+Posts you follow
+- five iconic dance and cheer teams. one road to Nationals. we're fueling their j… | likes 57,644 → 58,098, comments 478 → 480, saves 2,260 → 2,281, views 4,473,542 → 4,476,030 in 54 minutes
+
+Instagram · post “five iconic dance and cheer teams. one road to Na…”
+
+Posts you follow
+- five iconic dance and cheer teams. one road to Nationals. we’re fueling their j… | likes 107,855 → 108,113, comments 775 → 781 in 54 minutes
+
+YouTube · post “The Road to Nationals | Episode One”
+
+Posts you follow
+- The Road to Nationals | Episode One | views 133,127 → 135,381 in 54 minutes
 
 X · account “CNN”
 
 New
 - Dec 24 20:02 A wave of homeowners are about to see their mortgage payments jump. Here’s why:… | 10 likes, 0 comments, 0 saves, 3 reposts, 16,861 views
-
-Growing fast
-- Heavy rain and wind head for the Northeast after winter storm slams the Midwest… | views 41,153 → 210,977 in 4 minutes
-
-TikTok · post “five iconic dance and cheer teams. one road to Na…”
-
-Posts you follow
-- five iconic dance and cheer teams. one road to Nationals. we're fueling their j… | Starbucks | likes 57,786 → 57,820, saves 2,265 → 2,268, views 4,474,353 → 4,474,541 in 4 minutes
 ```
 
-Shortened: links, the one post found late and the closing list of what was checked are left out.
+Shortened: links, the seven keyword finds and the closing list of what was checked are left out. The TikTok, Instagram and YouTube numbers were checked against the posts’ own pages two minutes later.
 
 ## Set it up
 
@@ -149,6 +156,8 @@ Current prices are in [prices.json](https://dataxapi.com/prices.json?ref=gh-guid
 **What counts as new?** A post not seen before and published after the last finished check of that account or keyword. Every run reads from the newest post back to the last check.
 
 **What does "not finished" mean?** There was more than the page limit allowed. The report says how far back it read and about how many pages it would take; raise `max keyword pages`, or watch the brand and product name together.
+
+**How current is it?** Every run asks the platform again. An account's list on X or Instagram can still be an hour or two behind; when it is the same copy as last time the report says so, and later posts come in the next report. Posts you follow are looked up one by one.
 
 **What counts as growing fast?** Likes, comments, saves or shares up by at least 100 and by at least 50% since the last run; views up by at least 10,000 and 50%. Both numbers can be changed in the list.
 
