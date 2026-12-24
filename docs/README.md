@@ -12,6 +12,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 - [How to track prices on Amazon, eBay, Walmart and Temu with one API](guides/track-prices-amazon-ebay-walmart-temu.md)
 - [Taobao, 1688 and JD.com price API without a seller account, in English](guides/taobao-1688-jd-prices-without-a-seller-account.md)
 - [How to get eBay sold listings data with an API](guides/ebay-sold-listings-api.md)
+- [How to monitor competitors on TikTok, Instagram, YouTube and X every day](guides/monitor-competitors-tiktok-instagram-youtube-x.md)
 - [How to get YouTube and TikTok transcripts in bulk: a list of links, or a whole channel](guides/bulk-youtube-tiktok-transcripts.md)
 - [Is my brand recommended by ChatGPT? Check ChatGPT, Perplexity and Gemini with one command](guides/is-my-brand-recommended-by-chatgpt.md)
 - [How to export App Store and Google Play reviews to CSV, for any app](guides/export-app-store-google-play-reviews.md)

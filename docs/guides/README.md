@@ -10,6 +10,7 @@ Find the job you want done. Each guide says in its first paragraph whether it ca
 | Get eBay sold listings and the median sold price of a model | [One call, split by title](ebay-sold-listings-api.md) | $0.006 for up to 60 sales |
 | Look up one eBay sold price without code | [Web tool](https://dataxapi.com/tools/ebay-sold-prices/?ref=gh-dataxapi) | 3 searches a day free |
 | **Social media** | | |
+| Watch competitors on TikTok, Instagram, YouTube and X every day, with the report in Slack or Discord | [A text file and one command a day](monitor-competitors-tiktok-instagram-youtube-x.md) | 5 accounts on each of the four about $1.80 a month |
 | Get the transcripts of a YouTube channel, a TikTok account or a list of video links | [One command, a transcript per video](bulk-youtube-tiktok-transcripts.md) | 20 latest videos of a channel $0.042 |
 | **AI answers** | | |
 | Check whether ChatGPT, Perplexity and Gemini recommend a brand, and whom they cite | [One command, three assistants](is-my-brand-recommended-by-chatgpt.md) | 20 questions to all three $0.174 |

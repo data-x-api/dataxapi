@@ -282,7 +282,7 @@ Small projects, one task each: one script or one file, no dependencies, with the
 
 | 要办的事 / Task | Project |
 |---|---|
-| 每天盯小红书、抖音、公众号的同行，日报推到飞书、企业微信、钉钉 / Watch competitors on Xiaohongshu, Douyin and WeChat every day | [social-media-monitor](https://github.com/data-x-api/social-media-monitor) |
+| 每天盯同行：小红书、抖音、公众号、视频号、B 站、快手、微博、TikTok、Instagram、YouTube、X，日报推到飞书、企业微信、钉钉、Slack、Discord / Watch competitors on TikTok, Instagram, YouTube, X and seven Chinese platforms every day | [social-media-monitor](https://github.com/data-x-api/social-media-monitor) |
 | 浏览器插件：打开网页点一下，导出抖音、小红书等 27 个平台的评论，视频转文字 / Browser extension: export comments to Excel and videos to text from the page you are on | [comment-exporter-extension](https://github.com/data-x-api/comment-exporter-extension) |
 | 批量视频转文字：小红书、B 站、抖音、快手、视频号、TikTok、YouTube，贴链接或给一个博主 / Bulk video transcripts from links or a creator, YouTube and TikTok included | [bulk-video-transcripts](https://github.com/data-x-api/bulk-video-transcripts) |
 | 公众号历史文章批量导出，按词和按号查漏 / Export a WeChat Official Account's articles | [wechat-article-export](https://github.com/data-x-api/wechat-article-export) |

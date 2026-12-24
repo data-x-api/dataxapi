@@ -118,6 +118,8 @@ Windows 的写法在 [README](https://github.com/data-x-api/social-media-monitor
 
 **写名字会不会盯错人？** 第一次跑完，日报最前面写着认下的是哪几个账号，看一眼就知道。有同名的它不替你选，会列出候选让你挑一行贴回名单。
 
+**还能盯别的平台吗？** 能，写进同一份名单就行。视频号、B 站、微博、TikTok、X 能盯关键词、账号和单条作品；快手、Instagram、YouTube 的搜索不按发布时间排，盯账号和作品。B 站、微博一页 $0.002，视频号和快手的账号一页 $0.02。各平台怎么写见 [README](https://github.com/data-x-api/social-media-monitor#每个平台能盯什么)。
+
 **只想订公众号，要 RSS？** 看[公众号转成 RSS、更新推到飞书](wechat-to-rss-and-feishu.md)。
 
 **想盯达人的报价？** 看[批量查星图、蒲公英达人的报价](creator-rates-xingtu-pgy.md)。
