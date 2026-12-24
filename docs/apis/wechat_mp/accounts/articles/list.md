@@ -120,7 +120,7 @@ A page is the articles of about 10 pushes: about 10 for an account that sends on
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.2 at most; with `X-Max-Price`, only the pages it covers |
 | Called by name | one lookup more: `wechat.accounts.search`, $0.0200 now; with it, $0.0400 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -462,4 +462,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/articles/list/)
+Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/articles/list/)

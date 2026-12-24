@@ -93,7 +93,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费（5 分钟以内的视频） | $0.0390 (更长的视频按实际分钟数收，最长 2 小时；带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 06:20 UTC，按价目版本 133，2026-12-24 04:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -408,4 +408,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/videos/transcript/get/)
+最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/videos/transcript/get/)

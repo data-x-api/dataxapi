@@ -61,4 +61,4 @@
 - [目录](https://api.dataxapi.com/v1/catalog/capabilities)、[状态](https://api.dataxapi.com/v1/catalog/status)、[错误码](https://api.dataxapi.com/v1/catalog/errors)：都不用 Key。
 - [技能包](https://dataxapi.com/skills/manifest.json)，以及 agent 用来发现服务的几个文件：[API 目录](https://dataxapi.com/.well-known/api-catalog)、[MCP 服务卡片](https://dataxapi.com/.well-known/mcp/server-card.json)、[技能索引](https://dataxapi.com/.well-known/agent-skills/index.json)、[AI 目录](https://dataxapi.com/.well-known/ai-catalog.json)。
 
-按目录修订号 77ee6af28bb1a495、价目版本 132生成。English: https://dataxapi.com/agents.md
+按目录修订号 3e91a9267e4d952f、价目版本 133生成。English: https://dataxapi.com/agents.md

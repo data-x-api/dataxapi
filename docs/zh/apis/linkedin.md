@@ -26,7 +26,7 @@
 - [LinkedIn 个人帖子](https://dataxapi.com/zh/apis/linkedin/users/posts/list.md)：按个人主页链接里的账号名取这个人在 LinkedIn 上发的帖子，从新到旧：正文、发布时间、心情数、评论数、转发数、图片。一页最多 50 条，可往后翻。只给本人发的，不给他转发的别人的帖子。
 - [LinkedIn 职位搜索](https://dataxapi.com/zh/apis/linkedin/jobs/search.md)：按关键词（可加地点）搜 LinkedIn 上公开的职位：职位名称、招聘公司及其主页和标志、工作地点、职位链接。一页 10 个，可往后翻。不带职位描述、薪资和发布日期。
 - [LinkedIn 公司搜索](https://dataxapi.com/zh/apis/linkedin/companies/search.md)：按关键词搜 LinkedIn 公司主页，一次最多 20 家，不翻页：公司编号、账号名、名称、标志、行业、所在地。账号名可直接传给公司主页和公司帖子接口。
-- [LinkedIn 帖子评论](https://dataxapi.com/zh/apis/linkedin/posts/comments/list.md)：按帖子链接取一条 LinkedIn 帖子下最新的 20 条评论，不翻页：正文、发布时间、点赞数、回复数、是否置顶或编辑过，评论者的名字、账号名、头像和主页上的头衔。
+- [LinkedIn 帖子评论](https://dataxapi.com/zh/apis/linkedin/posts/comments/list.md)：按 LinkedIn 帖子链接取一条帖子下的评论，最多 10 条，按时间从新到旧排，不翻页。返回正文、发布时间、点赞数、回复数、是否置顶或编辑过，评论者的名字、账号名、头像和主页上的头衔。
 - [领英职位详情](https://dataxapi.com/zh/apis/linkedin/jobs/get.md)：用职位编号查领英（LinkedIn）职位的公司、地点、职位说明、发布时间和申请链接。
 
 ## 接口
@@ -71,7 +71,7 @@
 
 ## 调用前要知道的
 
-- **每页条数**：列表每页 10 到 50 条，各接口不同。7 个列表里有 4 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
+- **每页条数**：列表每页 8 到 50 条，各接口不同。7 个列表里有 4 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
 - **给不了的字段**：13 个接口里有 10 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
 - **预览结构**：有 4 个接口返回的是预览结构，字段还可能调整；其余返回统一的结构，所有平台都一样。
 
@@ -121,4 +121,4 @@ LinkedIn 的 7 个接口各取一份录制的真实返回，平台原始 JSON �
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/linkedin/)
+最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/linkedin/)

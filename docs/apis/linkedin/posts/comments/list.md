@@ -1,13 +1,13 @@
 # LinkedIn post comments API
 
-Get the newest 20 comments on a LinkedIn post, by the post's link, no further pages: text, time, likes, replies, whether pinned or edited, and the commenter's name, handle, picture and profile headline. Up to 20 items a call; $0.0050 per call. Errors and timeouts are not charged.
+Use a LinkedIn post link to get up to 10 comments on that post in a single page. The returned comments are sorted from newest to oldest. Fields include text, time, likes, replies, whether pinned or edited, and the commenter's name, handle, picture and profile headline. $0.0050 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/linkedin/posts/comments/list`
 - ID: `linkedin.posts.comments.list`
 - Also known as: linkedin comments, comments on a linkedin post, linkedin post replies
 - Price: $0.0050 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: 20 a page, everything in one answer, no paging
+- Returns: up to 10 a page, one page only
 - Returns the standard comment object, the same on every platform
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=linkedin.posts.comments.list&params=%7B%22url%22%3A%22https%3A%2F%2Fwww.linkedin.com%2Fposts%2Fsatyanadella_climbing-from-a-base-model-to-the-frontier-activity-7530839822152708096-r9PH%22%7D)
 - In Chinese: [LinkedIn 帖子评论 API](https://dataxapi.com/zh/apis/linkedin/posts/comments/list/)
@@ -66,9 +66,7 @@ Typical size of one item: `compact` 493 B, `standard` 649 B, `full` 832 B (measu
 
 ## Paging
 
-20 items a page. The page size is the platform's; `limit` is not accepted.
-
-Everything comes in one page; no cursor is issued.
+Only the returned comments are sorted by publication time, newest first. There is no next page and no `limit` parameter.
 
 ## When you are charged
 
@@ -78,7 +76,9 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0050 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
+About $0.5000 per 1,000 comments if every call returns the full 10 comments.
+
+Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -325,7 +325,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-20 items a page. The page size is the platform's; limit is not accepted. Everything comes in one page; no cursor is issued.
+Only the returned comments are sorted by publication time, newest first. There is no next page and no limit parameter.
 
 ### What happens if the object does not exist?
 
@@ -333,4 +333,4 @@ A post that does not exist is not answered with a 404: it returns an empty resul
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/linkedin/posts/comments/list/)
+Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/linkedin/posts/comments/list/)

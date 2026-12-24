@@ -118,7 +118,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0100 at most; with `X-Max-Price`, only the pages it covers |
 | Called with a video link | one lookup more: `douyin.videos.get`, $0.0020 now; with it, $0.0040 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -455,4 +455,4 @@ An account that does not exist cannot be told from an account without videos: bo
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/douyin/users/videos/list/)
+Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/douyin/users/videos/list/)

@@ -4,7 +4,7 @@
 
 > 13 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 77ee6af28bb1a495, price book 132.
+Generated from catalog revision 3e91a9267e4d952f, price book 133.
 
 ## Common starting points
 
@@ -116,7 +116,7 @@ Search LinkedIn company pages by keyword, up to 20 in one answer and no further 
 
 ## linkedin.posts.comments.list
 
-Get the newest 20 comments on a LinkedIn post, by the post's link, no further pages: text, time, likes, replies, whether pinned or edited, and the commenter's name, handle, picture and profile headline. Up to 20 items a call; $0.0050 per call. Errors and timeouts are not charged.
+Use a LinkedIn post link to get up to 10 comments on that post in a single page. The returned comments are sorted from newest to oldest. Fields include text, time, likes, replies, whether pinned or edited, and the commenter's name, handle, picture and profile headline. $0.0050 per call. Errors and timeouts are not charged.
 
 - Name: LinkedIn post comments API
 - Request: `GET /v1/linkedin/posts/comments/list`

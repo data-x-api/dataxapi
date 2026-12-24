@@ -139,4 +139,4 @@ Yes, on the web and in the desktop apps: add a custom connector with the address
 
 ---
 
-Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/)
+Generated from catalog revision 3e91a9267e4d952f, price book 133. [Page](https://dataxapi.com/mcp/)

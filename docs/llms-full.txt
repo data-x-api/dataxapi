@@ -2,7 +2,7 @@
 
 > 493 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 77ee6af28bb1a495, price book 132.
+Generated from catalog revision 3e91a9267e4d952f, price book 133.
 
 ## Douyin
 
@@ -158,7 +158,7 @@ Generated from catalog revision 77ee6af28bb1a495, price book 132.
 - [LinkedIn profile posts](https://dataxapi.com/apis/linkedin/users/posts/list.md) `GET /v1/linkedin/users/posts/list` $0.008 per call. Get the posts a person published on LinkedIn, newest first, by the handle in their profile's link: text, time, reactions, comments, reposts and pictures. Up to 50 a page, with more pages behind a cursor. Their own posts only, not others' posts they reposted.
 - [LinkedIn job search](https://dataxapi.com/apis/linkedin/jobs/search.md) `GET /v1/linkedin/jobs/search` $0.0008 per call. Search LinkedIn's public job listings by keyword, optionally in a place: title, the company hiring with its page and logo, where the work is, and the listing's link. Ten a page, with more pages behind a cursor. No description, pay or date posted.
 - [LinkedIn company search](https://dataxapi.com/apis/linkedin/companies/search.md) `GET /v1/linkedin/companies/search` $0.008 per call. Search LinkedIn company pages by keyword, up to 20 in one answer and no further pages: ID, handle, name, logo, industry and place. The handle goes unchanged to the company page and company posts endpoints.
-- [LinkedIn post comments](https://dataxapi.com/apis/linkedin/posts/comments/list.md) `GET /v1/linkedin/posts/comments/list` $0.005 per call. Get the newest 20 comments on a LinkedIn post, by the post's link, no further pages: text, time, likes, replies, whether pinned or edited, and the commenter's name, handle, picture and profile headline.
+- [LinkedIn post comments](https://dataxapi.com/apis/linkedin/posts/comments/list.md) `GET /v1/linkedin/posts/comments/list` $0.005 per call. Use a LinkedIn post link to get up to 10 comments on that post in a single page. The returned comments are sorted from newest to oldest. Fields include text, time, likes, replies, whether pinned or edited, and the commenter's name, handle, picture and profile headline.
 - [LinkedIn job details](https://dataxapi.com/apis/linkedin/jobs/get.md) `GET /v1/linkedin/jobs/get` $0.003 per call. Look up one LinkedIn job by ID: company, location, full description, date posted and apply link.
 
 ## Meta Ad Library

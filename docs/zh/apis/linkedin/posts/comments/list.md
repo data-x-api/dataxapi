@@ -1,13 +1,13 @@
 # LinkedIn 帖子评论 API
 
-按帖子链接取一条 LinkedIn 帖子下最新的 20 条评论，不翻页：正文、发布时间、点赞数、回复数、是否置顶或编辑过，评论者的名字、账号名、头像和主页上的头衔。每次最多 20 条；$0.0050 一次。出错和超时不收费。
+按 LinkedIn 帖子链接取一条帖子下的评论，最多 10 条，按时间从新到旧排，不翻页。返回正文、发布时间、点赞数、回复数、是否置顶或编辑过，评论者的名字、账号名、头像和主页上的头衔。$0.0050 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/linkedin/posts/comments/list`
 - 编号：`linkedin.posts.comments.list`
 - 也叫：领英评论、LinkedIn 评论区、领英帖子评论
 - 价格：$0.0050 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
-- 返回：每页 20 条, 一次给全，不翻页
+- 返回：每页最多 10 条, 只返回一页
 - 返回标准的评论结构，各平台相同
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=linkedin.posts.comments.list&params=%7B%22url%22%3A%22https%3A%2F%2Fwww.linkedin.com%2Fposts%2Fsatyanadella_climbing-from-a-base-model-to-the-frontier-activity-7530839822152708096-r9PH%22%7D)
 - 英文名：[LinkedIn post comments API](https://dataxapi.com/apis/linkedin/posts/comments/list/)
@@ -66,9 +66,7 @@
 
 ## 翻页
 
-每页 20 条。每页条数由平台决定，不收 `limit`。
-
-一次给全，不发游标。
+只对本次返回的评论按发布时间从新到旧排序。不支持 `limit`，没有下一页。
 
 ## 什么时候收费
 
@@ -78,7 +76,9 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0050 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+按每次取满 10 条折算，每千条约 $0.5000。
+
+价格读取于 2026-12-24 06:20 UTC，按价目版本 133，2026-12-24 04:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -325,7 +325,7 @@ $0.0050 一次。单次最高扣费 $0.0050。
 
 ### 一次返回多少条？怎么翻页？
 
-每页 20 条。每页条数由平台决定，不收 limit。一次给全，不发游标。
+只对本次返回的评论按发布时间从新到旧排序。不支持 limit，没有下一页。
 
 ### 对象不存在会怎样？
 
@@ -333,4 +333,4 @@ $0.0050 一次。单次最高扣费 $0.0050。
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/linkedin/posts/comments/list/)
+最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/linkedin/posts/comments/list/)
