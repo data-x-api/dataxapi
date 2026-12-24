@@ -282,6 +282,7 @@ Small projects, one task each: one script or one file, no dependencies, with the
 | 要办的事 / Task | Project |
 |---|---|
 | 每天盯小红书、抖音、公众号的同行，日报推到飞书、企业微信、钉钉 / Watch competitors on Xiaohongshu, Douyin and WeChat every day | [social-media-monitor](https://github.com/data-x-api/social-media-monitor) |
+| 浏览器插件：打开网页点一下，导出抖音、小红书等 27 个平台的评论，视频转文字 / Browser extension: export comments to Excel and videos to text from the page you are on | [comment-exporter-extension](https://github.com/data-x-api/comment-exporter-extension) |
 | 公众号历史文章批量导出，按词和按号查漏 / Export a WeChat Official Account's articles | [wechat-article-export](https://github.com/data-x-api/wechat-article-export) |
 | 把公众号变成 RSS 订阅 / WeChat Official Accounts as RSS feeds | [wechat-rss](https://github.com/data-x-api/wechat-rss) |
 | 不用登录的小红书 MCP / Xiaohongshu MCP with no login | [xiaohongshu-mcp-no-login](https://github.com/data-x-api/xiaohongshu-mcp-no-login) |
