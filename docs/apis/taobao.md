@@ -95,4 +95,4 @@ Per call, no subscription. From $0.0150 a call; each endpoint's page shows its o
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-23 17:44 UTC. Catalog revision fb91987f5b26a04a. [HTML version](https://dataxapi.com/apis/taobao/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/taobao/)

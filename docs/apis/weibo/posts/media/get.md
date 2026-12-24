@@ -23,6 +23,22 @@ The first 2 rows of a response recorded 2026-11-10 19:54 UTC.
 | video | 4K60 | 3,840 | 2,160 | h264 | 13,866,733 | 247,243,850 | mp4 | 142.64 | false | 2026-11-10 20:54 UTC |
 | video | 2K60 | 2,560 | 1,440 | h264 | 6,262,295 | 111,656,727 | mp4 | 142.64 | false | 2026-11-10 20:54 UTC |
 
+## Tested: the files of a 4K video, and how large a picture you get
+
+One Weibo post with a 142.64-second video returned 5 files, each with its size:
+
+| Quality | Width × height | Size |
+| --- | --- | --- |
+| 4K60 | 3840 × 2160 | 247.2 MB |
+| 2K60 | 2560 × 1440 | 111.7 MB |
+| 1080p | 1920 × 1080 | 52.8 MB |
+| 720p | 1280 × 720 | 28.5 MB |
+| 480p | 852 × 480 | 14.5 MB |
+
+Pictures come as the original: a picture post we read on December 13, 2026 gave a 2048 × 4734 image.
+
+A post ID, an `m.weibo.cn/detail/` link and an `m.weibo.cn/status/` short link all work: they gave the same picture, in about 1 second each.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -94,7 +110,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -426,4 +442,4 @@ Connect DataXAPI in your client settings, then ask in plain words, pasting the l
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/weibo/posts/media/get/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/weibo/posts/media/get/)

@@ -1,13 +1,13 @@
 # 微信视频号直播回放 API
 
-按视频号账号编号取它的直播回放，从新到旧，只给第一页（实测一页最多 48 条）：标题、开播时间、时长、封面，以及回放视频的点赞、评论、转发、收藏数（是回放这条视频的数，不是直播间的观看、在线或点赞人数）。每次约 10 条，最多 50 条；$0.0200 一次。出错和超时不收费。
+按视频号账号编号取它的直播回放，从新到旧，只给第一页（实测一页最多 59 条）：标题、开播时间、时长、封面，以及回放视频的点赞、评论、转发、收藏数（是回放这条视频的数，不是直播间的观看、在线或点赞人数）。每次约 10 条，最多 60 条；$0.0200 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/wechat_channels/users/live_replays/list`
 - 编号：`wechat_channels.users.live_replays.list`
 - 也叫：视频号直播回放、视频号直播记录、视频号历史直播、视频号直播列表、视频号直播回看
 - 价格：$0.0200 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
-- 返回：每页最多 50 条, 一次给全，不翻页
+- 返回：每页最多 60 条, 一次给全，不翻页
 - 返回标准的内容结构，各平台相同
 - 没有用户编号？[微信视频号账号搜索](https://dataxapi.com/zh/apis/wechat_channels/users/search/) → `id` · 两步各调一次共 $0.0800
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=wechat_channels.users.live_replays.list&params=%7B%22id%22%3A%22v2_060000231003b20faec8c5e5811dc3ddce02ec30b0772029a703e1b9f446ba147658bbcfab81%40finder%22%7D)
@@ -22,6 +22,24 @@
 | 智启万物：AI原生硬件… | 虎… | 3 | 0 | 3 | 2026-09-23 08:49 |
 | 开幕式｜云栖主… | 虎… | 2 | 0 | 6 | 2026-09-22 04:13 |
 | 新物种爆炸20… | 虎… | 0 | 0 | 9 | 2026-08-08 08:57 |
+
+## 实测：一次看清一个账号一年多的直播
+
+2026-12-06 取一个科技媒体的视频号，一次返回 59 场回放，最早一场在 2025 年 7 月 8 日，最近一场在 2026 年 11 月 17 日：
+
+| 看什么 | 这 59 场 |
+| --- | --- |
+| 多久播一次 | 17 个月 59 场，平均一个月三四场 |
+| 一场多长 | 中位数约 2 小时，最短 49 分钟，最长 6 小时 35 分 |
+| 加起来 | 约 123 小时 |
+| 转发比点赞多的 | 58 场 |
+| 转发最多的一场 | 262 次转发、15 个赞、34 次收藏 |
+
+点赞中位数只有 4 个，看点赞会以为没人看；转发多才说明内容被人传给了同事朋友。找选题时按 `metrics.shares` 排，这个号排在前面的几场，讲的都是当时的 AI 热点。
+
+这些数是回放这条视频的互动，不是直播间的观看人数。时长在 `ext.duration`，单位是秒，加 `view=full` 返回。
+
+盯 20 个同行账号，每周各取一次，一个月 80 次，合计 $1.60；比对 `id`，新出现的就是这周播的。
 
 ## 参数
 
@@ -82,7 +100,7 @@
 
 ## 翻页
 
-每页约 10 条，最多 50 条。每页条数由平台决定，不收 `limit`。
+每页约 10 条，最多 60 条。每页条数由平台决定，不收 `limit`。
 
 一次给全，不发游标。
 
@@ -95,7 +113,7 @@
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 按名字调用 | 另加一次查找：`wechat_channels.users.search` 现价 $0.0600；连同查找单次最高 $0.0800，`X-Max-Price` 要够这个数 |
 
-价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -400,7 +418,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 微信视频号的接口：[微信视频号账号资料](https://dataxapi.com/zh/apis/wechat_channels/users/get/)、[微信视频号作品详情](https://dataxapi.com/zh/apis/wechat_channels/videos/get/)、[微信视频号作品评论](https://dataxapi.com/zh/apis/wechat_channels/videos/comments/list/)、[微信视频号作品分享链接](https://dataxapi.com/zh/apis/wechat_channels/videos/share_link/get/)、[微信视频号账号的合集](https://dataxapi.com/zh/apis/wechat_channels/users/collections/list/)、[微信视频号合集里的视频](https://dataxapi.com/zh/apis/wechat_channels/collections/videos/list/)、[微信视频号用户作品](https://dataxapi.com/zh/apis/wechat_channels/users/videos/list/)、[微信搜一搜视频号视频搜索](https://dataxapi.com/zh/apis/wechat_channels/videos/search/)、[微信视频号账号资料（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/users/get/)、[微信视频号用户作品（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/users/videos/list/)、[微信搜一搜视频号视频搜索（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/videos/search/)、[微信视频号账号搜索](https://dataxapi.com/zh/apis/wechat_channels/users/search/)、[微信视频号作品互动数据](https://dataxapi.com/zh/apis/wechat_channels/videos/metrics/)、[微信视频号评论回复](https://dataxapi.com/zh/apis/wechat_channels/comments/replies/list/)、[微信视频号直播回放](https://dataxapi.com/zh/apis/wechat_channels/users/live_replays/list/)、[视频号视频下载（文件地址和解密）](https://dataxapi.com/zh/apis/wechat_channels/videos/media/get/)、[视频号视频转文字（逐字稿）](https://dataxapi.com/zh/apis/wechat_channels/videos/transcript/get/)
 
-怎么做和常见问题：[微信数据接口有哪些？公众号、视频号、搜一搜能取什么（2026）](https://dataxapi.com/zh/answers/wechat-data-apis/)
+怎么做和常见问题：[微信数据接口有哪些？公众号、视频号、搜一搜能取什么（2026）](https://dataxapi.com/zh/answers/wechat-data-apis/)、[视频号数据怎么导出（2026）](https://dataxapi.com/zh/answers/export-wechat-channels-data/)
 
 相关：[微信视频号的全部接口](https://dataxapi.com/zh/apis/wechat_channels/)、[社交媒体数据](https://dataxapi.com/zh/categories/social/)、[内容对象的字段](https://dataxapi.com/zh/docs/objects/post/)
 
@@ -416,7 +434,7 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ### 一次返回多少条？怎么翻页？
 
-每页约 10 条，最多 50 条。每页条数由平台决定，不收 limit。一次给全，不发游标。
+每页约 10 条，最多 60 条。每页条数由平台决定，不收 limit。一次给全，不发游标。
 
 ### 对象不存在会怎样？
 
@@ -424,4 +442,4 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/users/live_replays/list/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/users/live_replays/list/)

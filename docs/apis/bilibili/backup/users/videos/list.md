@@ -101,7 +101,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0300 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 4 pages: $0.12 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -431,4 +431,4 @@ A user that does not exist cannot be told from a user without videos: both retur
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/bilibili/backup/users/videos/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/bilibili/backup/users/videos/list/)

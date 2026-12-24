@@ -1,10 +1,10 @@
 # Zhihu data in your AI
 
-Ask your AI about Zhihu and it answers with live data: 16 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about Zhihu and it answers with live data: 19 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-06
+Updated 2026-12-22
 
-- Endpoints: 16 (on Zhihu, one response shape)
+- Endpoints: 19 (on Zhihu, one response shape)
 - Price: from $0.0020 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-zhihu](https://dataxapi.com/skills/dataxapi-zhihu.zip)
@@ -46,11 +46,11 @@ What happens when you ask about Zhihu: your AI looks the endpoint up for free, t
 
 ## The Zhihu skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 16 Zhihu endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 19 Zhihu endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-zhihu from https://dataxapi.com/skills/dataxapi-zhihu.zip.
 
-## All 16 Zhihu endpoints your AI can call
+## All 19 Zhihu endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -59,6 +59,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [Zhihu answer comments](https://dataxapi.com/apis/zhihu/answers/comments/list/) | `zhihu.answers.comments.list` | $0.0020 |
 | [Zhihu answer detail](https://dataxapi.com/apis/zhihu/answers/get/) | `zhihu.answers.get` | $0.0020 |
 | [Zhihu article detail](https://dataxapi.com/apis/zhihu/articles/get/) | `zhihu.articles.get` | $0.0020 |
+| [Zhihu search suggestions](https://dataxapi.com/apis/zhihu/keywords/related/) | `zhihu.keywords.related` | $0.0020 |
 | [Zhihu column articles](https://dataxapi.com/apis/zhihu/columns/articles/list/) | `zhihu.columns.articles.list` | $0.0020 |
 | [Zhihu comment replies](https://dataxapi.com/apis/zhihu/comments/replies/list/) | `zhihu.comments.replies.list` | $0.0020 |
 | [Zhihu pin detail](https://dataxapi.com/apis/zhihu/pins/get/) | `zhihu.pins.get` | $0.0020 |
@@ -72,6 +73,8 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [Zhihu user profile](https://dataxapi.com/apis/zhihu/users/get/) | `zhihu.users.get` | $0.0020 |
 | [Zhihu user pins](https://dataxapi.com/apis/zhihu/users/pins/list/) | `zhihu.users.pins.list` | $0.0020 |
 | [Zhihu user search](https://dataxapi.com/apis/zhihu/users/search/) | `zhihu.users.search` | $0.0020 |
+| [Zhihu topic search](https://dataxapi.com/apis/zhihu/topics/search/) | `zhihu.topics.search` | $0.0020 |
+| [Zhihu Zhida answers and quotes](https://dataxapi.com/apis/zhihu/zhida/get/) | `zhihu.zhida.get` | $0.00918 |
 
 [Every Zhihu price, and what is charged →](https://dataxapi.com/pricing/zhihu/) · [Zhihu API](https://dataxapi.com/apis/zhihu/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -79,7 +82,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 
 ### What does it cost to ask about Zhihu?
 
-Finding endpoints, reading their parameters and reading on in a result are free. A call costs $0.0020, each Zhihu endpoint at its own price. A call that fails is never charged.
+Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0020, each Zhihu endpoint at its own price. A call that fails is never charged.
 
 ### Do I need a Zhihu account?
 
@@ -103,4 +106,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/zhihu/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/zhihu/)

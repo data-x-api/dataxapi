@@ -64,4 +64,4 @@ One item from `amazon.enhanced.products.search`, as recorded 2026-12-18 09:15 UT
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/docs/objects/enhanced_product/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/enhanced_product/)

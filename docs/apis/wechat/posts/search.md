@@ -1,13 +1,13 @@
 # WeChat Search articles and videos API
 
-Get a page of WeChat Search results for search terms: Official Account articles and Channels videos mixed, each saying in type whether it is an article or a video; by relevance, newest or hottest, filtered by time posted, or articles only or videos only: title or description, the source account's name, time published, an article's link (with a band of reads on some), a video's likes and saves. WeChat Search gives no account ID. About 20 items a call, 30 at most; $0.0200 per call. Errors and timeouts are not charged.
+Get a page of WeChat Search results for search terms: Official Account articles and Channels videos mixed, each saying in type whether it is an article or a video; by relevance, newest or hottest, filtered by time posted, or articles only or videos only: title or description, the source account's name, time published, an article's link (with a band of reads on some), a video's likes and saves. WeChat Search gives no account ID. About 20 items a call, 40 at most; $0.0200 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/wechat/posts/search`
 - ID: `wechat.posts.search`
 - Also known as: search wechat, wechat content search
 - Price: $0.0200 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: up to 30 a page, a page, with a cursor for the next
+- Returns: up to 40 a page, a page, with a cursor for the next
 - Returns the standard post object, the same on every platform
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=wechat.posts.search&params=%7B%22query%22%3A%22%E5%92%96%E5%95%A1%E5%BA%97%E5%BC%80%E4%B8%9A%22%7D)
 - In Chinese: [微信搜一搜综合搜索 API](https://dataxapi.com/zh/apis/wechat/posts/search/)
@@ -21,6 +21,20 @@ Recorded 2026-10-17 10:16 UTC. Editing inputs does not change this sample. Names
 | 大象鹭岛营地平谷近郊一站式露营好去处。露营装备可租赁，实现“拎包… | 平… | 1 | 2026-10-15 06:55 |
 | 一处挑不出问题的露营地｜2026露营圆满收官… | 言… | — | 2026-10-16 10:25 |
 | 京西宝藏山野营地｜门头沟39公里露营地，藏着北京最美秋日山野… | 门… | — | 2026-10-14 08:06 |
+
+## Tested: finding the newest articles, and those with 100,000+ reads, without naming an account
+
+We ran 195 searches of our own in December 2026. How many results a page holds depends on `type`, and the price is the same:
+
+| Search | Results a page, about | What comes back |
+| --- | --- | --- |
+| No `type` | 18 | Official Account articles and Channels videos together, about six in ten of them articles |
+| `type=article` | 36 | Articles only |
+| `type=video` | 10 (one page taken) | Channels videos only |
+
+For widely read articles, use `type=article&sort=popular&view=full`. In 16 such searches all 575 results carried the read count WeChat shows, in `ext.reads_label` (such as “阅读 1.3万”, 13,000 reads, or “阅读 10万+”, over 100,000), so you can filter on it. Add `published_within` to keep to the last day, week or half year.
+
+For the newest, use `type=article&sort=latest&published_within=week`. We searched “碳酸锂” (lithium carbonate) 12 times this way: about 36 articles a page from around 30 accounts, and 424 of the 436 had been published in the 24 hours before. Two pages a day for one industry term come to $1.20 a month.
 
 ## Parameters
 
@@ -87,7 +101,7 @@ Typical size of one item: `compact` 546 B, `standard` 653 B, `full` 1.0 KB (meas
 
 ## Paging
 
-About 20 items a page, 30 at most. The page size is the platform's; with `limit` one request gets several pages, at most 5, each charged as one call ($0.02), so at most $0.1.
+About 20 items a page, 40 at most. The page size is the platform's; with `limit` one request gets several pages, at most 5, each charged as one call ($0.02), so at most $0.1.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -101,7 +115,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.1 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -423,8 +437,8 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 20 items a page, 30 at most. The page size is the platform's; with limit one request gets several pages, at most 5, each charged as one call ($0.02), so at most $0.1. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 20 items a page, 40 at most. The page size is the platform's; with limit one request gets several pages, at most 5, each charged as one call ($0.02), so at most $0.1. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat/posts/search/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/wechat/posts/search/)

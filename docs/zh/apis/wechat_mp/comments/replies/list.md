@@ -78,7 +78,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -201,7 +201,7 @@ dataxapi call wechat_mp.comments.replies.list id=4898789068743115328 'post_id=ht
         },
         "metrics": { "likes": 7 },
         "parent_id": "4996176482345452248",
-        "root_id": "4374678575963478567"
+        "root_id": "4996176482345452248"
       },
       // … 另有 3 条
     ]
@@ -381,4 +381,4 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/comments/replies/list/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/comments/replies/list/)

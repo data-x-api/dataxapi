@@ -166,7 +166,7 @@
   "metrics": { "likes": 2308 },
   "post_id": "7235042234252823683",
   "parent_id": "7808984148800124107",
-  "root_id": "7288185174927937448"
+  "root_id": "7808984148800124107"
 }
 ```
 
@@ -184,4 +184,4 @@
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/docs/objects/comment/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/comment/)

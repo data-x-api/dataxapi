@@ -4,7 +4,7 @@
 
 > 21 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120.
+Generated from catalog revision 77ee6af28bb1a495, price book 132.
 
 ## Common starting points
 
@@ -26,7 +26,7 @@ Get a page of the replies to an Instagram comment, by the comment's ID and its p
 
 ## instagram.hashtags.posts.list
 
-Get a page of the newest Instagram posts under a hashtag, by its name, about 33 a page: caption, author's ID, like and comment counts, time posted, image. About 33 items a call, 35 at most; $0.0020 per call. Errors and timeouts are not charged.
+Get a page of the Instagram posts under a hashtag, by its name, about 15 a page, new posts and earlier popular ones together: caption, author's ID, like and comment counts, time posted, image. About 15 items a call, 35 at most; $0.0020 per call. Errors and timeouts are not charged.
 
 - Name: Instagram hashtag posts API
 - Request: `GET /v1/instagram/hashtags/posts/list`

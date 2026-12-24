@@ -166,7 +166,7 @@ One item from `douyin.comments.replies.list`, as recorded 2026-10-12 18:59 UTC. 
   "metrics": { "likes": 2308 },
   "post_id": "7235042234252823683",
   "parent_id": "7808984148800124107",
-  "root_id": "7288185174927937448"
+  "root_id": "7808984148800124107"
 }
 ```
 
@@ -184,4 +184,4 @@ One item from `douyin.comments.replies.list`, as recorded 2026-10-12 18:59 UTC. 
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/docs/objects/comment/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/comment/)

@@ -40,7 +40,7 @@ No, and even your own go back a week. Google Play's Reply to Reviews API returns
 
 | What you need | The official API | With DataXAPI |
 | --- | --- | --- |
-| Reviews older than a week | CSV from the console, your own only | Page back, $0.0030 a page |
+| Reviews older than a week | CSV from the console, your own only | The latest 200 in each language, $0.0030 a page |
 | A rival app's reviews | No | Yes, by package name |
 | A rival's installs and last update | Not offered | `google_play.apps.get`, $0.0009 a call |
 
@@ -78,4 +78,4 @@ Per call, no subscription. From $0.0009 a call; each endpoint's page shows its o
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/google_play/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/google_play/)

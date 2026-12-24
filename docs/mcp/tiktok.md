@@ -1,11 +1,11 @@
 # TikTok data in your AI
 
-Ask your AI about TikTok and it answers with live data: 19 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about TikTok and it answers with live data: 39 endpoints through 5 MCP tools or one skill package, from $0.0010 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-06
+Updated 2026-12-22
 
-- Endpoints: 19 (on TikTok, one response shape)
-- Price: from $0.0020 (each endpoint at its own price; a failed call is free)
+- Endpoints: 39 (on TikTok, one response shape)
+- Price: from $0.0010 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-tiktok](https://dataxapi.com/skills/dataxapi-tiktok.zip)
 
@@ -48,20 +48,25 @@ What happens when you ask about TikTok: your AI looks the endpoint up for free, 
 
 ## The TikTok skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 19 TikTok endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 39 TikTok endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-tiktok from https://dataxapi.com/skills/dataxapi-tiktok.zip.
 
-## All 19 TikTok endpoints your AI can call
+## All 39 TikTok endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
 | Endpoint | Capability ID | Price |
 | --- | --- | --- |
 | [TikTok Ads Library search](https://dataxapi.com/apis/tiktok/ads/search/) | `tiktok.ads.search` | $0.0020 |
+| [TikTok Ads Library search by country](https://dataxapi.com/apis/tiktok/ads/region/search/) | `tiktok.ads.region.search` | $0.0020 |
 | [TikTok Ads Library ad detail](https://dataxapi.com/apis/tiktok/ads/get/) | `tiktok.ads.get` | $0.0020 |
 | [TikTok comment replies](https://dataxapi.com/apis/tiktok/comments/replies/list/) | `tiktok.comments.replies.list` | $0.0020 |
 | [TikTok Creative Center Top Ad detail](https://dataxapi.com/apis/tiktok/creative_center/ads/get/) | `tiktok.creative_center.ads.get` | $0.0020 |
+| [TikTok Creative Center Top Ad second by second](https://dataxapi.com/apis/tiktok/creative_center/ads/metrics/) | `tiktok.creative_center.ads.metrics` | $0.0020 |
+| [TikTok Creative Center Top Ads material detail](https://dataxapi.com/apis/tiktok/creative_center/ads/top/get/) | `tiktok.creative_center.ads.top.get` | $0.0020 |
+| [TikTok Creative Center Top Ads by country](https://dataxapi.com/apis/tiktok/creative_center/ads/top/list/) | `tiktok.creative_center.ads.top.list` | $0.0700 |
+| [TikTok Top Ads search by keyword and country](https://dataxapi.com/apis/tiktok/creative_center/ads/top/search/) | `tiktok.creative_center.ads.top.search` | $0.12 |
 | [TikTok Creative Center Top Ads search](https://dataxapi.com/apis/tiktok/creative_center/ads/search/) | `tiktok.creative_center.ads.search` | $0.0020 |
 | [TikTok hashtag videos](https://dataxapi.com/apis/tiktok/hashtags/videos/list/) | `tiktok.hashtags.videos.list` | $0.0020 |
 | [TikTok user profile](https://dataxapi.com/apis/tiktok/users/get/) | `tiktok.users.get` | $0.0020 |
@@ -76,7 +81,22 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [TikTok Shop product search](https://dataxapi.com/apis/tiktok/shop/products/search/) | `tiktok.shop.products.search` | $0.0020 |
 | [TikTok Shop seller products](https://dataxapi.com/apis/tiktok/shop/sellers/products/list/) | `tiktok.shop.sellers.products.list` | $0.0020 |
 | [TikTok user followers](https://dataxapi.com/apis/tiktok/users/followers/list/) | `tiktok.users.followers.list` | $0.0020 |
+| [TikTok trending hashtags](https://dataxapi.com/apis/tiktok/trends/list/) | `tiktok.trends.list` | $0.0020 |
+| [TikTok user following](https://dataxapi.com/apis/tiktok/users/following/list/) | `tiktok.users.following.list` | $0.0020 |
+| [TikTok For You feed sample](https://dataxapi.com/apis/tiktok/videos/trending/) | `tiktok.videos.trending` | $0.0015 |
+| [TikTok sound detail](https://dataxapi.com/apis/tiktok/music/get/) | `tiktok.music.get` | $0.0010 |
+| [TikTok sound videos](https://dataxapi.com/apis/tiktok/music/videos/list/) | `tiktok.music.videos.list` | $0.0010 |
 | [TikTok video downloader, no watermark](https://dataxapi.com/apis/tiktok/videos/media/get/) | `tiktok.videos.media.get` | $0.0020 |
+| [TikTok Shop categories](https://dataxapi.com/apis/tiktok/shop/categories/list/) | `tiktok.shop.categories.list` | $0.0020 |
+| [TikTok Shop category products](https://dataxapi.com/apis/tiktok/shop/categories/products/list/) | `tiktok.shop.categories.products.list` | $0.0020 |
+| [TikTok Shop creator sales](https://dataxapi.com/apis/tiktok/shop/creators/get/) | `tiktok.shop.creators.get` | $0.0015 |
+| [TikTok Shop creator showcase](https://dataxapi.com/apis/tiktok/shop/creators/products/list/) | `tiktok.shop.creators.products.list` | $0.0025 |
+| [TikTok Shop keyword suggestions](https://dataxapi.com/apis/tiktok/shop/keywords/related/) | `tiktok.shop.keywords.related` | $0.0020 |
+| [TikTok Shop variant prices](https://dataxapi.com/apis/tiktok/shop/products/skus/list/) | `tiktok.shop.products.skus.list` | $0.0020 |
+| [TikTok Shop best sellers](https://dataxapi.com/apis/tiktok/shop/products/trending/) | `tiktok.shop.products.trending` | $0.0020 |
+| [TikTok audience by country](https://dataxapi.com/apis/tiktok/users/audience/metrics/) | `tiktok.users.audience.metrics` | $0.0350 |
+| [TikTok account region](https://dataxapi.com/apis/tiktok/users/region/get/) | `tiktok.users.region.get` | $0.0025 |
+| [TikTok hashtag ranking snapshots](https://dataxapi.com/apis/tiktok/trends/history/list/) | `tiktok.trends.history.list` | $0.0020 |
 
 [Every TikTok price, and what is charged →](https://dataxapi.com/pricing/tiktok/) · [TikTok API](https://dataxapi.com/apis/tiktok/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -84,7 +104,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 
 ### What does it cost to ask about TikTok?
 
-Finding endpoints, reading their parameters and reading on in a result are free. A call costs $0.0020, each TikTok endpoint at its own price. A call that fails is never charged.
+Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0010, each TikTok endpoint at its own price. A call that fails is never charged.
 
 ### Do I need a TikTok account?
 
@@ -108,4 +128,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/tiktok/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/tiktok/)

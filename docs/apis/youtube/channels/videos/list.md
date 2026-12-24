@@ -124,7 +124,7 @@ With `username`, `type=short`, `sort=popular`: one page, no cursor.
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 4 pages: $0.0080 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -453,4 +453,4 @@ A channel that does not exist cannot be told from a channel without such videos:
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/youtube/channels/videos/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/youtube/channels/videos/list/)

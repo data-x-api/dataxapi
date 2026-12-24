@@ -1,10 +1,10 @@
 # 在 AI 里用 YouTube 数据
 
-问 AI YouTube 上的事，它用实时数据回答：10 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0010 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI YouTube 上的事，它用实时数据回答：12 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0010 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-06
+更新于 2026-12-17
 
-- 接口：10 (YouTube，同一种返回格式)
+- 接口：12 (YouTube，同一种返回格式)
 - 价格：$0.0010 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-youtube](https://dataxapi.com/skills/dataxapi-youtube.zip)
@@ -46,11 +46,11 @@
 
 ## YouTube 技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 YouTube 的 10 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 YouTube 的 12 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-youtube.zip 装上 DataXAPI 技能 dataxapi-youtube。
 
-## AI 能调的 YouTube 接口，全部 10 个
+## AI 能调的 YouTube 接口，全部 12 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -66,6 +66,8 @@
 | [YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get/) | `youtube.videos.transcript.get` | $0.0020 |
 | [YouTube 频道帖子](https://dataxapi.com/zh/apis/youtube/channels/posts/list/) | `youtube.channels.posts.list` | $0.0020 |
 | [YouTube 帖子详情](https://dataxapi.com/zh/apis/youtube/posts/get/) | `youtube.posts.get` | $0.0020 |
+| [YouTube Shorts 搜索](https://dataxapi.com/zh/apis/youtube/shorts/search/) | `youtube.shorts.search` | $0.0020 |
+| [YouTube 视频音频文件地址](https://dataxapi.com/zh/apis/youtube/videos/media/get/) | `youtube.videos.media.get` | $0.0015 |
 
 [YouTube 的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/youtube/) · [YouTube API](https://dataxapi.com/zh/apis/youtube/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
 
@@ -97,4 +99,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/youtube/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/youtube/)

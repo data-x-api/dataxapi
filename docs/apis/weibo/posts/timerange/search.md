@@ -22,6 +22,21 @@ Recorded 2026-11-29 04:54 UTC. Editing inputs does not change this sample. Names
 | 看完全篇，结合昨天国内车企高管说的中国豪车用户年轻化明显，平均年… | 孙… | 218 | 35 | 2025-11-10 01:08 |
 | 大企业要有起码的责任和担当，要提高行业的底线、而不是拉低下限，要… | 又… | 104 | 12 | 2025-11-10 07:33 |
 
+## Tested: newest and most popular posts from one exam morning
+
+December 19, 2026 was the first day of China's postgraduate entrance exam. We searched “考研” (the exam) from 8:00 to 12:00 that morning (`since=2026-12-19T08:00:00+08:00`, `until=2026-12-19T12:00:00+08:00`) in both orders:
+
+| Search | What came back | Posted | Likes |
+| --- | --- | --- | --- |
+| `sort=latest`, 2 pages | 19 posts by 19 authors | 11:59 to 12:00, the last two minutes only | 140 at most, 12 posts with 0 |
+| `sort=popular`, 1 page | 10 posts by 10 authors | 11:17 to 11:53 | 27 to 7,239, 4 of them over 500 |
+
+When a subject is hot, many pages of the newest posts still cover only minutes. To see who set off the discussion, use `sort=popular`; to follow a whole day, split it into 24 hours and take one page of the most popular for each, $0.72 in all.
+
+The most liked post went up at 11:17 and had 436 comments and 381 reposts; it said that exam predictions had come true. In a review, find such a source post by popularity first, then follow how it spread with `weibo.posts.reposts.list`.
+
+Past years work too: “咖啡 新品” (new coffee drinks) from 10:00 to 14:00 on May 20, 2023 gave 16 posts in two pages. Write the time with its zone; China time is `+08:00`.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -102,7 +117,7 @@ A search goes as far as 50 pages; for more, split the span into shorter ones and
 | The most one call (one page) can cost | $0.0300 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.3 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -425,4 +440,4 @@ About 10 items a page, 20 at most. The page size is the platform's; with limit o
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/weibo/posts/timerange/search/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/weibo/posts/timerange/search/)

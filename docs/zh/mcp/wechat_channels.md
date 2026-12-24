@@ -104,4 +104,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/wechat_channels/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/wechat_channels/)

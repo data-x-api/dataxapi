@@ -69,11 +69,11 @@
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 按名字调用 | 另加一次查找：`wechat_channels.users.search` 现价 $0.0600；连同查找单次最高 $0.0800，`X-Max-Price` 要够这个数 |
 
-价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
-返回 404 `not_found`。报错里的 `charged` 和 `amount` 写明这次扣了多少。`reason` 写明是哪一种：`not_found`（不存在）或 `private_or_deleted`（私密或已删除）。
+读取失败时，先核对传入的编号，不能据此判断对象不存在。报错里的 `charged` 写明这次有没有扣费。
 
 ## 常见报错
 
@@ -91,7 +91,6 @@
 | 403 | `account_suspended` | 账户已停用 | 未扣费 | 不能 |
 | 403 | `forbidden` | 这个凭证不能带这个选项 | 未扣费 | 不能 |
 | 403 | `key_scope_denied` | 这把 Key 不能调用这个接口 | 未扣费 | 不能 |
-| 404 | `not_found` | 对象不存在、私密或已删除 | 以返回里的 charged 字段为准 | 不能 |
 | 404 | `run_not_found` | 没有这个运行编号 | 未扣费 | 不能 |
 | 409 | `call_in_progress` | 这个幂等键的调用还在执行，稍后用同一个键再取 | 未扣费 | 只能用同一个幂等键 |
 | 409 | `idempotency_conflict` | 这个幂等键已用于另一个请求 | 未扣费 | 改了再试 |
@@ -291,26 +290,6 @@ dataxapi call wechat_channels.users.collections.list id=v2_060000231003b20faec8c
 }
 ```
 
-### 404
-
-按规范写的示例，不是录下的返回。
-
-```json
-{
-  "code": "not_found",
-  "request_id": "338409a7-5580-44e6-bb76-9c6ffb0e3e10",
-  "message": "The object does not exist, is private or was deleted",
-  "message_zh": "对象不存在、私密或已删除",
-  "charged": true,
-  "amount": "0.02",
-  "retry": "no",
-  "retry_after_seconds": null,
-  "param": null,
-  "reason": "not_found",
-  "docs_url": "https://dataxapi.com/docs/errors#not_found"
-}
-```
-
 ### 502
 
 按规范写的示例，不是录下的返回。
@@ -353,7 +332,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 微信视频号的接口：[微信视频号账号资料](https://dataxapi.com/zh/apis/wechat_channels/users/get/)、[微信视频号作品详情](https://dataxapi.com/zh/apis/wechat_channels/videos/get/)、[微信视频号作品评论](https://dataxapi.com/zh/apis/wechat_channels/videos/comments/list/)、[微信视频号作品分享链接](https://dataxapi.com/zh/apis/wechat_channels/videos/share_link/get/)、[微信视频号账号的合集](https://dataxapi.com/zh/apis/wechat_channels/users/collections/list/)、[微信视频号合集里的视频](https://dataxapi.com/zh/apis/wechat_channels/collections/videos/list/)、[微信视频号用户作品](https://dataxapi.com/zh/apis/wechat_channels/users/videos/list/)、[微信搜一搜视频号视频搜索](https://dataxapi.com/zh/apis/wechat_channels/videos/search/)、[微信视频号账号资料（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/users/get/)、[微信视频号用户作品（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/users/videos/list/)、[微信搜一搜视频号视频搜索（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/videos/search/)、[微信视频号账号搜索](https://dataxapi.com/zh/apis/wechat_channels/users/search/)、[微信视频号作品互动数据](https://dataxapi.com/zh/apis/wechat_channels/videos/metrics/)、[微信视频号评论回复](https://dataxapi.com/zh/apis/wechat_channels/comments/replies/list/)、[微信视频号直播回放](https://dataxapi.com/zh/apis/wechat_channels/users/live_replays/list/)、[视频号视频下载（文件地址和解密）](https://dataxapi.com/zh/apis/wechat_channels/videos/media/get/)、[视频号视频转文字（逐字稿）](https://dataxapi.com/zh/apis/wechat_channels/videos/transcript/get/)
 
-怎么做和常见问题：[视频号数据怎么获取？](https://dataxapi.com/zh/answers/how-to-get-wechat-channels-data/)、[微信数据接口有哪些？公众号、视频号、搜一搜能取什么（2026）](https://dataxapi.com/zh/answers/wechat-data-apis/)
+怎么做和常见问题：[视频号数据怎么获取？](https://dataxapi.com/zh/answers/how-to-get-wechat-channels-data/)、[微信数据接口有哪些？公众号、视频号、搜一搜能取什么（2026）](https://dataxapi.com/zh/answers/wechat-data-apis/)、[视频号数据怎么导出（2026）](https://dataxapi.com/zh/answers/export-wechat-channels-data/)
 
 相关：[微信视频号的全部接口](https://dataxapi.com/zh/apis/wechat_channels/)、[社交媒体数据](https://dataxapi.com/zh/categories/social/)、[视频号合集对象的字段](https://dataxapi.com/zh/docs/objects/channels_collection/)
 
@@ -373,8 +352,8 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ### 对象不存在会怎样？
 
-返回 404 not_found。报错里的 charged 和 amount 写明这次扣了多少。reason 写明是哪一种：not_found（不存在）或 private_or_deleted（私密或已删除）。
+读取失败时，先核对传入的编号，不能据此判断对象不存在。报错里的 charged 写明这次有没有扣费。
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/users/collections/list/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/users/collections/list/)

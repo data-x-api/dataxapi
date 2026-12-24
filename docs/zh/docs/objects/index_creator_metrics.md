@@ -90,4 +90,4 @@ Douyin trend-index creator metrics（巨量算数达人核心指标）对象有 
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/index_creator_metrics/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/index_creator_metrics/)

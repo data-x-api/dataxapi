@@ -1,11 +1,11 @@
 # 在 AI 里用 TikTok 数据
 
-问 AI TikTok 上的事，它用实时数据回答：19 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI TikTok 上的事，它用实时数据回答：39 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0010 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-06
+更新于 2026-12-22
 
-- 接口：19 (TikTok，同一种返回格式)
-- 价格：$0.0020 起 (按接口各自的标价；失败不收费)
+- 接口：39 (TikTok，同一种返回格式)
+- 价格：$0.0010 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-tiktok](https://dataxapi.com/skills/dataxapi-tiktok.zip)
 
@@ -48,20 +48,25 @@
 
 ## TikTok 技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 TikTok 的 19 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 TikTok 的 39 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-tiktok.zip 装上 DataXAPI 技能 dataxapi-tiktok。
 
-## AI 能调的 TikTok 接口，全部 19 个
+## AI 能调的 TikTok 接口，全部 39 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
 | 接口 | 接口编号 | 价格 |
 | --- | --- | --- |
 | [TikTok 广告库搜索](https://dataxapi.com/zh/apis/tiktok/ads/search/) | `tiktok.ads.search` | $0.0020 |
+| [TikTok 广告库按国家搜索](https://dataxapi.com/zh/apis/tiktok/ads/region/search/) | `tiktok.ads.region.search` | $0.0020 |
 | [TikTok 广告库广告详情](https://dataxapi.com/zh/apis/tiktok/ads/get/) | `tiktok.ads.get` | $0.0020 |
 | [TikTok 评论回复](https://dataxapi.com/zh/apis/tiktok/comments/replies/list/) | `tiktok.comments.replies.list` | $0.0020 |
 | [TikTok 创意中心热门广告详情](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/get/) | `tiktok.creative_center.ads.get` | $0.0020 |
+| [TikTok 创意中心热门广告逐秒表现](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/metrics/) | `tiktok.creative_center.ads.metrics` | $0.0020 |
+| [TikTok 创意中心热门广告素材详情](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/get/) | `tiktok.creative_center.ads.top.get` | $0.0020 |
+| [TikTok 创意中心按国家查热门广告](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/list/) | `tiktok.creative_center.ads.top.list` | $0.0700 |
+| [TikTok 热门广告搜索（关键词与投放国家）](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/top/search/) | `tiktok.creative_center.ads.top.search` | $0.12 |
 | [TikTok 创意中心热门广告搜索](https://dataxapi.com/zh/apis/tiktok/creative_center/ads/search/) | `tiktok.creative_center.ads.search` | $0.0020 |
 | [TikTok 话题作品](https://dataxapi.com/zh/apis/tiktok/hashtags/videos/list/) | `tiktok.hashtags.videos.list` | $0.0020 |
 | [TikTok 用户资料](https://dataxapi.com/zh/apis/tiktok/users/get/) | `tiktok.users.get` | $0.0020 |
@@ -76,7 +81,22 @@
 | [TikTok Shop 商品搜索](https://dataxapi.com/zh/apis/tiktok/shop/products/search/) | `tiktok.shop.products.search` | $0.0020 |
 | [TikTok Shop 店铺商品](https://dataxapi.com/zh/apis/tiktok/shop/sellers/products/list/) | `tiktok.shop.sellers.products.list` | $0.0020 |
 | [TikTok 用户粉丝列表](https://dataxapi.com/zh/apis/tiktok/users/followers/list/) | `tiktok.users.followers.list` | $0.0020 |
+| [TikTok 热门话题标签](https://dataxapi.com/zh/apis/tiktok/trends/list/) | `tiktok.trends.list` | $0.0020 |
+| [TikTok 用户关注列表](https://dataxapi.com/zh/apis/tiktok/users/following/list/) | `tiktok.users.following.list` | $0.0020 |
+| [TikTok 推荐流视频](https://dataxapi.com/zh/apis/tiktok/videos/trending/) | `tiktok.videos.trending` | $0.0015 |
+| [TikTok 音乐详情](https://dataxapi.com/zh/apis/tiktok/music/get/) | `tiktok.music.get` | $0.0010 |
+| [TikTok 音乐下的视频](https://dataxapi.com/zh/apis/tiktok/music/videos/list/) | `tiktok.music.videos.list` | $0.0010 |
 | [TikTok 无水印视频下载地址](https://dataxapi.com/zh/apis/tiktok/videos/media/get/) | `tiktok.videos.media.get` | $0.0020 |
+| [TikTok Shop 类目列表](https://dataxapi.com/zh/apis/tiktok/shop/categories/list/) | `tiktok.shop.categories.list` | $0.0020 |
+| [TikTok Shop 类目商品](https://dataxapi.com/zh/apis/tiktok/shop/categories/products/list/) | `tiktok.shop.categories.products.list` | $0.0020 |
+| [TikTok Shop 达人带货数据](https://dataxapi.com/zh/apis/tiktok/shop/creators/get/) | `tiktok.shop.creators.get` | $0.0015 |
+| [TikTok Shop 达人橱窗商品](https://dataxapi.com/zh/apis/tiktok/shop/creators/products/list/) | `tiktok.shop.creators.products.list` | $0.0025 |
+| [TikTok Shop 搜索联想词](https://dataxapi.com/zh/apis/tiktok/shop/keywords/related/) | `tiktok.shop.keywords.related` | $0.0020 |
+| [TikTok Shop 商品规格价格](https://dataxapi.com/zh/apis/tiktok/shop/products/skus/list/) | `tiktok.shop.products.skus.list` | $0.0020 |
+| [TikTok Shop 热销榜](https://dataxapi.com/zh/apis/tiktok/shop/products/trending/) | `tiktok.shop.products.trending` | $0.0020 |
+| [TikTok 达人粉丝国家分布](https://dataxapi.com/zh/apis/tiktok/users/audience/metrics/) | `tiktok.users.audience.metrics` | $0.0350 |
+| [TikTok 账号所属地区](https://dataxapi.com/zh/apis/tiktok/users/region/get/) | `tiktok.users.region.get` | $0.0025 |
+| [TikTok 话题榜历史快照](https://dataxapi.com/zh/apis/tiktok/trends/history/list/) | `tiktok.trends.history.list` | $0.0020 |
 
 [TikTok 的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/tiktok/) · [TikTok API](https://dataxapi.com/zh/apis/tiktok/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
 
@@ -84,7 +104,7 @@
 
 ### 在 AI 里问 TikTok 要花多少钱？
 
-找接口、看参数、接着读已有结果都免费。一次调用 $0.0020，TikTok 的每个接口各有标价。失败的调用不收费。
+找接口、看参数、接着读已有结果都免费。一次调用 $0.0010 起，TikTok 的每个接口各有标价。失败的调用不收费。
 
 ### 需要 TikTok 账号吗？
 
@@ -108,4 +128,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/tiktok/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/tiktok/)

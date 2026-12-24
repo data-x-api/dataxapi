@@ -1,11 +1,11 @@
 # Douyin data in your AI
 
-Ask your AI about Douyin and it answers with live data: 42 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about Douyin and it answers with live data: 54 endpoints through 5 MCP tools or one skill package, from $0.0015 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-25
+Updated 2026-12-22
 
-- Endpoints: 42 (on Douyin, one response shape)
-- Price: from $0.0020 (each endpoint at its own price; a failed call is free)
+- Endpoints: 54 (on Douyin, one response shape)
+- Price: from $0.0015 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-douyin](https://dataxapi.com/skills/dataxapi-douyin.zip)
 
@@ -48,11 +48,11 @@ What happens when you ask about Douyin: your AI looks the endpoint up for free, 
 
 ## The Douyin skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 42 Douyin endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 54 Douyin endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-douyin from https://dataxapi.com/skills/dataxapi-douyin.zip.
 
-## All 42 Douyin endpoints your AI can call
+## All 54 Douyin endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -95,8 +95,20 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [Douyin Xingtu marketing calendar](https://dataxapi.com/apis/douyin/xingtu/campaigns/list/) | `douyin.xingtu.campaigns.list` | $0.0040 |
 | [Douyin Xingtu video report: plays and completion rate](https://dataxapi.com/apis/douyin/xingtu/videos/get/) | `douyin.xingtu.videos.get` | $0.0040 |
 | [Douyin search suggestions](https://dataxapi.com/apis/douyin/keywords/related/) | `douyin.keywords.related` | $0.0200 |
+| [Douyin live search](https://dataxapi.com/apis/douyin/lives/search/) | `douyin.lives.search` | $0.0200 |
+| [Douyin hashtag search](https://dataxapi.com/apis/douyin/hashtags/search/) | `douyin.hashtags.search` | $0.0200 |
+| [Douyin music search](https://dataxapi.com/apis/douyin/music/search/) | `douyin.music.search` | $0.0200 |
+| [Douyin product search](https://dataxapi.com/apis/douyin/shop/products/search/) | `douyin.shop.products.search` | $0.0250 |
+| [Douyin product detail](https://dataxapi.com/apis/douyin/shop/products/get/) | `douyin.shop.products.get` | $0.0250 |
+| [Douyin product reviews](https://dataxapi.com/apis/douyin/shop/products/reviews/list/) | `douyin.shop.products.reviews.list` | $0.0250 |
 | [Douyin video downloader, no watermark](https://dataxapi.com/apis/douyin/videos/media/get/) | `douyin.videos.media.get` | $0.0020 |
 | [Douyin music detail](https://dataxapi.com/apis/douyin/music/get/) | `douyin.music.get` | $0.0020 |
+| [Douyin live room status](https://dataxapi.com/apis/douyin/live/rooms/get/) | `douyin.live.rooms.get` | $0.0020 |
+| [Douyin videos using a sound](https://dataxapi.com/apis/douyin/tracks/videos/list/) | `douyin.tracks.videos.list` | $0.0020 |
+| [Douyin AI Search answers](https://dataxapi.com/apis/douyin/ai_search/get/) | `douyin.ai_search.get` | from $0.03036 |
+| [Douyin trending keyword history](https://dataxapi.com/apis/douyin/trends/history/list/) | `douyin.trends.history.list` | $0.0020 |
+| [Douyin posts in bulk](https://dataxapi.com/apis/douyin/videos/batch/get/) | `douyin.videos.batch.get` | $0.00115 per item, at least $0.0015 a call |
+| [Douyin creator profiles in bulk](https://dataxapi.com/apis/douyin/users/batch/get/) | `douyin.users.batch.get` | $0.00115 per item, at least $0.0015 a call |
 | [Douyin user videos (backup)](https://dataxapi.com/apis/douyin/backup/users/videos/list/) | `douyin.backup.users.videos.list` | $0.0300 |
 | [Douyin video search (backup)](https://dataxapi.com/apis/douyin/backup/videos/search/) | `douyin.backup.videos.search` | $0.0300 |
 | [Douyin Xingtu creator audience (backup)](https://dataxapi.com/apis/douyin/xingtu/backup/creators/audience/get/) | `douyin.xingtu.backup.creators.audience.get` | $0.0400 |
@@ -107,7 +119,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 
 ### What does it cost to ask about Douyin?
 
-Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0020, each Douyin endpoint at its own price. A call that fails is never charged.
+Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0015, each Douyin endpoint at its own price. A call that fails is never charged.
 
 ### Do I need a Douyin account?
 
@@ -131,4 +143,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/douyin/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/douyin/)

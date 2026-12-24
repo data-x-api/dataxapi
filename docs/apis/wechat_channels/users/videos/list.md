@@ -98,11 +98,11 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | A request with `limit` (several pages) | each page charged as one call, at most 7 pages: $0.14 at most; with `X-Max-Price`, only the pages it covers |
 | Called by name | one lookup more: `wechat_channels.users.search`, $0.0600 now; with it, $0.0800 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
-The answer is 404 `not_found`. `charged` and `amount` in the body say what this one cost. `reason` says which: `not_found` (it does not exist) or `private_or_deleted`.
+If a read fails, check the ID you sent first: a failed read does not mean the object does not exist. `charged` in the error says whether this call was charged.
 
 ## Errors
 
@@ -124,7 +124,6 @@ When this endpoint cannot serve (it fails or times out, or it is paused), its ba
 | 403 | `account_suspended` | The account is suspended | No | No |
 | 403 | `forbidden` | This credential may not use that option | No | No |
 | 403 | `key_scope_denied` | This key may not call this endpoint | No | No |
-| 404 | `not_found` | The object does not exist, is private or was deleted | As the answer's charged field says | No |
 | 404 | `run_not_found` | No run under this run ID | No | No |
 | 409 | `call_in_progress` | The call under this idempotency key is still running; ask again with the same key shortly | No | With the same idempotency key |
 | 409 | `idempotency_conflict` | This idempotency key was used for a different request | No | After a fix |
@@ -368,26 +367,6 @@ An example written to the specification, not a recorded response.
 }
 ```
 
-### 404
-
-An example written to the specification, not a recorded response.
-
-```json
-{
-  "code": "not_found",
-  "request_id": "1d052e97-a8f0-4382-b386-719b7884535d",
-  "message": "The object does not exist, is private or was deleted",
-  "message_zh": "对象不存在、私密或已删除",
-  "charged": true,
-  "amount": "0.02",
-  "retry": "no",
-  "retry_after_seconds": null,
-  "param": null,
-  "reason": "not_found",
-  "docs_url": "https://dataxapi.com/docs/errors#not_found"
-}
-```
-
 ### 502
 
 An example written to the specification, not a recorded response.
@@ -450,8 +429,8 @@ About 15 items a page, 30 at most. The page size is the platform's; with limit o
 
 ### What happens if the object does not exist?
 
-The answer is 404 not_found. charged and amount in the body say what this one cost. reason says which: not_found (it does not exist) or private_or_deleted.
+If a read fails, check the ID you sent first: a failed read does not mean the object does not exist. charged in the error says whether this call was charged.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_channels/users/videos/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/wechat_channels/users/videos/list/)

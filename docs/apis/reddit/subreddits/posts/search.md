@@ -1,13 +1,13 @@
 # Reddit community search API
 
-Search the posts of one Reddit community by keyword, by relevance or newest first: title, author, score, comment count, time posted, link. 25 a page, with more pages behind a cursor. Up to 25 items a call; $0.0008 per call. Errors and timeouts are not charged.
+Search the posts of one Reddit community by keyword, by relevance or newest first: title, author, score, comment count, time posted, link. Usually 7 a page, with more pages behind a cursor. About 7 items a call, 25 at most; $0.0008 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/reddit/subreddits/posts/search`
 - ID: `reddit.subreddits.posts.search`
 - Also known as: search within a subreddit, subreddit search, search reddit community posts
 - Price: $0.0008 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: 25 a page, a page, with a cursor for the next
+- Returns: up to 25 a page, a page, with a cursor for the next
 - Returns the standard post object, the same on every platform
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=reddit.subreddits.posts.search&params=%7B%22id%22%3A%22Python%22%2C%22query%22%3A%22async%22%7D)
 - In Chinese: [Reddit 社区内搜索 API](https://dataxapi.com/zh/apis/reddit/subreddits/posts/search/)
@@ -30,7 +30,7 @@ Recorded 2026-12-02 04:13 UTC. Editing inputs does not change this sample. Names
 | `query` | text | Yes | Search terms. Example: `async`. |
 | `sort` | text |  | By relevance, or newest first. Values: `relevance` (default), `latest`. Example: `relevance`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
-| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 25) pages, at most 4, each charged as one call. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 7) pages, at most 10, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -87,7 +87,7 @@ Typical size of one item: `compact` 362 B, `standard` 362 B, `full` 523 B (measu
 
 ## Paging
 
-25 items a page. The page size is the platform's; with `limit` one request gets several pages, at most 4, each charged as one call ($0.0008), so at most $0.0032.
+About 7 items a page, 25 at most. The page size is the platform's; with `limit` one request gets several pages, at most 10, each charged as one call ($0.0008), so at most $0.008.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -99,9 +99,9 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call (one page) can cost | $0.0008 (send `X-Max-Price` to refuse anything above your own limit) |
-| A request with `limit` (several pages) | each page charged as one call, at most 4 pages: $0.0032 at most; with `X-Max-Price`, only the pages it covers |
+| A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.0080 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -412,7 +412,7 @@ Related: [All Reddit endpoints](https://dataxapi.com/apis/reddit/), [Social medi
 
 ### How much does the Reddit community search API cost?
 
-$0.0008 per call. The most one call (one page) can cost is $0.0008. With limit, one request is at most 4 pages, $0.0032.
+$0.0008 per call. The most one call (one page) can cost is $0.0008. With limit, one request is at most 10 pages, $0.0080.
 
 ### When am I not charged?
 
@@ -420,7 +420,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-25 items a page. The page size is the platform's; with limit one request gets several pages, at most 4, each charged as one call ($0.0008), so at most $0.0032. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 7 items a page, 25 at most. The page size is the platform's; with limit one request gets several pages, at most 10, each charged as one call ($0.0008), so at most $0.008. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -428,4 +428,4 @@ A community that does not exist cannot be told from a search that found nothing 
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/reddit/subreddits/posts/search/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/reddit/subreddits/posts/search/)

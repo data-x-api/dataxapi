@@ -143,14 +143,14 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | [TikTok Shop 商品评价](https://dataxapi.com/zh/apis/tiktok/shop/products/reviews/list.md) | 商品编号 · `GET /v1/tiktok/shop/products/reviews/list` | 评价列表 | $0.0020/次 |
 | [TikTok Shop 商品规格价格](https://dataxapi.com/zh/apis/tiktok/shop/products/skus/list.md) | 商品编号 · `GET /v1/tiktok/shop/products/skus/list` | 商品规格价格列表 | $0.0020/次 |
 | [TikTok Shop 热销榜](https://dataxapi.com/zh/apis/tiktok/shop/products/trending.md) | 国家或地区代码 · `GET /v1/tiktok/shop/products/trending` | 商品列表 | $0.0020/次 |
-| [TikTok Shop 店铺商品](https://dataxapi.com/zh/apis/tiktok/shop/sellers/products/list.md) | 商品编号 · `GET /v1/tiktok/shop/sellers/products/list` | 商品列表 | $0.0020/次 |
+| [TikTok Shop 店铺商品](https://dataxapi.com/zh/apis/tiktok/shop/sellers/products/list.md) | 店铺编号 · `GET /v1/tiktok/shop/sellers/products/list` | 商品列表 | $0.0020/次 |
 
 ## 调用前要知道的
 
-- **每页条数**：列表每页 10 到 60 条，各接口不同。12 个列表里有 10 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
-- **给不了的字段**：19 个接口里有 17 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
+- **每页条数**：列表每页 3 到 1000 条，各接口不同。26 个列表里有 14 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
+- **给不了的字段**：39 个接口里有 29 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
 - **对象不存在时读起来像空结果**：TikTok 评论回复、TikTok 视频评论、TikTok Shop 商品评价：对象不存在和对象下面没有东西分不出来，所以返回空结果而不是 404。
-- **预览结构**：有 8 个接口返回的是预览结构，字段还可能调整；其余返回统一的结构，所有平台都一样。
+- **预览结构**：有 23 个接口返回的是预览结构，字段还可能调整；其余返回统一的结构，所有平台都一样。
 
 ## 调用结果不对时先看这里
 
@@ -164,7 +164,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ### 通过 API 能拿到 TikTok 的哪些数据？
 
-19 个接口：视频、话题、用户、评论、广告库、创意中心、TikTok Shop。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
+39 个接口：视频、话题、用户、评论、广告库、创意中心、TikTok Shop。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
 
 ### 怎么调用 TikTok API？
 
@@ -176,7 +176,7 @@ TikTok 的 18 个接口各取一份录制的真实返回，平台原始 JSON 合
 
 ### TikTok API 怎么收费？
 
-按次收费，没有订阅。19 个接口都是一次 $0.0020。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0010 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 需要 TikTok 账号或 Cookie 吗？
 
@@ -208,4 +208,4 @@ TikTok 的 18 个接口各取一份录制的真实返回，平台原始 JSON 合
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/tiktok/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/tiktok/)

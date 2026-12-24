@@ -93,7 +93,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -221,7 +221,7 @@ Size as sent: 84.3 KB in the standard view (35.4 KB compact, 84.3 KB full).
         },
         "metrics": { "likes": 228, "comments": 34, "favorites": 698 },
         "post_id": "3675879886",
-        "parent_id": "3901580217"
+        "parent_id": "3675879886"
       },
       // … 18 more
     ]
@@ -435,4 +435,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/zhihu/questions/answers/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/zhihu/questions/answers/list/)

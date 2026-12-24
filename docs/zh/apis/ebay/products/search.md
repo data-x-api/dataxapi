@@ -4,7 +4,7 @@
 
 - 地址：`GET https://api.dataxapi.com/v1/ebay/products/search`
 - 编号：`ebay.products.search`
-- 也叫：eBay 商品、易贝关键词搜索
+- 也叫：eBay 商品、易贝关键词搜索、eBay价格
 - 价格：$0.0003 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页 60 条, 一次给全，不翻页
@@ -77,7 +77,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0003 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -592,7 +592,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 eBay的接口：[eBay 在售商品搜索](https://dataxapi.com/zh/apis/ebay/products/search/)、[eBay 已售商品记录](https://dataxapi.com/zh/apis/ebay/sold/list/)
 
-怎么做和常见问题：[eBay 有查已成交价格的 API 吗？2026 年还能用的办法](https://dataxapi.com/zh/answers/ebay-sold-listings-api/)、[有没有一个 API 能同时查亚马逊、沃尔玛、eBay、Temu、Shopee？](https://dataxapi.com/zh/answers/one-api-for-amazon-walmart-ebay-temu-shopee/)
+怎么做和常见问题：[eBay 有查已成交价格的 API 吗？2026 年还能用的办法](https://dataxapi.com/zh/answers/ebay-sold-listings-api/)、[有没有一个 API 能同时查亚马逊、沃尔玛、eBay、Temu、Shopee？](https://dataxapi.com/zh/answers/one-api-for-amazon-walmart-ebay-temu-shopee/)、[电商商品数据 API 怎么选：9 家的平台和价格对比（2026）](https://dataxapi.com/zh/compare/ecommerce-product-data-apis/)
 
 相关：[eBay的全部接口](https://dataxapi.com/zh/apis/ebay/)、[电商数据](https://dataxapi.com/zh/categories/commerce/)、[这件事在 2 个平台上的对照](https://dataxapi.com/zh/roles/products-search/)、[商品对象的字段](https://dataxapi.com/zh/docs/objects/product/)
 
@@ -612,4 +612,4 @@ $0.0003 一次。单次最高扣费 $0.0003。
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/ebay/products/search/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/ebay/products/search/)

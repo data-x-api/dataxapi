@@ -714,7 +714,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | [TikTok Shop 商品评价](https://dataxapi.com/zh/apis/tiktok/shop/products/reviews/list.md) | 商品编号 · `GET /v1/tiktok/shop/products/reviews/list` | 评价列表 | $0.0020/次 |
 | [TikTok Shop 商品规格价格](https://dataxapi.com/zh/apis/tiktok/shop/products/skus/list.md) | 商品编号 · `GET /v1/tiktok/shop/products/skus/list` | 商品规格价格列表 | $0.0020/次 |
 | [TikTok Shop 热销榜](https://dataxapi.com/zh/apis/tiktok/shop/products/trending.md) | 国家或地区代码 · `GET /v1/tiktok/shop/products/trending` | 商品列表 | $0.0020/次 |
-| [TikTok Shop 店铺商品](https://dataxapi.com/zh/apis/tiktok/shop/sellers/products/list.md) | 商品编号 · `GET /v1/tiktok/shop/sellers/products/list` | 商品列表 | $0.0020/次 |
+| [TikTok Shop 店铺商品](https://dataxapi.com/zh/apis/tiktok/shop/sellers/products/list.md) | 店铺编号 · `GET /v1/tiktok/shop/sellers/products/list` | 商品列表 | $0.0020/次 |
 
 ## [微博 API](https://dataxapi.com/zh/apis/weibo.md)
 
@@ -1199,7 +1199,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [闲鱼卖家在售商品](https://dataxapi.com/zh/apis/xianyu/sellers/products/list.md) | 商品编号 · `GET /v1/xianyu/sellers/products/list` | 商品列表 | $0.0040/次 |
+| [闲鱼卖家在售商品](https://dataxapi.com/zh/apis/xianyu/sellers/products/list.md) | 卖家编号 · `GET /v1/xianyu/sellers/products/list` | 商品列表 | $0.0040/次 |
 
 ## [Etsy API](https://dataxapi.com/zh/apis/etsy.md)
 
@@ -1246,7 +1246,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | --- | --- | --- | --- |
 | [Shopify 店铺商品](https://dataxapi.com/zh/apis/shopify/sellers/products/list.md) | 店铺域名 · `GET /v1/shopify/sellers/products/list` | 商品列表 | $0.0020/次 |
 
-## 淘宝 API
+## [淘宝 API](https://dataxapi.com/zh/apis/taobao.md)
 
 2 个接口 · $0.0150 起
 
@@ -1260,7 +1260,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [淘宝店铺商品](https://dataxapi.com/zh/apis/taobao/sellers/products/list.md) | 商品编号 · `GET /v1/taobao/sellers/products/list` | 商品列表 | $0.0150/次 |
+| [淘宝店铺商品](https://dataxapi.com/zh/apis/taobao/sellers/products/list.md) | 店铺编号 · `GET /v1/taobao/sellers/products/list` | 商品列表 | $0.0150/次 |
 
 ## [Temu API](https://dataxapi.com/zh/apis/temu.md)
 
@@ -2041,4 +2041,4 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/)

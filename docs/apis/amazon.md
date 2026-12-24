@@ -123,9 +123,10 @@ Per call, no subscription. From $0.0003 a call; each endpoint's page shows its o
 - [One API for Amazon, Walmart, eBay and Etsy product data](https://dataxapi.com/answers/one-api-for-amazon-walmart-ebay-temu-shopee.md)
 - [1688 image search API: find a seller from a photo](https://dataxapi.com/answers/1688-image-search-api.md)
 - [Amazon product data API pricing: 5 services compared](https://dataxapi.com/compare/amazon-product-data-apis.md)
+- [Ecommerce product data APIs: 9 services compared (2026)](https://dataxapi.com/compare/ecommerce-product-data-apis.md)
 
 ---
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/amazon/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/amazon/)

@@ -78,7 +78,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.00594 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -310,7 +310,7 @@ More E-commerce data on other platforms: [TikTok Shop product detail](https://da
 
 Amazon endpoints: [Amazon product details](https://dataxapi.com/apis/amazon/products/get/), [Amazon seller offers](https://dataxapi.com/apis/amazon/products/offers/list/), [Amazon product reviews](https://dataxapi.com/apis/amazon/products/reviews/list/), [Amazon product search](https://dataxapi.com/apis/amazon/products/search/), [Amazon stock level](https://dataxapi.com/apis/amazon/products/stock/get/), [Amazon Best Sellers](https://dataxapi.com/apis/amazon/products/trending/), [Amazon AI shopping assistant answers](https://dataxapi.com/apis/amazon/assistant/get/), [Amazon search results with sponsored slots](https://dataxapi.com/apis/amazon/enhanced/products/search/)
 
-How-to guides and answers: [How to track Amazon competitors: price, sellers and rank](https://dataxapi.com/guides/track-amazon-competitor-prices/), [How to source on 1688 and check what it sells for on Amazon](https://dataxapi.com/guides/source-on-1688-and-check-amazon-prices/), [How to have AI compare prices across marketplaces](https://dataxapi.com/answers/compare-prices-across-marketplaces-with-ai/), [Competitor price monitoring API: what a month costs](https://dataxapi.com/answers/competitor-price-monitoring-api/), [One API for Amazon, Walmart, eBay and Etsy product data](https://dataxapi.com/answers/one-api-for-amazon-walmart-ebay-temu-shopee/), [Amazon product data API pricing: 5 services compared](https://dataxapi.com/compare/amazon-product-data-apis/)
+How-to guides and answers: [How to track Amazon competitors: price, sellers and rank](https://dataxapi.com/guides/track-amazon-competitor-prices/), [How to source on 1688 and check what it sells for on Amazon](https://dataxapi.com/guides/source-on-1688-and-check-amazon-prices/), [How to have AI compare prices across marketplaces](https://dataxapi.com/answers/compare-prices-across-marketplaces-with-ai/), [Competitor price monitoring API: what a month costs](https://dataxapi.com/answers/competitor-price-monitoring-api/), [One API for Amazon, Walmart, eBay and Etsy product data](https://dataxapi.com/answers/one-api-for-amazon-walmart-ebay-temu-shopee/), [Amazon product data API pricing: 5 services compared](https://dataxapi.com/compare/amazon-product-data-apis/), [Ecommerce product data APIs: 9 services compared (2026)](https://dataxapi.com/compare/ecommerce-product-data-apis/)
 
 Related: [All Amazon endpoints](https://dataxapi.com/apis/amazon/), [E-commerce data](https://dataxapi.com/categories/commerce/), [The product and placement object's fields](https://dataxapi.com/docs/objects/enhanced_product/)
 
@@ -330,4 +330,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/amazon/enhanced/products/search/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/amazon/enhanced/products/search/)

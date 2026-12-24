@@ -48,4 +48,4 @@ Product variant price（商品规格价格）对象有 4 个字段，由TikTok�
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/docs/objects/shop_sku_price/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/shop_sku_price/)

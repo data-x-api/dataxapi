@@ -26,6 +26,21 @@ The first 6 rows of a response recorded 2026-10-29 09:49 UTC.
 | verified_at | 2025-11-13 |
 | account_created_at | 2017-12-18 |
 
+## Tested: what it shows besides the company's name
+
+On December 13, 2026 we asked for a technology news Official Account with `view=full`, $0.1 for the call:
+
+| Field | What came back | What it is good for |
+| --- | --- | --- |
+| Owner: `name`, `type` | A technology company in Beijing, a company | Contracts, invoices, checking that an account is the official one |
+| Verification: `verification_type`, `verified_at` | Company, November 11, 2026 | Whether it has been renewed |
+| Opened: `account_created_at` | December 18, 2017 | An old account or a new one |
+| Services it has authorised: `authorized_services` | 6, among them DingTalk and the company itself | Which outside tools it is run with |
+
+In sales work, find the account by name with `wechat.accounts.search`, take the ID that starts with `gh_`, then ask for the owner: $0.12 for the two steps. Group accounts by the owner's name and you have a map of everything one company runs.
+
+The owner rarely changes: ask once and keep it, and ask again when an account is renamed or goes quiet.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -73,7 +88,7 @@ One object per call: there is nothing to page.
 | The most one call can cost | $0.1 (send `X-Max-Price` to refuse anything above your own limit) |
 | Called by name | one lookup more: `wechat.accounts.search`, $0.0200 now; with it, $0.12 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -337,4 +352,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/owner/get/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/owner/get/)

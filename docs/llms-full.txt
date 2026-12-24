@@ -2,7 +2,7 @@
 
 > 493 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120.
+Generated from catalog revision 77ee6af28bb1a495, price book 132.
 
 ## Douyin
 
@@ -182,7 +182,7 @@ Generated from catalog revision 973ccc0e2a65106f, price book 120.
 ## Instagram
 
 - [Instagram comment replies](https://dataxapi.com/apis/instagram/comments/replies/list.md) `GET /v1/instagram/comments/replies/list` $0.002 per call. Get a page of the replies to an Instagram comment, by the comment's ID and its post's shortcode: text, replier, time posted.
-- [Instagram hashtag posts](https://dataxapi.com/apis/instagram/hashtags/posts/list.md) `GET /v1/instagram/hashtags/posts/list` $0.002 per call. Get a page of the newest Instagram posts under a hashtag, by its name, about 33 a page: caption, author's ID, like and comment counts, time posted, image.
+- [Instagram hashtag posts](https://dataxapi.com/apis/instagram/hashtags/posts/list.md) `GET /v1/instagram/hashtags/posts/list` $0.002 per call. Get a page of the Instagram posts under a hashtag, by its name, about 15 a page, new posts and earlier popular ones together: caption, author's ID, like and comment counts, time posted, image.
 - [Instagram post comments](https://dataxapi.com/apis/instagram/posts/comments/list.md) `GET /v1/instagram/posts/comments/list` $0.002 per call. Get a page of comments on an Instagram post or reel by shortcode or link, about 15 a page, newest first: text, commenter, likes, time posted.
 - [Instagram post detail](https://dataxapi.com/apis/instagram/posts/get.md) `GET /v1/instagram/posts/get` $0.002 per call. Get one Instagram post or reel by shortcode or link: caption, author, like, comment and play counts, and image and video addresses.
 - [Instagram video transcript](https://dataxapi.com/apis/instagram/posts/transcript/get.md) `GET /v1/instagram/posts/transcript/get` $0.002 per call. Get what is said in an Instagram reel or video post by shortcode or link, as one text; videos up to two minutes long.
@@ -336,7 +336,7 @@ Generated from catalog revision 973ccc0e2a65106f, price book 120.
 - [WeChat Channels account search](https://dataxapi.com/apis/wechat_channels/users/search.md) `GET /v1/wechat_channels/users/search` $0.06 per call. Find WeChat Channels accounts by name: the name has to match exactly, and every account of that name is returned, with its ID, name, signature, avatar, whether it is verified and what the verification says. The ID can be passed to the Channels profile, video list, live replay and other endpoints.
 - [WeChat Channels video stats](https://dataxapi.com/apis/wechat_channels/videos/metrics.md) `GET /v1/wechat_channels/videos/metrics` $0.015 per call. Get the latest counts of a WeChat Channels video by its ID: likes, comments, shares, saves, with its description and account. They are not read at the moment of the call and may be a few hours old; the answer says when they were taken. Cheaper than the whole video.
 - [WeChat Channels comment replies](https://dataxapi.com/apis/wechat_channels/comments/replies/list.md) `GET /v1/wechat_channels/comments/replies/list` $0.015 per call. Get a page of the replies under a comment on a WeChat Channels video, by the comment's and the video's IDs: text, replier, likes, time posted, IP location, which reply each answers. About 10 a page, with further pages.
-- [WeChat Channels live replays](https://dataxapi.com/apis/wechat_channels/users/live_replays/list.md) `GET /v1/wechat_channels/users/live_replays/list` $0.02 per call. Get the replays of a WeChat Channels account's live streams by the account's ID, newest first, the first page only (up to 48 seen on one): title, time, length, cover, and the replay video's likes, comments, forwards and saves (the counts of the replay as a video, not the stream's viewers or the likes in its room).
+- [WeChat Channels live replays](https://dataxapi.com/apis/wechat_channels/users/live_replays/list.md) `GET /v1/wechat_channels/users/live_replays/list` $0.02 per call. Get the replays of a WeChat Channels account's live streams by the account's ID, newest first, the first page only (up to 59 seen on one): title, time, length, cover, and the replay video's likes, comments, forwards and saves (the counts of the replay as a video, not the stream's viewers or the likes in its room).
 - [WeChat Channels video download](https://dataxapi.com/apis/wechat_channels/videos/media/get.md) `GET /v1/wechat_channels/videos/media/get` $0.02 per call. Give a WeChat Channels video by its ID, share link or a search result's export/ ID and get the video file's address (with width, height, size and length), the cover, and the method and key that decrypt it: only the first 131072 bytes of a Channels file are encrypted, and once decrypted as decrypt says, it is a playable MP4. Use the address and key of one answer together; no headers are needed. Once the address stops working, another call gives a new pair.
 - [WeChat Channels video transcript](https://dataxapi.com/apis/wechat_channels/videos/transcript/get.md) `GET /v1/wechat_channels/videos/transcript/get` $0.02 a call, plus $0.0038 a minute when the speech is recognised (a part minute counts as one); none when the platform's own captions are used; at most $0.039 per call for a video of up to 5 minutes, a longer one, up to 2 hours, by its actual minutes. Give a WeChat Channels video's share link, ID or a search result's export/ ID and get what is said in it: the whole text, each sentence with its start and end time, and ready SRT subtitles, with the caption, author and length; speakers can be told apart. The Channels file is decrypted for you. Charged a call, plus by the minute of video when its speech is recognised; nothing when nobody speaks. A video of up to 5 minutes comes back as text; one over 5 minutes and up to 2 hours is answered at once with a job: call again with it a little later for the text, charged by its actual minutes and only when the text is delivered.
 
@@ -376,7 +376,7 @@ Generated from catalog revision 973ccc0e2a65106f, price book 120.
 - [Reddit community profile](https://dataxapi.com/apis/reddit/subreddits/get.md) `GET /v1/reddit/subreddits/get` $0.002 per call. Get a Reddit community by its name: description, members, users active and contributions made in the last week, when it was created.
 - [Reddit user active communities](https://dataxapi.com/apis/reddit/users/subreddits/list.md) `GET /v1/reddit/users/subreddits/list` $0.002 per call. Get the communities a Reddit user is active in by username: each one's name, members and icon, all in one page (215 of them were recorded for one account).
 - [Reddit video transcript](https://dataxapi.com/apis/reddit/posts/transcript/get.md) `GET /v1/reddit/posts/transcript/get` $0.002 per call. Get what is said in the video of a Reddit post by ID or link: the captions Reddit makes for a video it hosts, as the whole text and timed segments.
-- [Reddit community search](https://dataxapi.com/apis/reddit/subreddits/posts/search.md) `GET /v1/reddit/subreddits/posts/search` $0.0008 per call. Search the posts of one Reddit community by keyword, by relevance or newest first: title, author, score, comment count, time posted, link. 25 a page, with more pages behind a cursor.
+- [Reddit community search](https://dataxapi.com/apis/reddit/subreddits/posts/search.md) `GET /v1/reddit/subreddits/posts/search` $0.0008 per call. Search the posts of one Reddit community by keyword, by relevance or newest first: title, author, score, comment count, time posted, link. Usually 7 a page, with more pages behind a cursor.
 - [Reddit user comments](https://dataxapi.com/apis/reddit/users/comments/list.md) `GET /v1/reddit/users/comments/list` $0.002 per call. Get a page of the comments a Reddit user has made, by username, newest or top score first: text, time, score and the ID of the post each is under. 100 a page, with more pages behind a cursor.
 
 ## Zhihu
@@ -504,7 +504,7 @@ Generated from catalog revision 973ccc0e2a65106f, price book 120.
 
 ## Walmart
 
-- [Walmart product search](https://dataxapi.com/apis/walmart/products/search.md) `GET /v1/walmart/products/search` $0.003 per call. Search Walmart US by keyword: title, price, review count, images and item ID, up to 40 products a call.
+- [Walmart product search](https://dataxapi.com/apis/walmart/products/search.md) `GET /v1/walmart/products/search` $0.003 per call. Search Walmart US by keyword: title, current and original price, rating, review count, seller, image and item ID, about 40 products a call.
 
 ## Douban
 

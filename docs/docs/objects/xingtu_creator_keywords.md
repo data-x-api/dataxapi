@@ -54,4 +54,4 @@ One item from `douyin.xingtu.creators.keywords.get`, as recorded 2026-10-13 03:2
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/xingtu_creator_keywords/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/xingtu_creator_keywords/)

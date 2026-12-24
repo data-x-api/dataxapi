@@ -59,4 +59,4 @@ One item from `wechat_mp.accounts.owner.get`, as recorded 2026-10-29 09:49 UTC. 
 
 ---
 
-Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/account_owner/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/account_owner/)

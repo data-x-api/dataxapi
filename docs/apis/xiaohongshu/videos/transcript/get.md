@@ -23,6 +23,22 @@ Figures, prices and dates recorded 2026-11-21 10:00 UTC. Names and texts are wri
 | 0.06–4.155 | 大家好，今天带大家看一下我这次周末露营带的东西。 |
 | 4.155–5.565 | 先说结论：轻、能装进一个包、不怕摔。 |
 
+## Tested: a longer video does not mean more words
+
+Three we transcribed from November 27 to December 11, 2026. All had the platform's own subtitles, so each cost only the call, $0.0200:
+
+| Video | Length | What came back | Time to answer |
+| --- | --- | --- | --- |
+| A brand's store visit, in English | 85 s | 1,255 characters of English in 27 lines | 2.9 to 5.5 s over 4 calls |
+| A day at work, spoken to camera | 82 s | 444 Chinese characters in 18 lines | 4.4 s |
+| Immersive camping, with hardly any speech | 324 s | 130 Chinese characters in 6 lines | 4.5 s |
+
+Length does not tell you how much is said: the day at work has 5.4 characters a second, the camping video less than half of one. When you pick videos to take apart, transcribe a few first and divide characters by seconds: the high figures are people talking to the camera.
+
+Where the platform made subtitles, `ext.source` is `platform_subtitle`, the answer comes in seconds and there is no recognition charge; where it did not, speech is recognised for $0.0038 a minute. Four calls for the same video gave the same text and the same lines.
+
+`ext.srt` is a ready subtitle file: save it as `.srt` and load it into your editor. For 100 videos with the platform's subtitles you pay for 100 calls and nothing more.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -94,7 +110,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost, a video of up to 5 minutes | $0.0390 (a longer video, up to 2 hours, by its actual minutes; send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -408,4 +424,4 @@ Connect DataXAPI in your client settings, then ask in plain words: "Turn this Xi
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/xiaohongshu/videos/transcript/get/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/xiaohongshu/videos/transcript/get/)

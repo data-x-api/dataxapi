@@ -4,7 +4,7 @@ Look up one AliExpress product by ID: title, description, price, review count, i
 
 - Endpoint: `GET https://api.dataxapi.com/v1/aliexpress/products/get`
 - ID: `aliexpress.products.get`
-- Also known as: aliexpress product detail
+- Also known as: aliexpress product detail, aliexpress price
 - Price: $0.0030 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 1 object, one product object
@@ -77,7 +77,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0030 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -349,4 +349,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/aliexpress/products/get/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/aliexpress/products/get/)

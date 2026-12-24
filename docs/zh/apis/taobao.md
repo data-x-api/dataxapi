@@ -95,4 +95,4 @@ DataXAPI 按关键词搜淘宝天猫商品，返回标题、价格、图片和�
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-23 17:44 UTC。目录修订号 fb91987f5b26a04a。 [网页版](https://dataxapi.com/zh/apis/taobao/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/taobao/)

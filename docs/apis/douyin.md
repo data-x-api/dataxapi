@@ -4,7 +4,7 @@
 
 > 54 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120.
+Generated from catalog revision 77ee6af28bb1a495, price book 132.
 
 ## Common starting points
 
@@ -161,7 +161,7 @@ Search Douyin accounts by terms, a page at a time: account ID, display name, ava
 
 ## douyin.users.videos.list
 
-Get a page of the videos a Douyin account has posted, newest first: caption, engagement counts, time posted. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
+Get a page of the videos a Douyin account has posted, newest first: caption, engagement counts, time posted. About 20 items a call, 23 at most; $0.0020 per call. Errors and timeouts are not charged.
 
 - Name: Douyin user videos API
 - Request: `GET /v1/douyin/users/videos/list`
@@ -476,7 +476,7 @@ Get up to 20 creator profiles and follower counts with an outcome per input. Pay
 
 ## douyin.backup.users.videos.list
 
-The backup of Douyin user videos, to call when the original cannot serve: the same parameters and result, at a higher price. Up to 20 items a call; $0.0300 per call. Errors and timeouts are not charged.
+The backup of Douyin user videos, to call when the original cannot serve: the same parameters and result, at a higher price. About 20 items a call, 23 at most; $0.0300 per call. Errors and timeouts are not charged.
 
 - Name: Douyin user videos (backup) API
 - Request: `GET /v1/douyin/backup/users/videos/list`

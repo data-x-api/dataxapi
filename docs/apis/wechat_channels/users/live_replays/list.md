@@ -1,13 +1,13 @@
 # WeChat Channels live replays API
 
-Get the replays of a WeChat Channels account's live streams by the account's ID, newest first, the first page only (up to 48 seen on one): title, time, length, cover, and the replay video's likes, comments, forwards and saves (the counts of the replay as a video, not the stream's viewers or the likes in its room). About 10 items a call, 50 at most; $0.0200 per call. Errors and timeouts are not charged.
+Get the replays of a WeChat Channels account's live streams by the account's ID, newest first, the first page only (up to 59 seen on one): title, time, length, cover, and the replay video's likes, comments, forwards and saves (the counts of the replay as a video, not the stream's viewers or the likes in its room). About 10 items a call, 60 at most; $0.0200 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/wechat_channels/users/live_replays/list`
 - ID: `wechat_channels.users.live_replays.list`
 - Also known as: wechat channels live replays, channels live stream history, wechat channels past live streams
 - Price: $0.0200 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: up to 50 a page, everything in one answer, no paging
+- Returns: up to 60 a page, everything in one answer, no paging
 - Returns the standard post object, the same on every platform
 - Need the user ID? [WeChat Channels account search](https://dataxapi.com/apis/wechat_channels/users/search/) → `id` · $0.0800 for one call each
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=wechat_channels.users.live_replays.list&params=%7B%22id%22%3A%22v2_060000231003b20faec8c5e5811dc3ddce02ec30b0772029a703e1b9f446ba147658bbcfab81%40finder%22%7D)
@@ -22,6 +22,24 @@ Recorded 2026-10-29 09:51 UTC. Editing inputs does not change this sample. Names
 | 智启万物：AI原生硬件… | 虎… | 3 | 0 | 3 | 2026-09-23 08:49 |
 | 开幕式｜云栖主… | 虎… | 2 | 0 | 6 | 2026-09-22 04:13 |
 | 新物种爆炸20… | 虎… | 0 | 0 | 9 | 2026-08-08 08:57 |
+
+## Tested: more than a year of one account's live streams in one call
+
+On December 6, 2026 we asked for a technology news account on WeChat Channels. One call returned 59 replays, the earliest from July 8, 2025 and the latest from November 17, 2026:
+
+| What to look at | These 59 replays |
+| --- | --- |
+| How often | 59 in 17 months, three or four a month |
+| Length | Median about 2 hours, from 49 minutes to 6 hours 35 minutes |
+| In all | About 123 hours |
+| Shared more than liked | 58 |
+| The most shared | 262 shares, 15 likes, 34 saves |
+
+The median is only 4 likes, which looks as if nobody watched; the shares show that people passed the replays on. To find subjects, sort by `metrics.shares`: this account's top replays were all about the AI news of the moment.
+
+These are the replay's own counts as a video, not the viewers of the stream. The length is `ext.duration`, in seconds, with `view=full`.
+
+To follow 20 accounts in your field, ask for each once a week: 80 calls a month, $1.60. Compare by `id`; what is new was streamed this week.
 
 ## Parameters
 
@@ -82,7 +100,7 @@ Typical size of one item: `compact` 326 B, `standard` 326 B, `full` 472 B (measu
 
 ## Paging
 
-About 10 items a page, 50 at most. The page size is the platform's; `limit` is not accepted.
+About 10 items a page, 60 at most. The page size is the platform's; `limit` is not accepted.
 
 Everything comes in one page; no cursor is issued.
 
@@ -95,7 +113,7 @@ Everything comes in one page; no cursor is issued.
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | Called by name | one lookup more: `wechat_channels.users.search`, $0.0600 now; with it, $0.0800 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -400,7 +418,7 @@ More Social media data on other platforms: [Douyin hashtag videos](https://datax
 
 WeChat Channels endpoints: [WeChat Channels account profile](https://dataxapi.com/apis/wechat_channels/users/get/), [WeChat Channels video detail](https://dataxapi.com/apis/wechat_channels/videos/get/), [WeChat Channels video comments](https://dataxapi.com/apis/wechat_channels/videos/comments/list/), [WeChat Channels video share link](https://dataxapi.com/apis/wechat_channels/videos/share_link/get/), [WeChat Channels account collections](https://dataxapi.com/apis/wechat_channels/users/collections/list/), [WeChat Channels collection videos](https://dataxapi.com/apis/wechat_channels/collections/videos/list/), [WeChat Channels account videos](https://dataxapi.com/apis/wechat_channels/users/videos/list/), [WeChat Channels video search](https://dataxapi.com/apis/wechat_channels/videos/search/), [WeChat Channels account profile (backup)](https://dataxapi.com/apis/wechat_channels/backup/users/get/), [WeChat Channels account videos (backup)](https://dataxapi.com/apis/wechat_channels/backup/users/videos/list/), [WeChat Channels video search (backup)](https://dataxapi.com/apis/wechat_channels/backup/videos/search/), [WeChat Channels account search](https://dataxapi.com/apis/wechat_channels/users/search/), [WeChat Channels video stats](https://dataxapi.com/apis/wechat_channels/videos/metrics/), [WeChat Channels comment replies](https://dataxapi.com/apis/wechat_channels/comments/replies/list/), [WeChat Channels live replays](https://dataxapi.com/apis/wechat_channels/users/live_replays/list/), [WeChat Channels video download](https://dataxapi.com/apis/wechat_channels/videos/media/get/), [WeChat Channels video transcript](https://dataxapi.com/apis/wechat_channels/videos/transcript/get/)
 
-How-to guides and answers: [What WeChat data APIs are there? Official Accounts, Channels and WeChat Search (2026)](https://dataxapi.com/answers/wechat-data-apis/)
+How-to guides and answers: [What WeChat data APIs are there? Official Accounts, Channels and WeChat Search (2026)](https://dataxapi.com/answers/wechat-data-apis/), [How do I export WeChat Channels data? (2026)](https://dataxapi.com/answers/export-wechat-channels-data/)
 
 Related: [All WeChat Channels endpoints](https://dataxapi.com/apis/wechat_channels/), [Social media data](https://dataxapi.com/categories/social/), [The post object's fields](https://dataxapi.com/docs/objects/post/)
 
@@ -416,7 +434,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 10 items a page, 50 at most. The page size is the platform's; limit is not accepted. Everything comes in one page; no cursor is issued.
+About 10 items a page, 60 at most. The page size is the platform's; limit is not accepted. Everything comes in one page; no cursor is issued.
 
 ### What happens if the object does not exist?
 
@@ -424,4 +442,4 @@ An account that does not exist cannot be told from one with no live replays: bot
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_channels/users/live_replays/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/wechat_channels/users/live_replays/list/)

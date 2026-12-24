@@ -72,11 +72,11 @@ wechat_channels.users.get 的备用版：参数和返回相同，另一来源，
 | 单次最高扣费 | $0.0300 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 按名字调用 | 另加一次查找：`wechat_channels.users.search` 现价 $0.0600；连同查找单次最高 $0.0900，`X-Max-Price` 要够这个数 |
 
-价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
-返回 404 `not_found`。报错里的 `charged` 和 `amount` 写明这次扣了多少。`reason` 写明是哪一种：`not_found`（不存在）或 `private_or_deleted`（私密或已删除）。
+读取失败时，先核对传入的编号，不能据此判断对象不存在。报错里的 `charged` 写明这次有没有扣费。
 
 ## 常见报错
 
@@ -96,7 +96,6 @@ wechat_channels.users.get 的备用版：参数和返回相同，另一来源，
 | 403 | `account_suspended` | 账户已停用 | 未扣费 | 不能 |
 | 403 | `forbidden` | 这个凭证不能带这个选项 | 未扣费 | 不能 |
 | 403 | `key_scope_denied` | 这把 Key 不能调用这个接口 | 未扣费 | 不能 |
-| 404 | `not_found` | 对象不存在、私密或已删除 | 以返回里的 charged 字段为准 | 不能 |
 | 404 | `run_not_found` | 没有这个运行编号 | 未扣费 | 不能 |
 | 409 | `call_in_progress` | 这个幂等键的调用还在执行，稍后用同一个键再取 | 未扣费 | 只能用同一个幂等键 |
 | 409 | `idempotency_conflict` | 这个幂等键已用于另一个请求 | 未扣费 | 改了再试 |
@@ -257,26 +256,6 @@ dataxapi call wechat_channels.backup.users.get id=v2_060000231003b20faec8c5e5811
 }
 ```
 
-### 404
-
-按规范写的示例，不是录下的返回。
-
-```json
-{
-  "code": "not_found",
-  "request_id": "286fe169-9a00-4dfa-bb64-9be327b88ac1",
-  "message": "The object does not exist, is private or was deleted",
-  "message_zh": "对象不存在、私密或已删除",
-  "charged": true,
-  "amount": "0.03",
-  "retry": "no",
-  "retry_after_seconds": null,
-  "param": null,
-  "reason": "not_found",
-  "docs_url": "https://dataxapi.com/docs/errors#not_found"
-}
-```
-
 ### 502
 
 按规范写的示例，不是录下的返回。
@@ -335,8 +314,8 @@ $0.0300 一次。单次最高扣费 $0.0300。
 
 ### 对象不存在会怎样？
 
-返回 404 not_found。报错里的 charged 和 amount 写明这次扣了多少。reason 写明是哪一种：not_found（不存在）或 private_or_deleted（私密或已删除）。
+读取失败时，先核对传入的编号，不能据此判断对象不存在。报错里的 charged 写明这次有没有扣费。
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/backup/users/get/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/backup/users/get/)

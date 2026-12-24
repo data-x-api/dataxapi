@@ -13,6 +13,20 @@
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=wechat_channels.videos.share_link.get&params=%7B%22id%22%3A%2214940144898316503592%22%7D)
 - 英文名：[WeChat Channels video share link API](https://dataxapi.com/apis/wechat_channels/videos/share_link/get/)
 
+## 三种编号怎么互相换
+
+视频号作品有三种写法，手里是哪一种，决定先调哪个接口：
+
+| 手里有 | 调哪个接口 | 得到 |
+| --- | --- | --- |
+| 作品编号，一串数字 | `wechat_channels.videos.share_link.get`，传 `id` | `weixin.qq.com/sph/` 分享链接 |
+| 分享链接 | `wechat_channels.videos.get`，传 `url` | 作品编号、作者编号、互动数 |
+| 搜索结果里 `export/` 开头的编号 | `wechat_channels.videos.get`，传 `export_id` | 作品编号，再拿它换分享链接 |
+
+2026 年 12 月 6 日到 9 日，我们给 6 条作品各取了一次分享链接，每次 1.6 到 2.0 秒。
+
+常见用法是给表格加一列能点开的链接：先用 `wechat_channels.users.videos.list` 导出作品，再逐条换链接。100 条作品 $2.00；只给要发给同事看的那几条换，花得更少。
+
 ## 参数
 
 | 参数 | 类型 | 必填 | 说明 |
@@ -51,11 +65,11 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
-返回 404 `not_found`。报错里的 `charged` 和 `amount` 写明这次扣了多少。`reason` 写明是哪一种：`not_found`（不存在）或 `private_or_deleted`（私密或已删除）。
+读取失败时，先核对传入的编号，不能据此判断对象不存在。报错里的 `charged` 写明这次有没有扣费。
 
 ## 常见报错
 
@@ -73,7 +87,6 @@
 | 403 | `account_suspended` | 账户已停用 | 未扣费 | 不能 |
 | 403 | `forbidden` | 这个凭证不能带这个选项 | 未扣费 | 不能 |
 | 403 | `key_scope_denied` | 这把 Key 不能调用这个接口 | 未扣费 | 不能 |
-| 404 | `not_found` | 对象不存在、私密或已删除 | 以返回里的 charged 字段为准 | 不能 |
 | 404 | `run_not_found` | 没有这个运行编号 | 未扣费 | 不能 |
 | 409 | `call_in_progress` | 这个幂等键的调用还在执行，稍后用同一个键再取 | 未扣费 | 只能用同一个幂等键 |
 | 409 | `idempotency_conflict` | 这个幂等键已用于另一个请求 | 未扣费 | 改了再试 |
@@ -226,26 +239,6 @@ dataxapi call wechat_channels.videos.share_link.get id=14940144898316503592
 }
 ```
 
-### 404
-
-按规范写的示例，不是录下的返回。
-
-```json
-{
-  "code": "not_found",
-  "request_id": "ec9f7dcd-e3a1-4346-b2eb-d33d8688441b",
-  "message": "The object does not exist, is private or was deleted",
-  "message_zh": "对象不存在、私密或已删除",
-  "charged": true,
-  "amount": "0.02",
-  "retry": "no",
-  "retry_after_seconds": null,
-  "param": null,
-  "reason": "not_found",
-  "docs_url": "https://dataxapi.com/docs/errors#not_found"
-}
-```
-
 ### 502
 
 按规范写的示例，不是录下的返回。
@@ -304,8 +297,8 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ### 对象不存在会怎样？
 
-返回 404 not_found。报错里的 charged 和 amount 写明这次扣了多少。reason 写明是哪一种：not_found（不存在）或 private_or_deleted（私密或已删除）。
+读取失败时，先核对传入的编号，不能据此判断对象不存在。报错里的 charged 写明这次有没有扣费。
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/videos/share_link/get/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/videos/share_link/get/)

@@ -78,7 +78,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -201,7 +201,7 @@ Size as sent: 2.6 KB in the standard view (1.9 KB compact, 2.7 KB full).
         },
         "metrics": { "likes": 7 },
         "parent_id": "4996176482345452248",
-        "root_id": "4374678575963478567"
+        "root_id": "4996176482345452248"
       },
       // … 3 more
     ]
@@ -381,4 +381,4 @@ A comment that does not exist is usually a 404; it may also read like a comment 
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_mp/comments/replies/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/wechat_mp/comments/replies/list/)

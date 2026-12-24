@@ -68,4 +68,4 @@ Creator rates（达人报价）对象有 6 个字段，由抖音的 1 个接口�
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/creator_rates/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/creator_rates/)

@@ -68,4 +68,4 @@ Ad time analysis（广告逐秒分析）对象有 8 个字段，由TikTok的 1 �
 
 ---
 
-最后核对于 2026-12-05 06:21 UTC。目录修订号 f70618362eb41fe9。 [网页版](https://dataxapi.com/zh/docs/objects/ad_time_analysis/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/ad_time_analysis/)

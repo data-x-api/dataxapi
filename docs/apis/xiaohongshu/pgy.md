@@ -76,7 +76,7 @@ Updates: Live, read from PGY at the moment of the call
 
 ### How much does it cost?
 
-Per call, no subscription. All 14 endpoints cost $0.0400 a call. You are charged when data comes back; a failed call costs nothing.
+Per call, no subscription. From $0.0350 a call; each endpoint's page shows its own price. You are charged when data comes back; a failed call costs nothing.
 
 ### What currency are the rates in?
 
@@ -114,4 +114,4 @@ No. You hold one DataXAPI key: no Xiaohongshu login, no cookie, no advertiser ac
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/)

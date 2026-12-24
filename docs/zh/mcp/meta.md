@@ -1,10 +1,10 @@
 # 在 AI 里用 Meta 广告库数据
 
-问 AI Meta 广告库上的事，它用实时数据回答：5 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI Meta 广告库上的事，它用实时数据回答：7 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-06
+更新于 2026-12-03
 
-- 接口：5 (Meta 广告库，同一种返回格式)
+- 接口：7 (Meta 广告库，同一种返回格式)
 - 价格：$0.0020 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-meta](https://dataxapi.com/skills/dataxapi-meta.zip)
@@ -46,11 +46,11 @@
 
 ## Meta 广告库技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 Meta 广告库的 5 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 Meta 广告库的 7 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-meta.zip 装上 DataXAPI 技能 dataxapi-meta。
 
-## AI 能调的 Meta 广告库接口，全部 5 个
+## AI 能调的 Meta 广告库接口，全部 7 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -58,8 +58,10 @@
 | --- | --- | --- |
 | [Meta 广告详情](https://dataxapi.com/zh/apis/meta/ads/get/) | `meta.ads.get` | $0.0020 |
 | [Meta 广告库搜索](https://dataxapi.com/zh/apis/meta/ads/search/) | `meta.ads.search` | $0.0020 |
+| [Meta 广告库历史搜索](https://dataxapi.com/zh/apis/meta/ads/history/search/) | `meta.ads.history.search` | $0.0020 |
 | [Meta 广告视频字幕](https://dataxapi.com/zh/apis/meta/ads/transcript/get/) | `meta.ads.transcript.get` | $0.0020 |
 | [Meta 广告主的广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/list/) | `meta.advertisers.ads.list` | $0.0020 |
+| [Meta 广告主历史广告](https://dataxapi.com/zh/apis/meta/advertisers/ads/history/list/) | `meta.advertisers.ads.history.list` | $0.0020 |
 | [Meta 广告主搜索](https://dataxapi.com/zh/apis/meta/advertisers/search/) | `meta.advertisers.search` | $0.0020 |
 
 [Meta 广告库的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/meta/) · [Meta 广告库 API](https://dataxapi.com/zh/apis/meta/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
@@ -92,4 +94,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/meta/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/meta/)

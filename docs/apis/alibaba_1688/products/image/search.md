@@ -9,24 +9,24 @@ Find similar offers on 1688 from the link of a product photo: the 5 closest, wit
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 5 a page, everything in one answer, no paging
 - Returns product, a preview structure that may still change
-- [Run it in the Playground](https://dataxapi.com/console/playground/?capability=alibaba_1688.products.image.search&params=%7B%22image_url%22%3A%22https%3A%2F%2Fcbu01.alicdn.com%2Fimg%2Fibank%2FO1CN01GMSeRw2NfvzSsCCc0_%21%212212292019991-0-cib.jpg%22%7D)
+- [Run it in the Playground](https://dataxapi.com/console/playground/?capability=alibaba_1688.products.image.search&params=%7B%22image_url%22%3A%22https%3A%2F%2Fcbu01.alicdn.com%2FO1CN01omgviU2NfvzOUp1cM_%21%212212292019991-0-cib.jpg%22%7D)
 - In Chinese: [1688 以图搜货 API](https://dataxapi.com/zh/apis/alibaba_1688/products/image/search/)
 
 ## What you get
 
-Figures, prices and dates recorded 2026-12-22 22:31 UTC. Names and texts are written for the example.
+Figures, prices and dates recorded 2026-12-23 08:31 UTC. Names and texts are written for the example.
 
 | Field | Content |
 | --- | --- |
 | Title of the product | 速干运动 T 恤 |
-| Current price | 13.5 CNY |
+| Current price | 12 CNY |
 | Name of the shop | 轻山户外旗舰店 |
 
 ## Parameters
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `image_url` | text | Yes | Public HTTPS URL of one image. Example: `https://cbu01.alicdn.com/img/ibank/O1CN01GMSeRw2NfvzSsCCc0_!!2212292019991-0-cib.jpg`. |
+| `image_url` | text | Yes | Public HTTPS URL of one image. Example: `https://cbu01.alicdn.com/O1CN01omgviU2NfvzOUp1cM_!!2212292019991-0-cib.jpg`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -62,7 +62,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 267 B, `standard` 357 B, `full` 386 B (measured on the response recorded 2026-12-22 22:31 UTC).
+Typical size of one item: `compact` 268 B, `standard` 357 B, `full` 386 B (measured on the response recorded 2026-12-23 08:31 UTC).
 
 ## Paging
 
@@ -78,7 +78,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0150 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -124,7 +124,7 @@ The key is read from the environment; no key is ever written into a page.
 curl "https://api.dataxapi.com/v1/jobs/quote" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"items":[{"capability":"alibaba_1688.products.image.search","params":{"image_url":"https://cbu01.alicdn.com/img/ibank/O1CN01GMSeRw2NfvzSsCCc0_!!2212292019991-0-cib.jpg"}}]}'
+  -d '{"items":[{"capability":"alibaba_1688.products.image.search","params":{"image_url":"https://cbu01.alicdn.com/O1CN01omgviU2NfvzOUp1cM_!!2212292019991-0-cib.jpg"}}]}'
 
 # 2. Submit the quote_ref: answers with a job_id at once
 curl "https://api.dataxapi.com/v1/alibaba_1688/products/image/search" \
@@ -151,7 +151,7 @@ from dataxapi import DataXAPI
 
 dx = DataXAPI()  # reads DATAXAPI_API_KEY
 # Quotes, submits and waits. It may take a few minutes.
-job = dx.jobs.run([{"capability": "alibaba_1688.products.image.search", "params": {"image_url": "https://cbu01.alicdn.com/img/ibank/O1CN01GMSeRw2NfvzSsCCc0_!!2212292019991-0-cib.jpg"}}],
+job = dx.jobs.run([{"capability": "alibaba_1688.products.image.search", "params": {"image_url": "https://cbu01.alicdn.com/O1CN01omgviU2NfvzOUp1cM_!!2212292019991-0-cib.jpg"}}],
                   options={"max_price": "0.015"})
 result = dx.calls.result(job["items"][0]["request_id"])
 print(result["data"]["items"])
@@ -165,7 +165,7 @@ import { DataXAPI } from "@dataxapi/sdk";
 
 const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
 // Quotes, submits and waits. It may take a few minutes.
-const job = await dx.jobs.run([{ capability: "alibaba_1688.products.image.search", params: { image_url: "https://cbu01.alicdn.com/img/ibank/O1CN01GMSeRw2NfvzSsCCc0_!!2212292019991-0-cib.jpg" } }], { maxPrice: "0.015" });
+const job = await dx.jobs.run([{ capability: "alibaba_1688.products.image.search", params: { image_url: "https://cbu01.alicdn.com/O1CN01omgviU2NfvzOUp1cM_!!2212292019991-0-cib.jpg" } }], { maxPrice: "0.015" });
 const result = await dx.calls.result(job.items[0].request_id);
 console.log(result.data);
 ```
@@ -173,7 +173,7 @@ console.log(result.data);
 ### CLI
 
 ```bash
-dataxapi call alibaba_1688.products.image.search 'image_url=https://cbu01.alicdn.com/img/ibank/O1CN01GMSeRw2NfvzSsCCc0_!!2212292019991-0-cib.jpg' --max-price 0.015 --yes
+dataxapi call alibaba_1688.products.image.search 'image_url=https://cbu01.alicdn.com/O1CN01omgviU2NfvzOUp1cM_!!2212292019991-0-cib.jpg' --max-price 0.015 --yes
 ```
 
 ### MCP
@@ -198,7 +198,7 @@ Add this to your MCP client, then ask your agent to call `alibaba_1688.products.
 
 ### 200
 
-From a response recorded 2026-12-22 22:31 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
+From a response recorded 2026-12-23 08:31 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
 Size as sent: 2.3 KB in the standard view (1.8 KB compact, 2.4 KB full).
 
@@ -212,7 +212,7 @@ Size as sent: 2.3 KB in the standard view (1.8 KB compact, 2.4 KB full).
         "id": "1668556930026769",
         "url": "https://www.dataxapi.com/examples/1668556930026769",
         "title": "速干运动 T 恤",
-        "price": "13.5",
+        "price": "12",
         "currency": "CNY",
         "images": [
           "https://images.dataxapi.com/examples/9bd60e30e5f0645e.jpg"
@@ -232,7 +232,7 @@ Size as sent: 2.3 KB in the standard view (1.8 KB compact, 2.4 KB full).
   "meta": {
     "capability": "alibaba_1688.products.image.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-22T22:31:40.000Z",
+    "fetched_at": "2026-12-23T08:31:53.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
@@ -369,7 +369,7 @@ More E-commerce data on other platforms: [TikTok Shop product detail](https://da
 
 1688 endpoints: [1688 product details](https://dataxapi.com/apis/alibaba_1688/products/get/), [1688 search by image](https://dataxapi.com/apis/alibaba_1688/products/image/search/), [1688 product reviews](https://dataxapi.com/apis/alibaba_1688/products/reviews/list/), [1688 product search](https://dataxapi.com/apis/alibaba_1688/products/search/)
 
-How-to guides and answers: [1688 image search API: find a seller from a photo](https://dataxapi.com/answers/1688-image-search-api/)
+How-to guides and answers: [1688 image search API: find a seller from a photo](https://dataxapi.com/answers/1688-image-search-api/), [Taobao, JD.com, 1688, Xianyu data API for non-sellers](https://dataxapi.com/answers/taobao-jd-1688-xianyu-product-data-api/)
 
 Related: [All 1688 endpoints](https://dataxapi.com/apis/alibaba_1688/), [E-commerce data](https://dataxapi.com/categories/commerce/), [The product object's fields](https://dataxapi.com/docs/objects/product/)
 
@@ -389,4 +389,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/alibaba_1688/products/image/search/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/alibaba_1688/products/image/search/)

@@ -24,6 +24,25 @@ Recorded 2026-10-12 18:53 UTC. Editing inputs does not change this sample. Names
 | 我繁荣昌盛，国泰民安… | 同… | 1 | 2026-10-12 01:03 |
 | 祝国繁荣… | 小… | 10 | 2026-10-11 12:39 |
 
+## Tested: of 31 comments, 11 had words in them
+
+On December 23, 2026 we took a page of comments on a video of police officers running: 31 top-level comments, posted from November 12 to 21:
+
+| What to look at | These 31 comments |
+| --- | --- |
+| With words | 11 |
+| Only emoji | 18, mostly “[赞]” (thumbs up) |
+| Empty or only an @ | 2 |
+| Posted within 24 hours of the first | 16 |
+| Provinces and regions | 15, most from Hebei and Liaoning with 5 each |
+| Liked by someone | 13, with 16 likes at most |
+
+Kuaishou comments are full of emoji, written in square brackets. Before you analyse sentiment or pull keywords, take them out and drop what is left empty: this page goes from 31 to 11. If you only want the mood, the emoji are enough; “[赞]” is praise.
+
+The first day is the busiest: half of this page came within 24 hours. For a new video, one reading on the day and one a week later will usually do.
+
+The commenter's region is `ext.ip_location`, with `view=full`. A link is enough: paste the whole share text into `url`. One page for each of 100 videos comes to $0.20.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -83,7 +102,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 3 pages: $0.0060 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -393,4 +412,4 @@ A video that does not exist cannot be told from a video without comments: both r
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/kuaishou/videos/comments/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/kuaishou/videos/comments/list/)

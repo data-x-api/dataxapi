@@ -40,7 +40,7 @@ DataXAPI 用包名翻页取任意 Google Play 应用的用户评价，一页 40 
 
 | 你要什么 | 官方接口 | 用 DataXAPI |
 | --- | --- | --- |
-| 一周以前的评价 | 后台下载 CSV，只有自己的 | 往前翻页，每页 $0.0030 |
+| 一周以前的评价 | 后台下载 CSV，只有自己的 | 每种语言最新 200 条，每页 $0.0030 |
 | 竞品应用的评价 | 不能 | 能，填包名 |
 | 竞品的安装量和更新时间 | 不提供 | `google_play.apps.get`，每次 $0.0009 |
 
@@ -78,4 +78,4 @@ DataXAPI 用包名翻页取任意 Google Play 应用的用户评价，一页 40 
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/google_play/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/google_play/)

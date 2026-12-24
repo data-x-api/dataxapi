@@ -68,4 +68,4 @@ One item from `facebook.marketplace.products.get`, as recorded 2026-12-19 11:20 
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/docs/objects/marketplace_listing/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/marketplace_listing/)

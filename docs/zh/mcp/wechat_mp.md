@@ -1,10 +1,10 @@
 # 在 AI 里用微信公众号数据
 
-问 AI 微信公众号上的事，它用实时数据回答：8 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0200 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI 微信公众号上的事，它用实时数据回答：10 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0200 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-06
+更新于 2026-11-28
 
-- 接口：8 (微信公众号，同一种返回格式)
+- 接口：10 (微信公众号，同一种返回格式)
 - 价格：$0.0200 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-wechat-mp](https://dataxapi.com/skills/dataxapi-wechat-mp.zip)
@@ -46,11 +46,11 @@
 
 ## 微信公众号技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出微信公众号的 8 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出微信公众号的 10 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-wechat-mp.zip 装上 DataXAPI 技能 dataxapi-wechat-mp。
 
-## AI 能调的微信公众号接口，全部 8 个
+## AI 能调的微信公众号接口，全部 10 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -60,6 +60,8 @@
 | [微信公众号资料](https://dataxapi.com/zh/apis/wechat_mp/accounts/get/) | `wechat_mp.accounts.get` | $0.0200 |
 | [微信公众号文章评论](https://dataxapi.com/zh/apis/wechat_mp/articles/comments/list/) | `wechat_mp.articles.comments.list` | $0.0200 |
 | [微信公众号文章详情](https://dataxapi.com/zh/apis/wechat_mp/articles/get/) | `wechat_mp.articles.get` | $0.0200 |
+| [微信公众号文章详情和互动数据](https://dataxapi.com/zh/apis/wechat_mp/articles/full/get/) | `wechat_mp.articles.full.get` | $0.0400 |
+| [微信公众号低粉爆文榜](https://dataxapi.com/zh/apis/wechat_mp/articles/trending/) | `wechat_mp.articles.trending` | $0.0600 |
 | [微信公众号文章互动数据](https://dataxapi.com/zh/apis/wechat_mp/articles/metrics/) | `wechat_mp.articles.metrics` | $0.0200 |
 | [微信公众号评论回复](https://dataxapi.com/zh/apis/wechat_mp/comments/replies/list/) | `wechat_mp.comments.replies.list` | $0.0200 |
 | [微信公众号账号搜索](https://dataxapi.com/zh/apis/wechat_mp/accounts/search/) | `wechat_mp.accounts.search` | 每条 $0.05635，每次至少 $0.0600 |
@@ -95,4 +97,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/wechat_mp/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/wechat_mp/)

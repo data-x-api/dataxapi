@@ -1,10 +1,10 @@
 # Xiaohongshu (RedNote) data in your AI
 
-Ask your AI about Xiaohongshu (RedNote) and it answers with live data: 33 endpoints through 5 MCP tools or one skill package, from $0.0200 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about Xiaohongshu (RedNote) and it answers with live data: 37 endpoints through 5 MCP tools or one skill package, from $0.0200 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-21
+Updated 2026-12-22
 
-- Endpoints: 33 (on Xiaohongshu (RedNote), one response shape)
+- Endpoints: 37 (on Xiaohongshu (RedNote), one response shape)
 - Price: from $0.0200 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-xiaohongshu](https://dataxapi.com/skills/dataxapi-xiaohongshu.zip)
@@ -46,11 +46,11 @@ What happens when you ask about Xiaohongshu (RedNote): your AI looks the endpoin
 
 ## The Xiaohongshu (RedNote) skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 33 Xiaohongshu (RedNote) endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 37 Xiaohongshu (RedNote) endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-xiaohongshu from https://dataxapi.com/skills/dataxapi-xiaohongshu.zip.
 
-## All 33 Xiaohongshu (RedNote) endpoints your AI can call
+## All 37 Xiaohongshu (RedNote) endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -89,6 +89,10 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [Xiaohongshu PGY note metrics](https://dataxapi.com/apis/xiaohongshu/pgy/notes/get/) | `xiaohongshu.pgy.notes.get` | $0.0400 |
 | [RedNote (Xiaohongshu) image downloader, originals and live photos](https://dataxapi.com/apis/xiaohongshu/notes/media/get/) | `xiaohongshu.notes.media.get` | $0.0200 |
 | [RedNote (Xiaohongshu) video downloader](https://dataxapi.com/apis/xiaohongshu/videos/media/get/) | `xiaohongshu.videos.media.get` | $0.0200 |
+| [Xiaohongshu PGY content search](https://dataxapi.com/apis/xiaohongshu/pgy/posts/search/) | `xiaohongshu.pgy.posts.search` | $0.0350 |
+| [Xiaohongshu Diandian answers](https://dataxapi.com/apis/xiaohongshu/diandian/get/) | `xiaohongshu.diandian.get` | $0.12684 |
+| [Xiaohongshu Diandian app answers](https://dataxapi.com/apis/xiaohongshu/app/diandian/get/) | `xiaohongshu.app.diandian.get` | from $0.25356 |
+| [Xiaohongshu Diandian web answers with screenshots](https://dataxapi.com/apis/xiaohongshu/web/diandian/get/) | `xiaohongshu.web.diandian.get` | from $0.25356 |
 
 [Every Xiaohongshu (RedNote) price, and what is charged →](https://dataxapi.com/pricing/xiaohongshu/) · [Xiaohongshu (RedNote) API](https://dataxapi.com/apis/xiaohongshu/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -120,4 +124,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/xiaohongshu/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/xiaohongshu/)

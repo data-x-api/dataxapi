@@ -14,7 +14,7 @@
 ## Instagram 的 21 个接口，各取什么
 
 - [Instagram 评论回复](https://dataxapi.com/zh/apis/instagram/comments/replies/list.md)：按评论编号和它所在的帖子短码取一页回复：正文、回复者、发布时间。
-- [Instagram 话题帖子](https://dataxapi.com/zh/apis/instagram/hashtags/posts/list.md)：按话题名取一页带这个话题的最新 Instagram 帖子，每页约 33 条：文案、作者编号、点赞评论数、发布时间、图片。
+- [Instagram 话题帖子](https://dataxapi.com/zh/apis/instagram/hashtags/posts/list.md)：按话题名取一页带这个话题的 Instagram 帖子，每页约 15 条，新帖和较早的热帖都有：文案、作者编号、点赞评论数、发布时间、图片。
 - [Instagram 帖子评论](https://dataxapi.com/zh/apis/instagram/posts/comments/list.md)：按帖子短码或链接取一页 Instagram 评论，每页约 15 条，最新在前：正文、评论者、点赞数、发布时间。
 - [Instagram 帖子详情](https://dataxapi.com/zh/apis/instagram/posts/get.md)：按帖子短码或链接取一条 Instagram 帖子或 Reel：文案、作者、点赞评论播放数、图片和视频地址。
 - [Instagram 视频字幕](https://dataxapi.com/zh/apis/instagram/posts/transcript/get.md)：按帖子短码或链接取 Instagram Reel 或视频帖里说的话，全文；只支持两分钟以内的视频。
@@ -90,8 +90,8 @@
 
 ## 调用前要知道的
 
-- **每页条数**：列表每页 12 到 50 条，各接口不同。5 个列表里有 4 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
-- **给不了的字段**：9 个接口里有 9 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
+- **每页条数**：列表每页 1 到 2000 条，各接口不同。14 个列表里有 7 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
+- **给不了的字段**：21 个接口里有 20 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
 - **对象不存在时读起来像空结果**：Instagram 用户帖子：对象不存在和对象下面没有东西分不出来，所以返回空结果而不是 404。
 
 ## 调用结果不对时先看这里
@@ -106,7 +106,7 @@
 
 ### 通过 API 能拿到 Instagram 的哪些数据？
 
-9 个接口：帖子、话题、用户、评论。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
+21 个接口：帖子、话题、用户、评论。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
 
 ### 怎么调用 Instagram API？
 
@@ -118,7 +118,7 @@ Instagram 的 8 个接口各取一份录制的真实返回，平台原始 JSON �
 
 ### Instagram API 怎么收费？
 
-按次收费，没有订阅。一次 $0.0011 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0011 起，每个接口的页面写明自己的价格。有 1 个接口按返回的条数计费，每次有最低和最高。拿到数据才扣费，失败不收。
 
 ### 需要 Instagram 账号或 Cookie 吗？
 
@@ -136,4 +136,4 @@ Instagram 的 8 个接口各取一份录制的真实返回，平台原始 JSON �
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/instagram/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/instagram/)

@@ -4,7 +4,7 @@
 
 - 地址：`GET https://api.dataxapi.com/v1/taobao/products/search`
 - 编号：`taobao.products.search`
-- 也叫：淘宝商品、天猫商品、淘宝天猫商品搜索
+- 也叫：淘宝商品、天猫商品、淘宝天猫商品搜索、淘宝价格、天猫价格
 - 价格：$0.0300 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页 20 条, 一次给全，不翻页
@@ -75,7 +75,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0300 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -347,7 +347,9 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 淘宝的接口：[淘宝商品搜索](https://dataxapi.com/zh/apis/taobao/products/search/)、[淘宝店铺商品](https://dataxapi.com/zh/apis/taobao/sellers/products/list/)
 
-相关：[电商数据](https://dataxapi.com/zh/categories/commerce/)、[这件事在 2 个平台上的对照](https://dataxapi.com/zh/roles/products-search/)、[商品对象的字段](https://dataxapi.com/zh/docs/objects/product/)
+怎么做和常见问题：[淘宝、京东、1688、闲鱼商品数据接口，不是商家能用吗？](https://dataxapi.com/zh/answers/taobao-jd-1688-xianyu-product-data-api/)
+
+相关：[淘宝的全部接口](https://dataxapi.com/zh/apis/taobao/)、[电商数据](https://dataxapi.com/zh/categories/commerce/)、[这件事在 2 个平台上的对照](https://dataxapi.com/zh/roles/products-search/)、[商品对象的字段](https://dataxapi.com/zh/docs/objects/product/)
 
 ## 常见问题
 
@@ -365,4 +367,4 @@ $0.0300 一次。单次最高扣费 $0.0300。
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/taobao/products/search/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/taobao/products/search/)

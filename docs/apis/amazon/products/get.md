@@ -75,7 +75,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0030 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -325,7 +325,7 @@ More E-commerce data on other platforms: [TikTok Shop product search](https://da
 
 Amazon endpoints: [Amazon product details](https://dataxapi.com/apis/amazon/products/get/), [Amazon seller offers](https://dataxapi.com/apis/amazon/products/offers/list/), [Amazon product reviews](https://dataxapi.com/apis/amazon/products/reviews/list/), [Amazon product search](https://dataxapi.com/apis/amazon/products/search/), [Amazon stock level](https://dataxapi.com/apis/amazon/products/stock/get/), [Amazon Best Sellers](https://dataxapi.com/apis/amazon/products/trending/), [Amazon AI shopping assistant answers](https://dataxapi.com/apis/amazon/assistant/get/), [Amazon search results with sponsored slots](https://dataxapi.com/apis/amazon/enhanced/products/search/)
 
-How-to guides and answers: [How to track Amazon competitors: price, sellers and rank](https://dataxapi.com/guides/track-amazon-competitor-prices/), [Competitor price monitoring API: what a month costs](https://dataxapi.com/answers/competitor-price-monitoring-api/), [1688 image search API: find a seller from a photo](https://dataxapi.com/answers/1688-image-search-api/), [Amazon product data API pricing: 5 services compared](https://dataxapi.com/compare/amazon-product-data-apis/)
+How-to guides and answers: [How to track Amazon competitors: price, sellers and rank](https://dataxapi.com/guides/track-amazon-competitor-prices/), [Competitor price monitoring API: what a month costs](https://dataxapi.com/answers/competitor-price-monitoring-api/), [1688 image search API: find a seller from a photo](https://dataxapi.com/answers/1688-image-search-api/), [Amazon product data API pricing: 5 services compared](https://dataxapi.com/compare/amazon-product-data-apis/), [Ecommerce product data APIs: 9 services compared (2026)](https://dataxapi.com/compare/ecommerce-product-data-apis/)
 
 Related: [All Amazon endpoints](https://dataxapi.com/apis/amazon/), [E-commerce data](https://dataxapi.com/categories/commerce/), [The same thing on 2 platforms, side by side](https://dataxapi.com/roles/products-get/), [The product object's fields](https://dataxapi.com/docs/objects/product/)
 
@@ -345,4 +345,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/amazon/products/get/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/amazon/products/get/)

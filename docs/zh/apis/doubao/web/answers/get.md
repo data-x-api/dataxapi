@@ -139,7 +139,7 @@
 | 带 `screenshot=true`，要整屏截图 | 另加 $0.02292，拿到才收 |
 | 带 `thinking=true`，开深度思考 | 另加 $0.02292，拿到才收 |
 
-价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -459,4 +459,4 @@ $0.02292 一次。单次最高扣费 $0.06876。
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/doubao/web/answers/get/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/doubao/web/answers/get/)

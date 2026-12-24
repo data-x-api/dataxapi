@@ -4,7 +4,7 @@
 
 > 17 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120.
+Generated from catalog revision 77ee6af28bb1a495, price book 132.
 
 ## Common starting points
 
@@ -143,7 +143,7 @@ Get a page of the replies under a comment on a WeChat Channels video, by the com
 
 ## wechat_channels.users.live_replays.list
 
-Get the replays of a WeChat Channels account's live streams by the account's ID, newest first, the first page only (up to 48 seen on one): title, time, length, cover, and the replay video's likes, comments, forwards and saves (the counts of the replay as a video, not the stream's viewers or the likes in its room). About 10 items a call, 50 at most; $0.0200 per call. Errors and timeouts are not charged.
+Get the replays of a WeChat Channels account's live streams by the account's ID, newest first, the first page only (up to 59 seen on one): title, time, length, cover, and the replay video's likes, comments, forwards and saves (the counts of the replay as a video, not the stream's viewers or the likes in its room). About 10 items a call, 60 at most; $0.0200 per call. Errors and timeouts are not charged.
 
 - Name: WeChat Channels live replays API
 - Request: `GET /v1/wechat_channels/users/live_replays/list`

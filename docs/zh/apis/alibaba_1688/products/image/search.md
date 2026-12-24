@@ -9,24 +9,24 @@
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页 5 条, 一次给全，不翻页
 - 返回商品，预览结构，以后可能调整
-- [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=alibaba_1688.products.image.search&params=%7B%22image_url%22%3A%22https%3A%2F%2Fcbu01.alicdn.com%2Fimg%2Fibank%2FO1CN01GMSeRw2NfvzSsCCc0_%21%212212292019991-0-cib.jpg%22%7D)
+- [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=alibaba_1688.products.image.search&params=%7B%22image_url%22%3A%22https%3A%2F%2Fcbu01.alicdn.com%2FO1CN01omgviU2NfvzOUp1cM_%21%212212292019991-0-cib.jpg%22%7D)
 - 英文名：[1688 search by image API](https://dataxapi.com/apis/alibaba_1688/products/image/search/)
 
 ## 能拿到什么
 
-数字、价格和日期录制于 2026-12-22 22:31 UTC，名称和文字为示意。
+数字、价格和日期录制于 2026-12-23 08:31 UTC，名称和文字为示意。
 
 | 字段 | 内容 |
 | --- | --- |
 | 商品标题 | 速干运动 T 恤 |
-| 现价 | 13.5 CNY |
+| 现价 | 12 CNY |
 | 店铺名 | 轻山户外旗舰店 |
 
 ## 参数
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `image_url` | 文本 | 是 | 一张公开的 HTTPS 图片链接。示例：`https://cbu01.alicdn.com/img/ibank/O1CN01GMSeRw2NfvzSsCCc0_!!2212292019991-0-cib.jpg`。 |
+| `image_url` | 文本 | 是 | 一张公开的 HTTPS 图片链接。示例：`https://cbu01.alicdn.com/O1CN01omgviU2NfvzOUp1cM_!!2212292019991-0-cib.jpg`。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
@@ -62,7 +62,7 @@
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 267 B、`standard` 357 B、`full` 386 B（按 2026-12-22 22:31 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 268 B、`standard` 357 B、`full` 386 B（按 2026-12-23 08:31 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -78,7 +78,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0150 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -124,7 +124,7 @@
 curl "https://api.dataxapi.com/v1/jobs/quote" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"items":[{"capability":"alibaba_1688.products.image.search","params":{"image_url":"https://cbu01.alicdn.com/img/ibank/O1CN01GMSeRw2NfvzSsCCc0_!!2212292019991-0-cib.jpg"}}]}'
+  -d '{"items":[{"capability":"alibaba_1688.products.image.search","params":{"image_url":"https://cbu01.alicdn.com/O1CN01omgviU2NfvzOUp1cM_!!2212292019991-0-cib.jpg"}}]}'
 
 # 2. Submit the quote_ref: answers with a job_id at once
 curl "https://api.dataxapi.com/v1/alibaba_1688/products/image/search" \
@@ -151,7 +151,7 @@ from dataxapi import DataXAPI
 
 dx = DataXAPI()  # reads DATAXAPI_API_KEY
 # Quotes, submits and waits. It may take a few minutes.
-job = dx.jobs.run([{"capability": "alibaba_1688.products.image.search", "params": {"image_url": "https://cbu01.alicdn.com/img/ibank/O1CN01GMSeRw2NfvzSsCCc0_!!2212292019991-0-cib.jpg"}}],
+job = dx.jobs.run([{"capability": "alibaba_1688.products.image.search", "params": {"image_url": "https://cbu01.alicdn.com/O1CN01omgviU2NfvzOUp1cM_!!2212292019991-0-cib.jpg"}}],
                   options={"max_price": "0.015"})
 result = dx.calls.result(job["items"][0]["request_id"])
 print(result["data"]["items"])
@@ -165,7 +165,7 @@ import { DataXAPI } from "@dataxapi/sdk";
 
 const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
 // Quotes, submits and waits. It may take a few minutes.
-const job = await dx.jobs.run([{ capability: "alibaba_1688.products.image.search", params: { image_url: "https://cbu01.alicdn.com/img/ibank/O1CN01GMSeRw2NfvzSsCCc0_!!2212292019991-0-cib.jpg" } }], { maxPrice: "0.015" });
+const job = await dx.jobs.run([{ capability: "alibaba_1688.products.image.search", params: { image_url: "https://cbu01.alicdn.com/O1CN01omgviU2NfvzOUp1cM_!!2212292019991-0-cib.jpg" } }], { maxPrice: "0.015" });
 const result = await dx.calls.result(job.items[0].request_id);
 console.log(result.data);
 ```
@@ -173,7 +173,7 @@ console.log(result.data);
 ### 命令行
 
 ```bash
-dataxapi call alibaba_1688.products.image.search 'image_url=https://cbu01.alicdn.com/img/ibank/O1CN01GMSeRw2NfvzSsCCc0_!!2212292019991-0-cib.jpg' --max-price 0.015 --yes
+dataxapi call alibaba_1688.products.image.search 'image_url=https://cbu01.alicdn.com/O1CN01omgviU2NfvzOUp1cM_!!2212292019991-0-cib.jpg' --max-price 0.015 --yes
 ```
 
 ### MCP
@@ -198,7 +198,7 @@ dataxapi call alibaba_1688.products.image.search 'image_url=https://cbu01.alicdn
 
 ### 200
 
-取自 2026-12-22 22:31 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
+取自 2026-12-23 08:31 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
 返回大小：标准档 2.3 KB（精简 1.8 KB，完整 2.4 KB）。
 
@@ -212,7 +212,7 @@ dataxapi call alibaba_1688.products.image.search 'image_url=https://cbu01.alicdn
         "id": "1668556930026769",
         "url": "https://www.dataxapi.com/examples/1668556930026769",
         "title": "速干运动 T 恤",
-        "price": "13.5",
+        "price": "12",
         "currency": "CNY",
         "images": [
           "https://images.dataxapi.com/examples/9bd60e30e5f0645e.jpg"
@@ -232,7 +232,7 @@ dataxapi call alibaba_1688.products.image.search 'image_url=https://cbu01.alicdn
   "meta": {
     "capability": "alibaba_1688.products.image.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-22T22:31:40.000Z",
+    "fetched_at": "2026-12-23T08:31:53.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
@@ -369,7 +369,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 1688的接口：[1688 商品详情](https://dataxapi.com/zh/apis/alibaba_1688/products/get/)、[1688 以图搜货](https://dataxapi.com/zh/apis/alibaba_1688/products/image/search/)、[1688 商品评价](https://dataxapi.com/zh/apis/alibaba_1688/products/reviews/list/)、[1688 货源搜索](https://dataxapi.com/zh/apis/alibaba_1688/products/search/)
 
-怎么做和常见问题：[1688 以图搜货怎么用 API 做？一张图找到同款货源](https://dataxapi.com/zh/answers/1688-image-search-api/)
+怎么做和常见问题：[1688 以图搜货怎么用 API 做？一张图找到同款货源](https://dataxapi.com/zh/answers/1688-image-search-api/)、[淘宝、京东、1688、闲鱼商品数据接口，不是商家能用吗？](https://dataxapi.com/zh/answers/taobao-jd-1688-xianyu-product-data-api/)
 
 相关：[1688的全部接口](https://dataxapi.com/zh/apis/alibaba_1688/)、[电商数据](https://dataxapi.com/zh/categories/commerce/)、[商品对象的字段](https://dataxapi.com/zh/docs/objects/product/)
 
@@ -389,4 +389,4 @@ $0.0150 一次。单次最高扣费 $0.0150。
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/alibaba_1688/products/image/search/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/alibaba_1688/products/image/search/)

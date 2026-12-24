@@ -4,7 +4,7 @@
 
 > 13 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120.
+Generated from catalog revision 77ee6af28bb1a495, price book 132.
 
 ## Common starting points
 
@@ -116,7 +116,7 @@ Get what is said in the video of a Reddit post by ID or link: the captions Reddi
 
 ## reddit.subreddits.posts.search
 
-Search the posts of one Reddit community by keyword, by relevance or newest first: title, author, score, comment count, time posted, link. 25 a page, with more pages behind a cursor. Up to 25 items a call; $0.0008 per call. Errors and timeouts are not charged.
+Search the posts of one Reddit community by keyword, by relevance or newest first: title, author, score, comment count, time posted, link. Usually 7 a page, with more pages behind a cursor. About 7 items a call, 25 at most; $0.0008 per call. Errors and timeouts are not charged.
 
 - Name: Reddit community search API
 - Request: `GET /v1/reddit/subreddits/posts/search`

@@ -1,6 +1,6 @@
 # Instagram hashtag posts API
 
-Get a page of the newest Instagram posts under a hashtag, by its name, about 33 a page: caption, author's ID, like and comment counts, time posted, image. About 33 items a call, 35 at most; $0.0020 per call. Errors and timeouts are not charged.
+Get a page of the Instagram posts under a hashtag, by its name, about 15 a page, new posts and earlier popular ones together: caption, author's ID, like and comment counts, time posted, image. About 15 items a call, 35 at most; $0.0020 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/instagram/hashtags/posts/list`
 - ID: `instagram.hashtags.posts.list`
@@ -28,7 +28,7 @@ Recorded 2026-10-12 18:58 UTC. Editing inputs does not change this sample. Names
 | --- | --- | --- | --- |
 | `id` | text | Yes | Name of the hashtag, without the #. Example: `nasa`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
-| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 33) pages, at most 4, each charged as one call. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 15) pages, at most 7, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -83,7 +83,7 @@ Typical size of one item: `compact` 693 B, `standard` 1.5 KB, `full` 1.5 KB (mea
 
 ## Paging
 
-About 33 items a page, 35 at most. The page size is the platform's; with `limit` one request gets several pages, at most 4, each charged as one call ($0.002), so at most $0.008.
+About 15 items a page, 35 at most. The page size is the platform's; with `limit` one request gets several pages, at most 7, each charged as one call ($0.002), so at most $0.014.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -95,9 +95,9 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
-| A request with `limit` (several pages) | each page charged as one call, at most 4 pages: $0.0080 at most; with `X-Max-Price`, only the pages it covers |
+| A request with `limit` (several pages) | each page charged as one call, at most 7 pages: $0.0140 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -434,7 +434,7 @@ Related: [All Instagram endpoints](https://dataxapi.com/apis/instagram/), [Socia
 
 ### How much does the Instagram hashtag posts API cost?
 
-$0.0020 per call. The most one call (one page) can cost is $0.0020. With limit, one request is at most 4 pages, $0.0080.
+$0.0020 per call. The most one call (one page) can cost is $0.0020. With limit, one request is at most 7 pages, $0.0140.
 
 ### When am I not charged?
 
@@ -442,7 +442,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 33 items a page, 35 at most. The page size is the platform's; with limit one request gets several pages, at most 4, each charged as one call ($0.002), so at most $0.008. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 15 items a page, 35 at most. The page size is the platform's; with limit one request gets several pages, at most 7, each charged as one call ($0.002), so at most $0.014. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -450,4 +450,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/instagram/hashtags/posts/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/instagram/hashtags/posts/list/)

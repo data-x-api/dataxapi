@@ -22,6 +22,24 @@ Recorded 2026-11-28 03:44 UTC. Editing inputs does not change this sample. Names
 | 准点下班被全群通报罚500，员工当场转1000反问“敢不敢收”，… | 青… | 5,604 | 2,774 | 2,825 | 100,001 | 2026-11-26 08:30 |
 | 波司登卖不… | 财… | 7,682 | 55 | 27,158 | 100,001 | 2026-11-26 03:41 |
 
+## Tested: accounts on this chart usually get about a thousand reads
+
+On November 29, 2026 we took the 7-day chart of small accounts' hits: 50 articles in one call, $0.0600. With `view=full` it shows:
+
+| What to look at | These 50 articles |
+| --- | --- |
+| The account's usual reads, `ext.usual_reads` | Median about 1,118, highest 2,774 |
+| This article against its usual, `ext.reads_multiple` | Median about 86 times, from 36 to 333 |
+| Reached 100,000+ reads | 41 |
+| Was the lead article | 48 |
+| Shared more than liked | 26 |
+
+Where the reads show as 100,000+, the multiple is a minimum and the real one may be higher. For ideas worth taking apart, start with the 26 shared more than they were liked: those are what readers chose to pass on.
+
+One example: a business account that usually gets 1,638 reads had an article on the chart with 100,000+ reads, 7,682 likes and 27,158 shares.
+
+The 3-day and 7-day charts of that day had 40 of their 50 articles in common, so one is enough. For daily ideas take `window=3d` once a day, $1.80 a month; for a weekly report take `window=7d` four times a month, $0.24.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -106,7 +124,7 @@ Answers come from a shared snapshot refreshed every 15 minutes; `meta.cached` sa
 | The most one call (one page) can cost | $0.0600 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 2 pages: $0.12 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -432,4 +450,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_mp/articles/trending/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/wechat_mp/articles/trending/)

@@ -1,11 +1,11 @@
 # Facebook data in your AI
 
-Ask your AI about Facebook and it answers with live data: 4 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about Facebook and it answers with live data: 12 endpoints through 5 MCP tools or one skill package, from $0.0007 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-06
+Updated 2026-12-19
 
-- Endpoints: 4 (on Facebook, one response shape)
-- Price: from $0.0020 (each endpoint at its own price; a failed call is free)
+- Endpoints: 12 (on Facebook, one response shape)
+- Price: from $0.0007 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-facebook](https://dataxapi.com/skills/dataxapi-facebook.zip)
 
@@ -46,11 +46,11 @@ What happens when you ask about Facebook: your AI looks the endpoint up for free
 
 ## The Facebook skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 4 Facebook endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 12 Facebook endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-facebook from https://dataxapi.com/skills/dataxapi-facebook.zip.
 
-## All 4 Facebook endpoints your AI can call
+## All 12 Facebook endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -60,6 +60,14 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [Facebook page posts](https://dataxapi.com/apis/facebook/pages/posts/list/) | `facebook.pages.posts.list` | $0.0020 |
 | [Facebook post comments](https://dataxapi.com/apis/facebook/posts/comments/list/) | `facebook.posts.comments.list` | $0.0020 |
 | [Facebook post detail](https://dataxapi.com/apis/facebook/posts/get/) | `facebook.posts.get` | $0.0020 |
+| [Facebook page reels](https://dataxapi.com/apis/facebook/pages/reels/list/) | `facebook.pages.reels.list` | $0.0020 |
+| [Facebook group posts](https://dataxapi.com/apis/facebook/groups/posts/list/) | `facebook.groups.posts.list` | $0.0020 |
+| [Facebook event search](https://dataxapi.com/apis/facebook/events/search/) | `facebook.events.search` | $0.0020 |
+| [Facebook event detail](https://dataxapi.com/apis/facebook/events/get/) | `facebook.events.get` | $0.0007 |
+| [Facebook post search](https://dataxapi.com/apis/facebook/posts/search/) | `facebook.posts.search` | $0.0250 |
+| [Facebook video transcript](https://dataxapi.com/apis/facebook/posts/transcript/get/) | `facebook.posts.transcript.get` | $0.0020 |
+| [Facebook page search](https://dataxapi.com/apis/facebook/pages/search/) | `facebook.pages.search` | $0.0035 |
+| [Facebook Marketplace listing details](https://dataxapi.com/apis/facebook/marketplace/products/get/) | `facebook.marketplace.products.get` | $0.0020 |
 
 [Every Facebook price, and what is charged →](https://dataxapi.com/pricing/facebook/) · [Facebook API](https://dataxapi.com/apis/facebook/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -67,7 +75,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 
 ### What does it cost to ask about Facebook?
 
-Finding endpoints, reading their parameters and reading on in a result are free. A call costs $0.0020, each Facebook endpoint at its own price. A call that fails is never charged.
+Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0007, each Facebook endpoint at its own price. A call that fails is never charged.
 
 ### Do I need a Facebook account?
 
@@ -91,4 +99,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/facebook/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/facebook/)

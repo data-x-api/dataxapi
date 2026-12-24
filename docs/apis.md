@@ -580,7 +580,7 @@ Public product data of TikTok Shop: product search, product details, buyer revie
 | [TikTok Shop product reviews](https://dataxapi.com/apis/tiktok/shop/products/reviews/list.md) | Product ID · `GET /v1/tiktok/shop/products/reviews/list` | Review list | $0.0020/call |
 | [TikTok Shop variant prices](https://dataxapi.com/apis/tiktok/shop/products/skus/list.md) | Product ID · `GET /v1/tiktok/shop/products/skus/list` | Product variant price list | $0.0020/call |
 | [TikTok Shop best sellers](https://dataxapi.com/apis/tiktok/shop/products/trending.md) | Country or region code · `GET /v1/tiktok/shop/products/trending` | Product list | $0.0020/call |
-| [TikTok Shop seller products](https://dataxapi.com/apis/tiktok/shop/sellers/products/list.md) | Product ID · `GET /v1/tiktok/shop/sellers/products/list` | Product list | $0.0020/call |
+| [TikTok Shop seller products](https://dataxapi.com/apis/tiktok/shop/sellers/products/list.md) | Shop ID · `GET /v1/tiktok/shop/sellers/products/list` | Product list | $0.0020/call |
 
 ## [Weibo API](https://dataxapi.com/apis/weibo.md)
 
@@ -1199,7 +1199,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Xianyu seller listings](https://dataxapi.com/apis/xianyu/sellers/products/list.md) | Product ID · `GET /v1/xianyu/sellers/products/list` | Product list | $0.0040/call |
+| [Xianyu seller listings](https://dataxapi.com/apis/xianyu/sellers/products/list.md) | Seller ID · `GET /v1/xianyu/sellers/products/list` | Product list | $0.0040/call |
 
 ## [Etsy API](https://dataxapi.com/apis/etsy.md)
 
@@ -1246,7 +1246,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | --- | --- | --- | --- |
 | [Shopify store products](https://dataxapi.com/apis/shopify/sellers/products/list.md) | Store domain · `GET /v1/shopify/sellers/products/list` | Product list | $0.0020/call |
 
-## Taobao API
+## [Taobao API](https://dataxapi.com/apis/taobao.md)
 
 2 endpoints · from $0.0150
 
@@ -1260,7 +1260,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Taobao shop products](https://dataxapi.com/apis/taobao/sellers/products/list.md) | Product ID · `GET /v1/taobao/sellers/products/list` | Product list | $0.0150/call |
+| [Taobao shop products](https://dataxapi.com/apis/taobao/sellers/products/list.md) | Shop ID · `GET /v1/taobao/sellers/products/list` | Product list | $0.0150/call |
 
 ## [Temu API](https://dataxapi.com/apis/temu.md)
 
@@ -2041,4 +2041,4 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/)

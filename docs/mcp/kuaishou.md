@@ -1,10 +1,10 @@
 # Kuaishou data in your AI
 
-Ask your AI about Kuaishou and it answers with live data: 10 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about Kuaishou and it answers with live data: 11 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-21
+Updated 2026-12-17
 
-- Endpoints: 10 (on Kuaishou, one response shape)
+- Endpoints: 11 (on Kuaishou, one response shape)
 - Price: from $0.0020 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-kuaishou](https://dataxapi.com/skills/dataxapi-kuaishou.zip)
@@ -46,11 +46,11 @@ What happens when you ask about Kuaishou: your AI looks the endpoint up for free
 
 ## The Kuaishou skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 10 Kuaishou endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 11 Kuaishou endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-kuaishou from https://dataxapi.com/skills/dataxapi-kuaishou.zip.
 
-## All 10 Kuaishou endpoints your AI can call
+## All 11 Kuaishou endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -66,6 +66,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [Kuaishou video transcript (video to text)](https://dataxapi.com/apis/kuaishou/videos/transcript/get/) | `kuaishou.videos.transcript.get` | $0.0020 a call, plus $0.0038 a minute when the speech is recognised |
 | [Kuaishou video search](https://dataxapi.com/apis/kuaishou/videos/search/) | `kuaishou.videos.search` | $0.0200 |
 | [Kuaishou video downloader](https://dataxapi.com/apis/kuaishou/videos/media/get/) | `kuaishou.videos.media.get` | $0.0020 |
+| [Kuaishou shop best sellers](https://dataxapi.com/apis/kuaishou/shop/products/trending/) | `kuaishou.shop.products.trending` | $0.0020 |
 
 [Every Kuaishou price, and what is charged →](https://dataxapi.com/pricing/kuaishou/) · [Kuaishou API](https://dataxapi.com/apis/kuaishou/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -97,4 +98,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/kuaishou/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/kuaishou/)

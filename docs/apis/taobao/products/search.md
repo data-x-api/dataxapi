@@ -4,7 +4,7 @@ Search Taobao and Tmall by keyword: title, price in CNY, images, shop name and p
 
 - Endpoint: `GET https://api.dataxapi.com/v1/taobao/products/search`
 - ID: `taobao.products.search`
-- Also known as: taobao products, taobao product search
+- Also known as: taobao products, taobao product search, taobao price
 - Price: $0.0300 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 20 a page, everything in one answer, no paging
@@ -75,7 +75,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0300 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -347,7 +347,9 @@ More E-commerce data on other platforms: [TikTok Shop product detail](https://da
 
 Taobao endpoints: [Taobao product search](https://dataxapi.com/apis/taobao/products/search/), [Taobao shop products](https://dataxapi.com/apis/taobao/sellers/products/list/)
 
-Related: [E-commerce data](https://dataxapi.com/categories/commerce/), [The same thing on 2 platforms, side by side](https://dataxapi.com/roles/products-search/), [The product object's fields](https://dataxapi.com/docs/objects/product/)
+How-to guides and answers: [Taobao, JD.com, 1688, Xianyu data API for non-sellers](https://dataxapi.com/answers/taobao-jd-1688-xianyu-product-data-api/)
+
+Related: [All Taobao endpoints](https://dataxapi.com/apis/taobao/), [E-commerce data](https://dataxapi.com/categories/commerce/), [The same thing on 2 platforms, side by side](https://dataxapi.com/roles/products-search/), [The product object's fields](https://dataxapi.com/docs/objects/product/)
 
 ## Questions
 
@@ -365,4 +367,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/taobao/products/search/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/taobao/products/search/)

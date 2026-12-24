@@ -57,4 +57,4 @@ One item from `bilibili.videos.danmaku.list`, as recorded 2026-11-29 03:15 UTC. 
 
 ---
 
-Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/danmaku/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/danmaku/)

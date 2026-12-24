@@ -87,4 +87,4 @@ Place（地点）对象有 17 个字段，由Google 地图的 3 个接口返回�
 
 ---
 
-最后核对于 2026-12-03 06:20 UTC。目录修订号 19eb75f301ff1b75。 [网页版](https://dataxapi.com/zh/docs/objects/place/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/place/)

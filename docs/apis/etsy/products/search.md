@@ -4,7 +4,7 @@ Search Etsy listings by keyword: title, price, currency, images, and the shop's 
 
 - Endpoint: `GET https://api.dataxapi.com/v1/etsy/products/search`
 - ID: `etsy.products.search`
-- Also known as: etsy product search
+- Also known as: etsy product search, etsy price
 - Price: $0.0020 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 12 a page, everything in one answer, no paging
@@ -75,7 +75,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -347,7 +347,7 @@ More E-commerce data on other platforms: [TikTok Shop product detail](https://da
 
 Etsy endpoints: [Etsy listing details](https://dataxapi.com/apis/etsy/products/get/), [Etsy product search](https://dataxapi.com/apis/etsy/products/search/)
 
-How-to guides and answers: [How to have AI compare prices across marketplaces](https://dataxapi.com/answers/compare-prices-across-marketplaces-with-ai/), [One API for Amazon, Walmart, eBay and Etsy product data](https://dataxapi.com/answers/one-api-for-amazon-walmart-ebay-temu-shopee/)
+How-to guides and answers: [How to have AI compare prices across marketplaces](https://dataxapi.com/answers/compare-prices-across-marketplaces-with-ai/), [One API for Amazon, Walmart, eBay and Etsy product data](https://dataxapi.com/answers/one-api-for-amazon-walmart-ebay-temu-shopee/), [Ecommerce product data APIs: 9 services compared (2026)](https://dataxapi.com/compare/ecommerce-product-data-apis/)
 
 Related: [All Etsy endpoints](https://dataxapi.com/apis/etsy/), [E-commerce data](https://dataxapi.com/categories/commerce/), [The same thing on 2 platforms, side by side](https://dataxapi.com/roles/products-search/), [The product object's fields](https://dataxapi.com/docs/objects/product/)
 
@@ -367,4 +367,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/etsy/products/search/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/etsy/products/search/)

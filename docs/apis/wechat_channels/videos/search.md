@@ -22,6 +22,20 @@ Recorded 2026-10-17 10:18 UTC. Editing inputs does not change this sample. Names
 | 一处挑不出问题的露营地｜2026露营圆满收官… | 言… | — | 2026-10-16 10:25 |
 | 不出京不过检查站的露营… | 杨… | 4 | 2026-10-16 08:13 |
 
+## Tested: three orders, three different sets of videos
+
+From December 2 to 5, 2026 we searched “露营装备推荐” (camping gear picks) in each of the three orders, 6 pages in all. The results hardly overlapped:
+
+| Search | What came back | What the videos were |
+| --- | --- | --- |
+| `sort=relevance`, 3 pages | 29 | Closest to the words, old and new |
+| `sort=popular`, 1 page | 10 | Mostly older: 9 were from before 2026, the earliest from June 2022; one was also among the most relevant |
+| `sort=latest&published_within=week`, 2 pages | 19 | All posted within about 4 hours of the search; none in the other two |
+
+Use the most popular order to find accounts to learn from, and the latest to follow new videos. For recent hits, use `sort=popular` with `published_within`, which leaves the old videos out.
+
+For likes, comments, shares and saves, pass the ID that starts with `export/` to `wechat_channels.videos.get` as `export_id`. For the first result of “咖啡拉花” (latte art) this gave 1,465 likes, 122 comments, 4,896 shares and 2,510 saves, with a numeric ID that keeps working; the two steps cost $0.0400.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -99,7 +113,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.2 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -427,4 +441,4 @@ About 10 items a page, 20 at most. The page size is the platform's; with limit o
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_channels/videos/search/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/wechat_channels/videos/search/)

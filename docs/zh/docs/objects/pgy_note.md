@@ -92,4 +92,4 @@ PGY note detail（蒲公英笔记详情）对象有 21 个字段，由小红书�
 
 ---
 
-最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/docs/objects/pgy_note/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/pgy_note/)

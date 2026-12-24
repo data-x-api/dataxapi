@@ -23,6 +23,25 @@ The first 4 rows of a response recorded 2026-11-29 03:01 UTC.
 | is_original | false |
 | users | 122,274 |
 
+## Tested: which column to read when you search a song, and a setting
+
+On November 29, 2026 we searched the song “晴天” (Sunny Day), and on December 10 the setting “游戏背景音乐” (game background music), one page each. The first results are not the most used: look at `users`, the people who have posted with it:
+
+| Search | Place | Name | Users | Length | Commercial |
+| --- | --- | --- | --- | --- | --- |
+| 晴天 | 1 | 晴天, a guitar cut | 122,527 | 28 s | No |
+| 晴天 | 2 | 晴天 | 199 | 216 s | No |
+| 晴天 | 6 | 晴天, a cover | 15,314 | 265 s | No |
+| 游戏背景音乐 | 4 | 王者荣耀热门神曲, a game's popular track | 247,075 | 139 s | No |
+| 游戏背景音乐 | 6 | 背景音乐 | 86,145 | 69 s | No |
+| 游戏背景音乐 | 3 | 鼓点风暴动感电子游戏背景音乐, electronic | 705 | 198 s | Yes |
+
+A song's name brings up cuts, covers and DJ versions under the same title: the 10 results for “晴天” had from 22 to over 120,000 users. To see which version people really use, sort by `users`.
+
+For a brand's account, read `is_commercial`. Of the 9 results for “游戏背景音乐” Douyin marks 3 as commercial music, each with under 1,000 users: a brand should choose among those first. It is Douyin's mark, not a licence, so read its terms before you use one.
+
+To see which are rising, keep the IDs and read `users` with `douyin.music.get` once a week. Searching ten settings a week comes to $0.80 a month.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -74,7 +93,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.2 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -358,4 +377,4 @@ About 10 items a page, 20 at most. The page size is the platform's; with limit o
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/douyin/music/search/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/douyin/music/search/)

@@ -67,4 +67,4 @@ PGY creator note（蒲公英博主笔记）对象有 12 个字段，由小红书
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/pgy_creator_post/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/pgy_creator_post/)

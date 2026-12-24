@@ -1,11 +1,11 @@
 # 在 AI 里用 Facebook 数据
 
-问 AI Facebook 上的事，它用实时数据回答：4 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI Facebook 上的事，它用实时数据回答：12 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0007 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-06
+更新于 2026-12-19
 
-- 接口：4 (Facebook，同一种返回格式)
-- 价格：$0.0020 起 (按接口各自的标价；失败不收费)
+- 接口：12 (Facebook，同一种返回格式)
+- 价格：$0.0007 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-facebook](https://dataxapi.com/skills/dataxapi-facebook.zip)
 
@@ -46,11 +46,11 @@
 
 ## Facebook 技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 Facebook 的 4 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 Facebook 的 12 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-facebook.zip 装上 DataXAPI 技能 dataxapi-facebook。
 
-## AI 能调的 Facebook 接口，全部 4 个
+## AI 能调的 Facebook 接口，全部 12 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -60,6 +60,14 @@
 | [Facebook 主页帖子](https://dataxapi.com/zh/apis/facebook/pages/posts/list/) | `facebook.pages.posts.list` | $0.0020 |
 | [Facebook 帖子评论](https://dataxapi.com/zh/apis/facebook/posts/comments/list/) | `facebook.posts.comments.list` | $0.0020 |
 | [Facebook 帖子详情](https://dataxapi.com/zh/apis/facebook/posts/get/) | `facebook.posts.get` | $0.0020 |
+| [Facebook 主页 Reels](https://dataxapi.com/zh/apis/facebook/pages/reels/list/) | `facebook.pages.reels.list` | $0.0020 |
+| [Facebook 群组帖子](https://dataxapi.com/zh/apis/facebook/groups/posts/list/) | `facebook.groups.posts.list` | $0.0020 |
+| [Facebook 活动搜索](https://dataxapi.com/zh/apis/facebook/events/search/) | `facebook.events.search` | $0.0020 |
+| [Facebook 活动详情](https://dataxapi.com/zh/apis/facebook/events/get/) | `facebook.events.get` | $0.0007 |
+| [Facebook 帖子搜索](https://dataxapi.com/zh/apis/facebook/posts/search/) | `facebook.posts.search` | $0.0250 |
+| [Facebook 视频字幕](https://dataxapi.com/zh/apis/facebook/posts/transcript/get/) | `facebook.posts.transcript.get` | $0.0020 |
+| [Facebook 主页搜索](https://dataxapi.com/zh/apis/facebook/pages/search/) | `facebook.pages.search` | $0.0035 |
+| [Facebook 市集商品详情](https://dataxapi.com/zh/apis/facebook/marketplace/products/get/) | `facebook.marketplace.products.get` | $0.0020 |
 
 [Facebook 的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/facebook/) · [Facebook API](https://dataxapi.com/zh/apis/facebook/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
 
@@ -67,7 +75,7 @@
 
 ### 在 AI 里问 Facebook 要花多少钱？
 
-找接口、看参数、接着读已有结果都免费。一次调用 $0.0020，Facebook 的每个接口各有标价。失败的调用不收费。
+找接口、看参数、接着读已有结果都免费。一次调用 $0.0007 起，Facebook 的每个接口各有标价。失败的调用不收费。
 
 ### 需要 Facebook 账号吗？
 
@@ -91,4 +99,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/facebook/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/facebook/)

@@ -212,4 +212,4 @@ One item from `bilibili.videos.transcript.get`, as recorded 2026-11-21 10:04 UTC
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/docs/objects/transcript/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/transcript/)

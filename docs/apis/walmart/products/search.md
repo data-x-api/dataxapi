@@ -1,26 +1,26 @@
 # Walmart product search API
 
-Search Walmart US by keyword: title, price, review count, images and item ID, up to 40 products a call. About 20 items a call, 40 at most; $0.0030 per call. Errors and timeouts are not charged.
+Search Walmart US by keyword: title, current and original price, rating, review count, seller, image and item ID, about 40 products a call. About 40 items a call, 60 at most; $0.0030 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/walmart/products/search`
 - ID: `walmart.products.search`
-- Also known as: walmart product search
+- Also known as: walmart product search, walmart price
 - Price: $0.0030 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: up to 40 a page, everything in one answer, no paging
+- Returns: up to 60 a page, everything in one answer, no paging
 - Returns product, a preview structure that may still change
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=walmart.products.search&params=%7B%22query%22%3A%22wireless+mouse%22%7D)
 - In Chinese: [沃尔玛商品搜索 API](https://dataxapi.com/zh/apis/walmart/products/search/)
 
 ## What you get
 
-Figures, prices and dates recorded 2026-12-17 21:36 UTC. Names and texts are written for the example.
+The first 3 rows of a response recorded 2026-12-24 00:34 UTC.
 
-| Field | Content |
+| Field | Value |
 | --- | --- |
-| Title of the product | Wireless mouse with carrying case |
-| Current price | 9.88 USD |
-| Reviews | 6,690 |
+| price | 12.99 |
+| rating | 4.6 |
+| metrics.reviews | 2,082 |
 
 ## Parameters
 
@@ -43,27 +43,27 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `title` | text | Title of the product. | `compact` | Yes |
 | `description` | text | The text of the product's description. Long text: the compact view keeps the first 500 characters and says so in `warnings`. | `standard` | Not provided here |
 | `price` | amount | Current price; the lowest one when its variants are priced differently. | `compact` | Yes |
-| `original_price` | amount | The price before the discount; null when there is none. | `standard` | Not provided here |
+| `original_price` | amount | The price before the discount; null when there is none. | `standard` | Yes |
 | `currency` | text | Currency of the prices, an ISO 4217 code. | `compact` | Yes |
 | `images` | list of link | Addresses of the product's pictures. | `standard` | Yes |
-| `rating` | number | Buyers' rating, out of 5. | `compact` | Not provided here |
+| `rating` | number | Buyers' rating, out of 5. | `compact` | Yes |
 | `metrics` | object | Product counts. | `compact` | Yes |
 | `metrics.sold` | integer | Units sold. | `compact` | Not provided here |
 | `metrics.reviews` | integer | Reviews. | `compact` | Yes |
-| `shop` | object | The shop that sells it. | `compact` | Not provided here |
+| `shop` | object | The shop that sells it. | `compact` | Yes |
 | `shop.id` | text | Shop ID. | `compact` | Not provided here |
-| `shop.name` | text | Name of the shop. | `compact` | Not provided here |
+| `shop.name` | text | Name of the shop. | `compact` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 228 B, `standard` 463 B, `full` 463 B (measured on the response recorded 2026-12-17 21:36 UTC).
+Typical size of one item: `compact` 301 B, `standard` 582 B, `full` 582 B (measured on the response recorded 2026-12-24 00:34 UTC).
 
 ## Paging
 
-About 20 items a page, 40 at most. The page size is the platform's; `limit` is not accepted.
+About 40 items a page, 60 at most. The page size is the platform's; `limit` is not accepted.
 
 Everything comes in one page; no cursor is issued.
 
@@ -75,7 +75,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0030 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -172,9 +172,9 @@ Add this to your MCP client, then ask your agent to call `walmart.products.searc
 
 ### 200
 
-From a response recorded 2026-12-17 21:36 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
+From a response recorded 2026-12-24 00:34 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 9.6 KB in the standard view (5.0 KB compact, 9.6 KB full).
+Size as sent: 27.2 KB in the standard view (14.3 KB compact, 27.2 KB full).
 
 ```jsonc
 {
@@ -186,35 +186,36 @@ Size as sent: 9.6 KB in the standard view (5.0 KB compact, 9.6 KB full).
         "id": "1434656856297470",
         "url": "https://www.dataxapi.com/examples/1434656856297470",
         "title": "Wireless mouse with carrying case",
-        "price": "9.88",
+        "price": "12.99",
+        "original_price": null,
         "currency": "USD",
         "images": [
           "https://images.dataxapi.com/examples/f3fd26f47fdd75cf.jpg"
         ],
-        "metrics": { "reviews": 6690 }
+        "rating": 4.6,
+        "metrics": { "reviews": 2082 },
+        "shop": { "name": "Summit Gear Shop" }
       },
-      // … 19 more
+      // … 46 more
     ]
   },
   "page": {
     "next_cursor": null,
     "cursor_expires_at": null,
     "has_more": false,
-    "returned": 20
+    "returned": 47
   },
   "warnings": [],
   "meta": {
     "capability": "walmart.products.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T21:36:15.000Z",
+    "fetched_at": "2026-12-24T00:34:10.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
       "description": "capability",
-      "original_price": "capability",
-      "rating": "capability",
-      "metrics.sold": "capability",
-      "shop": "capability"
+      "shop.id": "capability",
+      "metrics.sold": "capability"
     },
     "billing": {
       "amount": "0.003",
@@ -229,7 +230,7 @@ Size as sent: 9.6 KB in the standard view (5.0 KB compact, 9.6 KB full).
 
 From a recording of 2026-12-17 21:36 UTC, edited by hand to show this case. The request ID and balance are made up.
 
-Size as sent: 532 B in the standard view (532 B compact, 532 B full).
+Size as sent: 483 B in the standard view (483 B compact, 483 B full).
 
 ```jsonc
 {
@@ -251,10 +252,8 @@ Size as sent: 532 B in the standard view (532 B compact, 532 B full).
     "replayed": false,
     "unavailable": {
       "description": "capability",
-      "original_price": "capability",
-      "rating": "capability",
-      "metrics.sold": "capability",
-      "shop": "capability"
+      "shop.id": "capability",
+      "metrics.sold": "capability"
     },
     "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
   }
@@ -343,7 +342,7 @@ The same thing on other platforms: [TikTok Shop product search](https://dataxapi
 
 More E-commerce data on other platforms: [TikTok Shop product detail](https://dataxapi.com/apis/tiktok/shop/products/get/), [TikTok Shop seller products](https://dataxapi.com/apis/tiktok/shop/sellers/products/list/), [Xiaohongshu product detail](https://dataxapi.com/apis/xiaohongshu/shop/products/get/), [Douyin product search](https://dataxapi.com/apis/douyin/shop/products/search/), [Douyin product detail](https://dataxapi.com/apis/douyin/shop/products/get/), [1688 product details](https://dataxapi.com/apis/alibaba_1688/products/get/), [1688 search by image](https://dataxapi.com/apis/alibaba_1688/products/image/search/), [AliExpress product details](https://dataxapi.com/apis/aliexpress/products/get/), [Amazon product details](https://dataxapi.com/apis/amazon/products/get/), [Amazon Best Sellers](https://dataxapi.com/apis/amazon/products/trending/), [eBay sold listings](https://dataxapi.com/apis/ebay/sold/list/), [Dewu (POIZON) product price](https://dataxapi.com/apis/dewu/products/get/), [Xianyu listing details](https://dataxapi.com/apis/xianyu/products/get/), [Etsy listing details](https://dataxapi.com/apis/etsy/products/get/), [JD.com product details](https://dataxapi.com/apis/jd/products/get/), [Kuaishou shop best sellers](https://dataxapi.com/apis/kuaishou/shop/products/trending/), [Shopify store products](https://dataxapi.com/apis/shopify/sellers/products/list/)
 
-How-to guides and answers: [How to have AI compare prices across marketplaces](https://dataxapi.com/answers/compare-prices-across-marketplaces-with-ai/), [One API for Amazon, Walmart, eBay and Etsy product data](https://dataxapi.com/answers/one-api-for-amazon-walmart-ebay-temu-shopee/)
+How-to guides and answers: [How to have AI compare prices across marketplaces](https://dataxapi.com/answers/compare-prices-across-marketplaces-with-ai/), [One API for Amazon, Walmart, eBay and Etsy product data](https://dataxapi.com/answers/one-api-for-amazon-walmart-ebay-temu-shopee/), [Ecommerce product data APIs: 9 services compared (2026)](https://dataxapi.com/compare/ecommerce-product-data-apis/)
 
 Related: [E-commerce data](https://dataxapi.com/categories/commerce/), [The same thing on 2 platforms, side by side](https://dataxapi.com/roles/products-search/), [The product object's fields](https://dataxapi.com/docs/objects/product/)
 
@@ -359,8 +358,8 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 20 items a page, 40 at most. The page size is the platform's; limit is not accepted. Everything comes in one page; no cursor is issued.
+About 40 items a page, 60 at most. The page size is the platform's; limit is not accepted. Everything comes in one page; no cursor is issued.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/walmart/products/search/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/walmart/products/search/)

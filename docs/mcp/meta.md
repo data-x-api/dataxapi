@@ -1,10 +1,10 @@
 # Meta Ad Library data in your AI
 
-Ask your AI about Meta Ad Library and it answers with live data: 5 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about Meta Ad Library and it answers with live data: 7 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-06
+Updated 2026-12-03
 
-- Endpoints: 5 (on Meta Ad Library, one response shape)
+- Endpoints: 7 (on Meta Ad Library, one response shape)
 - Price: from $0.0020 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-meta](https://dataxapi.com/skills/dataxapi-meta.zip)
@@ -46,11 +46,11 @@ What happens when you ask about Meta Ad Library: your AI looks the endpoint up f
 
 ## The Meta Ad Library skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 5 Meta Ad Library endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 7 Meta Ad Library endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-meta from https://dataxapi.com/skills/dataxapi-meta.zip.
 
-## All 5 Meta Ad Library endpoints your AI can call
+## All 7 Meta Ad Library endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -58,8 +58,10 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | --- | --- | --- |
 | [Meta ad detail](https://dataxapi.com/apis/meta/ads/get/) | `meta.ads.get` | $0.0020 |
 | [Meta Ad Library search](https://dataxapi.com/apis/meta/ads/search/) | `meta.ads.search` | $0.0020 |
+| [Meta Ad Library history search](https://dataxapi.com/apis/meta/ads/history/search/) | `meta.ads.history.search` | $0.0020 |
 | [Meta ad video transcript](https://dataxapi.com/apis/meta/ads/transcript/get/) | `meta.ads.transcript.get` | $0.0020 |
 | [Meta advertiser's ads](https://dataxapi.com/apis/meta/advertisers/ads/list/) | `meta.advertisers.ads.list` | $0.0020 |
+| [Meta advertiser ad history](https://dataxapi.com/apis/meta/advertisers/ads/history/list/) | `meta.advertisers.ads.history.list` | $0.0020 |
 | [Meta advertiser search](https://dataxapi.com/apis/meta/advertisers/search/) | `meta.advertisers.search` | $0.0020 |
 
 [Every Meta Ad Library price, and what is charged →](https://dataxapi.com/pricing/meta/) · [Meta Ad Library API](https://dataxapi.com/apis/meta/) · [MCP](https://dataxapi.com/mcp/)
@@ -92,4 +94,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/meta/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/meta/)

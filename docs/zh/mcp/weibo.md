@@ -1,10 +1,10 @@
 # 在 AI 里用微博数据
 
-问 AI 微博上的事，它用实时数据回答：13 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI 微博上的事，它用实时数据回答：17 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-21
+更新于 2026-12-22
 
-- 接口：13 (微博，同一种返回格式)
+- 接口：17 (微博，同一种返回格式)
 - 价格：$0.0020 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-weibo](https://dataxapi.com/skills/dataxapi-weibo.zip)
@@ -46,11 +46,11 @@
 
 ## 微博技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出微博的 13 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出微博的 17 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-weibo.zip 装上 DataXAPI 技能 dataxapi-weibo。
 
-## AI 能调的微博接口，全部 13 个
+## AI 能调的微博接口，全部 17 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -67,7 +67,11 @@
 | [微博用户资料](https://dataxapi.com/zh/apis/weibo/users/get/) | `weibo.users.get` | $0.0020 |
 | [微博用户微博](https://dataxapi.com/zh/apis/weibo/users/posts/list/) | `weibo.users.posts.list` | $0.0020 |
 | [微博用户搜索](https://dataxapi.com/zh/apis/weibo/users/search/) | `weibo.users.search` | $0.0020 |
+| [微博话题搜索](https://dataxapi.com/zh/apis/weibo/topics/search/) | `weibo.topics.search` | $0.0020 |
+| [微博转发列表](https://dataxapi.com/zh/apis/weibo/posts/reposts/list/) | `weibo.posts.reposts.list` | $0.0020 |
+| [微博按时间搜索](https://dataxapi.com/zh/apis/weibo/posts/timerange/search/) | `weibo.posts.timerange.search` | $0.0300 |
 | [微博视频和图片下载地址](https://dataxapi.com/zh/apis/weibo/posts/media/get/) | `weibo.posts.media.get` | $0.0020 |
+| [微博智搜回答与视频](https://dataxapi.com/zh/apis/weibo/ai_search/get/) | `weibo.ai_search.get` | $0.02292 起 |
 | [微博热搜榜（备用版）](https://dataxapi.com/zh/apis/weibo/backup/trends/list/) | `weibo.backup.trends.list` | $0.0300 |
 
 [微博的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/weibo/) · [微博 API](https://dataxapi.com/zh/apis/weibo/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
@@ -100,4 +104,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/weibo/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/weibo/)

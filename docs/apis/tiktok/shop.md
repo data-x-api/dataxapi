@@ -71,7 +71,7 @@ The answers are the same Product and Review objects as Xiaohongshu's shop, so co
 
 ### How much does it cost?
 
-Per call, no subscription. All 4 endpoints cost $0.0020 a call. You are charged when data comes back; a failed call costs nothing.
+Per call, no subscription. From $0.0015 a call; each endpoint's page shows its own price. You are charged when data comes back; a failed call costs nothing.
 
 ### Why does the product detail have no price?
 
@@ -104,4 +104,4 @@ No. You hold one DataXAPI key: no TikTok login, no cookie, no advertiser account
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/tiktok/shop/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/tiktok/shop/)

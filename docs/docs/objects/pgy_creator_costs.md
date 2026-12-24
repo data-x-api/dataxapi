@@ -121,4 +121,4 @@ One item from `xiaohongshu.pgy.creators.costs.metrics`, as recorded 2026-11-10 0
 
 ---
 
-Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/pgy_creator_costs/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/pgy_creator_costs/)

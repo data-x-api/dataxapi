@@ -28,6 +28,23 @@ Recorded 2026-10-10 12:46 UTC. Editing inputs does not change this sample. Names
 | Favorites | 59 |
 | Posted (UTC) | 2026-10-09 01:00 |
 
+## Tested: what a note's details add to its search result
+
+One down-jacket note, seen in search results on December 17, 2026 and opened with this endpoint on December 18:
+
+| Field | Search result | Note details |
+| --- | --- | --- |
+| Text | First 60 characters | All 438 characters |
+| Likes | 198 | 234 |
+| Comments | 70 | 76 |
+| Saves | 83 | 95 |
+
+To study the writing or pull keywords from it, you need the details. From December 19 to 23 we opened another 249 different notes; the median text was 259 characters long.
+
+With comments: this note's details plus two pages of top-level comments come to $0.0600 and gave 17 top-level comments. Comments are `xiaohongshu.notes.comments.list`, $0.0200 a page; replies are `xiaohongshu.comments.replies.list`, asked for comment by comment, so take them only when you need whole discussions.
+
+To see where a note was posted from and whether it is a declared paid partnership, add `view=full` and read `ext.ip_location` and `ext.is_sponsored`.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -98,7 +115,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -397,4 +414,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/xiaohongshu/notes/get/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/xiaohongshu/notes/get/)

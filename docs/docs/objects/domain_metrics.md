@@ -52,4 +52,4 @@ One item from `seo.domains.metrics`, as recorded 2026-12-18 06:59 UTC. Names, te
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/docs/objects/domain_metrics/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/domain_metrics/)

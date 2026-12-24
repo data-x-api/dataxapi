@@ -1,10 +1,10 @@
 # Instagram data in your AI
 
-Ask your AI about Instagram and it answers with live data: 9 endpoints through 5 MCP tools or one skill package, from $0.0011 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about Instagram and it answers with live data: 21 endpoints through 5 MCP tools or one skill package, from $0.0011 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-06
+Updated 2026-12-19
 
-- Endpoints: 9 (on Instagram, one response shape)
+- Endpoints: 21 (on Instagram, one response shape)
 - Price: from $0.0011 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-instagram](https://dataxapi.com/skills/dataxapi-instagram.zip)
@@ -46,11 +46,11 @@ What happens when you ask about Instagram: your AI looks the endpoint up for fre
 
 ## The Instagram skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 9 Instagram endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 21 Instagram endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-instagram from https://dataxapi.com/skills/dataxapi-instagram.zip.
 
-## All 9 Instagram endpoints your AI can call
+## All 21 Instagram endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -64,7 +64,19 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [Instagram user profile](https://dataxapi.com/apis/instagram/users/get/) | `instagram.users.get` | $0.0011 |
 | [Instagram user posts](https://dataxapi.com/apis/instagram/users/posts/list/) | `instagram.users.posts.list` | $0.0020 |
 | [Instagram user search](https://dataxapi.com/apis/instagram/users/search/) | `instagram.users.search` | $0.0040 |
+| [Instagram reels search](https://dataxapi.com/apis/instagram/reels/search/) | `instagram.reels.search` | $0.0020 |
+| [Instagram tagged posts](https://dataxapi.com/apis/instagram/users/tagged_posts/list/) | `instagram.users.tagged_posts.list` | $0.0030 |
+| [Instagram user stories](https://dataxapi.com/apis/instagram/users/stories/list/) | `instagram.users.stories.list` | $0.0040 |
+| [Instagram post likers](https://dataxapi.com/apis/instagram/posts/likers/list/) | `instagram.posts.likers.list` | $0.0020 |
+| [Instagram similar accounts](https://dataxapi.com/apis/instagram/users/related/) | `instagram.users.related` | $0.0030 |
+| [Instagram followers](https://dataxapi.com/apis/instagram/users/followers/list/) | `instagram.users.followers.list` | $0.0030 |
+| [Instagram following](https://dataxapi.com/apis/instagram/users/following/list/) | `instagram.users.following.list` | $0.0030 |
+| [Instagram location](https://dataxapi.com/apis/instagram/locations/get/) | `instagram.locations.get` | $0.0020 |
+| [Instagram location posts](https://dataxapi.com/apis/instagram/locations/posts/list/) | `instagram.locations.posts.list` | $0.0020 |
 | [Instagram video and photo downloader](https://dataxapi.com/apis/instagram/posts/media/get/) | `instagram.posts.media.get` | $0.0020 |
+| [Instagram hashtag posts by date](https://dataxapi.com/apis/instagram/hashtags/search/) | `instagram.hashtags.search` | $0.0025 |
+| [Instagram account history](https://dataxapi.com/apis/instagram/users/history/get/) | `instagram.users.history.get` | $0.0015 |
+| [Instagram profiles in bulk](https://dataxapi.com/apis/instagram/users/batch/get/) | `instagram.users.batch.get` | $0.00115 per item, at least $0.0015 a call |
 
 [Every Instagram price, and what is charged →](https://dataxapi.com/pricing/instagram/) · [Instagram API](https://dataxapi.com/apis/instagram/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -96,4 +108,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/instagram/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/instagram/)

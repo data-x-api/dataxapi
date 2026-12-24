@@ -1,13 +1,13 @@
 # WeChat Official Account articles API
 
-Get a page of the articles a WeChat Official Account published, newest first: title, digest, link, time published. Each also says whether it was the lead article or one below, its format and cover. The page's articles tab by default; its videos or pictures tab when asked. About 10 items a call, 20 at most; $0.0200 per call. Errors, timeouts and objects that do not exist are not charged.
+Get a page of the articles a WeChat Official Account published, newest first: title, digest, link, time published. Each also says whether it was the lead article or one below, its format and cover. The page's articles tab by default; its videos or pictures tab when asked. About 10 items a call, 80 at most; $0.0200 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/wechat_mp/accounts/articles/list`
 - ID: `wechat_mp.accounts.articles.list`
 - Also known as: wechat mp article list, Official Account posts
 - Price: $0.0200 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: up to 20 a page, a page, with a cursor for the next
+- Returns: up to 80 a page, a page, with a cursor for the next
 - Returns the standard post object, the same on every platform
 - Need the account ID? [WeChat Official Account live search](https://dataxapi.com/apis/wechat/accounts/search/) → `id` · $0.0400 for one call each
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=wechat_mp.accounts.articles.list&params=%7B%22id%22%3A%22gh_13c97ab93ce8%22%7D)
@@ -22,6 +22,22 @@ Recorded 2026-10-12 19:02 UTC. Editing inputs does not change this sample. Names
 | …人生只有一次，请主动再主动 | mp.weixin.qq.com/s?… | gh_… | 2026-10-12 13:35 |
 | 食品保质期≠保存期… | mp.weixin.qq.com/s?… | gh_… | 2026-10-12 12:27 |
 | 沉迷短剧刷走巨款… | mp.weixin.qq.com/s?… | gh_… | 2026-10-12 10:54 |
+
+## Tested: a page is about 10 posts, not 10 articles
+
+From December 1 to 23, 2026 we called this 514 times for 286 Official Accounts. In 474 of them the answer held exactly 10 posts, and an account can send several articles in one post, all of which come with it. So the articles on a page depend on how many the account sends at once: 249 answers held exactly 10, 119 held more than 20, and the most was 80. Three pages, each of 10 posts:
+
+| Kind of account | Articles on the page | Days covered |
+| --- | --- | --- |
+| One that sends 8 articles at a time | 80 | Dec 12 to Dec 21 |
+| A technology news account | 36 | Dec 19 to Dec 23 |
+| A business news account | 12 | Dec 13 to Dec 20 |
+
+Reckon cost by posts, not by articles: an account that posts once a day has 365 posts a year, about 37 pages, or $0.74 by its original ID.
+
+To follow an account, read the first page every day and stop at an article you already have; if you reach none, take one more page, then drop repeats by `id`. That way little is missed even from a news account that posts many times a day.
+
+For the lead articles only, add `view=full` and keep those whose `ext.position` is 1.
 
 ## Parameters
 
@@ -86,11 +102,11 @@ Typical size of one item: `compact` 443 B, `standard` 443 B, `full` 675 B (measu
 
 ## Paging
 
-About 10 items a page, 20 at most. The page size is the platform's; with `limit` one request gets several pages, at most 10, each charged as one call ($0.02), so at most $0.2.
+About 10 items a page, 80 at most. The page size is the platform's; with `limit` one request gets several pages, at most 10, each charged as one call ($0.02), so at most $0.2.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
-Some pages hold more: a page is every article of a few pushes, and one has held 63.
+A page is the articles of about 10 pushes: about 10 for an account that sends one at a time, up to 80 for one that sends eight.
 
 ## When you are charged
 
@@ -104,7 +120,7 @@ Some pages hold more: a page is every article of a few pushes, and one has held 
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.2 at most; with `X-Max-Price`, only the pages it covers |
 | Called by name | one lookup more: `wechat.accounts.search`, $0.0200 now; with it, $0.0400 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -438,7 +454,7 @@ Errors, timeouts and objects that do not exist are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 10 items a page, 20 at most. The page size is the platform's; with limit one request gets several pages, at most 10, each charged as one call ($0.02), so at most $0.2. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 10 items a page, 80 at most. The page size is the platform's; with limit one request gets several pages, at most 10, each charged as one call ($0.02), so at most $0.2. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -446,4 +462,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/articles/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/wechat_mp/accounts/articles/list/)

@@ -1,10 +1,10 @@
 # 在 AI 里用小红书数据
 
-问 AI 小红书上的事，它用实时数据回答：33 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0200 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI 小红书上的事，它用实时数据回答：37 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0200 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-21
+更新于 2026-12-22
 
-- 接口：33 (小红书，同一种返回格式)
+- 接口：37 (小红书，同一种返回格式)
 - 价格：$0.0200 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-xiaohongshu](https://dataxapi.com/skills/dataxapi-xiaohongshu.zip)
@@ -46,11 +46,11 @@
 
 ## 小红书技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出小红书的 33 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出小红书的 37 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-xiaohongshu.zip 装上 DataXAPI 技能 dataxapi-xiaohongshu。
 
-## AI 能调的小红书接口，全部 33 个
+## AI 能调的小红书接口，全部 37 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -89,6 +89,10 @@
 | [小红书蒲公英笔记数据](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/get/) | `xiaohongshu.pgy.notes.get` | $0.0400 |
 | [小红书无水印原图和实况图下载地址](https://dataxapi.com/zh/apis/xiaohongshu/notes/media/get/) | `xiaohongshu.notes.media.get` | $0.0200 |
 | [小红书无水印视频下载地址（各档清晰度和字幕）](https://dataxapi.com/zh/apis/xiaohongshu/videos/media/get/) | `xiaohongshu.videos.media.get` | $0.0200 |
+| [小红书蒲公英内容广场搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/posts/search/) | `xiaohongshu.pgy.posts.search` | $0.0350 |
+| [小红书点点网页版回答](https://dataxapi.com/zh/apis/xiaohongshu/diandian/get/) | `xiaohongshu.diandian.get` | $0.12684 |
+| [小红书点点 App 回答](https://dataxapi.com/zh/apis/xiaohongshu/app/diandian/get/) | `xiaohongshu.app.diandian.get` | $0.25356 起 |
+| [小红书点点网页版回答与截图](https://dataxapi.com/zh/apis/xiaohongshu/web/diandian/get/) | `xiaohongshu.web.diandian.get` | $0.25356 起 |
 
 [小红书的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/xiaohongshu/) · [小红书 API](https://dataxapi.com/zh/apis/xiaohongshu/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
 
@@ -120,4 +124,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/xiaohongshu/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/xiaohongshu/)

@@ -23,6 +23,22 @@ Figures, prices and dates recorded 2026-11-21 10:04 UTC. Names and texts are wri
 | 0.59–3.35 | 大家好，今天带大家看一下我这次周末露营带的东西。 |
 | 3.55–5.15 | 先说结论：轻、能装进一个包、不怕摔。 |
 
+## Tested: is the text the same when one video is transcribed six times
+
+On December 5 and 13, 2026 we transcribed one 142.6-second video reviewing AI models six times, by its BV number, its desktop link and its phone link:
+
+| What to look at | All six |
+| --- | --- |
+| Whole text | 761 characters every time, the same words; one or two commas were full stops |
+| Sentences | 44 to 46; a few were split in one and joined in another |
+| Time to answer | 15.9 to 35.5 seconds |
+
+Each cost $0.0040 for the call and three minutes of recognition at $0.0038 a minute: 142.6 seconds count as three minutes.
+
+For subtitles, keep one result rather than transcribing again: a sentence or two will be split differently, and the timing with them. Quote from `text`; to jump to a sentence, use `start` in `segments`.
+
+The three ways of writing the address gave the same result, so pass on whatever your user pastes; there is no need to pick out the BV number. A video over 5 minutes is answered with a `job` first: call again with it a little later for the text.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -94,7 +110,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost, a video of up to 5 minutes | $0.0230 (a longer video, up to 2 hours, by its actual minutes; send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -404,4 +420,4 @@ Connect DataXAPI in your client settings, then ask in plain words: "Turn this Bi
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/bilibili/videos/transcript/get/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/bilibili/videos/transcript/get/)

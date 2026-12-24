@@ -46,4 +46,4 @@ DataXAPI 的返回由 41 种对象组成：每页有它的字段、每个字段�
 
 ---
 
-目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/)
+目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/)

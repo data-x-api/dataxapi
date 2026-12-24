@@ -1,26 +1,26 @@
 # 沃尔玛商品搜索 API
 
-按关键词搜沃尔玛美国站商品，返回标题、价格、评价数、图片和商品号，一次最多 40 个。每次约 20 条，最多 40 条；$0.0030 一次。出错和超时不收费。
+按关键词搜沃尔玛美国站商品，返回标题、现价和原价、评分和评价数、卖家、图片和商品号，一次约 40 个。每次约 40 条，最多 60 条；$0.0030 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/walmart/products/search`
 - 编号：`walmart.products.search`
-- 也叫：沃尔玛关键词搜索
+- 也叫：沃尔玛关键词搜索、沃尔玛价格
 - 价格：$0.0030 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
-- 返回：每页最多 40 条, 一次给全，不翻页
+- 返回：每页最多 60 条, 一次给全，不翻页
 - 返回商品，预览结构，以后可能调整
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=walmart.products.search&params=%7B%22query%22%3A%22wireless+mouse%22%7D)
 - 英文名：[Walmart product search API](https://dataxapi.com/apis/walmart/products/search/)
 
 ## 能拿到什么
 
-数字、价格和日期录制于 2026-12-17 21:36 UTC，名称和文字为示意。
+2026-12-24 00:34 UTC 录下的真实返回，这里是前 3 行。
 
-| 字段 | 内容 |
+| 字段 | 值 |
 | --- | --- |
-| 商品标题 | Wireless mouse with carrying case |
-| 现价 | 9.88 USD |
-| 评价数 | 6,690 |
+| price | 12.99 |
+| rating | 4.6 |
+| metrics.reviews | 2,082 |
 
 ## 参数
 
@@ -43,27 +43,27 @@
 | `title` | 文本 | 商品标题。 | `compact` | 有 |
 | `description` | 文本 | 商品详情里的文字说明。长文本：精简档只保留前 500 个字符，并在 `warnings` 里写明。 | `standard` | 这个接口不提供 |
 | `price` | 金额 | 现价；有多个规格时是最低的那一档。 | `compact` | 有 |
-| `original_price` | 金额 | 打折前的价格；没有折扣时为 null。 | `standard` | 这个接口不提供 |
+| `original_price` | 金额 | 打折前的价格；没有折扣时为 null。 | `standard` | 有 |
 | `currency` | 文本 | 价格的货币，ISO 4217 代码。 | `compact` | 有 |
 | `images` | 链接列表 | 商品图片地址。 | `standard` | 有 |
-| `rating` | 数字 | 买家评分，满分 5。 | `compact` | 这个接口不提供 |
+| `rating` | 数字 | 买家评分，满分 5。 | `compact` | 有 |
 | `metrics` | 对象 | 商品的数字。 | `compact` | 有 |
 | `metrics.sold` | 整数 | 已售件数。 | `compact` | 这个接口不提供 |
 | `metrics.reviews` | 整数 | 评价数。 | `compact` | 有 |
-| `shop` | 对象 | 卖这件商品的店铺。 | `compact` | 这个接口不提供 |
+| `shop` | 对象 | 卖这件商品的店铺。 | `compact` | 有 |
 | `shop.id` | 文本 | 店铺编号。 | `compact` | 这个接口不提供 |
-| `shop.name` | 文本 | 店铺名。 | `compact` | 这个接口不提供 |
+| `shop.name` | 文本 | 店铺名。 | `compact` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 228 B、`standard` 463 B、`full` 463 B（按 2026-12-17 21:36 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 301 B、`standard` 582 B、`full` 582 B（按 2026-12-24 00:34 UTC 录下的那次返回量的）。
 
 ## 翻页
 
-每页约 20 条，最多 40 条。每页条数由平台决定，不收 `limit`。
+每页约 40 条，最多 60 条。每页条数由平台决定，不收 `limit`。
 
 一次给全，不发游标。
 
@@ -75,7 +75,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0030 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -172,9 +172,9 @@ dataxapi call walmart.products.search 'query=wireless mouse'
 
 ### 200
 
-取自 2026-12-17 21:36 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
+取自 2026-12-24 00:34 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 9.6 KB（精简 5.0 KB，完整 9.6 KB）。
+返回大小：标准档 27.2 KB（精简 14.3 KB，完整 27.2 KB）。
 
 ```jsonc
 {
@@ -186,35 +186,36 @@ dataxapi call walmart.products.search 'query=wireless mouse'
         "id": "1434656856297470",
         "url": "https://www.dataxapi.com/examples/1434656856297470",
         "title": "Wireless mouse with carrying case",
-        "price": "9.88",
+        "price": "12.99",
+        "original_price": null,
         "currency": "USD",
         "images": [
           "https://images.dataxapi.com/examples/f3fd26f47fdd75cf.jpg"
         ],
-        "metrics": { "reviews": 6690 }
+        "rating": 4.6,
+        "metrics": { "reviews": 2082 },
+        "shop": { "name": "Summit Gear Shop" }
       },
-      // … 另有 19 条
+      // … 另有 46 条
     ]
   },
   "page": {
     "next_cursor": null,
     "cursor_expires_at": null,
     "has_more": false,
-    "returned": 20
+    "returned": 47
   },
   "warnings": [],
   "meta": {
     "capability": "walmart.products.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T21:36:15.000Z",
+    "fetched_at": "2026-12-24T00:34:10.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
       "description": "capability",
-      "original_price": "capability",
-      "rating": "capability",
-      "metrics.sold": "capability",
-      "shop": "capability"
+      "shop.id": "capability",
+      "metrics.sold": "capability"
     },
     "billing": {
       "amount": "0.003",
@@ -229,7 +230,7 @@ dataxapi call walmart.products.search 'query=wireless mouse'
 
 取自 2026-12-17 21:36 UTC 的录制，为演示这种情况人工改过。请求号和余额是示意。
 
-返回大小：标准档 532 B（精简 532 B，完整 532 B）。
+返回大小：标准档 483 B（精简 483 B，完整 483 B）。
 
 ```jsonc
 {
@@ -251,10 +252,8 @@ dataxapi call walmart.products.search 'query=wireless mouse'
     "replayed": false,
     "unavailable": {
       "description": "capability",
-      "original_price": "capability",
-      "rating": "capability",
-      "metrics.sold": "capability",
-      "shop": "capability"
+      "shop.id": "capability",
+      "metrics.sold": "capability"
     },
     "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
   }
@@ -343,7 +342,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 其他平台的电商数据：[TikTok Shop 商品详情](https://dataxapi.com/zh/apis/tiktok/shop/products/get/)、[TikTok Shop 店铺商品](https://dataxapi.com/zh/apis/tiktok/shop/sellers/products/list/)、[小红书商品详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/get/)、[抖音商品搜索](https://dataxapi.com/zh/apis/douyin/shop/products/search/)、[抖音商品详情](https://dataxapi.com/zh/apis/douyin/shop/products/get/)、[1688 商品详情](https://dataxapi.com/zh/apis/alibaba_1688/products/get/)、[1688 以图搜货](https://dataxapi.com/zh/apis/alibaba_1688/products/image/search/)、[速卖通商品详情](https://dataxapi.com/zh/apis/aliexpress/products/get/)、[亚马逊商品详情](https://dataxapi.com/zh/apis/amazon/products/get/)、[亚马逊热销榜（Best Sellers）](https://dataxapi.com/zh/apis/amazon/products/trending/)、[eBay 已售商品记录](https://dataxapi.com/zh/apis/ebay/sold/list/)、[得物商品价格](https://dataxapi.com/zh/apis/dewu/products/get/)、[闲鱼商品详情](https://dataxapi.com/zh/apis/xianyu/products/get/)、[Etsy 商品详情](https://dataxapi.com/zh/apis/etsy/products/get/)、[京东商品详情](https://dataxapi.com/zh/apis/jd/products/get/)、[快手小店热销榜](https://dataxapi.com/zh/apis/kuaishou/shop/products/trending/)、[Shopify 店铺商品](https://dataxapi.com/zh/apis/shopify/sellers/products/list/)
 
-怎么做和常见问题：[怎么让 AI 自动跨平台比价？一句话查六个电商平台](https://dataxapi.com/zh/answers/compare-prices-across-marketplaces-with-ai/)、[有没有一个 API 能同时查亚马逊、沃尔玛、eBay、Temu、Shopee？](https://dataxapi.com/zh/answers/one-api-for-amazon-walmart-ebay-temu-shopee/)
+怎么做和常见问题：[怎么让 AI 自动跨平台比价？一句话查六个电商平台](https://dataxapi.com/zh/answers/compare-prices-across-marketplaces-with-ai/)、[有没有一个 API 能同时查亚马逊、沃尔玛、eBay、Temu、Shopee？](https://dataxapi.com/zh/answers/one-api-for-amazon-walmart-ebay-temu-shopee/)、[电商商品数据 API 怎么选：9 家的平台和价格对比（2026）](https://dataxapi.com/zh/compare/ecommerce-product-data-apis/)
 
 相关：[电商数据](https://dataxapi.com/zh/categories/commerce/)、[这件事在 2 个平台上的对照](https://dataxapi.com/zh/roles/products-search/)、[商品对象的字段](https://dataxapi.com/zh/docs/objects/product/)
 
@@ -359,8 +358,8 @@ $0.0030 一次。单次最高扣费 $0.0030。
 
 ### 一次返回多少条？怎么翻页？
 
-每页约 20 条，最多 40 条。每页条数由平台决定，不收 limit。一次给全，不发游标。
+每页约 40 条，最多 60 条。每页条数由平台决定，不收 limit。一次给全，不发游标。
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/walmart/products/search/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/walmart/products/search/)

@@ -107,4 +107,4 @@ Xingtu creator scores（星图达人指数）对象有 25 个字段，由抖音�
 
 ---
 
-最后核对于 2026-11-26 12:17 UTC。目录修订号 0051cce45e9530b9。 [网页版](https://dataxapi.com/zh/docs/objects/xingtu_creator_scores/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/xingtu_creator_scores/)

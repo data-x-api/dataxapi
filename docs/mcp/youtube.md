@@ -1,10 +1,10 @@
 # YouTube data in your AI
 
-Ask your AI about YouTube and it answers with live data: 10 endpoints through 5 MCP tools or one skill package, from $0.0010 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about YouTube and it answers with live data: 12 endpoints through 5 MCP tools or one skill package, from $0.0010 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-06
+Updated 2026-12-17
 
-- Endpoints: 10 (on YouTube, one response shape)
+- Endpoints: 12 (on YouTube, one response shape)
 - Price: from $0.0010 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-youtube](https://dataxapi.com/skills/dataxapi-youtube.zip)
@@ -46,11 +46,11 @@ What happens when you ask about YouTube: your AI looks the endpoint up for free,
 
 ## The YouTube skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 10 YouTube endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 12 YouTube endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-youtube from https://dataxapi.com/skills/dataxapi-youtube.zip.
 
-## All 10 YouTube endpoints your AI can call
+## All 12 YouTube endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -66,6 +66,8 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [YouTube video transcript](https://dataxapi.com/apis/youtube/videos/transcript/get/) | `youtube.videos.transcript.get` | $0.0020 |
 | [YouTube channel posts](https://dataxapi.com/apis/youtube/channels/posts/list/) | `youtube.channels.posts.list` | $0.0020 |
 | [YouTube post detail](https://dataxapi.com/apis/youtube/posts/get/) | `youtube.posts.get` | $0.0020 |
+| [YouTube Shorts search](https://dataxapi.com/apis/youtube/shorts/search/) | `youtube.shorts.search` | $0.0020 |
+| [YouTube video and audio files](https://dataxapi.com/apis/youtube/videos/media/get/) | `youtube.videos.media.get` | $0.0015 |
 
 [Every YouTube price, and what is charged →](https://dataxapi.com/pricing/youtube/) · [YouTube API](https://dataxapi.com/apis/youtube/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -97,4 +99,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/youtube/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/youtube/)

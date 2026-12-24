@@ -26,7 +26,7 @@
 - [Reddit 社区资料](https://dataxapi.com/zh/apis/reddit/subreddits/get.md)：按社区名取 Reddit 社区的资料：简介、成员数、最近一周的活跃用户数和发帖评论数、创建时间。
 - [Reddit 用户活跃社区](https://dataxapi.com/zh/apis/reddit/users/subreddits/list.md)：按用户名取这个 Reddit 用户活跃的社区：社区名、成员数、图标，一次给全（录到过一次 215 个）。
 - [Reddit 视频字幕](https://dataxapi.com/zh/apis/reddit/posts/transcript/get.md)：按帖子编号或链接取 Reddit 帖子里的视频说的话：平台为它自己托管的视频生成的字幕，全文和带时间的分段。
-- [Reddit 社区内搜索](https://dataxapi.com/zh/apis/reddit/subreddits/posts/search.md)：在一个 Reddit 社区里按搜索词找帖子，按相关度或最新排：标题、作者、得分、评论数、发布时间、链接。一页 25 条，可往后翻。
+- [Reddit 社区内搜索](https://dataxapi.com/zh/apis/reddit/subreddits/posts/search.md)：在一个 Reddit 社区里按搜索词找帖子，按相关度或最新排：标题、作者、得分、评论数、发布时间、链接。通常一页 7 条，可往后翻。
 - [Reddit 用户评论](https://dataxapi.com/zh/apis/reddit/users/comments/list.md)：按用户名取一页这个 Reddit 用户发过的评论，按最新或最高分排：正文、发布时间、得分，和它所在帖子的编号。一页 100 条，可往后翻。
 
 ## 接口
@@ -66,8 +66,8 @@
 
 ## 调用前要知道的
 
-- **每页条数**：列表每页 6 到 500 条，各接口不同。7 个列表里有 5 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
-- **给不了的字段**：11 个接口里有 10 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
+- **每页条数**：列表每页 6 到 500 条，各接口不同。9 个列表里有 7 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
+- **给不了的字段**：13 个接口里有 12 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
 - **对象不存在时读起来像空结果**：Reddit 社区帖子：对象不存在和对象下面没有东西分不出来，所以返回空结果而不是 404。
 - **预览结构**：有 2 个接口返回的是预览结构，字段还可能调整；其余返回统一的结构，所有平台都一样。
 - **快照**：Reddit 趋势搜索词：榜单是每 10 分钟刷新一次的快照，`meta.fetched_at` 写明是什么时候取的。
@@ -84,7 +84,7 @@
 
 ### 通过 API 能拿到 Reddit 的哪些数据？
 
-11 个接口：帖子、用户、社区、热榜。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
+13 个接口：帖子、用户、社区、热榜。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
 
 ### 怎么调用 Reddit API？
 
@@ -96,7 +96,7 @@ Reddit 的 11 个接口各取一份录制的真实返回，平台原始 JSON 合
 
 ### Reddit API 怎么收费？
 
-按次收费，没有订阅。11 个接口都是一次 $0.0020。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0008 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 需要 Reddit 账号或 Cookie 吗？
 
@@ -119,4 +119,4 @@ Reddit 的 11 个接口各取一份录制的真实返回，平台原始 JSON 合
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/reddit/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/reddit/)

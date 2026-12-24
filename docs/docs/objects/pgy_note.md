@@ -92,4 +92,4 @@ One item from `xiaohongshu.pgy.notes.get`, as recorded 2026-11-10 19:33 UTC. Nam
 
 ---
 
-Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/pgy_note/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/pgy_note/)

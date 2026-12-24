@@ -82,7 +82,7 @@
 | 一次调用（一页）最高扣费 | $0.0150 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 10 页：一次请求最多 $0.15；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -210,7 +210,7 @@ dataxapi call wechat_channels.comments.replies.list id=14462557903411284138 post
         "metrics": { "likes": 0 },
         "post_id": "14195646620945421409",
         "parent_id": "14144696566634760031",
-        "root_id": "14205951470598170649"
+        "root_id": "14144696566634760031"
       },
       // … 另有 9 条
     ]
@@ -390,4 +390,4 @@ $0.0150 一次。一次调用（一页）最高扣费 $0.0150。带 limit 一次
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/comments/replies/list/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/comments/replies/list/)

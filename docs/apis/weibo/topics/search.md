@@ -21,6 +21,25 @@ Figures, prices and dates recorded 2026-11-28 07:55 UTC. Names and texts are wri
 | Name of the topic | 露营怎么玩 |
 | Views of the topic | 1,340,000,000 |
 
+## Tested: which topics about camping people really discuss
+
+On November 28, 2026 a search for “露营” (camping) returned 16 topics. A topic with many reads is not always one with much discussion, so divide one by the other:
+
+| Topic | Reads | Discussions | Discussions per 10,000 reads |
+| --- | --- | --- | --- |
+| 一起露营吧 (let's go camping) | 4.35 billion | 17,525,000 | About 40 |
+| 露营 (camping) | 1.34 billion | 1,492,000 | About 11 |
+| 户外露营 (outdoor camping) | 93.63 million | 219,000 | About 23 |
+| 露营好去处 (good places to camp) | 90.63 million | 101,000 | About 11 |
+| 露营装备 (camping gear) | 77.46 million | 74,000 | About 10 |
+| 周末露营 (weekend camping) | 17.21 million | 4,591 | About 3 |
+
+Before you advertise in a topic or join it, this ratio is more use than the reads: “户外露营” and “露营好去处” have about the same reads, and one has more than twice the discussion of the other.
+
+The same answer held small topics too, with a little over 100,000 reads. Reads are `metrics.views`; discussions are `ext.discussions`, with `view=full`. Store both once a week to see which topics are growing.
+
+Once you have a topic, search its posts by name with `weibo.posts.search`. Ten terms for a category, each searched once a week, come to $0.0800 a month.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -72,7 +91,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0100 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -354,4 +373,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/weibo/topics/search/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/weibo/topics/search/)

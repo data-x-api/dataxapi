@@ -1,10 +1,10 @@
 # 在 AI 里用微信搜一搜数据
 
-问 AI 微信搜一搜上的事，它用实时数据回答：6 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0200 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI 微信搜一搜上的事，它用实时数据回答：7 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0200 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-06
+更新于 2026-12-22
 
-- 接口：6 (微信搜一搜，同一种返回格式)
+- 接口：7 (微信搜一搜，同一种返回格式)
 - 价格：$0.0200 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-wechat](https://dataxapi.com/skills/dataxapi-wechat.zip)
@@ -42,11 +42,11 @@
 
 ## 微信搜一搜技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出微信搜一搜的 6 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出微信搜一搜的 7 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-wechat.zip 装上 DataXAPI 技能 dataxapi-wechat。
 
-## AI 能调的微信搜一搜接口，全部 6 个
+## AI 能调的微信搜一搜接口，全部 7 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -58,6 +58,7 @@
 | [微信指数](https://dataxapi.com/zh/apis/wechat/index/keywords/history/) | `wechat.index.keywords.history` | $0.1 |
 | [微信搜一搜推荐词](https://dataxapi.com/zh/apis/wechat/keywords/related/) | `wechat.keywords.related` | $0.1 |
 | [微信小程序搜索](https://dataxapi.com/zh/apis/wechat/miniprograms/search/) | `wechat.miniprograms.search` | $0.1 |
+| [微信搜一搜 AI 回答（测试中）](https://dataxapi.com/zh/apis/wechat/ai_search/get/) | `wechat.ai_search.get` | $0.25356 起 |
 
 [微信搜一搜的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/wechat/) · [微信搜一搜 API](https://dataxapi.com/zh/apis/wechat/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
 
@@ -89,4 +90,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/wechat/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/wechat/)

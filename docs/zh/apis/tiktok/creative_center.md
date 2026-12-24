@@ -44,7 +44,7 @@
 
 ### 多少钱？
 
-按次收费，没有订阅。2 个接口都是一次 $0.0020。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0020 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 热门广告有投放时间吗？
 
@@ -72,4 +72,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/tiktok/creative_center/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/tiktok/creative_center/)

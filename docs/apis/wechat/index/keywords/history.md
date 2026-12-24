@@ -26,6 +26,28 @@ The first 7 rows of a response recorded 2026-10-29 09:49 UTC for 露营.
 | 2026-10-04 | 47,706,506 |
 | 2026-10-05 | 52,354,075 |
 
+## Tested: how large is a large WeChat Index
+
+One figure means little on its own; next to familiar words it becomes clear. Daily averages over 30 days, read from November 26 to December 13, 2026:
+
+| Keyword | Daily average | Lowest to highest day |
+| --- | --- | --- |
+| 咖啡 (coffee) | 100.2 million | 85.9 to 139.2 million |
+| 新能源 (new energy) | 90.2 million | 81.1 to 100.0 million |
+| 人工智能 (artificial intelligence) | 83.6 million | 69.7 to 96.9 million |
+| 露营 (camping) | 40.7 million | 32.0 to 56.1 million |
+| 考研 (postgraduate entrance exam) | 38.0 million | 30.8 to 58.7 million |
+| 智能体 (AI agents) | 12.8 million | 10.6 to 18.6 million |
+| AI搜索 (AI search) | 1.65 million | 0.58 to 4.78 million |
+| GEO优化 (AI search optimization) | 614,000 | 338,000 to 823,000 |
+| 竞品分析 (competitor analysis) | 97,000 | 46,000 to 203,000 |
+
+Everyday consumer words run from tens of millions to over 100 million, industry words from hundreds of thousands to over ten million, and the terms of one profession stay under 100,000. Compare your keyword with others of its kind, not with “coffee”.
+
+Movement tells you more than size. “考研” ran mostly at 30 to 45 million, then reached 58.7 million on December 7, twelve days before the exam: content on it had to be out before then.
+
+Past days do not change: we read one keyword twice, two days apart, and all 28 days in common were identical. Read each keyword once a month, keep the answers and join them into a longer line. Ten keywords once a month come to $1.00.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -73,7 +95,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.1 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -395,4 +417,4 @@ A keyword the WeChat Index does not cover returns an empty result, never a not-f
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/wechat/index/keywords/history/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/wechat/index/keywords/history/)

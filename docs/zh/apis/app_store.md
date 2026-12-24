@@ -62,9 +62,9 @@ DataXAPI 用应用编号翻页取任意 App Store 应用的用户评价，一页
 
 在 App Store 网页链接里，`id` 后面那串数字就是，比如 apps.apple.com 的链接结尾 `id284882215`。也可以用 `app_store.apps.search` 按名字搜，结果里带编号。
 
-### 取 1,000 条评价要多少钱？
+### 导出一个应用的评价要多少钱？
 
-一页 30 条，34 页合计 $0.102。
+一页 30 条，一个国家最多取最新 500 条，17 页合计 $0.0510。
 
 ### 通过 API 能拿到 App Store 的哪些数据？
 
@@ -87,4 +87,4 @@ DataXAPI 用应用编号翻页取任意 App Store 应用的用户评价，一页
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/app_store/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/app_store/)

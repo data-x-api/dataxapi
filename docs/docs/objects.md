@@ -46,4 +46,4 @@
 
 ---
 
-Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/)
+Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/)

@@ -1,11 +1,11 @@
 # 在 AI 里用抖音数据
 
-问 AI 抖音上的事，它用实时数据回答：42 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI 抖音上的事，它用实时数据回答：54 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0015 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-25
+更新于 2026-12-22
 
-- 接口：42 (抖音，同一种返回格式)
-- 价格：$0.0020 起 (按接口各自的标价；失败不收费)
+- 接口：54 (抖音，同一种返回格式)
+- 价格：$0.0015 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-douyin](https://dataxapi.com/skills/dataxapi-douyin.zip)
 
@@ -48,11 +48,11 @@
 
 ## 抖音技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出抖音的 42 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出抖音的 54 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-douyin.zip 装上 DataXAPI 技能 dataxapi-douyin。
 
-## AI 能调的抖音接口，全部 42 个
+## AI 能调的抖音接口，全部 54 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -95,8 +95,20 @@
 | [抖音星图营销活动日历](https://dataxapi.com/zh/apis/douyin/xingtu/campaigns/list/) | `douyin.xingtu.campaigns.list` | $0.0040 |
 | [抖音星图视频数据报告（播放量、完播率）](https://dataxapi.com/zh/apis/douyin/xingtu/videos/get/) | `douyin.xingtu.videos.get` | $0.0040 |
 | [抖音搜索框联想词](https://dataxapi.com/zh/apis/douyin/keywords/related/) | `douyin.keywords.related` | $0.0200 |
+| [抖音直播搜索](https://dataxapi.com/zh/apis/douyin/lives/search/) | `douyin.lives.search` | $0.0200 |
+| [抖音话题搜索](https://dataxapi.com/zh/apis/douyin/hashtags/search/) | `douyin.hashtags.search` | $0.0200 |
+| [抖音音乐搜索](https://dataxapi.com/zh/apis/douyin/music/search/) | `douyin.music.search` | $0.0200 |
+| [抖音商品搜索](https://dataxapi.com/zh/apis/douyin/shop/products/search/) | `douyin.shop.products.search` | $0.0250 |
+| [抖音商品详情](https://dataxapi.com/zh/apis/douyin/shop/products/get/) | `douyin.shop.products.get` | $0.0250 |
+| [抖音商品评价](https://dataxapi.com/zh/apis/douyin/shop/products/reviews/list/) | `douyin.shop.products.reviews.list` | $0.0250 |
 | [抖音无水印视频和图片下载地址](https://dataxapi.com/zh/apis/douyin/videos/media/get/) | `douyin.videos.media.get` | $0.0020 |
 | [抖音音乐详情（背景音乐 MP3 和使用人数）](https://dataxapi.com/zh/apis/douyin/music/get/) | `douyin.music.get` | $0.0020 |
+| [抖音直播间状态](https://dataxapi.com/zh/apis/douyin/live/rooms/get/) | `douyin.live.rooms.get` | $0.0020 |
+| [抖音同款音乐作品](https://dataxapi.com/zh/apis/douyin/tracks/videos/list/) | `douyin.tracks.videos.list` | $0.0020 |
+| [抖音 AI 搜索回答](https://dataxapi.com/zh/apis/douyin/ai_search/get/) | `douyin.ai_search.get` | $0.03036 起 |
+| [抖音热词上榜历史](https://dataxapi.com/zh/apis/douyin/trends/history/list/) | `douyin.trends.history.list` | $0.0020 |
+| [抖音批量作品详情](https://dataxapi.com/zh/apis/douyin/videos/batch/get/) | `douyin.videos.batch.get` | 每条 $0.00115，每次至少 $0.0015 |
+| [抖音批量作者资料](https://dataxapi.com/zh/apis/douyin/users/batch/get/) | `douyin.users.batch.get` | 每条 $0.00115，每次至少 $0.0015 |
 | [抖音用户视频（备用版）](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list/) | `douyin.backup.users.videos.list` | $0.0300 |
 | [抖音视频搜索（备用版）](https://dataxapi.com/zh/apis/douyin/backup/videos/search/) | `douyin.backup.videos.search` | $0.0300 |
 | [抖音星图达人粉丝画像（备用版）](https://dataxapi.com/zh/apis/douyin/xingtu/backup/creators/audience/get/) | `douyin.xingtu.backup.creators.audience.get` | $0.0400 |
@@ -107,7 +119,7 @@
 
 ### 在 AI 里问抖音要花多少钱？
 
-找接口、看参数、接着读已有结果都免费。一次调用 $0.0020 起，抖音的每个接口各有标价。失败的调用不收费。
+找接口、看参数、接着读已有结果都免费。一次调用 $0.0015 起，抖音的每个接口各有标价。失败的调用不收费。
 
 ### 需要抖音账号吗？
 
@@ -131,4 +143,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/douyin/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/douyin/)

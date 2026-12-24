@@ -23,6 +23,24 @@ Figures, prices and dates recorded 2026-11-21 10:01 UTC. Names and texts are wri
 | 0.16–6.8 | 大家好，今天带大家看一下我这次周末露营带的东西。 |
 | 7.56–12.93 | 先说结论：轻、能装进一个包、不怕摔。 |
 
+## Tested: what a 28-second tent tutorial comes back as
+
+On December 23, 2026 we transcribed a 28.4-second video on putting up a tent. One call gave 145 Chinese characters in 5 sentences, each with its start and end:
+
+| Start | End | What is said |
+| --- | --- | --- |
+| 0.08 s | 1.64 s | 帐篷搭建及收纳教学。 (How to put up and pack a tent.) |
+| 1.80 s | 13.28 s | 首先拿出帐篷…… (First take out the tent…) |
+| 13.44 s | 15.68 s | 快和家人享受露营的乐趣吧！ (Enjoy camping with your family!) |
+| 15.84 s | 17.76 s | 接下来是帐篷的收纳教程。 (Now, how to pack it.) |
+| 18.12 s | 28.20 s | 只需一提一拉即可收纳…… (Just lift and pull to pack…) |
+
+It cost $0.0020 for the call and $0.0038 for one minute of speech; under a minute counts as one.
+
+This is handy for taking a selling video's script apart: see how the first sentence opens, then how many seconds go to explaining and how many to the pitch. Here putting the tent up took 11 seconds and packing it 10, with 2 in between for the appeal.
+
+For many videos, list an account's with `kuaishou.users.videos.list`, pick the best by plays and transcribe only those.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -94,7 +112,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost, a video of up to 5 minutes | $0.0210 (a longer video, up to 2 hours, by its actual minutes; send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -403,4 +421,4 @@ Connect DataXAPI in your client settings, then ask in plain words: "Turn this Ku
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/kuaishou/videos/transcript/get/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/kuaishou/videos/transcript/get/)

@@ -23,6 +23,23 @@ The first 2 rows of a response recorded 2026-10-12 18:41 UTC.
 | video | 720p | 720 | 1,280 | bytevc2 | 660,528 | 1,454,980 | mp4 | 17.62 | false | 2026-10-12 23:42 UTC |
 | video | 720p | 720 | 1,280 | bytevc2 | 560,639 | 1,234,949 | mp4 | 17.62 | false | 2026-10-12 23:42 UTC |
 
+## Tested: how far file sizes differ for one video
+
+Most files come with their size, so you can choose before downloading. Two videos we fetched in December 2026, three files of each:
+
+| Video | Quality | Codec | Size |
+| --- | --- | --- | --- |
+| 209 s | 1080p, highest bitrate | h264 | 165.9 MB |
+| 209 s | 1080p | h264 | 61.6 MB |
+| 209 s | 1080p | h265 | 32.2 MB |
+| 14.7 s | 4K (2160×3840) | — | 9.4 MB |
+| 14.7 s | 1080p | h264 | 5.1 MB |
+| 14.7 s | 720p | h264 | 4.0 MB |
+
+The 165.9 MB and 32.2 MB files are both 1080p, a fivefold difference. For transcripts or scene analysis take the small one; for editing take the large one.
+
+How long an address lasts varies: on three days the same video came with addresses marked to expire about 1, 4 and 48 hours later, so go by `expires_at` in each response. Pictures of image posts last longer, about 30 days.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -94,7 +111,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -428,4 +445,4 @@ Connect DataXAPI in your client settings, then ask in plain words, pasting the l
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/douyin/videos/media/get/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/douyin/videos/media/get/)

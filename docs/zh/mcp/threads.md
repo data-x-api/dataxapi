@@ -1,10 +1,10 @@
 # 在 AI 里用 Threads 数据
 
-问 AI Threads 上的事，它用实时数据回答：4 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI Threads 上的事，它用实时数据回答：5 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-06
+更新于 2026-12-02
 
-- 接口：4 (Threads，同一种返回格式)
+- 接口：5 (Threads，同一种返回格式)
 - 价格：$0.0020 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-threads](https://dataxapi.com/skills/dataxapi-threads.zip)
@@ -46,11 +46,11 @@
 
 ## Threads 技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 Threads 的 4 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 Threads 的 5 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-threads.zip 装上 DataXAPI 技能 dataxapi-threads。
 
-## AI 能调的 Threads 接口，全部 4 个
+## AI 能调的 Threads 接口，全部 5 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -60,6 +60,7 @@
 | [Threads 帖子搜索](https://dataxapi.com/zh/apis/threads/posts/search/) | `threads.posts.search` | $0.0020 |
 | [Threads 用户资料](https://dataxapi.com/zh/apis/threads/users/get/) | `threads.users.get` | $0.0020 |
 | [Threads 用户帖子](https://dataxapi.com/zh/apis/threads/users/posts/list/) | `threads.users.posts.list` | $0.0020 |
+| [Threads 账号搜索](https://dataxapi.com/zh/apis/threads/users/search/) | `threads.users.search` | $0.0020 |
 
 [Threads 的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/threads/) · [Threads API](https://dataxapi.com/zh/apis/threads/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
 
@@ -91,4 +92,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/threads/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/threads/)

@@ -1,13 +1,13 @@
 # Douyin user videos (backup) API
 
-The backup of Douyin user videos, to call when the original cannot serve: the same parameters and result, at a higher price. Up to 20 items a call; $0.0300 per call. Errors and timeouts are not charged.
+The backup of Douyin user videos, to call when the original cannot serve: the same parameters and result, at a higher price. About 20 items a call, 23 at most; $0.0300 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/douyin/backup/users/videos/list`
 - ID: `douyin.backup.users.videos.list`
 - Also known as: douyin user videos backup
 - Price: $0.0300 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: 20 a page, a page, with a cursor for the next
+- Returns: up to 23 a page, a page, with a cursor for the next
 - Returns the standard post object, the same on every platform
 - Need the object ID? [Douyin video detail](https://dataxapi.com/apis/douyin/videos/get/) → `author.id` · $0.0320 for one call each
 - `id` is in the link: `douyin.com/user/<id>`. Or pass the whole link as `url`.
@@ -84,7 +84,7 @@ Typical size of one item: `compact` 463 B, `standard` 675 B, `full` 675 B (measu
 
 ## Paging
 
-20 items a page. The page size is the platform's; with `limit` one request gets several pages, at most 5, each charged as one call ($0.03), so at most $0.15.
+About 20 items a page, 23 at most. The page size is the platform's; with `limit` one request gets several pages, at most 5, each charged as one call ($0.03), so at most $0.15.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -99,7 +99,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.15 at most; with `X-Max-Price`, only the pages it covers |
 | Called with a video link | one lookup more: `douyin.videos.get`, $0.0020 now; with it, $0.0320 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -420,7 +420,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-20 items a page. The page size is the platform's; with limit one request gets several pages, at most 5, each charged as one call ($0.03), so at most $0.15. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 20 items a page, 23 at most. The page size is the platform's; with limit one request gets several pages, at most 5, each charged as one call ($0.03), so at most $0.15. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -428,4 +428,4 @@ An account that does not exist cannot be told from an account without videos: bo
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/douyin/backup/users/videos/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/douyin/backup/users/videos/list/)

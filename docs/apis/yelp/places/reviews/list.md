@@ -9,7 +9,7 @@ Page through a business's Yelp reviews by ID: text, stars and date, or only the 
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 10 a page, a page, with a cursor for the next
 - Returns app or business review, a preview structure that may still change
-- [Run it in the Playground](https://dataxapi.com/console/playground/?capability=yelp.places.reviews.list&params=%7B%22id%22%3A%22PZQ0T6tmCzUIdC_Sr7Y_Yw%22%7D)
+- [Run it in the Playground](https://dataxapi.com/console/playground/?capability=yelp.places.reviews.list&params=%7B%22id%22%3A%22qsvPv_kG54edl-pOF9mDbA%22%7D)
 - In Chinese: [Yelp 商户评价 API](https://dataxapi.com/zh/apis/yelp/places/reviews/list/)
 
 ## What you get
@@ -26,7 +26,7 @@ Figures, prices and dates recorded 2026-12-17 23:52 UTC. Names and texts are wri
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `id` | text | Yes | ID of the first resource in the path. Example: `PZQ0T6tmCzUIdC_Sr7Y_Yw`. |
+| `id` | text | Yes | ID of the first resource in the path. Example: `qsvPv_kG54edl-pOF9mDbA`. |
 | `query` | text |  | Search terms. Example: `coffee`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
 | `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 10) pages, at most 10, each charged as one call. |
@@ -74,7 +74,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 30 
 | The most one call (one page) can cost | $0.0003 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.0030 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -125,7 +125,7 @@ The key is read from the environment; no key is ever written into a page.
 
 ```bash
 curl -G "https://api.dataxapi.com/v1/yelp/places/reviews/list" \
-  --data-urlencode "id=PZQ0T6tmCzUIdC_Sr7Y_Yw" \
+  --data-urlencode "id=qsvPv_kG54edl-pOF9mDbA" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY"
 ```
 
@@ -136,7 +136,7 @@ curl -G "https://api.dataxapi.com/v1/yelp/places/reviews/list" \
 from dataxapi import DataXAPI
 
 dx = DataXAPI()  # reads DATAXAPI_API_KEY
-result = dx.yelp.places.reviews.list(id="PZQ0T6tmCzUIdC_Sr7Y_Yw")
+result = dx.yelp.places.reviews.list(id="qsvPv_kG54edl-pOF9mDbA")
 print(result["data"]["items"])
 ```
 
@@ -147,14 +147,14 @@ print(result["data"]["items"])
 import { DataXAPI } from "@dataxapi/sdk";
 
 const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
-const result = await dx.yelp.places.reviews.list({ id: "PZQ0T6tmCzUIdC_Sr7Y_Yw" });
+const result = await dx.yelp.places.reviews.list({ id: "qsvPv_kG54edl-pOF9mDbA" });
 console.log(result.data.items);
 ```
 
 ### CLI
 
 ```bash
-dataxapi call yelp.places.reviews.list id=PZQ0T6tmCzUIdC_Sr7Y_Yw
+dataxapi call yelp.places.reviews.list id=qsvPv_kG54edl-pOF9mDbA
 ```
 
 ### MCP
@@ -365,4 +365,4 @@ An absent target can also return an empty list.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/yelp/places/reviews/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/yelp/places/reviews/list/)

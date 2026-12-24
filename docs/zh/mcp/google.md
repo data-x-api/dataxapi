@@ -1,10 +1,10 @@
 # 在 AI 里用 Google 广告数据
 
-问 AI Google 广告上的事，它用实时数据回答：3 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI Google 广告上的事，它用实时数据回答：5 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-06
+更新于 2026-12-08
 
-- 接口：3 (Google 广告，同一种返回格式)
+- 接口：5 (Google 广告，同一种返回格式)
 - 价格：$0.0020 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-google](https://dataxapi.com/skills/dataxapi-google.zip)
@@ -46,18 +46,20 @@
 
 ## Google 广告技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 Google 广告的 3 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 Google 广告的 5 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-google.zip 装上 DataXAPI 技能 dataxapi-google。
 
-## AI 能调的 Google 广告接口，全部 3 个
+## AI 能调的 Google 广告接口，全部 5 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
 | 接口 | 接口编号 | 价格 |
 | --- | --- | --- |
 | [Google 广告详情](https://dataxapi.com/zh/apis/google/ads/get/) | `google.ads.get` | $0.0020 |
+| [Google 广告透明度中心视频原片链接](https://dataxapi.com/zh/apis/google/ads/media/get/) | `google.ads.media.get` | $0.0030 |
 | [Google 广告主的广告](https://dataxapi.com/zh/apis/google/advertisers/ads/list/) | `google.advertisers.ads.list` | $0.0020 |
+| [Google 官网域名广告查询](https://dataxapi.com/zh/apis/google/domains/ads/list/) | `google.domains.ads.list` | $0.0020 |
 | [Google 广告主搜索](https://dataxapi.com/zh/apis/google/advertisers/search/) | `google.advertisers.search` | $0.0020 |
 
 [Google 广告的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/google/) · [Google 广告 API](https://dataxapi.com/zh/apis/google/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
@@ -66,7 +68,7 @@
 
 ### 在 AI 里问 Google 广告要花多少钱？
 
-找接口、看参数、接着读已有结果都免费。一次调用 $0.0020，Google 广告的每个接口各有标价。失败的调用不收费。
+找接口、看参数、接着读已有结果都免费。一次调用 $0.0020 起，Google 广告的每个接口各有标价。失败的调用不收费。
 
 ### 需要 Google 广告账号吗？
 
@@ -90,4 +92,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/google/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/google/)

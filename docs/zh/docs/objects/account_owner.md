@@ -59,4 +59,4 @@ Account owner（账号主体）对象有 10 个字段，由微信公众号的 1 
 
 ---
 
-最后核对于 2026-12-10 06:22 UTC。目录修订号 0440afb9812c0ce9。 [网页版](https://dataxapi.com/zh/docs/objects/account_owner/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/account_owner/)

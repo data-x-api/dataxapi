@@ -9,7 +9,7 @@ DataXAPI searches second-hand listings on Xianyu (Goofish) by keyword, lists all
 | Xianyu product search | Keyword · `GET /v1/xianyu/products/search` | Product list | $0.0200/call |
 | Xianyu trending searches | No input · `GET /v1/xianyu/keywords/trending` | Shopping search term list | $0.0020/call |
 | Xianyu listing details | Product ID · `GET /v1/xianyu/products/get` | Product | $0.0150/call |
-| Xianyu seller listings | Product ID · `GET /v1/xianyu/sellers/products/list` | Product list | $0.0040/call |
+| Xianyu seller listings | Seller ID · `GET /v1/xianyu/sellers/products/list` | Product list | $0.0040/call |
 
 Also known as: 闲鱼, goofish
 
@@ -39,7 +39,7 @@ Also known as: 闲鱼, goofish
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Xianyu seller listings](https://dataxapi.com/apis/xianyu/sellers/products/list.md) | Product ID · `GET /v1/xianyu/sellers/products/list` | Product list | $0.0040/call |
+| [Xianyu seller listings](https://dataxapi.com/apis/xianyu/sellers/products/list.md) | Seller ID · `GET /v1/xianyu/sellers/products/list` | Product list | $0.0040/call |
 
 ## One real DataXAPI call: what earbuds are listed for
 
@@ -82,8 +82,12 @@ Sign up for a key, send it as `Authorization: Bearer <key>` and call the endpoin
 
 Per call, no subscription. From $0.0020 a call; each endpoint's page shows its own price. You are charged when data comes back; a failed call costs nothing.
 
+## How-to guides and answers
+
+- [Taobao, JD.com, 1688, Xianyu data API for non-sellers](https://dataxapi.com/answers/taobao-jd-1688-xianyu-product-data-api.md)
+
 ---
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/xianyu/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/xianyu/)

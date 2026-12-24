@@ -1,10 +1,10 @@
 # WeChat Search data in your AI
 
-Ask your AI about WeChat Search and it answers with live data: 6 endpoints through 5 MCP tools or one skill package, from $0.0200 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about WeChat Search and it answers with live data: 7 endpoints through 5 MCP tools or one skill package, from $0.0200 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-06
+Updated 2026-12-22
 
-- Endpoints: 6 (on WeChat Search, one response shape)
+- Endpoints: 7 (on WeChat Search, one response shape)
 - Price: from $0.0200 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-wechat](https://dataxapi.com/skills/dataxapi-wechat.zip)
@@ -42,11 +42,11 @@ What happens when you ask about WeChat Search: your AI looks the endpoint up for
 
 ## The WeChat Search skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 6 WeChat Search endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 7 WeChat Search endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-wechat from https://dataxapi.com/skills/dataxapi-wechat.zip.
 
-## All 6 WeChat Search endpoints your AI can call
+## All 7 WeChat Search endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -58,6 +58,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [WeChat Index](https://dataxapi.com/apis/wechat/index/keywords/history/) | `wechat.index.keywords.history` | $0.1 |
 | [WeChat Search suggestions](https://dataxapi.com/apis/wechat/keywords/related/) | `wechat.keywords.related` | $0.1 |
 | [WeChat mini program search](https://dataxapi.com/apis/wechat/miniprograms/search/) | `wechat.miniprograms.search` | $0.1 |
+| [WeChat AI Search answers (beta)](https://dataxapi.com/apis/wechat/ai_search/get/) | `wechat.ai_search.get` | from $0.25356 |
 
 [Every WeChat Search price, and what is charged →](https://dataxapi.com/pricing/wechat/) · [WeChat Search API](https://dataxapi.com/apis/wechat/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -89,4 +90,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/wechat/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/wechat/)

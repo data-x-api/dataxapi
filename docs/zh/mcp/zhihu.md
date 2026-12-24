@@ -1,10 +1,10 @@
 # 在 AI 里用知乎数据
 
-问 AI 知乎上的事，它用实时数据回答：16 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI 知乎上的事，它用实时数据回答：19 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-06
+更新于 2026-12-22
 
-- 接口：16 (知乎，同一种返回格式)
+- 接口：19 (知乎，同一种返回格式)
 - 价格：$0.0020 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-zhihu](https://dataxapi.com/skills/dataxapi-zhihu.zip)
@@ -46,11 +46,11 @@
 
 ## 知乎技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出知乎的 16 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出知乎的 19 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-zhihu.zip 装上 DataXAPI 技能 dataxapi-zhihu。
 
-## AI 能调的知乎接口，全部 16 个
+## AI 能调的知乎接口，全部 19 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -59,6 +59,7 @@
 | [知乎回答评论](https://dataxapi.com/zh/apis/zhihu/answers/comments/list/) | `zhihu.answers.comments.list` | $0.0020 |
 | [知乎回答详情](https://dataxapi.com/zh/apis/zhihu/answers/get/) | `zhihu.answers.get` | $0.0020 |
 | [知乎文章详情](https://dataxapi.com/zh/apis/zhihu/articles/get/) | `zhihu.articles.get` | $0.0020 |
+| [知乎搜索框联想词](https://dataxapi.com/zh/apis/zhihu/keywords/related/) | `zhihu.keywords.related` | $0.0020 |
 | [知乎专栏文章列表](https://dataxapi.com/zh/apis/zhihu/columns/articles/list/) | `zhihu.columns.articles.list` | $0.0020 |
 | [知乎评论回复](https://dataxapi.com/zh/apis/zhihu/comments/replies/list/) | `zhihu.comments.replies.list` | $0.0020 |
 | [知乎想法详情](https://dataxapi.com/zh/apis/zhihu/pins/get/) | `zhihu.pins.get` | $0.0020 |
@@ -72,6 +73,8 @@
 | [知乎用户资料](https://dataxapi.com/zh/apis/zhihu/users/get/) | `zhihu.users.get` | $0.0020 |
 | [知乎用户想法](https://dataxapi.com/zh/apis/zhihu/users/pins/list/) | `zhihu.users.pins.list` | $0.0020 |
 | [知乎用户搜索](https://dataxapi.com/zh/apis/zhihu/users/search/) | `zhihu.users.search` | $0.0020 |
+| [知乎话题搜索](https://dataxapi.com/zh/apis/zhihu/topics/search/) | `zhihu.topics.search` | $0.0020 |
+| [知乎直答回答与引文](https://dataxapi.com/zh/apis/zhihu/zhida/get/) | `zhihu.zhida.get` | $0.00918 |
 
 [知乎的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/zhihu/) · [知乎 API](https://dataxapi.com/zh/apis/zhihu/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
 
@@ -79,7 +82,7 @@
 
 ### 在 AI 里问知乎要花多少钱？
 
-找接口、看参数、接着读已有结果都免费。一次调用 $0.0020，知乎的每个接口各有标价。失败的调用不收费。
+找接口、看参数、接着读已有结果都免费。一次调用 $0.0020 起，知乎的每个接口各有标价。失败的调用不收费。
 
 ### 需要知乎账号吗？
 
@@ -103,4 +106,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/zhihu/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/zhihu/)

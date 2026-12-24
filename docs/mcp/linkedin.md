@@ -1,11 +1,11 @@
 # LinkedIn data in your AI
 
-Ask your AI about LinkedIn and it answers with live data: 7 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about LinkedIn and it answers with live data: 13 endpoints through 5 MCP tools or one skill package, from $0.0008 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-06
+Updated 2026-12-18
 
-- Endpoints: 7 (on LinkedIn, one response shape)
-- Price: from $0.0020 (each endpoint at its own price; a failed call is free)
+- Endpoints: 13 (on LinkedIn, one response shape)
+- Price: from $0.0008 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-linkedin](https://dataxapi.com/skills/dataxapi-linkedin.zip)
 
@@ -46,11 +46,11 @@ What happens when you ask about LinkedIn: your AI looks the endpoint up for free
 
 ## The LinkedIn skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 7 LinkedIn endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 13 LinkedIn endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-linkedin from https://dataxapi.com/skills/dataxapi-linkedin.zip.
 
-## All 7 LinkedIn endpoints your AI can call
+## All 13 LinkedIn endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -63,6 +63,12 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [LinkedIn post detail](https://dataxapi.com/apis/linkedin/posts/get/) | `linkedin.posts.get` | $0.0020 |
 | [LinkedIn post search](https://dataxapi.com/apis/linkedin/posts/search/) | `linkedin.posts.search` | $0.0020 |
 | [LinkedIn video transcript](https://dataxapi.com/apis/linkedin/posts/transcript/get/) | `linkedin.posts.transcript.get` | $0.0020 |
+| [LinkedIn profile](https://dataxapi.com/apis/linkedin/users/get/) | `linkedin.users.get` | $0.0040 |
+| [LinkedIn profile posts](https://dataxapi.com/apis/linkedin/users/posts/list/) | `linkedin.users.posts.list` | $0.0080 |
+| [LinkedIn job search](https://dataxapi.com/apis/linkedin/jobs/search/) | `linkedin.jobs.search` | $0.0008 |
+| [LinkedIn company search](https://dataxapi.com/apis/linkedin/companies/search/) | `linkedin.companies.search` | $0.0080 |
+| [LinkedIn post comments](https://dataxapi.com/apis/linkedin/posts/comments/list/) | `linkedin.posts.comments.list` | $0.0050 |
+| [LinkedIn job details](https://dataxapi.com/apis/linkedin/jobs/get/) | `linkedin.jobs.get` | $0.0030 |
 
 [Every LinkedIn price, and what is charged →](https://dataxapi.com/pricing/linkedin/) · [LinkedIn API](https://dataxapi.com/apis/linkedin/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -70,7 +76,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 
 ### What does it cost to ask about LinkedIn?
 
-Finding endpoints, reading their parameters and reading on in a result are free. A call costs $0.0020, each LinkedIn endpoint at its own price. A call that fails is never charged.
+Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0008, each LinkedIn endpoint at its own price. A call that fails is never charged.
 
 ### Do I need a LinkedIn account?
 
@@ -94,4 +100,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/linkedin/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/linkedin/)

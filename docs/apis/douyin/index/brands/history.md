@@ -71,11 +71,11 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
-The answer is 404 `not_found`. `charged` and `amount` in the body say what this one cost. `reason` says which: `not_found` (it does not exist) or `private_or_deleted`.
+When no day you asked for has figures yet, the answer is 404 `not_found`, and `charged` and `amount` in the body say what this one cost: the platform publishes a day or two late, so end on an earlier day. A brand name it does not list ends in a failed read instead, so check the name first.
 
 ## Errors
 
@@ -373,7 +373,7 @@ Errors and timeouts are not charged.
 
 ### What happens if the object does not exist?
 
-The answer is 404 not_found. charged and amount in the body say what this one cost. reason says which: not_found (it does not exist) or private_or_deleted.
+When no day you asked for has figures yet, the answer is 404 not_found, and charged and amount in the body say what this one cost: the platform publishes a day or two late, so end on an earlier day. A brand name it does not list ends in a failed read instead, so check the name first.
 
 ### Where do the figures come from?
 
@@ -381,4 +381,4 @@ From 巨量算数 (Juliang Suanshu, the Douyin index): the brand's search, conte
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/douyin/index/brands/history/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/douyin/index/brands/history/)

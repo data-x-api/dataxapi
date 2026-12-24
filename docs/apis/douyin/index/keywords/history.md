@@ -27,6 +27,23 @@ The first 7 rows of a response recorded 2026-10-12 21:47 UTC for 咖啡.
 | 2026-09-06 | 5,341,970 | 1,888,380 |
 | 2026-09-07 | 5,098,808 | 1,808,789 |
 
+## Tested: 30 days of Douyin search interest in “年终总结” (year-end review)
+
+On December 19, 2026 we asked for November 19 to December 18: one call, $0.0060. Some of the 30 days:
+
+| Day | Search index | Composite index |
+| --- | --- | --- |
+| Nov 27, lowest search index | 8,321 | 4,446 |
+| Dec 1 | 24,813 | 11,773 |
+| Dec 7 | 17,328 | 10,086 |
+| Dec 13 | 83,255 | 35,423 |
+| Dec 14, highest of both | 86,395 | 35,993 |
+| Dec 17 | 54,253 | 27,043 |
+
+With `view=full` the same answer also gives three daily averages of the search index: 29,274 for these 30 days, 8,134 for the 30 days before and 25,133 for the same days last year, so interest was up 16% on the year. It peaked on December 14; for the same subject next year, videos could start going out in early December.
+
+To compare keywords, give several in `keywords` in one call. From November 10 to December 10 the daily average of the search index was 2,262,344 for “豆包” (Doubao) and 599,282 for “DeepSeek”.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -85,7 +102,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0060 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -438,4 +455,4 @@ Connect DataXAPI in your client settings, then ask in plain words: "Get the Douy
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/douyin/index/keywords/history/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/douyin/index/keywords/history/)

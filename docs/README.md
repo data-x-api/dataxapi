@@ -4,6 +4,18 @@ One page per endpoint: its parameters, the fields it returns, its price and a re
 
 Also here: [`apis.md`](apis.md) (every endpoint on one page), [`llms.txt`](llms.txt) (the index for language models), [`agents.md`](agents.md) (how an agent sets itself up), [`mcp.md`](mcp.md) (the MCP server), [`docs/objects/`](docs/objects/) (the shared result fields). 中文文档：[`zh/`](zh/README.md)。
 
+<!-- tasks:start -->
+## Guides by task
+
+Each has commands to copy, the output of a real run and the total cost. [All tasks](guides/README.md).
+
+- [How to track prices on Amazon, eBay, Walmart and Temu with one API](guides/track-prices-amazon-ebay-walmart-temu.md)
+- [Taobao, 1688 and JD.com price API without a seller account, in English](guides/taobao-1688-jd-prices-without-a-seller-account.md)
+- [How to get eBay sold listings data with an API](guides/ebay-sold-listings-api.md)
+- [Is my brand recommended by ChatGPT? Check ChatGPT, Perplexity and Gemini with one command](guides/is-my-brand-recommended-by-chatgpt.md)
+- [How to export App Store and Google Play reviews to CSV, for any app](guides/export-app-store-google-play-reviews.md)
+<!-- tasks:end -->
+
 ## Platforms
 
 | Platform | Endpoints | Platform page |

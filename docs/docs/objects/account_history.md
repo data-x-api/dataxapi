@@ -85,4 +85,4 @@ One item from `douyin.users.history`, as recorded 2026-11-10 16:08 UTC. Names, t
 
 ---
 
-Last checked 2026-11-26 12:17 UTC. Catalog revision 0051cce45e9530b9. [HTML version](https://dataxapi.com/docs/objects/account_history/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/account_history/)

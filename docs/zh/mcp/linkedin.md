@@ -1,11 +1,11 @@
 # 在 AI 里用 LinkedIn 数据
 
-问 AI LinkedIn 上的事，它用实时数据回答：7 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI LinkedIn 上的事，它用实时数据回答：13 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0008 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-06
+更新于 2026-12-18
 
-- 接口：7 (LinkedIn，同一种返回格式)
-- 价格：$0.0020 起 (按接口各自的标价；失败不收费)
+- 接口：13 (LinkedIn，同一种返回格式)
+- 价格：$0.0008 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-linkedin](https://dataxapi.com/skills/dataxapi-linkedin.zip)
 
@@ -46,11 +46,11 @@
 
 ## LinkedIn 技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 LinkedIn 的 7 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出 LinkedIn 的 13 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-linkedin.zip 装上 DataXAPI 技能 dataxapi-linkedin。
 
-## AI 能调的 LinkedIn 接口，全部 7 个
+## AI 能调的 LinkedIn 接口，全部 13 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -63,6 +63,12 @@
 | [LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get/) | `linkedin.posts.get` | $0.0020 |
 | [LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search/) | `linkedin.posts.search` | $0.0020 |
 | [LinkedIn 视频字幕](https://dataxapi.com/zh/apis/linkedin/posts/transcript/get/) | `linkedin.posts.transcript.get` | $0.0020 |
+| [LinkedIn 个人主页](https://dataxapi.com/zh/apis/linkedin/users/get/) | `linkedin.users.get` | $0.0040 |
+| [LinkedIn 个人帖子](https://dataxapi.com/zh/apis/linkedin/users/posts/list/) | `linkedin.users.posts.list` | $0.0080 |
+| [LinkedIn 职位搜索](https://dataxapi.com/zh/apis/linkedin/jobs/search/) | `linkedin.jobs.search` | $0.0008 |
+| [LinkedIn 公司搜索](https://dataxapi.com/zh/apis/linkedin/companies/search/) | `linkedin.companies.search` | $0.0080 |
+| [LinkedIn 帖子评论](https://dataxapi.com/zh/apis/linkedin/posts/comments/list/) | `linkedin.posts.comments.list` | $0.0050 |
+| [领英职位详情](https://dataxapi.com/zh/apis/linkedin/jobs/get/) | `linkedin.jobs.get` | $0.0030 |
 
 [LinkedIn 的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/linkedin/) · [LinkedIn API](https://dataxapi.com/zh/apis/linkedin/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
 
@@ -70,7 +76,7 @@
 
 ### 在 AI 里问 LinkedIn 要花多少钱？
 
-找接口、看参数、接着读已有结果都免费。一次调用 $0.0020，LinkedIn 的每个接口各有标价。失败的调用不收费。
+找接口、看参数、接着读已有结果都免费。一次调用 $0.0008 起，LinkedIn 的每个接口各有标价。失败的调用不收费。
 
 ### 需要 LinkedIn 账号吗？
 
@@ -94,4 +100,4 @@
 
 ---
 
-按目录修订号 973ccc0e2a65106f、价目版本 120生成。 [网页版](https://dataxapi.com/zh/mcp/linkedin/)
+按目录修订号 77ee6af28bb1a495、价目版本 132生成。 [网页版](https://dataxapi.com/zh/mcp/linkedin/)

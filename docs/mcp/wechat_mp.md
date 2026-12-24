@@ -1,10 +1,10 @@
 # WeChat Official Accounts data in your AI
 
-Ask your AI about WeChat Official Accounts and it answers with live data: 8 endpoints through 5 MCP tools or one skill package, from $0.0200 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about WeChat Official Accounts and it answers with live data: 10 endpoints through 5 MCP tools or one skill package, from $0.0200 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-06
+Updated 2026-11-28
 
-- Endpoints: 8 (on WeChat Official Accounts, one response shape)
+- Endpoints: 10 (on WeChat Official Accounts, one response shape)
 - Price: from $0.0200 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-wechat-mp](https://dataxapi.com/skills/dataxapi-wechat-mp.zip)
@@ -46,11 +46,11 @@ What happens when you ask about WeChat Official Accounts: your AI looks the endp
 
 ## The WeChat Official Accounts skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 8 WeChat Official Accounts endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 10 WeChat Official Accounts endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-wechat-mp from https://dataxapi.com/skills/dataxapi-wechat-mp.zip.
 
-## All 8 WeChat Official Accounts endpoints your AI can call
+## All 10 WeChat Official Accounts endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -60,6 +60,8 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [WeChat Official Account profile](https://dataxapi.com/apis/wechat_mp/accounts/get/) | `wechat_mp.accounts.get` | $0.0200 |
 | [WeChat Official Account article comments](https://dataxapi.com/apis/wechat_mp/articles/comments/list/) | `wechat_mp.articles.comments.list` | $0.0200 |
 | [WeChat Official Account article detail](https://dataxapi.com/apis/wechat_mp/articles/get/) | `wechat_mp.articles.get` | $0.0200 |
+| [WeChat Official Account article with its stats](https://dataxapi.com/apis/wechat_mp/articles/full/get/) | `wechat_mp.articles.full.get` | $0.0400 |
+| [WeChat Official Account low-follower viral articles](https://dataxapi.com/apis/wechat_mp/articles/trending/) | `wechat_mp.articles.trending` | $0.0600 |
 | [WeChat Official Account article stats](https://dataxapi.com/apis/wechat_mp/articles/metrics/) | `wechat_mp.articles.metrics` | $0.0200 |
 | [WeChat Official Account comment replies](https://dataxapi.com/apis/wechat_mp/comments/replies/list/) | `wechat_mp.comments.replies.list` | $0.0200 |
 | [WeChat Official Account name search](https://dataxapi.com/apis/wechat_mp/accounts/search/) | `wechat_mp.accounts.search` | $0.05635 per item, at least $0.0600 a call |
@@ -95,4 +97,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/wechat_mp/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/wechat_mp/)

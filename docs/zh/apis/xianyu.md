@@ -9,7 +9,7 @@ DataXAPI 按关键词搜闲鱼在卖的二手商品，用卖家编号列出他�
 | [闲鱼商品搜索](https://dataxapi.com/zh/apis/xianyu/products/search.md) | 关键词 · `GET /v1/xianyu/products/search` | 商品列表 | $0.0200/次 |
 | [闲鱼热搜词](https://dataxapi.com/zh/apis/xianyu/keywords/trending.md) | 无需参数 · `GET /v1/xianyu/keywords/trending` | 购物搜索词列表 | $0.0020/次 |
 | [闲鱼商品详情](https://dataxapi.com/zh/apis/xianyu/products/get.md) | 商品编号 · `GET /v1/xianyu/products/get` | 商品 | $0.0150/次 |
-| [闲鱼卖家在售商品](https://dataxapi.com/zh/apis/xianyu/sellers/products/list.md) | 商品编号 · `GET /v1/xianyu/sellers/products/list` | 商品列表 | $0.0040/次 |
+| [闲鱼卖家在售商品](https://dataxapi.com/zh/apis/xianyu/sellers/products/list.md) | 卖家编号 · `GET /v1/xianyu/sellers/products/list` | 商品列表 | $0.0040/次 |
 
 也叫：Xianyu
 
@@ -39,7 +39,7 @@ DataXAPI 按关键词搜闲鱼在卖的二手商品，用卖家编号列出他�
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [闲鱼卖家在售商品](https://dataxapi.com/zh/apis/xianyu/sellers/products/list.md) | 商品编号 · `GET /v1/xianyu/sellers/products/list` | 商品列表 | $0.0040/次 |
+| [闲鱼卖家在售商品](https://dataxapi.com/zh/apis/xianyu/sellers/products/list.md) | 卖家编号 · `GET /v1/xianyu/sellers/products/list` | 商品列表 | $0.0040/次 |
 
 ## 用 DataXAPI 实查：“蓝牙耳机”在闲鱼挂多少钱
 
@@ -82,8 +82,12 @@ DataXAPI 按关键词搜闲鱼在卖的二手商品，用卖家编号列出他�
 
 按次收费，没有订阅。一次 $0.0020 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
+## 怎么做和常见问题
+
+- [淘宝、京东、1688、闲鱼商品数据接口，不是商家能用吗？](https://dataxapi.com/zh/answers/taobao-jd-1688-xianyu-product-data-api.md)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/xianyu/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/xianyu/)

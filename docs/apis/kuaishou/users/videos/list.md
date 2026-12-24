@@ -23,6 +23,21 @@ Recorded 2026-10-12 19:01 UTC. Editing inputs does not change this sample. Names
 | 一眼没注意，幼童从椅子上跌落，危急时刻店员出手了… | 央… | 23,121 | 84 | 31 | 962,963 | 2026-10-12 14:59 |
 | 蒙古国草原火情逼近我国边境，消防等2000余人正在布控堵截。火情… | 央… | 43,761 | 376 | 190 | 1,405,722 | 2026-10-12 14:49 |
 
+## Tested: one account's newest and most popular videos
+
+On December 22 and 23, 2026 we took one page in each order from a foreign creator's comedy account:
+
+| Order | What came back | Median plays | Posted |
+| --- | --- | --- | --- |
+| `sort=latest` | 23 videos, the first 3 of them old | 3,845 for the other 20 | The other 20: March 2025 to May 2026 |
+| `sort=popular` | 20 videos | 1,813,018 | 2022 to 2024 |
+
+Only 3 videos were on both pages: the 3 old ones at the top of the newest page. If you stop paging at a date, do not go by the first video; look from the fourth on.
+
+Side by side, the two pages tell the account's story: its 20 most popular videos are all from 2022 to 2024, and videos of the past year or so mostly get a few thousand plays. The follower count alone does not show this, so take both pages when you look for accounts to work with.
+
+A page of the most popular costs much less than one of the newest: see the price above. Judge the account by its most popular videos first, then page through the newest. Each video comes with plays, likes, comments, shares and saves; with `view=full` also its length, `ext.duration`.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -97,7 +112,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | With `sort=popular` | $0.0020 per call; at most $0.0020 a call |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -427,4 +442,4 @@ A user that does not exist cannot be told from a user without videos: both retur
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/kuaishou/users/videos/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/kuaishou/users/videos/list/)

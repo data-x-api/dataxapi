@@ -79,7 +79,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 30 
 | The most one call (one page) can cost | $0.0030 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0150 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -351,7 +351,7 @@ More E-commerce data on other platforms: [TikTok Shop product detail](https://da
 
 Amazon endpoints: [Amazon product details](https://dataxapi.com/apis/amazon/products/get/), [Amazon seller offers](https://dataxapi.com/apis/amazon/products/offers/list/), [Amazon product reviews](https://dataxapi.com/apis/amazon/products/reviews/list/), [Amazon product search](https://dataxapi.com/apis/amazon/products/search/), [Amazon stock level](https://dataxapi.com/apis/amazon/products/stock/get/), [Amazon Best Sellers](https://dataxapi.com/apis/amazon/products/trending/), [Amazon AI shopping assistant answers](https://dataxapi.com/apis/amazon/assistant/get/), [Amazon search results with sponsored slots](https://dataxapi.com/apis/amazon/enhanced/products/search/)
 
-How-to guides and answers: [Amazon product data API pricing: 5 services compared](https://dataxapi.com/compare/amazon-product-data-apis/)
+How-to guides and answers: [Amazon product data API pricing: 5 services compared](https://dataxapi.com/compare/amazon-product-data-apis/), [Ecommerce product data APIs: 9 services compared (2026)](https://dataxapi.com/compare/ecommerce-product-data-apis/)
 
 Related: [All Amazon endpoints](https://dataxapi.com/apis/amazon/), [E-commerce data](https://dataxapi.com/categories/commerce/), [The product object's fields](https://dataxapi.com/docs/objects/product/)
 
@@ -371,4 +371,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/amazon/products/trending/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/amazon/products/trending/)

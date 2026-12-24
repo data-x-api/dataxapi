@@ -1,10 +1,10 @@
 # Threads data in your AI
 
-Ask your AI about Threads and it answers with live data: 4 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about Threads and it answers with live data: 5 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-06
+Updated 2026-12-02
 
-- Endpoints: 4 (on Threads, one response shape)
+- Endpoints: 5 (on Threads, one response shape)
 - Price: from $0.0020 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-threads](https://dataxapi.com/skills/dataxapi-threads.zip)
@@ -46,11 +46,11 @@ What happens when you ask about Threads: your AI looks the endpoint up for free,
 
 ## The Threads skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 4 Threads endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 5 Threads endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-threads from https://dataxapi.com/skills/dataxapi-threads.zip.
 
-## All 4 Threads endpoints your AI can call
+## All 5 Threads endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -60,6 +60,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [Threads post search](https://dataxapi.com/apis/threads/posts/search/) | `threads.posts.search` | $0.0020 |
 | [Threads user profile](https://dataxapi.com/apis/threads/users/get/) | `threads.users.get` | $0.0020 |
 | [Threads user posts](https://dataxapi.com/apis/threads/users/posts/list/) | `threads.users.posts.list` | $0.0020 |
+| [Threads user search](https://dataxapi.com/apis/threads/users/search/) | `threads.users.search` | $0.0020 |
 
 [Every Threads price, and what is charged →](https://dataxapi.com/pricing/threads/) · [Threads API](https://dataxapi.com/apis/threads/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -91,4 +92,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/threads/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/threads/)

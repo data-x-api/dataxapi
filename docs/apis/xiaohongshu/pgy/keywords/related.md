@@ -24,6 +24,26 @@ The first 5 rows of a response recorded 2026-10-12 21:42 UTC for 烧烤.
 | rank | 1 |
 | search_index | 2,638,774 |
 
+## Tested: finding words with many searches and few notes among 89
+
+On November 28, 2026 “露营” (camping) returned 89 keywords: 39 people search before it and 50 they search after. 81 came with a search index and a count of notes; dividing the two shows where demand outruns supply:
+
+| Keyword | Search index | Notes | Index ÷ notes |
+| --- | --- | --- | --- |
+| 露营文案 (camping captions) | 435,744 | 19,897 | 21.9 |
+| 露营灯 (camping lights) | 117,156 | 10,600 | 11.1 |
+| 露营车 (camping wagons) | 351,818 | 33,594 | 10.5 |
+| 露营椅 (camping chairs) | 128,969 | 12,909 | 10.0 |
+| 露营穿搭 (camping outfits) | 164,459 | 85,628 | 1.9 |
+| 露营搭子 (camping companions) | 18,469 | 25,323 | 0.7 |
+| 户外 (outdoors) | 305,872 | 591,065 | 0.5 |
+
+Camping captions have 2.6 times the search index of camping outfits and less than a quarter of the notes, so captions are the ones to write first. Use the ratio only to rank ideas; it is not a count of searches.
+
+The two groups serve different ends. Of the 50 searched after, 47 contain “露营” and suit narrower ideas; of those searched before, only 1 does. They are hiking, barbecue, tea around a stove and climbing, which point to neighbouring audiences.
+
+Pick 5 keywords from the answer and ask for each: 6 calls with the first, $0.24. Drop repeats by `keyword` and you have a list of ideas.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -71,7 +91,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0400 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -363,4 +383,4 @@ A keyword the platform has no data for reads like one with no related keywords: 
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/related/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/related/)

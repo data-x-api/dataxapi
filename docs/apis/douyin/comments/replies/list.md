@@ -82,7 +82,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0100 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -211,7 +211,7 @@ Size as sent: 10.2 KB in the standard view (7.4 KB compact, 10.8 KB full).
         "metrics": { "likes": 2308 },
         "post_id": "7235042234252823683",
         "parent_id": "7808984148800124107",
-        "root_id": "7288185174927937448"
+        "root_id": "7808984148800124107"
       },
       // … 19 more
     ]
@@ -385,4 +385,4 @@ A comment that does not exist cannot be told from a comment without replies: bot
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/douyin/comments/replies/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/douyin/comments/replies/list/)

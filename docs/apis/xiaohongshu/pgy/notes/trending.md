@@ -22,6 +22,22 @@ Recorded 2026-11-07 04:28 UTC. Editing inputs does not change this sample. Names
 | 茶商早上醒来发现自己成大毒枭了… | 科… | 302,598 | 1,030 | 6,458,147 | 2026-10-30 04:07 |
 | 遇到这种情况怎么啊！难得点到333的靓号…… | 盒… | 28,251 | 793 | 5,947,650 | 2026-10-27 10:39 |
 
+## Tested: which chart shows small accounts with big hits
+
+On December 10, 2026 we took three charts, one call and 34 notes each. A small account's hit here is a note with over 100,000 reads by an account with under 10,000 followers:
+
+| Chart | Median reads | Median followers of the author | Small accounts' hits |
+| --- | --- | --- | --- |
+| Popular on Xiaohongshu, last 7 days, whole chart | 2,434,000 | 79,000 | 9 |
+| Popular on Xiaohongshu, searched for “家常菜” (home cooking) | 376,000 | 26,000 | 11 |
+| Paid partnerships, searched for “家常菜” | 16,000 | 53,000 | 0 |
+
+To find ideas a small account could use, take the popular chart with your own category word: on the first page of each it gave 11 such notes against 9. The two “家常菜” charts had no note in common; for brand partnerships, use the paid partnership chart.
+
+The category word is matched against the whole note: of the 34 notes for “家常菜”, only 6 had it in the title. Nor is the chart in order of reads: that day's most read note, with 3,259,000, stood tenth. Sort by `metrics.views` yourself.
+
+The 3-day and 7-day charts differ: 12 of the 34 notes on the 3-day chart were not on the 7-day one. One of each every day comes to $2.40 a month.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -101,7 +117,7 @@ Answers come from a shared snapshot refreshed every 10 minutes; `meta.cached` sa
 | The most one call (one page) can cost | $0.0400 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 3 pages: $0.12 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -425,4 +441,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/notes/trending/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/notes/trending/)

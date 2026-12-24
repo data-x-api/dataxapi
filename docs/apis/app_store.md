@@ -62,9 +62,9 @@ Read on 2026-12-22 in the platform's own documents: [Apple: list all customer re
 
 In the App Store link: the digits after `id`, as in `id284882215` at the end of an apps.apple.com address. Or search the name with `app_store.apps.search`; each result has its ID.
 
-### What do 1,000 reviews cost?
+### What does it cost to export an app's reviews?
 
-At 30 a page, 34 pages come to $0.102.
+At 30 a page, the latest 500 from one country take 17 pages, $0.0510.
 
 ### What App Store data can I get through the API?
 
@@ -87,4 +87,4 @@ Per call, no subscription. From $0.0009 a call; each endpoint's page shows its o
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/app_store/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/app_store/)

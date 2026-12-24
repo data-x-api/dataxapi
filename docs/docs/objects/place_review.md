@@ -74,4 +74,4 @@ One item from `google_maps.places.reviews.list`, as recorded 2026-12-02 06:45 UT
 
 ---
 
-Last checked 2026-12-10 06:22 UTC. Catalog revision 0440afb9812c0ce9. [HTML version](https://dataxapi.com/docs/objects/place_review/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/place_review/)

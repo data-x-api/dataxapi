@@ -1,11 +1,11 @@
 # Reddit data in your AI
 
-Ask your AI about Reddit and it answers with live data: 11 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about Reddit and it answers with live data: 13 endpoints through 5 MCP tools or one skill package, from $0.0008 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-06
+Updated 2026-12-02
 
-- Endpoints: 11 (on Reddit, one response shape)
-- Price: from $0.0020 (each endpoint at its own price; a failed call is free)
+- Endpoints: 13 (on Reddit, one response shape)
+- Price: from $0.0008 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-reddit](https://dataxapi.com/skills/dataxapi-reddit.zip)
 
@@ -46,11 +46,11 @@ What happens when you ask about Reddit: your AI looks the endpoint up for free, 
 
 ## The Reddit skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 11 Reddit endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 13 Reddit endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-reddit from https://dataxapi.com/skills/dataxapi-reddit.zip.
 
-## All 11 Reddit endpoints your AI can call
+## All 13 Reddit endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -67,6 +67,8 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [Reddit community profile](https://dataxapi.com/apis/reddit/subreddits/get/) | `reddit.subreddits.get` | $0.0020 |
 | [Reddit user active communities](https://dataxapi.com/apis/reddit/users/subreddits/list/) | `reddit.users.subreddits.list` | $0.0020 |
 | [Reddit video transcript](https://dataxapi.com/apis/reddit/posts/transcript/get/) | `reddit.posts.transcript.get` | $0.0020 |
+| [Reddit community search](https://dataxapi.com/apis/reddit/subreddits/posts/search/) | `reddit.subreddits.posts.search` | $0.0008 |
+| [Reddit user comments](https://dataxapi.com/apis/reddit/users/comments/list/) | `reddit.users.comments.list` | $0.0020 |
 
 [Every Reddit price, and what is charged →](https://dataxapi.com/pricing/reddit/) · [Reddit API](https://dataxapi.com/apis/reddit/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -74,7 +76,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 
 ### What does it cost to ask about Reddit?
 
-Finding endpoints, reading their parameters and reading on in a result are free. A call costs $0.0020, each Reddit endpoint at its own price. A call that fails is never charged.
+Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0008, each Reddit endpoint at its own price. A call that fails is never charged.
 
 ### Do I need a Reddit account?
 
@@ -98,4 +100,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120. [Page](https://dataxapi.com/mcp/reddit/)
+Generated from catalog revision 77ee6af28bb1a495, price book 132. [Page](https://dataxapi.com/mcp/reddit/)

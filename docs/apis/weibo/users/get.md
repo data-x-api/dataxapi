@@ -24,6 +24,22 @@ Recorded 2026-10-12 18:59 UTC. Editing inputs does not change this sample. Names
 | Posts | 29,919 |
 | Following | 597 |
 
+## Tested: two readings a few days apart show an account's real engagement
+
+One reading gives totals only; the difference between two shows how the account is doing now. A national news account, read on November 29 and December 2, 2026, about 3.2 days apart, with `view=full`:
+
+| What to look at | Nov 29 | Dec 2 | Change |
+| --- | --- | --- | --- |
+| Followers, `metrics.followers` | 158,273,336 | 158,283,787 | 10,451 |
+| Posts, `metrics.posts` | 155,931 | 156,085 | 154 |
+| Reposts, comments and likes together, `ext.interactions` | 4,014,276,034 | 4,015,826,440 | 1,550,406 |
+| Reposts, `ext.reposts_received` | 1,199,536,382 | 1,200,384,990 | 848,608 |
+| Comments, `ext.comments_received` | 277,987,452 | 278,073,987 | 86,535 |
+
+So it posts about 48 times a day and gained 1.55 million interactions in just over three days, more than half of them reposts. Against 158 million followers it gained some 10,000: when you choose accounts to work with, recent engagement says more than the follower count.
+
+For a weekly report, one reading a week for each account is enough: 100 accounts, four times a month, come to $0.80. Store the time of each reading, so you know how many days lie between two.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -80,7 +96,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -344,4 +360,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/weibo/users/get/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/weibo/users/get/)

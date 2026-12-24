@@ -9,7 +9,7 @@
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页 10 条, 一页，带翻下一页的游标
 - 返回应用或商家评价，预览结构，以后可能调整
-- [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=yelp.places.reviews.list&params=%7B%22id%22%3A%22PZQ0T6tmCzUIdC_Sr7Y_Yw%22%7D)
+- [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=yelp.places.reviews.list&params=%7B%22id%22%3A%22qsvPv_kG54edl-pOF9mDbA%22%7D)
 - 英文名：[Yelp reviews API](https://dataxapi.com/apis/yelp/places/reviews/list/)
 
 ## 能拿到什么
@@ -26,7 +26,7 @@
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `id` | 文本 | 是 | 路径里第一个资源的编号。示例：`PZQ0T6tmCzUIdC_Sr7Y_Yw`。 |
+| `id` | 文本 | 是 | 路径里第一个资源的编号。示例：`qsvPv_kG54edl-pOF9mDbA`。 |
 | `query` | 文本 |  | 搜索词。示例：`coffee`。 |
 | `cursor` | 文本 |  | 上一页返回的游标。把上一页的 `page.next_cursor` 原样带上。每翻一页按一次调用收费。 |
 | `limit` | 整数 |  | 要多少条，1 到 100。超过一页时服务端替你翻：按 limit ÷ 10 向上取整翻页，最多 10 页，每翻一页按一次调用收费。 |
@@ -74,7 +74,7 @@
 | 一次调用（一页）最高扣费 | $0.0003 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 10 页：一次请求最多 $0.0030；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-23 01:25 UTC，按价目版本 120，2026-12-22 23:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 01:00 UTC，按价目版本 132，2026-12-24 00:56 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -125,7 +125,7 @@
 
 ```bash
 curl -G "https://api.dataxapi.com/v1/yelp/places/reviews/list" \
-  --data-urlencode "id=PZQ0T6tmCzUIdC_Sr7Y_Yw" \
+  --data-urlencode "id=qsvPv_kG54edl-pOF9mDbA" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY"
 ```
 
@@ -136,7 +136,7 @@ curl -G "https://api.dataxapi.com/v1/yelp/places/reviews/list" \
 from dataxapi import DataXAPI
 
 dx = DataXAPI()  # reads DATAXAPI_API_KEY
-result = dx.yelp.places.reviews.list(id="PZQ0T6tmCzUIdC_Sr7Y_Yw")
+result = dx.yelp.places.reviews.list(id="qsvPv_kG54edl-pOF9mDbA")
 print(result["data"]["items"])
 ```
 
@@ -147,14 +147,14 @@ print(result["data"]["items"])
 import { DataXAPI } from "@dataxapi/sdk";
 
 const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
-const result = await dx.yelp.places.reviews.list({ id: "PZQ0T6tmCzUIdC_Sr7Y_Yw" });
+const result = await dx.yelp.places.reviews.list({ id: "qsvPv_kG54edl-pOF9mDbA" });
 console.log(result.data.items);
 ```
 
 ### 命令行
 
 ```bash
-dataxapi call yelp.places.reviews.list id=PZQ0T6tmCzUIdC_Sr7Y_Yw
+dataxapi call yelp.places.reviews.list id=qsvPv_kG54edl-pOF9mDbA
 ```
 
 ### MCP
@@ -365,4 +365,4 @@ $0.0003 一次。一次调用（一页）最高扣费 $0.0003。带 limit 一次
 
 ---
 
-最后核对于 2026-12-23 01:25 UTC。目录修订号 973ccc0e2a65106f。 [网页版](https://dataxapi.com/zh/apis/yelp/places/reviews/list/)
+最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/yelp/places/reviews/list/)

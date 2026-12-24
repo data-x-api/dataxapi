@@ -1,13 +1,13 @@
 # Douyin user videos API
 
-Get a page of the videos a Douyin account has posted, newest first: caption, engagement counts, time posted. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
+Get a page of the videos a Douyin account has posted, newest first: caption, engagement counts, time posted. About 20 items a call, 23 at most; $0.0020 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/douyin/users/videos/list`
 - ID: `douyin.users.videos.list`
 - Also known as: douyin user posts, douyin account videos
 - Price: $0.0020 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: 20 a page, a page, with a cursor for the next
+- Returns: up to 23 a page, a page, with a cursor for the next
 - Returns the standard post object, the same on every platform
 - Need the user ID? [Douyin video detail](https://dataxapi.com/apis/douyin/videos/get/) → `author.id` · $0.0040 for one call each
 - `id` is in the link: `douyin.com/user/<id>`. Or pass the whole link as `url`.
@@ -23,6 +23,21 @@ Recorded 2026-10-29 11:25 UTC. Editing inputs does not change this sample. Names
 | 谁能拒绝深夜失眠的时候，刷上一集解压的荒野建造呢… | 荒… | 9,137 | 822 | 2,501 | 2026-10-28 13:00 |
 | 在如此极寒的天气下，居住在这样的庇护所中生存一晚，你愿意… | 荒… | 21,391 | 3,387 | 3,403 | 2026-10-26 13:30 |
 | 谁能拒绝晚上失眠的时候，刷上一集解压的荒野建造呢… | 荒… | 15,242 | 5,902 | 3,202 | 2026-10-25 13:00 |
+
+## Tested: how many pages it takes to get all of an account's videos
+
+No Douyin account or login is needed: a profile link is enough. Two accounts we read in December 2026:
+
+| Account | Pages | What came back | Posted | Cost |
+| --- | --- | --- | --- | --- |
+| A new account, read to the end | 2 | 38 videos, all it has | August to December 2026 | $0.0040 |
+| An older account, 12 pages of it | 12 | 240 videos, no repeats | February 2025 to December 2026 | $0.0240 |
+
+Pinned videos come first on the first page, so it can hold a few more: we have seen 23, of which 3 were pinned. Pinned videos are often old. If you stop paging at a date, set them aside by `is_pinned` first, or you will stop on page one by mistake.
+
+Counts keep moving: when we read 160 of the older account's videos again two days later, the likes of 145 had changed. To follow a trend, store the time of each reading with it.
+
+For play counts, pass the `id` from this list to `douyin.videos.metrics`, $0.0020 a call.
 
 ## Parameters
 
@@ -88,7 +103,7 @@ Typical size of one item: `compact` 593 B, `standard` 867 B, `full` 1.9 KB (meas
 
 ## Paging
 
-20 items a page. The page size is the platform's; with `limit` one request gets several pages, at most 5, each charged as one call ($0.002), so at most $0.01.
+About 20 items a page, 23 at most. The page size is the platform's; with `limit` one request gets several pages, at most 5, each charged as one call ($0.002), so at most $0.01.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -103,7 +118,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0100 at most; with `X-Max-Price`, only the pages it covers |
 | Called with a video link | one lookup more: `douyin.videos.get`, $0.0020 now; with it, $0.0040 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -432,7 +447,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-20 items a page. The page size is the platform's; with limit one request gets several pages, at most 5, each charged as one call ($0.002), so at most $0.01. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 20 items a page, 23 at most. The page size is the platform's; with limit one request gets several pages, at most 5, each charged as one call ($0.002), so at most $0.01. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -440,4 +455,4 @@ An account that does not exist cannot be told from an account without videos: bo
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/douyin/users/videos/list/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/douyin/users/videos/list/)

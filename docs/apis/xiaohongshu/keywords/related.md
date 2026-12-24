@@ -23,6 +23,19 @@ The first 4 rows of a response recorded 2026-11-06 16:42 UTC for 露营必备清
 | relation | suggestion |
 | rank | 1 |
 
+## Tested: turning one word into a list of long-tail keywords
+
+On November 26, 2026 “滑雪装备” (ski gear) returned 15 suggestions in one call, among them “滑雪装备一套下来多少钱” (what a full set costs), “滑雪装备入门先买什么” (what a beginner should buy first), “滑雪装备品牌排行” (brand ranking) and “滑雪装备租借” (renting). The words show what people want to buy, what stops them, and whether they would rather rent.
+
+| What we did | Calls | What came back | Cost |
+| --- | --- | --- | --- |
+| One word, “滑雪装备” | 1 | 15 keywords | $0.0200 |
+| Two levels from “围炉煮茶” (tea around a stove): the word, then two of its suggestions | 3 | 30 keywords, 28 new after repeats | $0.0600 |
+
+The order means something: when we asked for “滑雪装备” again two minutes later, the first 6 were the same and in the same order, and 12 of the 15 matched. Store the rank and the date with each keyword and ask again in a week to see which are climbing.
+
+Do not take one platform's words for all of them: “露营装备” (camping gear) gave 4 on Douyin, 10 on Xiaohongshu and 9 on WeChat search, 21 different keywords of which only 2 appeared on two platforms. Douyin's are `douyin.keywords.related`, WeChat's `wechat.keywords.related`.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -68,7 +81,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -361,4 +374,4 @@ A keyword Xiaohongshu has no suggestions for returns an empty result, never a no
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/xiaohongshu/keywords/related/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/xiaohongshu/keywords/related/)

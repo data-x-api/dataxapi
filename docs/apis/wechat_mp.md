@@ -4,7 +4,7 @@
 
 > 10 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 973ccc0e2a65106f, price book 120.
+Generated from catalog revision 77ee6af28bb1a495, price book 132.
 
 ## Common starting points
 
@@ -17,7 +17,7 @@ Generated from catalog revision 973ccc0e2a65106f, price book 120.
 
 ## wechat_mp.accounts.articles.list
 
-Get a page of the articles a WeChat Official Account published, newest first: title, digest, link, time published. Each also says whether it was the lead article or one below, its format and cover. The page's articles tab by default; its videos or pictures tab when asked. About 10 items a call, 20 at most; $0.0200 per call. Errors, timeouts and objects that do not exist are not charged.
+Get a page of the articles a WeChat Official Account published, newest first: title, digest, link, time published. Each also says whether it was the lead article or one below, its format and cover. The page's articles tab by default; its videos or pictures tab when asked. About 10 items a call, 80 at most; $0.0200 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Name: WeChat Official Account articles API
 - Request: `GET /v1/wechat_mp/accounts/articles/list`

@@ -22,6 +22,22 @@ Recorded 2026-10-12 19:10 UTC. Editing inputs does not change this sample. Names
 | There is a… | 🆅… | 74 | 7 | 1,041 | 2026-10-05 14:02 |
 | Today’s weather forecast … Extre… | 🏛… | 24,819 | 819 | 1,645,722 | 2026-03-18 19:03 |
 
+## Tested: the most popular and the newest posts for the same words hardly overlap
+
+From November 27 to December 23, 2026 we ran 1,426 searches of our own; 884 returned a full page of 20. Taking one page in each order for the same words, at most 1 post of 20 was in both:
+
+| Search terms | The 20 posts of `sort=latest` | The 20 posts of `sort=popular` |
+| --- | --- | --- |
+| Seedance | All posted within 13 minutes of the search | Median age 4 days, median likes 471 |
+| 数字人 口播 (AI avatar videos) | All within 4.4 hours, median likes 1 | Median age 17 days, median likes 128 |
+| GEO优化 lang:zh (AI search optimization, in Chinese) | All within 9 hours, median likes 1 | Median age 45 days, median likes 108.5 |
+
+Use `latest` to monitor and `popular` to find posts worth studying. For a busy word one page of `latest` covers only minutes, so call it at intervals and drop repeats by `id`.
+
+X's own operators work inside `query`. The ones we use most: `min_faves:100` for well-liked posts only; `since:2026-12-01` for dates; `lang:en` for a language; `from:handle since:… -filter:replies` for one account's own posts without its replies.
+
+Cost: 1,000 posts are 50 pages, $0.10; one page an hour for one term is 720 calls a month, $1.44.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -98,7 +114,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0100 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-23 01:25 UTC, under price book 120, in effect since 2026-12-22 23:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 01:00 UTC, under price book 132, in effect since 2026-12-24 00:56 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -423,4 +439,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-23 01:25 UTC. Catalog revision 973ccc0e2a65106f. [HTML version](https://dataxapi.com/apis/x/posts/search/)
+Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/x/posts/search/)
