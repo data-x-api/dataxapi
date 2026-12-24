@@ -23,7 +23,7 @@ On Windows use `py` for `python3` and `copy` for `cp`.
 
 ## Transcripts of a whole YouTube channel
 
-Add `--plan` to see the price first. This is what the run printed on December 24, 2026, with the middle left out:
+Add `--plan` to see the price first. It spends nothing: it gives the price of a page of the channel's list and the most the 20 videos can cost. This is what the run itself printed on December 24, 2026, with the middle left out:
 
 ```text
 YouTube · NASA: latest 20 videos, 1 page(s) read, $0.002 spent on this step
