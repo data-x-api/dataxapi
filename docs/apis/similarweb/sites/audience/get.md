@@ -1,6 +1,6 @@
 # Similarweb website audience demographics API
 
-Look up who visits a website by domain: gender split, six age groups, and the other sites, topics and categories its visitors like. Submit first, then fetch the result by the ID returned: usually 40 to 60 seconds, about a minute and a half for a few sites. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+Look up who visits a website by domain: gender and age split, and the sites, topics and categories they like. Submit, then fetch the result by ID: usually 40 to 60 seconds, at times 90. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Endpoint: `POST https://api.dataxapi.com/v1/similarweb/sites/audience/get`
 - ID: `similarweb.sites.audience.get`
@@ -25,7 +25,7 @@ The first 2 rows of a response recorded 2026-12-24 16:51 UTC.
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `domain` | text | Yes | Only the website's domain, such as example.com, without https:// or a path. Figures are estimates for the whole site; a single article or page address cannot be looked up. Small sites may have no gender or age. Once submitted, ask by the ID returned every few seconds; the result usually takes 40 to 60 seconds. Example: `example.org`. |
+| `domain` | text | Yes | Only the website's domain, such as example.com, without https:// or a path. Figures are for the whole site; a single page cannot be looked up. Small sites may have no gender or age. Example: `example.org`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -41,15 +41,15 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | --- | --- | --- | --- | --- |
 | `domain` | text | Domain. | `compact` | Yes |
 | `snapshot` | time | Reporting month. | `compact` | Yes |
-| `male_share` | number | Share of visitors who are men (0 to 1); null where there is no figure. | `compact` | Yes |
-| `female_share` | number | Share of visitors who are women (0 to 1); null where there is no figure. | `compact` | Yes |
-| `age_distribution` | list of object | Visitors aged 18 and over by age, youngest first, in six groups; null where there is no figure. | `compact` | Yes |
+| `male_share` | number | Share of men (0 to 1); null if unknown. | `compact` | Yes |
+| `female_share` | number | Share of women (0 to 1); null if unknown. | `compact` | Yes |
+| `age_distribution` | list of object | Visitors aged 18 and over in six age groups, youngest first; null if unknown. | `compact` | Yes |
 | `age_distribution[].min_age` | integer | Youngest age in the group. | `compact` | Yes |
 | `age_distribution[].max_age` | integer | Oldest age in the group; null for 65 and over. | `compact` | Yes |
 | `age_distribution[].share` | number | Share of visitors (0 to 1). | `compact` | Yes |
 | `interested_websites` | list of text | Other websites these visitors go to, five at most. | `compact` | Yes |
 | `interested_topics` | list of text | Topics these visitors are interested in, five at most. | `compact` | Yes |
-| `interested_categories` | list of text | Site categories these visitors browse, the group and the category in it separated by a slash, five at most. | `compact` | Yes |
+| `interested_categories` | list of text | Site categories these visitors browse, as group/category, five at most. | `compact` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
@@ -71,7 +71,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -387,4 +387,4 @@ A site with little traffic may have no such estimate: male_share, female_share a
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/similarweb/sites/audience/get/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/similarweb/sites/audience/get/)

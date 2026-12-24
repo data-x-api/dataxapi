@@ -1,9 +1,9 @@
 {
- "revision": "a5521a27adf54a12",
- "generated_from": "catalog revision a5521a27adf54a12, price book 158",
+ "revision": "2ab257e9aaf88344",
+ "generated_from": "catalog revision 2ab257e9aaf88344, price book 161",
  "prices": {
-  "version": "158",
-  "effective_at": "2026-12-24T20:31:36.046Z",
+  "version": "161",
+  "effective_at": "2026-12-24T22:45:05.588Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",

@@ -1,0 +1,93 @@
+# Use DataXAPI in n8n
+
+Give n8n public data from 89 platforms. Fill in 4 fields once: 5 tools, 495 endpoints, from $0.0003 a call, and a failed call is never charged. Can n8n read Xiaohongshu and Douyin? Yes: once connected it reads their public data itself, in three steps.
+
+Updated 2026-11-25
+
+The address n8n connects to: `https://api.dataxapi.com/mcp`. One address and one header: your API key as a bearer token.
+
+## Set it up
+
+Three steps inside n8n. Written from the client's own documentation.
+
+1. Open the place MCP servers are added: The MCP Client Tool node, attached as a tool to an AI Agent node of a workflow
+
+2. Fill in the fields: Each as written here. The key is typed into the client and kept by it.
+
+| Field | Value |
+| --- | --- |
+| Endpoint | https://api.dataxapi.com/mcp |
+| Server Transport | HTTP Streamable |
+| Authentication | Bearer Auth |
+| Credential for Bearer Auth → Bearer Token | your API key |
+
+3. Save, then ask it to list the tools: You should get the five below.
+
+## Check access
+
+Listing tools and checking prices with find are free. To verify authorization, use account with {"what":"balance"} on the same MCP connection. No paid call is needed.
+
+> List the DataXAPI tools.
+
+DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 495 endpoints on 89 platforms.
+
+## A first conversation
+
+A question, the calls it made, and what each one cost.
+
+> What has @nasa posted on TikTok lately?
+
+|  |  |  |
+| --- | --- | --- |
+| `find({ query: "tiktok account recent videos" })` | Found tiktok.users.videos.list · TikTok user videos · $0.0020 a call | Free |
+| `call({ capability: "tiktok.users.videos.list", username: "nasa", max_price: "0.01" })` | Up to 10 videos · compact view | $0.0020 |
+
+2 tool calls · 1 charged · $0.0020
+
+## Tips for n8n
+
+- **Use a dedicated key.** Create a key named “n8n” with a daily budget in the console. When the budget is used up, calls stop; nothing else on your account is touched.
+- **Let the free tools run without asking.** If n8n asks before it runs a tool, allow `find`, `describe`, `read_more` and `account`. Leave `call` on “ask” if you want to approve every charge.
+- **Answers fit the context.** A DataXAPI answer stops at about 20 KB on an item boundary and says how to read on; `read_more` gets the rest at no charge.
+- **Cap what a call may cost.** Ask it to pass `max_price` with every call. A call that could cost more is refused before anything is charged.
+
+## What to know about n8n
+
+- n8n's own page for the node still names an “SSE Endpoint”, the field of its first version. The node as it is now has Endpoint and Server Transport: choose HTTP Streamable.
+- In the Bearer Auth credential, the token is your key alone, without the word Bearer.
+
+### The first call
+
+Run the workflow from its chat trigger and ask the AI Agent: “Use DataXAPI to find this week's top Xiaohongshu notes on camping”.
+
+From n8n's own documentation, read on 2026-10-29. Menus move: if a step differs, the client's page is right.
+
+- https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/
+- https://github.com/n8n-io/n8n/blob/master/packages/@n8n/nodes-langchain/nodes/mcp/McpClientTool/McpClientTool.node.ts
+
+## If something is off
+
+| What you see | Why | Fix |
+| --- | --- | --- |
+| n8n does not list the DataXAPI tools | n8n was started before the entry was added, or the address is not the one above. | Check the entry, then quit n8n and start it again. |
+| `find` works, `call` says `unauthorized` | The key did not reach the service from n8n. The two free tools need no key, so they still answer. | Check that the key is where the entry reads it from, and that it starts with `dx_`. Then restart. |
+| `call` says `insufficient_balance` or `key_budget_exceeded` | The balance, or this key's budget, does not cover the price of the call. Nothing was charged. | Ask it to run `account`, then top up or raise the key's budget. |
+
+## All clients
+
+- [Use DataXAPI in Claude Code](claude-code.md)
+- [Use DataXAPI in Cursor](cursor.md)
+- [Use DataXAPI in Codex](codex.md)
+- [Use DataXAPI in Cherry Studio](cherry-studio.md)
+- [Use DataXAPI in Trae](trae.md)
+- [Use DataXAPI in Coze (扣子)](coze.md)
+- [Use DataXAPI in Dify](dify.md)
+- [Use DataXAPI in ChatGPT](chatgpt.md)
+- [Use DataXAPI in Claude](claude.md)
+- [Use DataXAPI in Feishu (Lark)](feishu.md)
+- [MCP](https://dataxapi.com/mcp/?ref=gh-answers)
+- [What an agent reads to set itself up](https://dataxapi.com/agents/?ref=gh-answers)
+
+---
+
+Generated from catalog revision 2ab257e9aaf88344, price book 161. [Page](https://dataxapi.com/integrations/n8n/?ref=gh-answers)

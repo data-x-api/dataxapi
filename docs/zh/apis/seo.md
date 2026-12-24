@@ -17,7 +17,7 @@ DataXAPI 用域名查权重（DR）、自然流量、外链和引用域名数，
 
 - [域名权重与自然流量](https://dataxapi.com/zh/apis/seo/domains/metrics.md)：用域名一次查权重（DR）、每月自然流量、流量价值、外链数和引用域名数。
 - [域名外链列表](https://dataxapi.com/zh/apis/seo/domains/backlinks/list.md)：用域名列出指向它的外链：来源网页、目标网页、标题、锚文本和来源域名的权重。
-- [网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list.md)：用域名查它在 Google（美国）有排名的关键词：名次、月搜索量、难度和落地页，一次最多 100 个。
+- [网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list.md)：用域名查它在 Google（默认美国，可换国家和语言）有排名的关键词：名次、月搜索量、难度和落地页，一页最多 100 个。
 - [关键词拓展与难度](https://dataxapi.com/zh/apis/seo/keywords/related.md)：输入一个词和国家，拿到相关词和大家常问的问题，附搜索量区间和难度，一次最多 40 个。
 
 ## 接口
@@ -55,7 +55,7 @@ DataXAPI 用域名查权重（DR）、自然流量、外链和引用域名数，
 
 ## 调用前要知道的
 
-- **每页条数**：列表每页 20 到 100 条，各接口不同。每个列表只有一页，没有下一页可取。
+- **每页条数**：列表每页 20 到 100 条，各接口不同。3 个列表里有 1 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
 - **给不了的字段**：4 个接口都能填满它返回的对象的每个字段。
 
 ## 常见问题
@@ -86,4 +86,4 @@ DataXAPI 用域名查权重（DR）、自然流量、外链和引用域名数，
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/seo/)
+最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/apis/seo/)

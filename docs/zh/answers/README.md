@@ -1,4 +1,4 @@
-# 常见问题：250 个，按平台找
+# 常见问题：252 个，按平台找
 
 每篇先回答能不能做、多少钱，再给接口和能直接跑的命令；录过返回的，附上返回样例。要带脚本的完整做法看[按任务找教程](../guides/README.md)，要按数据类型找看[数据类型](../data-types/README.md)。
 
@@ -185,19 +185,6 @@
 - [抖音星图是什么？通过 API 能拿到哪些达人数据？](what-is-douyin-xingtu.md)
 - [抖音接口怎么选：搜索、账号、评论各用哪个](which-douyin-api-to-use.md)
 
-## TikTok
-
-- [ChatGPT 能读 TikTok 吗？](can-chatgpt-read-tiktok.md)
-- [TikTok 评论怎么导出 CSV](export-tiktok-comments-csv.md)
-- [做出海营销，海外社媒数据用什么 API 划算：X、TikTok、Instagram、YouTube、Reddit 每 1,000 条价格对比](social-media-data-api-price-per-1000-posts.md)
-- [TikTok 广告资料库怎么批量查](tiktok-ad-library-bulk-search.md)
-- [TikTok 达人的粉丝数和视频数据怎么批量查？一批账号的粉丝、获赞、近期播放和互动率](tiktok-creators-followers-video-stats-bulk.md)
-- [TikTok 数据 API 替代方案（2026）：每 1,000 条视频、评论多少钱，逐家对比](tiktok-data-api-alternatives-price-per-1000-videos.md)
-- [TikTok 账号的粉丝来自哪些国家？粉丝国家和语言分布怎么查](tiktok-follower-countries.md)
-- [怎么查一个 TikTok、Instagram 账号是哪国的、哪年注册的](tiktok-instagram-account-country-and-age.md)
-- [TikTok Shop 热销榜怎么用接口拿？官方接口和第三方有什么区别](tiktok-shop-best-sellers-api.md)
-- [不要卖家授权，怎么用 API 取 TikTok Shop 的商品数据？](tiktok-shop-product-data-api.md)
-
 ## 微博
 
 - [热榜 API：抖音热搜、微博热搜、知乎热榜、B站热门怎么用程序取](china-trending-api.md)
@@ -210,6 +197,20 @@
 - [微博 mid、uid、bid 是什么？怎么从链接里拿](weibo-mid-uid-bid.md)
 - [微博爬虫被封之后怎么办](weibo-scraper-blocked.md)
 - [微博视频的播放量怎么用 API 取？](weibo-video-play-count.md)
+- [怎么查以前某一天的微博热搜？历史榜单免费下载，也能查一个话题哪天上过榜](weibo-hot-search-history.md)
+
+## TikTok
+
+- [ChatGPT 能读 TikTok 吗？](can-chatgpt-read-tiktok.md)
+- [TikTok 评论怎么导出 CSV](export-tiktok-comments-csv.md)
+- [做出海营销，海外社媒数据用什么 API 划算：X、TikTok、Instagram、YouTube、Reddit 每 1,000 条价格对比](social-media-data-api-price-per-1000-posts.md)
+- [TikTok 广告资料库怎么批量查](tiktok-ad-library-bulk-search.md)
+- [TikTok 达人的粉丝数和视频数据怎么批量查？一批账号的粉丝、获赞、近期播放和互动率](tiktok-creators-followers-video-stats-bulk.md)
+- [TikTok 数据 API 替代方案（2026）：每 1,000 条视频、评论多少钱，逐家对比](tiktok-data-api-alternatives-price-per-1000-videos.md)
+- [TikTok 账号的粉丝来自哪些国家？粉丝国家和语言分布怎么查](tiktok-follower-countries.md)
+- [怎么查一个 TikTok、Instagram 账号是哪国的、哪年注册的](tiktok-instagram-account-country-and-age.md)
+- [TikTok Shop 热销榜怎么用接口拿？官方接口和第三方有什么区别](tiktok-shop-best-sellers-api.md)
+- [不要卖家授权，怎么用 API 取 TikTok Shop 的商品数据？](tiktok-shop-product-data-api.md)
 
 ## 知乎
 
@@ -347,3 +348,7 @@
 ## Yelp
 
 - [Trustpilot、Yelp、Tripadvisor、Airbnb 的评价怎么用接口拿？](trustpilot-yelp-tripadvisor-reviews-api.md)
+
+## YouTube
+
+- [youtube-transcript-api 报 RequestBlocked、IpBlocked 怎么办？本地能跑、服务器上取不到字幕](youtube-transcript-api-blocked.md)

@@ -88,7 +88,7 @@ Answers come from a shared snapshot refreshed every 10 minutes; `meta.cached` sa
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.0200 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -295,4 +295,4 @@ About 9 items a page, 10 at most. The page size is the platform's; with limit on
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/douyin/videos/trending/high_like/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/douyin/videos/trending/high_like/)

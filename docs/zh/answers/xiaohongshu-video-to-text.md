@@ -48,6 +48,8 @@ python3 transcripts.py --file links.txt
 python3 transcripts.py --creator https://www.xiaohongshu.com/user/profile/60963da8000000000100b971 --latest 10
 ```
 
+装了 uv 的不用下载代码，把 `python3 transcripts.py` 换成 `uvx bulk-video-transcripts`，后面照写。
+
 ## 平台没给字幕的视频怎么转文字？
 
 用转文字接口 `xiaohongshu.videos.transcript.get`，传笔记链接、分享文案或编号：有平台字幕的直接用字幕，没有的识别语音，都返回全文、每一句的起止时间和现成的 SRT 字幕，要区分说话人就加 `speakers: "yes"`。每次 $0.02，识别语音的另按视频时长每分钟 $0.0038，不足一分钟按一分钟，用平台字幕的不另收；没人说话、失败不收费。
@@ -56,7 +58,7 @@ python3 transcripts.py --creator https://www.xiaohongshu.com/user/profile/60963d
 
 5 分钟以内的视频当场返回文字。5 分钟到 2 小时的先回一个 `job`，`status` 是 `processing`：过 `retry_after_seconds` 秒后带着 `job` 再调同一个接口取文字，提交后 24 小时内有效，价格一样，只在取到文字时收。
 
-一个博主的视频批量转：先用 `xiaohongshu.users.notes.list` 翻页拿到他的笔记（一页 $0.02），再把其中视频笔记的编号或链接逐条传给 `xiaohongshu.videos.transcript.get`。不写代码也行：装上现成的 Skill [博主视频转文字](https://dataxapi.com/zh/skills/creator-transcripts/?ref=gh-answers)，跟你的 AI 说是哪个博主，它取最近的作品，把 5 分钟以内的逐条转成文字，排成一张表。
+一个博主的视频批量转：先用 `xiaohongshu.users.notes.list` 翻页拿到他的笔记（一页 $0.02），再把其中视频笔记的编号或链接逐条传给 `xiaohongshu.videos.transcript.get`。不写代码也行：装上现成的 Skill [博主视频转文字](../skills/creator-transcripts.md)，跟你的 AI 说是哪个博主，它取最近的作品，把 5 分钟以内的逐条转成文字，排成一张表。
 
 要视频文件本身，用 `xiaohongshu.videos.media.get`（一次 $0.02），给每档无水印文件和备用地址，地址不用带请求头；打不开（403）或过期了就换 `backup_urls`，都打不开了再调一次拿新地址。别的平台的文件带了 `headers` 的（比如 B 站要带 Referer），取文件时把这些请求头一起带上。
 

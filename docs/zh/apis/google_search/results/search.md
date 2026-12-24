@@ -14,13 +14,14 @@
 
 ## 能拿到什么
 
-数字、价格和日期录制于 2026-12-17 23:38 UTC，名称和文字为示意。
+数字、价格和日期录制于 2026-12-24 21:44 UTC，名称和文字为示意。
 
 | 字段 | 内容 |
 | --- | --- |
 | 标题 | Ceramic pour over: a beginner's guide in 8 minutes |
 | 结果摘要 | My honest take on ceramic pour over, a month in. |
 | 本页位置 | 1 |
+| Google 在这一页给出的相关搜索词 | ceramic pour over for beginners、ceramic pour over near me |
 
 ## 参数
 
@@ -47,13 +48,16 @@
 | `title` | 文本 | 标题。 | `compact` | 有 |
 | `position` | 整数 | 本页位置，从 1 起。 | `compact` | 有 |
 | `snippet` | 文本 | 结果摘要。 | `standard` | 有 |
+| `published_at` | 时间 | 网页的发布日期；来源没给时为 null。 | `compact` | 这个接口不提供 |
+| `excerpt` | 文本 | 网页正文里和搜索词相关的片段，最长约 2,000 字，保留 Markdown 格式。长文本：精简档只保留前 500 个字符，并在 `warnings` 里写明。 | `standard` | 这个接口不提供 |
+| `related_searches` | 文本列表 | Google 在这一页给出的相关搜索词；是整页的，只放在第一条结果里，其余为 null。 | `standard` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 148 B、`standard` 372 B、`full` 372 B（按 2026-12-17 23:38 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 153 B、`standard` 354 B、`full` 354 B（按 2026-12-24 21:44 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -71,7 +75,7 @@
 | 一次调用（一页）最高扣费 | $0.0009 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 10 页：一次请求最多 $0.0090；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 22:54 UTC，按价目版本 161，2026-12-24 22:45 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -172,9 +176,9 @@ dataxapi call google_search.results.search 'query=ceramic pour over'
 
 ### 200
 
-取自 2026-12-17 23:38 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
+取自 2026-12-24 21:44 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 3.3 KB（精简 1.6 KB，完整 3.3 KB）。
+返回大小：标准档 3.2 KB（精简 1.7 KB，完整 3.2 KB）。
 
 ```jsonc
 {
@@ -186,14 +190,19 @@ dataxapi call google_search.results.search 'query=ceramic pour over'
         "url": "https://www.dataxapi.com/examples/1966862550875733",
         "title": "Ceramic pour over: a beginner's guide in 8 minutes",
         "position": 1,
-        "snippet": "My honest take on ceramic pour over, a month in."
+        "snippet": "My honest take on ceramic pour over, a month in.",
+        "related_searches": [
+          "ceramic pour over for beginners",
+          "ceramic pour over near me",
+          // … 另有 6 条
+        ]
       },
       // … 另有 7 条
     ]
   },
   "page": {
     "next_cursor": "c1.HRtsfIpQdMOrZSL80aDtTii1yREFc4HU0pi6GeU-",
-    "cursor_expires_at": "2026-12-18T00:38:27.000Z",
+    "cursor_expires_at": "2026-12-24T22:44:31.000Z",
     "has_more": true,
     "returned": 8
   },
@@ -201,10 +210,10 @@ dataxapi call google_search.results.search 'query=ceramic pour over'
   "meta": {
     "capability": "google_search.results.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:38:27.000Z",
+    "fetched_at": "2026-12-24T21:44:31.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": {},
+    "unavailable": { "published_at": "capability", "excerpt": "capability" },
     "billing": {
       "amount": "0.0009",
       "currency": "USD",
@@ -218,7 +227,7 @@ dataxapi call google_search.results.search 'query=ceramic pour over'
 
 取自 2026-12-17 23:40 UTC 录下的真实返回。请求号和余额是示意。
 
-返回大小：标准档 411 B（精简 411 B，完整 411 B）。
+返回大小：标准档 461 B（精简 461 B，完整 461 B）。
 
 ```jsonc
 {
@@ -238,7 +247,7 @@ dataxapi call google_search.results.search 'query=ceramic pour over'
     "fetched_at": "2026-12-17T23:40:10.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": {},
+    "unavailable": { "published_at": "capability", "excerpt": "capability" },
     "billing": {
       "amount": "0.0009",
       "currency": "USD",
@@ -350,4 +359,4 @@ $0.0009 一次。一次调用（一页）最高扣费 $0.0009。带 limit 一次
 
 ---
 
-最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/google_search/results/search/)
+最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/apis/google_search/results/search/)

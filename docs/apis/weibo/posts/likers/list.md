@@ -79,7 +79,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -368,4 +368,4 @@ If a read fails, check the ID or link you sent first: a failed read does not mea
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/weibo/posts/likers/list/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/weibo/posts/likers/list/)

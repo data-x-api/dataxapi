@@ -23,7 +23,7 @@ DataXAPI 取 Google 搜索结果每次 $0.0009（1,000 次 $0.90），取 AI 概
 - [Google 专利搜索](https://dataxapi.com/zh/apis/google_search/patents/search.md)：按关键词搜 Google 专利，返回公开号、标题、申请人、发明人、申请日、公开日和 PDF 链接。
 - [Google 本地商户结果](https://dataxapi.com/zh/apis/google_search/local_results/search.md)：按关键词和城市取 Google 搜索给出的本地商户，一次 20 家，含地址、评分、评价数和经纬度。
 - [Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search.md)：按关键词搜 Google 新闻，返回标题、媒体、发布时间、链接和摘要，一次 20 条。
-- [Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history.md)：查一个词近 12 个月在 Google 上的搜索热度走势（0 到 100），可指定国家。
+- [Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history.md)：查一个词在 Google 上的搜索热度走势（0 到 100），默认近 12 个月，可选近 1 小时到 2004 年至今，可指定国家。
 - [Google 职位搜索](https://dataxapi.com/zh/apis/google_search/jobs/search.md)：按职位和地点搜 Google 汇总的招聘信息：职位、公司、地点、职位说明和各家申请链接。
 - [Google AI 概览（AI Overviews）](https://dataxapi.com/zh/apis/google_search/ai_overviews/get.md)：查一个搜索词在 Google 上有没有出现 AI 概览，取回概览全文和它引用的网页。可选国家、美国州、城市。
 - [Google AI 模式回答（AI Mode）](https://dataxapi.com/zh/apis/google_search/ai_mode/get.md)：把问题交给 Google 的 AI Mode，取回回答全文和它引用的网页。可选国家、美国州、城市、整屏截图。
@@ -144,7 +144,7 @@ DataXAPI 取 Google 搜索结果每次 $0.0009（1,000 次 $0.90），取 AI 概
 ## 调用前要知道的
 
 - **每页条数**：列表每页 5 到 1000 条，各接口不同。11 个列表里有 2 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
-- **给不了的字段**：16 个接口里有 4 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
+- **给不了的字段**：16 个接口里有 5 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
 
 ## 常见问题
 
@@ -193,4 +193,4 @@ DataXAPI 取 Google 搜索结果每次 $0.0009（1,000 次 $0.90），取 AI 概
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/google_search/)
+最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/apis/google_search/)

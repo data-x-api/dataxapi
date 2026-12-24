@@ -52,6 +52,8 @@ python3 export.py 公众号名字 --all --inventory --max-spend 1 --yes
 python3 export.py 公众号名字 --all --max-spend 5 --yes
 ```
 
+装了 uv 的不用下载代码，把 `python3 export.py` 换成 `uvx wechat-article-export`，后面照写，Key 放在当前文件夹的 `.env` 里。
+
 ## 导出 500 篇要花多少钱
 
 按每页约 10 篇算，取 500 篇的列表约 50 次，每次 $0.02，约 $1。500 篇全文每次 $0.02，$10；互动数每次 $0.02，再 $10。全要约 $21，只要标题和链接约 $1。一页常常不止 10 篇，列表这部分可能更少。

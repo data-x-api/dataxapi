@@ -1,20 +1,20 @@
 # Keywords a site ranks for API
 
-List the keywords a domain ranks for on Google US: position, monthly volume, difficulty and landing page, up to 100 a call. Up to 100 items a call; $0.0650 per call. Errors and timeouts are not charged.
+List the keywords a domain ranks for on Google, in the US or another country: position, monthly volume, difficulty and landing page, up to 100 a page. Up to 100 items a call; $0.0650 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/seo/domains/ranked_keywords/list`
 - ID: `seo.domains.ranked_keywords.list`
 - Also known as: organic keywords by domain
 - Price: $0.0650 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: 100 a page, everything in one answer, no paging
+- Returns: 100 a page, a page, with a cursor for the next
 - Returns ranked organic keyword, a preview structure that may still change
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=seo.domains.ranked_keywords.list&params=%7B%22domain%22%3A%22example.org%22%7D)
 - In Chinese: [网站排名关键词 API](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list/)
 
 ## What you get
 
-The first 5 rows of a response recorded 2026-12-17 23:39 UTC.
+The first 7 rows of a response recorded 2026-12-17 23:39 UTC.
 
 | Field | Value |
 | --- | --- |
@@ -22,6 +22,8 @@ The first 5 rows of a response recorded 2026-12-17 23:39 UTC.
 | absolute_rank | 2 |
 | volume | 70 |
 | difficulty | 7 |
+| intent | informational |
+| traffic | 14.04 |
 | updated_at | 2026-09-25 10:20 UTC |
 
 ## Parameters
@@ -29,6 +31,10 @@ The first 5 rows of a response recorded 2026-12-17 23:39 UTC.
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `domain` | text | Yes | A website's domain, such as example.com. Example: `example.org`. |
+| `region` | text |  | Two uppercase country letters, default US; 94 countries and territories. Google has no figures for mainland China, so CN is not taken. Example: `GB`. |
+| `lang` | text |  | Two lowercase language letters, one the country has figures in; left out, the country's main one, en for the US. Example: `en`. |
+| `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 100) pages, at most 1, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -46,6 +52,9 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `absolute_rank` | integer | Absolute rank. | `compact` | Yes |
 | `volume` | integer | Estimated search volume. | `compact` | Yes |
 | `difficulty` | number | Difficulty. | `compact` | Yes |
+| `intent` | text | Search intent: informational, navigational, commercial or transactional. | `compact` | Yes |
+| `cpc` | number | Average cost per click on Google Ads, in US dollars. | `compact` | Yes |
+| `traffic` | number | Estimated monthly organic visits the keyword brings to the page. | `compact` | Yes |
 | `updated_at` | time | Updated at. | `compact` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
@@ -53,23 +62,24 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 192 B, `standard` 192 B, `full` 192 B (measured on the response recorded 2026-12-17 23:39 UTC).
+Typical size of one item: `compact` 258 B, `standard` 258 B, `full` 258 B (measured on the response recorded 2026-12-17 23:39 UTC).
 
 ## Paging
 
-100 items a page. The page size is the platform's; `limit` is not accepted.
+100 items a page. The page size is the platform's; with `limit` one request gets several pages, at most 1, each charged as one call ($0.065), so at most $0.065.
 
-Everything comes in one page; no cursor is issued.
+For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
 ## When you are charged
 
 | Case | Charged |
 | --- | --- |
 | A result with data | $0.0650, once per call |
+| Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0650 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -84,6 +94,8 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 400 | `invalid_params` | A parameter is invalid | No | After a fix |
 | 400 | `request_not_served` | This combination of parameters cannot be served at present | No | After a fix |
 | 400 | `max_price_exceeded` | The most this call could cost is above the limit you set | No | After a fix |
+| 400 | `cursor_invalid` | The cursor does not exist | No | No |
+| 400 | `cursor_mismatch` | The cursor was issued for another endpoint or other parameters | No | After a fix |
 | 401 | `unauthorized` | No credential was sent, or it is invalid, disabled or expired | No | No |
 | 402 | `insufficient_balance` | The balance is too low | No | After a fix |
 | 402 | `key_budget_exceeded` | This key's spending limit does not cover the call | No | After a fix |
@@ -94,6 +106,7 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 404 | `run_not_found` | No run under this run ID | No | No |
 | 409 | `call_in_progress` | The call under this idempotency key is still running; ask again with the same key shortly | No | With the same idempotency key |
 | 409 | `idempotency_conflict` | This idempotency key was used for a different request | No | After a fix |
+| 410 | `cursor_expired` | The cursor expired; start again from the first page | No | No |
 | 410 | `run_expired` | This run has expired and starts no more calls | No | No |
 | 429 | `rate_limited` | Too many requests, or too many calls in progress | No | Yes |
 | 429 | `cost_cap_exceeded` | This account's allowance for today is used up | No | Yes |
@@ -101,6 +114,7 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 500 | `settlement_unknown` | Whether this call settled is not known; ask again with the same idempotency key, or look it up by request ID | Unknown: look the call up | With the same idempotency key |
 | 500 | `internal_error` | The service failed | No | Yes |
 | 502 | `upstream_failed` | No result came back this time and nothing was charged; retry shortly | No | Yes |
+| 502 | `cursor_unavailable` | This cursor is unavailable just now; retry later or start again from the first page | No | Yes |
 | 503 | `upstream_busy` | Busy just now; retry shortly | No | Yes |
 | 503 | `capability_paused` | This endpoint is paused | No | Yes |
 | 503 | `overloaded` | The service is busy; retry shortly | No | Yes |
@@ -172,7 +186,7 @@ Add this to your MCP client, then ask your agent to call `seo.domains.ranked_key
 
 From a response recorded 2026-12-17 23:39 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 19.2 KB in the standard view (19.2 KB compact, 19.2 KB full).
+Size as sent: 25.6 KB in the standard view (25.6 KB compact, 25.6 KB full).
 
 ```jsonc
 {
@@ -187,15 +201,18 @@ Size as sent: 19.2 KB in the standard view (19.2 KB compact, 19.2 KB full).
         "absolute_rank": 2,
         "volume": 70,
         "difficulty": 7,
+        "intent": "informational",
+        "cpc": null,
+        "traffic": 14.037192344665527,
         "updated_at": "2026-09-25T10:20:59.000Z"
       },
       // … 99 more
     ]
   },
   "page": {
-    "next_cursor": null,
-    "cursor_expires_at": null,
-    "has_more": false,
+    "next_cursor": "c1.9yP_gjpCSE8UG2QYRHowDLCZgLpxegN3riqh2igy",
+    "cursor_expires_at": "2026-12-18T00:39:44.000Z",
+    "has_more": true,
     "returned": 100
   },
   "warnings": [],
@@ -347,7 +364,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-100 items a page. The page size is the platform's; limit is not accepted. Everything comes in one page; no cursor is issued.
+100 items a page. The page size is the platform's; with limit one request gets several pages, at most 1, each charged as one call ($0.065), so at most $0.065. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -355,4 +372,4 @@ An absent target can also return an empty list.
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/seo/domains/ranked_keywords/list/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/seo/domains/ranked_keywords/list/)

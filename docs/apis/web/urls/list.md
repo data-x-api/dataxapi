@@ -1,13 +1,13 @@
 # Site URL discovery API
 
-Give one address and list the pages found on the same site, up to 10 a call. Up to 10 items a call; $0.0015 per call. Errors, timeouts and objects that do not exist are not charged.
+Give one address and list the pages found on the same site, 10 by default and up to 200 a call. About 10 items a call, 200 at most; $0.0015 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/web/urls/list`
 - ID: `web.urls.list`
 - Also known as: sitemap URLs, discover site URLs
 - Price: $0.0015 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: 10 a page, everything in one answer, no paging
+- Returns: up to 200 a page, everything in one answer, no paging
 - Returns site link, a preview structure that may still change
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=web.urls.list&params=%7B%22url%22%3A%22https%3A%2F%2Fexample.org%2F%22%7D)
 - In Chinese: [网站链接发现 API](https://dataxapi.com/zh/apis/web/urls/list/)
@@ -17,6 +17,7 @@ Give one address and list the pages found on the same site, up to 10 a call. Up 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `url` | text | Yes | One public HTTP or HTTPS URL. Example: `https://example.org/`. Full link: `https://example.org/`. |
+| `limit` | integer |  | Items per page. Items per page, 1 to 200. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -40,7 +41,7 @@ Typical size of one item: `compact` 126 B, `standard` 126 B, `full` 126 B (measu
 
 ## Paging
 
-10 items a page. The page size is the platform's; `limit` is not accepted.
+About 10 items a page, 200 at most. Set it with `limit`.
 
 Everything comes in one page; no cursor is issued.
 
@@ -53,7 +54,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0015 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -340,7 +341,7 @@ Errors, timeouts and objects that do not exist are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-10 items a page. The page size is the platform's; limit is not accepted. Everything comes in one page; no cursor is issued.
+About 10 items a page, 200 at most. Set it with limit. Everything comes in one page; no cursor is issued.
 
 ### What happens if the object does not exist?
 
@@ -348,4 +349,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/web/urls/list/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/web/urls/list/)

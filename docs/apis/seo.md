@@ -17,7 +17,7 @@ Also known as: SEO 数据
 
 - [Domain rating and organic traffic](https://dataxapi.com/apis/seo/domains/metrics.md): Look up a domain's rating (DR), monthly organic traffic, traffic value, backlinks and referring domains in one call.
 - [Backlinks of a domain](https://dataxapi.com/apis/seo/domains/backlinks/list.md): List the links pointing to a domain: source page, target page, title, anchor text and the source's domain rating.
-- [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list.md): List the keywords a domain ranks for on Google US: position, monthly volume, difficulty and landing page, up to 100 a call.
+- [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list.md): List the keywords a domain ranks for on Google, in the US or another country: position, monthly volume, difficulty and landing page, up to 100 a page.
 - [Keyword ideas and difficulty](https://dataxapi.com/apis/seo/keywords/related.md): Enter a keyword and country and get related keywords and the questions people ask, each with a volume range and difficulty, up to 40 a call.
 
 ## Endpoints
@@ -55,7 +55,7 @@ Read on 2026-12-22 in the platform's own documents: [Moz API pricing (a pay-by-v
 
 ## Good to know before you call
 
-- **Page sizes**: A list returns 20 to 100 items a page, depending on the endpoint. Each list is one page: there is no next page to ask for.
+- **Page sizes**: A list returns 20 to 100 items a page, depending on the endpoint. 1 of the 3 lists go on to a next page: `page.next_cursor`, passed back as `cursor`, each page a call of its own. The others return one page only.
 - **Fields it cannot give**: All 4 endpoints fill every field of the object they return.
 
 ## Questions
@@ -86,4 +86,4 @@ Per call, no subscription. From $0.0055 a call; each endpoint's page shows its o
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/seo/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/seo/)

@@ -1,6 +1,6 @@
 # Web search API
 
-Search the web by keyword and get up to 10 pages: title, link and snippet. Made for giving an AI assistant the web. Up to 10 items a call; $0.0015 per call. Errors and timeouts are not charged.
+Search the web by keyword and get up to 10 pages: title, link, snippet and a passage of the text. Made for giving an AI assistant the web. Up to 10 items a call; $0.0015 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/web/results/search`
 - ID: `web.results.search`
@@ -14,19 +14,22 @@ Search the web by keyword and get up to 10 pages: title, link and snippet. Made 
 
 ## What you get
 
-Figures, prices and dates recorded 2026-12-17 23:38 UTC. Names and texts are written for the example.
+Figures, prices and dates recorded 2026-12-24 21:45 UTC. Names and texts are written for the example.
 
 | Field | Content |
 | --- | --- |
 | Title | Ceramic pour over, explained start to finish |
 | Result snippet | Everything I wish I knew about ceramic pour over before starting. |
 | Position on this page | 1 |
+| Passage of the page's text on the query | Everything I wish I knew about ceramic pour over before starting. Ceramic pour over from… |
 
 ## Parameters
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `query` | text | Yes | Search terms. Example: `ceramic pour over`. |
+| `sites` | text |  | Search only these websites: a domain, or up to 10 separated by commas; their subdomains count. Example: `nodejs.org`. |
+| `since` | time |  | Only pages published on or after this day, such as 2026-01-01; a page that does not say its date is returned too, with published_at null. Example: `2026-01-01`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -42,13 +45,16 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `title` | text | Title. | `compact` | Yes |
 | `position` | integer | Position on this page, starting at one. | `compact` | Yes |
 | `snippet` | text | Result snippet. | `standard` | Yes |
+| `published_at` | time | When the page was published; null where the source does not say. | `compact` | Yes |
+| `excerpt` | text | Passage of the page's text on the query, up to about 2,000 characters, in Markdown. Long text: the compact view keeps the first 500 characters and says so in `warnings`. | `standard` | Yes |
+| `related_searches` | list of text | Related searches Google shows on this page; they are the page's, so only the first result carries them and the rest are null. | `standard` | Not provided here |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 138 B, `standard` 289 B, `full` 289 B (measured on the response recorded 2026-12-17 23:38 UTC).
+Typical size of one item: `compact` 142 B, `standard` 2.1 KB, `full` 2.1 KB (measured on the response recorded 2026-12-24 21:45 UTC).
 
 ## Paging
 
@@ -64,7 +70,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0015 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -161,9 +167,9 @@ Add this to your MCP client, then ask your agent to call `web.results.search`.
 
 ### 200
 
-From a response recorded 2026-12-17 23:38 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
+From a response recorded 2026-12-24 21:45 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 2.9 KB in the standard view (1.6 KB compact, 2.9 KB full).
+Size as sent: 21.6 KB in the standard view (1.8 KB compact, 21.6 KB full).
 
 ```jsonc
 {
@@ -175,25 +181,27 @@ Size as sent: 2.9 KB in the standard view (1.6 KB compact, 2.9 KB full).
         "url": "https://www.dataxapi.com/examples/1580576369392509",
         "title": "Ceramic pour over, explained start to finish",
         "position": 1,
-        "snippet": "Everything I wish I knew about ceramic pour over before starting."
+        "snippet": "Everything I wish I knew about ceramic pour over before starting.",
+        "published_at": null,
+        "excerpt": "Everything I wish I knew about ceramic pour over before starting. Ceramic pour over from last night, no filter. Settings in the comments. Three things nobody tells you about ceramic pour over. My honest take on ceramic pour over, a month in."
       },
-      // … 8 more
+      // … 9 more
     ]
   },
   "page": {
     "next_cursor": null,
     "cursor_expires_at": null,
     "has_more": false,
-    "returned": 9
+    "returned": 10
   },
   "warnings": [],
   "meta": {
     "capability": "web.results.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:38:16.000Z",
+    "fetched_at": "2026-12-24T21:45:17.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": {},
+    "unavailable": { "related_searches": "capability" },
     "billing": {
       "amount": "0.0015",
       "currency": "USD",
@@ -207,7 +215,7 @@ Size as sent: 2.9 KB in the standard view (1.6 KB compact, 2.9 KB full).
 
 From a response recorded 2026-12-17 23:40 UTC. The request ID and balance are made up.
 
-Size as sent: 401 B in the standard view (401 B compact, 401 B full).
+Size as sent: 432 B in the standard view (432 B compact, 432 B full).
 
 ```jsonc
 {
@@ -227,7 +235,7 @@ Size as sent: 401 B in the standard view (401 B compact, 401 B full).
     "fetched_at": "2026-12-17T23:40:09.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": {},
+    "unavailable": { "related_searches": "capability" },
     "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
   }
 }
@@ -333,4 +341,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/web/results/search/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/web/results/search/)

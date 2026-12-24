@@ -242,7 +242,7 @@ def write_files(job: Job, out: str) -> list[str]:
         folder.mkdir(exist_ok=True)
         name = f"{item['post_id']}.{item.get('lang') or 'und'}"
         names.add(name)
-        (folder / f"{name}.txt").write_text(item["text"], "utf-8")
+        (folder / f"{name}.txt").write_text(item.get("text") or "", "utf-8")
         (folder / f"{name}.srt").write_text("\n".join(f"{n}\n{stamp(s['start'])} --> {stamp(s['end'])}\n{s['text']}\n" for n, s in enumerate(item.get("segments") or [], 1)), "utf-8")
     return [f"{folder}/：{len(names)} 份"] if names else []
 
@@ -288,6 +288,9 @@ def main() -> None:
         parser.error(f"{kind} 后面先写平台：{'、'.join(by_platform)}，再写词、链接或编号")
     if args.comments and (kind not in ("search", "posts") or platform not in WITH_COMMENTS):
         parser.error(f"--comments 用在 search 和 posts，支持：{'、'.join(sorted(WITH_COMMENTS))}")
+    gone = [text for text in given if re.fullmatch(r"@.+(?:/.*|\.(?:txt|csv))", text) and not Path(text[1:]).is_file()]
+    if gone:
+        parser.error(f"没有这个文件：{'、'.join(text[1:] for text in gone)}（没有调用，没有扣费）")
     named = [line.strip() for text in given for line in (lines(Path(text[1:])) if text[0] == "@" and Path(text[1:]).is_file() else [text])]
     targets = list(dict.fromkeys(text for text in named if text))  # 重复的只取一次
     main_one = by_platform[platform] if by_platform else {"answers": "zhihu.questions.answers.list", "products": FOUND, "replays": REPLAYS, "danmaku": VIDEO}.get(kind)

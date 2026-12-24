@@ -93,7 +93,11 @@ curl -G "https://api.dataxapi.com/v1/duckduckgo/results/search" \
     "fetched_at": "2026-12-17T23:38:26.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": {},
+    "unavailable": {
+      "published_at": "capability",
+      "excerpt": "capability",
+      "related_searches": "capability"
+    },
     "billing": {
       "amount": "0.0015",
       "currency": "USD",

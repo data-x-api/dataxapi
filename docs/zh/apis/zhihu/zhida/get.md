@@ -14,13 +14,12 @@
 
 ## 能拿到什么
 
-2026-12-22 11:57 UTC 录制的样例，不随输入变化。名称已脱敏，— 表示样例中没有该值。
+2026-11-29 14:22 UTC 录下的真实返回，这里是前 2 行。
 
-| 字段 | 内容 |
+| usage | position |
 | --- | --- |
-| 回答节选 | 小户型选扫地机器人，核心痛点是机身和基站占地、家具缝隙钻不进，所以首选<mark科沃斯mini</mark——机身小巧灵活，同时保留了自动集尘、洗拖布、热风烘干的全能基… |
-| 引用来源 | zhihu.com · zhuanlan.zhihu.com |
-| 状态 | answered |
+| found | 1 |
+| found | 2 |
 
 ## 参数
 
@@ -70,7 +69,7 @@
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 4.2 KB、`standard` 15.5 KB、`full` 15.5 KB（按 2026-12-22 11:57 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 4.3 KB、`standard` 15.4 KB、`full` 15.4 KB（按 2026-11-29 14:22 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -84,7 +83,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.00918 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 22:54 UTC，按价目版本 161，2026-12-24 22:45 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -209,9 +208,9 @@ dataxapi call zhihu.zhida.get 'prompt=适合小户型的扫地机器人推荐哪
 
 ### 200
 
-取自 2026-12-22 11:57 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
+取自 2026-11-29 14:22 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 16.1 KB（精简 4.9 KB，完整 16.1 KB）。
+返回大小：标准档 16.0 KB（精简 5.0 KB，完整 16.0 KB）。
 
 ```jsonc
 {
@@ -233,7 +232,7 @@ dataxapi call zhihu.zhida.get 'prompt=适合小户型的扫地机器人推荐哪
           "snippet": "把常见的几款放在一起，按价格和用起来的感受逐项对比。",
           "site_name": "松桥选购指南",
           "platform": null,
-          "author": null,
+          "author": "示例作者",
           "published_at": null,
           "quotes": null,
           "anchors": null
@@ -247,7 +246,7 @@ dataxapi call zhihu.zhida.get 'prompt=适合小户型的扫地机器人推荐哪
           "snippet": "把常见的几款放在一起，按价格和用起来的感受逐项对比。",
           "site_name": "帆页对比评测",
           "platform": null,
-          "author": null,
+          "author": "示例作者",
           "published_at": null,
           "quotes": null,
           "anchors": null
@@ -267,7 +266,7 @@ dataxapi call zhihu.zhida.get 'prompt=适合小户型的扫地机器人推荐哪
   "meta": {
     "capability": "zhihu.zhida.get",
     "result_status": "complete",
-    "fetched_at": "2026-12-22T11:57:41.797Z",
+    "fetched_at": "2026-11-29T14:22:55.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
@@ -390,4 +389,4 @@ $0.00918 一次。单次最高扣费 $0.00918。
 
 ---
 
-最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/zhihu/zhida/get/)
+最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/apis/zhihu/zhida/get/)

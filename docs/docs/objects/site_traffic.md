@@ -30,7 +30,7 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 | `top_countries[].share` | number | `compact` | Share of all visits (0 to 1) |
 | `country_code` | text | `compact` | Two-letter code of the main country or region, the one country_rank is for |
 | `country_rank` | integer | `compact` | Rank in the main country or region |
-| `category` | text | `compact` | Site category, the group and the category in it separated by a slash |
+| `category` | text | `compact` | Site category, as group/category |
 | `category_rank` | integer | `compact` | Rank in its category |
 | `organic_social_share` | number | `standard` | Organic social share (0 to 1) |
 | `paid_social_share` | number | `standard` | Paid social share (0 to 1) |
@@ -116,4 +116,4 @@ One item from `similarweb.sites.metrics`, as recorded 2026-12-17 23:39 UTC. Name
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/docs/objects/site_traffic/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/docs/objects/site_traffic/)

@@ -14,13 +14,12 @@ Read a Zhihu Zhida answer with its sources, quoted passages and suggested follow
 
 ## What you get
 
-Recorded 2026-12-22 11:57 UTC. Editing inputs does not change this sample. Names are masked. A dash means no value in the sample.
+The first 2 rows of a response recorded 2026-11-29 14:22 UTC.
 
-| Field | Value |
+| usage | position |
 | --- | --- |
-| Answer | 小户型选扫地机器人，核心痛点是机身和基站占地、家具缝隙钻不进，所以首选<mark科沃斯mini</mark——机身小巧灵活，同时保留了自动集尘、洗拖布、热风烘干的全能基… |
-| Citations | zhihu.com · zhuanlan.zhihu.com |
-| Status | answered |
+| found | 1 |
+| found | 2 |
 
 ## Parameters
 
@@ -70,7 +69,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 4.2 KB, `standard` 15.5 KB, `full` 15.5 KB (measured on the response recorded 2026-12-22 11:57 UTC).
+Typical size of one item: `compact` 4.3 KB, `standard` 15.4 KB, `full` 15.4 KB (measured on the response recorded 2026-11-29 14:22 UTC).
 
 ## Paging
 
@@ -84,7 +83,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.00918 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -209,9 +208,9 @@ Add this to your MCP client, then ask your agent to call `zhihu.zhida.get`.
 
 ### 200
 
-From a response recorded 2026-12-22 11:57 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
+From a response recorded 2026-11-29 14:22 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 16.1 KB in the standard view (4.9 KB compact, 16.1 KB full).
+Size as sent: 16.0 KB in the standard view (5.0 KB compact, 16.0 KB full).
 
 ```jsonc
 {
@@ -233,7 +232,7 @@ Size as sent: 16.1 KB in the standard view (4.9 KB compact, 16.1 KB full).
           "snippet": "把常见的几款放在一起，按价格和用起来的感受逐项对比。",
           "site_name": "松桥选购指南",
           "platform": null,
-          "author": null,
+          "author": "示例作者",
           "published_at": null,
           "quotes": null,
           "anchors": null
@@ -247,7 +246,7 @@ Size as sent: 16.1 KB in the standard view (4.9 KB compact, 16.1 KB full).
           "snippet": "把常见的几款放在一起，按价格和用起来的感受逐项对比。",
           "site_name": "帆页对比评测",
           "platform": null,
-          "author": null,
+          "author": "示例作者",
           "published_at": null,
           "quotes": null,
           "anchors": null
@@ -267,7 +266,7 @@ Size as sent: 16.1 KB in the standard view (4.9 KB compact, 16.1 KB full).
   "meta": {
     "capability": "zhihu.zhida.get",
     "result_status": "complete",
-    "fetched_at": "2026-12-22T11:57:41.797Z",
+    "fetched_at": "2026-11-29T14:22:55.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
@@ -390,4 +389,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/zhihu/zhida/get/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/zhihu/zhida/get/)

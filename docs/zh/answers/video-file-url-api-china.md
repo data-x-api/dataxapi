@@ -40,7 +40,7 @@
 
 转文字时，5 分钟以内的视频当场返回文字。5 分钟到 2 小时的先回一个 `job`，`status` 是 `processing`：过 `retry_after_seconds` 秒后带着 `job` 再调同一个接口取文字，提交后 24 小时内有效，价格一样，只在取到文字时收。没人说话、失败不收费。
 
-一个博主的视频批量转：先用账号作品列表拿到他的作品，抖音 `douyin.users.videos.list`（一页 $0.002）、小红书 `xiaohongshu.users.notes.list`（一页 $0.02）、视频号 `wechat_channels.users.videos.list`（一页 $0.02），再把每条的编号或链接逐条传给转文字接口。不写代码也行：装上现成的 Skill [博主视频转文字](https://dataxapi.com/zh/skills/creator-transcripts/?ref=gh-answers)，跟你的 AI 说是哪个博主，它取最近的作品，把 5 分钟以内的逐条转成文字，排成一张表。
+一个博主的视频批量转：先用账号作品列表拿到他的作品，抖音 `douyin.users.videos.list`（一页 $0.002）、小红书 `xiaohongshu.users.notes.list`（一页 $0.02）、视频号 `wechat_channels.users.videos.list`（一页 $0.02），再把每条的编号或链接逐条传给转文字接口。不写代码也行：装上现成的 Skill [博主视频转文字](../skills/creator-transcripts.md)，跟你的 AI 说是哪个博主，它取最近的作品，把 5 分钟以内的逐条转成文字，排成一张表。
 
 `wechat_channels.videos.media.get` 的请求在“直接跑”，一份录制的真实返回在“返回长什么样”：`files` 里是视频和封面的地址，`decrypt` 里是解密方法、密钥和加了密的字节数。代码里的 Key 从环境变量 `DATAXAPI_API_KEY` 读。
 

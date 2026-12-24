@@ -8,7 +8,7 @@
 |---|---|---|
 | 用域名一次查权重（DR）、每月自然流量、流量价值、外链数和引用域名数 | [`seo.domains.metrics`](../apis/seo/domains/metrics.md) | $0.0075 / 次 |
 | 用域名列出指向它的外链：来源网页、目标网页、标题、锚文本和来源域名的权重 | [`seo.domains.backlinks.list`](../apis/seo/domains/backlinks/list.md) | $0.015 / 次 |
-| 用域名查它在 Google（美国）有排名的关键词：名次、月搜索量、难度和落地页，一次最多 100 个 | [`seo.domains.ranked_keywords.list`](../apis/seo/domains/ranked_keywords/list.md) | $0.065 / 次 |
+| 用域名查它在 Google（默认美国，可换国家和语言）有排名的关键词：名次、月搜索量、难度和落地页，一页最多 100 个 | [`seo.domains.ranked_keywords.list`](../apis/seo/domains/ranked_keywords/list.md) | $0.065 / 次 |
 | 输入一个词和国家，拿到相关词和大家常问的问题，附搜索量区间和难度，一次最多 40 个 | [`seo.keywords.related`](../apis/seo/keywords/related.md) | $0.0055 / 次 |
 | 用域名查一个网站的月访问量和近三个月走势、访客国家分布、全球排名、跳出率、停留时间，以及搜索、社交、AI 等渠道各占多少 | [`similarweb.sites.metrics`](../apis/similarweb/sites/metrics.md) | $0.002 / 次 |
 | 一次查最多 1,000 个词在美国 Google 的月搜索量，附逐月数据 | [`google_search.keywords.volume.get`](../apis/google_search/keywords/volume/get.md) | $0.162 / 次 |
@@ -62,6 +62,9 @@ npx dataxapi call seo.domains.backlinks.list 'domain=example.org'
 
 # 网站排名关键词，$0.065 / 次
 npx dataxapi call seo.domains.ranked_keywords.list 'domain=example.org'
+
+# 网站排名关键词连取 5 页，花到上限就停，存成文件
+npx dataxapi call seo.domains.ranked_keywords.list 'domain=example.org' --pages 5 --max-spend 0.325 --out 结果.json
 ```
 
 不想装东西，用 cURL 也一样，Key 在[控制台](https://dataxapi.com/zh/console/?ref=gh-answers)拿：

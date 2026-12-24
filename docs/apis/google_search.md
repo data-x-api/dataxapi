@@ -23,7 +23,7 @@ Also known as: Google 搜索, 谷歌搜索
 - [Google Patents search](https://dataxapi.com/apis/google_search/patents/search.md): Search Google Patents by keyword: publication number, title, assignee, inventor, filing and publication dates, and PDF link.
 - [Google local results](https://dataxapi.com/apis/google_search/local_results/search.md): Get the local businesses Google shows for a keyword and city: 20 a call with address, rating, review count and coordinates.
 - [Google News search](https://dataxapi.com/apis/google_search/news/search.md): Search Google News by keyword: headline, publisher, time published, link and snippet, 20 a call.
-- [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history.md): See how searches for a term moved on Google over the last 12 months (0 to 100), by country.
+- [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history.md): See how searches for a term moved on Google over the last 12 months (0 to 100), or from the last hour back to 2004, by country.
 - [Google Jobs search](https://dataxapi.com/apis/google_search/jobs/search.md): Search the openings Google gathers from job sites: title, company, location, description and every apply link.
 - [Google AI Overviews](https://dataxapi.com/apis/google_search/ai_overviews/get.md): See the AI Overview Google shows for a search: its full text and the pages it cites. Options include country, US state, city.
 - [Google AI Mode answers](https://dataxapi.com/apis/google_search/ai_mode/get.md): Ask Google's AI Mode a question and get the full answer and the pages it cites. Options include country, US state, city, full screenshots.
@@ -144,7 +144,7 @@ Read on 2026-12-22 in the platform's own documents: [Google: Custom Search JSON 
 ## Good to know before you call
 
 - **Page sizes**: A list returns 5 to 1000 items a page, depending on the endpoint. 2 of the 11 lists go on to a next page: `page.next_cursor`, passed back as `cursor`, each page a call of its own. The others return one page only.
-- **Fields it cannot give**: 4 of the 16 endpoints cannot fill every field of the object they return. Each endpoint's page lists which, and every answer repeats them in `meta.unavailable`: a missing field is never a silent zero.
+- **Fields it cannot give**: 5 of the 16 endpoints cannot fill every field of the object they return. Each endpoint's page lists which, and every answer repeats them in `meta.unavailable`: a missing field is never a silent zero.
 
 ## Questions
 
@@ -193,4 +193,4 @@ Per call, no subscription. From $0.00018 a call; each endpoint's page shows its 
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/google_search/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/google_search/)

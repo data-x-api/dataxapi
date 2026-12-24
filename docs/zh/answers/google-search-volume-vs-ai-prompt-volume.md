@@ -8,7 +8,7 @@ DataXAPI 两个数都能批量查。以 coffee grinder（咖啡磨豆机）为�
 |---|---|---|
 | 一次查最多 1,000 个词在美国 Google 的月搜索量，附逐月数据 | [`google_search.keywords.volume.get`](../apis/google_search/keywords/volume/get.md) | $0.162 / 次 |
 | 估算一批关键词每月在 AI 助手里被问多少次（美国），附逐月数据，一次最多 1,000 个词 | [`ai_search.keywords.volume.get`](../apis/ai_search/keywords/volume/get.md) | $0.018 / 次，另加 $0.00018 / 个词 |
-| 查一个词近 12 个月在 Google 上的搜索热度走势（0 到 100），可指定国家 | [`google_search.keywords.history`](../apis/google_search/keywords/history.md) | $0.004 / 次 |
+| 查一个词在 Google 上的搜索热度走势（0 到 100），默认近 12 个月，可选近 1 小时到 2004 年至今等 | [`google_search.keywords.history`](../apis/google_search/keywords/history.md) | $0.004 / 次 |
 | 输入一个词和国家，拿到相关词和大家常问的问题，附搜索量区间和难度，一次最多 40 个 | [`seo.keywords.related`](../apis/seo/keywords/related.md) | $0.0055 / 次 |
 
 出错、超时不收费。参数和返回字段点接口编号看。

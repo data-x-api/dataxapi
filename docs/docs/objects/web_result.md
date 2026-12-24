@@ -1,6 +1,6 @@
 # Web search result object
 
-4 endpoints on 4 platforms return the Web search result object with the same 4 fields, so code written for one platform reads the others unchanged. A call costs from $0.0009. It is a preview structure and may still change.
+4 endpoints on 4 platforms return the Web search result object with the same 7 fields, so code written for one platform reads the others unchanged. A call costs from $0.0009. It is a preview structure and may still change.
 
 For machines: [web_result schema](https://dataxapi.com/openapi.json#/components/schemas/web_result), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -14,6 +14,21 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 | `title` | text | `compact` | Title |
 | `position` | integer | `compact` | Position on this page, starting at one |
 | `snippet` | text | `standard` | Result snippet |
+| `published_at` | time | `compact` | When the page was published; null where the source does not say |
+| `excerpt` | text | `standard` | Passage of the page's text on the query, up to about 2,000 characters, in Markdown |
+| `related_searches` | list of text | `standard` | Related searches Google shows on this page; they are the page's, so only the first result carries them and the rest are null |
+
+## What a platform cannot give
+
+A platform stands against a field when none of its endpoints gives it.
+
+| Field | Not available on |
+| --- | --- |
+| `published_at` | DuckDuckGo, Brave, Google Search |
+| `excerpt` | DuckDuckGo, Brave, Google Search |
+| `related_searches` | Web, DuckDuckGo, Brave |
+
+One endpoint may still leave out a field another gives: each endpoint's page lists what it cannot give, and every answer says so in `meta.unavailable`.
 
 ## Endpoints that return Web search result
 
@@ -43,14 +58,16 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 
 ## Example
 
-One item from `web.results.search`, as recorded 2026-12-17 23:38 UTC. Names, text, IDs and links are examples; the figures are as recorded.
+One item from `web.results.search`, as recorded 2026-12-24 21:45 UTC. Names, text, IDs and links are examples; the figures are as recorded.
 
 ```jsonc
 {
   "url": "https://www.dataxapi.com/examples/1580576369392509",
   "title": "Ceramic pour over, explained start to finish",
   "position": 1,
-  "snippet": "Everything I wish I knew about ceramic pour over before starting."
+  "snippet": "Everything I wish I knew about ceramic pour over before starting.",
+  "published_at": null,
+  "excerpt": "Everything I wish I knew about ceramic pour over before starting. Ceramic pour over from last night, no filter. Settings in the comments. Three things nobody tells you about ceramic pour over. My honest take on ceramic pour over, a month in."
 }
 ```
 
@@ -66,4 +83,4 @@ One item from `web.results.search`, as recorded 2026-12-17 23:38 UTC. Names, tex
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/web_result/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/docs/objects/web_result/)

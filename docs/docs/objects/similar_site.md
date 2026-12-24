@@ -14,9 +14,9 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 | `similar_to` | text | `compact` | The website it is similar to: the domain asked about |
 | `rank` | integer | `compact` | Position by similarity, from 1 |
 | `similarity` | number | `compact` | How similar it is to the website asked about (0 to 1) |
-| `category` | text | `compact` | Site category, the group and the category in it separated by a slash |
+| `category` | text | `compact` | Site category, as group/category |
 | `top_country_rank` | integer | `compact` | Rank in the country or region that sends it the most visits |
-| `visits_estimate` | number | `compact` | A rough estimate of monthly visits, for comparing sizes. Its month is not stated and it is not from the same period as similarweb.sites.metrics, so the two differ; for a dated figure, look the domain up with similarweb.sites.metrics |
+| `visits_estimate` | number | `compact` | Rough monthly visits, for comparing sizes. The month is not stated, so it differs from similarweb.sites.metrics; use that for a dated figure |
 | `description` | text | `standard` | The website's own description; null where it has none |
 
 ## Endpoints that return Similar website
@@ -56,4 +56,4 @@ One item from `similarweb.sites.related`, as recorded 2026-12-24 15:42 UTC. Name
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/docs/objects/similar_site/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/docs/objects/similar_site/)

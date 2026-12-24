@@ -2,7 +2,7 @@
 
 Ask your AI about Zhihu and it answers with live data: 19 endpoints through 5 MCP tools or one skill package, from $0.0020 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-12-22
+Updated 2026-11-29
 
 - Endpoints: 19 (on Zhihu, one response shape)
 - Price: from $0.0020 (each endpoint at its own price; a failed call is free)
@@ -106,4 +106,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision a5521a27adf54a12, price book 158. [Page](https://dataxapi.com/mcp/zhihu/)
+Generated from catalog revision 2ab257e9aaf88344, price book 161. [Page](https://dataxapi.com/mcp/zhihu/)

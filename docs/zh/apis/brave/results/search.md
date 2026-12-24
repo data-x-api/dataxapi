@@ -43,6 +43,9 @@
 | `title` | 文本 | 标题。 | `compact` | 有 |
 | `position` | 整数 | 本页位置，从 1 起。 | `compact` | 有 |
 | `snippet` | 文本 | 结果摘要。 | `standard` | 有 |
+| `published_at` | 时间 | 网页的发布日期；来源没给时为 null。 | `compact` | 这个接口不提供 |
+| `excerpt` | 文本 | 网页正文里和搜索词相关的片段，最长约 2,000 字，保留 Markdown 格式。长文本：精简档只保留前 500 个字符，并在 `warnings` 里写明。 | `standard` | 这个接口不提供 |
+| `related_searches` | 文本列表 | Google 在这一页给出的相关搜索词；是整页的，只放在第一条结果里，其余为 null。 | `standard` | 这个接口不提供 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
@@ -65,7 +68,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0009 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 22:54 UTC，按价目版本 161，2026-12-24 22:45 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -164,7 +167,7 @@ dataxapi call brave.results.search 'query=ceramic pour over'
 
 取自 2026-12-17 23:39 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 6.5 KB（精简 3.6 KB，完整 6.5 KB）。
+返回大小：标准档 6.6 KB（精简 3.6 KB，完整 6.6 KB）。
 
 ```jsonc
 {
@@ -194,7 +197,11 @@ dataxapi call brave.results.search 'query=ceramic pour over'
     "fetched_at": "2026-12-17T23:39:03.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": {},
+    "unavailable": {
+      "published_at": "capability",
+      "excerpt": "capability",
+      "related_searches": "capability"
+    },
     "billing": {
       "amount": "0.0009",
       "currency": "USD",
@@ -208,7 +215,7 @@ dataxapi call brave.results.search 'query=ceramic pour over'
 
 取自 2026-12-17 23:40 UTC 录下的真实返回。请求号和余额是示意。
 
-返回大小：标准档 403 B（精简 403 B，完整 403 B）。
+返回大小：标准档 485 B（精简 485 B，完整 485 B）。
 
 ```jsonc
 {
@@ -228,7 +235,11 @@ dataxapi call brave.results.search 'query=ceramic pour over'
     "fetched_at": "2026-12-17T23:40:19.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": {},
+    "unavailable": {
+      "published_at": "capability",
+      "excerpt": "capability",
+      "related_searches": "capability"
+    },
     "billing": {
       "amount": "0.0009",
       "currency": "USD",
@@ -338,4 +349,4 @@ $0.0009 一次。单次最高扣费 $0.0009。
 
 ---
 
-最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/brave/results/search/)
+最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/apis/brave/results/search/)

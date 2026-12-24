@@ -90,4 +90,4 @@ DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参�
 
 ---
 
-按目录修订号 a5521a27adf54a12、价目版本 158生成。 [网页版](https://dataxapi.com/zh/integrations/workbuddy/?ref=gh-answers)
+按目录修订号 2ab257e9aaf88344、价目版本 161生成。 [网页版](https://dataxapi.com/zh/integrations/workbuddy/?ref=gh-answers)

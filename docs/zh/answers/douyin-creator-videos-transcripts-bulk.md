@@ -55,7 +55,7 @@ python3 dy_user_videos.py "博主主页链接" --transcribe --limit 50 --max-spe
 python3 dy_user_videos.py "博主主页链接" --transcribe --max-spend 5 --out out/quanbu
 ```
 
-没有 Key 也能先跑：加 `--dry-run`，只打印计划和单价，不调用。注册送的 $0.1 试用，列一页作品再转写，一分钟以内的约够 14 条，四到五分钟的够 4 条（每条开始前，余额要够这一条的最高价 $0.021），先把 `--limit` 改小试。
+装了 uv 的不用下载代码，把 `python3 dy_user_videos.py` 换成 `uvx douyin-user-videos-export`，后面照写。没有 Key 也能先跑：加 `--dry-run`，只打印计划和单价，不调用。注册送的 $0.1 试用，列一页作品再转写，一分钟以内的约够 14 条，四到五分钟的够 4 条（每条开始前，余额要够这一条的最高价 $0.021），先把 `--limit` 改小试。
 
 ## 真跑一次：央视新闻最近 42 条
 

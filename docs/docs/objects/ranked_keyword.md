@@ -1,6 +1,6 @@
 # Ranked organic keyword object
 
-The Ranked organic keyword object has 7 fields and is returned by 1 endpoint on SEO data. A call costs $0.0650. It is a preview structure and may still change.
+The Ranked organic keyword object has 10 fields and is returned by 1 endpoint on SEO data. A call costs $0.0650. It is a preview structure and may still change.
 
 For machines: [ranked_keyword schema](https://dataxapi.com/openapi.json#/components/schemas/ranked_keyword), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -16,6 +16,9 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 | `absolute_rank` | integer | `compact` | Absolute rank |
 | `volume` | integer | `compact` | Estimated search volume |
 | `difficulty` | number | `compact` | Difficulty |
+| `intent` | text | `compact` | Search intent: informational, navigational, commercial or transactional |
+| `cpc` | number | `compact` | Average cost per click on Google Ads, in US dollars |
+| `traffic` | number | `compact` | Estimated monthly organic visits the keyword brings to the page |
 | `updated_at` | time | `compact` | Updated at |
 
 ## Endpoints that return Ranked organic keyword
@@ -38,6 +41,9 @@ One item from `seo.domains.ranked_keywords.list`, as recorded 2026-12-17 23:39 U
   "absolute_rank": 2,
   "volume": 70,
   "difficulty": 7,
+  "intent": "informational",
+  "cpc": null,
+  "traffic": 14.037192344665527,
   "updated_at": "2026-09-25T10:20:59.000Z"
 }
 ```
@@ -54,4 +60,4 @@ One item from `seo.domains.ranked_keywords.list`, as recorded 2026-12-17 23:39 U
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/ranked_keyword/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/docs/objects/ranked_keyword/)

@@ -77,14 +77,19 @@ curl -G "https://api.dataxapi.com/v1/google_search/results/search" \
         "url": "https://www.dataxapi.com/examples/1966862550875733",
         "title": "Ceramic pour over: a beginner's guide in 8 minutes",
         "position": 1,
-        "snippet": "My honest take on ceramic pour over, a month in."
+        "snippet": "My honest take on ceramic pour over, a month in.",
+        "related_searches": [
+          "ceramic pour over for beginners",
+          "ceramic pour over near me",
+          // … 另有 6 条
+        ]
       },
       // … 另有 7 条
     ]
   },
   "page": {
     "next_cursor": "c1.HRtsfIpQdMOrZSL80aDtTii1yREFc4HU0pi6GeU-",
-    "cursor_expires_at": "2026-12-18T00:38:27.000Z",
+    "cursor_expires_at": "2026-12-24T22:44:31.000Z",
     "has_more": true,
     "returned": 8
   },
@@ -92,10 +97,10 @@ curl -G "https://api.dataxapi.com/v1/google_search/results/search" \
   "meta": {
     "capability": "google_search.results.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:38:27.000Z",
+    "fetched_at": "2026-12-24T21:44:31.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": {},
+    "unavailable": { "published_at": "capability", "excerpt": "capability" },
     "billing": {
       "amount": "0.0009",
       "currency": "USD",

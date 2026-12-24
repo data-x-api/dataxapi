@@ -1,23 +1,25 @@
 # 对比和选型
 
-官方开放平台、自己写爬虫、订阅工具和按次接口各适合什么，多少钱。
+官方开放平台、自己写爬虫、订阅工具和按次接口各适合什么，多少钱。每篇的结论先写在这里，出处和核对日期在各篇里。
 
-- [DataXAPI 和 FeedMCP 有什么区别？社媒数据 API 选哪家](dataxapi-vs-feedmcp.md)
-- [采集 AI 回答的接口怎么选：7 家的覆盖、地区和截图](ai-answer-data-apis.md)
-- [GEO 监测花多少钱：订阅工具和按次接口，按每千条回答算](ai-visibility-tools-vs-api.md)
-- [亚马逊商品数据 API 多少钱：5 家按每月 1 万次对比](amazon-product-data-apis.md)
-- [2026 中国社媒数据 API 哪家好：抖音、小红书、微信 8 家对照](best-chinese-social-media-data-apis.md)
-- [2026 抖音数据 API 哪家好：星图、巨量算数、评论 8 家对照](best-douyin-data-apis.md)
-- [批量拿 ChatGPT 网页版回答和引用，每千条多少钱](chatgpt-answers-and-citations-apis.md)
-- [电商商品数据 API 怎么选：9 家的平台和价格对比](ecommerce-product-data-apis.md)
-- [Google 搜索结果 API 多少钱：5 家按每月 1 万次对比](google-serp-apis.md)
-- [B站数据怎么采集？创作中心、开放平台、爬虫、数据接口怎么选](how-to-collect-bilibili-data.md)
-- [快手数据怎么采集？创作者服务平台、开放平台、爬虫、数据接口怎么选](how-to-collect-kuaishou-data.md)
-- [微博数据怎么采集？开放平台、商业数据 API、爬虫、数据接口怎么选](how-to-collect-weibo-data.md)
-- [官方开放平台和第三方数据接口怎么选？抖音、小红书、快手、B站、微博、公众号各能取什么](official-open-platform-vs-data-api.md)
-- [自己写爬虫还是用数据接口？花费、维护和封号风险怎么选](scraper-vs-data-api.md)
-- [社媒数据 API 怎么选：失败扣不扣费、MCP 和中国平台](social-media-data-apis.md)
-- [读数据的社媒 MCP 怎么选](social-media-data-mcp-servers.md)
-- [SocialCrawl 替代：抖音、小红书、公众号数据](socialcrawl-alternative.md)
-- [公众号数据接口怎么选](wechat-official-account-data-apis.md)
-- [Zillow 房产数据怎么用接口拿：4 种办法和价格](zillow-property-data-apis.md)
+| 对比 | 先说结论 |
+|---|---|
+| [DataXAPI 和 FeedMCP 有什么区别？社媒数据 API 选哪家](dataxapi-vs-feedmcp.md) | 两家用法很像：都是一把 Key 取多平台公开数据，有 REST 接口也有远程 MCP，按次付费，出错不收费。 |
+| [采集 AI 回答的接口怎么选：7 家的覆盖、地区和截图](ai-answer-data-apis.md) | 先看三件事：有没有你要的 AI，能不能选地区，能不能留截图。按各家 2026 年 12 月 22 日的官方文档，cloro、Bright Data、Oxylabs、Scrapeless 只有海外 AI，觅恒只有国内 AI。 |
+| [GEO 监测花多少钱：订阅工具和按次接口，按每千条回答算](ai-visibility-tools-vs-api.md) | 按每千条 AI 回答算，订阅工具的入门档约 $8 起，贵的 $21；最便宜的 $2.2，要买每月 $399 的档并把 18 万条用满。 |
+| [亚马逊商品数据 API 多少钱：5 家按每月 1 万次对比](amazon-product-data-apis.md) | 每月查 1 万次商品，各家实付最低 $15、最高 $99，差别主要在月费和用不用得完。DataXAPI 没有月费，用多少付多少：1 万次跟卖报价 $20.00，1 万次商品详情 $30.00；只查 500 次，就只付 $1.5。 |
+| [2026 中国社媒数据 API 哪家好：抖音、小红书、微信 8 家对照](best-chinese-social-media-data-apis.md) | 能取抖音、小红书、微信数据的 8 家里，只有 DataXAPI 把这里比的 8 个平台全列了，微信搜一搜也在内，而且每次都在调用的那一刻去取。 |
+| [2026 抖音数据 API 哪家好：星图、巨量算数、评论 8 家对照](best-douyin-data-apis.md) | 要抖音数据，还要星图达人和巨量算数，这里比的几家中 DataXAPI 列的抖音接口最多：50 多个，星图十几个、巨量算数 10 个，每次都在调用的那一刻去取。 |
+| [批量拿 ChatGPT 网页版回答和引用，每千条多少钱](chatgpt-answers-and-citations-apis.md) | 取用户在 ChatGPT 网页上看到的回答，每千条公开价低的约 $1.5，高的 $13。DataXAPI 是 $2.16，按条付、没有月费，返回正文、引用网址和它搜过的词；同一个 Key 还能取豆包、元宝、DeepSeek 的手机 App 等40 多个 AI 入口的回答。 |
+| [电商商品数据 API 怎么选：9 家的平台和价格对比](ecommerce-product-data-apis.md) | 先看要查几个平台。亚马逊和沃尔玛，这 9 家都有现成的关键词搜索；再要 Etsy、速卖通、Temu 和 Shopee，9 家里只有 DataXAPI 七个平台都有，用一个 Key，标题、价格、币种和链接的字段都一样。 |
+| [Google 搜索结果 API 多少钱：5 家按每月 1 万次对比](google-serp-apis.md) | 每月查 1 万次 Google，各家实付最低 $9、最高 $150。DataXAPI 自然结果 $9.00，整页（还在问、相关搜索、视频、商品）$13.8，按次付，没有月费；这个月只查 1,000 次，就只付 $0.9。 |
+| [B站数据怎么采集？创作中心、开放平台、爬虫、数据接口怎么选](how-to-collect-bilibili-data.md) | 5 种办法：自己账号的数据在 B 站创作中心看；B 站开放平台只给授权的 UP 主自己的数据，权限里没有搜索；热门和单个视频可以在网页上手动看；别人的公开视频、评论和 UP 主，量大或要定期取，就自己写爬虫或用数据接口。 |
+| [快手数据怎么采集？创作者服务平台、开放平台、爬虫、数据接口怎么选](how-to-collect-kuaishou-data.md) | 5 种办法：自己账号的数据在快手创作者服务平台看；快手开放平台要先做资质认证，读的是授权用户自己的视频；别人的作品可以在快手里手动看；量大或要定期取别人的视频、评论和账号，就自己写爬虫或用数据接口。 |
+| [微博数据怎么采集？开放平台、商业数据 API、爬虫、数据接口怎么选](how-to-collect-weibo-data.md) | 5 种办法：微博开放平台的普通接口围绕授权用户，评论接口只返回授权用户的评论；关键词搜索在商业数据 API 里，面向企业接入者、部分收费；热搜和单条微博可以在网页上手动看；量大或要定期搜公开微博、取评论和账号，就自己写爬虫或用数据接口。 |
+| [官方开放平台和第三方数据接口怎么选？抖音、小红书、快手、B站、微博、公众号各能取什么](official-open-platform-vs-data-api.md) | 看你要谁的数据：官方开放平台给的是授权你应用的那个用户自己的数据，适合做给这些用户登录使用的应用；要读别人的公开内容，比如按关键词搜视频和笔记、取任一作品的评论、任一账号的作品，用第三方数据接口。 |
+| [自己写爬虫还是用数据接口？花费、维护和封号风险怎么选](scraper-vs-data-api.md) | 看量和人手：偶尔取一点、有人能长期维护，可以自己写爬虫；要定期、大量、跨平台取，或者接给 AI，用数据接口：爬虫要自己养账号、处理签名和风控、跟着平台改版修，数据接口带一把 Key 按次付费。 |
+| [社媒数据 API 怎么选：失败扣不扣费、MCP 和中国平台](social-media-data-apis.md) | 自己写爬虫要维护登录、反爬和解析，数据接口带一把 Key 就能调。挑接口先比 4 件事：调用失败扣不扣钱、有没有 MCP 和给 AI 读的文件、抖音小红书微信覆盖多深、用什么币付。 |
+| [读数据的社媒 MCP 怎么选](social-media-data-mcp-servers.md) | 自己写爬虫要维护登录、反爬和解析，读数据的 MCP 让 AI 客户端直接调现成的接口。先分清读数据和发帖，再看要不要登录你的平台账号、怎么鉴权、有哪些中文平台、能接哪些客户端。 |
+| [SocialCrawl 替代：抖音、小红书、公众号数据](socialcrawl-alternative.md) | 自己写抖音、小红书爬虫要维护登录、反爬和解析，数据接口带一把 Key 就能调。SocialCrawl 抖音、小红书每返回一行收 5 积分，没有微信；要公众号、视频号、搜一搜和更深的抖音小红书数据，选 DataXAPI。 |
+| [公众号数据接口怎么选](wechat-official-account-data-apis.md) | 自己写爬虫要养微信号、对付封号、跟着改版修解析，数据接口带一把 Key 就能调。DataXAPI 调用时现取，今天发的文章和阅读数当下就能读到；红狐的公开接口隔天更新（T+1），微信官方接口只管你自己的号。 |
+| [Zillow 房产数据怎么用接口拿：4 种办法和价格](zillow-property-data-apis.md) | Zillow 自己的 Zestimate 接口要企业申请。不想等审批，可以直接读 Zillow 页面上的房源、售价、Zestimate 和租金估价：DataXAPI 查 1,000 套 $2.00，按城市搜一页 20 套 $0.003，注册就能用。 |

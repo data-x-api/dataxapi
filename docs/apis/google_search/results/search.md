@@ -14,13 +14,14 @@ Get Google's organic results for a query: position, title, link and snippet, by 
 
 ## What you get
 
-Figures, prices and dates recorded 2026-12-17 23:38 UTC. Names and texts are written for the example.
+Figures, prices and dates recorded 2026-12-24 21:44 UTC. Names and texts are written for the example.
 
 | Field | Content |
 | --- | --- |
 | Title | Ceramic pour over: a beginner's guide in 8 minutes |
 | Result snippet | My honest take on ceramic pour over, a month in. |
 | Position on this page | 1 |
+| Related searches Google shows on this page | ceramic pour over for beginners, ceramic pour over near me |
 
 ## Parameters
 
@@ -47,13 +48,16 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `title` | text | Title. | `compact` | Yes |
 | `position` | integer | Position on this page, starting at one. | `compact` | Yes |
 | `snippet` | text | Result snippet. | `standard` | Yes |
+| `published_at` | time | When the page was published; null where the source does not say. | `compact` | Not provided here |
+| `excerpt` | text | Passage of the page's text on the query, up to about 2,000 characters, in Markdown. Long text: the compact view keeps the first 500 characters and says so in `warnings`. | `standard` | Not provided here |
+| `related_searches` | list of text | Related searches Google shows on this page; they are the page's, so only the first result carries them and the rest are null. | `standard` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 148 B, `standard` 372 B, `full` 372 B (measured on the response recorded 2026-12-17 23:38 UTC).
+Typical size of one item: `compact` 153 B, `standard` 354 B, `full` 354 B (measured on the response recorded 2026-12-24 21:44 UTC).
 
 ## Paging
 
@@ -71,7 +75,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0009 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.0090 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -172,9 +176,9 @@ Add this to your MCP client, then ask your agent to call `google_search.results.
 
 ### 200
 
-From a response recorded 2026-12-17 23:38 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
+From a response recorded 2026-12-24 21:44 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 3.3 KB in the standard view (1.6 KB compact, 3.3 KB full).
+Size as sent: 3.2 KB in the standard view (1.7 KB compact, 3.2 KB full).
 
 ```jsonc
 {
@@ -186,14 +190,19 @@ Size as sent: 3.3 KB in the standard view (1.6 KB compact, 3.3 KB full).
         "url": "https://www.dataxapi.com/examples/1966862550875733",
         "title": "Ceramic pour over: a beginner's guide in 8 minutes",
         "position": 1,
-        "snippet": "My honest take on ceramic pour over, a month in."
+        "snippet": "My honest take on ceramic pour over, a month in.",
+        "related_searches": [
+          "ceramic pour over for beginners",
+          "ceramic pour over near me",
+          // … 6 more
+        ]
       },
       // … 7 more
     ]
   },
   "page": {
     "next_cursor": "c1.HRtsfIpQdMOrZSL80aDtTii1yREFc4HU0pi6GeU-",
-    "cursor_expires_at": "2026-12-18T00:38:27.000Z",
+    "cursor_expires_at": "2026-12-24T22:44:31.000Z",
     "has_more": true,
     "returned": 8
   },
@@ -201,10 +210,10 @@ Size as sent: 3.3 KB in the standard view (1.6 KB compact, 3.3 KB full).
   "meta": {
     "capability": "google_search.results.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:38:27.000Z",
+    "fetched_at": "2026-12-24T21:44:31.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": {},
+    "unavailable": { "published_at": "capability", "excerpt": "capability" },
     "billing": {
       "amount": "0.0009",
       "currency": "USD",
@@ -218,7 +227,7 @@ Size as sent: 3.3 KB in the standard view (1.6 KB compact, 3.3 KB full).
 
 From a response recorded 2026-12-17 23:40 UTC. The request ID and balance are made up.
 
-Size as sent: 411 B in the standard view (411 B compact, 411 B full).
+Size as sent: 461 B in the standard view (461 B compact, 461 B full).
 
 ```jsonc
 {
@@ -238,7 +247,7 @@ Size as sent: 411 B in the standard view (411 B compact, 411 B full).
     "fetched_at": "2026-12-17T23:40:10.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": {},
+    "unavailable": { "published_at": "capability", "excerpt": "capability" },
     "billing": {
       "amount": "0.0009",
       "currency": "USD",
@@ -350,4 +359,4 @@ About 10 items a page, 20 at most. The page size is the platform's; with limit o
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/google_search/results/search/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/google_search/results/search/)

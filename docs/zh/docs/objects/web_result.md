@@ -1,6 +1,6 @@
 # Web search result（网页搜索结果）对象
 
-4 个平台的 4 个接口都返回 Web search result（网页搜索结果）对象，4 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0009 起。它是预览结构，之后可能调整。
+4 个平台的 4 个接口都返回 Web search result（网页搜索结果）对象，7 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0009 起。它是预览结构，之后可能调整。
 
 给机器读：[web_result schema](https://dataxapi.com/openapi.json#/components/schemas/web_result)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -14,6 +14,21 @@
 | `title` | 文本 | `compact` | 标题 |
 | `position` | 整数 | `compact` | 本页位置，从 1 起 |
 | `snippet` | 文本 | `standard` | 结果摘要 |
+| `published_at` | 时间 | `compact` | 网页的发布日期；来源没给时为 null |
+| `excerpt` | 文本 | `standard` | 网页正文里和搜索词相关的片段，最长约 2,000 字，保留 Markdown 格式 |
+| `related_searches` | 文本列表 | `standard` | Google 在这一页给出的相关搜索词；是整页的，只放在第一条结果里，其余为 null |
+
+## 哪些平台给不了哪些字段
+
+一个平台的所有接口都给不了某个字段时，它才列在那个字段后面。
+
+| 字段 | 给不了的平台 |
+| --- | --- |
+| `published_at` | DuckDuckGo、Brave、Google 搜索 |
+| `excerpt` | DuckDuckGo、Brave、Google 搜索 |
+| `related_searches` | 网页、DuckDuckGo、Brave |
+
+同一个平台上，可能一个接口给不了、另一个接口能给：每个接口的页面列着它给不了的字段，每次返回也都写在 `meta.unavailable` 里。
 
 ## 返回 Web search result（网页搜索结果）的接口
 
@@ -43,14 +58,16 @@
 
 ## 示例
 
-`web.results.search` 返回的一条，录制于 2026-12-17 23:38 UTC。名字、正文和编号是示例，链接也是；数字是原样。
+`web.results.search` 返回的一条，录制于 2026-12-24 21:45 UTC。名字、正文和编号是示例，链接也是；数字是原样。
 
 ```jsonc
 {
   "url": "https://www.dataxapi.com/examples/1580576369392509",
   "title": "Ceramic pour over, explained start to finish",
   "position": 1,
-  "snippet": "Everything I wish I knew about ceramic pour over before starting."
+  "snippet": "Everything I wish I knew about ceramic pour over before starting.",
+  "published_at": null,
+  "excerpt": "Everything I wish I knew about ceramic pour over before starting. Ceramic pour over from last night, no filter. Settings in the comments. Three things nobody tells you about ceramic pour over. My honest take on ceramic pour over, a month in."
 }
 ```
 
@@ -66,4 +83,4 @@
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/web_result/)
+最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/docs/objects/web_result/)

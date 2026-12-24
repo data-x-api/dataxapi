@@ -12,15 +12,15 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 | --- | --- | --- | --- |
 | `domain` | text | `compact` | Domain |
 | `snapshot` | time | `compact` | Reporting month |
-| `male_share` | number | `compact` | Share of visitors who are men (0 to 1); null where there is no figure |
-| `female_share` | number | `compact` | Share of visitors who are women (0 to 1); null where there is no figure |
-| `age_distribution` | list of object | `compact` | Visitors aged 18 and over by age, youngest first, in six groups; null where there is no figure |
+| `male_share` | number | `compact` | Share of men (0 to 1); null if unknown |
+| `female_share` | number | `compact` | Share of women (0 to 1); null if unknown |
+| `age_distribution` | list of object | `compact` | Visitors aged 18 and over in six age groups, youngest first; null if unknown |
 | `age_distribution[].min_age` | integer | `compact` | Youngest age in the group |
 | `age_distribution[].max_age` | integer | `compact` | Oldest age in the group; null for 65 and over |
 | `age_distribution[].share` | number | `compact` | Share of visitors (0 to 1) |
 | `interested_websites` | list of text | `compact` | Other websites these visitors go to, five at most |
 | `interested_topics` | list of text | `compact` | Topics these visitors are interested in, five at most |
-| `interested_categories` | list of text | `compact` | Site categories these visitors browse, the group and the category in it separated by a slash, five at most |
+| `interested_categories` | list of text | `compact` | Site categories these visitors browse, as group/category, five at most |
 
 ## Endpoints that return Website audience
 
@@ -75,4 +75,4 @@ One item from `similarweb.sites.audience.get`, as recorded 2026-12-24 16:51 UTC.
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/docs/objects/site_audience/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/docs/objects/site_audience/)

@@ -2,7 +2,7 @@
 
 > 495 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision a5521a27adf54a12, price book 158.
+Generated from catalog revision 2ab257e9aaf88344, price book 161.
 
 ## Douyin
 
@@ -520,8 +520,8 @@ Generated from catalog revision a5521a27adf54a12, price book 158.
 - [URL to Markdown](https://dataxapi.com/apis/web/pages/get.md) `GET /v1/web/pages/get` $0.0015 per call. Give a URL and get the page back as Markdown with its title and description, ready for an AI to read.
 - [Web page HTML](https://dataxapi.com/apis/web/html/get.md) `GET /v1/web/html/get` $0.0015 per call. Give a URL and get the page's HTML, title, description and final address after redirects.
 - [Site crawl](https://dataxapi.com/apis/web/pages/list.md) `GET /v1/web/pages/list` $0.0015 per call. Give one address and get the title and text of up to 10 pages of the same site in one call.
-- [Site URL discovery](https://dataxapi.com/apis/web/urls/list.md) `GET /v1/web/urls/list` $0.0015 per call. Give one address and list the pages found on the same site, up to 10 a call.
-- [Web search](https://dataxapi.com/apis/web/results/search.md) `GET /v1/web/results/search` $0.0015 per call. Search the web by keyword and get up to 10 pages: title, link and snippet. Made for giving an AI assistant the web.
+- [Site URL discovery](https://dataxapi.com/apis/web/urls/list.md) `GET /v1/web/urls/list` $0.0015 per call. Give one address and list the pages found on the same site, 10 by default and up to 200 a call.
+- [Web search](https://dataxapi.com/apis/web/results/search.md) `GET /v1/web/results/search` $0.0015 per call. Search the web by keyword and get up to 10 pages: title, link, snippet and a passage of the text. Made for giving an AI assistant the web.
 - [Full-page screenshot](https://dataxapi.com/apis/web/screenshots/get.md) `GET /v1/web/screenshots/get` $0.00234 per call. Give a URL and get a PNG of the whole page from top to bottom, with its size.
 
 ## DuckDuckGo
@@ -542,7 +542,7 @@ Generated from catalog revision a5521a27adf54a12, price book 158.
 - [Google Patents search](https://dataxapi.com/apis/google_search/patents/search.md) `GET /v1/google_search/patents/search` $0.0009 per call. Search Google Patents by keyword: publication number, title, assignee, inventor, filing and publication dates, and PDF link.
 - [Google local results](https://dataxapi.com/apis/google_search/local_results/search.md) `GET /v1/google_search/local_results/search` $0.0003 per call. Get the local businesses Google shows for a keyword and city: 20 a call with address, rating, review count and coordinates.
 - [Google News search](https://dataxapi.com/apis/google_search/news/search.md) `GET /v1/google_search/news/search` $0.0003 per call. Search Google News by keyword: headline, publisher, time published, link and snippet, 20 a call.
-- [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history.md) `GET /v1/google_search/keywords/history` $0.004 per call. See how searches for a term moved on Google over the last 12 months (0 to 100), by country.
+- [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history.md) `GET /v1/google_search/keywords/history` $0.004 per call. See how searches for a term moved on Google over the last 12 months (0 to 100), or from the last hour back to 2004, by country.
 - [Google Jobs search](https://dataxapi.com/apis/google_search/jobs/search.md) `GET /v1/google_search/jobs/search` $0.002 per call. Search the openings Google gathers from job sites: title, company, location, description and every apply link.
 - [Google AI Overviews](https://dataxapi.com/apis/google_search/ai_overviews/get.md) `POST /v1/google_search/ai_overviews/get` $0.00192 per call. See the AI Overview Google shows for a search: its full text and the pages it cites. Options include country, US state, city.
 - [Google AI Mode answers](https://dataxapi.com/apis/google_search/ai_mode/get.md) `POST /v1/google_search/ai_mode/get` $0.00372 per call; $0.0006 more for a full screenshot, only when delivered. Ask Google's AI Mode a question and get the full answer and the pages it cites. Options include country, US state, city, full screenshots.
@@ -590,13 +590,13 @@ Generated from catalog revision a5521a27adf54a12, price book 158.
 
 - [Similarweb website traffic](https://dataxapi.com/apis/similarweb/sites/metrics.md) `GET /v1/similarweb/sites/metrics` $0.002 per call. Look up a website's monthly visits, three-month trend, top countries, global rank, bounce rate and visit time by domain, with search, social and AI channel shares.
 - [Similarweb similar sites](https://dataxapi.com/apis/similarweb/sites/related.md) `GET /v1/similarweb/sites/related` $0.002 per call. Find the websites most like a given one by domain, up to 20 a call, most similar first: domain, similarity, category, rank in its main country, rough visits and description.
-- [Similarweb website audience demographics](https://dataxapi.com/apis/similarweb/sites/audience/get.md) `POST /v1/similarweb/sites/audience/get` $0.002 per call. Look up who visits a website by domain: gender split, six age groups, and the other sites, topics and categories its visitors like. Submit first, then fetch the result by the ID returned: usually 40 to 60 seconds, about a minute and a half for a few sites.
+- [Similarweb website audience demographics](https://dataxapi.com/apis/similarweb/sites/audience/get.md) `POST /v1/similarweb/sites/audience/get` $0.002 per call. Look up who visits a website by domain: gender and age split, and the sites, topics and categories they like. Submit, then fetch the result by ID: usually 40 to 60 seconds, at times 90.
 
 ## SEO data
 
 - [Domain rating and organic traffic](https://dataxapi.com/apis/seo/domains/metrics.md) `GET /v1/seo/domains/metrics` $0.0075 per call. Look up a domain's rating (DR), monthly organic traffic, traffic value, backlinks and referring domains in one call.
 - [Backlinks of a domain](https://dataxapi.com/apis/seo/domains/backlinks/list.md) `GET /v1/seo/domains/backlinks/list` $0.015 per call. List the links pointing to a domain: source page, target page, title, anchor text and the source's domain rating.
-- [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list.md) `GET /v1/seo/domains/ranked_keywords/list` $0.065 per call. List the keywords a domain ranks for on Google US: position, monthly volume, difficulty and landing page, up to 100 a call.
+- [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list.md) `GET /v1/seo/domains/ranked_keywords/list` $0.065 per call. List the keywords a domain ranks for on Google, in the US or another country: position, monthly volume, difficulty and landing page, up to 100 a page.
 - [Keyword ideas and difficulty](https://dataxapi.com/apis/seo/keywords/related.md) `GET /v1/seo/keywords/related` $0.0055 per call. Enter a keyword and country and get related keywords and the questions people ask, each with a volume range and difficulty, up to 40 a call.
 
 ## Indeed

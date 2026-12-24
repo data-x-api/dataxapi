@@ -1,6 +1,6 @@
 # Google search interest over time API
 
-See how searches for a term moved on Google over the last 12 months (0 to 100), by country. One object a call; $0.0040 per call. Errors and timeouts are not charged.
+See how searches for a term moved on Google over the last 12 months (0 to 100), or from the last hour back to 2004, by country. One object a call; $0.0040 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/google_search/keywords/history`
 - ID: `google_search.keywords.history`
@@ -27,6 +27,7 @@ The first 2 rows of a response recorded 2026-12-17 23:39 UTC.
 | --- | --- | --- | --- |
 | `keyword` | text | Yes | The keyword asked about. Example: `tea`. |
 | `region` | text | Yes | Two-letter uppercase country or region code, such as US. Example: `US`. |
+| `window` | text |  | How far back, 12 months when left out; all is 2004 to now. Points are minutes up to 24h, hours for 7d, days for 30d and 90d, weeks for 12m and 5y, months for all. Values: `1h`, `4h`, `24h`, `7d`, `30d`, `90d`, `12m` (default), `5y`, `all`. Example: `5y`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -64,7 +65,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0040 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -326,4 +327,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/google_search/keywords/history/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/google_search/keywords/history/)

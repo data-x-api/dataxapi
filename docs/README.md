@@ -14,9 +14,20 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 - [How to get eBay sold listings data with an API](guides/ebay-sold-listings-api.md)
 - [How to monitor competitors on TikTok, Instagram, YouTube and X every day](guides/monitor-competitors-tiktok-instagram-youtube-x.md)
 - [How to get YouTube and TikTok transcripts in bulk: a list of links, or a whole channel](guides/bulk-youtube-tiktok-transcripts.md)
+- [youtube-transcript-api raises RequestBlocked or IpBlocked on a server: three ways to fix it](answers/youtube-transcript-api-requestblocked.md)
 - [Is my brand recommended by ChatGPT? Check ChatGPT, Perplexity and Gemini with one command](guides/is-my-brand-recommended-by-chatgpt.md)
 - [How to export App Store and Google Play reviews to CSV, for any app](guides/export-app-store-google-play-reviews.md)
 <!-- tasks:end -->
+
+<!-- answers:start -->
+## By question, type of data and client
+
+- [Questions](answers/README.md): 250 pages on what each platform gives, how to get it and what it costs
+- [Data types](data-types/README.md): [Comments APIs](data-types/comments.md), [Creator rate and audience APIs](data-types/creators.md), [Trending topics and keyword index APIs](data-types/trends.md), [Video transcript APIs](data-types/transcripts.md), [Social media search APIs](data-types/search.md), [Everything an account posted](data-types/account-posts.md), [Ad library APIs](data-types/ads.md), [Product, price and review APIs](data-types/products.md), [AI answer APIs](data-types/ai-answers.md)
+- [Comparisons](compare/README.md): 18 pages on official APIs, scrapers, subscription tools and pay-per-call APIs
+- [Skills](skills/README.md): [Account check-up](skills/account-audit.md), [Ad creatives](skills/ads.md), [Comments and word of mouth](skills/comments.md), [Competitor account monitoring](skills/competitors.md), [A creator's videos to text](skills/creator-transcripts.md), [Finding accounts and creators](skills/creators.md), [Keyword search and mentions](skills/mentions.md), [Products and reviews](skills/products.md), [Videos to text](skills/transcripts.md), [Trends and topics](skills/trends.md), [Breaking down a hit](skills/viral.md)
+- [Set-up for each client](integrations/README.md): [Antigravity](integrations/antigravity.md), [ChatGPT](integrations/chatgpt.md), [Cherry Studio](integrations/cherry-studio.md), [Claude Code](integrations/claude-code.md), [Claude](integrations/claude.md), [Codex](integrations/codex.md), [扣子 Coze](integrations/coze.md), [Cursor](integrations/cursor.md), [DeepSeek Harness](integrations/deepseek-harness.md), [Dify](integrations/dify.md), [Doubao](integrations/doubao.md), [Feishu (Lark)](integrations/feishu.md), [n8n](integrations/n8n.md), [QwenWork](integrations/qwenwork.md), [Trae](integrations/trae.md), [WorkBuddy](integrations/workbuddy.md)
+<!-- answers:end -->
 
 ## Platforms
 

@@ -42,6 +42,9 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `title` | text | Title. | `compact` | Yes |
 | `position` | integer | Position on this page, starting at one. | `compact` | Yes |
 | `snippet` | text | Result snippet. | `standard` | Yes |
+| `published_at` | time | When the page was published; null where the source does not say. | `compact` | Not provided here |
+| `excerpt` | text | Passage of the page's text on the query, up to about 2,000 characters, in Markdown. Long text: the compact view keeps the first 500 characters and says so in `warnings`. | `standard` | Not provided here |
+| `related_searches` | list of text | Related searches Google shows on this page; they are the page's, so only the first result carries them and the rest are null. | `standard` | Not provided here |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
@@ -64,7 +67,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0015 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -163,7 +166,7 @@ Add this to your MCP client, then ask your agent to call `duckduckgo.results.sea
 
 From a response recorded 2026-12-17 23:38 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 8.0 KB in the standard view (3.1 KB compact, 8.0 KB full).
+Size as sent: 8.1 KB in the standard view (3.2 KB compact, 8.1 KB full).
 
 ```jsonc
 {
@@ -193,7 +196,11 @@ Size as sent: 8.0 KB in the standard view (3.1 KB compact, 8.0 KB full).
     "fetched_at": "2026-12-17T23:38:26.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": {},
+    "unavailable": {
+      "published_at": "capability",
+      "excerpt": "capability",
+      "related_searches": "capability"
+    },
     "billing": {
       "amount": "0.0015",
       "currency": "USD",
@@ -207,7 +214,7 @@ Size as sent: 8.0 KB in the standard view (3.1 KB compact, 8.0 KB full).
 
 From a response recorded 2026-12-17 23:41 UTC. The request ID and balance are made up.
 
-Size as sent: 408 B in the standard view (408 B compact, 408 B full).
+Size as sent: 490 B in the standard view (490 B compact, 490 B full).
 
 ```jsonc
 {
@@ -227,7 +234,11 @@ Size as sent: 408 B in the standard view (408 B compact, 408 B full).
     "fetched_at": "2026-12-17T23:41:14.000Z",
     "cached": false,
     "replayed": false,
-    "unavailable": {},
+    "unavailable": {
+      "published_at": "capability",
+      "excerpt": "capability",
+      "related_searches": "capability"
+    },
     "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
   }
 }
@@ -333,4 +344,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/duckduckgo/results/search/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/duckduckgo/results/search/)

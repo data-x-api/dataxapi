@@ -1,6 +1,6 @@
 # Ranked organic keyword（自然排名词）对象
 
-Ranked organic keyword（自然排名词）对象有 7 个字段，由SEO 数据的 1 个接口返回。每次调用 $0.0650。它是预览结构，之后可能调整。
+Ranked organic keyword（自然排名词）对象有 10 个字段，由SEO 数据的 1 个接口返回。每次调用 $0.0650。它是预览结构，之后可能调整。
 
 给机器读：[ranked_keyword schema](https://dataxapi.com/openapi.json#/components/schemas/ranked_keyword)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -16,6 +16,9 @@ Ranked organic keyword（自然排名词）对象有 7 个字段，由SEO 数据
 | `absolute_rank` | 整数 | `compact` | 含其他结果的总排名 |
 | `volume` | 整数 | `compact` | 搜索量估算 |
 | `difficulty` | 数字 | `compact` | 关键词难度 |
+| `intent` | 文本 | `compact` | 搜索意图：informational 查资料、navigational 找网站、commercial 比较选购、transactional 要下单 |
+| `cpc` | 数字 | `compact` | Google 广告每次点击的平均出价，美元 |
+| `traffic` | 数字 | `compact` | 这个词每月给该页面带来的自然访问量估算 |
 | `updated_at` | 时间 | `compact` | 更新时间 |
 
 ## 返回 Ranked organic keyword（自然排名词）的接口
@@ -38,6 +41,9 @@ Ranked organic keyword（自然排名词）对象有 7 个字段，由SEO 数据
   "absolute_rank": 2,
   "volume": 70,
   "difficulty": 7,
+  "intent": "informational",
+  "cpc": null,
+  "traffic": 14.037192344665527,
   "updated_at": "2026-09-25T10:20:59.000Z"
 }
 ```
@@ -54,4 +60,4 @@ Ranked organic keyword（自然排名词）对象有 7 个字段，由SEO 数据
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/ranked_keyword/)
+最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/docs/objects/ranked_keyword/)

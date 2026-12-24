@@ -9,15 +9,18 @@
 | 把一批小红书、B 站、抖音、快手视频转成文字，或转一个博主最近几十条 | [贴链接，批量转文字](video-to-text-xiaohongshu-bilibili-douyin.md) | 3 分钟一条：抖音 $0.0134，B 站 $0.0154，小红书最多 $0.0314 |
 | 订阅一批公众号，转成 RSS，更新推到飞书 | [wewe-rss 失效后怎么换](wechat-to-rss-and-feishu.md) | 每个号查一次 $0.02；20 个号每天一次，一个月约 $12 |
 | 把抖音、微博、知乎、B 站、小红书、快手的热榜存成一张表 | [热榜存成一张表](hot-lists-to-one-table.md) | 6 张榜一次 $0.03 |
+| 查以前某一天的微博热搜，或一个话题哪天上过榜 | [热搜历史，直接下载](../answers/weibo-hot-search-history.md) | 免费，2026-10-17 起 |
 | 导出一个 Instagram 账号的帖子和评论 | [导出 Instagram 账号](export-instagram-posts-and-comments.md) | 100 篇帖子、每篇 3 页评论约 $0.62 |
 | 弄清官方开放平台够不够用 | [抖音、小红书、微信官方能拿到什么](../answers/official-open-platforms.md) | 数据接口一页 $0.002~$0.02 |
 | 比较各平台官方 API 的价格和门槛 | [12 家官方 API 一张表](../answers/official-api-pricing.md) | 官方：X 每千条帖子 $5，知乎超出免费额度 20 元／千次 |
 | 下载无水印视频，把视频里说的话转成文字 | [一条命令下载、转文字](https://github.com/data-x-api/dataxapi#download-a-video-or-get-what-is-said-in-it-下载无水印视频视频转文字) | 抖音下载一条 $0.002 |
 | MediaCrawler 停更了，继续按关键词取小红书、抖音、B 站、微博的内容和评论 | [一条命令搜内容带评论](../answers/mediacrawler-discontinued-what-to-use.md) | 小红书 20 篇加 161 条评论 $0.42；B 站 20 个视频加评论 $0.04 |
+| 一条命令按关键词导出 15 个平台的内容和评论，不下载代码 | [uvx social-media-export](https://github.com/data-x-api/social-media-export) | B 站、TikTok 一页 $0.002，小红书 $0.02 |
 | 导出一条微博的评论，带 IP 属地 | [导出微博评论](export-weibo-comments.md) | 200 条 $0.02 |
 | 把一个公众号的文章批量存成 Markdown，放进 ima、Obsidian | [公众号文章存成 Markdown](save-wechat-articles-to-markdown.md) | 列一页 $0.02（实测 64 篇），每篇正文 $0.02 |
 | 知乎文章转 Markdown | [贴链接，批量存成文件](zhihu-article-to-markdown.md) | 一篇 $0.002 |
 | 下载一个 YouTube 频道的字幕，存成 txt 和 srt | [批量下载 YouTube 字幕](youtube-transcripts-bulk.md) | 一个视频 $0.002；列频道加 31 个 $0.064 |
+| youtube-transcript-api 在服务器上报 RequestBlocked、IpBlocked | [改一行代码](../answers/youtube-transcript-api-blocked.md) | 直接取到的免费；被拦的一条 $0.002 |
 | 导出 B 站视频的弹幕 | [给 BV 号，存成 CSV](export-bilibili-danmaku.md) | 一个视频 $0.004，不管几千条 |
 | 看一个视频号开过哪些直播，哪场转发多 | [视频号直播回放列成表](wechat-channels-live-replays.md) | 第一次 $0.08，以后 $0.02 |
 | **达人投放** | | |
@@ -26,6 +29,8 @@
 | **接进工具和 AI** | | |
 | 在 Dify、扣子、n8n 里用小红书、抖音、公众号数据 | [三个工具各怎么接](social-data-in-dify-coze-n8n.md) | 每天取三页，一个月 $1.80 |
 | 让 WorkBuddy、Claude Code、Cursor、DeepSeek Harness 自己取数 | [一段话四处用](data-for-ai-assistants.md) | 一份竞品日报 $0.06，模型费另算 |
+| 让 Claude Code、Cursor、Codex 读小红书，不用登录 | [小红书 MCP](https://github.com/data-x-api/xiaohongshu-mcp-no-login) | 一次 $0.02 |
+| 让 Claude Code、Cursor、Codex 读公众号文章、阅读数和评论，不用扫码 | [公众号 MCP](https://github.com/data-x-api/wechat-mcp-no-login) | 一次 $0.02 |
 | **电商** | | |
 | 每天盯淘宝、京东、1688、闲鱼的竞品价格 | [一个词查四个平台，再固定几件看涨跌](price-monitoring-taobao-jd-1688-xianyu.md) | 一个词四个平台 $0.072；盯 30 件一个月 $7.50 |
 | 比较同款商品在亚马逊和 eBay 的标价 | [示例脚本](https://github.com/data-x-api/dataxapi/tree/main/examples/marketplace-prices/) | 两站各一页 $0.0006 |

@@ -2,7 +2,7 @@
 
 > 495 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision a5521a27adf54a12, price book 158。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision 2ab257e9aaf88344, price book 161。英文版：https://dataxapi.com/llms-full.txt
 
 ## 抖音
 
@@ -520,8 +520,8 @@
 - [网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get.md) `GET /v1/web/pages/get` $0.0015 一次。给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读。
 - [网页 HTML 抓取](https://dataxapi.com/zh/apis/web/html/get.md) `GET /v1/web/html/get` $0.0015 一次。给一个网址，返回网页的 HTML、标题、描述和跳转后的最终地址。
 - [整站网页正文抓取](https://dataxapi.com/zh/apis/web/pages/list.md) `GET /v1/web/pages/list` $0.0015 一次。给一个入口网址，一次读出同一网站最多 10 个页面的标题和正文。
-- [网站链接发现](https://dataxapi.com/zh/apis/web/urls/list.md) `GET /v1/web/urls/list` $0.0015 一次。给一个入口网址，列出同一网站里能找到的页面地址，一次最多 10 个。
-- [全网搜索](https://dataxapi.com/zh/apis/web/results/search.md) `GET /v1/web/results/search` $0.0015 一次。按关键词搜全网，返回最多 10 个网页的标题、链接和摘要，适合给 AI 助手联网用。
+- [网站链接发现](https://dataxapi.com/zh/apis/web/urls/list.md) `GET /v1/web/urls/list` $0.0015 一次。给一个入口网址，列出同一网站里能找到的页面地址，默认 10 个，一次最多 200 个。
+- [全网搜索](https://dataxapi.com/zh/apis/web/results/search.md) `GET /v1/web/results/search` $0.0015 一次。按关键词搜全网，返回最多 10 个网页的标题、链接、摘要和正文节选，适合给 AI 助手联网用。
 - [网页整页长截图](https://dataxapi.com/zh/apis/web/screenshots/get.md) `GET /v1/web/screenshots/get` $0.00234 一次。给一个网址，返回从顶到底的整页 PNG 截图和图片尺寸。
 
 ## DuckDuckGo
@@ -542,7 +542,7 @@
 - [Google 专利搜索](https://dataxapi.com/zh/apis/google_search/patents/search.md) `GET /v1/google_search/patents/search` $0.0009 一次。按关键词搜 Google 专利，返回公开号、标题、申请人、发明人、申请日、公开日和 PDF 链接。
 - [Google 本地商户结果](https://dataxapi.com/zh/apis/google_search/local_results/search.md) `GET /v1/google_search/local_results/search` $0.0003 一次。按关键词和城市取 Google 搜索给出的本地商户，一次 20 家，含地址、评分、评价数和经纬度。
 - [Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search.md) `GET /v1/google_search/news/search` $0.0003 一次。按关键词搜 Google 新闻，返回标题、媒体、发布时间、链接和摘要，一次 20 条。
-- [Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history.md) `GET /v1/google_search/keywords/history` $0.004 一次。查一个词近 12 个月在 Google 上的搜索热度走势（0 到 100），可指定国家。
+- [Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history.md) `GET /v1/google_search/keywords/history` $0.004 一次。查一个词在 Google 上的搜索热度走势（0 到 100），默认近 12 个月，可选近 1 小时到 2004 年至今，可指定国家。
 - [Google 职位搜索](https://dataxapi.com/zh/apis/google_search/jobs/search.md) `GET /v1/google_search/jobs/search` $0.002 一次。按职位和地点搜 Google 汇总的招聘信息：职位、公司、地点、职位说明和各家申请链接。
 - [Google AI 概览（AI Overviews）](https://dataxapi.com/zh/apis/google_search/ai_overviews/get.md) `POST /v1/google_search/ai_overviews/get` $0.00192 一次。查一个搜索词在 Google 上有没有出现 AI 概览，取回概览全文和它引用的网页。可选国家、美国州、城市。
 - [Google AI 模式回答（AI Mode）](https://dataxapi.com/zh/apis/google_search/ai_mode/get.md) `POST /v1/google_search/ai_mode/get` $0.00372 一次，要整屏截图另加 $0.0006，拿到才加。把问题交给 Google 的 AI Mode，取回回答全文和它引用的网页。可选国家、美国州、城市、整屏截图。
@@ -596,7 +596,7 @@
 
 - [域名权重与自然流量](https://dataxapi.com/zh/apis/seo/domains/metrics.md) `GET /v1/seo/domains/metrics` $0.0075 一次。用域名一次查权重（DR）、每月自然流量、流量价值、外链数和引用域名数。
 - [域名外链列表](https://dataxapi.com/zh/apis/seo/domains/backlinks/list.md) `GET /v1/seo/domains/backlinks/list` $0.015 一次。用域名列出指向它的外链：来源网页、目标网页、标题、锚文本和来源域名的权重。
-- [网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list.md) `GET /v1/seo/domains/ranked_keywords/list` $0.065 一次。用域名查它在 Google（美国）有排名的关键词：名次、月搜索量、难度和落地页，一次最多 100 个。
+- [网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list.md) `GET /v1/seo/domains/ranked_keywords/list` $0.065 一次。用域名查它在 Google（默认美国，可换国家和语言）有排名的关键词：名次、月搜索量、难度和落地页，一页最多 100 个。
 - [关键词拓展与难度](https://dataxapi.com/zh/apis/seo/keywords/related.md) `GET /v1/seo/keywords/related` $0.0055 一次。输入一个词和国家，拿到相关词和大家常问的问题，附搜索量区间和难度，一次最多 40 个。
 
 ## Indeed

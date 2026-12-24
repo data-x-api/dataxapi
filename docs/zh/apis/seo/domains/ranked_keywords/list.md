@@ -1,20 +1,20 @@
 # 网站排名关键词 API
 
-用域名查它在 Google（美国）有排名的关键词：名次、月搜索量、难度和落地页，一次最多 100 个。每次最多 100 条；$0.0650 一次。出错和超时不收费。
+用域名查它在 Google（默认美国，可换国家和语言）有排名的关键词：名次、月搜索量、难度和落地页，一页最多 100 个。每次最多 100 条；$0.0650 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/seo/domains/ranked_keywords/list`
 - 编号：`seo.domains.ranked_keywords.list`
 - 也叫：网站排名词
 - 价格：$0.0650 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
-- 返回：每页 100 条, 一次给全，不翻页
+- 返回：每页 100 条, 一页，带翻下一页的游标
 - 返回自然排名词，预览结构，以后可能调整
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=seo.domains.ranked_keywords.list&params=%7B%22domain%22%3A%22example.org%22%7D)
 - 英文名：[Keywords a site ranks for API](https://dataxapi.com/apis/seo/domains/ranked_keywords/list/)
 
 ## 能拿到什么
 
-2026-12-17 23:39 UTC 录下的真实返回，这里是前 5 行。
+2026-12-17 23:39 UTC 录下的真实返回，这里是前 7 行。
 
 | 字段 | 值 |
 | --- | --- |
@@ -22,6 +22,8 @@
 | absolute_rank | 2 |
 | volume | 70 |
 | difficulty | 7 |
+| intent | informational |
+| traffic | 14.04 |
 | updated_at | 2026-09-25 10:20 UTC |
 
 ## 参数
@@ -29,6 +31,10 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `domain` | 文本 | 是 | 网站的域名，如 example.com。示例：`example.org`。 |
+| `region` | 文本 |  | 两位大写国家代码，默认 US；支持 94 个国家和地区。Google 没有中国大陆的数据，不能填 CN。示例：`GB`。 |
+| `lang` | 文本 |  | 两位小写语言代码，要是这个国家有的语言；不填按该国的主要语言，美国是 en。示例：`en`。 |
+| `cursor` | 文本 |  | 上一页返回的游标。把上一页的 `page.next_cursor` 原样带上。每翻一页按一次调用收费。 |
+| `limit` | 整数 |  | 要多少条，1 到 100。超过一页时服务端替你翻：按 limit ÷ 100 向上取整翻页，最多 1 页，每翻一页按一次调用收费。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
@@ -46,6 +52,9 @@
 | `absolute_rank` | 整数 | 含其他结果的总排名。 | `compact` | 有 |
 | `volume` | 整数 | 搜索量估算。 | `compact` | 有 |
 | `difficulty` | 数字 | 关键词难度。 | `compact` | 有 |
+| `intent` | 文本 | 搜索意图：informational 查资料、navigational 找网站、commercial 比较选购、transactional 要下单。 | `compact` | 有 |
+| `cpc` | 数字 | Google 广告每次点击的平均出价，美元。 | `compact` | 有 |
+| `traffic` | 数字 | 这个词每月给该页面带来的自然访问量估算。 | `compact` | 有 |
 | `updated_at` | 时间 | 更新时间。 | `compact` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
@@ -53,23 +62,24 @@
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 192 B、`standard` 192 B、`full` 192 B（按 2026-12-17 23:39 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 258 B、`standard` 258 B、`full` 258 B（按 2026-12-17 23:39 UTC 录下的那次返回量的）。
 
 ## 翻页
 
-每页 100 条。每页条数由平台决定，不收 `limit`。
+每页 100 条。每页条数由平台决定；带 `limit` 一次请求可以多拿几页，最多 1 页，每翻一页按一次调用收费（$0.065），最多 $0.065。
 
-一次给全，不发游标。
+取下一页时把 `page.next_cursor` 作为 `cursor` 带上；游标有效期 1 小时。最后一页的 `page.has_more` 是 false。
 
 ## 什么时候收费
 
 | 情况 | 收费 |
 | --- | --- |
 | 返回了数据 | $0.0650，每次调用收一次 |
+| 每翻一页 | 按一次调用另收 |
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0650 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 22:54 UTC，按价目版本 161，2026-12-24 22:45 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -84,6 +94,8 @@
 | 400 | `invalid_params` | 参数不合法 | 未扣费 | 改了再试 |
 | 400 | `request_not_served` | 这种参数组合现在取不了 | 未扣费 | 改了再试 |
 | 400 | `max_price_exceeded` | 这次调用的最高价超过了你设的上限 | 未扣费 | 改了再试 |
+| 400 | `cursor_invalid` | 游标不存在 | 未扣费 | 不能 |
+| 400 | `cursor_mismatch` | 游标不是用这个接口和这组参数取得的 | 未扣费 | 改了再试 |
 | 401 | `unauthorized` | 没有带凭证，或凭证无效、已停用、已过期 | 未扣费 | 不能 |
 | 402 | `insufficient_balance` | 余额不足 | 未扣费 | 改了再试 |
 | 402 | `key_budget_exceeded` | 超出这把 Key 的金额上限 | 未扣费 | 改了再试 |
@@ -94,6 +106,7 @@
 | 404 | `run_not_found` | 没有这个运行编号 | 未扣费 | 不能 |
 | 409 | `call_in_progress` | 这个幂等键的调用还在执行，稍后用同一个键再取 | 未扣费 | 只能用同一个幂等键 |
 | 409 | `idempotency_conflict` | 这个幂等键已用于另一个请求 | 未扣费 | 改了再试 |
+| 410 | `cursor_expired` | 游标已过期，请从第一页重新开始 | 未扣费 | 不能 |
 | 410 | `run_expired` | 这一轮任务已到期，不能再发起调用 | 未扣费 | 不能 |
 | 429 | `rate_limited` | 请求过快或同时进行的调用过多 | 未扣费 | 能 |
 | 429 | `cost_cap_exceeded` | 这个账户今天的额度已用完 | 未扣费 | 能 |
@@ -101,6 +114,7 @@
 | 500 | `settlement_unknown` | 这次调用的结算状态未知，请用同一个幂等键或请求号查询 | 待确认：按请求号查询 | 只能用同一个幂等键 |
 | 500 | `internal_error` | 服务内部出错 | 未扣费 | 能 |
 | 502 | `upstream_failed` | 这次没有取到结果，没有扣费，可以稍后重试 | 未扣费 | 能 |
+| 502 | `cursor_unavailable` | 这个游标现在不可用，稍后重试或从第一页重新开始 | 未扣费 | 能 |
 | 503 | `upstream_busy` | 现在请求较多，请稍后重试 | 未扣费 | 能 |
 | 503 | `capability_paused` | 这个接口已暂停 | 未扣费 | 能 |
 | 503 | `overloaded` | 服务繁忙，请稍后重试 | 未扣费 | 能 |
@@ -172,7 +186,7 @@ dataxapi call seo.domains.ranked_keywords.list domain=example.org
 
 取自 2026-12-17 23:39 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 19.2 KB（精简 19.2 KB，完整 19.2 KB）。
+返回大小：标准档 25.6 KB（精简 25.6 KB，完整 25.6 KB）。
 
 ```jsonc
 {
@@ -187,15 +201,18 @@ dataxapi call seo.domains.ranked_keywords.list domain=example.org
         "absolute_rank": 2,
         "volume": 70,
         "difficulty": 7,
+        "intent": "informational",
+        "cpc": null,
+        "traffic": 14.037192344665527,
         "updated_at": "2026-09-25T10:20:59.000Z"
       },
       // … 另有 99 条
     ]
   },
   "page": {
-    "next_cursor": null,
-    "cursor_expires_at": null,
-    "has_more": false,
+    "next_cursor": "c1.9yP_gjpCSE8UG2QYRHowDLCZgLpxegN3riqh2igy",
+    "cursor_expires_at": "2026-12-18T00:39:44.000Z",
+    "has_more": true,
     "returned": 100
   },
   "warnings": [],
@@ -347,7 +364,7 @@ $0.0650 一次。单次最高扣费 $0.0650。
 
 ### 一次返回多少条？怎么翻页？
 
-每页 100 条。每页条数由平台决定，不收 limit。一次给全，不发游标。
+每页 100 条。每页条数由平台决定；带 limit 一次请求可以多拿几页，最多 1 页，每翻一页按一次调用收费（$0.065），最多 $0.065。取下一页时把 page.next_cursor 作为 cursor 带上；游标有效期 1 小时。最后一页的 page.has_more 是 false。
 
 ### 对象不存在会怎样？
 
@@ -355,4 +372,4 @@ $0.0650 一次。单次最高扣费 $0.0650。
 
 ---
 
-最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list/)
+最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list/)

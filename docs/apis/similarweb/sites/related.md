@@ -27,7 +27,7 @@ The first 4 rows of a response recorded 2026-12-24 15:42 UTC.
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `domain` | text | Yes | Only the website's domain, such as example.com, without https:// or a path. Figures are estimates for the whole site; a single article or page address cannot be looked up. Example: `example.org`. |
+| `domain` | text | Yes | Only the website's domain, such as example.com, without https:// or a path. Figures are for the whole site; a single page cannot be looked up. Example: `example.org`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -43,9 +43,9 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `similar_to` | text | The website it is similar to: the domain asked about. | `compact` | Yes |
 | `rank` | integer | Position by similarity, from 1. | `compact` | Yes |
 | `similarity` | number | How similar it is to the website asked about (0 to 1). | `compact` | Yes |
-| `category` | text | Site category, the group and the category in it separated by a slash. | `compact` | Yes |
+| `category` | text | Site category, as group/category. | `compact` | Yes |
 | `top_country_rank` | integer | Rank in the country or region that sends it the most visits. | `compact` | Yes |
-| `visits_estimate` | number | A rough estimate of monthly visits, for comparing sizes. Its month is not stated and it is not from the same period as similarweb.sites.metrics, so the two differ; for a dated figure, look the domain up with similarweb.sites.metrics. | `compact` | Yes |
+| `visits_estimate` | number | Rough monthly visits, for comparing sizes. The month is not stated, so it differs from similarweb.sites.metrics; use that for a dated figure. | `compact` | Yes |
 | `description` | text | The website's own description; null where it has none. Long text: the compact view keeps the first 500 characters and says so in `warnings`. | `standard` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
@@ -69,7 +69,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -356,4 +356,4 @@ An absent target can also return an empty list.
 
 ---
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/similarweb/sites/related/)
+Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/similarweb/sites/related/)

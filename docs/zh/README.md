@@ -13,6 +13,7 @@
 - [小红书、B 站、抖音、快手视频批量转文字：贴一批链接，或给一个博主，一次拿到全部文案](guides/video-to-text-xiaohongshu-bilibili-douyin.md)
 - [wewe-rss 失效了，公众号还能怎么订阅：转成 RSS，更新推到飞书](guides/wechat-to-rss-and-feishu.md)
 - [一次拿到抖音、微博、知乎、B 站、小红书、快手的热榜，存成一张表](guides/hot-lists-to-one-table.md)
+- [怎么查以前某一天的微博热搜？历史榜单免费下载，也能查一个话题哪天上过榜](answers/weibo-hot-search-history.md)
 - [导出一个 Instagram 账号的帖子，连评论一起](guides/export-instagram-posts-and-comments.md)
 - [抖音、小红书、微信的官方开放平台各能拿到什么、拿不到什么、要什么资质](answers/official-open-platforms.md)
 - [各平台官方 API 要多少钱？X、YouTube、Reddit、TikTok、Instagram、知乎、微博、公众号、小红书一张表](answers/official-api-pricing.md)
@@ -21,6 +22,7 @@
 - [把一个公众号的文章批量存成 Markdown，放进 ima、Obsidian 或知识库](guides/save-wechat-articles-to-markdown.md)
 - [知乎文章转 Markdown：贴链接批量存成文件，不用登录](guides/zhihu-article-to-markdown.md)
 - [批量下载 YouTube 字幕：按频道或链接导出 txt 和 srt，不怕 IP 被封](guides/youtube-transcripts-bulk.md)
+- [youtube-transcript-api 报 RequestBlocked、IpBlocked 怎么办？本地能跑、服务器上取不到字幕](answers/youtube-transcript-api-blocked.md)
 - [导出 B 站视频弹幕：给 BV 号，存成 CSV](guides/export-bilibili-danmaku.md)
 - [查一个视频号的直播回放：标题、时长、点赞和转发，导出成表](guides/wechat-channels-live-replays.md)
 - [批量查达人报价和数据：星图、蒲公英一次查一批博主](guides/creator-rates-xingtu-pgy.md)
@@ -38,9 +40,10 @@
 <!-- answers:start -->
 ## 按问题、数据类型和客户端找
 
-- [常见问题](answers/README.md)：250 篇，小红书、抖音、公众号、视频号等平台能取什么、怎么取、多少钱
+- [常见问题](answers/README.md)：252 篇，小红书、抖音、公众号、视频号等平台能取什么、怎么取、多少钱
 - [数据类型](data-types/README.md)：[评论接口](data-types/comments.md)、[达人报价和数据接口](data-types/creators.md)、[热榜和关键词指数接口](data-types/trends.md)、[视频转文字接口](data-types/transcripts.md)、[按关键词搜内容的接口](data-types/search.md)、[一个账号发过什么](data-types/account-posts.md)、[竞品广告查询接口](data-types/ads.md)、[商品、价格和评价接口](data-types/products.md)、[AI 回答接口](data-types/ai-answers.md)
 - [对比和选型](compare/README.md)：19 篇，官方接口、爬虫、订阅工具和按次接口怎么选
+- [技能](skills/README.md)：[账号体检](skills/account-audit.md)、[广告素材拆解](skills/ads.md)、[评论与口碑](skills/comments.md)、[竞品账号监测](skills/competitors.md)、[博主视频转文字](skills/creator-transcripts.md)、[找号与达人筛选](skills/creators.md)、[关键词搜索与提及](skills/mentions.md)、[商品与评价](skills/products.md)、[视频转文字](skills/transcripts.md)、[热点与选题](skills/trends.md)、[爆款拆解](skills/viral.md)
 - [接进 AI 和工作流](integrations/README.md)：[Antigravity](integrations/antigravity.md)、[ChatGPT](integrations/chatgpt.md)、[Cherry Studio](integrations/cherry-studio.md)、[Claude Code](integrations/claude-code.md)、[Claude](integrations/claude.md)、[Codex](integrations/codex.md)、[扣子 Coze](integrations/coze.md)、[Cursor](integrations/cursor.md)、[DeepSeek Harness](integrations/deepseek-harness.md)、[Dify](integrations/dify.md)、[豆包](integrations/doubao.md)、[飞书](integrations/feishu.md)、[n8n](integrations/n8n.md)、[千问办公](integrations/qwenwork.md)、[Trae](integrations/trae.md)、[WorkBuddy](integrations/workbuddy.md)
 <!-- answers:end -->
 
