@@ -27,9 +27,9 @@ from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlencode, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
-from dataxapi import BASE, need_key, say
+from dataxapi import BASE, need_key, say, urlopen
 
 SOURCE = say("gh-app-reviews", "gh-app-reviews-en")
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
