@@ -1,8 +1,8 @@
 # DataXAPI
 
-> Market data over one HTTP interface, paid per call. Every endpoint shares one set of parameter names, one envelope and one error structure. 493 endpoints on 89 platforms. Free trial: up to 333 calls, no card.
+> Market data over one HTTP interface, paid per call. Every endpoint shares one set of parameter names, one envelope and one error structure. 495 endpoints on 89 platforms. Free trial: up to 333 calls, no card.
 
-Generated from catalog revision 3e91a9267e4d952f, price book 133. In Chinese: https://dataxapi.com/zh/llms.txt
+Generated from catalog revision a5521a27adf54a12, price book 158. In Chinese: https://dataxapi.com/zh/llms.txt
 
 ## Call it
 
@@ -77,7 +77,7 @@ A skill package per platform, with its endpoints, prices and the questions each 
 - [Reddit](https://dataxapi.com/apis/reddit.md) `reddit` (12): posts.comments.list, posts.get, posts.search, posts.trending, subreddits.posts.list, trends.list, users.get, users.posts.list, subreddits.get, users.subreddits.list, 2 more
 - [Zhihu](https://dataxapi.com/apis/zhihu.md) `zhihu` (18): answers.comments.list, answers.get, articles.get, columns.articles.list, pins.get, posts.search, questions.answers.list, questions.get, trends.list, users.answers.list, users.articles.list, users.followers.list, users.get, users.pins.list, users.search, 3 more
 - [Pinterest](https://dataxapi.com/apis/pinterest.md) `pinterest` (2): pins.get, pins.search
-- [More platforms, each endpoint in the full list](https://dataxapi.com/llms-full.txt): Google Maps (4), Baidu Tieba (1), Toutiao (7), Alibaba.com (1), 1688 (4), AliExpress (3), Amazon (8), eBay (2), Dewu (1), Xianyu (4), Etsy (2), JD.com (4), Shopee (2), Shopify (1), Taobao (2), Temu (2), Walmart (1), Douban (2), Hongguo (1), Web (6), DuckDuckGo (1), Brave (1), Google Search (16), Baidu (2), App Store (3), Google Play (3), Trustpilot (1), Airbnb (2), Tripadvisor (1), Company data (2), Similarweb (1), SEO data (4), Indeed (2), Glassdoor (1), Yelp (1), Zillow (2), ChatGPT (2), Gemini (1), Perplexity (2), DeepSeek (3), Qwen (3), ERNIE (4), Doubao (3), Copilot (1), Claude (2), Yuanbao (2), Meta AI (2), Bing (3), Naver (5), Zhipu (1), Metaso (1), Ant Afu (1), Quark (2), Grok (1), Kimi (1), iFLYTEK Spark (1), Bing China (1), Yahoo (1), AI prompt volume (1), GPT Image (1), Nano Banana (1), Upwork (1), Seedream (1), Seedance (1), Wan (1), Hailuo (1), PixVerse (1), Kling (1)
+- [More platforms, each endpoint in the full list](https://dataxapi.com/llms-full.txt): Google Maps (4), Baidu Tieba (1), Toutiao (7), Alibaba.com (1), 1688 (4), AliExpress (3), Amazon (8), eBay (2), Dewu (1), Xianyu (4), Etsy (2), JD.com (4), Shopee (2), Shopify (1), Taobao (2), Temu (2), Walmart (1), Douban (2), Hongguo (1), Web (6), DuckDuckGo (1), Brave (1), Google Search (16), Baidu (2), App Store (3), Google Play (3), Trustpilot (1), Airbnb (2), Tripadvisor (1), Company data (2), Similarweb (3), SEO data (4), Indeed (2), Glassdoor (1), Yelp (1), Zillow (2), ChatGPT (2), Gemini (1), Perplexity (2), DeepSeek (3), Qwen (3), ERNIE (4), Doubao (3), Copilot (1), Claude (2), Yuanbao (2), Meta AI (2), Bing (3), Naver (5), Zhipu (1), Metaso (1), Ant Afu (1), Quark (2), Grok (1), Kimi (1), iFLYTEK Spark (1), Bing China (1), Yahoo (1), AI prompt volume (1), GPT Image (1), Nano Banana (1), Upwork (1), Seedream (1), Seedance (1), Wan (1), Hailuo (1), PixVerse (1), Kling (1)
 - Files of a post (video, audio, pictures), 8 platforms: `videos.media.get` or `notes.media.get` or `posts.media.get` after the platform's ID
 - What a video says, as text, 13 platforms: `videos.transcript.get` or `ads.transcript.get` or `posts.transcript.get` after the platform's ID
 - The replies under a comment, 10 platforms: `comments.replies.list` after the platform's ID

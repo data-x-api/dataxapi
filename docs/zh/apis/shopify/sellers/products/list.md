@@ -1,6 +1,6 @@
 # Shopify 店铺商品 API
 
-填一个 Shopify 独立站的域名，一次最多取 250 个在售商品的标题、价格和图片。每次最多 250 条；$0.0020 一次。出错和超时不收费。
+填一个 Shopify 独立站的域名，一次最多取 250 个在售商品的标题、价格和图片。每次最多 250 条；$0.0020 一次。出错、超时、对象不存在都不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/shopify/sellers/products/list`
 - 编号：`shopify.sellers.products.list`
@@ -71,10 +71,15 @@
 | 情况 | 收费 |
 | --- | --- |
 | 返回了数据 | $0.0020，每次调用收一次 |
+| 对象不存在（404） | 不收费 |
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-24 06:20 UTC，按价目版本 133，2026-12-24 04:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+
+## 对象不存在时
+
+返回 404 `not_found`，不收费。`reason` 写明是哪一种：`not_found`（不存在）或 `private_or_deleted`（私密或已删除）。
 
 ## 常见报错
 
@@ -92,6 +97,7 @@
 | 403 | `account_suspended` | 账户已停用 | 未扣费 | 不能 |
 | 403 | `forbidden` | 这个凭证不能带这个选项 | 未扣费 | 不能 |
 | 403 | `key_scope_denied` | 这把 Key 不能调用这个接口 | 未扣费 | 不能 |
+| 404 | `not_found` | 对象不存在、私密或已删除 | 未扣费 | 不能 |
 | 404 | `run_not_found` | 没有这个运行编号 | 未扣费 | 不能 |
 | 409 | `call_in_progress` | 这个幂等键的调用还在执行，稍后用同一个键再取 | 未扣费 | 只能用同一个幂等键 |
 | 409 | `idempotency_conflict` | 这个幂等键已用于另一个请求 | 未扣费 | 改了再试 |
@@ -307,6 +313,25 @@ dataxapi call shopify.sellers.products.list store=allbirds.com
 }
 ```
 
+### 404
+
+按规范写的示例，不是录下的返回。
+
+```json
+{
+  "code": "not_found",
+  "request_id": "0744f37b-49ad-492c-bf4f-719bba56c3c1",
+  "message": "The object does not exist, is private or was deleted",
+  "message_zh": "对象不存在、私密或已删除",
+  "charged": false,
+  "retry": "no",
+  "retry_after_seconds": null,
+  "param": null,
+  "reason": "not_found",
+  "docs_url": "https://dataxapi.com/docs/errors#not_found"
+}
+```
+
 ### 502
 
 按规范写的示例，不是录下的返回。
@@ -357,12 +382,16 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ### 什么情况下不收费？
 
-出错和超时不收费。
+出错、超时、对象不存在都不收费。
 
 ### 一次返回多少条？怎么翻页？
 
 每页 250 条。每页条数由平台决定，不收 limit。一次给全，不发游标。
 
+### 对象不存在会怎样？
+
+返回 404 not_found，不收费。reason 写明是哪一种：not_found（不存在）或 private_or_deleted（私密或已删除）。
+
 ---
 
-最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/shopify/sellers/products/list/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/shopify/sellers/products/list/)

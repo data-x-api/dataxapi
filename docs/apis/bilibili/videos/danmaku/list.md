@@ -70,7 +70,7 @@ These are the danmaku the platform has on show: all of them on a video with few,
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -353,4 +353,4 @@ If a read fails, check the part ID you sent first: a failed read does not mean t
 
 ---
 
-Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/bilibili/videos/danmaku/list/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/bilibili/videos/danmaku/list/)

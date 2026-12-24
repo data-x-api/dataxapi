@@ -1,8 +1,8 @@
 # DataXAPI: every endpoint
 
-> 493 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 495 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 3e91a9267e4d952f, price book 133.
+Generated from catalog revision a5521a27adf54a12, price book 158.
 
 ## Douyin
 
@@ -149,7 +149,7 @@ Generated from catalog revision 3e91a9267e4d952f, price book 133.
 
 - [LinkedIn ad detail](https://dataxapi.com/apis/linkedin/ads/get.md) `GET /v1/linkedin/ads/get` $0.002 per call. Get one ad of the LinkedIn Ad Library by its ID or link: advertiser, text, headline, images and videos, landing page, first and last day shown, bracket of impressions, the languages and locations targeted.
 - [LinkedIn Ad Library search](https://dataxapi.com/apis/linkedin/ads/search.md) `GET /v1/linkedin/ads/search` $0.002 per call. Search the ads of the LinkedIn Ad Library by keyword or by the company that advertises: advertiser, text, headline, images and videos, landing page, first and last day shown, bracket of impressions, the languages and locations targeted; can be limited to a country.
-- [LinkedIn company page](https://dataxapi.com/apis/linkedin/companies/get.md) `GET /v1/linkedin/companies/get` $0.002 per call. Get a LinkedIn company page by handle or link: name, description, employee count, industry, size, kind of company, headquarters, website.
+- [LinkedIn company page](https://dataxapi.com/apis/linkedin/companies/get.md) `GET /v1/linkedin/companies/get` $0.002 per call. Get a LinkedIn company page by handle or link: name, description, followers, employee count, industry, size, kind of company, headquarters, website.
 - [LinkedIn company posts](https://dataxapi.com/apis/linkedin/companies/posts/list.md) `GET /v1/linkedin/companies/posts/list` $0.002 per call. Get the latest posts a LinkedIn company page shows publicly (up to 10), by handle or link: ID, link, text, time. No author and no counts, which the post capability gives; this page only, with no older page.
 - [LinkedIn post detail](https://dataxapi.com/apis/linkedin/posts/get.md) `GET /v1/linkedin/posts/get` $0.002 per call. Get one LinkedIn post by its activity ID or link: text, author, time, reaction count, comment count, images.
 - [LinkedIn post search](https://dataxapi.com/apis/linkedin/posts/search.md) `GET /v1/linkedin/posts/search` $0.002 per call. Find public LinkedIn posts by search terms: text, author, time, reaction count, comment count; can be limited to a recent period. Results come from a web search engine's index of LinkedIn, not LinkedIn's own search, and are not complete.
@@ -389,7 +389,7 @@ Generated from catalog revision 3e91a9267e4d952f, price book 133.
 - [Zhihu comment replies](https://dataxapi.com/apis/zhihu/comments/replies/list.md) `GET /v1/zhihu/comments/replies/list` $0.002 per call. Get a page of the replies under a top-level Zhihu comment: text, replier, likes, which comment each answers. Each reply also gives its IP location.
 - [Zhihu pin detail](https://dataxapi.com/apis/zhihu/pins/get.md) `GET /v1/zhihu/pins/get` $0.002 per call. Get one Zhihu pin (short post) by ID or link: text, pictures, author, time posted, likes, comments, saves, reposts.
 - [Zhihu content search](https://dataxapi.com/apis/zhihu/posts/search.md) `GET /v1/zhihu/posts/search` $0.002 per call. Get a page of Zhihu answers and articles matching a search; either kind alone, by relevance, newest or most upvoted.
-- [Zhihu question answers](https://dataxapi.com/apis/zhihu/questions/answers/list.md) `GET /v1/zhihu/questions/answers/list` $0.002 per call. Get the first 20 answers to a Zhihu question by ID or link, in Zhihu's own order: text, author, upvotes, comment and save counts. One page only.
+- [Zhihu question answers](https://dataxapi.com/apis/zhihu/questions/answers/list.md) `GET /v1/zhihu/questions/answers/list` $0.002 per call. Get the first 20 answers to a Zhihu question by ID or link, in Zhihu's own order: text, author, upvotes, comment and save counts.
 - [Zhihu question detail](https://dataxapi.com/apis/zhihu/questions/get.md) `GET /v1/zhihu/questions/get` $0.002 per call. Get one Zhihu question by ID or link: title, details, when it was asked, answer, follower and view counts.
 - [Zhihu hot list](https://dataxapi.com/apis/zhihu/trends/list.md) `GET /v1/zhihu/trends/list` $0.002 per call. Get Zhihu's hot list: the questions on it, their rank, heat (approximate), answer and follower counts, when each was asked, its summary and picture; an entry's ID is its question's.
 - [Zhihu user answers](https://dataxapi.com/apis/zhihu/users/answers/list.md) `GET /v1/zhihu/users/answers/list` $0.002 per call. Get a page of the answers a Zhihu user has written, newest first.
@@ -588,7 +588,9 @@ Generated from catalog revision 3e91a9267e4d952f, price book 133.
 
 ## Similarweb
 
-- [Similarweb website traffic](https://dataxapi.com/apis/similarweb/sites/metrics.md) `GET /v1/similarweb/sites/metrics` $0.002 per call. Look up a website's monthly visits, global rank, bounce rate and visit time by domain, with the share from direct, organic, paid and referral.
+- [Similarweb website traffic](https://dataxapi.com/apis/similarweb/sites/metrics.md) `GET /v1/similarweb/sites/metrics` $0.002 per call. Look up a website's monthly visits, three-month trend, top countries, global rank, bounce rate and visit time by domain, with search, social and AI channel shares.
+- [Similarweb similar sites](https://dataxapi.com/apis/similarweb/sites/related.md) `GET /v1/similarweb/sites/related` $0.002 per call. Find the websites most like a given one by domain, up to 20 a call, most similar first: domain, similarity, category, rank in its main country, rough visits and description.
+- [Similarweb website audience demographics](https://dataxapi.com/apis/similarweb/sites/audience/get.md) `POST /v1/similarweb/sites/audience/get` $0.002 per call. Look up who visits a website by domain: gender split, six age groups, and the other sites, topics and categories its visitors like. Submit first, then fetch the result by the ID returned: usually 40 to 60 seconds, about a minute and a half for a few sites.
 
 ## SEO data
 

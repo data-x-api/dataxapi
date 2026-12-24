@@ -1,13 +1,13 @@
 # Reddit 帖子搜索 API
 
-按搜索词取一页 Reddit 帖子，可按相关、最新或最高分排，可限定发布时间。每次约 7 条，最多 25 条；$0.0020 一次。出错和超时不收费。
+按搜索词取一页 Reddit 帖子，可按相关、最新或最高分排，可限定发布时间。每次约 25 条，最多 40 条；$0.0020 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/reddit/posts/search`
 - 编号：`reddit.posts.search`
 - 也叫：搜 Reddit、红迪搜索
 - 价格：$0.0020 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
-- 返回：每页最多 25 条, 一页，带翻下一页的游标
+- 返回：每页最多 40 条, 一页，带翻下一页的游标
 - 返回标准的内容结构，各平台相同
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=reddit.posts.search&params=%7B%22query%22%3A%22saturn+rings%22%7D)
 - 英文名：[Reddit post search API](https://dataxapi.com/apis/reddit/posts/search/)
@@ -30,7 +30,7 @@
 | `sort` | 文本 |  | 按相关、最新或最高分排。取值：`relevance`（默认）、`latest`、`popular`。示例：`relevance`。 |
 | `published_within` | 文本 |  | 发布时间在最近多久之内。取值：`day`、`week`、`month`、`year`。示例：`month`。 |
 | `cursor` | 文本 |  | 上一页返回的游标。把上一页的 `page.next_cursor` 原样带上。每翻一页按一次调用收费。 |
-| `limit` | 整数 |  | 要多少条，1 到 100。超过一页时服务端替你翻：按 limit ÷ 7 向上取整翻页，最多 10 页，每翻一页按一次调用收费。 |
+| `limit` | 整数 |  | 要多少条，1 到 100。超过一页时服务端替你翻：按 limit ÷ 25 向上取整翻页，最多 4 页，每翻一页按一次调用收费。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
@@ -88,7 +88,7 @@
 
 ## 翻页
 
-每页约 7 条，最多 25 条。每页条数由平台决定；带 `limit` 一次请求可以多拿几页，最多 10 页，每翻一页按一次调用收费（$0.002），最多 $0.02。
+每页约 25 条，最多 40 条。每页条数由平台决定；带 `limit` 一次请求可以多拿几页，最多 4 页，每翻一页按一次调用收费（$0.002），最多 $0.008。
 
 取下一页时把 `page.next_cursor` 作为 `cursor` 带上；游标有效期 1 小时。最后一页的 `page.has_more` 是 false。
 
@@ -100,9 +100,9 @@
 | 每翻一页 | 按一次调用另收 |
 | 参数不合法、出错、超时 | 不收费 |
 | 一次调用（一页）最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
-| 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 10 页：一次请求最多 $0.0200；带 `X-Max-Price` 时只翻它够的页数 |
+| 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 4 页：一次请求最多 $0.0080；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-24 06:20 UTC，按价目版本 133，2026-12-24 04:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -414,7 +414,7 @@ Reddit的接口：[Reddit 帖子评论](https://dataxapi.com/zh/apis/reddit/post
 
 ### Reddit 帖子搜索 API 多少钱？
 
-$0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次请求最多翻 10 页、$0.0200。
+$0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次请求最多翻 4 页、$0.0080。
 
 ### 什么情况下不收费？
 
@@ -422,8 +422,8 @@ $0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次
 
 ### 一次返回多少条？怎么翻页？
 
-每页约 7 条，最多 25 条。每页条数由平台决定；带 limit 一次请求可以多拿几页，最多 10 页，每翻一页按一次调用收费（$0.002），最多 $0.02。取下一页时把 page.next_cursor 作为 cursor 带上；游标有效期 1 小时。最后一页的 page.has_more 是 false。
+每页约 25 条，最多 40 条。每页条数由平台决定；带 limit 一次请求可以多拿几页，最多 4 页，每翻一页按一次调用收费（$0.002），最多 $0.008。取下一页时把 page.next_cursor 作为 cursor 带上；游标有效期 1 小时。最后一页的 page.has_more 是 false。
 
 ---
 
-最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/reddit/posts/search/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/reddit/posts/search/)

@@ -54,11 +54,11 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `author.avatar_url` | link | Author's avatar. | `standard` | Yes |
 | `author.verified` | yes/no | Whether the author is verified. | `standard` | Not provided here |
 | `author.followers` | integer | Author's follower count. | `standard` | Not provided here |
-| `metrics` | object | Engagement counts. | `compact` | Not provided here |
-| `metrics.likes` | integer | Likes. | `compact` | Not provided here |
-| `metrics.comments` | integer | Comments. | `compact` | Not provided here |
+| `metrics` | object | Engagement counts. | `compact` | Yes |
+| `metrics.likes` | integer | Likes. On this platform: Upvotes on this answer. | `compact` | Yes |
+| `metrics.comments` | integer | Comments. On this platform: Comments on this answer. | `compact` | Yes |
 | `metrics.shares` | integer | Shares. | `compact` | The platform has none |
-| `metrics.favorites` | integer | Saves. | `compact` | Not provided here |
+| `metrics.favorites` | integer | Saves. On this platform: Saves of this answer. | `compact` | Yes |
 | `metrics.views` | integer | Views. | `compact` | Not provided here |
 | `metrics.reposts` | integer | Reposts. | `compact` | The platform has none |
 | `images` | list of link | Image addresses. | `standard` | Not provided here |
@@ -91,7 +91,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -375,4 +375,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/zhihu/answers/get/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/zhihu/answers/get/)

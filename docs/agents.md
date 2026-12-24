@@ -1,6 +1,6 @@
 # DataXAPI: set it up in this agent
 
-> You are an AI agent, and a person asked you to connect DataXAPI: market data from 89 platforms through one key, 493 endpoints, paid per call from $0.0003. Get the person their data first, in this conversation; then save the connection for next time.
+> You are an AI agent, and a person asked you to connect DataXAPI: market data from 89 platforms through one key, 495 endpoints, paid per call from $0.0003. Get the person their data first, in this conversation; then save the connection for next time.
 
 中文版在本页下半部分。
 
@@ -63,13 +63,13 @@ The server lists 5 tools:
 - [Catalog](https://api.dataxapi.com/v1/catalog/capabilities), [status](https://api.dataxapi.com/v1/catalog/status), [error codes](https://api.dataxapi.com/v1/catalog/errors): no key needed.
 - [Skill packages](https://dataxapi.com/skills/manifest.json), and the files an agent finds a service by: [API catalog](https://dataxapi.com/.well-known/api-catalog), [MCP server card](https://dataxapi.com/.well-known/mcp/server-card.json), [index of skills](https://dataxapi.com/.well-known/agent-skills/index.json), [AI catalog](https://dataxapi.com/.well-known/ai-catalog.json).
 
-Generated from catalog revision 3e91a9267e4d952f, price book 133.
+Generated from catalog revision a5521a27adf54a12, price book 158.
 
 ---
 
 ## DataXAPI：在这个 agent 里接好它
 
-你是一个 AI agent，用户让你接入 DataXAPI：一把 Key 取 89 个平台的市场数据，493 个接口，按次付费，一次 $0.0003 起。先在这次对话里把用户要的数据取到，再把连接存好，下次直接能用。
+你是一个 AI agent，用户让你接入 DataXAPI：一把 Key 取 89 个平台的市场数据，495 个接口，按次付费，一次 $0.0003 起。先在这次对话里把用户要的数据取到，再把连接存好，下次直接能用。
 
 ### 1. 现在就用，在这次对话里
 

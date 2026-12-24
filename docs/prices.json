@@ -1,9 +1,9 @@
 {
- "revision": "3e91a9267e4d952f",
- "generated_from": "catalog revision 3e91a9267e4d952f, price book 133",
+ "revision": "a5521a27adf54a12",
+ "generated_from": "catalog revision a5521a27adf54a12, price book 158",
  "prices": {
-  "version": "133",
-  "effective_at": "2026-12-24T04:23:27.314Z",
+  "version": "158",
+  "effective_at": "2026-12-24T20:31:36.046Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -4678,6 +4678,24 @@
    "max_charge": "2.46",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/kling/videos/generate/"
+  },
+  {
+   "id": "similarweb.sites.related",
+   "path": "/v1/similarweb/sites/related",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0.002",
+   "docs": "https://dataxapi.com/apis/similarweb/sites/related/"
+  },
+  {
+   "id": "similarweb.sites.audience.get",
+   "path": "/v1/similarweb/sites/audience/get",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/similarweb/sites/audience/get/"
   },
   {
    "id": "bilibili.backup.users.videos.list",

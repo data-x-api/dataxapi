@@ -136,7 +136,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0075 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-24 06:20 UTC，按价目版本 133，2026-12-24 04:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -178,26 +178,31 @@
 ### cURL
 
 ```bash
+# Runs as it is in bash or zsh, with jq installed
 # 1. Quote it: free, answers with a quote_ref
-curl "https://api.dataxapi.com/v1/jobs/quote" \
+QUOTE_REF=$(curl -s "https://api.dataxapi.com/v1/jobs/quote" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"items":[{"capability":"ernie.full.answers.get","params":{"prompt":"500元以内的降噪耳机哪款值得买？"}}]}'
+  -d '{"items":[{"capability":"ernie.full.answers.get","params":{"prompt":"500元以内的降噪耳机哪款值得买？"}}]}' | jq -r .data.quote_ref)
 
 # 2. Submit the quote_ref: answers with a job_id at once
-curl "https://api.dataxapi.com/v1/ernie/full/answers/get" \
+JOB_ID=$(curl -s "https://api.dataxapi.com/v1/ernie/full/answers/get" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(uuidgen)" \
   -H "X-Max-Price: 0.0075" \
-  -d '{"quote_ref":"<quote_ref>"}'
+  -d "{\"quote_ref\":\"$QUOTE_REF\"}" | jq -r .data.job_id)
 
-# 3. Read the job until its status is completed
-curl "https://api.dataxapi.com/v1/jobs/<job_id>" \
-  -H "Authorization: Bearer $DATAXAPI_API_KEY"
+# 3. Read the job every 5 seconds until it is done
+while :; do
+  JOB=$(curl -s "https://api.dataxapi.com/v1/jobs/$JOB_ID" \
+    -H "Authorization: Bearer $DATAXAPI_API_KEY")
+  case $(printf '%s' "$JOB" | jq -r .data.status) in queued|running) sleep 5 ;; *) break ;; esac
+done
 
 # 4. Read the result by the item's request_id: it is in data.item
-curl "https://api.dataxapi.com/v1/calls/<request_id>/result" \
+REQUEST_ID=$(printf '%s' "$JOB" | jq -r '.data.items[0].request_id')
+curl "https://api.dataxapi.com/v1/calls/$REQUEST_ID/result" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY"
 ```
 
@@ -517,4 +522,4 @@ $0.0075 一次。单次最高扣费 $0.0075。
 
 ---
 
-最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/ernie/full/answers/get/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/ernie/full/answers/get/)

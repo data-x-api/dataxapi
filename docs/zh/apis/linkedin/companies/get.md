@@ -1,10 +1,10 @@
 # LinkedIn 公司主页 API
 
-按公司的账号名或链接取 LinkedIn 公司主页：名称、简介、员工数、行业、规模、公司类型、总部、网站。每次取一个对象；$0.0020 一次。出错、超时、对象不存在都不收费。
+按公司的账号名或链接取 LinkedIn 公司主页：名称、简介、关注者数、员工数、行业、规模、公司类型、总部、网站。每次取一个对象；$0.0020 一次。出错、超时、对象不存在都不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/linkedin/companies/get`
 - 编号：`linkedin.companies.get`
-- 也叫：领英公司资料、领英企业主页、LinkedIn 企业信息
+- 也叫：领英公司资料、领英企业主页、LinkedIn 企业信息、领英公司粉丝数、LinkedIn 公司关注者数
 - 价格：$0.0020 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：1 个对象, 一个账号对象
@@ -15,11 +15,12 @@
 
 ## 能拿到什么
 
-数字、价格和日期录制于 2026-10-12 19:07 UTC，名称和文字为示意。
+数字、价格和日期录制于 2026-11-28 09:43 UTC，名称和文字为示意。
 
 | 字段 | 内容 |
 | --- | --- |
 | 显示名 | Lumen Outdoor |
+| 粉丝数 | 7,165,223 |
 | 简介 | Outdoor gear designed in Portland and built to last. |
 
 ## 参数
@@ -47,8 +48,8 @@
 | `avatar_url` | 链接 | 头像。 | `standard` | 有 |
 | `verified` | 是否 | 是否认证。 | `standard` | 这个接口不提供 |
 | `created_at` | 时间 | 账号创建时间。 | `standard` | 这个接口不提供 |
-| `metrics` | 对象 | 账号的数字。 | `compact` | 这个接口不提供 |
-| `metrics.followers` | 整数 | 粉丝数。 | `compact` | 这个接口不提供 |
+| `metrics` | 对象 | 账号的数字。 | `compact` | 有 |
+| `metrics.followers` | 整数 | 粉丝数。在这个平台上：关注这个公司主页的人数，不是员工数（员工数在 ext.employees）。 | `compact` | 有 |
 | `metrics.following` | 整数 | 关注数。 | `compact` | 这个接口不提供 |
 | `metrics.posts` | 整数 | 发布的内容数。 | `compact` | 这个接口不提供 |
 | `ext.employees` | 整数 | 员工数。 | `full` | 有 |
@@ -64,7 +65,7 @@
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 661 B、`standard` 1.3 KB、`full` 1.6 KB（按 2026-10-12 19:07 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 691 B、`standard` 1.4 KB、`full` 1.6 KB（按 2026-11-28 09:43 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -79,7 +80,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-24 06:20 UTC，按价目版本 133，2026-12-24 04:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -181,9 +182,9 @@ dataxapi call linkedin.companies.get username=nasa
 
 ### 200
 
-取自 2026-10-12 19:07 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
+取自 2026-11-28 09:43 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 1.7 KB（精简 1.1 KB，完整 2.0 KB）。
+返回大小：标准档 1.8 KB（精简 1.1 KB，完整 2.0 KB）。
 
 ```jsonc
 {
@@ -196,20 +197,22 @@ dataxapi call linkedin.companies.get username=nasa
       "name": "Lumen Outdoor",
       "url": "https://www.linkedin.com/company/lumen-outdoor/",
       "bio": "Outdoor gear designed in Portland and built to last.",
-      "avatar_url": "https://media.licdn.com/dms/image/v2/fjr15iLi2WlfSp1Q/profile-displayphoto-shrink_100_100/0/"
+      "avatar_url": "https://media.licdn.com/dms/image/v2/fjr15iLi2WlfSp1Q/profile-displayphoto-shrink_100_100/0/",
+      "metrics": { "followers": 7165223 }
     }
   },
   "warnings": [],
   "meta": {
     "capability": "linkedin.companies.get",
     "result_status": "complete",
-    "fetched_at": "2026-10-12T19:07:12.000Z",
+    "fetched_at": "2026-11-28T09:43:06.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
       "verified": "capability",
       "created_at": "capability",
-      "metrics": "capability"
+      "metrics.following": "capability",
+      "metrics.posts": "capability"
     },
     "billing": {
       "amount": "0.002",
@@ -345,4 +348,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/linkedin/companies/get/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/linkedin/companies/get/)

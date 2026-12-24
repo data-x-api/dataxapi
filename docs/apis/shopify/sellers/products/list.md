@@ -1,6 +1,6 @@
 # Shopify store products API
 
-Enter a Shopify store's domain and get up to 250 of its products in one call: title, price and images. Up to 250 items a call; $0.0020 per call. Errors and timeouts are not charged.
+Enter a Shopify store's domain and get up to 250 of its products in one call: title, price and images. Up to 250 items a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/shopify/sellers/products/list`
 - ID: `shopify.sellers.products.list`
@@ -71,10 +71,15 @@ Everything comes in one page; no cursor is issued.
 | Case | Charged |
 | --- | --- |
 | A result with data | $0.0020, once per call |
+| The object does not exist (404) | not charged |
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
+
+## If the object does not exist
+
+The answer is 404 `not_found` and nothing is charged. `reason` says which: `not_found` (it does not exist) or `private_or_deleted`.
 
 ## Errors
 
@@ -92,6 +97,7 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 403 | `account_suspended` | The account is suspended | No | No |
 | 403 | `forbidden` | This credential may not use that option | No | No |
 | 403 | `key_scope_denied` | This key may not call this endpoint | No | No |
+| 404 | `not_found` | The object does not exist, is private or was deleted | No | No |
 | 404 | `run_not_found` | No run under this run ID | No | No |
 | 409 | `call_in_progress` | The call under this idempotency key is still running; ask again with the same key shortly | No | With the same idempotency key |
 | 409 | `idempotency_conflict` | This idempotency key was used for a different request | No | After a fix |
@@ -307,6 +313,25 @@ An example written to the specification, not a recorded response.
 }
 ```
 
+### 404
+
+An example written to the specification, not a recorded response.
+
+```json
+{
+  "code": "not_found",
+  "request_id": "0744f37b-49ad-492c-bf4f-719bba56c3c1",
+  "message": "The object does not exist, is private or was deleted",
+  "message_zh": "对象不存在、私密或已删除",
+  "charged": false,
+  "retry": "no",
+  "retry_after_seconds": null,
+  "param": null,
+  "reason": "not_found",
+  "docs_url": "https://dataxapi.com/docs/errors#not_found"
+}
+```
+
 ### 502
 
 An example written to the specification, not a recorded response.
@@ -357,12 +382,16 @@ $0.0020 per call. The most one call can cost is $0.0020.
 
 ### When am I not charged?
 
-Errors and timeouts are not charged.
+Errors, timeouts and objects that do not exist are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
 250 items a page. The page size is the platform's; limit is not accepted. Everything comes in one page; no cursor is issued.
 
+### What happens if the object does not exist?
+
+The answer is 404 not_found and nothing is charged. reason says which: not_found (it does not exist) or private_or_deleted.
+
 ---
 
-Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/shopify/sellers/products/list/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/shopify/sellers/products/list/)

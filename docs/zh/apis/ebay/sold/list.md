@@ -79,7 +79,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0060 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-24 06:20 UTC，按价目版本 133，2026-12-24 04:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -236,7 +236,7 @@ dataxapi call ebay.sold.list 'query=canon eos m50' view=full
 
 ### 空结果
 
-取自 2026-12-17 21:36 UTC 的录制，为演示这种情况人工改过。请求号和余额是示意。
+取自 2026-12-24 11:13 UTC 录下的真实返回。请求号和余额是示意。
 
 返回大小：标准档 518 B（精简 518 B，完整 518 B）。
 
@@ -255,7 +255,7 @@ dataxapi call ebay.sold.list 'query=canon eos m50' view=full
   "meta": {
     "capability": "ebay.sold.list",
     "result_status": "empty",
-    "fetched_at": "2026-12-17T21:36:12.000Z",
+    "fetched_at": "2026-12-24T11:13:56.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
@@ -376,4 +376,4 @@ $0.0060 一次。单次最高扣费 $0.0060。
 
 ---
 
-最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/ebay/sold/list/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/ebay/sold/list/)

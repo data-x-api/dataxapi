@@ -16,7 +16,15 @@
 | 把抖音、微博、知乎、B 站、小红书、快手的热榜存成一张表 | [热榜存成一张表](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/hot-lists-to-one-table.md) | 6 张榜一次 $0.03 |
 | 导出一个 Instagram 账号的帖子和评论 | [导出 Instagram 账号](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/export-instagram-posts-and-comments.md) | 100 篇帖子、每篇 3 页评论约 $0.62 |
 | 弄清官方开放平台够不够用 | [抖音、小红书、微信官方能拿到什么](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/official-open-platforms.md) | 数据接口一页 $0.002~$0.02 |
+| 比较各平台官方 API 的价格和门槛 | [12 家官方 API 一张表](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/official-api-pricing.md) | 官方：X 每千条帖子 $5，知乎超出免费额度 20 元／千次 |
 | 下载无水印视频，把视频里说的话转成文字 | [一条命令下载、转文字](https://github.com/data-x-api/dataxapi#download-a-video-or-get-what-is-said-in-it-下载无水印视频视频转文字) | 抖音下载一条 $0.002 |
+| MediaCrawler 停更了，继续按关键词取小红书、抖音、B 站、微博的内容和评论 | [一条命令搜内容带评论](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/mediacrawler-discontinued-what-to-use.md) | 小红书 20 篇加 161 条评论 $0.42；B 站 20 个视频加评论 $0.04 |
+| 导出一条微博的评论，带 IP 属地 | [导出微博评论](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/export-weibo-comments.md) | 200 条 $0.02 |
+| 把一个公众号的文章批量存成 Markdown，放进 ima、Obsidian | [公众号文章存成 Markdown](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/save-wechat-articles-to-markdown.md) | 列一页 $0.02（实测 64 篇），每篇正文 $0.02 |
+| 知乎文章转 Markdown | [贴链接，批量存成文件](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/zhihu-article-to-markdown.md) | 一篇 $0.002 |
+| 下载一个 YouTube 频道的字幕，存成 txt 和 srt | [批量下载 YouTube 字幕](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/youtube-transcripts-bulk.md) | 一个视频 $0.002；列频道加 31 个 $0.064 |
+| 导出 B 站视频的弹幕 | [给 BV 号，存成 CSV](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/export-bilibili-danmaku.md) | 一个视频 $0.004，不管几千条 |
+| 看一个视频号开过哪些直播，哪场转发多 | [视频号直播回放列成表](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/wechat-channels-live-replays.md) | 第一次 $0.08，以后 $0.02 |
 | **达人投放** | | |
 | 批量查星图、蒲公英达人的报价和数据 | [一次查一批博主](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/creator-rates-xingtu-pgy.md) | 已有 200 个编号：星图 $0.016，蒲公英 $8；按词搜 10 页（最多 200 位）：$0.04 / $0.40 |
 | 蝉妈妈、千瓜、新榜、飞瓜、灰豚的数据想用程序取 | [五家有没有 API，换什么取](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/chanmama-qiangua-newrank-feigua-huitun-api.md) | 四个来源各取一页 $0.085 |
@@ -29,6 +37,8 @@
 | 查 eBay 最近卖出的价格 | [网页工具](https://dataxapi.com/zh/tools/ebay-sold-prices/?ref=gh-dataxapi) | 每天免费查 3 个词 |
 | 盯亚马逊竞品的价格、跟卖和搜索排名 | [官网教程](https://dataxapi.com/zh/guides/track-amazon-competitor-prices/?ref=gh-dataxapi) | 示例 41 次调用 $0.11 |
 | 一个 Key 查亚马逊、沃尔玛、eBay、Temu、Shopee | [官网问答](https://dataxapi.com/zh/answers/one-api-for-amazon-walmart-ebay-temu-shopee/?ref=gh-dataxapi) | 七家各搜一次 $0.031 |
+| 查抖音商城商品的销量，导出差评 | [按词看谁卖得多](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/douyin-product-sales-and-reviews.md) | 一个词一页 $0.25；差评一页 $0.025 |
+| 批量导出亚马逊商品页上的评论 | [一批 ASIN 一条命令](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/export-amazon-reviews.md) | 一件 $0.003，最多约 10 条 |
 | **AI 回答** | | |
 | 查品牌有没有被豆包、DeepSeek、ChatGPT 推荐，引用了谁 | [一条命令问三家](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/is-my-brand-recommended-by-ai.md) | 20 个问题问三家 $0.65 |
 | 看 ChatGPT 回答一个问题时引用了哪些网页 | [示例脚本](https://github.com/data-x-api/dataxapi/tree/main/examples/ai-answers/) | 一个问题 $0.00216 |
@@ -44,12 +54,14 @@
 | 从一二星评价里找竞品的短板 | [官网教程](https://dataxapi.com/zh/guides/find-complaints-in-app-reviews/?ref=gh-dataxapi) | 示例 60 次调用 $0.18 |
 <!-- tasks:end -->
 
+按别的方式找：[250 多篇常见问题](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/answers)（小红书、抖音、公众号等平台能取什么、多少钱） · [按数据类型](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/data-types)（评论、达人报价、热榜、视频转文字、广告库、商品、AI 回答，各平台一张表） · [对比和选型](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/compare) · [接进 Claude、Cursor、Dify、扣子、n8n](https://github.com/data-x-api/dataxapi/tree/main/docs/zh/integrations)
+
 第一次用：在[控制台](https://dataxapi.com/zh/console/keys/?ref=gh-dataxapi)建一把 Key，免费试用不用绑卡；正式用 $10 起充，余额不过期，用多少扣多少。
 
 ## 分平台起价
 
 <!-- prices:start -->
-价格来自线上接口目录，2026-12-24 的价目，单位美元；起价是这个平台最便宜的一个接口调用一次的价格，Google 那行只算自然结果。全部接口和价格见[价格页](https://dataxapi.com/zh/pricing/?ref=gh-dataxapi)。
+价格来自线上接口目录，2026-12-25 的价目，单位美元；起价是这个平台最便宜的一个接口调用一次的价格，Google 那行只算自然结果。全部接口和价格见[价格页](https://dataxapi.com/zh/pricing/?ref=gh-dataxapi)。
 
 | 平台 | 起价（一次） | 常用的一次多少钱 |
 |---|---:|---|

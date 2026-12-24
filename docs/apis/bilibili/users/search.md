@@ -76,7 +76,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0100 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -368,4 +368,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/bilibili/users/search/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/bilibili/users/search/)

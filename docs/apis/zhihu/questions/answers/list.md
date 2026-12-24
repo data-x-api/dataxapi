@@ -1,13 +1,13 @@
 # Zhihu question answers API
 
-Get the first 20 answers to a Zhihu question by ID or link, in Zhihu's own order: text, author, upvotes, comment and save counts. One page only. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
+Get the first 20 answers to a Zhihu question by ID or link, in Zhihu's own order: text, author, upvotes, comment and save counts. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/zhihu/questions/answers/list`
 - ID: `zhihu.questions.answers.list`
 - Also known as: answers to a zhihu question, zhihu answer list
 - Price: $0.0020 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: 20 a page, everything in one answer, no paging
+- Returns: 20 a page, a page, with a cursor for the next
 - Returns the standard post object, the same on every platform
 - `id` is in the link: `zhihu.com/question/<id>`. Or pass the whole link as `url`.
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=zhihu.questions.answers.list&params=%7B%22id%22%3A%2255043447%22%7D)
@@ -29,6 +29,8 @@ Recorded 2026-10-12 19:18 UTC. Editing inputs does not change this sample. Names
 | --- | --- | --- | --- |
 | `id` | text | give exactly one of `id`, `url` | Question ID, a string of digits. Example: `55043447`. |
 | `url` | text | give exactly one of `id`, `url` | Web link to the question. Example: `https://zhihu.com/question/55043447`. Full link: `https://zhihu.com/question/55043447`. |
+| `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
+| `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 20) pages, at most 5, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -81,19 +83,23 @@ Typical size of one item: `compact` 1.8 KB, `standard` 4.4 KB, `full` 4.4 KB (me
 
 ## Paging
 
-20 items a page. The page size is the platform's; `limit` is not accepted.
+20 items a page. The page size is the platform's; with `limit` one request gets several pages, at most 5, each charged as one call ($0.002), so at most $0.01.
 
-Everything comes in one page; no cursor is issued.
+For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
+
+When one page does not hold all 20, it comes with a `next_cursor` for the rest
 
 ## When you are charged
 
 | Case | Charged |
 | --- | --- |
 | A result with data | $0.0020, once per call |
+| Each further page | charged as a call of its own |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
+| A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0100 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -108,6 +114,8 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 400 | `invalid_params` | A parameter is invalid | As the answer's charged field says | After a fix |
 | 400 | `request_not_served` | This combination of parameters cannot be served at present | No | After a fix |
 | 400 | `max_price_exceeded` | The most this call could cost is above the limit you set | No | After a fix |
+| 400 | `cursor_invalid` | The cursor does not exist | No | No |
+| 400 | `cursor_mismatch` | The cursor was issued for another endpoint or other parameters | No | After a fix |
 | 401 | `unauthorized` | No credential was sent, or it is invalid, disabled or expired | No | No |
 | 402 | `insufficient_balance` | The balance is too low | No | After a fix |
 | 402 | `key_budget_exceeded` | This key's spending limit does not cover the call | No | After a fix |
@@ -119,6 +127,7 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 404 | `run_not_found` | No run under this run ID | No | No |
 | 409 | `call_in_progress` | The call under this idempotency key is still running; ask again with the same key shortly | No | With the same idempotency key |
 | 409 | `idempotency_conflict` | This idempotency key was used for a different request | No | After a fix |
+| 410 | `cursor_expired` | The cursor expired; start again from the first page | No | No |
 | 410 | `run_expired` | This run has expired and starts no more calls | No | No |
 | 429 | `rate_limited` | Too many requests, or too many calls in progress | No | Yes |
 | 429 | `cost_cap_exceeded` | This account's allowance for today is used up | No | Yes |
@@ -126,6 +135,7 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 500 | `settlement_unknown` | Whether this call settled is not known; ask again with the same idempotency key, or look it up by request ID | Unknown: look the call up | With the same idempotency key |
 | 500 | `internal_error` | The service failed | No | Yes |
 | 502 | `upstream_failed` | No result came back this time and nothing was charged; retry shortly | No | Yes |
+| 502 | `cursor_unavailable` | This cursor is unavailable just now; retry later or start again from the first page | No | Yes |
 | 503 | `upstream_busy` | Busy just now; retry shortly | No | Yes |
 | 503 | `capability_paused` | This endpoint is paused | No | Yes |
 | 503 | `overloaded` | The service is busy; retry shortly | No | Yes |
@@ -419,7 +429,7 @@ Related: [All Zhihu endpoints](https://dataxapi.com/apis/zhihu/), [Social media 
 
 ### How much does the Zhihu question answers API cost?
 
-$0.0020 per call. The most one call can cost is $0.0020.
+$0.0020 per call. The most one call (one page) can cost is $0.0020. With limit, one request is at most 5 pages, $0.0100.
 
 ### When am I not charged?
 
@@ -427,7 +437,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-20 items a page. The page size is the platform's; limit is not accepted. Everything comes in one page; no cursor is issued.
+20 items a page. The page size is the platform's; with limit one request gets several pages, at most 5, each charged as one call ($0.002), so at most $0.01. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -435,4 +445,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/zhihu/questions/answers/list/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/zhihu/questions/answers/list/)

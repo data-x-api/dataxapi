@@ -1,13 +1,13 @@
 # Toutiao comment replies API
 
-Get a page of the replies under a Toutiao comment by the comment's ID: text, replier, likes, time posted and IP location. About 5 items a call, 10 at most; $0.0300 per call. Errors and timeouts are not charged.
+Get a page of the replies under a Toutiao comment by the comment's ID: text, replier, likes, time posted and IP location. About 5 items a call, 20 at most; $0.0300 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/toutiao/comments/replies/list`
 - ID: `toutiao.comments.replies.list`
 - Also known as: toutiao sub comments, toutiao comment replies list
 - Price: $0.0300 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: up to 10 a page, a page, with a cursor for the next
+- Returns: up to 20 a page, a page, with a cursor for the next
 - Returns the standard comment object, the same on every platform
 - Need the top-level comment ID? [Toutiao comments](https://dataxapi.com/apis/toutiao/posts/comments/list/) → `id` · $0.0320 for one call each
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=toutiao.comments.replies.list&params=%7B%22id%22%3A%227673126459196130071%22%7D)
@@ -67,7 +67,7 @@ Typical size of one item: `compact` 268 B, `standard` 466 B, `full` 496 B (measu
 
 ## Paging
 
-About 5 items a page, 10 at most. The page size is the platform's; with `limit` one request gets several pages, at most 10, each charged as one call ($0.03), so at most $0.3.
+About 5 items a page, 20 at most. The page size is the platform's; with `limit` one request gets several pages, at most 10, each charged as one call ($0.03), so at most $0.3.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -81,7 +81,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0300 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.3 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -336,7 +336,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 5 items a page, 10 at most. The page size is the platform's; with limit one request gets several pages, at most 10, each charged as one call ($0.03), so at most $0.3. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 5 items a page, 20 at most. The page size is the platform's; with limit one request gets several pages, at most 10, each charged as one call ($0.03), so at most $0.3. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### What happens if the object does not exist?
 
@@ -344,4 +344,4 @@ A comment that does not exist cannot be told from a comment without replies: bot
 
 ---
 
-Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/toutiao/comments/replies/list/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/toutiao/comments/replies/list/)

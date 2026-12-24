@@ -23,7 +23,7 @@
 - [知乎评论回复](https://dataxapi.com/zh/apis/zhihu/comments/replies/list.md)：按一级评论的编号取一页它下面的回复：正文、回复者、点赞数、回复的是哪一条、IP 属地。
 - [知乎想法详情](https://dataxapi.com/zh/apis/zhihu/pins/get.md)：按想法编号或链接取一条知乎想法：正文、图片、作者、发布时间、点赞、评论、收藏、转发数。
 - [知乎内容搜索](https://dataxapi.com/zh/apis/zhihu/posts/search.md)：按搜索词取一页知乎的回答和文章，可只要其中一种，可按相关、最新或最多赞同排。
-- [知乎问题回答](https://dataxapi.com/zh/apis/zhihu/questions/answers/list.md)：按问题编号或链接取该知乎问题下排在最前的 20 条回答：正文、作者、赞同数、评论数、收藏数；不翻页。
+- [知乎问题回答](https://dataxapi.com/zh/apis/zhihu/questions/answers/list.md)：按问题编号或链接取该知乎问题下排在最前的 20 条回答：正文、作者、赞同数、评论数、收藏数。
 - [知乎问题详情](https://dataxapi.com/zh/apis/zhihu/questions/get.md)：按问题编号或链接取一个知乎问题：标题、补充说明、提问时间、回答数、关注数、浏览数。
 - [知乎热榜](https://dataxapi.com/zh/apis/zhihu/trends/list.md)：取知乎热榜：上榜的问题、名次、热度（约数）、回答数、关注数、提问时间、摘要和配图；编号可直接用来取问题详情。
 - [知乎用户回答](https://dataxapi.com/zh/apis/zhihu/users/answers/list.md)：按主页地址里的用户名取一页该知乎用户写的回答，从最新的开始。
@@ -118,7 +118,7 @@
 
 ## 调用前要知道的
 
-- **每页条数**：列表每页 10 到 50 条，各接口不同。13 个列表里有 9 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
+- **每页条数**：列表每页 10 到 50 条，各接口不同。13 个列表里有 10 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
 - **给不了的字段**：19 个接口里有 17 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
 - **对象不存在时读起来像空结果**：知乎回答评论：对象不存在和对象下面没有东西分不出来，所以返回空结果而不是 404。
 - **快照**：知乎热榜：榜单是每 10 分钟刷新一次的快照，`meta.fetched_at` 写明是什么时候取的。
@@ -183,4 +183,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/zhihu/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/zhihu/)

@@ -39,6 +39,7 @@ The same field name does not always mean the same act on every platform. This ta
 | `created_at` | The day the page was created; no time of day | Facebook |
 | `metrics.followers` | Subscribers | Telegram |
 | `metrics.followers` | People who follow the page; from a thousand up the platform gives a rounded figure | Facebook |
+| `metrics.followers` | People who follow the company page; not its employees, which are in ext.employees | LinkedIn |
 | `metrics.followers` | Subscribers, which the platform shows to three significant figures | YouTube |
 | `metrics.posts` | Videos uploaded | Bilibili |
 | `metrics.posts` | Videos | YouTube |
@@ -55,7 +56,7 @@ A platform stands against a field when none of its endpoints gives it.
 | `bio` | WeChat Official Accounts |
 | `verified` | Facebook, LinkedIn, WeChat Official Accounts |
 | `created_at` | Bilibili, Douyin, Kuaishou, Telegram, LinkedIn, Threads, Instagram, Xiaohongshu (RedNote), YouTube, WeChat Channels, WeChat Official Accounts, WeChat Search, Zhihu |
-| `metrics.followers` | LinkedIn, WeChat Channels, WeChat Official Accounts, WeChat Search, Reddit |
+| `metrics.followers` | WeChat Channels, WeChat Official Accounts, WeChat Search, Reddit |
 | `metrics.following` | Telegram, Facebook, LinkedIn, Threads, YouTube, WeChat Channels, WeChat Official Accounts, WeChat Search, Reddit, Zhihu |
 | `metrics.posts` | Telegram, Facebook, LinkedIn, Threads, Instagram, WeChat Official Accounts, WeChat Search, Zhihu |
 
@@ -225,4 +226,4 @@ One item from `bilibili.users.get`, as recorded 2026-10-12 18:43 UTC. Names, tex
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/account/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/docs/objects/account/)

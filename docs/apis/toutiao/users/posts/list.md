@@ -81,7 +81,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 614 B, `standard` 1.0 KB, `full` 1.2 KB (measured on the response recorded 2026-12-11 18:31 UTC).
+Typical size of one item: `compact` 617 B, `standard` 1.0 KB, `full` 1.2 KB (measured on the response recorded 2026-12-11 18:31 UTC).
 
 ## Paging
 
@@ -100,7 +100,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0300 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.15 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -208,7 +208,7 @@ Add this to your MCP client, then ask your agent to call `toutiao.users.posts.li
 
 From a response recorded 2026-12-11 18:31 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 12.7 KB in the standard view (7.9 KB compact, 15.0 KB full).
+Size as sent: 12.8 KB in the standard view (8.0 KB compact, 15.0 KB full).
 
 ```jsonc
 {
@@ -228,7 +228,7 @@ Size as sent: 12.7 KB in the standard view (7.9 KB compact, 15.0 KB full).
           "name": "Hannah Weiss",
           "avatar_url": "https://images.dataxapi.com/examples/962edadc1bb92b92.jpg"
         },
-        "metrics": { "likes": 0, "comments": 6, "views": 266482 },
+        "metrics": { "likes": null, "comments": 6, "views": 266482 },
         "images": [],
         "is_pinned": true
       },
@@ -394,4 +394,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/toutiao/users/posts/list/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/toutiao/users/posts/list/)

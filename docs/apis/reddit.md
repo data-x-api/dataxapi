@@ -4,7 +4,7 @@
 
 > 13 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 3e91a9267e4d952f, price book 133.
+Generated from catalog revision a5521a27adf54a12, price book 158.
 
 ## Common starting points
 
@@ -35,7 +35,7 @@ Get one Reddit post by ID or link: title, text, author, community, score, commen
 
 ## reddit.posts.search
 
-Get a page of Reddit posts matching a search, by relevance, newest or top score, optionally within a period. About 7 items a call, 25 at most; $0.0020 per call. Errors and timeouts are not charged.
+Get a page of Reddit posts matching a search, by relevance, newest or top score, optionally within a period. About 25 items a call, 40 at most; $0.0020 per call. Errors and timeouts are not charged.
 
 - Name: Reddit post search API
 - Request: `GET /v1/reddit/posts/search`

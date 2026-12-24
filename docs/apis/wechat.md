@@ -4,7 +4,7 @@
 
 > 7 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 3e91a9267e4d952f, price book 133.
+Generated from catalog revision a5521a27adf54a12, price book 158.
 
 ## Common starting points
 
@@ -35,7 +35,7 @@ The backup of wechat.posts.search: the same parameters and result, priced on its
 
 ## wechat.accounts.search
 
-Find WeChat Official Accounts and service accounts for search terms through WeChat Search, closest first, possibly followed by less related ones: original ID, WeChat ID, name, bio, avatar, whether verified, owner, number of original articles. Charged per call; no followers or reads, for estimates of those use wechat_mp.accounts.search. About 8 items a call, 14 at most; $0.0200 per call. Errors and timeouts are not charged.
+Find WeChat Official Accounts and service accounts for search terms through WeChat Search, closest first, possibly followed by less related ones: original ID, WeChat ID, name, bio, avatar, whether verified, owner, number of original articles. Charged per call; no followers or reads, for estimates of those use wechat_mp.accounts.search. About 8 items a call, 22 at most; $0.0200 per call. Errors and timeouts are not charged.
 
 - Name: WeChat Official Account live search API
 - Request: `GET /v1/wechat/accounts/search`

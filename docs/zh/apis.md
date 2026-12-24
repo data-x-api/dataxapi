@@ -1,6 +1,6 @@
 # 数据 API 目录
 
-覆盖 89 个平台、493 个接口，提供社交媒体、电商、搜索与 SEO、AI 搜索与 GEO、广告、达人、AI 生图与视频等数据和 AI 服务。统一接入，按量计费，每次 $0.0003 起。每个接口都列出输入参数、返回数据和价格。
+覆盖 89 个平台、495 个接口，提供社交媒体、电商、搜索与 SEO、AI 搜索与 GEO、广告、达人、AI 生图与视频等数据和 AI 服务。统一接入，按量计费，每次 $0.0003 起。每个接口都列出输入参数、返回数据和价格。
 
 ## [抖音 API](https://dataxapi.com/zh/apis/douyin.md)
 
@@ -1533,13 +1533,15 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## Similarweb API
 
-1 个接口 · $0.0020 起
+3 个接口 · $0.0020 起
 
-### 网站 (1)
+### 网站 (3)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
+| [Similarweb 网站访客画像](https://dataxapi.com/zh/apis/similarweb/sites/audience/get.md) | 网站的域名，如 example.com · `POST /v1/similarweb/sites/audience/get` | 网站访客画像 | $0.0020/次 |
 | [Similarweb 网站流量估算](https://dataxapi.com/zh/apis/similarweb/sites/metrics.md) | 网站的域名，如 example.com · `GET /v1/similarweb/sites/metrics` | 站点访问估算 | $0.0020/次 |
+| [Similarweb 相似网站](https://dataxapi.com/zh/apis/similarweb/sites/related.md) | 网站的域名，如 example.com · `GET /v1/similarweb/sites/related` | 同类网站列表 | $0.0020/次 |
 
 ## [SEO 数据 API](https://dataxapi.com/zh/apis/seo.md)
 
@@ -2041,4 +2043,4 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/)

@@ -71,13 +71,14 @@
 | `post_id` | 文本 | 它回复的那条内容所在的主帖编号；不是回复则为 null。 | `compact` | 平台没有 |
 | `parent_id` | 文本 | 它直接回复的那一条的编号；不是回复则为 null。 | `compact` | 平台没有 |
 | `root_id` | 文本 | 所在回复串里第一层那一条的编号。 | `compact` | 平台没有 |
+| `ext.text_truncated` | 是否 | 正文是否被截短：长文在列表和搜索里可能只给开头，取详情拿全文。 | `full` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 1.7 KB、`standard` 2.4 KB、`full` 2.4 KB（按 2026-10-12 19:18 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 1.7 KB、`standard` 2.4 KB、`full` 2.5 KB（按 2026-10-12 19:18 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -95,7 +96,7 @@
 | 一次调用（一页）最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.0100；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-24 06:20 UTC，按价目版本 133，2026-12-24 04:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -203,7 +204,7 @@ dataxapi call zhihu.users.articles.list username=zhihuadmin
 
 取自 2026-10-12 19:18 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 49.5 KB（精简 35.9 KB，完整 49.5 KB）。
+返回大小：标准档 49.5 KB（精简 35.9 KB，完整 50.1 KB）。
 
 ```jsonc
 {
@@ -442,4 +443,4 @@ $0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次
 
 ---
 
-最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/zhihu/users/articles/list/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/zhihu/users/articles/list/)

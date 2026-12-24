@@ -1,6 +1,6 @@
 # Data API catalog
 
-Browse 493 endpoints on 89 platforms for social media, e-commerce, search and SEO, AI search and GEO, ads, creators, AI images and video and more. Use one key and pay as you go, from $0.0003 a call. Each endpoint lists its inputs, results and price.
+Browse 495 endpoints on 89 platforms for social media, e-commerce, search and SEO, AI search and GEO, ads, creators, AI images and video and more. Use one key and pay as you go, from $0.0003 a call. Each endpoint lists its inputs, results and price.
 
 ## [Douyin API](https://dataxapi.com/apis/douyin.md)
 
@@ -1533,13 +1533,15 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 ## Similarweb API
 
-1 endpoint · from $0.0020
+3 endpoints · from $0.0020
 
-### Websites (1)
+### Websites (3)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
+| [Similarweb website audience demographics](https://dataxapi.com/apis/similarweb/sites/audience/get.md) | A website's domain, such as example.com · `POST /v1/similarweb/sites/audience/get` | Website audience | $0.0020/call |
 | [Similarweb website traffic](https://dataxapi.com/apis/similarweb/sites/metrics.md) | A website's domain, such as example.com · `GET /v1/similarweb/sites/metrics` | Estimated site visits | $0.0020/call |
+| [Similarweb similar sites](https://dataxapi.com/apis/similarweb/sites/related.md) | A website's domain, such as example.com · `GET /v1/similarweb/sites/related` | Similar website list | $0.0020/call |
 
 ## [SEO data API](https://dataxapi.com/apis/seo.md)
 
@@ -2041,4 +2043,4 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/)

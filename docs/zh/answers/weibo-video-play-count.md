@@ -1,0 +1,74 @@
+# 微博视频的播放量怎么用 API 取？
+
+1 个字段：metrics.views 在原创视频微博上就是播放（观看）次数，微博详情 weibo.posts.get、用户微博列表和微博搜索都有，$0.002 一次；转发别人视频的微博为 null，那个数是原视频的。DataXAPI 有十几个微博接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+
+## 用哪个接口，多少钱
+
+| 取什么 | 接口 | 价格 |
+|---|---|---|
+| 按微博编号取一条微博：全文（长微博也是全文）、作者、点赞、评论、转发、阅读数（视频微博是播放数）、图片、话题、IP 属地 | [`weibo.posts.get`](../apis/weibo/posts/get.md) | $0.002 / 次 |
+| 按用户编号取一页该用户主页上的微博（原创和转发），新的在前：正文（长微博在这里是截短的）、点赞、评论、转发数、视频播放数等 | [`weibo.users.posts.list`](../apis/weibo/users/posts/list.md) | $0.002 / 次 |
+| 按搜索词取一页微博，新发的在前：正文（长微博在这里是截短的）、作者和粉丝数、点赞、评论、转发数、视频播放数、图片、话题 | [`weibo.posts.search`](../apis/weibo/posts/search.md) | $0.002 / 次 |
+| 按用户编号取微博用户资料：昵称、简介、头像、是否认证和认证说明、粉丝数、关注数、微博数，主页上的转评赞总数、获赞总数等 | [`weibo.users.get`](../apis/weibo/users/get.md) | $0.002 / 次 |
+
+出错、超时不收费。参数和返回字段点接口编号看。
+
+## 非视频微博的阅读数呢？
+
+普通微博的阅读数只有微博详情 `weibo.posts.get` 给，也在 `metrics.views` 里；列表和搜索里非视频微博的 `metrics.views` 是 null。批量取一个号的视频播放量，用 `weibo.users.posts.list` 一页一页翻，每条原创视频微博都带播放数。
+
+## 还能拿到什么？
+
+同一条里还有点赞、评论、转发、话题、IP 属地 `ext.ip_location`，以及它转发的原微博编号 `ext.reposted_id`。博主主页上的转评赞总数用 `weibo.users.get` 的 `ext.interactions`。
+
+## 在 AI 里怎么用？
+
+接上 DataXAPI 后直接说：“取这个微博号（贴 uid）最近 5 页微博，只留原创视频，按播放量排出前 10”。
+
+## 直接跑
+
+先登录一次：`npx dataxapi login`，在浏览器里点同意，不用复制 Key。下面是示例参数，换成你自己的。
+
+```bash
+# 微博详情，$0.002 / 次
+npx dataxapi call weibo.posts.get 'id=5352571897120856'
+
+# 微博用户微博，$0.002 / 次
+npx dataxapi call weibo.users.posts.list 'id=2803301701'
+
+# 微博实时搜索，$0.002 / 次
+npx dataxapi call weibo.posts.search 'query=新能源汽车'
+
+# 微博用户微博连取 5 页，花到上限就停，存成文件
+npx dataxapi call weibo.users.posts.list 'id=2803301701' --pages 5 --max-spend 0.01 --out 结果.json
+```
+
+## 返回长什么样
+
+`weibo.posts.get` 在 2026-10-12 录下的返回，数字和日期是真的，名称和文字是示意：
+
+| 字段 | 结果 |
+| --- | --- |
+| 标题或正文 | 全新… |
+| 作者 | 小… |
+| 赞 | 452 |
+| 评论 | 235 |
+| 发布时间 (UTC) | 2026-09-23 12:01 |
+
+## 让 AI 替你做
+
+先把 DataXAPI 接进你的 AI，只接一次：[Claude、ChatGPT、Cursor、Codex、扣子、Dify 等各自怎么填](../integrations/README.md)。然后把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
+
+## 接着看
+
+- [微博 MCP：在 Claude、Cursor 里查微博和热搜](weibo-mcp.md)
+- [微博数据接口哪里有？帖子、评论、热搜怎么取](weibo-data-apis.md)
+- [微博爬虫被封之后怎么办](weibo-scraper-blocked.md)
+- [怎么让 AI 读知乎、B 站、微博](ai-read-zhihu-bilibili-weibo.md)
+- [社媒接口返回太长，AI 上下文被塞满、token 烧得快怎么办？](api-response-too-many-tokens.md)
+- 教程：[批量导出一条微博的评论：正文、点赞、时间、IP 属地存成 CSV](../guides/export-weibo-comments.md)
+- 各平台一张表：[按关键词搜内容的接口：小红书、抖音、公众号、微博、知乎、B 站、X、TikTok 等平台](../data-types/search.md)
+
+---
+
+价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/weibo-video-play-count/

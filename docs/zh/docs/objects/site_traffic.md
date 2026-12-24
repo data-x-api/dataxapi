@@ -1,6 +1,6 @@
 # Estimated site visits（站点访问估算）对象
 
-Estimated site visits（站点访问估算）对象有 11 个字段，由Similarweb的 1 个接口返回。每次调用 $0.0020。它是预览结构，之后可能调整。
+Estimated site visits（站点访问估算）对象有 29 个字段，由Similarweb的 1 个接口返回。每次调用 $0.0020。它是预览结构，之后可能调整。
 
 给机器读：[site_traffic schema](https://dataxapi.com/openapi.json#/components/schemas/site_traffic)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -21,6 +21,27 @@ Estimated site visits（站点访问估算）对象有 11 个字段，由Similar
 | `bounce_rate` | 数字 | `compact` | 跳出率（0 到 1） |
 | `pages_per_visit` | 数字 | `compact` | 每次访问页数 |
 | `visit_seconds` | 数字 | `compact` | 平均访问秒数 |
+| `visits_history` | 对象列表 | `compact` | 近几个月的月访问量估算，从早到晚，通常是最近三个月 |
+| `visits_history[].month` | 文本 | `compact` | 年月，如 2026-11 |
+| `visits_history[].visits` | 数字 | `compact` | 当月访问量估算 |
+| `top_countries` | 对象列表 | `compact` | 访客最多的国家或地区，从多到少，最多五个 |
+| `top_countries[].country` | 文本 | `compact` | 国家或地区的英文名 |
+| `top_countries[].code` | 文本 | `compact` | 两位大写国家或地区代码 |
+| `top_countries[].share` | 数字 | `compact` | 占全部访问的比例（0 到 1） |
+| `country_code` | 文本 | `compact` | 主要国家或地区的两位代码，country_rank 是在这里的排名 |
+| `country_rank` | 整数 | `compact` | 在主要国家或地区的排名 |
+| `category` | 文本 | `compact` | 网站分类，英文，大类和小类用斜杠隔开 |
+| `category_rank` | 整数 | `compact` | 在所属分类里的排名 |
+| `organic_social_share` | 数字 | `standard` | 自然社交媒体占比（0 到 1） |
+| `paid_social_share` | 数字 | `standard` | 付费社交媒体占比（0 到 1） |
+| `display_ads_share` | 数字 | `standard` | 展示广告占比（0 到 1） |
+| `email_share` | 数字 | `standard` | 邮件占比（0 到 1） |
+| `affiliate_share` | 数字 | `standard` | 联盟推广占比（0 到 1） |
+| `gen_ai_share` | 数字 | `standard` | AI 聊天工具带来的占比（0 到 1） |
+| `top_keywords` | 对象列表 | `standard` | 带来流量最多的搜索词，最多五个 |
+| `top_keywords[].keyword` | 文本 | `standard` | 搜索词 |
+| `top_keywords[].volume` | 整数 | `standard` | 搜索量估算 |
+| `top_keywords[].cpc_usd` | 数字 | `standard` | 每次点击费用（美元） |
 
 ## 返回 Estimated site visits（站点访问估算）的接口
 
@@ -46,7 +67,40 @@ Estimated site visits（站点访问估算）对象有 11 个字段，由Similar
   "global_rank": 5762,
   "bounce_rate": 0.45444815795485766,
   "pages_per_visit": 2.7881309558618184,
-  "visit_seconds": 137.6975695044914
+  "visit_seconds": 137.6975695044914,
+  "visits_history": [
+    { "month": "2026-09", "visits": 10535583 },
+    { "month": "2026-10", "visits": 11209673 },
+    // … 另有 1 条
+  ],
+  "top_countries": [
+    {
+      "country": "United States",
+      "code": "US",
+      "share": 0.16783162465651272
+    },
+    {
+      "country": "United Kingdom",
+      "code": "GB",
+      "share": 0.11427232019343711
+    },
+    // … 另有 3 条
+  ],
+  "country_code": "US",
+  "country_rank": 7517,
+  "category": "computers_electronics_and_technology/programming_and_developer_software",
+  "category_rank": 173,
+  "organic_social_share": 0.036365666667312585,
+  "paid_social_share": 0.00011363208118959846,
+  "display_ads_share": 0.0005215106524874367,
+  "email_share": 0.003335523818985849,
+  "affiliate_share": 0.000004606046345425813,
+  "gen_ai_share": 0.06782429313599832,
+  "top_keywords": [
+    { "keyword": "example domain", "volume": 1706850, "cpc_usd": 1.08 },
+    { "keyword": "example org", "volume": 487880, "cpc_usd": 1.54 },
+    // … 另有 3 条
+  ]
 }
 ```
 
@@ -62,4 +116,4 @@ Estimated site visits（站点访问估算）对象有 11 个字段，由Similar
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/site_traffic/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/docs/objects/site_traffic/)

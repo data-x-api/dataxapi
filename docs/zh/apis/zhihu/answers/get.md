@@ -54,11 +54,11 @@
 | `author.avatar_url` | 链接 | 作者头像。 | `standard` | 有 |
 | `author.verified` | 是否 | 作者是否认证。 | `standard` | 这个接口不提供 |
 | `author.followers` | 整数 | 作者的粉丝数。 | `standard` | 这个接口不提供 |
-| `metrics` | 对象 | 互动数。 | `compact` | 这个接口不提供 |
-| `metrics.likes` | 整数 | 点赞数。 | `compact` | 这个接口不提供 |
-| `metrics.comments` | 整数 | 评论数。 | `compact` | 这个接口不提供 |
+| `metrics` | 对象 | 互动数。 | `compact` | 有 |
+| `metrics.likes` | 整数 | 点赞数。在这个平台上：这条回答的赞同数。 | `compact` | 有 |
+| `metrics.comments` | 整数 | 评论数。在这个平台上：这条回答的评论数。 | `compact` | 有 |
 | `metrics.shares` | 整数 | 分享数。 | `compact` | 平台没有 |
-| `metrics.favorites` | 整数 | 收藏数。 | `compact` | 这个接口不提供 |
+| `metrics.favorites` | 整数 | 收藏数。在这个平台上：这条回答的收藏数。 | `compact` | 有 |
 | `metrics.views` | 整数 | 播放或阅读数。 | `compact` | 这个接口不提供 |
 | `metrics.reposts` | 整数 | 转发数。 | `compact` | 平台没有 |
 | `images` | 链接列表 | 图片地址。 | `standard` | 这个接口不提供 |
@@ -91,7 +91,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-24 06:20 UTC，按价目版本 133，2026-12-24 04:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -375,4 +375,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/zhihu/answers/get/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/zhihu/answers/get/)

@@ -4,7 +4,7 @@
 
 > 13 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 3e91a9267e4d952f, price book 133.
+Generated from catalog revision a5521a27adf54a12, price book 158.
 
 ## Common starting points
 
@@ -35,7 +35,7 @@ Search the ads of the LinkedIn Ad Library by keyword or by the company that adve
 
 ## linkedin.companies.get
 
-Get a LinkedIn company page by handle or link: name, description, employee count, industry, size, kind of company, headquarters, website. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+Get a LinkedIn company page by handle or link: name, description, followers, employee count, industry, size, kind of company, headquarters, website. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Name: LinkedIn company page API
 - Request: `GET /v1/linkedin/companies/get`

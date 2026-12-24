@@ -15,15 +15,34 @@
 - [一次拿到抖音、微博、知乎、B 站、小红书、快手的热榜，存成一张表](guides/hot-lists-to-one-table.md)
 - [导出一个 Instagram 账号的帖子，连评论一起](guides/export-instagram-posts-and-comments.md)
 - [抖音、小红书、微信的官方开放平台各能拿到什么、拿不到什么、要什么资质](answers/official-open-platforms.md)
+- [各平台官方 API 要多少钱？X、YouTube、Reddit、TikTok、Instagram、知乎、微博、公众号、小红书一张表](answers/official-api-pricing.md)
+- [MediaCrawler 停更删库了，用什么代替？小红书、抖音、B 站、微博一条命令搜内容带评论](answers/mediacrawler-discontinued-what-to-use.md)
+- [批量导出一条微博的评论：正文、点赞、时间、IP 属地存成 CSV](guides/export-weibo-comments.md)
+- [把一个公众号的文章批量存成 Markdown，放进 ima、Obsidian 或知识库](guides/save-wechat-articles-to-markdown.md)
+- [知乎文章转 Markdown：贴链接批量存成文件，不用登录](guides/zhihu-article-to-markdown.md)
+- [批量下载 YouTube 字幕：按频道或链接导出 txt 和 srt，不怕 IP 被封](guides/youtube-transcripts-bulk.md)
+- [导出 B 站视频弹幕：给 BV 号，存成 CSV](guides/export-bilibili-danmaku.md)
+- [查一个视频号的直播回放：标题、时长、点赞和转发，导出成表](guides/wechat-channels-live-replays.md)
 - [批量查达人报价和数据：星图、蒲公英一次查一批博主](guides/creator-rates-xingtu-pgy.md)
 - [蝉妈妈、千瓜、新榜、飞瓜、灰豚有没有 API？没有的话怎么拿到同类数据](answers/chanmama-qiangua-newrank-feigua-huitun-api.md)
 - [Dify、扣子、n8n 里怎么接小红书、抖音、公众号数据](guides/social-data-in-dify-coze-n8n.md)
 - [给 AI 助手接数据：同一个任务，WorkBuddy、Claude Code、Cursor、DeepSeek Harness 里怎么说、花多少](guides/data-for-ai-assistants.md)
 - [怎么批量查淘宝、京东、1688、闲鱼的商品价格，每天盯竞品涨跌](guides/price-monitoring-taobao-jd-1688-xianyu.md)
+- [查抖音商城商品的销量和价格，导出差评](guides/douyin-product-sales-and-reviews.md)
+- [批量导出亚马逊评论：能取多少条，怎么取](guides/export-amazon-reviews.md)
 - [怎么知道品牌有没有被豆包、DeepSeek、ChatGPT 推荐，引用了哪些网页](guides/is-my-brand-recommended-by-ai.md)
 - [必应搜索 API 停了用什么替代？Google 搜索结果接口怎么选](answers/bing-search-api-alternative.md)
 - [App Store 和 Google Play 的用户评价怎么批量导出，按版本看差评](guides/export-app-store-google-play-reviews.md)
 <!-- tasks:end -->
+
+<!-- answers:start -->
+## 按问题、数据类型和客户端找
+
+- [常见问题](answers/README.md)：250 篇，小红书、抖音、公众号、视频号等平台能取什么、怎么取、多少钱
+- [数据类型](data-types/README.md)：[评论接口](data-types/comments.md)、[达人报价和数据接口](data-types/creators.md)、[热榜和关键词指数接口](data-types/trends.md)、[视频转文字接口](data-types/transcripts.md)、[按关键词搜内容的接口](data-types/search.md)、[一个账号发过什么](data-types/account-posts.md)、[竞品广告查询接口](data-types/ads.md)、[商品、价格和评价接口](data-types/products.md)、[AI 回答接口](data-types/ai-answers.md)
+- [对比和选型](compare/README.md)：19 篇，官方接口、爬虫、订阅工具和按次接口怎么选
+- [接进 AI 和工作流](integrations/README.md)：[Antigravity](integrations/antigravity.md)、[ChatGPT](integrations/chatgpt.md)、[Cherry Studio](integrations/cherry-studio.md)、[Claude Code](integrations/claude-code.md)、[Claude](integrations/claude.md)、[Codex](integrations/codex.md)、[扣子 Coze](integrations/coze.md)、[Cursor](integrations/cursor.md)、[DeepSeek Harness](integrations/deepseek-harness.md)、[Dify](integrations/dify.md)、[豆包](integrations/doubao.md)、[飞书](integrations/feishu.md)、[n8n](integrations/n8n.md)、[千问办公](integrations/qwenwork.md)、[Trae](integrations/trae.md)、[WorkBuddy](integrations/workbuddy.md)
+<!-- answers:end -->
 
 ## 平台
 
@@ -66,6 +85,7 @@
 | [豆包回答 API](#豆包回答-api) | 3 | [`apis/doubao.md`](apis/doubao.md) |
 | [Google Play API](#google-play-api) | 3 | [`apis/google_play.md`](apis/google_play.md) |
 | [千问回答 API](#千问回答-api) | 3 | [`apis/qwen.md`](apis/qwen.md) |
+| [Similarweb](#similarweb) | 3 | — |
 | [Telegram API](#telegram-api) | 3 | [`apis/telegram.md`](apis/telegram.md) |
 | [Airbnb API](#airbnb-api) | 2 | [`apis/airbnb.md`](apis/airbnb.md) |
 | [百度搜索和 AI 回答 API](#百度搜索和-ai-回答-api) | 2 | [`apis/baidu.md`](apis/baidu.md) |
@@ -107,7 +127,6 @@
 | [即梦视频](#即梦视频) | 1 | — |
 | [即梦图片](#即梦图片) | 1 | — |
 | [Shopify](#shopify) | 1 | — |
-| [Similarweb](#similarweb) | 1 | — |
 | [讯飞星火](#讯飞星火) | 1 | — |
 | [百度贴吧](#百度贴吧) | 1 | — |
 | [Tripadvisor](#tripadvisor) | 1 | — |
@@ -725,6 +744,14 @@
 | [千问 App 回答与引用 API](apis/qwen/app/answers/get.md) | `qwen.app.answers.get` | $0.02292 / 次 |
 | [千问网页版回答与截图 API](apis/qwen/web/answers/get.md) | `qwen.web.answers.get` | $0.02292 / 次 |
 
+## Similarweb
+
+| 接口 | 编号 | 价格 |
+|---|---|---|
+| [Similarweb 网站访客画像 API](apis/similarweb/sites/audience/get.md) | `similarweb.sites.audience.get` | $0.0020 / 次 |
+| [Similarweb 网站流量估算 API](apis/similarweb/sites/metrics.md) | `similarweb.sites.metrics` | $0.0020 / 次 |
+| [Similarweb 相似网站 API](apis/similarweb/sites/related.md) | `similarweb.sites.related` | $0.0020 / 次 |
+
 ## Telegram API
 
 | 接口 | 编号 | 价格 |
@@ -990,12 +1017,6 @@
 | 接口 | 编号 | 价格 |
 |---|---|---|
 | [Shopify 店铺商品 API](apis/shopify/sellers/products/list.md) | `shopify.sellers.products.list` | $0.0020 / 次 |
-
-## Similarweb
-
-| 接口 | 编号 | 价格 |
-|---|---|---|
-| [Similarweb 网站流量估算 API](apis/similarweb/sites/metrics.md) | `similarweb.sites.metrics` | $0.0020 / 次 |
 
 ## 讯飞星火
 

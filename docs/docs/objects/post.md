@@ -82,16 +82,19 @@ The same field name does not always mean the same act on every platform. This ta
 | `metrics.likes` | Likes; from a thousand up the platform shows a rounded number | YouTube |
 | `metrics.likes` | The likes the card shows; one written like 1.4万 is approximate and 10万+ a lower bound; null when the card shows no count | WeChat Channels |
 | `metrics.likes` | The likes a video's card shows, one written like 1.4万 approximate and 10万+ a lower bound, null when the card shows no count; an article's result has no likes, so null (some article cards show a band of reads: ext.reads_label) | WeChat Search |
+| `metrics.likes` | Upvotes on this answer | Zhihu |
 | `metrics.likes` | Upvotes | Zhihu |
 | `metrics.likes` | All reactions together | Pinterest |
 | `metrics.comments` | Replies | X (Twitter) |
 | `metrics.comments` | Direct replies | Threads |
+| `metrics.comments` | Comments on this answer | Zhihu |
 | `metrics.comments` | Comments on the content, other people's copies of the pin included | Pinterest |
 | `metrics.shares` | Times it was shared (sent on) | Threads |
 | `metrics.favorites` | Bookmarks | X (Twitter) |
 | `metrics.favorites` | The card's other count, the same count as the saves of the Channels video lists; approximate, lower bound and null as for likes | WeChat Channels |
 | `metrics.favorites` | Saves; above 100,000 the platform says only "100k+", and this is a lower bound | WeChat Channels |
 | `metrics.favorites` | A video card's other count, the same count as the saves of the Channels video lists, approximate, lower bound and null as for likes; null for an article | WeChat Search |
+| `metrics.favorites` | Saves of this answer | Zhihu |
 | `metrics.favorites` | Times this pin was saved on; the total for the same content is in ext.saves | Pinterest |
 | `metrics.views` | Views; the popular order sorts by it. A search result's count may lag, below the video detail's | Bilibili |
 | `metrics.views` | Views; from a thousand up the platform shows a rounded number | Telegram |
@@ -387,4 +390,4 @@ One item from `douyin.hashtags.videos.list`, as recorded 2026-10-12 18:42 UTC. N
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/post/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/docs/objects/post/)

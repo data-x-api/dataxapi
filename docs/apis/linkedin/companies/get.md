@@ -1,10 +1,10 @@
 # LinkedIn company page API
 
-Get a LinkedIn company page by handle or link: name, description, employee count, industry, size, kind of company, headquarters, website. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
+Get a LinkedIn company page by handle or link: name, description, followers, employee count, industry, size, kind of company, headquarters, website. One object a call; $0.0020 per call. Errors, timeouts and objects that do not exist are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/linkedin/companies/get`
 - ID: `linkedin.companies.get`
-- Also known as: linkedin company profile, linkedin company info, linkedin organization page
+- Also known as: linkedin company profile, linkedin company info, linkedin organization page, linkedin company followers, linkedin company follower count
 - Price: $0.0020 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 1 object, one account object
@@ -15,11 +15,12 @@ Get a LinkedIn company page by handle or link: name, description, employee count
 
 ## What you get
 
-Figures, prices and dates recorded 2026-10-12 19:07 UTC. Names and texts are written for the example.
+Figures, prices and dates recorded 2026-11-28 09:43 UTC. Names and texts are written for the example.
 
 | Field | Content |
 | --- | --- |
 | Display name | Lumen Outdoor |
+| Followers | 7,165,223 |
 | Bio | Outdoor gear designed in Portland and built to last. |
 
 ## Parameters
@@ -47,8 +48,8 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `avatar_url` | link | Avatar. | `standard` | Yes |
 | `verified` | yes/no | Whether the account is verified. | `standard` | Not provided here |
 | `created_at` | time | When the account was created. | `standard` | Not provided here |
-| `metrics` | object | Account counts. | `compact` | Not provided here |
-| `metrics.followers` | integer | Followers. | `compact` | Not provided here |
+| `metrics` | object | Account counts. | `compact` | Yes |
+| `metrics.followers` | integer | Followers. On this platform: People who follow the company page; not its employees, which are in ext.employees. | `compact` | Yes |
 | `metrics.following` | integer | Following. | `compact` | Not provided here |
 | `metrics.posts` | integer | Posts published. | `compact` | Not provided here |
 | `ext.employees` | integer | Number of employees. | `full` | Yes |
@@ -64,7 +65,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 661 B, `standard` 1.3 KB, `full` 1.6 KB (measured on the response recorded 2026-10-12 19:07 UTC).
+Typical size of one item: `compact` 691 B, `standard` 1.4 KB, `full` 1.6 KB (measured on the response recorded 2026-11-28 09:43 UTC).
 
 ## Paging
 
@@ -79,7 +80,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -181,9 +182,9 @@ Add this to your MCP client, then ask your agent to call `linkedin.companies.get
 
 ### 200
 
-From a response recorded 2026-10-12 19:07 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
+From a response recorded 2026-11-28 09:43 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 1.7 KB in the standard view (1.1 KB compact, 2.0 KB full).
+Size as sent: 1.8 KB in the standard view (1.1 KB compact, 2.0 KB full).
 
 ```jsonc
 {
@@ -196,20 +197,22 @@ Size as sent: 1.7 KB in the standard view (1.1 KB compact, 2.0 KB full).
       "name": "Lumen Outdoor",
       "url": "https://www.linkedin.com/company/lumen-outdoor/",
       "bio": "Outdoor gear designed in Portland and built to last.",
-      "avatar_url": "https://media.licdn.com/dms/image/v2/fjr15iLi2WlfSp1Q/profile-displayphoto-shrink_100_100/0/"
+      "avatar_url": "https://media.licdn.com/dms/image/v2/fjr15iLi2WlfSp1Q/profile-displayphoto-shrink_100_100/0/",
+      "metrics": { "followers": 7165223 }
     }
   },
   "warnings": [],
   "meta": {
     "capability": "linkedin.companies.get",
     "result_status": "complete",
-    "fetched_at": "2026-10-12T19:07:12.000Z",
+    "fetched_at": "2026-11-28T09:43:06.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
       "verified": "capability",
       "created_at": "capability",
-      "metrics": "capability"
+      "metrics.following": "capability",
+      "metrics.posts": "capability"
     },
     "billing": {
       "amount": "0.002",
@@ -345,4 +348,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/linkedin/companies/get/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/linkedin/companies/get/)

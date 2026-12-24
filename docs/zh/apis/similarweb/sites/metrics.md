@@ -1,10 +1,10 @@
 # Similarweb 网站流量估算 API
 
-用域名查一个网站每月访问量、全球排名、跳出率、停留时间，以及直接、搜索、付费和外链各占多少。每次取一个对象；$0.0020 一次。出错和超时不收费。
+用域名查一个网站的月访问量和近三个月走势、访客国家分布、全球排名、跳出率、停留时间，以及搜索、社交、AI 等渠道各占多少。每次取一个对象；$0.0020 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/similarweb/sites/metrics`
 - 编号：`similarweb.sites.metrics`
-- 也叫：网站流量、网站月访问量
+- 也叫：网站流量、网站月访问量、网站访问量趋势、网站访客来自哪些国家
 - 价格：$0.0020 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：1 个对象, 一个站点访问估算对象
@@ -31,7 +31,7 @@
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `domain` | 文本 | 是 | 网站的域名，如 example.com。示例：`example.org`。 |
+| `domain` | 文本 | 是 | 只填网站的域名，如 example.com，不带 https:// 和路径。数据是整个网站的估算，不能查单篇文章或单个网址。示例：`example.org`。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
@@ -54,13 +54,34 @@
 | `bounce_rate` | 数字 | 跳出率（0 到 1）。 | `compact` | 有 |
 | `pages_per_visit` | 数字 | 每次访问页数。 | `compact` | 有 |
 | `visit_seconds` | 数字 | 平均访问秒数。 | `compact` | 有 |
+| `visits_history` | 对象列表 | 近几个月的月访问量估算，从早到晚，通常是最近三个月。 | `compact` | 有 |
+| `visits_history[].month` | 文本 | 年月，如 2026-11。 | `compact` | 有 |
+| `visits_history[].visits` | 数字 | 当月访问量估算。 | `compact` | 有 |
+| `top_countries` | 对象列表 | 访客最多的国家或地区，从多到少，最多五个。 | `compact` | 有 |
+| `top_countries[].country` | 文本 | 国家或地区的英文名。 | `compact` | 有 |
+| `top_countries[].code` | 文本 | 两位大写国家或地区代码。 | `compact` | 有 |
+| `top_countries[].share` | 数字 | 占全部访问的比例（0 到 1）。 | `compact` | 有 |
+| `country_code` | 文本 | 主要国家或地区的两位代码，country_rank 是在这里的排名。 | `compact` | 有 |
+| `country_rank` | 整数 | 在主要国家或地区的排名。 | `compact` | 有 |
+| `category` | 文本 | 网站分类，英文，大类和小类用斜杠隔开。 | `compact` | 有 |
+| `category_rank` | 整数 | 在所属分类里的排名。 | `compact` | 有 |
+| `organic_social_share` | 数字 | 自然社交媒体占比（0 到 1）。 | `standard` | 有 |
+| `paid_social_share` | 数字 | 付费社交媒体占比（0 到 1）。 | `standard` | 有 |
+| `display_ads_share` | 数字 | 展示广告占比（0 到 1）。 | `standard` | 有 |
+| `email_share` | 数字 | 邮件占比（0 到 1）。 | `standard` | 有 |
+| `affiliate_share` | 数字 | 联盟推广占比（0 到 1）。 | `standard` | 有 |
+| `gen_ai_share` | 数字 | AI 聊天工具带来的占比（0 到 1）。 | `standard` | 有 |
+| `top_keywords` | 对象列表 | 带来流量最多的搜索词，最多五个。 | `standard` | 有 |
+| `top_keywords[].keyword` | 文本 | 搜索词。 | `standard` | 有 |
+| `top_keywords[].volume` | 整数 | 搜索量估算。 | `standard` | 有 |
+| `top_keywords[].cpc_usd` | 数字 | 每次点击费用（美元）。 | `standard` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 213 B、`standard` 369 B、`full` 369 B（按 2026-12-17 23:39 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 821 B、`standard` 1.5 KB、`full` 1.5 KB（按 2026-12-17 23:39 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -74,7 +95,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-24 06:20 UTC，按价目版本 133，2026-12-24 04:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -178,7 +199,7 @@ dataxapi call similarweb.sites.metrics domain=example.org
 
 取自 2026-12-17 23:39 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 691 B（精简 535 B，完整 691 B）。
+返回大小：标准档 1.8 KB（精简 1.1 KB，完整 1.8 KB）。
 
 ```jsonc
 {
@@ -196,7 +217,40 @@ dataxapi call similarweb.sites.metrics domain=example.org
       "global_rank": 5762,
       "bounce_rate": 0.45444815795485766,
       "pages_per_visit": 2.7881309558618184,
-      "visit_seconds": 137.6975695044914
+      "visit_seconds": 137.6975695044914,
+      "visits_history": [
+        { "month": "2026-09", "visits": 10535583 },
+        { "month": "2026-10", "visits": 11209673 },
+        // … 另有 1 条
+      ],
+      "top_countries": [
+        {
+          "country": "United States",
+          "code": "US",
+          "share": 0.16783162465651272
+        },
+        {
+          "country": "United Kingdom",
+          "code": "GB",
+          "share": 0.11427232019343711
+        },
+        // … 另有 3 条
+      ],
+      "country_code": "US",
+      "country_rank": 7517,
+      "category": "computers_electronics_and_technology/programming_and_developer_software",
+      "category_rank": 173,
+      "organic_social_share": 0.036365666667312585,
+      "paid_social_share": 0.00011363208118959846,
+      "display_ads_share": 0.0005215106524874367,
+      "email_share": 0.003335523818985849,
+      "affiliate_share": 0.000004606046345425813,
+      "gen_ai_share": 0.06782429313599832,
+      "top_keywords": [
+        { "keyword": "example domain", "volume": 1706850, "cpc_usd": 1.08 },
+        { "keyword": "example org", "volume": 487880, "cpc_usd": 1.54 },
+        // … 另有 3 条
+      ]
     }
   },
   "warnings": [],
@@ -314,7 +368,9 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 这是 DataXAPI 搜索与 SEO 数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
-其他平台的搜索与 SEO 数据：[网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get/)、[网页 HTML 抓取](https://dataxapi.com/zh/apis/web/html/get/)、[整站网页正文抓取](https://dataxapi.com/zh/apis/web/pages/list/)、[网站链接发现](https://dataxapi.com/zh/apis/web/urls/list/)、[全网搜索](https://dataxapi.com/zh/apis/web/results/search/)、[DuckDuckGo 搜索结果](https://dataxapi.com/zh/apis/duckduckgo/results/search/)、[Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search/)、[Google 搜索并读取网页正文](https://dataxapi.com/zh/apis/google_search/sources/search/)、[Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search/)、[Google 搜索联想词](https://dataxapi.com/zh/apis/google_search/keywords/related/)、[Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search/)、[Google 学术搜索](https://dataxapi.com/zh/apis/google_search/scholar/search/)、[Google 专利搜索](https://dataxapi.com/zh/apis/google_search/patents/search/)、[百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search/)、[Google 本地商户结果](https://dataxapi.com/zh/apis/google_search/local_results/search/)、[Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search/)、[Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history/)、[域名权重与自然流量](https://dataxapi.com/zh/apis/seo/domains/metrics/)、[域名外链列表](https://dataxapi.com/zh/apis/seo/domains/backlinks/list/)、[网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list/)、[关键词拓展与难度](https://dataxapi.com/zh/apis/seo/keywords/related/)、[Google 搜索结果整页（SERP）](https://dataxapi.com/zh/apis/google_search/full/results/search/)、[必应搜索结果整页（SERP）](https://dataxapi.com/zh/apis/bing/full/results/search/)、[Naver 搜索结果](https://dataxapi.com/zh/apis/naver/results/search/)、[雅虎搜索结果](https://dataxapi.com/zh/apis/yahoo/results/search/)、[网页整页长截图](https://dataxapi.com/zh/apis/web/screenshots/get/)、[Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list/)、[AI 提问量估算](https://dataxapi.com/zh/apis/ai_search/keywords/volume/get/)、[Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get/)
+其他平台的搜索与 SEO 数据：[网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get/)、[网页 HTML 抓取](https://dataxapi.com/zh/apis/web/html/get/)、[整站网页正文抓取](https://dataxapi.com/zh/apis/web/pages/list/)、[网站链接发现](https://dataxapi.com/zh/apis/web/urls/list/)、[全网搜索](https://dataxapi.com/zh/apis/web/results/search/)、[DuckDuckGo 搜索结果](https://dataxapi.com/zh/apis/duckduckgo/results/search/)、[Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search/)、[Google 搜索并读取网页正文](https://dataxapi.com/zh/apis/google_search/sources/search/)、[Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search/)、[Google 搜索联想词](https://dataxapi.com/zh/apis/google_search/keywords/related/)、[Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search/)、[Google 学术搜索](https://dataxapi.com/zh/apis/google_search/scholar/search/)、[Google 专利搜索](https://dataxapi.com/zh/apis/google_search/patents/search/)、[百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search/)、[Google 本地商户结果](https://dataxapi.com/zh/apis/google_search/local_results/search/)、[Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search/)、[Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history/)、[域名权重与自然流量](https://dataxapi.com/zh/apis/seo/domains/metrics/)、[域名外链列表](https://dataxapi.com/zh/apis/seo/domains/backlinks/list/)、[网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list/)、[关键词拓展与难度](https://dataxapi.com/zh/apis/seo/keywords/related/)、[Google 搜索结果整页（SERP）](https://dataxapi.com/zh/apis/google_search/full/results/search/)、[必应搜索结果整页（SERP）](https://dataxapi.com/zh/apis/bing/full/results/search/)、[Naver 搜索结果](https://dataxapi.com/zh/apis/naver/results/search/)、[雅虎搜索结果](https://dataxapi.com/zh/apis/yahoo/results/search/)、[网页整页长截图](https://dataxapi.com/zh/apis/web/screenshots/get/)、[Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list/)、[AI 提问量估算](https://dataxapi.com/zh/apis/ai_search/keywords/volume/get/)
+
+Similarweb的接口：[Similarweb 网站流量估算](https://dataxapi.com/zh/apis/similarweb/sites/metrics/)、[Similarweb 相似网站](https://dataxapi.com/zh/apis/similarweb/sites/related/)、[Similarweb 网站访客画像](https://dataxapi.com/zh/apis/similarweb/sites/audience/get/)
 
 怎么做和常见问题：[SEO 工具月费太贵：外链、排名、流量能不能按次查](https://dataxapi.com/zh/answers/seo-data-api-pay-per-call/)、[查网站流量用什么 API？总访问量和自然搜索流量的区别](https://dataxapi.com/zh/answers/website-traffic-api/)
 
@@ -336,4 +392,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/similarweb/sites/metrics/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/similarweb/sites/metrics/)

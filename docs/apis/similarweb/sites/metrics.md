@@ -1,10 +1,10 @@
 # Similarweb website traffic API
 
-Look up a website's monthly visits, global rank, bounce rate and visit time by domain, with the share from direct, organic, paid and referral. One object a call; $0.0020 per call. Errors and timeouts are not charged.
+Look up a website's monthly visits, three-month trend, top countries, global rank, bounce rate and visit time by domain, with search, social and AI channel shares. One object a call; $0.0020 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/similarweb/sites/metrics`
 - ID: `similarweb.sites.metrics`
-- Also known as: website traffic, Similarweb website traffic
+- Also known as: website traffic, Similarweb website traffic, website traffic trend, website visitors by country
 - Price: $0.0020 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 1 object, one estimated site visits object
@@ -31,7 +31,7 @@ The first 8 rows of a response recorded 2026-12-17 23:39 UTC.
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `domain` | text | Yes | A website's domain, such as example.com. Example: `example.org`. |
+| `domain` | text | Yes | Only the website's domain, such as example.com, without https:// or a path. Figures are estimates for the whole site; a single article or page address cannot be looked up. Example: `example.org`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -54,13 +54,34 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | `bounce_rate` | number | Bounce rate (0 to 1). | `compact` | Yes |
 | `pages_per_visit` | number | Pages per visit. | `compact` | Yes |
 | `visit_seconds` | number | Average visit duration in seconds. | `compact` | Yes |
+| `visits_history` | list of object | Estimated visits in each recent month, oldest first, usually the last three. | `compact` | Yes |
+| `visits_history[].month` | text | Month, such as 2026-11. | `compact` | Yes |
+| `visits_history[].visits` | number | Estimated visits in the month. | `compact` | Yes |
+| `top_countries` | list of object | The countries or regions that send the most visits, largest first, five at most. | `compact` | Yes |
+| `top_countries[].country` | text | Country or region name. | `compact` | Yes |
+| `top_countries[].code` | text | Two-letter uppercase country or region code. | `compact` | Yes |
+| `top_countries[].share` | number | Share of all visits (0 to 1). | `compact` | Yes |
+| `country_code` | text | Two-letter code of the main country or region, the one country_rank is for. | `compact` | Yes |
+| `country_rank` | integer | Rank in the main country or region. | `compact` | Yes |
+| `category` | text | Site category, the group and the category in it separated by a slash. | `compact` | Yes |
+| `category_rank` | integer | Rank in its category. | `compact` | Yes |
+| `organic_social_share` | number | Organic social share (0 to 1). | `standard` | Yes |
+| `paid_social_share` | number | Paid social share (0 to 1). | `standard` | Yes |
+| `display_ads_share` | number | Display ads share (0 to 1). | `standard` | Yes |
+| `email_share` | number | Email share (0 to 1). | `standard` | Yes |
+| `affiliate_share` | number | Affiliate share (0 to 1). | `standard` | Yes |
+| `gen_ai_share` | number | Share from AI chat tools (0 to 1). | `standard` | Yes |
+| `top_keywords` | list of object | The search terms that bring the most traffic, five at most. | `standard` | Yes |
+| `top_keywords[].keyword` | text | Search term. | `standard` | Yes |
+| `top_keywords[].volume` | integer | Estimated search volume. | `standard` | Yes |
+| `top_keywords[].cpc_usd` | number | Cost per click in USD. | `standard` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 213 B, `standard` 369 B, `full` 369 B (measured on the response recorded 2026-12-17 23:39 UTC).
+Typical size of one item: `compact` 821 B, `standard` 1.5 KB, `full` 1.5 KB (measured on the response recorded 2026-12-17 23:39 UTC).
 
 ## Paging
 
@@ -74,7 +95,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -178,7 +199,7 @@ Add this to your MCP client, then ask your agent to call `similarweb.sites.metri
 
 From a response recorded 2026-12-17 23:39 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 691 B in the standard view (535 B compact, 691 B full).
+Size as sent: 1.8 KB in the standard view (1.1 KB compact, 1.8 KB full).
 
 ```jsonc
 {
@@ -196,7 +217,40 @@ Size as sent: 691 B in the standard view (535 B compact, 691 B full).
       "global_rank": 5762,
       "bounce_rate": 0.45444815795485766,
       "pages_per_visit": 2.7881309558618184,
-      "visit_seconds": 137.6975695044914
+      "visit_seconds": 137.6975695044914,
+      "visits_history": [
+        { "month": "2026-09", "visits": 10535583 },
+        { "month": "2026-10", "visits": 11209673 },
+        // … 1 more
+      ],
+      "top_countries": [
+        {
+          "country": "United States",
+          "code": "US",
+          "share": 0.16783162465651272
+        },
+        {
+          "country": "United Kingdom",
+          "code": "GB",
+          "share": 0.11427232019343711
+        },
+        // … 3 more
+      ],
+      "country_code": "US",
+      "country_rank": 7517,
+      "category": "computers_electronics_and_technology/programming_and_developer_software",
+      "category_rank": 173,
+      "organic_social_share": 0.036365666667312585,
+      "paid_social_share": 0.00011363208118959846,
+      "display_ads_share": 0.0005215106524874367,
+      "email_share": 0.003335523818985849,
+      "affiliate_share": 0.000004606046345425813,
+      "gen_ai_share": 0.06782429313599832,
+      "top_keywords": [
+        { "keyword": "example domain", "volume": 1706850, "cpc_usd": 1.08 },
+        { "keyword": "example org", "volume": 487880, "cpc_usd": 1.54 },
+        // … 3 more
+      ]
     }
   },
   "warnings": [],
@@ -314,7 +368,9 @@ Or paste this to any AI:
 
 Part of DataXAPI's Search and SEO data. The same key also works for: Social media, Creators, Ads, E-commerce, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
-More Search and SEO data on other platforms: [URL to Markdown](https://dataxapi.com/apis/web/pages/get/), [Web page HTML](https://dataxapi.com/apis/web/html/get/), [Site crawl](https://dataxapi.com/apis/web/pages/list/), [Site URL discovery](https://dataxapi.com/apis/web/urls/list/), [Web search](https://dataxapi.com/apis/web/results/search/), [DuckDuckGo search results](https://dataxapi.com/apis/duckduckgo/results/search/), [Brave search results](https://dataxapi.com/apis/brave/results/search/), [Google search with page text](https://dataxapi.com/apis/google_search/sources/search/), [Google search results](https://dataxapi.com/apis/google_search/results/search/), [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related/), [Google Images search](https://dataxapi.com/apis/google_search/images/search/), [Google Scholar search](https://dataxapi.com/apis/google_search/scholar/search/), [Google Patents search](https://dataxapi.com/apis/google_search/patents/search/), [Baidu search results](https://dataxapi.com/apis/baidu/results/search/), [Google local results](https://dataxapi.com/apis/google_search/local_results/search/), [Google News search](https://dataxapi.com/apis/google_search/news/search/), [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history/), [Domain rating and organic traffic](https://dataxapi.com/apis/seo/domains/metrics/), [Backlinks of a domain](https://dataxapi.com/apis/seo/domains/backlinks/list/), [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list/), [Keyword ideas and difficulty](https://dataxapi.com/apis/seo/keywords/related/), [Google SERP](https://dataxapi.com/apis/google_search/full/results/search/), [Bing SERP](https://dataxapi.com/apis/bing/full/results/search/), [Naver search results](https://dataxapi.com/apis/naver/results/search/), [Yahoo search results](https://dataxapi.com/apis/yahoo/results/search/), [Full-page screenshot](https://dataxapi.com/apis/web/screenshots/get/), [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list/), [AI search volume](https://dataxapi.com/apis/ai_search/keywords/volume/get/), [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get/)
+More Search and SEO data on other platforms: [URL to Markdown](https://dataxapi.com/apis/web/pages/get/), [Web page HTML](https://dataxapi.com/apis/web/html/get/), [Site crawl](https://dataxapi.com/apis/web/pages/list/), [Site URL discovery](https://dataxapi.com/apis/web/urls/list/), [Web search](https://dataxapi.com/apis/web/results/search/), [DuckDuckGo search results](https://dataxapi.com/apis/duckduckgo/results/search/), [Brave search results](https://dataxapi.com/apis/brave/results/search/), [Google search with page text](https://dataxapi.com/apis/google_search/sources/search/), [Google search results](https://dataxapi.com/apis/google_search/results/search/), [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related/), [Google Images search](https://dataxapi.com/apis/google_search/images/search/), [Google Scholar search](https://dataxapi.com/apis/google_search/scholar/search/), [Google Patents search](https://dataxapi.com/apis/google_search/patents/search/), [Baidu search results](https://dataxapi.com/apis/baidu/results/search/), [Google local results](https://dataxapi.com/apis/google_search/local_results/search/), [Google News search](https://dataxapi.com/apis/google_search/news/search/), [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history/), [Domain rating and organic traffic](https://dataxapi.com/apis/seo/domains/metrics/), [Backlinks of a domain](https://dataxapi.com/apis/seo/domains/backlinks/list/), [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list/), [Keyword ideas and difficulty](https://dataxapi.com/apis/seo/keywords/related/), [Google SERP](https://dataxapi.com/apis/google_search/full/results/search/), [Bing SERP](https://dataxapi.com/apis/bing/full/results/search/), [Naver search results](https://dataxapi.com/apis/naver/results/search/), [Yahoo search results](https://dataxapi.com/apis/yahoo/results/search/), [Full-page screenshot](https://dataxapi.com/apis/web/screenshots/get/), [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list/), [AI search volume](https://dataxapi.com/apis/ai_search/keywords/volume/get/)
+
+Similarweb endpoints: [Similarweb website traffic](https://dataxapi.com/apis/similarweb/sites/metrics/), [Similarweb similar sites](https://dataxapi.com/apis/similarweb/sites/related/), [Similarweb website audience demographics](https://dataxapi.com/apis/similarweb/sites/audience/get/)
 
 How-to guides and answers: [SEO data API by the call: backlinks, rankings, traffic](https://dataxapi.com/answers/seo-data-api-pay-per-call/), [Website traffic API: total visits vs search traffic](https://dataxapi.com/answers/website-traffic-api/)
 
@@ -336,4 +392,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/similarweb/sites/metrics/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/similarweb/sites/metrics/)

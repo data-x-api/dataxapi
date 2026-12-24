@@ -1,0 +1,84 @@
+# 小红书接口返回 461 是什么意思
+
+461 是小红书拦下请求时返回的 HTTP 状态码。我们没有查到小红书的公开说明；开源项目 MediaCrawler 把它当作出现了验证码，作者说一般是被 block 了。用数据接口不用处理它：请求里没有你的账号，失败不收费。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+
+## 用哪个接口，多少钱
+
+| 取什么 | 接口 | 价格 |
+|---|---|---|
+| 按搜索词取一页小红书笔记：标题、正文、作者、互动数、图片，链接带访问令牌可直接打开 | [`xiaohongshu.notes.search`](../apis/xiaohongshu/notes/search.md) | $0.02 / 次 |
+| 按笔记编号或链接取一篇小红书笔记：标题、正文、作者、互动数、图片，以及是不是报备过的品牌合作笔记 | [`xiaohongshu.notes.get`](../apis/xiaohongshu/notes/get.md) | $0.02 / 次 |
+| 按笔记编号或链接取一页小红书一级评论，按时间从新到旧，也可按最热：正文、评论者、点赞数、回复数、发布时间 | [`xiaohongshu.notes.comments.list`](../apis/xiaohongshu/notes/comments/list.md) | $0.02 / 次 |
+
+出错、超时不收费。参数和返回字段点接口编号看。
+
+## 为什么会遇到
+
+你自己的程序带着登录账号读小红书时会遇到，比如笔记搜索。MediaCrawler 的 issue 里，有用户用了一阵后遇到，有用户说从没爬过的新号也遇到，还有用户看到返回体是 `300011`，提示账号异常。所以原因不总是同一个，升级工具也不总能解决。
+
+## 不想管它怎么办
+
+用关键词调 `xiaohongshu.notes.search`，每次 $0.02；用链接调 `xiaohongshu.notes.get`，每次 $0.02。你只带 Key，不用账号、Cookie 和代理。调用失败会返回报错，不收费，什么时候重试由你定。
+
+## 直接跑
+
+先登录一次：`npx dataxapi login`，在浏览器里点同意，不用复制 Key。下面是示例参数，换成你自己的。
+
+```bash
+# 小红书笔记搜索，$0.02 / 次
+npx dataxapi call xiaohongshu.notes.search 'query=咖啡'
+
+# 小红书笔记详情，$0.02 / 次
+npx dataxapi call xiaohongshu.notes.get 'id=6ac76250000000000a021233'
+
+# 小红书笔记评论，$0.02 / 次
+npx dataxapi call xiaohongshu.notes.comments.list 'id=6a9c5884000000002b002d95'
+
+# 小红书笔记搜索连取 5 页，花到上限就停，存成文件
+npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 0.1 --out 结果.json
+```
+
+不想装东西，用 cURL 也一样，Key 在[控制台](https://dataxapi.com/zh/console/?ref=gh-answers)拿：
+
+```bash
+curl -G "https://api.dataxapi.com/v1/xiaohongshu/notes/search" \
+  --data-urlencode "query=咖啡" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY"
+```
+
+## 返回长什么样
+
+`xiaohongshu.notes.search` 在 2026-10-12 录下的返回，数字和日期是真的，名称和文字是示意：
+
+| 标题或正文 | 作者 | 赞 | 评论 | 分享 | 发布时间 (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| 谁再说小黄油美式是瑞幸仙品试… | 猫… | 48 | 21 | 5 | 2026-05-17 05:25 |
+| 茉莉花香… | x… | 234 | 6 | 26 | 2026-07-12 02:06 |
+| 生椰拿铁🥥… | 瘦… | 18 | 1 | 3 | 2026-06-25 06:50 |
+
+## 让 AI 替你做
+
+先把 DataXAPI 接进你的 AI，只接一次：[Claude、ChatGPT、Cursor、Codex、扣子、Dify 等各自怎么填](../integrations/README.md)。然后把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
+
+## 出处
+
+本页写到的别家的情况，都来自对方自己的页面和文档，读取于 2026-11-04。
+
+- MediaCrawler issue 284：461 是什么
+- MediaCrawler issue 757：搜索返回 461
+- MediaCrawler：客户端怎么处理 461 和 471
+
+## 接着看
+
+- [扣子怎么接小红书数据](xiaohongshu-coze.md)
+- [Dify 怎么接小红书数据（MCP）](xiaohongshu-dify.md)
+- [小红书 MCP 报 300011 账号异常、海外服务器跳 rednote 怎么办](xiaohongshu-mcp-300011.md)
+- [n8n 怎么接小红书数据](xiaohongshu-n8n.md)
+- [小红书开放平台能拿到笔记和评论吗](xiaohongshu-open-platform-api.md)
+- 教程：[给 AI 助手接数据：同一个任务，WorkBuddy、Claude Code、Cursor、DeepSeek Harness 里怎么说、花多少](../guides/data-for-ai-assistants.md)
+- 教程：[Dify、扣子、n8n 里怎么接小红书、抖音、公众号数据](../guides/social-data-in-dify-coze-n8n.md)
+- 各平台一张表：[评论接口：抖音、小红书、B 站、微博、视频号、TikTok 等平台的评论和楼中楼回复](../data-types/comments.md)
+
+---
+
+价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-461-status-code/

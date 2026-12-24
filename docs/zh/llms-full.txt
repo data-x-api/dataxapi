@@ -1,8 +1,8 @@
 # DataXAPI：全部接口
 
-> 493 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
+> 495 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision 3e91a9267e4d952f, price book 133。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision a5521a27adf54a12, price book 158。英文版：https://dataxapi.com/llms-full.txt
 
 ## 抖音
 
@@ -149,7 +149,7 @@
 
 - [LinkedIn 广告详情](https://dataxapi.com/zh/apis/linkedin/ads/get.md) `GET /v1/linkedin/ads/get` $0.002 一次。按编号或链接取 LinkedIn 广告库里的一条广告：广告主、文案、标题、图片和视频素材、落地页、投放起止时间、展示量档位、定向的语言和地区。
 - [LinkedIn 广告库搜索](https://dataxapi.com/zh/apis/linkedin/ads/search.md) `GET /v1/linkedin/ads/search` $0.002 一次。按关键词或公司名搜 LinkedIn 广告库里的广告：广告主、文案、标题、图片和视频素材、落地页、投放起止时间、展示量档位、定向的语言和地区；可限定国家。
-- [LinkedIn 公司主页](https://dataxapi.com/zh/apis/linkedin/companies/get.md) `GET /v1/linkedin/companies/get` $0.002 一次。按公司的账号名或链接取 LinkedIn 公司主页：名称、简介、员工数、行业、规模、公司类型、总部、网站。
+- [LinkedIn 公司主页](https://dataxapi.com/zh/apis/linkedin/companies/get.md) `GET /v1/linkedin/companies/get` $0.002 一次。按公司的账号名或链接取 LinkedIn 公司主页：名称、简介、关注者数、员工数、行业、规模、公司类型、总部、网站。
 - [LinkedIn 公司帖子](https://dataxapi.com/zh/apis/linkedin/companies/posts/list.md) `GET /v1/linkedin/companies/posts/list` $0.002 一次。按公司的账号名或链接取 LinkedIn 公司主页上公开展示的最近帖子（最多 10 条）：编号、链接、正文、发布时间。不带作者和互动数，互动数用帖子详情取；只有这一页，不能往前翻。
 - [LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get.md) `GET /v1/linkedin/posts/get` $0.002 一次。按帖子编号或链接取一条 LinkedIn 帖子：正文、作者、发布时间、点赞（全部心情）数、评论数、图片。
 - [LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search.md) `GET /v1/linkedin/posts/search` $0.002 一次。按搜索词找公开的 LinkedIn 帖子：正文、作者、发布时间、点赞（全部心情）数、评论数；可限定最近多久之内发布。结果来自网页搜索引擎对 LinkedIn 的收录，不是 LinkedIn 站内搜索，不保证全。
@@ -389,7 +389,7 @@
 - [知乎评论回复](https://dataxapi.com/zh/apis/zhihu/comments/replies/list.md) `GET /v1/zhihu/comments/replies/list` $0.002 一次。按一级评论的编号取一页它下面的回复：正文、回复者、点赞数、回复的是哪一条、IP 属地。
 - [知乎想法详情](https://dataxapi.com/zh/apis/zhihu/pins/get.md) `GET /v1/zhihu/pins/get` $0.002 一次。按想法编号或链接取一条知乎想法：正文、图片、作者、发布时间、点赞、评论、收藏、转发数。
 - [知乎内容搜索](https://dataxapi.com/zh/apis/zhihu/posts/search.md) `GET /v1/zhihu/posts/search` $0.002 一次。按搜索词取一页知乎的回答和文章，可只要其中一种，可按相关、最新或最多赞同排。
-- [知乎问题回答](https://dataxapi.com/zh/apis/zhihu/questions/answers/list.md) `GET /v1/zhihu/questions/answers/list` $0.002 一次。按问题编号或链接取该知乎问题下排在最前的 20 条回答：正文、作者、赞同数、评论数、收藏数；不翻页。
+- [知乎问题回答](https://dataxapi.com/zh/apis/zhihu/questions/answers/list.md) `GET /v1/zhihu/questions/answers/list` $0.002 一次。按问题编号或链接取该知乎问题下排在最前的 20 条回答：正文、作者、赞同数、评论数、收藏数。
 - [知乎问题详情](https://dataxapi.com/zh/apis/zhihu/questions/get.md) `GET /v1/zhihu/questions/get` $0.002 一次。按问题编号或链接取一个知乎问题：标题、补充说明、提问时间、回答数、关注数、浏览数。
 - [知乎热榜](https://dataxapi.com/zh/apis/zhihu/trends/list.md) `GET /v1/zhihu/trends/list` $0.002 一次。取知乎热榜：上榜的问题、名次、热度（约数）、回答数、关注数、提问时间、摘要和配图；编号可直接用来取问题详情。
 - [知乎用户回答](https://dataxapi.com/zh/apis/zhihu/users/answers/list.md) `GET /v1/zhihu/users/answers/list` $0.002 一次。按主页地址里的用户名取一页该知乎用户写的回答，从最新的开始。
@@ -588,7 +588,9 @@
 
 ## Similarweb
 
-- [Similarweb 网站流量估算](https://dataxapi.com/zh/apis/similarweb/sites/metrics.md) `GET /v1/similarweb/sites/metrics` $0.002 一次。用域名查一个网站每月访问量、全球排名、跳出率、停留时间，以及直接、搜索、付费和外链各占多少。
+- [Similarweb 网站流量估算](https://dataxapi.com/zh/apis/similarweb/sites/metrics.md) `GET /v1/similarweb/sites/metrics` $0.002 一次。用域名查一个网站的月访问量和近三个月走势、访客国家分布、全球排名、跳出率、停留时间，以及搜索、社交、AI 等渠道各占多少。
+- [Similarweb 相似网站](https://dataxapi.com/zh/apis/similarweb/sites/related.md) `GET /v1/similarweb/sites/related` $0.002 一次。用域名找和它同类的网站，一次最多 20 个，按相似度从高到低排：域名、相似度、分类、在主要国家的排名、访问量级和简介。
+- [Similarweb 网站访客画像](https://dataxapi.com/zh/apis/similarweb/sites/audience/get.md) `POST /v1/similarweb/sites/audience/get` $0.002 一次。用域名查一个网站的访客画像：男女占比、六个年龄段的分布，以及访客还常去哪些网站、关注什么话题和分类。先提交，再用返回的编号取结果，通常 40 到 60 秒，少数网站要一分半左右。
 
 ## SEO 数据
 

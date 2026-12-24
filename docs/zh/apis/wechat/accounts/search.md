@@ -1,13 +1,13 @@
 # 微信公众号实时查找 API
 
-按搜索词在微信搜一搜里找公众号和服务号，最像的排前面，后面可能跟着不太相关的账号：原始编号、微信号、名称、简介、头像、是否认证、主体名称、原创文章数。按次计费；不带粉丝和阅读数，要这些的估计值用 wechat_mp.accounts.search。每次约 8 条，最多 14 条；$0.0200 一次。出错和超时不收费。
+按搜索词在微信搜一搜里找公众号和服务号，最像的排前面，后面可能跟着不太相关的账号：原始编号、微信号、名称、简介、头像、是否认证、主体名称、原创文章数。按次计费；不带粉丝和阅读数，要这些的估计值用 wechat_mp.accounts.search。每次约 8 条，最多 22 条；$0.0200 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/wechat/accounts/search`
 - 编号：`wechat.accounts.search`
 - 也叫：公众号名字查编号、公众号原始ID查询、公众号编号查询、按名字找公众号编号
 - 价格：$0.0200 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
-- 返回：每页最多 14 条, 一页，带翻下一页的游标
+- 返回：每页最多 22 条, 一页，带翻下一页的游标
 - 返回标准的账号结构，各平台相同
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=wechat.accounts.search&params=%7B%22query%22%3A%2236%E6%B0%AA%22%7D)
 - 英文名：[WeChat Official Account live search API](https://dataxapi.com/apis/wechat/accounts/search/)
@@ -64,7 +64,7 @@
 
 ## 翻页
 
-每页约 8 条，最多 14 条。每页条数由平台决定；带 `limit` 一次请求可以多拿几页，最多 10 页，每翻一页按一次调用收费（$0.02），最多 $0.2。
+每页约 8 条，最多 22 条。每页条数由平台决定；带 `limit` 一次请求可以多拿几页，最多 10 页，每翻一页按一次调用收费（$0.02），最多 $0.2。
 
 取下一页时把 `page.next_cursor` 作为 `cursor` 带上；游标有效期 1 小时。最后一页的 `page.has_more` 是 false。
 
@@ -78,7 +78,7 @@
 | 一次调用（一页）最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 10 页：一次请求最多 $0.2；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-24 06:20 UTC，按价目版本 133，2026-12-24 04:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -369,8 +369,8 @@ $0.0200 一次。一次调用（一页）最高扣费 $0.0200。带 limit 一次
 
 ### 一次返回多少条？怎么翻页？
 
-每页约 8 条，最多 14 条。每页条数由平台决定；带 limit 一次请求可以多拿几页，最多 10 页，每翻一页按一次调用收费（$0.02），最多 $0.2。取下一页时把 page.next_cursor 作为 cursor 带上；游标有效期 1 小时。最后一页的 page.has_more 是 false。
+每页约 8 条，最多 22 条。每页条数由平台决定；带 limit 一次请求可以多拿几页，最多 10 页，每翻一页按一次调用收费（$0.02），最多 $0.2。取下一页时把 page.next_cursor 作为 cursor 带上；游标有效期 1 小时。最后一页的 page.has_more 是 false。
 
 ---
 
-最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/wechat/accounts/search/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/wechat/accounts/search/)

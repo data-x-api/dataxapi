@@ -82,16 +82,19 @@
 | `metrics.likes` | 点赞数；一千以上平台只显示约数 | YouTube |
 | `metrics.likes` | 卡片上显示的点赞数；“1.4万”这类是约数，“10万+”是下限；卡片没显示数时为 null | 微信视频号 |
 | `metrics.likes` | 视频卡片上显示的点赞数，“1.4万”这类是约数，“10万+”是下限，没显示数时为 null；文章的结果不带点赞数，为 null（有的文章卡片显示阅读数档位，见 ext.reads_label） | 微信搜一搜 |
+| `metrics.likes` | 这条回答的赞同数 | 知乎 |
 | `metrics.likes` | 赞同数 | 知乎 |
 | `metrics.likes` | 全部心情（赞等）的总数 | Pinterest |
 | `metrics.comments` | 回复数 | X（推特） |
 | `metrics.comments` | 直接回复数 | Threads |
+| `metrics.comments` | 这条回答的评论数 | 知乎 |
 | `metrics.comments` | 同一内容（含别人转存的副本）下的评论总数 | Pinterest |
 | `metrics.shares` | 分享（发送给别人）的次数 | Threads |
 | `metrics.favorites` | 书签数 | X（推特） |
 | `metrics.favorites` | 卡片上显示的另一个数，和视频号作品列表的收藏数是同一个数；约数、下限和 null 同点赞数 | 微信视频号 |
 | `metrics.favorites` | 收藏数；10 万以上时平台只给“10万+”，这里是下限 | 微信视频号 |
 | `metrics.favorites` | 视频卡片上显示的另一个数，和视频号作品列表的收藏数是同一个数，约数、下限和 null 同点赞数；文章为 null | 微信搜一搜 |
+| `metrics.favorites` | 这条回答的收藏数 | 知乎 |
 | `metrics.favorites` | 这一个图钉被转存的次数；同一内容的保存总数在 ext.saves | Pinterest |
 | `metrics.views` | 播放数；按热门排就是按它排。搜索结果里的播放数可能滞后，比视频详情的小 | B站 |
 | `metrics.views` | 浏览数；一千以上平台只显示约数 | Telegram |
@@ -387,4 +390,4 @@
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/post/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/docs/objects/post/)

@@ -39,6 +39,7 @@
 | `created_at` | 主页创建的日期，只到天 | Facebook |
 | `metrics.followers` | 订阅数 | Telegram |
 | `metrics.followers` | 关注主页的人数，平台从一千起只给约数 | Facebook |
+| `metrics.followers` | 关注这个公司主页的人数，不是员工数（员工数在 ext.employees） | LinkedIn |
 | `metrics.followers` | 订阅数，平台只显示三位有效数字 | YouTube |
 | `metrics.posts` | 投稿的视频数 | B站 |
 | `metrics.posts` | 视频数 | YouTube |
@@ -55,7 +56,7 @@
 | `bio` | 微信公众号 |
 | `verified` | Facebook、LinkedIn、微信公众号 |
 | `created_at` | B站、抖音、快手、Telegram、LinkedIn、Threads、Instagram、小红书、YouTube、微信视频号、微信公众号、微信搜一搜、知乎 |
-| `metrics.followers` | LinkedIn、微信视频号、微信公众号、微信搜一搜、Reddit |
+| `metrics.followers` | 微信视频号、微信公众号、微信搜一搜、Reddit |
 | `metrics.following` | Telegram、Facebook、LinkedIn、Threads、YouTube、微信视频号、微信公众号、微信搜一搜、Reddit、知乎 |
 | `metrics.posts` | Telegram、Facebook、LinkedIn、Threads、Instagram、微信公众号、微信搜一搜、知乎 |
 
@@ -225,4 +226,4 @@
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/account/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/docs/objects/account/)

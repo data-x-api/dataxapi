@@ -4,7 +4,7 @@
 
 > 19 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 3e91a9267e4d952f, price book 133.
+Generated from catalog revision a5521a27adf54a12, price book 158.
 
 ## Common starting points
 
@@ -89,11 +89,11 @@ Get a page of Zhihu answers and articles matching a search; either kind alone, b
 
 ## zhihu.questions.answers.list
 
-Get the first 20 answers to a Zhihu question by ID or link, in Zhihu's own order: text, author, upvotes, comment and save counts. One page only. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
+Get the first 20 answers to a Zhihu question by ID or link, in Zhihu's own order: text, author, upvotes, comment and save counts. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
 
 - Name: Zhihu question answers API
 - Request: `GET /v1/zhihu/questions/answers/list`
-- Parameters: `id`, `url`, `view`, `fields`; give exactly one of id, url
+- Parameters: `id`, `url`, `cursor`, `limit`, `view`, `fields`; give exactly one of id, url
 - Whole contract: https://dataxapi.com/apis/zhihu/questions/answers/list.md
 
 ## zhihu.questions.get

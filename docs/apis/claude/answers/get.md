@@ -83,7 +83,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.02268 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -125,26 +125,31 @@ The key is read from the environment; no key is ever written into a page.
 ### cURL
 
 ```bash
+# Runs as it is in bash or zsh, with jq installed
 # 1. Quote it: free, answers with a quote_ref
-curl "https://api.dataxapi.com/v1/jobs/quote" \
+QUOTE_REF=$(curl -s "https://api.dataxapi.com/v1/jobs/quote" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"items":[{"capability":"claude.answers.get","params":{"prompt":"What is the best CRM software for small businesses?"}}]}'
+  -d '{"items":[{"capability":"claude.answers.get","params":{"prompt":"What is the best CRM software for small businesses?"}}]}' | jq -r .data.quote_ref)
 
 # 2. Submit the quote_ref: answers with a job_id at once
-curl "https://api.dataxapi.com/v1/claude/answers/get" \
+JOB_ID=$(curl -s "https://api.dataxapi.com/v1/claude/answers/get" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(uuidgen)" \
   -H "X-Max-Price: 0.02268" \
-  -d '{"quote_ref":"<quote_ref>"}'
+  -d "{\"quote_ref\":\"$QUOTE_REF\"}" | jq -r .data.job_id)
 
-# 3. Read the job until its status is completed
-curl "https://api.dataxapi.com/v1/jobs/<job_id>" \
-  -H "Authorization: Bearer $DATAXAPI_API_KEY"
+# 3. Read the job every 5 seconds until it is done
+while :; do
+  JOB=$(curl -s "https://api.dataxapi.com/v1/jobs/$JOB_ID" \
+    -H "Authorization: Bearer $DATAXAPI_API_KEY")
+  case $(printf '%s' "$JOB" | jq -r .data.status) in queued|running) sleep 5 ;; *) break ;; esac
+done
 
 # 4. Read the result by the item's request_id: it is in data.item
-curl "https://api.dataxapi.com/v1/calls/<request_id>/result" \
+REQUEST_ID=$(printf '%s' "$JOB" | jq -r '.data.items[0].request_id')
+curl "https://api.dataxapi.com/v1/calls/$REQUEST_ID/result" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY"
 ```
 
@@ -380,4 +385,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/claude/answers/get/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/claude/answers/get/)

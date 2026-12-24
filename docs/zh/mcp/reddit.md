@@ -40,9 +40,9 @@
 |  |  |  |
 | --- | --- | --- |
 | `find({ query: "Reddit 上大家怎么评价升降桌？", platform: "reddit" })` | 找到 reddit.posts.search · 一次 $0.0020 | 免费 |
-| `call({ capability: "reddit.posts.search", query: "saturn rings", max_price: "0.002" })` | 最多 7 条内容 · 精简档 | $0.0020 |
+| `call({ capability: "reddit.posts.search", query: "saturn rings", max_price: "0.002" })` | 最多 25 条内容 · 精简档 | $0.0020 |
 
-2 次工具调用 · 1 次扣费 · $0.0020. 拿到最多 7 条内容，都是标准格式。AI 据此回答，并说明这次花了多少。
+2 次工具调用 · 1 次扣费 · $0.0020. 拿到最多 25 条内容，都是标准格式。AI 据此回答，并说明这次花了多少。
 
 ## Reddit 技能包
 
@@ -100,4 +100,4 @@
 
 ---
 
-按目录修订号 3e91a9267e4d952f、价目版本 133生成。 [网页版](https://dataxapi.com/zh/mcp/reddit/)
+按目录修订号 a5521a27adf54a12、价目版本 158生成。 [网页版](https://dataxapi.com/zh/mcp/reddit/)

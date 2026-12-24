@@ -1,13 +1,13 @@
 # Douyin product search API
 
-Search the products of Douyin's shop by keyword, in the platform's order, most sold first, or by price either way: product ID, title, the price the card shows in yuan, main picture, shop ID, and whether the card is a plain product, one sold in a video or one sold in a live stream (with the video's or the room's ID). About 10 items a call, 20 at most; $0.0250 per call. Errors and timeouts are not charged.
+Search the products of Douyin's shop by keyword, in the platform's order, most sold first, or by price either way: product ID, title, the price the card shows in yuan, main picture, shop ID, and whether the card is a plain product, one sold in a video or one sold in a live stream (with the video's or the room's ID). About 10 items a call, 30 at most; $0.0250 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/douyin/shop/products/search`
 - ID: `douyin.shop.products.search`
 - Also known as: douyin shop search, douyin ecommerce product search, douyin mall search, search douyin products
 - Price: $0.0250 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: up to 20 a page, a page, with a cursor for the next
+- Returns: up to 30 a page, a page, with a cursor for the next
 - Returns product, a preview structure that may still change
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=douyin.shop.products.search&params=%7B%22query%22%3A%22%E9%9C%B2%E8%90%A5%E6%A1%8C%22%7D)
 - In Chinese: [抖音商品搜索 API](https://dataxapi.com/zh/apis/douyin/shop/products/search/)
@@ -69,7 +69,7 @@ Typical size of one item: `compact` 271 B, `standard` 494 B, `full` 592 B (measu
 
 ## Paging
 
-About 10 items a page, 20 at most. The page size is the platform's; with `limit` one request gets several pages, at most 10, each charged as one call ($0.025), so at most $0.25.
+About 10 items a page, 30 at most. The page size is the platform's; with `limit` one request gets several pages, at most 10, each charged as one call ($0.025), so at most $0.25.
 
 For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 hour. `page.has_more` is false on the last page.
 
@@ -83,7 +83,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0250 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.25 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-24 06:20 UTC, under price book 133, in effect since 2026-12-24 04:23 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-24 20:41 UTC, under price book 158, in effect since 2026-12-24 20:31 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -335,7 +335,7 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 10 items a page, 20 at most. The page size is the platform's; with limit one request gets several pages, at most 10, each charged as one call ($0.025), so at most $0.25. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
+About 10 items a page, 30 at most. The page size is the platform's; with limit one request gets several pages, at most 10, each charged as one call ($0.025), so at most $0.25. For the next page pass page.next_cursor as cursor; a cursor is valid for 1 hour. page.has_more is false on the last page.
 
 ### How do I get units sold, review count and the shop's name from a search?
 
@@ -359,4 +359,4 @@ Connect DataXAPI in your client settings, then ask in plain words: "Search Douyi
 
 ---
 
-Last checked 2026-12-24 06:20 UTC. Catalog revision 3e91a9267e4d952f. [HTML version](https://dataxapi.com/apis/douyin/shop/products/search/)
+Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/douyin/shop/products/search/)

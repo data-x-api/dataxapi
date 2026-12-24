@@ -17,7 +17,7 @@
 
 - [LinkedIn 广告详情](https://dataxapi.com/zh/apis/linkedin/ads/get.md)：按编号或链接取 LinkedIn 广告库里的一条广告：广告主、文案、标题、图片和视频素材、落地页、投放起止时间、展示量档位、定向的语言和地区。
 - [LinkedIn 广告库搜索](https://dataxapi.com/zh/apis/linkedin/ads/search.md)：按关键词或公司名搜 LinkedIn 广告库里的广告：广告主、文案、标题、图片和视频素材、落地页、投放起止时间、展示量档位、定向的语言和地区；可限定国家。
-- [LinkedIn 公司主页](https://dataxapi.com/zh/apis/linkedin/companies/get.md)：按公司的账号名或链接取 LinkedIn 公司主页：名称、简介、员工数、行业、规模、公司类型、总部、网站。
+- [LinkedIn 公司主页](https://dataxapi.com/zh/apis/linkedin/companies/get.md)：按公司的账号名或链接取 LinkedIn 公司主页：名称、简介、关注者数、员工数、行业、规模、公司类型、总部、网站。
 - [LinkedIn 公司帖子](https://dataxapi.com/zh/apis/linkedin/companies/posts/list.md)：按公司的账号名或链接取 LinkedIn 公司主页上公开展示的最近帖子（最多 10 条）：编号、链接、正文、发布时间。不带作者和互动数，互动数用帖子详情取；只有这一页，不能往前翻。
 - [LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get.md)：按帖子编号或链接取一条 LinkedIn 帖子：正文、作者、发布时间、点赞（全部心情）数、评论数、图片。
 - [LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search.md)：按搜索词找公开的 LinkedIn 帖子：正文、作者、发布时间、点赞（全部心情）数、评论数；可限定最近多久之内发布。结果来自网页搜索引擎对 LinkedIn 的收录，不是 LinkedIn 站内搜索，不保证全。
@@ -121,4 +121,4 @@ LinkedIn 的 7 个接口各取一份录制的真实返回，平台原始 JSON �
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/linkedin/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/linkedin/)

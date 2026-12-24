@@ -40,9 +40,9 @@ What happens when you ask about Reddit: your AI looks the endpoint up for free, 
 |  |  |  |
 | --- | --- | --- |
 | `find({ query: "What do people on Reddit say about standing desks?", platform: "reddit" })` | Found reddit.posts.search · $0.0020 a call | Free |
-| `call({ capability: "reddit.posts.search", query: "saturn rings", max_price: "0.002" })` | Up to 7 post objects · compact view | $0.0020 |
+| `call({ capability: "reddit.posts.search", query: "saturn rings", max_price: "0.002" })` | Up to 25 post objects · compact view | $0.0020 |
 
-2 tool calls · 1 charged · $0.0020. Up to 7 post objects came back in the standard shape. Your AI answers from it and says what the call cost.
+2 tool calls · 1 charged · $0.0020. Up to 25 post objects came back in the standard shape. Your AI answers from it and says what the call cost.
 
 ## The Reddit skill package
 
@@ -100,4 +100,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision 3e91a9267e4d952f, price book 133. [Page](https://dataxapi.com/mcp/reddit/)
+Generated from catalog revision a5521a27adf54a12, price book 158. [Page](https://dataxapi.com/mcp/reddit/)

@@ -4,7 +4,7 @@
 
 > 54 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 3e91a9267e4d952f, price book 133.
+Generated from catalog revision a5521a27adf54a12, price book 158.
 
 ## Common starting points
 
@@ -377,7 +377,7 @@ Search Douyin music by song, performer or style, about 10 a page: ID, name, auth
 
 ## douyin.shop.products.search
 
-Search the products of Douyin's shop by keyword, in the platform's order, most sold first, or by price either way: product ID, title, the price the card shows in yuan, main picture, shop ID, and whether the card is a plain product, one sold in a video or one sold in a live stream (with the video's or the room's ID). About 10 items a call, 20 at most; $0.0250 per call. Errors and timeouts are not charged.
+Search the products of Douyin's shop by keyword, in the platform's order, most sold first, or by price either way: product ID, title, the price the card shows in yuan, main picture, shop ID, and whether the card is a plain product, one sold in a video or one sold in a live stream (with the video's or the room's ID). About 10 items a call, 30 at most; $0.0250 per call. Errors and timeouts are not charged.
 
 - Name: Douyin product search API
 - Request: `GET /v1/douyin/shop/products/search`

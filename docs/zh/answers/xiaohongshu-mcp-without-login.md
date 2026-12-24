@@ -1,0 +1,78 @@
+# xiaohongshu-mcp 登录老失效，有不用登录的小红书 MCP 吗
+
+只读数据的话有。xiaohongshu-mcp 走的是你自己的账号，Cookie 过期、同一账号在别的网页端登录，都会掉线。DataXAPI 的 MCP 用一把 Key 读公开的笔记和评论，不用你的账号和 Cookie，一次 $0.02 起。它不能发笔记、点赞、评论。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+
+## 用哪个接口，多少钱
+
+| 取什么 | 接口 | 价格 |
+|---|---|---|
+| 按搜索词取一页小红书笔记：标题、正文、作者、互动数、图片，链接带访问令牌可直接打开 | [`xiaohongshu.notes.search`](../apis/xiaohongshu/notes/search.md) | $0.02 / 次 |
+| 按笔记编号或链接取一篇小红书笔记：标题、正文、作者、互动数、图片，以及是不是报备过的品牌合作笔记 | [`xiaohongshu.notes.get`](../apis/xiaohongshu/notes/get.md) | $0.02 / 次 |
+| 按笔记编号或链接取一页小红书一级评论，按时间从新到旧，也可按最热：正文、评论者、点赞数、回复数、发布时间 | [`xiaohongshu.notes.comments.list`](../apis/xiaohongshu/notes/comments/list.md) | $0.02 / 次 |
+| 按用户编号或主页链接取一页该账号发布的小红书笔记：标题、正文、互动数、图片、是否置顶 | [`xiaohongshu.users.notes.list`](../apis/xiaohongshu/users/notes/list.md) | $0.02 / 次 |
+
+出错、超时不收费。参数和返回字段点接口编号看。
+
+## 两者的区别
+
+| 对比 | xiaohongshu-mcp | DataXAPI MCP |
+| --- | --- | --- |
+| 要什么 | 你的账号、登录、自己跑一个服务 | 一把 Key，一个远程地址 |
+| 读 | 搜索、推荐、笔记详情和评论、用户主页 | 搜索、笔记详情、评论和回复、用户笔记、蒲公英博主和关键词 |
+
+## 怎么换
+
+把这句贴给你的 agent：“读 https://dataxapi.com/agents.md，在这个 agent 里帮我接好 DataXAPI。我的 API Key 是 dx_…，之后所有 DataXAPI 的调用都用它。”然后照常提问。搜一页再取 5 篇笔记的评论是 6 次调用，每次 $0.02，共 $0.12。
+
+## 直接跑
+
+先登录一次：`npx dataxapi login`，在浏览器里点同意，不用复制 Key。下面是示例参数，换成你自己的。
+
+```bash
+# 小红书笔记搜索，$0.02 / 次
+npx dataxapi call xiaohongshu.notes.search 'query=咖啡'
+
+# 小红书笔记详情，$0.02 / 次
+npx dataxapi call xiaohongshu.notes.get 'id=6ac76250000000000a021233'
+
+# 小红书笔记评论，$0.02 / 次
+npx dataxapi call xiaohongshu.notes.comments.list 'id=6a9c5884000000002b002d95'
+
+# 小红书笔记搜索连取 5 页，花到上限就停，存成文件
+npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 0.1 --out 结果.json
+```
+
+## 返回长什么样
+
+`xiaohongshu.notes.search` 在 2026-10-12 录下的返回，数字和日期是真的，名称和文字是示意：
+
+| 标题或正文 | 作者 | 赞 | 评论 | 分享 | 发布时间 (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| 谁再说小黄油美式是瑞幸仙品试… | 猫… | 48 | 21 | 5 | 2026-05-17 05:25 |
+| 茉莉花香… | x… | 234 | 6 | 26 | 2026-07-12 02:06 |
+| 生椰拿铁🥥… | 瘦… | 18 | 1 | 3 | 2026-06-25 06:50 |
+
+## 让 AI 替你做
+
+先把 DataXAPI 接进你的 AI，只接一次：[Claude、ChatGPT、Cursor、Codex、扣子、Dify 等各自怎么填](../integrations/README.md)。然后把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
+
+## 出处
+
+本页写到的别家的情况，都来自对方自己的页面和文档，读取于 2026-11-04。
+
+- xiaohongshu-mcp 的 README
+
+## 接着看
+
+- [小红书数据接口哪个好？官方开放平台、第三方接口、自己爬怎么选](best-xiaohongshu-data-api.md)
+- [Claude Code、Cursor、Codex 怎么读小红书，不用 Cookie](claude-code-cursor-codex-read-xiaohongshu.md)
+- [小红书数据怎么导出？](export-xiaohongshu-data.md)
+- [小红书数据怎么采集？官方后台、插件、爬虫、数据接口怎么选](how-to-collect-xiaohongshu-data.md)
+- [扣子怎么接小红书数据](xiaohongshu-coze.md)
+- 教程：[给 AI 助手接数据：同一个任务，WorkBuddy、Claude Code、Cursor、DeepSeek Harness 里怎么说、花多少](../guides/data-for-ai-assistants.md)
+- 教程：[Dify、扣子、n8n 里怎么接小红书、抖音、公众号数据](../guides/social-data-in-dify-coze-n8n.md)
+- 各平台一张表：[评论接口：抖音、小红书、B 站、微博、视频号、TikTok 等平台的评论和楼中楼回复](../data-types/comments.md)
+
+---
+
+价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-mcp-without-login/

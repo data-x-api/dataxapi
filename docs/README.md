@@ -59,6 +59,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Doubao answers API](#doubao-answers-api) | 3 | [`apis/doubao.md`](apis/doubao.md) |
 | [Google Play API](#google-play-api) | 3 | [`apis/google_play.md`](apis/google_play.md) |
 | [Qwen answers API](#qwen-answers-api) | 3 | [`apis/qwen.md`](apis/qwen.md) |
+| [Similarweb](#similarweb) | 3 | — |
 | [Telegram API](#telegram-api) | 3 | [`apis/telegram.md`](apis/telegram.md) |
 | [Airbnb API](#airbnb-api) | 2 | [`apis/airbnb.md`](apis/airbnb.md) |
 | [Baidu search and AI answers API](#baidu-search-and-ai-answers-api) | 2 | [`apis/baidu.md`](apis/baidu.md) |
@@ -100,7 +101,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Seedance](#seedance) | 1 | — |
 | [Seedream](#seedream) | 1 | — |
 | [Shopify](#shopify) | 1 | — |
-| [Similarweb](#similarweb) | 1 | — |
 | [iFLYTEK Spark](#iflytek-spark) | 1 | — |
 | [Baidu Tieba](#baidu-tieba) | 1 | — |
 | [Tripadvisor](#tripadvisor) | 1 | — |
@@ -718,6 +718,14 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Qwen app answers API](apis/qwen/app/answers/get.md) | `qwen.app.answers.get` | $0.02292 / call |
 | [Qwen web answers with optional screenshots API](apis/qwen/web/answers/get.md) | `qwen.web.answers.get` | $0.02292 / call |
 
+## Similarweb
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Similarweb website audience demographics API](apis/similarweb/sites/audience/get.md) | `similarweb.sites.audience.get` | $0.0020 / call |
+| [Similarweb website traffic API](apis/similarweb/sites/metrics.md) | `similarweb.sites.metrics` | $0.0020 / call |
+| [Similarweb similar sites API](apis/similarweb/sites/related.md) | `similarweb.sites.related` | $0.0020 / call |
+
 ## Telegram API
 
 | Endpoint | ID | Price |
@@ -983,12 +991,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | Endpoint | ID | Price |
 |---|---|---|
 | [Shopify store products API](apis/shopify/sellers/products/list.md) | `shopify.sellers.products.list` | $0.0020 / call |
-
-## Similarweb
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [Similarweb website traffic API](apis/similarweb/sites/metrics.md) | `similarweb.sites.metrics` | $0.0020 / call |
 
 ## iFLYTEK Spark
 

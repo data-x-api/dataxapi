@@ -81,7 +81,7 @@
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 614 B、`standard` 1.0 KB、`full` 1.2 KB（按 2026-12-11 18:31 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 617 B、`standard` 1.0 KB、`full` 1.2 KB（按 2026-12-11 18:31 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -100,7 +100,7 @@
 | 一次调用（一页）最高扣费 | $0.0300 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.15；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-24 06:20 UTC，按价目版本 133，2026-12-24 04:23 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-24 20:41 UTC，按价目版本 158，2026-12-24 20:31 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -208,7 +208,7 @@ dataxapi call toutiao.users.posts.list id=5954781019
 
 取自 2026-12-11 18:31 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 12.7 KB（精简 7.9 KB，完整 15.0 KB）。
+返回大小：标准档 12.8 KB（精简 8.0 KB，完整 15.0 KB）。
 
 ```jsonc
 {
@@ -228,7 +228,7 @@ dataxapi call toutiao.users.posts.list id=5954781019
           "name": "Hannah Weiss",
           "avatar_url": "https://images.dataxapi.com/examples/962edadc1bb92b92.jpg"
         },
-        "metrics": { "likes": 0, "comments": 6, "views": 266482 },
+        "metrics": { "likes": null, "comments": 6, "views": 266482 },
         "images": [],
         "is_pinned": true
       },
@@ -394,4 +394,4 @@ $0.0300 一次。一次调用（一页）最高扣费 $0.0300。带 limit 一次
 
 ---
 
-最后核对于 2026-12-24 06:20 UTC。目录修订号 3e91a9267e4d952f。 [网页版](https://dataxapi.com/zh/apis/toutiao/users/posts/list/)
+最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/toutiao/users/posts/list/)
