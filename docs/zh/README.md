@@ -10,6 +10,7 @@
 每篇都有能直接复制的脚本、命令或配置，还有总价。电商、AI 回答、搜索、应用评价的入口也在[全部任务](guides/README.md)里。
 
 - [每天盯同行的小红书、抖音、公众号：谁发了新的，哪条在涨，推到飞书、企业微信、钉钉](guides/watch-competitors-on-xiaohongshu-douyin-wechat.md)
+- [小红书、B 站、抖音、快手视频批量转文字：贴一批链接，或给一个博主，一次拿到全部文案](guides/video-to-text-xiaohongshu-bilibili-douyin.md)
 - [wewe-rss 失效了，公众号还能怎么订阅：转成 RSS，更新推到飞书](guides/wechat-to-rss-and-feishu.md)
 - [一次拿到抖音、微博、知乎、B 站、小红书、快手的热榜，存成一张表](guides/hot-lists-to-one-table.md)
 - [导出一个 Instagram 账号的帖子，连评论一起](guides/export-instagram-posts-and-comments.md)

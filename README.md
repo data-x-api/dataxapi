@@ -11,6 +11,7 @@
 |---|---|---|
 | **社交媒体** | | |
 | 每天盯同行的小红书、抖音、公众号，日报推到飞书、企业微信、钉钉 | [一份名单盯三个平台](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/watch-competitors-on-xiaohongshu-douyin-wechat.md) | 3 个关键词加 15 个账号，一个月约 $8 到 $12 |
+| 把一批小红书、B 站、抖音、快手视频转成文字，或转一个博主最近几十条 | [贴链接，批量转文字](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/video-to-text-xiaohongshu-bilibili-douyin.md) | 3 分钟一条：抖音 $0.0134，B 站 $0.0154，小红书最多 $0.0314 |
 | 订阅一批公众号，转成 RSS，更新推到飞书 | [wewe-rss 失效后怎么换](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/wechat-to-rss-and-feishu.md) | 每个号查一次 $0.02；20 个号每天一次，一个月约 $12 |
 | 把抖音、微博、知乎、B 站、小红书、快手的热榜存成一张表 | [热榜存成一张表](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/hot-lists-to-one-table.md) | 6 张榜一次 $0.03 |
 | 导出一个 Instagram 账号的帖子和评论 | [导出 Instagram 账号](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/export-instagram-posts-and-comments.md) | 100 篇帖子、每篇 3 页评论约 $0.62 |
@@ -283,6 +284,7 @@ Small projects, one task each: one script or one file, no dependencies, with the
 |---|---|
 | 每天盯小红书、抖音、公众号的同行，日报推到飞书、企业微信、钉钉 / Watch competitors on Xiaohongshu, Douyin and WeChat every day | [social-media-monitor](https://github.com/data-x-api/social-media-monitor) |
 | 浏览器插件：打开网页点一下，导出抖音、小红书等 27 个平台的评论，视频转文字 / Browser extension: export comments to Excel and videos to text from the page you are on | [comment-exporter-extension](https://github.com/data-x-api/comment-exporter-extension) |
+| 批量视频转文字：小红书、B 站、抖音、快手、视频号、TikTok、YouTube，贴链接或给一个博主 / Bulk video transcripts from links or a creator, YouTube and TikTok included | [bulk-video-transcripts](https://github.com/data-x-api/bulk-video-transcripts) |
 | 公众号历史文章批量导出，按词和按号查漏 / Export a WeChat Official Account's articles | [wechat-article-export](https://github.com/data-x-api/wechat-article-export) |
 | 把公众号变成 RSS 订阅 / WeChat Official Accounts as RSS feeds | [wechat-rss](https://github.com/data-x-api/wechat-rss) |
 | 不用登录的小红书 MCP / Xiaohongshu MCP with no login | [xiaohongshu-mcp-no-login](https://github.com/data-x-api/xiaohongshu-mcp-no-login) |

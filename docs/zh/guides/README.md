@@ -6,6 +6,7 @@
 |---|---|---|
 | **社交媒体** | | |
 | 每天盯同行的小红书、抖音、公众号，日报推到飞书、企业微信、钉钉 | [一份名单盯三个平台](watch-competitors-on-xiaohongshu-douyin-wechat.md) | 3 个关键词加 15 个账号，一个月约 $8 到 $12 |
+| 把一批小红书、B 站、抖音、快手视频转成文字，或转一个博主最近几十条 | [贴链接，批量转文字](video-to-text-xiaohongshu-bilibili-douyin.md) | 3 分钟一条：抖音 $0.0134，B 站 $0.0154，小红书最多 $0.0314 |
 | 订阅一批公众号，转成 RSS，更新推到飞书 | [wewe-rss 失效后怎么换](wechat-to-rss-and-feishu.md) | 每个号查一次 $0.02；20 个号每天一次，一个月约 $12 |
 | 把抖音、微博、知乎、B 站、小红书、快手的热榜存成一张表 | [热榜存成一张表](hot-lists-to-one-table.md) | 6 张榜一次 $0.03 |
 | 导出一个 Instagram 账号的帖子和评论 | [导出 Instagram 账号](export-instagram-posts-and-comments.md) | 100 篇帖子、每篇 3 页评论约 $0.62 |

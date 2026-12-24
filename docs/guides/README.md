@@ -9,6 +9,8 @@ Find the job you want done. Each guide says in its first paragraph whether it ca
 | Look up Taobao, 1688, JD.com and Xianyu prices, with 1688 minimum orders | [Chinese marketplaces, no seller account](taobao-1688-jd-prices-without-a-seller-account.md) | One keyword on four sites $0.072; a 1688 offer in full $0.005 |
 | Get eBay sold listings and the median sold price of a model | [One call, split by title](ebay-sold-listings-api.md) | $0.006 for up to 60 sales |
 | Look up one eBay sold price without code | [Web tool](https://dataxapi.com/tools/ebay-sold-prices/?ref=gh-dataxapi) | 3 searches a day free |
+| **Social media** | | |
+| Get the transcripts of a YouTube channel, a TikTok account or a list of video links | [One command, a transcript per video](bulk-youtube-tiktok-transcripts.md) | 20 latest videos of a channel $0.042 |
 | **AI answers** | | |
 | Check whether ChatGPT, Perplexity and Gemini recommend a brand, and whom they cite | [One command, three assistants](is-my-brand-recommended-by-chatgpt.md) | 20 questions to all three $0.174 |
 | Save the sources ChatGPT cites for one question | [Example script](https://github.com/data-x-api/dataxapi/tree/main/examples/ai-answers/) | $0.00216 a question |
