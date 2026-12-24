@@ -60,7 +60,7 @@ ChatGPT 网页版：没提到，引用 3 个网页。洗地机和扫地机器人
 ```python
 import csv, json, sys
 from collections import Counter
-from brand_check import ENGINES, ask
+from brand_check import ENGINES, ask, cell
 
 saved = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "job.json", encoding="utf-8"))
 job, seen = ask("jobs/" + saved["job_id"]), []
@@ -68,7 +68,7 @@ for (engine, question), part in zip(saved["plan"], sorted(job["items"], key=lamb
     if part["status"] == "delivered":
         for s in ask(f"calls/{part['request_id']}/result")["item"].get("sources") or []:
             if s.get("url"):
-                seen.append([ENGINES[engine][0], question, s.get("usage"), s.get("title"), s["url"]])
+                seen.append([ENGINES[engine][0], question, s.get("usage"), cell(s.get("title")), s["url"]])
 with open("sources.csv", "w", encoding="utf-8-sig", newline="") as f:
     csv.writer(f).writerows([["AI", "问题", "用法", "标题", "网址"], *seen])
 for url, times in Counter(r[4] for r in seen if r[2] == "cited").most_common(3):

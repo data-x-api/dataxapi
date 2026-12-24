@@ -171,7 +171,7 @@ def table(path, head, column):
         with path.open("w", newline="", encoding="utf-8-sig") as f:
             csv.writer(f).writerow(head)
     with path.open(newline="", encoding="utf-8-sig") as f:
-        return {row[column] for row in csv.reader(f) if len(row) > column}
+        return {row[column].lstrip("'") for row in csv.reader(f) if len(row) > column}
 
 def next_page(at, path, what, **params):
     """接着 at 记的位置取下一页。取到了返回这一页的条目，没取到返回 None。"""
@@ -193,10 +193,14 @@ def next_page(at, path, what, **params):
     at["end"] = not at["next"]
     return got["data"].get("items") or []
 
+def cell(value):
+    """= + - @ 开头的文字，Excel 会当公式算，前面加个单引号。"""
+    return "'" + value if isinstance(value, str) and value.lstrip()[:1] in ("=", "+", "-", "@") else value
+
 def save(path, rows):
     """这一页先写进表、落到硬盘，再记进度：中途断了，最多重取一页，不会漏。"""
     with path.open("a", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerows(rows)
+        csv.writer(f).writerows(map(cell, row) for row in rows)
         f.flush()
         os.fsync(f.fileno())
     Path(f"{PROGRESS}.tmp").write_text(json.dumps(done, ensure_ascii=False), "utf-8")

@@ -72,7 +72,7 @@ from collections import Counter
 import dataxapi
 
 dataxapi.EN = True  # error messages in English
-from brand_check import ask
+from brand_check import ask, cell
 
 saved = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "job.json", encoding="utf-8"))
 job, rows = ask("jobs/" + saved["job_id"]), []
@@ -80,7 +80,7 @@ for (engine, question), part in zip(saved["plan"], sorted(job["items"], key=lamb
     if part["status"] == "delivered":
         for s in ask(f"calls/{part['request_id']}/result")["item"].get("sources") or []:
             if s.get("url"):
-                rows.append([engine, question, s.get("usage"), s.get("title"), s["url"]])
+                rows.append([engine, question, s.get("usage"), cell(s.get("title")), s["url"]])
 with open("sources.csv", "w", encoding="utf-8-sig", newline="") as f:
     csv.writer(f).writerows([["assistant", "question", "usage", "title", "url"], *rows])
 for (engine, usage), n in sorted(Counter((r[0], r[2]) for r in rows).items()):

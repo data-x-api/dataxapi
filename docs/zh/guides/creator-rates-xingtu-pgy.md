@@ -202,6 +202,10 @@ def table():
 
 seen = {row[1] for row in table()}
 
+def cell(value):
+    """= + - @ 开头的文字，Excel 会当公式算，前面加个单引号。"""
+    return "'" + value if isinstance(value, str) and value.lstrip()[:1] in ("=", "+", "-", "@") else value
+
 def save(rows):
     """每取到一页就写进表，表里已有的不重复写。"""
     global new
@@ -213,7 +217,7 @@ def save(rows):
         for row in rows:
             if row[1] not in seen:
                 seen.add(row[1])
-                w.writerow(row)
+                w.writerow(map(cell, row))
                 new += not row[-1]
 
 def line(c):

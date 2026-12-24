@@ -79,7 +79,7 @@ for number in sys.argv[1:]:
     more = item.get("ext") or {}
     variants = more.get("variants") or []
     print(f"{number}: from {item['price']} to {more.get('price_max') or item['price']} {item['currency']}, minimum order {more.get('minimum_order')}, {len(variants)} variants")
-    rows += [[number, more.get("minimum_order"), v.get("name"), v.get("price"), v.get("stock"), item["url"]] for v in variants]
+    rows += [[number, more.get("minimum_order"), dataxapi.cell(v.get("name")), v.get("price"), v.get("stock"), item["url"]] for v in variants]
 with open("variants.csv", "w", encoding="utf-8-sig", newline="") as f:
     csv.writer(f).writerows([["id", "minimum_order", "variant", "price_cny", "stock", "link"], *rows])
 print(f"{len(rows)} variants written to variants.csv. Charged ${api.charged}.")

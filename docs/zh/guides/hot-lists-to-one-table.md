@@ -76,6 +76,10 @@ def bill():
         line += f"；另有 {len(unsure)} 次没确认扣没扣，按最高价共 ${sum(unsure):.4f} 记进预算，请在控制台调用记录里核对"
     return line
 
+def cell(value):
+    """= + - @ 开头的文字，Excel 会当公式算，前面加个单引号。"""
+    return "'" + value if isinstance(value, str) and value.lstrip()[:1] in ("=", "+", "-", "@") else value
+
 now, rows, missing = datetime.now().strftime("%Y-%m-%d %H:%M"), [], []
 for name, path, price, params in BOARDS:
     got = get(path, price, **params)
@@ -94,7 +98,7 @@ if rows:
         w = csv.writer(f)
         if new:
             w.writerow(["取数时间", "平台", "返回顺序", "平台标的名次", "标题", "热度"])
-        w.writerows(rows)
+        w.writerows(map(cell, row) for row in rows)
     print(f"写入 {out} {len(rows)} 行" + (f"，缺 {'、'.join(missing)}" if missing else ""))
 print(bill())
 sys.exit(1 if missing else 0)

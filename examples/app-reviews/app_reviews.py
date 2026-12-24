@@ -29,7 +29,7 @@ from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import Request
 
-from dataxapi import BASE, need_key, say, urlopen
+from dataxapi import BASE, cell, need_key, say, urlopen
 
 SOURCE = say("gh-app-reviews", "gh-app-reviews-en")
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
@@ -86,12 +86,6 @@ def get_page(store: str, params: dict, key: str) -> dict:
 
 def version_key(version: str) -> list[int]:
     return [int(n) for n in re.findall(r"\d+", version)]
-
-
-def safe(value) -> str:
-    """Excel 会把 = + - @ 开头的文字当公式，前面加个引号。"""
-    text = "" if value is None else str(value)
-    return "'" + text if text.lstrip().startswith(("=", "+", "-", "@")) else text
 
 
 def main() -> None:
@@ -181,7 +175,7 @@ def main() -> None:
         writer.writerow(say("商店 地区/语言 版本 评分 时间 标题 正文 开发者回复 链接 编号", "store country/language version rating date title text developer_reply link id").split())
         for r in rows:
             writer.writerow([name, place, r.get("version") or "", r.get("rating") or "", (r.get("published_at") or "")[:19].replace("T", " "),
-                             safe(r.get("title")), safe(r.get("text")), safe(r.get("reply")), r.get("url") or "", r["id"]])
+                             cell(r.get("title")), cell(r.get("text")), cell(r.get("reply")), r.get("url") or "", r["id"]])
 
     versions: dict[str, list[float]] = {}
     for r in rows:
