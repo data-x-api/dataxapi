@@ -19,7 +19,7 @@ git clone https://github.com/data-x-api/bulk-video-transcripts && cd bulk-video-
 cp .env.example .env      # put your key after DATAXAPI_API_KEY=
 ```
 
-On Windows use `py` for `python3` and `copy` for `cp`.
+On Windows use `py` for `python3` and `copy` for `cp`. With [uv](https://docs.astral.sh/uv/) you can skip the download: `uvx bulk-video-transcripts` takes the same options and reads the `.env` of the folder you are in.
 
 ## Transcripts of a whole YouTube channel
 

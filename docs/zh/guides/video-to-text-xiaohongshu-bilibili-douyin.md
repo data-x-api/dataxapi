@@ -31,6 +31,8 @@ python3 transcripts.py --plan --file links.txt   # 最多花多少，不转
 python3 transcripts.py --file links.txt          # 转
 ```
 
+装了 [uv](https://docs.astral.sh/uv/) 的可以跳过下载，在放 `links.txt` 和 `.env` 的文件夹里直接跑 `uvx bulk-video-transcripts --plan --file links.txt`，参数一样。
+
 不想敲命令，把这句话发给 Claude Code、Codex 或 WorkBuddy：
 
 > 把 https://github.com/data-x-api/bulk-video-transcripts 下载到我的用户目录，读它的 README。我要把这些视频转成文字：［贴链接］。先加 `--plan` 告诉我最多花多少，我同意了再跑。被掐断就原样再跑一次。跑完给我看总表，没有稿的说明原因。

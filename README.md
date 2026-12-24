@@ -294,17 +294,17 @@ Small projects, one task each: one script or one file, no dependencies, with the
 
 | 要办的事 / Task | Project |
 |---|---|
-| 每天盯同行：小红书、抖音、公众号、视频号、B 站、快手、微博、TikTok、Instagram、YouTube、X，日报推到飞书、企业微信、钉钉、Slack、Discord / Watch competitors on TikTok, Instagram, YouTube, X and seven Chinese platforms every day | [social-media-monitor](https://github.com/data-x-api/social-media-monitor) |
+| 每天盯同行：小红书、抖音、公众号、视频号、B 站、快手、微博、TikTok、Instagram、YouTube、X，日报推到飞书、企业微信、钉钉、Slack、Discord / Watch competitors on TikTok, Instagram, YouTube, X and seven Chinese platforms every day | [social-media-monitor](https://github.com/data-x-api/social-media-monitor) · `uvx social-media-monitor` |
 | 浏览器插件：打开网页点一下，导出抖音、小红书等 27 个平台的评论，视频转文字 / Browser extension: export comments to Excel and videos to text from the page you are on | [comment-exporter-extension](https://github.com/data-x-api/comment-exporter-extension) |
-| 批量视频转文字：小红书、B 站、抖音、快手、视频号、TikTok、YouTube，贴链接或给一个博主 / Bulk video transcripts from links or a creator, YouTube and TikTok included | [bulk-video-transcripts](https://github.com/data-x-api/bulk-video-transcripts) |
-| 公众号历史文章批量导出，按词和按号查漏 / Export a WeChat Official Account's articles | [wechat-article-export](https://github.com/data-x-api/wechat-article-export) |
+| 批量视频转文字：小红书、B 站、抖音、快手、视频号、TikTok、YouTube，贴链接或给一个博主 / Bulk video transcripts from links or a creator, YouTube and TikTok included | [bulk-video-transcripts](https://github.com/data-x-api/bulk-video-transcripts) · `uvx bulk-video-transcripts` |
+| 公众号历史文章批量导出，按词和按号查漏 / Export a WeChat Official Account's articles | [wechat-article-export](https://github.com/data-x-api/wechat-article-export) · `uvx wechat-article-export` |
 | 把公众号变成 RSS 订阅 / WeChat Official Accounts as RSS feeds | [wechat-rss](https://github.com/data-x-api/wechat-rss) |
 | 不用登录的小红书 MCP / Xiaohongshu MCP with no login | [xiaohongshu-mcp-no-login](https://github.com/data-x-api/xiaohongshu-mcp-no-login) |
 | 小红书按关键词搜笔记，再取同一篇的详情和评论 / Xiaohongshu (RedNote) search, note details and comments to CSV | [xiaohongshu-search-comments](https://github.com/data-x-api/xiaohongshu-search-comments) |
 | 查蒲公英达人的报价和数据 / Xiaohongshu PGY creator rates and data | [pugongying-api](https://github.com/data-x-api/pugongying-api) |
 | 查抖音指数和巨量算数 / Douyin index keyword trends | [douyin-index-api](https://github.com/data-x-api/douyin-index-api) |
 | B 站视频评论导出，可带楼中楼回复 / Export Bilibili video comments and replies to CSV | [bilibili-comments-export](https://github.com/data-x-api/bilibili-comments-export) |
-| 抖音博主作品导出 / Export a Douyin creator's videos to CSV | [douyin-user-videos-export](https://github.com/data-x-api/douyin-user-videos-export) |
+| 抖音博主作品导出 / Export a Douyin creator's videos to CSV | [douyin-user-videos-export](https://github.com/data-x-api/douyin-user-videos-export) · `uvx douyin-user-videos-export` |
 | 抖音评论批量导出，可带楼中楼回复 / Export Douyin comments and replies in bulk to CSV | [douyin-comments-export](https://github.com/data-x-api/douyin-comments-export) |
 | 按视频号作品导出评论和回复，支持断点续取 / Export WeChat Channels comments and replies to CSV | [wechat-channels-video-comments](https://github.com/data-x-api/wechat-channels-video-comments) |
 | 导出 Reddit 原帖和讨论，保留回复层级和原文链接 / Export a Reddit thread to CSV with reply depth and source links | [reddit-thread-export](https://github.com/data-x-api/reddit-thread-export) |

@@ -21,6 +21,8 @@ git clone https://github.com/data-x-api/social-media-monitor && cd social-media-
 cp examples/xiaohongshu.txt watchlist.txt && cp .env.example .env
 ```
 
+装了 [uv](https://docs.astral.sh/uv/) 的可以跳过下载：自己建一个 `watchlist.txt`，后面的 `python3 monitor.py` 都换成 `uvx social-media-monitor`。
+
 打开 `watchlist.txt` 改成你要盯的，三个平台写在一起就行：
 
 ```text

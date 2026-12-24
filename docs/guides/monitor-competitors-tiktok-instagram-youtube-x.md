@@ -56,6 +56,8 @@ cp examples/tiktok.txt watchlist.txt
 cp .env.example .env
 ```
 
+With [uv](https://docs.astral.sh/uv/) you can skip the download: put your list in a `watchlist.txt` and write `uvx social-media-monitor` in place of `python3 monitor.py`.
+
 Open `watchlist.txt` and put in your own. All platforms go in one list, one thing to a line:
 
 ```text
