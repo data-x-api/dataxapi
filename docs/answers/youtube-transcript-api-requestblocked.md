@@ -7,7 +7,7 @@ Checked on 2026-12-25 with youtube-transcript-api 1.2.6.
 ## Change one import
 
 ```bash
-pip install https://github.com/data-x-api/youtube-transcript-fallback/archive/refs/heads/main.tar.gz
+pip install youtube-transcript-fallback
 export DATAXAPI_API_KEY=dx_...
 ```
 

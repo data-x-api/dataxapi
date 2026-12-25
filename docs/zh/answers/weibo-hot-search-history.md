@@ -1,6 +1,6 @@
 # 怎么查以前某一天的微博热搜？历史榜单免费下载，也能查一个话题哪天上过榜
 
-微博自己只给此刻的热搜，不给往日的。2026-10-17 以后的，可以在公开存档里按日期查：微博、抖音、知乎、B 站、快手五个榜，每天一份，免费下载 CSV，不用注册、不用 Key。装了 uv 的一条命令：`uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive 微博 2026-12-24`。
+微博自己只给此刻的热搜，不给往日的。2026-10-17 以后的，可以在公开存档里按日期查：微博、抖音、知乎、B 站、快手五个榜，每天一份，免费下载 CSV，不用注册、不用 Key。装了 uv 的一条命令：`uvx hot-search-archive 微博 2026-12-24`。
 
 核对日期：2026-12-25。
 
@@ -8,9 +8,9 @@
 
 | 想要的 | 怎么做 |
 |---|---|
-| 某一天的整张榜 | `uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive 微博 2026-12-24` |
-| 一个话题哪几天上过榜、最高第几 | `uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive 微博 --search 考研`；把“微博”换成“全部”，五个榜一起查 |
-| 一段时间存成 Excel 表 | `uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive 全部 --from 2026-12-18 --csv 一周.csv` |
+| 某一天的整张榜 | `uvx hot-search-archive 微博 2026-12-24` |
+| 一个话题哪几天上过榜、最高第几 | `uvx hot-search-archive 微博 --search 考研`；把“微博”换成“全部”，五个榜一起查 |
+| 一段时间存成 Excel 表 | `uvx hot-search-archive 全部 --from 2026-12-18 --csv 一周.csv` |
 
 不想装东西，直接下载一个月的文件：[微博 2026 年 12 月](https://raw.githubusercontent.com/data-x-api/hot-search-archive/main/data/weibo/2026-12.csv)。其他平台把网址里的 `weibo` 换成 `douyin`、`zhihu`、`bilibili`、`kuaishou`，月份换成要的。全部文件在 [hot-search-archive](https://github.com/data-x-api/hot-search-archive)。
 
