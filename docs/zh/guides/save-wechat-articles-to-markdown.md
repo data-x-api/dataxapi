@@ -90,7 +90,16 @@ python3 export.py articles https://mp.weixin.qq.com/s/… https://zhuanlan.zhihu
 
 ## 每天只取新文章
 
-每天跑一遍第一步，换一个带日期的 `--out`；和昨天那张表比，多出来的编号就是新文章。10 个号每天查一次，一个月 $6。要推到飞书或变成 RSS，见[订阅一批公众号，转成 RSS](wechat-to-rss-and-feishu.md)。
+要连续更新一批号，从第一次列目录就用 [social-media-monitor 的公众号名单](https://github.com/data-x-api/social-media-monitor/blob/main/docs/wechat.md)。装好后，建一个 `news.txt`，首行写 `[公众号 账号]`，下面一行一个 `gh_` 编号。
+
+```bash
+social-media-monitor only-new --list news.txt --since 2026-12-20        # 先看最高花费
+social-media-monitor only-new --list news.txt --since 2026-12-20 --yes  # 确认后运行，下次原样重跑
+```
+
+首次从最新取到指定日期（北京时间，含当天），交历史目录、定起点。下次照抄打印的命令才报新增。从第一页翻到上次首篇，或一篇发布更早、已经交过的文章。新 CSV 只列没交过的文章编号、标题、发布时间、公众号编号和链接。没接上的号会点名，按提示补页，再看报价。
+
+每次都要付列表费，10 个已知编号各一页是 $0.20，多翻一页再加 $0.02。要正文，把这次 CSV 的路径放在第二步的 `@` 后，换一个新的 `--out`，正文另计。要推到飞书或变成 RSS，见[订阅一批公众号，转成 RSS](wechat-to-rss-and-feishu.md)。
 
 | 接口 | 做什么 | 一次 |
 |---|---|---|
