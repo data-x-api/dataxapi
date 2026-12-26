@@ -24,6 +24,126 @@
 | tim,和lks一起出一期互相锐评对方的图一乐！这个点子怎么样？… | 头… | 231 | 4 | 2026-10-09 10:13 |
 | 强烈建议Tim去搞个自动炒菜机，上次关注这个行业已经是五六年前了… | 怪… | 692 | 60 | 2026-10-09 09:19 |
 
+## 批量导出 B 站视频评论和楼中楼，分成两张表
+
+给 DataXAPI B 站视频长链接，分别导出主评和楼中楼，按 BV 号和主评编号对表。
+
+2026-10-12 UTC 存档回放。用楼中楼里附带的主评和 18 条回复分表，编号仅显示末 8 位。按下方代码各取一页，现价共 $0.0040。
+
+| 主评 | 本条 | 回复对象 | 赞 |
+| --- | --- | --- | --- |
+| 63705296 | 63705296 |  | 279 |
+| 63705296 | 81489504 | 63705296 | 0 |
+| 63705296 | 26347969 | 63705296 | 37 |
+| 63705296 | 49387953 | 63705296 | 6 |
+
+`bilibili.videos.comments.list` 取主评 → 把 BV 号 `post_id` 和主评 `id` 传给 `bilibili.comments.replies.list`。
+
+主评每页 $0.0020，楼中楼每页 $0.0020。默认 1 条视频最多 2 + 10 × 2 页，共 $0.0440。
+
+[获取 API Key](https://dataxapi.com/zh/console/keys/)，设为环境变量 `DATAXAPI_API_KEY`。保存为 `recipe.py`，运行 `python3 recipe.py`。
+
+```python
+import csv, json, os, re, sys, time
+from decimal import Decimal
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+spent = Decimal(0)
+
+def get(path, **params):
+    global spent
+    url = "https://api.dataxapi.com/v1/" + path + "?" + urlencode(params)
+    req = Request(url, headers={"Authorization": "Bearer " + key,
+                                "X-Max-Price": "0.002"})
+    time.sleep(1.1)
+    try:
+        with urlopen(req, timeout=150) as response:
+            body = json.load(response)
+    except HTTPError as e:
+        body = json.load(e)
+        spent += Decimal(str(body.get("amount") or 0))
+        print(path, body.get("code"), body.get("why"), file=sys.stderr)
+        e.why = body.get("why")
+        raise
+    spent += Decimal(str(body["meta"]["billing"]["amount"]))
+    return body
+
+def safe(value):
+    if isinstance(value, str) and re.match(r"\s*[=+@＝＋－＠-]", value):
+        return "'" + value
+    return value
+
+def pages(path, limit, **params):
+    for _ in range(limit):
+        body = get(path, **params)
+        yield body["data"]["items"]
+        cursor = (body.get("page") or {}).get("next_cursor")
+        if not cursor:
+            return
+        params["cursor"] = cursor
+    print("Page cap:", path, file=sys.stderr)
+
+links = sys.argv[1:] or ["https://www.bilibili.com/video/BV1ECeJ65EZS"]
+videos = {}
+for link in links:
+    match = re.search(r"/video/(BV1[a-zA-Z0-9]{9})", link)
+    if not match:
+        sys.exit("Use full video URLs: " + link)
+    videos[match[1]] = link
+if len(videos) > 40:
+    sys.exit("Supply up to 40 videos")
+
+def export(vid, link, main, replies):
+    def write(out, c, root):
+        out.writerow([safe(link), vid, root, c["id"], c.get("parent_id"),
+                      (c.get("metrics") or {}).get("likes"), safe(c.get("text"))])
+
+    top = {}
+    for batch in pages("bilibili/videos/comments/list", 2, id=vid, sort="popular"):
+        top.update((c["id"], c) for c in batch)
+    roots = list(top.values())[:10]
+    if len(top) > len(roots):
+        print("Thread cap:", vid, file=sys.stderr)
+    seen = set()
+    for c in roots:
+        write(main, c, c["id"])
+        if (c.get("metrics") or {}).get("comments") == 0:
+            continue
+        for batch in pages("bilibili/comments/replies/list", 2,
+                           post_id=vid, id=c["id"]):
+            for r in batch:
+                if r["id"] not in seen:
+                    write(replies, r, c["id"])
+                    seen.add(r["id"])
+
+header = ["url", "video", "root", "id", "parent", "likes", "text"]
+with open("comments.csv", "w", encoding="utf-8-sig", newline="") as a, \
+     open("replies.csv", "w", encoding="utf-8-sig", newline="") as b:
+    main, replies = csv.writer(a), csv.writer(b)
+    main.writerow(header)
+    replies.writerow(header)
+    for vid, link in videos.items():
+        export(vid, link, main, replies)
+print("USD", spent, file=sys.stderr)
+```
+
+```bash
+curl -sS -G 'https://api.dataxapi.com/v1/bilibili/videos/comments/list' \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  -d id=BV1ECeJ65EZS -d sort=popular
+```
+
+在 `recipe.py` 后传最多 40 个加引号的链接，共不超过 $1.76。按 BV 号去重，按热门读前 2 页，取前 10 条不同主评写入 `comments.csv`。需要全量归档时别用这个抽样上限。
+
+回复数为零就跳过，其他每串最多 2 页，写入 `replies.csv`。按 `root` 找主评，按 `parent` 找直接回复对象。每次覆盖两张表，补新时另开目录重跑，按 (video, id) 排除旧行。热门排序会变。
+
+翻页时保留原参数，把 `page.next_cursor` 作为 `cursor` 传回。没有下一页或达到上限就停。导入表格时把编号列设为文本。
+
+用 Python 3.9 或以上版本在本机运行，无需登录内容平台。无参数时使用示例输入。curl 只演示首个请求，单独运行另计。
+
 ## 参数
 
 | 参数 | 类型 | 必填 | 说明 |

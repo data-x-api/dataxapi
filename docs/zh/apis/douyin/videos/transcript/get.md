@@ -23,6 +23,114 @@
 | 0.12–1.88 | 大家好，今天带大家看一下我这次周末露营带的东西。 |
 | 2.88–16.35 | 先说结论：轻、能装进一个包、不怕摔。 |
 
+## 批量转写 30 条抖音口播，单列未识别到人声的视频
+
+给 DataXAPI 抖音分享链接，每条导出带起止秒数的逐句 CSV，未识别到人声的链接单列。
+
+2026-11-21 UTC 存档回放。同一个任务从处理中到取回 152 段。音频约 19 分 23 秒，按 20 分钟计，现价 $0.078。节选 3 段。
+
+| 开始（秒） | 结束（秒） | 原文 |
+| --- | --- | --- |
+| 1.67 | 5.59 | 世人常说，不丹是幸福的代名词。 |
+| 15.15 | 19.51 | 北面是连绵雪山，南面是幽深丛林。 |
+| 46.12 | 49.68 | 告别父母家乡，奔赴佛门。 |
+
+`douyin.videos.transcript.get` 交链接 → 若仍在处理，等指定秒数后把 `job` 传回原接口取稿。
+
+每条 $0.0020 加每分钟 $0.0038，向上取整。默认 1 条按最长 120 分钟算，最多 $0.458。
+
+[获取 API Key](https://dataxapi.com/zh/console/keys/)，设为环境变量 `DATAXAPI_API_KEY`。保存为 `recipe.py`，运行 `python3 recipe.py`。
+
+```python
+import csv, json, os, re, sys, time
+from decimal import Decimal
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+spent = Decimal(0)
+
+def get(path, **params):
+    global spent
+    url = "https://api.dataxapi.com/v1/" + path + "?" + urlencode(params)
+    req = Request(url, headers={"Authorization": "Bearer " + key,
+                                "X-Max-Price": "0.458"})
+    time.sleep(1.1)
+    try:
+        with urlopen(req, timeout=150) as response:
+            body = json.load(response)
+    except HTTPError as e:
+        body = json.load(e)
+        spent += Decimal(str(body.get("amount") or 0))
+        print(path, body.get("code"), body.get("why"), file=sys.stderr)
+        e.why = body.get("why")
+        raise
+    spent += Decimal(str(body["meta"]["billing"]["amount"]))
+    return body
+
+def safe(value):
+    if isinstance(value, str) and re.match(r"\s*[=+@＝＋－＠-]", value):
+        return "'" + value
+    return value
+
+from pathlib import Path
+from hashlib import sha256
+
+links = list(dict.fromkeys(sys.argv[1:] or ["https://www.douyin.com/video/7694940173372575014"]))
+if len(links) > 30:
+    sys.exit("Supply up to 30 links")
+for url in links:
+    name = sha256(url.encode()).hexdigest()[:16]
+    done = Path(name + ".csv")
+    silent = Path(name + ".no-speech.txt")
+    pending = Path(name + ".job")
+    if done.exists() or silent.exists():
+        continue
+    args = {"job": pending.read_text()} if pending.exists() else {"url": url}
+    for _ in range(12):
+        try:
+            item = get("douyin/videos/transcript/get", view="full",
+                       **args)["data"]["item"]
+        except HTTPError as e:
+            if e.why != "no_speech":
+                raise
+            silent.write_text(url, encoding="utf-8")
+            pending.unlink(missing_ok=True)
+            break
+        if item["status"] == "processing":
+            pending.write_text(item["job"])
+            args = {"job": item["job"]}
+            time.sleep(item.get("retry_after_seconds") or 10)
+            continue
+        tmp = done.with_suffix(".tmp")
+        with tmp.open("w", encoding="utf-8-sig", newline="") as f:
+            out = csv.writer(f)
+            out.writerow(["url", "start_s", "end_s", "text"])
+            for s in item["segments"]:
+                out.writerow([safe(url), s["start"], s["end"], safe(s["text"])])
+        tmp.replace(done)
+        pending.unlink(missing_ok=True)
+        break
+    else:
+        print("Resume with the same URL:", name, file=sys.stderr)
+print("USD", spent, file=sys.stderr)
+```
+
+```bash
+curl -sS -G 'https://api.dataxapi.com/v1/douyin/videos/transcript/get' \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'url=https://www.douyin.com/video/7694940173372575014' -d view=full
+```
+
+在 `recipe.py` 后传最多 30 个加引号的链接。每条取回一次，30 条各 5 分钟共 $0.63，全按最长算共 $13.74。同一视频沿用同一链接，在原目录重跑会跳过已完成的文件。
+
+无需翻页。`data.item.status` 为 `processing` 时等 `retry_after_seconds` 秒再取，每条最多请求 12 次。未完成就保留本机凭证，提交后 24 小时内原命令续取。完成后读 `segments` 的 `start`、`end` 和 `text`。
+
+只有 `why=no_speech` 才写进 `.no-speech.txt`。未识别到人声不能证明音轨静音，检测音轨时别用这份结果。
+
+用 Python 3.9 或以上版本在本机运行，无需登录内容平台。无参数时使用示例输入。curl 只演示首个请求，单独运行另计。
+
 ## 参数
 
 | 参数 | 类型 | 必填 | 说明 |

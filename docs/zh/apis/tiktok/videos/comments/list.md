@@ -24,6 +24,123 @@
 | but sure lets say that space is… | l… | 297 | 13 | 2026-10-08 18:38 |
 | Can’t believe this stuff is maki… | T… | 875 | 4 | 2026-10-08 13:28 |
 
+## 把 40 条 TikTok 视频的热评和回复导出为 CSV
+
+给 DataXAPI TikTok 视频长链接，把高赞主评、回复和视频原链放在同一张表里。
+
+2026-10-12 UTC 存档回放。同一串主评和回复各取一页，按现价共 $0.0040。编号仅显示末 8 位。
+
+| 主评 | 本条 | 回复对象 | 赞 |
+| --- | --- | --- | --- |
+| 58878750 | 58878750 |  | 1430 |
+| 58878750 | 69817874 | 58878750 | 12 |
+| 58878750 | 04964374 | 69817874 | 58 |
+| 58878750 | 06885650 | 04964374 | 3 |
+
+`tiktok.videos.comments.list` 取主评 → 把视频编号 `post_id` 和主评 `id` 传给 `tiktok.comments.replies.list`。
+
+主评每页 $0.0020，回复每页 $0.0020。默认 1 条视频最多 2 页主评加 6 页回复，共 $0.0160。
+
+[获取 API Key](https://dataxapi.com/zh/console/keys/)，设为环境变量 `DATAXAPI_API_KEY`。保存为 `recipe.py`，运行 `python3 recipe.py > threads.csv`。
+
+```python
+import csv, json, os, re, sys, time
+from decimal import Decimal
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+spent = Decimal(0)
+
+def get(path, **params):
+    global spent
+    url = "https://api.dataxapi.com/v1/" + path + "?" + urlencode(params)
+    req = Request(url, headers={"Authorization": "Bearer " + key,
+                                "X-Max-Price": "0.002"})
+    time.sleep(1.1)
+    try:
+        with urlopen(req, timeout=150) as response:
+            body = json.load(response)
+    except HTTPError as e:
+        body = json.load(e)
+        spent += Decimal(str(body.get("amount") or 0))
+        print(path, body.get("code"), body.get("why"), file=sys.stderr)
+        e.why = body.get("why")
+        raise
+    spent += Decimal(str(body["meta"]["billing"]["amount"]))
+    return body
+
+def safe(value):
+    if isinstance(value, str) and re.match(r"\s*[=+@＝＋－＠-]", value):
+        return "'" + value
+    return value
+
+def pages(path, limit, **params):
+    for _ in range(limit):
+        body = get(path, **params)
+        yield body["data"]["items"]
+        cursor = (body.get("page") or {}).get("next_cursor")
+        if not cursor:
+            return
+        params["cursor"] = cursor
+    print("Page cap:", path, file=sys.stderr)
+
+links = sys.argv[1:] or ["https://www.tiktok.com/@nasa/video/7665840565958872333"]
+videos = {}
+for link in links:
+    match = re.search(r"/video/([0-9]+)", link)
+    if not match:
+        sys.exit("Use full video URLs: " + link)
+    videos[match[1]] = link
+if len(videos) > 40:
+    sys.exit("Supply up to 40 videos")
+
+def export(vid, link, main, replies):
+    def write(out, c, root):
+        out.writerow([safe(link), vid, root, c["id"], c.get("parent_id"),
+                      (c.get("metrics") or {}).get("likes"), safe(c.get("text"))])
+
+    top = {}
+    for batch in pages("tiktok/videos/comments/list", 2, id=vid):
+        top.update((c["id"], c) for c in batch)
+    def likes(c):
+        return (c.get("metrics") or {}).get("likes") or 0
+    roots = sorted(top.values(), key=likes, reverse=True)[:3]
+    seen = set()
+    for c in roots:
+        write(main, c, c["id"])
+        if (c.get("metrics") or {}).get("comments") == 0:
+            continue
+        for batch in pages("tiktok/comments/replies/list", 2,
+                           post_id=vid, id=c["id"]):
+            for r in batch:
+                if r["id"] not in seen:
+                    write(replies, r, c["id"])
+                    seen.add(r["id"])
+
+header = ["url", "video", "root", "id", "parent", "likes", "text"]
+out = csv.writer(sys.stdout)
+out.writerow(header)
+for vid, link in videos.items():
+    export(vid, link, out, out)
+print("USD", spent, file=sys.stderr)
+```
+
+```bash
+curl -sS -G 'https://api.dataxapi.com/v1/tiktok/videos/comments/list' \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'url=https://www.tiktok.com/@nasa/video/7665840565958872333'
+```
+
+在 `recipe.py` 后传最多 40 个加引号的链接，共不超过 $0.64。按 `/video/` 后的编号去重。每条视频读前 2 页，按评论编号去重后按赞取前 3 条。这份抽样不适合全视频排名。
+
+回复数为零就跳过，其他每串最多 2 页。表里 `root` 等于 `id` 的是主评。下次从头查，只追加旧表没有的 (video, id)，保留旧主评下的新回复。热评变动会让旧串掉出样本。
+
+翻页时保留原参数，把 `page.next_cursor` 作为 `cursor` 传回。没有下一页或达到上限就停。导入表格时把编号列设为文本。
+
+用 Python 3.9 或以上版本在本机运行，无需登录内容平台。无参数时使用示例输入。curl 只演示首个请求，单独运行另计。
+
 ## 参数
 
 | 参数 | 类型 | 必填 | 说明 |

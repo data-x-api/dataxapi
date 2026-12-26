@@ -22,6 +22,108 @@ Recorded 2026-10-12 18:43 UTC. Editing inputs does not change this sample. Names
 | 茉莉花香… | x… | 234 | 6 | 26 | 2026-07-12 02:06 |
 | 生椰拿铁🥥… | 瘦… | 18 | 1 | 3 | 2026-06-25 06:50 |
 
+## Find 20 high-engagement Xiaohongshu posts and their top comments
+
+Give DataXAPI a keyword to export Xiaohongshu (RedNote) links, engagement totals and top comments to CSV.
+
+Recorded 2026-11-14 UTC. Three top comments on one note from step 2, sorted by popularity. This comment page costs $0.0200 at current rates.
+
+| Note suffix | Top comment | Likes |
+| --- | --- | --- |
+| 2b002d95 | 我信任的、交心的、顽强的、坚韧的、我爱的文文姐，她回来了。 | 2391 |
+| 2b002d95 | 希望Nike给文文设计的衣服能跟得上文案的质量[doge] | 934 |
+| 2b002d95 | 来感受一下心跳 | 403 |
+
+Search with `xiaohongshu.notes.search` → send each note `id` to `xiaohongshu.notes.comments.list` for top comments.
+
+Search costs $0.0200 per page and comments $0.0200 per page. The default run costs at most $0.46 for 3 search and 20 comment pages.
+
+[Get an API key](https://dataxapi.com/console/keys/), set `DATAXAPI_API_KEY`, save as `recipe.py` and run `python3 recipe.py '咖啡' > notes.csv`.
+
+```python
+import csv, json, os, re, sys, time
+from decimal import Decimal
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+spent = Decimal(0)
+
+def get(path, **params):
+    global spent
+    url = "https://api.dataxapi.com/v1/" + path + "?" + urlencode(params)
+    req = Request(url, headers={"Authorization": "Bearer " + key,
+                                "X-Max-Price": "0.02"})
+    time.sleep(1.1)
+    try:
+        with urlopen(req, timeout=150) as response:
+            body = json.load(response)
+    except HTTPError as e:
+        body = json.load(e)
+        spent += Decimal(str(body.get("amount") or 0))
+        print(path, body.get("code"), body.get("why"), file=sys.stderr)
+        e.why = body.get("why")
+        raise
+    spent += Decimal(str(body["meta"]["billing"]["amount"]))
+    return body
+
+def safe(value):
+    if isinstance(value, str) and re.match(r"\s*[=+@＝＋－＠-]", value):
+        return "'" + value
+    return value
+
+def pages(path, limit, **params):
+    for _ in range(limit):
+        body = get(path, **params)
+        yield body["data"]["items"]
+        cursor = (body.get("page") or {}).get("next_cursor")
+        if not cursor:
+            return
+        params["cursor"] = cursor
+    print("Page cap:", path, file=sys.stderr)
+
+query = sys.argv[1] if len(sys.argv) > 1 else "咖啡"
+scores = {}
+for batch in pages("xiaohongshu/notes/search", 3, query=query, sort="popular"):
+    for note in batch:
+        m = note.get("metrics") or {}
+        counts = [m.get(k) for k in ("likes", "favorites", "comments")]
+        if note.get("url") and all(isinstance(n, int) for n in counts):
+            scores[note["id"]] = (sum(counts), note["url"])
+
+out = csv.writer(sys.stdout)
+out.writerow(["note_id", "url", "engagement", "comment_id", "comment", "likes"])
+for nid in sorted(scores, key=lambda n: scores[n][0], reverse=True)[:20]:
+    score, url = scores[nid]
+    try:
+        rows = get("xiaohongshu/notes/comments/list", id=nid,
+                   sort="popular")["data"]["items"]
+    except HTTPError as e:
+        if e.code != 404 and e.code < 500:
+            raise
+        rows = []
+    unique = {c["id"]: c for c in rows}
+    for c in list(unique.values())[:3] or [{}]:
+        out.writerow([nid, url, score, c.get("id"), safe(c.get("text")),
+                      (c.get("metrics") or {}).get("likes")])
+print("USD", spent, file=sys.stderr)
+```
+
+```bash
+curl -sS -G 'https://api.dataxapi.com/v1/xiaohongshu/notes/search' \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'query=咖啡' -d sort=popular
+```
+
+Use `sort=popular` for up to three pages by likes. Deduplicate by `id`, keeping the full `url`. Add likes, saves and comments, skipping incomplete counts. Take the top 20 in this sample. Avoid using it for a platform-wide ranking.
+
+For comments, use `sort=popular` and keep the first three distinct comments on page one. Keep a blank row for notes without comments. For new notes only, switch search to `sort=latest` and exclude previous note IDs before fetching comments.
+
+Keep the original parameters and pass `page.next_cursor` as `cursor`. Stop at the end or the cap. Import ID columns as text.
+
+Run locally with Python 3.9 or later. No platform login is needed. Without arguments the script uses the sample input. The separate curl example makes just the first request and is billed separately.
+
 ## Parameters
 
 | Parameter | Type | required | Description |

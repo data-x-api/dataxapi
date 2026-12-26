@@ -23,6 +23,112 @@ Recorded 2026-10-12 19:02 UTC. Editing inputs does not change this sample. Names
 | 食品保质期≠保存期… | mp.weixin.qq.com/s?… | gh_… | 2026-10-12 12:27 |
 | 沉迷短剧刷走巨款… | mp.weixin.qq.com/s?… | gh_… | 2026-10-12 10:54 |
 
+## Track ten public WeChat accounts and append only new articles
+
+Give DataXAPI up to ten WeChat Official Account IDs to append new article dates, titles and links to `articles.csv`.
+
+Archive replay, 2026-10-12 UTC. The first page for one account added 10 articles at a current cost of $0.0200. Three rows shown.
+
+| ID suffix | Date | Title excerpt |
+| --- | --- | --- |
+| 2667039145_1 | 2026-10-12 | 【夜读】人生只有一次，请 |
+| 2667039128_1 | 2026-10-12 | 食品保质期≠保存期！过期 |
+| 2667039115_1 | 2026-10-12 | 沉迷短剧刷走巨款，老年人 |
+
+List posts with `wechat_mp.accounts.articles.list` → compare each article `id` with the CSV and append unseen rows.
+
+At $0.0200 per page, the default account takes one page initially and up to three on reruns, at most $0.0600.
+
+[Get an API key](https://dataxapi.com/console/keys/), set `DATAXAPI_API_KEY`, save as `recipe.py` and run `python3 recipe.py gh_13c97ab93ce8`.
+
+```python
+import csv, json, os, re, sys, time
+from decimal import Decimal
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+spent = Decimal(0)
+
+def get(path, **params):
+    global spent
+    url = "https://api.dataxapi.com/v1/" + path + "?" + urlencode(params)
+    req = Request(url, headers={"Authorization": "Bearer " + key,
+                                "X-Max-Price": "0.02"})
+    time.sleep(1.1)
+    try:
+        with urlopen(req, timeout=150) as response:
+            body = json.load(response)
+    except HTTPError as e:
+        body = json.load(e)
+        spent += Decimal(str(body.get("amount") or 0))
+        print(path, body.get("code"), body.get("why"), file=sys.stderr)
+        e.why = body.get("why")
+        raise
+    spent += Decimal(str(body["meta"]["billing"]["amount"]))
+    return body
+
+def safe(value):
+    if isinstance(value, str) and re.match(r"\s*[=+@＝＋－＠-]", value):
+        return "'" + value
+    return value
+
+def pages(path, limit, **params):
+    for _ in range(limit):
+        body = get(path, **params)
+        yield body["data"]["items"]
+        cursor = (body.get("page") or {}).get("next_cursor")
+        if not cursor:
+            return
+        params["cursor"] = cursor
+    print("Page cap:", path, file=sys.stderr)
+
+accounts = list(dict.fromkeys(sys.argv[1:] or ["gh_13c97ab93ce8"]))
+if len(accounts) > 10 or any(not re.fullmatch(r"gh_[a-zA-Z0-9_-]+", a)
+                             for a in accounts):
+    sys.exit("Supply up to ten gh_ IDs")
+path = "articles.csv"
+seen = set()
+if os.path.exists(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        seen.update(r["article_id"] for r in csv.DictReader(f))
+with open(path, "a", encoding="utf-8-sig", newline="") as f:
+    out = csv.writer(f)
+    if f.tell() == 0:
+        out.writerow(["article_id", "account", "published_at", "title", "url"])
+    old = seen.copy()
+    for account in accounts:
+        for batch in pages("wechat_mp/accounts/articles/list", 3, id=account):
+            for a in batch:
+                if a["id"] not in seen:
+                    out.writerow([a["id"], account, a["published_at"],
+                                  safe(a["title"]), a["url"]])
+                    seen.add(a["id"])
+            if not old or (batch and all(a["id"] in old for a in batch)):
+                break
+print("New articles:", len(seen - old))
+print("USD", spent, file=sys.stderr)
+```
+
+```bash
+curl -sS -G 'https://api.dataxapi.com/v1/wechat_mp/accounts/articles/list' \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  -d id=gh_13c97ab93ce8
+```
+
+To skip maintaining a script, use `social-media-monitor` 1.1.0 and its `only-new` command to export new articles.
+
+Separate `gh_` IDs with spaces. With ten known IDs, allow $0.20 initially and up to $0.60 on reruns. Name searches are separate.
+
+Each article `id` combines `__biz`, `mid` and `idx` from the long link, keeping articles in one push distinct. Deduplicate by that ID. Use `url` to fetch an article.
+
+Cursors expire in one hour. Rerun in the same folder from page one and stop at a full page of known IDs. A `Page cap` warning means a gap is possible. Backfill long gaps separately.
+
+Keep the original parameters and pass `page.next_cursor` as `cursor`. Stop at the end or the cap. Import ID columns as text.
+
+Run locally with Python 3.9 or later. No platform login is needed. Without arguments the script uses the sample input. The separate curl example makes just the first request and is billed separately.
+
 ## Tested: a page is about 10 posts, not 10 articles
 
 From December 1 to 23, 2026 we called this 514 times for 286 Official Accounts. In 474 of them the answer held exactly 10 posts, and an account can send several articles in one post, all of which come with it. So the articles on a page depend on how many the account sends at once: 249 answers held exactly 10, 119 held more than 20, and the most was 80. Three pages, each of 10 posts:

@@ -24,6 +24,123 @@ Recorded 2026-10-12 18:45 UTC. Editing inputs does not change this sample. Names
 | but sure lets say that space is… | l… | 297 | 13 | 2026-10-08 18:38 |
 | Can’t believe this stuff is maki… | T… | 875 | 4 | 2026-10-08 13:28 |
 
+## Export top TikTok comments and replies for 40 videos to CSV
+
+Give DataXAPI full TikTok video URLs to export top comments, replies and video links to one CSV.
+
+Archive replay, 2026-10-12 UTC. One comment page and one reply page for the selected thread cost $0.0040 at current rates. IDs show the last eight digits.
+
+| Root | ID | Parent | Likes |
+| --- | --- | --- | --- |
+| 58878750 | 58878750 |  | 1430 |
+| 58878750 | 69817874 | 58878750 | 12 |
+| 58878750 | 04964374 | 69817874 | 58 |
+| 58878750 | 06885650 | 04964374 | 3 |
+
+List comments with `tiktok.videos.comments.list` → pass video `post_id` and comment `id` to `tiktok.comments.replies.list`.
+
+At $0.0020 per comment page and $0.0020 per reply page, the default video costs at most $0.0160 for 2 comment and 6 reply pages.
+
+[Get an API key](https://dataxapi.com/console/keys/), set `DATAXAPI_API_KEY`, save as `recipe.py` and run `python3 recipe.py > threads.csv`.
+
+```python
+import csv, json, os, re, sys, time
+from decimal import Decimal
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+spent = Decimal(0)
+
+def get(path, **params):
+    global spent
+    url = "https://api.dataxapi.com/v1/" + path + "?" + urlencode(params)
+    req = Request(url, headers={"Authorization": "Bearer " + key,
+                                "X-Max-Price": "0.002"})
+    time.sleep(1.1)
+    try:
+        with urlopen(req, timeout=150) as response:
+            body = json.load(response)
+    except HTTPError as e:
+        body = json.load(e)
+        spent += Decimal(str(body.get("amount") or 0))
+        print(path, body.get("code"), body.get("why"), file=sys.stderr)
+        e.why = body.get("why")
+        raise
+    spent += Decimal(str(body["meta"]["billing"]["amount"]))
+    return body
+
+def safe(value):
+    if isinstance(value, str) and re.match(r"\s*[=+@＝＋－＠-]", value):
+        return "'" + value
+    return value
+
+def pages(path, limit, **params):
+    for _ in range(limit):
+        body = get(path, **params)
+        yield body["data"]["items"]
+        cursor = (body.get("page") or {}).get("next_cursor")
+        if not cursor:
+            return
+        params["cursor"] = cursor
+    print("Page cap:", path, file=sys.stderr)
+
+links = sys.argv[1:] or ["https://www.tiktok.com/@nasa/video/7665840565958872333"]
+videos = {}
+for link in links:
+    match = re.search(r"/video/([0-9]+)", link)
+    if not match:
+        sys.exit("Use full video URLs: " + link)
+    videos[match[1]] = link
+if len(videos) > 40:
+    sys.exit("Supply up to 40 videos")
+
+def export(vid, link, main, replies):
+    def write(out, c, root):
+        out.writerow([safe(link), vid, root, c["id"], c.get("parent_id"),
+                      (c.get("metrics") or {}).get("likes"), safe(c.get("text"))])
+
+    top = {}
+    for batch in pages("tiktok/videos/comments/list", 2, id=vid):
+        top.update((c["id"], c) for c in batch)
+    def likes(c):
+        return (c.get("metrics") or {}).get("likes") or 0
+    roots = sorted(top.values(), key=likes, reverse=True)[:3]
+    seen = set()
+    for c in roots:
+        write(main, c, c["id"])
+        if (c.get("metrics") or {}).get("comments") == 0:
+            continue
+        for batch in pages("tiktok/comments/replies/list", 2,
+                           post_id=vid, id=c["id"]):
+            for r in batch:
+                if r["id"] not in seen:
+                    write(replies, r, c["id"])
+                    seen.add(r["id"])
+
+header = ["url", "video", "root", "id", "parent", "likes", "text"]
+out = csv.writer(sys.stdout)
+out.writerow(header)
+for vid, link in videos.items():
+    export(vid, link, out, out)
+print("USD", spent, file=sys.stderr)
+```
+
+```bash
+curl -sS -G 'https://api.dataxapi.com/v1/tiktok/videos/comments/list' \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'url=https://www.tiktok.com/@nasa/video/7665840565958872333'
+```
+
+Pass up to 40 quoted URLs after `recipe.py` for at most $0.64. Deduplicate by the number after `/video/`. Read two pages per video, deduplicate by comment ID and select the three most liked in this sample. Skip this approach for an exhaustive ranking.
+
+Skip zero replies and read up to two pages per thread. Top-level rows have matching `root` and `id`. Restart at page one and append only new (video, id) pairs to include fresh replies on older threads. Threads can drop out of the top three.
+
+Keep the original parameters and pass `page.next_cursor` as `cursor`. Stop at the end or the cap. Import ID columns as text.
+
+Run locally with Python 3.9 or later. No platform login is needed. Without arguments the script uses the sample input. The separate curl example makes just the first request and is billed separately.
+
 ## Parameters
 
 | Parameter | Type | required | Description |

@@ -23,6 +23,114 @@ Figures, prices and dates recorded 2026-11-21 10:00 UTC. Names and texts are wri
 | 0.12–1.88 | 大家好，今天带大家看一下我这次周末露营带的东西。 |
 | 2.88–16.35 | 先说结论：轻、能装进一个包、不怕摔。 |
 
+## Transcribe 30 Douyin clips with timestamps and flag no speech separately
+
+Give DataXAPI Douyin share links to get a CSV of timed sentences per clip and a separate file for links without detected speech.
+
+Archive replay, 2026-11-21 UTC. One job went from processing to 152 segments. The 19 min 23 s clip rounds up to 20 minutes, or $0.078 at current rates. Three segments shown.
+
+| Start (s) | End (s) | Transcript |
+| --- | --- | --- |
+| 1.67 | 5.59 | 世人常说，不丹是幸福的代名词。 |
+| 15.15 | 19.51 | 北面是连绵雪山，南面是幽深丛林。 |
+| 46.12 | 49.68 | 告别父母家乡，奔赴佛门。 |
+
+Send a URL to `douyin.videos.transcript.get` → if still processing, wait and send `job` back to the same endpoint.
+
+Each clip costs $0.0020 plus $0.0038 per minute rounded up. The default one-clip run costs at most $0.458 at the 120-minute limit.
+
+[Get an API key](https://dataxapi.com/console/keys/), set `DATAXAPI_API_KEY`, save as `recipe.py` and run `python3 recipe.py`.
+
+```python
+import csv, json, os, re, sys, time
+from decimal import Decimal
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+spent = Decimal(0)
+
+def get(path, **params):
+    global spent
+    url = "https://api.dataxapi.com/v1/" + path + "?" + urlencode(params)
+    req = Request(url, headers={"Authorization": "Bearer " + key,
+                                "X-Max-Price": "0.458"})
+    time.sleep(1.1)
+    try:
+        with urlopen(req, timeout=150) as response:
+            body = json.load(response)
+    except HTTPError as e:
+        body = json.load(e)
+        spent += Decimal(str(body.get("amount") or 0))
+        print(path, body.get("code"), body.get("why"), file=sys.stderr)
+        e.why = body.get("why")
+        raise
+    spent += Decimal(str(body["meta"]["billing"]["amount"]))
+    return body
+
+def safe(value):
+    if isinstance(value, str) and re.match(r"\s*[=+@＝＋－＠-]", value):
+        return "'" + value
+    return value
+
+from pathlib import Path
+from hashlib import sha256
+
+links = list(dict.fromkeys(sys.argv[1:] or ["https://www.douyin.com/video/7694940173372575014"]))
+if len(links) > 30:
+    sys.exit("Supply up to 30 links")
+for url in links:
+    name = sha256(url.encode()).hexdigest()[:16]
+    done = Path(name + ".csv")
+    silent = Path(name + ".no-speech.txt")
+    pending = Path(name + ".job")
+    if done.exists() or silent.exists():
+        continue
+    args = {"job": pending.read_text()} if pending.exists() else {"url": url}
+    for _ in range(12):
+        try:
+            item = get("douyin/videos/transcript/get", view="full",
+                       **args)["data"]["item"]
+        except HTTPError as e:
+            if e.why != "no_speech":
+                raise
+            silent.write_text(url, encoding="utf-8")
+            pending.unlink(missing_ok=True)
+            break
+        if item["status"] == "processing":
+            pending.write_text(item["job"])
+            args = {"job": item["job"]}
+            time.sleep(item.get("retry_after_seconds") or 10)
+            continue
+        tmp = done.with_suffix(".tmp")
+        with tmp.open("w", encoding="utf-8-sig", newline="") as f:
+            out = csv.writer(f)
+            out.writerow(["url", "start_s", "end_s", "text"])
+            for s in item["segments"]:
+                out.writerow([safe(url), s["start"], s["end"], safe(s["text"])])
+        tmp.replace(done)
+        pending.unlink(missing_ok=True)
+        break
+    else:
+        print("Resume with the same URL:", name, file=sys.stderr)
+print("USD", spent, file=sys.stderr)
+```
+
+```bash
+curl -sS -G 'https://api.dataxapi.com/v1/douyin/videos/transcript/get' \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'url=https://www.douyin.com/video/7694940173372575014' -d view=full
+```
+
+Pass up to 30 quoted links after `recipe.py`. One delivery each for 30 five-minute clips costs $0.63, or $13.74 at maximum length. Keep the same URL for each clip. Rerunning in the same folder skips finished files.
+
+There are no pages. When `data.item.status` is `processing`, wait `retry_after_seconds` before fetching. After 12 requests per clip, keep the local job file and rerun within 24 hours of submission. Read `start`, `end` and `text` from the finished `segments`.
+
+Only `why=no_speech` earns a `.no-speech.txt` file. Use an audio check if you need to prove silence.
+
+Run locally with Python 3.9 or later. No platform login is needed. Without arguments the script uses the sample input. The separate curl example makes just the first request and is billed separately.
+
 ## Parameters
 
 | Parameter | Type | required | Description |

@@ -23,6 +23,112 @@
 | 食品保质期≠保存期… | mp.weixin.qq.com/s?… | gh_… | 2026-10-12 12:27 |
 | 沉迷短剧刷走巨款… | mp.weixin.qq.com/s?… | gh_… | 2026-10-12 10:54 |
 
+## 跟踪 10 个公众号，只把新文章追加到表格
+
+给 DataXAPI 最多 10 个公众号原始编号，把新文章的日期、标题和原文链接追加到 `articles.csv`。
+
+2026-10-12 UTC 存档回放。一个号首次建表，首页 10 篇，按现价 $0.0200。下面节选 3 篇。
+
+| 编号末两段 | 日期 | 标题开头 |
+| --- | --- | --- |
+| 2667039145_1 | 2026-10-12 | 【夜读】人生只有一次，请 |
+| 2667039128_1 | 2026-10-12 | 食品保质期≠保存期！过期 |
+| 2667039115_1 | 2026-10-12 | 沉迷短剧刷走巨款，老年人 |
+
+`wechat_mp.accounts.articles.list` 按号取文章 → 用返回的文章 `id` 对照旧表，只追加新行。
+
+每页 $0.0200。默认 1 个号建表只取 1 页，再跑最多 3 页，共不超过 $0.0600。
+
+[获取 API Key](https://dataxapi.com/zh/console/keys/)，设为环境变量 `DATAXAPI_API_KEY`。保存为 `recipe.py`，运行 `python3 recipe.py gh_13c97ab93ce8`。
+
+```python
+import csv, json, os, re, sys, time
+from decimal import Decimal
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+spent = Decimal(0)
+
+def get(path, **params):
+    global spent
+    url = "https://api.dataxapi.com/v1/" + path + "?" + urlencode(params)
+    req = Request(url, headers={"Authorization": "Bearer " + key,
+                                "X-Max-Price": "0.02"})
+    time.sleep(1.1)
+    try:
+        with urlopen(req, timeout=150) as response:
+            body = json.load(response)
+    except HTTPError as e:
+        body = json.load(e)
+        spent += Decimal(str(body.get("amount") or 0))
+        print(path, body.get("code"), body.get("why"), file=sys.stderr)
+        e.why = body.get("why")
+        raise
+    spent += Decimal(str(body["meta"]["billing"]["amount"]))
+    return body
+
+def safe(value):
+    if isinstance(value, str) and re.match(r"\s*[=+@＝＋－＠-]", value):
+        return "'" + value
+    return value
+
+def pages(path, limit, **params):
+    for _ in range(limit):
+        body = get(path, **params)
+        yield body["data"]["items"]
+        cursor = (body.get("page") or {}).get("next_cursor")
+        if not cursor:
+            return
+        params["cursor"] = cursor
+    print("Page cap:", path, file=sys.stderr)
+
+accounts = list(dict.fromkeys(sys.argv[1:] or ["gh_13c97ab93ce8"]))
+if len(accounts) > 10 or any(not re.fullmatch(r"gh_[a-zA-Z0-9_-]+", a)
+                             for a in accounts):
+    sys.exit("Supply up to ten gh_ IDs")
+path = "articles.csv"
+seen = set()
+if os.path.exists(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        seen.update(r["article_id"] for r in csv.DictReader(f))
+with open(path, "a", encoding="utf-8-sig", newline="") as f:
+    out = csv.writer(f)
+    if f.tell() == 0:
+        out.writerow(["article_id", "account", "published_at", "title", "url"])
+    old = seen.copy()
+    for account in accounts:
+        for batch in pages("wechat_mp/accounts/articles/list", 3, id=account):
+            for a in batch:
+                if a["id"] not in seen:
+                    out.writerow([a["id"], account, a["published_at"],
+                                  safe(a["title"]), a["url"]])
+                    seen.add(a["id"])
+            if not old or (batch and all(a["id"] in old for a in batch)):
+                break
+print("New articles:", len(seen - old))
+print("USD", spent, file=sys.stderr)
+```
+
+```bash
+curl -sS -G 'https://api.dataxapi.com/v1/wechat_mp/accounts/articles/list' \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  -d id=gh_13c97ab93ce8
+```
+
+不想自己维护脚本，可以用 `social-media-monitor` 1.1.0 的 `only-new` 命令，只导出新文章。
+
+多个 `gh_` 编号用空格隔开。10 个号建表最多 $0.20，之后每轮最多 $0.60。按已知编号算，不含按名称搜号。
+
+文章 `id` 由长链接里的 `__biz`、`mid`、`idx` 组成，可区分同一次推送里的多篇文章。直接按它去重，取正文才用 `url`。
+
+游标一小时过期。下次在同一目录从第一页重跑，遇到整页旧编号就停。看到 `Page cap` 可能有遗漏，断档太久先单独回补历史文章。
+
+翻页时保留原参数，把 `page.next_cursor` 作为 `cursor` 传回。没有下一页或达到上限就停。导入表格时把编号列设为文本。
+
+用 Python 3.9 或以上版本在本机运行，无需登录内容平台。无参数时使用示例输入。curl 只演示首个请求，单独运行另计。
+
 ## 实测：一页大约是 10 次推送，不是 10 篇
 
 2026 年 12 月 1 日到 23 日，我们自己调了 514 次，取了 286 个公众号。474 次返回的正好是 10 次推送，一次推送的头条和次条一起给。所以一页有几篇，看这个号一次发几篇：249 次正好 10 篇，119 次超过 20 篇，最多一次 80 篇。下面三页都是 10 次推送：

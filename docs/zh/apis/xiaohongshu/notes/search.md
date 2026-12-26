@@ -22,6 +22,108 @@
 | 茉莉花香… | x… | 234 | 6 | 26 | 2026-07-12 02:06 |
 | 生椰拿铁🥥… | 瘦… | 18 | 1 | 3 | 2026-06-25 06:50 |
 
+## 按关键词找互动最多的 20 篇小红书笔记和热评
+
+给 DataXAPI 一个词，导出带原帖链接、互动总数和热评的 CSV。
+
+2026-11-14 UTC 热评存档。节选第 2 步按热度取回的同一篇笔记下的 3 条评论，评论首页现价 $0.0200。
+
+| 笔记尾号 | 热评 | 赞 |
+| --- | --- | --- |
+| 2b002d95 | 我信任的、交心的、顽强的、坚韧的、我爱的文文姐，她回来了。 | 2391 |
+| 2b002d95 | 希望Nike给文文设计的衣服能跟得上文案的质量[doge] | 934 |
+| 2b002d95 | 来感受一下心跳 | 403 |
+
+`xiaohongshu.notes.search` 按词搜 → 把笔记 `id` 传给 `xiaohongshu.notes.comments.list` 取热评。
+
+搜索每页 $0.0200，评论每页 $0.0200。默认 3 页搜索加最多 20 页评论，共不超过 $0.46。
+
+[获取 API Key](https://dataxapi.com/zh/console/keys/)，设为环境变量 `DATAXAPI_API_KEY`。保存为 `recipe.py`，运行 `python3 recipe.py '咖啡' > notes.csv`。
+
+```python
+import csv, json, os, re, sys, time
+from decimal import Decimal
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+spent = Decimal(0)
+
+def get(path, **params):
+    global spent
+    url = "https://api.dataxapi.com/v1/" + path + "?" + urlencode(params)
+    req = Request(url, headers={"Authorization": "Bearer " + key,
+                                "X-Max-Price": "0.02"})
+    time.sleep(1.1)
+    try:
+        with urlopen(req, timeout=150) as response:
+            body = json.load(response)
+    except HTTPError as e:
+        body = json.load(e)
+        spent += Decimal(str(body.get("amount") or 0))
+        print(path, body.get("code"), body.get("why"), file=sys.stderr)
+        e.why = body.get("why")
+        raise
+    spent += Decimal(str(body["meta"]["billing"]["amount"]))
+    return body
+
+def safe(value):
+    if isinstance(value, str) and re.match(r"\s*[=+@＝＋－＠-]", value):
+        return "'" + value
+    return value
+
+def pages(path, limit, **params):
+    for _ in range(limit):
+        body = get(path, **params)
+        yield body["data"]["items"]
+        cursor = (body.get("page") or {}).get("next_cursor")
+        if not cursor:
+            return
+        params["cursor"] = cursor
+    print("Page cap:", path, file=sys.stderr)
+
+query = sys.argv[1] if len(sys.argv) > 1 else "咖啡"
+scores = {}
+for batch in pages("xiaohongshu/notes/search", 3, query=query, sort="popular"):
+    for note in batch:
+        m = note.get("metrics") or {}
+        counts = [m.get(k) for k in ("likes", "favorites", "comments")]
+        if note.get("url") and all(isinstance(n, int) for n in counts):
+            scores[note["id"]] = (sum(counts), note["url"])
+
+out = csv.writer(sys.stdout)
+out.writerow(["note_id", "url", "engagement", "comment_id", "comment", "likes"])
+for nid in sorted(scores, key=lambda n: scores[n][0], reverse=True)[:20]:
+    score, url = scores[nid]
+    try:
+        rows = get("xiaohongshu/notes/comments/list", id=nid,
+                   sort="popular")["data"]["items"]
+    except HTTPError as e:
+        if e.code != 404 and e.code < 500:
+            raise
+        rows = []
+    unique = {c["id"]: c for c in rows}
+    for c in list(unique.values())[:3] or [{}]:
+        out.writerow([nid, url, score, c.get("id"), safe(c.get("text")),
+                      (c.get("metrics") or {}).get("likes")])
+print("USD", spent, file=sys.stderr)
+```
+
+```bash
+curl -sS -G 'https://api.dataxapi.com/v1/xiaohongshu/notes/search' \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'query=咖啡' -d sort=popular
+```
+
+搜索用 `sort=popular` 按赞取前 3 页，按 `id` 去重，保留完整 `url`。按赞、收藏和评论之和取前 20 篇，缺一项就跳过。要看全站排名时别用这张抽样表。
+
+评论也用 `sort=popular`，只取首页前 3 条不同评论。没取到热评仍保留笔记行。只看新笔记时，搜索改用 `sort=latest`，取评论前排除上轮笔记编号。
+
+翻页时保留原参数，把 `page.next_cursor` 作为 `cursor` 传回。没有下一页或达到上限就停。导入表格时把编号列设为文本。
+
+用 Python 3.9 或以上版本在本机运行，无需登录内容平台。无参数时使用示例输入。curl 只演示首个请求，单独运行另计。
+
 ## 参数
 
 | 参数 | 类型 | 必填 | 说明 |

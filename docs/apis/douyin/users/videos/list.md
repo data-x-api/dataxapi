@@ -24,6 +24,107 @@ Recorded 2026-10-29 11:25 UTC. Editing inputs does not change this sample. Names
 | 在如此极寒的天气下，居住在这样的庇护所中生存一晚，你愿意… | 荒… | 21,391 | 3,387 | 3,403 | 2026-10-26 13:30 |
 | 谁能拒绝晚上失眠的时候，刷上一集解压的荒野建造呢… | 荒… | 15,242 | 5,902 | 3,202 | 2026-10-25 13:00 |
 
+## Export plays for the latest 30 posts on each of ten Douyin profiles
+
+Give DataXAPI Douyin profile URLs to export dates, plays, likes and comment counts per post.
+
+Archive replay, 2026-10-12 UTC. One post detail and one play count matched by post ID cost $0.0040 at current rates.
+
+| Post suffix | Published | Plays | Likes | Comments |
+| --- | --- | --- | --- | --- |
+| 72575014 | 2026-10-10 | 7234165 | 171024 | 111 |
+
+List posts with `douyin.users.videos.list` → pass each `id` to `douyin.videos.metrics` for `data.item.metrics.views`. Leave missing plays blank.
+
+At $0.0020 per page and $0.0020 per play lookup, the default profile costs at most $0.0660 for 3 pages and 30 lookups.
+
+[Get an API key](https://dataxapi.com/console/keys/), set `DATAXAPI_API_KEY`, save as `recipe.py` and run `python3 recipe.py > videos.csv`.
+
+```python
+import csv, json, os, re, sys, time
+from decimal import Decimal
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+spent = Decimal(0)
+
+def get(path, **params):
+    global spent
+    url = "https://api.dataxapi.com/v1/" + path + "?" + urlencode(params)
+    req = Request(url, headers={"Authorization": "Bearer " + key,
+                                "X-Max-Price": "0.002"})
+    time.sleep(1.1)
+    try:
+        with urlopen(req, timeout=150) as response:
+            body = json.load(response)
+    except HTTPError as e:
+        body = json.load(e)
+        spent += Decimal(str(body.get("amount") or 0))
+        print(path, body.get("code"), body.get("why"), file=sys.stderr)
+        e.why = body.get("why")
+        raise
+    spent += Decimal(str(body["meta"]["billing"]["amount"]))
+    return body
+
+def safe(value):
+    if isinstance(value, str) and re.match(r"\s*[=+@＝＋－＠-]", value):
+        return "'" + value
+    return value
+
+def pages(path, limit, **params):
+    for _ in range(limit):
+        body = get(path, **params)
+        yield body["data"]["items"]
+        cursor = (body.get("page") or {}).get("next_cursor")
+        if not cursor:
+            return
+        params["cursor"] = cursor
+    print("Page cap:", path, file=sys.stderr)
+
+profiles = list(dict.fromkeys(sys.argv[1:] or ["https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8"]))
+if len(profiles) > 10:
+    sys.exit("Supply up to ten profile URLs")
+out = csv.writer(sys.stdout)
+out.writerow(["profile", "id", "published_at", "views", "likes", "comments"])
+for url in profiles:
+    posts = {}
+    for batch in pages("douyin/users/videos/list", 3, url=url, view="full"):
+        for v in batch:
+            if v.get("published_at"):
+                posts[v["id"]] = v
+        if sum(v.get("is_pinned") is False for v in posts.values()) >= 30:
+            break
+    latest = sorted(posts.values(), key=lambda v: v["published_at"], reverse=True)
+    for v in latest[:30]:
+        m = v.get("metrics") or {}
+        try:
+            item = get("douyin/videos/metrics", id=v["id"])["data"]["item"]
+            views = (item.get("metrics") or {}).get("views")
+        except HTTPError as e:
+            if e.code != 404 and e.code < 500:
+                raise
+            views = None
+        out.writerow([safe(url), v["id"], v["published_at"], views,
+                      m.get("likes"), m.get("comments")])
+print("USD", spent, file=sys.stderr)
+```
+
+```bash
+curl -sS -G 'https://api.dataxapi.com/v1/douyin/users/videos/list' \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'url=https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8'
+```
+
+Pass up to ten quoted profile URLs after `recipe.py`. Ten profiles cost at most $0.66. Deduplicate by post `id`. Stop at 30 unpinned posts or three pages. Sort dated posts including pinned ones by `published_at` and take the newest 30.
+
+Read `metrics.likes` and `metrics.comments` from the list. Check the terminal for errors. For new posts only, restart at page one and skip old IDs before looking up plays. For completion rates, use the creator dashboard.
+
+Keep the original parameters and pass `page.next_cursor` as `cursor`. Stop at the end or the cap. Import ID columns as text.
+
+Run locally with Python 3.9 or later. No platform login is needed. Without arguments the script uses the sample input. The separate curl example makes just the first request and is billed separately.
+
 ## Tested: how many pages it takes to get all of an account's videos
 
 No Douyin account or login is needed: a profile link is enough. Two accounts we read in December 2026:

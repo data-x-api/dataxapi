@@ -24,6 +24,107 @@
 | 在如此极寒的天气下，居住在这样的庇护所中生存一晚，你愿意… | 荒… | 21,391 | 3,387 | 3,403 | 2026-10-26 13:30 |
 | 谁能拒绝晚上失眠的时候，刷上一集解压的荒野建造呢… | 荒… | 15,242 | 5,902 | 3,202 | 2026-10-25 13:00 |
 
+## 从 10 个抖音主页导出各自最近 30 条作品的播放量
+
+给 DataXAPI 抖音主页链接，导出每条作品的发布时间、播放、赞和评论数。
+
+2026-10-12 UTC 存档回放。按作品编号匹配作品详情和播放量，各查一次，按现价共 $0.0040。
+
+| 作品尾号 | 发布日期 | 播放 | 赞 | 评论 |
+| --- | --- | --- | --- | --- |
+| 72575014 | 2026-10-10 | 7234165 | 171024 | 111 |
+
+`douyin.users.videos.list` 列作品 → 把作品 `id` 传给 `douyin.videos.metrics` 取 `data.item.metrics.views`。拿不到播放量时留空。
+
+列表每页 $0.0020，播放量每条 $0.0020。默认 1 个主页最多 3 页加 30 次查播放，共 $0.0660。
+
+[获取 API Key](https://dataxapi.com/zh/console/keys/)，设为环境变量 `DATAXAPI_API_KEY`。保存为 `recipe.py`，运行 `python3 recipe.py > videos.csv`。
+
+```python
+import csv, json, os, re, sys, time
+from decimal import Decimal
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+spent = Decimal(0)
+
+def get(path, **params):
+    global spent
+    url = "https://api.dataxapi.com/v1/" + path + "?" + urlencode(params)
+    req = Request(url, headers={"Authorization": "Bearer " + key,
+                                "X-Max-Price": "0.002"})
+    time.sleep(1.1)
+    try:
+        with urlopen(req, timeout=150) as response:
+            body = json.load(response)
+    except HTTPError as e:
+        body = json.load(e)
+        spent += Decimal(str(body.get("amount") or 0))
+        print(path, body.get("code"), body.get("why"), file=sys.stderr)
+        e.why = body.get("why")
+        raise
+    spent += Decimal(str(body["meta"]["billing"]["amount"]))
+    return body
+
+def safe(value):
+    if isinstance(value, str) and re.match(r"\s*[=+@＝＋－＠-]", value):
+        return "'" + value
+    return value
+
+def pages(path, limit, **params):
+    for _ in range(limit):
+        body = get(path, **params)
+        yield body["data"]["items"]
+        cursor = (body.get("page") or {}).get("next_cursor")
+        if not cursor:
+            return
+        params["cursor"] = cursor
+    print("Page cap:", path, file=sys.stderr)
+
+profiles = list(dict.fromkeys(sys.argv[1:] or ["https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8"]))
+if len(profiles) > 10:
+    sys.exit("Supply up to ten profile URLs")
+out = csv.writer(sys.stdout)
+out.writerow(["profile", "id", "published_at", "views", "likes", "comments"])
+for url in profiles:
+    posts = {}
+    for batch in pages("douyin/users/videos/list", 3, url=url, view="full"):
+        for v in batch:
+            if v.get("published_at"):
+                posts[v["id"]] = v
+        if sum(v.get("is_pinned") is False for v in posts.values()) >= 30:
+            break
+    latest = sorted(posts.values(), key=lambda v: v["published_at"], reverse=True)
+    for v in latest[:30]:
+        m = v.get("metrics") or {}
+        try:
+            item = get("douyin/videos/metrics", id=v["id"])["data"]["item"]
+            views = (item.get("metrics") or {}).get("views")
+        except HTTPError as e:
+            if e.code != 404 and e.code < 500:
+                raise
+            views = None
+        out.writerow([safe(url), v["id"], v["published_at"], views,
+                      m.get("likes"), m.get("comments")])
+print("USD", spent, file=sys.stderr)
+```
+
+```bash
+curl -sS -G 'https://api.dataxapi.com/v1/douyin/users/videos/list' \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'url=https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8'
+```
+
+在 `recipe.py` 后传最多 10 个加引号的主页链接，10 个主页最多 $0.66。按作品 `id` 去重，凑够 30 条非置顶或读到第 3 页停。置顶也按 `published_at` 参与排序，取有日期的最近 30 条。
+
+赞和评论读列表的 `metrics.likes`、`metrics.comments`。报错看终端。只看新作品时从头查列表，查播放前跳过旧表里的作品编号。需要后台完播率时，这张表不适用。
+
+翻页时保留原参数，把 `page.next_cursor` 作为 `cursor` 传回。没有下一页或达到上限就停。导入表格时把编号列设为文本。
+
+用 Python 3.9 或以上版本在本机运行，无需登录内容平台。无参数时使用示例输入。curl 只演示首个请求，单独运行另计。
+
 ## 实测：取完一个账号的作品要翻几页
 
 不用登录抖音，也不用抖音账号，有主页链接就能取。2026 年 12 月我们取过的两个账号：

@@ -24,6 +24,126 @@ Recorded 2026-10-12 18:43 UTC. Editing inputs does not change this sample. Names
 | tim,和lks一起出一期互相锐评对方的图一乐！这个点子怎么样？… | 头… | 231 | 4 | 2026-10-09 10:13 |
 | 强烈建议Tim去搞个自动炒菜机，上次关注这个行业已经是五六年前了… | 怪… | 692 | 60 | 2026-10-09 09:19 |
 
+## Export Bilibili comments and nested replies to separate CSV files
+
+Give DataXAPI full Bilibili video URLs to split comments and replies into two tables linked by BV number and thread ID.
+
+Archive replay, 2026-10-12 UTC. The reply recording included the root and 18 replies. IDs show the last eight digits. One page each of comments and replies would cost $0.0040 at current rates.
+
+| Root | ID | Parent | Likes |
+| --- | --- | --- | --- |
+| 63705296 | 63705296 |  | 279 |
+| 63705296 | 81489504 | 63705296 | 0 |
+| 63705296 | 26347969 | 63705296 | 37 |
+| 63705296 | 49387953 | 63705296 | 6 |
+
+List comments with `bilibili.videos.comments.list` → pass BV number `post_id` and comment `id` to `bilibili.comments.replies.list`.
+
+At $0.0020 per comment page and $0.0020 per reply page, the default video costs at most $0.0440 for 2 + 10 × 2 pages.
+
+[Get an API key](https://dataxapi.com/console/keys/), set `DATAXAPI_API_KEY`, save as `recipe.py` and run `python3 recipe.py`.
+
+```python
+import csv, json, os, re, sys, time
+from decimal import Decimal
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+spent = Decimal(0)
+
+def get(path, **params):
+    global spent
+    url = "https://api.dataxapi.com/v1/" + path + "?" + urlencode(params)
+    req = Request(url, headers={"Authorization": "Bearer " + key,
+                                "X-Max-Price": "0.002"})
+    time.sleep(1.1)
+    try:
+        with urlopen(req, timeout=150) as response:
+            body = json.load(response)
+    except HTTPError as e:
+        body = json.load(e)
+        spent += Decimal(str(body.get("amount") or 0))
+        print(path, body.get("code"), body.get("why"), file=sys.stderr)
+        e.why = body.get("why")
+        raise
+    spent += Decimal(str(body["meta"]["billing"]["amount"]))
+    return body
+
+def safe(value):
+    if isinstance(value, str) and re.match(r"\s*[=+@＝＋－＠-]", value):
+        return "'" + value
+    return value
+
+def pages(path, limit, **params):
+    for _ in range(limit):
+        body = get(path, **params)
+        yield body["data"]["items"]
+        cursor = (body.get("page") or {}).get("next_cursor")
+        if not cursor:
+            return
+        params["cursor"] = cursor
+    print("Page cap:", path, file=sys.stderr)
+
+links = sys.argv[1:] or ["https://www.bilibili.com/video/BV1ECeJ65EZS"]
+videos = {}
+for link in links:
+    match = re.search(r"/video/(BV1[a-zA-Z0-9]{9})", link)
+    if not match:
+        sys.exit("Use full video URLs: " + link)
+    videos[match[1]] = link
+if len(videos) > 40:
+    sys.exit("Supply up to 40 videos")
+
+def export(vid, link, main, replies):
+    def write(out, c, root):
+        out.writerow([safe(link), vid, root, c["id"], c.get("parent_id"),
+                      (c.get("metrics") or {}).get("likes"), safe(c.get("text"))])
+
+    top = {}
+    for batch in pages("bilibili/videos/comments/list", 2, id=vid, sort="popular"):
+        top.update((c["id"], c) for c in batch)
+    roots = list(top.values())[:10]
+    if len(top) > len(roots):
+        print("Thread cap:", vid, file=sys.stderr)
+    seen = set()
+    for c in roots:
+        write(main, c, c["id"])
+        if (c.get("metrics") or {}).get("comments") == 0:
+            continue
+        for batch in pages("bilibili/comments/replies/list", 2,
+                           post_id=vid, id=c["id"]):
+            for r in batch:
+                if r["id"] not in seen:
+                    write(replies, r, c["id"])
+                    seen.add(r["id"])
+
+header = ["url", "video", "root", "id", "parent", "likes", "text"]
+with open("comments.csv", "w", encoding="utf-8-sig", newline="") as a, \
+     open("replies.csv", "w", encoding="utf-8-sig", newline="") as b:
+    main, replies = csv.writer(a), csv.writer(b)
+    main.writerow(header)
+    replies.writerow(header)
+    for vid, link in videos.items():
+        export(vid, link, main, replies)
+print("USD", spent, file=sys.stderr)
+```
+
+```bash
+curl -sS -G 'https://api.dataxapi.com/v1/bilibili/videos/comments/list' \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  -d id=BV1ECeJ65EZS -d sort=popular
+```
+
+Pass up to 40 quoted URLs after `recipe.py` for at most $1.76. Deduplicate by BV number. Read two pages by popularity and write the first ten distinct threads to `comments.csv`. Skip this sample for a full archive.
+
+Skip zero replies and write up to two pages per thread to `replies.csv`. Join on `root` and use `parent` for the direct reply target. Each run replaces both files. Rerun in a fresh folder and exclude previous (video, id) pairs to keep new rows. Popular threads can change.
+
+Keep the original parameters and pass `page.next_cursor` as `cursor`. Stop at the end or the cap. Import ID columns as text.
+
+Run locally with Python 3.9 or later. No platform login is needed. Without arguments the script uses the sample input. The separate curl example makes just the first request and is billed separately.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
