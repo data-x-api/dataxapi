@@ -20,6 +20,7 @@ Find the job you want done. Each guide says in its first paragraph whether it ca
 | Check whether ChatGPT, Perplexity and Gemini recommend a brand, and whom they cite | [One command, three assistants](is-my-brand-recommended-by-chatgpt.md) | 20 questions to all three $0.174 |
 | Save the sources ChatGPT cites for one question | [Example script](https://github.com/data-x-api/dataxapi/tree/main/examples/ai-answers/) | $0.00216 a question |
 | Check one question for your own site | [Web tool](https://dataxapi.com/tools/ai-citation-checker/?ref=gh-dataxapi) | 3 questions a day free |
+| Compare estimated monthly visits and the share of traffic from AI assistants across up to 100 sites | [seo-research-skills](https://github.com/data-x-api/seo-research-skills) | $0.002 per site, $0.20 for 100 |
 | **App reviews** | | |
 | Export App Store and Google Play reviews to CSV | [One command, both stores](export-app-store-google-play-reviews.md) | 200 from Google Play $0.015; 500 from the App Store $0.051 |
 | Export the latest 100 reviews of an app | [Web tool](https://dataxapi.com/tools/app-review-export/?ref=gh-dataxapi) | 3 exports a day free |

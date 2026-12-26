@@ -48,6 +48,7 @@
 | 给 AI Agent 加联网搜索 | [官网问答](https://dataxapi.com/zh/answers/web-search-api-for-ai-agents/?ref=gh-dataxapi) | 每千次 $0.90 起 |
 | 必应搜索 API 停了，换一个 | [20 行代码换掉旧接口](../answers/bing-search-api-alternative.md) | 每千次：Google 或 Brave 结果 $0.90，必应结果 $4.50 |
 | 给一个网址，截整页长图 | [官网问答](https://dataxapi.com/zh/answers/website-screenshot-api/?ref=gh-dataxapi) | 一张 $0.00234 |
+| 比较最多 100 个竞品网站的月访问量估算和来自 AI 助手的流量占比 | [seo-research-skills](https://github.com/data-x-api/seo-research-skills) | 每站 $0.002，100 站 $0.20 |
 | **应用评价** | | |
 | 批量导出 App Store、Google Play 评价，按版本看差评 | [一条命令存成 CSV](export-app-store-google-play-reviews.md) | Google Play 200 条 $0.015；App Store 500 条 $0.051 |
 | 导出一个应用最近 100 条评价 | [网页工具](https://dataxapi.com/zh/tools/app-review-export/?ref=gh-dataxapi) | 每天免费 3 次 |
