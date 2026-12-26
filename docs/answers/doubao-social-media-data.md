@@ -1,6 +1,6 @@
 # Can Doubao get Douyin, Xiaohongshu and WeChat data? Add a custom plugin in its desktop app
 
-4 fields and it reads them: in the Doubao desktop app, 插件·技能·伙伴 on the left → + at the top right → new custom plugin, transport HTTP, server URL https://api.dataxapi.com/mcp, header Authorization set to Bearer and your key; then ask in words in a task, a page of Douyin video search at $0.02. The free trial covers up to 333 calls; a failed call is not charged.
+4 fields and it reads them: in the Doubao desktop app, 插件·技能·伙伴 on the left → + at the top right → new custom plugin, transport HTTP, server URL https://api.dataxapi.com/mcp, header Authorization set to Bearer and your key; then ask in words in a task, a page of Douyin video search at $0.02. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -76,4 +76,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/doubao-social-media-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/doubao-social-media-data/

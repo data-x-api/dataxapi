@@ -1,6 +1,6 @@
 # How to find the Xiaohongshu notes of the last week with the most comments or saves, videos or image notes alone
 
-1 call, 20 notes a page: xiaohongshu.notes.search with a keyword, sort=most_comments or sort=most_favorites, published_within=week for the last week and type=video or image for one kind, at $0.02 a page. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call, 20 notes a page: xiaohongshu.notes.search with a keyword, sort=most_comments or sort=most_favorites, published_within=week for the last week and type=video or image for one kind, at $0.02 a page. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -73,4 +73,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-search-most-comments-favorites/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-search-most-comments-favorites/

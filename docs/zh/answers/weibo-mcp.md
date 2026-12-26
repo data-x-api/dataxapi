@@ -1,6 +1,6 @@
 # 微博 MCP：在 Claude、Cursor 里查微博和热搜
 
-DataXAPI 的 MCP 服务里有十几个微博接口：实时搜索、微博全文、评论和回复、点赞用户、账号和粉丝、热搜榜。接进 Claude、Cursor 或 ChatGPT 后用一句话查，每次 $0.002，不用你的微博账号。免费试用，最多 333 次；失败不收费。
+DataXAPI 的 MCP 服务里有十几个微博接口：实时搜索、微博全文、评论和回复、点赞用户、账号和粉丝、热搜榜。接进 Claude、Cursor 或 ChatGPT 后用一句话查，每次 $0.002，不用你的微博账号。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -75,4 +75,4 @@ npx dataxapi call weibo.posts.search 'query=新能源汽车' --pages 5 --max-spe
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/weibo-mcp/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/weibo-mcp/

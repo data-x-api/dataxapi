@@ -1,6 +1,6 @@
 # How does WorkBuddy get WeChat, Douyin and Xiaohongshu data? Connect one MCP server
 
-3 steps: in WorkBuddy's Plugins → MCP servers → Configure MCP add DataXAPI with the address https://api.dataxapi.com/mcp and the header Authorization set to Bearer and your key, save, and ask in words; finding an Official Account, listing its articles and reading 3 is 5 calls, an article at $0.02. The free trial covers up to 333 calls; a failed call is not charged.
+3 steps: in WorkBuddy's Plugins → MCP servers → Configure MCP add DataXAPI with the address https://api.dataxapi.com/mcp and the header Authorization set to Bearer and your key, save, and ask in words; finding an Official Account, listing its articles and reading 3 is 5 calls, an article at $0.02. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -97,4 +97,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/workbuddy-social-media-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/workbuddy-social-media-data/

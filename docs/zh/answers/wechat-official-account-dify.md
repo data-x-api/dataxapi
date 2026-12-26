@@ -1,6 +1,6 @@
 # Dify 怎么接公众号数据（MCP）
 
-有 2 种接法：在 Dify 的集成（Integrations）、工具（Tools）、MCP 里添加 https://api.dataxapi.com/mcp，请求头带 Key，Agent 就能读公众号；或者用工作流的 HTTP 请求节点调文章列表接口，每个号 $0.02。查到一个号、列出文章、读其中 3 篇是 $0.1，模型的费用另算。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+有 2 种接法：在 Dify 的集成（Integrations）、工具（Tools）、MCP 里添加 https://api.dataxapi.com/mcp，请求头带 Key，Agent 就能读公众号；或者用工作流的 HTTP 请求节点调文章列表接口，每个号 $0.02。查到一个号、列出文章、读其中 3 篇是 $0.1，模型的费用另算。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -85,4 +85,4 @@ npx dataxapi call wechat.accounts.search 'query=36氪' --pages 5 --max-spend 0.1
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-dify/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-dify/

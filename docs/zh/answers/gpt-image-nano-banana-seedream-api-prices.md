@@ -1,6 +1,6 @@
 # GPT Image、Nano Banana、即梦生图 API 每张多少钱？
 
-DataXAPI 按张收费，用同一个 Key 就能换模型：GPT Image $0.00474 起，Nano Banana $0.0336 起，即梦 Seedream $0.035 起。价格随版本、尺寸和画质变，下面是每一档的单价。免费试用，最多 333 次；失败不收费。
+DataXAPI 按张收费，用同一个 Key 就能换模型：GPT Image $0.00474 起，Nano Banana $0.0336 起，即梦 Seedream $0.035 起。价格随版本、尺寸和画质变，下面是每一档的单价。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -102,4 +102,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/gpt-image-nano-banana-seedream-api-prices/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/gpt-image-nano-banana-seedream-api-prices/

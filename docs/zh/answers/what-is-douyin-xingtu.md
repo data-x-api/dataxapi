@@ -1,6 +1,6 @@
 # 抖音星图是什么？通过 API 能拿到哪些达人数据？
 
-星图是抖音营销生态的服务平台，品牌和代理商在这里找达人、看报价、下商单。DataXAPI 按星图达人编号取达人资料、报价、粉丝画像、传播数据和星图评分，不用登录你的星图账号。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+星图是抖音营销生态的服务平台，品牌和代理商在这里找达人、看报价、下商单。DataXAPI 按星图达人编号取达人资料、报价、粉丝画像、传播数据和星图评分，不用登录你的星图账号。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -85,4 +85,4 @@ npx dataxapi call douyin.xingtu.creators.search 'query=美食' --pages 5 --max-s
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/what-is-douyin-xingtu/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/what-is-douyin-xingtu/

@@ -1,6 +1,6 @@
 # Social listening API for China: one keyword across Weibo, Douyin, Xiaohongshu and more
 
-Use DataXAPI's Keyword search and mentions: give a brand or keyword and it searches Weibo, Douyin, Xiaohongshu, Bilibili, Kuaishou, Zhihu, WeChat Channels and more at once, in one response shape, for an AI to judge positive or negative. Weibo, Douyin and Bilibili together are 3 calls, at most $0.024; each platform's search endpoint can also be called on its own. The free trial covers up to 333 calls; a failed call is not charged.
+Use DataXAPI's Keyword search and mentions: give a brand or keyword and it searches Weibo, Douyin, Xiaohongshu, Bilibili, Kuaishou, Zhihu, WeChat Channels and more at once, in one response shape, for an AI to judge positive or negative. Weibo, Douyin and Bilibili together are 3 calls, at most $0.024; each platform's search endpoint can also be called on its own. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -96,4 +96,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/social-listening-api-china/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/social-listening-api-china/

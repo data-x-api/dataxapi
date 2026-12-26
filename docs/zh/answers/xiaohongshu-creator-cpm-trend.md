@@ -1,6 +1,6 @@
 # 小红书博主的 CPM 每天怎么变？蒲公英核心数据趋势怎么拿
 
-用 xiaohongshu.pgy.creators.costs.history，传蒲公英博主编号，一次 $0.04：返回近 30 天或 90 天每天的 CPM、CPE、CPV、外溢进店单价和单篇笔记曝光、阅读、互动中位数，以及整段的汇总，可看日常或合作口径。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+用 xiaohongshu.pgy.creators.costs.history，传蒲公英博主编号，一次 $0.04：返回近 30 天或 90 天每天的 CPM、CPE、CPV、外溢进店单价和单篇笔记曝光、阅读、互动中位数，以及整段的汇总，可看日常或合作口径。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -55,4 +55,4 @@ npx dataxapi call xiaohongshu.pgy.creators.metrics 'id=5c0017ef6b58b740c92463fb'
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-creator-cpm-trend/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-creator-cpm-trend/

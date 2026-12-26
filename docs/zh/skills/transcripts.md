@@ -95,4 +95,4 @@ dataxapi run transcripts platform=tiktok links=https://www.tiktok.com/@nasa/vide
 
 ---
 
-按目录修订号 2ab257e9aaf88344、价目版本 161生成。 [网页版](https://dataxapi.com/zh/skills/transcripts/?ref=gh-answers)
+按目录修订号 bcc5f20474afd972、价目版本 169生成。 [网页版](https://dataxapi.com/zh/skills/transcripts/?ref=gh-answers)

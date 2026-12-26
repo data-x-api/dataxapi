@@ -1,6 +1,6 @@
 # Social media data APIs for X, TikTok, Instagram, YouTube and Reddit: price per 1,000 posts across services
 
-1,000 posts or videos from each of the five platforms come to $0.05 (a YouTube search) up to $0.168 (an Instagram account's posts) with DataXAPI, on one key, paid by the call with no subscription. The most-used Apify programs charge $1.15 to $4.00 per 1,000 on its free plan, Bright Data $1.50. The platforms' own APIs: X charges $5 per 1,000; YouTube is free within a daily quota; TikTok's, Instagram's and Reddit's take a review or are closed to commercial use (each read on its own pages on 2026-12-03). The free trial covers up to 333 calls; a failed call is not charged.
+1,000 posts or videos from each of the five platforms come to $0.05 (a YouTube search) up to $0.168 (an Instagram account's posts) with DataXAPI, on one key, paid by the call with no subscription. The most-used Apify programs charge $1.15 to $4.00 per 1,000 on its free plan, Bright Data $1.50. The platforms' own APIs: X charges $5 per 1,000; YouTube is free within a daily quota; TikTok's, Instagram's and Reddit's take a review or are closed to commercial use (each read on its own pages on 2026-12-03). The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -137,4 +137,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/social-media-data-api-price-per-1000-posts/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/social-media-data-api-price-per-1000-posts/

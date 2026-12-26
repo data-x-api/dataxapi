@@ -1,6 +1,6 @@
 # Xiaohongshu creator follower growth: followers day by day
 
-Call xiaohongshu.pgy.creators.followers.history with the creator's PGY ID, at $0.04 a call: it returns the follower count of each of the last 30 or 60 days, with the net gain over the period and that gain as a share. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Call xiaohongshu.pgy.creators.followers.history with the creator's PGY ID, at $0.04 a call: it returns the follower count of each of the last 30 or 60 days, with the net gain over the period and that gain as a share. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -67,4 +67,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-creator-follower-growth/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-creator-follower-growth/

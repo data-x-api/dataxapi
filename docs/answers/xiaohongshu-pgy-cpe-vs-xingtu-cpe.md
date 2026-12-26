@@ -1,6 +1,6 @@
 # What is CPE on Xiaohongshu PGY and on Douyin Xingtu?
 
-Both are a cost per engagement, but they divide different amounts. PGY's post-campaign CPE divides all the ad spend on a note by its interactions; Xingtu's divides the task amount by likes, comments and shares. The two figures are not to be compared directly. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Both are a cost per engagement, but they divide different amounts. PGY's post-campaign CPE divides all the ad spend on a note by its interactions; Xingtu's divides the task amount by likes, comments and shares. The two figures are not to be compared directly. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -74,4 +74,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-pgy-cpe-vs-xingtu-cpe/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-pgy-cpe-vs-xingtu-cpe/

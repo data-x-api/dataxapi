@@ -1,6 +1,6 @@
 # Xiaohongshu trending notes: getting the viral notes by API
 
-Call xiaohongshu.pgy.notes.trending for the trending notes of PGY's content square, 34 a call at $0.04, with no ID needed: 8 boards (Xiaohongshu hot, product seeding, e-commerce promotion, PGY sponsored and more), the whole board or one keyword's notes, over the last 3, 7, 14 or 30 days, each with reads, likes, saves, comments and the creator. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Call xiaohongshu.pgy.notes.trending for the trending notes of PGY's content square, 34 a call at $0.04, with no ID needed: 8 boards (Xiaohongshu hot, product seeding, e-commerce promotion, PGY sponsored and more), the whole board or one keyword's notes, over the last 3, 7, 14 or 30 days, each with reads, likes, saves, comments and the creator. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -75,4 +75,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-trending-notes-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-trending-notes-api/

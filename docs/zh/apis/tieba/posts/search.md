@@ -99,7 +99,7 @@
 | 一次调用（一页）最高扣费 | $0.0210 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 10 页：一次请求最多 $0.21；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-24 22:54 UTC，按价目版本 161，2026-12-24 22:45 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -348,7 +348,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 其他平台的社交媒体数据：[抖音话题视频](https://dataxapi.com/zh/apis/douyin/hashtags/videos/list/)、[B站用户投稿](https://dataxapi.com/zh/apis/bilibili/users/videos/list/)、[B站视频详情](https://dataxapi.com/zh/apis/bilibili/videos/get/)、[B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search/)、[B站综合热门](https://dataxapi.com/zh/apis/bilibili/videos/trending/)、[抖音巨量算数达人热门视频](https://dataxapi.com/zh/apis/douyin/index/creators/videos/list/)、[抖音巨量算数关键词热门视频](https://dataxapi.com/zh/apis/douyin/index/videos/search/)、[抖音用户视频](https://dataxapi.com/zh/apis/douyin/users/videos/list/)、[抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get/)、[抖音视频播放量](https://dataxapi.com/zh/apis/douyin/videos/metrics/)、[抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related/)、[抖音视频搜索](https://dataxapi.com/zh/apis/douyin/videos/search/)、[抖音视频榜](https://dataxapi.com/zh/apis/douyin/videos/trending/)、[快手用户作品](https://dataxapi.com/zh/apis/kuaishou/users/videos/list/)、[快手作品详情](https://dataxapi.com/zh/apis/kuaishou/videos/get/)、[快手视频搜索](https://dataxapi.com/zh/apis/kuaishou/videos/search/)、[Telegram 频道消息](https://dataxapi.com/zh/apis/telegram/channels/messages/list/)、[Telegram 单条消息](https://dataxapi.com/zh/apis/telegram/messages/get/)、[X 社群帖子](https://dataxapi.com/zh/apis/x/communities/posts/list/)、[X 列表帖子](https://dataxapi.com/zh/apis/x/lists/posts/list/)、[X 长文详情](https://dataxapi.com/zh/apis/x/posts/article/get/)、[X 帖子详情](https://dataxapi.com/zh/apis/x/posts/get/)、[Facebook 主页帖子](https://dataxapi.com/zh/apis/facebook/pages/posts/list/)、[Facebook 帖子详情](https://dataxapi.com/zh/apis/facebook/posts/get/)、[LinkedIn 公司帖子](https://dataxapi.com/zh/apis/linkedin/companies/posts/list/)、[LinkedIn 帖子详情](https://dataxapi.com/zh/apis/linkedin/posts/get/)、[LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search/)、[Threads 帖子详情](https://dataxapi.com/zh/apis/threads/posts/get/)、[Threads 帖子搜索](https://dataxapi.com/zh/apis/threads/posts/search/)、[Threads 用户帖子](https://dataxapi.com/zh/apis/threads/users/posts/list/)
 
-相关：[社交媒体数据](https://dataxapi.com/zh/categories/social/)、[内容对象的字段](https://dataxapi.com/zh/docs/objects/post/)
+相关：[百度贴吧的全部接口](https://dataxapi.com/zh/apis/tieba/)、[社交媒体数据](https://dataxapi.com/zh/categories/social/)、[内容对象的字段](https://dataxapi.com/zh/docs/objects/post/)
 
 ## 常见问题
 
@@ -366,4 +366,4 @@ $0.0210 一次。一次调用（一页）最高扣费 $0.0210。带 limit 一次
 
 ---
 
-最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/apis/tieba/posts/search/)
+最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/tieba/posts/search/)

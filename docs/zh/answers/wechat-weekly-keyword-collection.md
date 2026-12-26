@@ -1,6 +1,6 @@
 # 怎么让 AI 每周从公众号里收集一类信息（优惠活动、招聘、招标）？
 
-每个关键词每周 1 次起：wechat.posts.search 传关键词、type=article、published_within=week、sort=latest，一页最近一周的公众号文章，$0.02，带标题、摘要、公众号名称、发布时间和链接；要全文再用 wechat_mp.articles.get 逐篇取。DataXAPI 有 7 个微信搜一搜接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+每个关键词每周 1 次起：wechat.posts.search 传关键词、type=article、published_within=week、sort=latest，一页最近一周的公众号文章，$0.02，带标题、摘要、公众号名称、发布时间和链接；要全文再用 wechat_mp.articles.get 逐篇取。DataXAPI 有 7 个微信搜一搜接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -75,4 +75,4 @@ npx dataxapi call wechat.posts.search 'query=咖啡店开业' --pages 5 --max-sp
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-weekly-keyword-collection/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-weekly-keyword-collection/

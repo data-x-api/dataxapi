@@ -1,6 +1,6 @@
 # Google Scholar API: papers, citations and PDFs by keyword
 
-Google Scholar has no official API and offers no bulk access. DataXAPI searches it by keyword: 10 papers a page with title, year, publication, citation count, snippet and PDF link, for $0.002 a call or $2.00 for 1,000. The free trial covers up to 333 calls; a failed call is not charged.
+Google Scholar has no official API and offers no bulk access. DataXAPI searches it by keyword: 10 papers a page with title, year, publication, citation count, snippet and PDF link, for $0.002 a call or $2.00 for 1,000. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -106,4 +106,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/google-scholar-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/google-scholar-api/

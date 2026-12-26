@@ -1,6 +1,6 @@
 # Where do you see WeChat Channels plays? What can be had of someone else's Channels videos
 
-4 figures can be had, plays cannot: Channels does not show plays to viewers, and an author sees their own in the Channels assistant. For anyone's video, wechat_channels.videos.metrics gives likes, comments, shares and saves by video ID, at $0.015 a call; the video list and detail add the time and length. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+4 figures can be had, plays cannot: Channels does not show plays to viewers, and an author sees their own in the Channels assistant. For anyone's video, wechat_channels.videos.metrics gives likes, comments, shares and saves by video ID, at $0.015 a call; the video list and detail add the time and length. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -79,4 +79,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-channels-play-count/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-channels-play-count/

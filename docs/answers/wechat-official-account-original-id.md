@@ -1,6 +1,6 @@
 # What is a WeChat Official Account's original ID (gh_)?
 
-The original ID is the fixed ID of a WeChat Official Account (公众号), starting with gh_, like gh_0123456789ab (made up). It is not the account's name; DataXAPI's account endpoints take it as id, and an article's author.id gives it. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+The original ID is the fixed ID of a WeChat Official Account (公众号), starting with gh_, like gh_0123456789ab (made up). It is not the account's name; DataXAPI's account endpoints take it as id, and an article's author.id gives it. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -76,4 +76,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-official-account-original-id/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-official-account-original-id/

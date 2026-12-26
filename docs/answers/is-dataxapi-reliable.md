@@ -1,6 +1,6 @@
 # Is DataXAPI legit and reliable? What you can check yourself
 
-Five things you can check and control: a failed call is not charged, the status page is public, each key can have a spending limit, X-Max-Price caps what one call may spend, and Idempotency-Key keeps a call from being charged twice. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Five things you can check and control: a failed call is not charged, the status page is public, each key can have a spending limit, X-Max-Price caps what one call may spend, and Idempotency-Key keeps a call from being charged twice. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -14,7 +14,7 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 ## What you can check and control
 
-Each of these can be tried on the free credit before you top up.
+Use the trial credit before you top up. The [status page](https://dataxapi.com/status/?ref=gh-answers) measures the time endpoints accept calls over 30 days. The [terms](https://dataxapi.com/terms/?ref=gh-answers) provide no uptime SLA or automatic compensation for outages.
 
 | What | How it works |
 | --- | --- |
@@ -84,4 +84,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/is-dataxapi-reliable/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/is-dataxapi-reliable/

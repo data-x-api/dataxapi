@@ -1,6 +1,6 @@
 # Which creators has a competitor paid on Xiaohongshu? Working back from reported sponsored notes
 
-3 steps: xiaohongshu.notes.search for the competitor's brand name, newest first, at $0.02 a page, keeping the notes with ext.is_sponsored true; xiaohongshu.pgy.notes.get for each, to confirm the brand and read impressions and reads; then the creator's rates. It covers the reported notes that search finds. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+3 steps: xiaohongshu.notes.search for the competitor's brand name, newest first, at $0.02 a page, keeping the notes with ext.is_sponsored true; xiaohongshu.pgy.notes.get for each, to confirm the brand and read impressions and reads; then the creator's rates. It covers the reported notes that search finds. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -76,4 +76,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-competitor-sponsored-creators/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-competitor-sponsored-creators/

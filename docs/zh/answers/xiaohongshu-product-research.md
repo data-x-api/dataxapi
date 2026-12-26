@@ -1,6 +1,6 @@
 # 小红书选品怎么查：哪些单品卖得好、买家怎么说
 
-1 个品类词约 $0.14：xiaohongshu.shop.products.search 查商品的价格和已售件数，xiaohongshu.shop.products.reviews.list 取前 5 件的买家评价，xiaohongshu.notes.search 看这个词下的笔记。每次都是 $0.02。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 个品类词约 $0.14：xiaohongshu.shop.products.search 查商品的价格和已售件数，xiaohongshu.shop.products.reviews.list 取前 5 件的买家评价，xiaohongshu.notes.search 看这个词下的笔记。每次都是 $0.02。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -83,4 +83,4 @@ npx dataxapi call xiaohongshu.shop.products.search 'query=防晒霜' --pages 5 -
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-product-research/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-product-research/

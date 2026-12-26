@@ -1,6 +1,6 @@
 # Xiaohongshu cost per spillover store visit: what it is and how to get it
 
-The cost per spillover store visit is PGY's estimate of what 1 shop visitor a note brings costs: call xiaohongshu.pgy.creators.costs.metrics with the creator ID and tab=sponsored, at $0.04 a call, for that cost of an image note and of a video note and the share of comparable creators each beats. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+The cost per spillover store visit is PGY's estimate of what 1 shop visitor a note brings costs: call xiaohongshu.pgy.creators.costs.metrics with the creator ID and tab=sponsored, at $0.04 a call, for that cost of an image note and of a video note and the share of comparable creators each beats. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -59,4 +59,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-spillover-store-visit-cost/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-spillover-store-visit-cost/

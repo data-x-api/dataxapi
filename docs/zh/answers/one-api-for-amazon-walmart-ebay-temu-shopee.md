@@ -1,6 +1,6 @@
 # 有没有一个 API 能同时查亚马逊、沃尔玛、eBay、Temu、Shopee？
 
-有。DataXAPI 用一个 Key 查亚马逊、沃尔玛、eBay、Etsy、Temu、Shopee 和速卖通，搜索都返回标题、商品链接和图片，价格的读法也基本一致。同一个词在七家各搜一次，合计 $0.03124。免费试用，最多 333 次；失败不收费。
+有。DataXAPI 用一个 Key 查亚马逊、沃尔玛、eBay、Etsy、Temu、Shopee 和速卖通，搜索都返回标题、商品链接和图片，价格的读法也基本一致。同一个词在七家各搜一次，合计 $0.03124。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -140,4 +140,4 @@ curl -G "https://api.dataxapi.com/v1/temu/products/search" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/one-api-for-amazon-walmart-ebay-temu-shopee/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/one-api-for-amazon-walmart-ebay-temu-shopee/

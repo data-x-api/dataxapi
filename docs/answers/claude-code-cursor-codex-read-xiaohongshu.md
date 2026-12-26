@@ -1,6 +1,6 @@
 # How do Claude Code, Cursor and Codex read Xiaohongshu without cookies?
 
-From $0.02 a call, with no account or cookie of yours: connect DataXAPI's MCP server by pasting one sentence with your key into the agent, and it sets itself up. Then ask in plain words, and it searches notes and reads comments on that key. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+From $0.02 a call, with no account or cookie of yours: connect DataXAPI's MCP server by pasting one sentence with your key into the agent, and it sets itself up. Then ask in plain words, and it searches notes and reads comments on that key. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -74,4 +74,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/claude-code-cursor-codex-read-xiaohongshu/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/claude-code-cursor-codex-read-xiaohongshu/

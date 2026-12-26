@@ -1,6 +1,6 @@
 # 小红书 MCP 报 300011 账号异常、海外服务器跳 rednote 怎么办
 
-300011 是 2026 年 10 月有 xiaohongshu-mcp 用户报告的账号异常，同时收到“疑似使用第三方工具和脚本”的预警；2026-11-03 起又有人实测到，海外 IP 不登录打开笔记页会跳到 rednote.com。只读公开数据的话，DataXAPI 用一把 Key，不用你的账号和 Cookie，一次 $0.02 起。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+300011 是 2026 年 10 月有 xiaohongshu-mcp 用户报告的账号异常，同时收到“疑似使用第三方工具和脚本”的预警；2026-11-03 起又有人实测到，海外 IP 不登录打开笔记页会跳到 rednote.com。只读公开数据的话，DataXAPI 用一把 Key，不用你的账号和 Cookie，一次 $0.02 起。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -79,4 +79,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-mcp-300011/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-mcp-300011/

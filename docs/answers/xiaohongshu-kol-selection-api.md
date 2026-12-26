@@ -1,6 +1,6 @@
 # Choosing Xiaohongshu creators in bulk: building a creator list by API
 
-Call six endpoints by PGY creator ID, $0.04 each: profile and rates, costs, follower summary, audience, metrics and the core figures trend, and join them into one row a creator. Take the IDs from the PGY creator search; a failed call is not charged. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Call six endpoints by PGY creator ID, $0.04 each: profile and rates, costs, follower summary, audience, metrics and the core figures trend, and join them into one row a creator. Take the IDs from the PGY creator search; a failed call is not charged. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -69,4 +69,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-kol-selection-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-kol-selection-api/

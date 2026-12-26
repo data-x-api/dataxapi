@@ -1,6 +1,6 @@
 # Instagram 数据怎么采集？官方 API、Meta 内容库、爬虫、数据接口怎么选
 
-5 种办法，看你要谁的数据、要多少：自己的专业账号（商家或创作者）用 Instagram 官方 API；做学术研究可以申请 Meta 内容库；别人的公开帖子、评论、用户和 Reels，几十条以内手动看，量大、要定期取，就自己写爬虫或用数据接口。用 DataXAPI，一个账号的帖子一页 12 条 $0.002，一页约 15 条评论 $0.002，不用你的 Instagram 账号。免费试用，最多 333 次；失败不收费。
+5 种办法，看你要谁的数据、要多少：自己的专业账号（商家或创作者）用 Instagram 官方 API；做学术研究可以申请 Meta 内容库；别人的公开帖子、评论、用户和 Reels，几十条以内手动看，量大、要定期取，就自己写爬虫或用数据接口。用 DataXAPI，一个账号的帖子一页 12 条 $0.002，一页约 15 条评论 $0.002，不用你的 Instagram 账号。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -126,4 +126,4 @@ curl -G "https://api.dataxapi.com/v1/instagram/users/posts/list" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-to-collect-instagram-data/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-to-collect-instagram-data/

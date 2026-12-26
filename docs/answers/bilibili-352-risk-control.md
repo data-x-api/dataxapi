@@ -1,6 +1,6 @@
 # What does Bilibili's -352 error mean?
 
--352 is the code Bilibili's web API answers with beside the message 风控校验失败 (risk control check failed). We found no public explanation from Bilibili; open-source tools report it on an account's videos, tied to the IP and session. With a data API you do not handle it: a page of an account's videos is $0.002, and you send only your key and the user's number. DataXAPI reads Bilibili with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+-352 is the code Bilibili's web API answers with beside the message 风控校验失败 (risk control check failed). We found no public explanation from Bilibili; open-source tools report it on an account's videos, tied to the IP and session. With a data API you do not handle it: a page of an account's videos is $0.002, and you send only your key and the user's number. DataXAPI reads Bilibili with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -79,4 +79,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/bilibili-352-risk-control/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/bilibili-352-risk-control/

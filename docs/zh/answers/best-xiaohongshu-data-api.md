@@ -1,6 +1,6 @@
 # 小红书数据接口哪个好？官方开放平台、第三方接口、自己爬怎么选
 
-小红书开放平台目前只开放用户基本信息，读笔记的权限还写着规划中。所以要公开笔记和评论只有两条路：自己爬，或者用第三方接口。DataXAPI 有 30 个小红书接口，一把 Key 就能调，不用你的账号和 Cookie。免费试用，最多 333 次；失败不收费。
+小红书开放平台目前只开放用户基本信息，读笔记的权限还写着规划中。所以要公开笔记和评论只有两条路：自己爬，或者用第三方接口。DataXAPI 有 30 个小红书接口，一把 Key 就能调，不用你的账号和 Cookie。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -107,4 +107,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/best-xiaohongshu-data-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/best-xiaohongshu-data-api/

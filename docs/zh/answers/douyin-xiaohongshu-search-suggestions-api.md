@@ -1,6 +1,6 @@
 # 抖音、小红书搜索框的联想词（下拉词）怎么用 API 批量取？
 
-抖音用 douyin.keywords.related，小红书用 xiaohongshu.keywords.related：传 1 个词，返回这个平台搜索框里输入它时给的约 10 个联想词和名次，各一次 $0.02；微信搜一搜用 wechat.keywords.related。免费试用，最多 333 次；失败不收费。
+抖音用 douyin.keywords.related，小红书用 xiaohongshu.keywords.related：传 1 个词，返回这个平台搜索框里输入它时给的约 10 个联想词和名次，各一次 $0.02；微信搜一搜用 wechat.keywords.related。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -62,4 +62,4 @@ npx dataxapi call wechat.keywords.related 'keyword=咖啡'
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-xiaohongshu-search-suggestions-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-xiaohongshu-search-suggestions-api/

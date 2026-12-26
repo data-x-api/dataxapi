@@ -1,6 +1,6 @@
 # 千问办公怎么查小红书、抖音、公众号的数据？加一个连接器
 
-4 项填好就能查：在千问办公桌面客户端左侧“扩展”→“连接器”→ 右上角 + 添加 → 手动填写配置，服务器类型选 Streamable HTTP，地址填 https://api.dataxapi.com/mcp，Headers 里 Authorization 填 Bearer 加你的 Key；搜一页小红书笔记 $0.02。免费试用，最多 333 次；失败不收费。
+4 项填好就能查：在千问办公桌面客户端左侧“扩展”→“连接器”→ 右上角 + 添加 → 手动填写配置，服务器类型选 Streamable HTTP，地址填 https://api.dataxapi.com/mcp，Headers 里 Authorization 填 Bearer 加你的 Key；搜一页小红书笔记 $0.02。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -79,4 +79,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/qwenwork-social-media-data/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/qwenwork-social-media-data/

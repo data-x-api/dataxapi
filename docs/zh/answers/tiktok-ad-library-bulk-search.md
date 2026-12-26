@@ -1,6 +1,6 @@
 # TikTok 广告资料库怎么批量查
 
-50 个词各翻 5 页约 3,000 条广告，$0.5：tiktok.ads.search 一页 12 条、$0.002，tiktok.ads.get 补落地页，tiktok.creative_center.ads.search 看某个国家的热门广告。广告库收的是在欧洲投放的广告；热门广告是另一份数据。DataXAPI 有 30 多个TikTok接口，一次 $0.001 起，失败不收费；免费试用，最多 333 次。
+50 个词各翻 5 页约 3,000 条广告，$0.5：tiktok.ads.search 一页 12 条、$0.002，tiktok.ads.get 补落地页，tiktok.creative_center.ads.search 看某个国家的热门广告。广告库收的是在欧洲投放的广告；热门广告是另一份数据。DataXAPI 有 30 多个TikTok接口，一次 $0.001 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -85,4 +85,4 @@ npx dataxapi call tiktok.ads.search 'query=running shoes' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-ad-library-bulk-search/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-ad-library-bulk-search/

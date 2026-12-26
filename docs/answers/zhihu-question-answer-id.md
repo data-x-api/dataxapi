@@ -1,6 +1,6 @@
 # How to find Zhihu question and answer ids
 
-A question's ID is the digits after zhihu.com/question/; an answer's, the digits after /answer/; a column article's, the digits after zhuanlan.zhihu.com/p/; a user is the handle after zhihu.com/people/ (url_token). DataXAPI's Zhihu endpoints take the ID or the link pasted as it is, at $0.002 a call. DataXAPI reads Zhihu with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+A question's ID is the digits after zhihu.com/question/; an answer's, the digits after /answer/; a column article's, the digits after zhuanlan.zhihu.com/p/; a user is the handle after zhihu.com/people/ (url_token). DataXAPI's Zhihu endpoints take the ID or the link pasted as it is, at $0.002 a call. DataXAPI reads Zhihu with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -75,4 +75,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/zhihu-question-answer-id/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/zhihu-question-answer-id/

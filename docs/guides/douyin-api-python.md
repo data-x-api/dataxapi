@@ -1,6 +1,6 @@
 # Does Douyin have an API? Get videos and comments with Python
 
-Douyin Open Platform reads the authorising user's own data, and keyword search of other people's videos is not open at present; to search videos and read comments from a program, use a third-party data API. Below it is done with DataXAPI's Python SDK; the free trial covers up to 333 calls. 2 endpoints do it: Douyin video search → Douyin video comments. The worked example below is 11 calls and costs $0.04 in all; a failed call is not charged.
+Douyin Open Platform reads the authorising user's own data, and keyword search of other people's videos is not open at present; to search videos and read comments from a program, use a third-party data API. Below it is done with DataXAPI's Python SDK; the trial covers 5 calls at the first endpoint’s price. 2 endpoints do it: Douyin video search → Douyin video comments. The worked example below is 11 calls and costs $0.04 in all; a failed call is not charged.
 
 Search a page of Douyin videos on a keyword, take two pages of comments under the 5 most liked, and write one CSV: caption, likes, comment text, comment likes, time.
 
@@ -149,4 +149,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/douyin-api-python/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/guides/douyin-api-python/

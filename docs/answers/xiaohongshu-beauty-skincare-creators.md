@@ -1,6 +1,6 @@
 # Shortlisting Xiaohongshu beauty and skincare creators in bulk by category, followers, rate and CPM
 
-1 search, 20 creators a page: xiaohongshu.pgy.creators.search with category=护肤 (or 美妆, 面部保养…), industry=beauty and ranges of followers and rate, at $0.04 a page; the full view has the image and video rates and median reads and interactions. Then xiaohongshu.pgy.creators.costs.metrics gives each one's estimated CPM. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 search, 20 creators a page: xiaohongshu.pgy.creators.search with category=护肤 (or 美妆, 面部保养…), industry=beauty and ranges of followers and rate, at $0.04 a page; the full view has the image and video rates and median reads and interactions. Then xiaohongshu.pgy.creators.costs.metrics gives each one's estimated CPM. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -63,4 +63,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-beauty-skincare-creators/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-beauty-skincare-creators/

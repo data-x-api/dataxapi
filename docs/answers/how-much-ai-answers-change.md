@@ -1,6 +1,6 @@
 # Ask an AI twice: does the answer change?
 
-Yes, a lot. DataXAPI asked 57 questions twice each, seconds to 4 minutes apart. The sites cited overlapped 56% on Perplexity, 47% on ChatGPT and 23% on Gemini; the brands named were steadier, at 66%, 60% and 46%. For monitoring, add questions before repeats: on ChatGPT, 30 questions asked once have a margin of error a third smaller than 10 questions asked 3 times, for the same $0.0648. The free trial covers up to 333 calls; a failed call is not charged.
+Yes, a lot. DataXAPI asked 57 questions twice each, seconds to 4 minutes apart. The sites cited overlapped 56% on Perplexity, 47% on ChatGPT and 23% on Gemini; the brands named were steadier, at 66%, 60% and 46%. For monitoring, add questions before repeats: on ChatGPT, 30 questions asked once have a margin of error a third smaller than 10 questions asked 3 times, for the same $0.0648. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -118,4 +118,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/how-much-ai-answers-change/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/how-much-ai-answers-change/

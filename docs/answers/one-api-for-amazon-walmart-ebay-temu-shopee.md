@@ -1,6 +1,6 @@
 # One API for Amazon, Walmart, eBay and Etsy product data
 
-Yes. One DataXAPI key searches Amazon, Walmart, eBay, Etsy, Temu, Shopee and AliExpress, and each search returns titles, links and images, with prices read almost the same way. The same words on all seven, once each, come to $0.03124. The free trial covers up to 333 calls; a failed call is not charged.
+Yes. One DataXAPI key searches Amazon, Walmart, eBay, Etsy, Temu, Shopee and AliExpress, and each search returns titles, links and images, with prices read almost the same way. The same words on all seven, once each, come to $0.03124. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -142,4 +142,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/one-api-for-amazon-walmart-ebay-temu-shopee/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/one-api-for-amazon-walmart-ebay-temu-shopee/

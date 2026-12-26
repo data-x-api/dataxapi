@@ -1,6 +1,6 @@
 # 投后怎么批量回收小红书笔记互动数据
 
-把笔记链接列成表，逐条调 xiaohongshu.notes.get，取点赞、收藏、评论、分享，每篇 $0.02，200 篇 $4。博主在蒲公英上的，xiaohongshu.pgy.creators.notes.list 能取阅读数，8 篇 $0.04。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+把笔记链接列成表，逐条调 xiaohongshu.notes.get，取点赞、收藏、评论、分享，每篇 $0.02，200 篇 $4。博主在蒲公英上的，xiaohongshu.pgy.creators.notes.list 能取阅读数，8 篇 $0.04。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -89,4 +89,4 @@ npx dataxapi call xiaohongshu.pgy.creators.notes.list 'id=5c0017ef6b58b740c92463
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/collect-xiaohongshu-note-metrics-after-campaign/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/collect-xiaohongshu-note-metrics-after-campaign/

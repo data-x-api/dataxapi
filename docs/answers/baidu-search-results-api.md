@@ -1,6 +1,6 @@
 # Baidu search results API: the official one and rankings
 
-There are two. For what Baidu's results page shows, in what order and which are ads, DataXAPI's baidu.results.search marks each result's position and whether it is an ad, for $0.005 a call. For AI to look things up, Baidu Qianfan has an official search API with summaries and links: 1,500 free calls a month handed out at about 50 a day, with real-name verification. The free trial covers up to 333 calls; a failed call is not charged.
+There are two. For what Baidu's results page shows, in what order and which are ads, DataXAPI's baidu.results.search marks each result's position and whether it is an ad, for $0.005 a call. For AI to look things up, Baidu Qianfan has an official search API with summaries and links: 1,500 free calls a month handed out at about 50 a day, with real-name verification. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -104,4 +104,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/baidu-search-results-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/baidu-search-results-api/

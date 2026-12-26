@@ -1,6 +1,6 @@
 # What is sec_uid on Douyin, and how is it different from uid and the Douyin ID?
 
-sec_uid is the long ID starting with MS4wLjABAAAA in a Douyin profile link, which DataXAPI's account endpoints take. uid is the account's numeric ID, which the trend-index (巨量算数) endpoints take. The Douyin ID (抖音号) is the handle the user picks and can change. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+sec_uid is the long ID starting with MS4wLjABAAAA in a Douyin profile link, which DataXAPI's account endpoints take. uid is the account's numeric ID, which the trend-index (巨量算数) endpoints take. The Douyin ID (抖音号) is the handle the user picks and can change. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -80,4 +80,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-sec-uid/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-sec-uid/

@@ -1,6 +1,6 @@
 # Meta Ad Library API: search ads and get every ad a Facebook page runs
 
-1 call, 30 ads a page: meta.ads.search searches the Meta Ad Library's running ads by keyword and meta.advertisers.ads.list lists one page's ads by advertiser ID, at $0.002 a page each, with copy, headline, image and video creatives, landing page and run dates. A page's advertiser ID is ext.ad_library_id of facebook.pages.get. DataXAPI reads Meta Ad Library with 7 endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call, 30 ads a page: meta.ads.search searches the Meta Ad Library's running ads by keyword and meta.advertisers.ads.list lists one page's ads by advertiser ID, at $0.002 a page each, with copy, headline, image and video creatives, landing page and run dates. A page's advertiser ID is ext.ad_library_id of facebook.pages.get. DataXAPI reads Meta Ad Library with 7 endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -65,4 +65,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/meta-ad-library-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/meta-ad-library-api/

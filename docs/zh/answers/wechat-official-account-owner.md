@@ -1,6 +1,6 @@
 # 公众号背后是哪家公司？主体名称、认证、注册日期怎么查
 
-1 次调用：wechat_mp.accounts.owner.get 传公众号原始编号，$0.1，返回主体名称、类型（企业、政府、媒体、个人等）、统一社会信用代码等登记证照号码、国家或地区、认证状态和日期，以及公众号的注册日期。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 次调用：wechat_mp.accounts.owner.get 传公众号原始编号，$0.1，返回主体名称、类型（企业、政府、媒体、个人等）、统一社会信用代码等登记证照号码、国家或地区、认证状态和日期，以及公众号的注册日期。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -79,4 +79,4 @@ npx dataxapi call wechat.accounts.search 'query=36氪' --pages 5 --max-spend 0.1
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-owner/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-owner/

@@ -1,6 +1,6 @@
 # Zhihu API: questions, answers and comments
 
-Two routes: Zhihu's own data platform has search, a hot list and question answers under its own quotas and prices; a third-party data API reads questions, whole answers, comments, columns, pins and users. DataXAPI has 10+ Zhihu endpoints from $0.002 a call, on one key with no account or cookie of yours. The free trial covers up to 333 calls; a failed call is not charged.
+Two routes: Zhihu's own data platform has search, a hot list and question answers under its own quotas and prices; a third-party data API reads questions, whole answers, comments, columns, pins and users. DataXAPI has 10+ Zhihu endpoints from $0.002 a call, on one key with no account or cookie of yours. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -90,4 +90,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/zhihu-data-apis/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/zhihu-data-apis/

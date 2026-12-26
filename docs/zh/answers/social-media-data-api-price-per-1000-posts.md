@@ -1,6 +1,6 @@
 # 做出海营销，海外社媒数据用什么 API 划算：X、TikTok、Instagram、YouTube、Reddit 每 1,000 条价格对比
 
-五个平台各取 1,000 条帖子或视频，用 DataXAPI 从 $0.05（YouTube 搜索）到 $0.168（Instagram 账号帖子），一把 Key 全部覆盖，按次付费、不用订阅。Apify 上最多人用的程序，免费套餐每千条 $1.15 到 $4.00；Bright Data 每千条 $1.5。官方接口：X 每千条 $5；YouTube 免费但按每天配额；TikTok、Instagram、Reddit 的官方接口要审核，或不对商业用途开放（2026-12-03 读取各家页面）。免费试用，最多 333 次；失败不收费。
+五个平台各取 1,000 条帖子或视频，用 DataXAPI 从 $0.05（YouTube 搜索）到 $0.168（Instagram 账号帖子），一把 Key 全部覆盖，按次付费、不用订阅。Apify 上最多人用的程序，免费套餐每千条 $1.15 到 $4.00；Bright Data 每千条 $1.5。官方接口：X 每千条 $5；YouTube 免费但按每天配额；TikTok、Instagram、Reddit 的官方接口要审核，或不对商业用途开放（2026-12-03 读取各家页面）。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -138,4 +138,4 @@ npx dataxapi call x.posts.search 'query=weather forecast' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/social-media-data-api-price-per-1000-posts/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/social-media-data-api-price-per-1000-posts/

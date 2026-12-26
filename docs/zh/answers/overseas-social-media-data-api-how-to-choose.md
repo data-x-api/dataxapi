@@ -1,6 +1,6 @@
 # 海外社媒数据接口怎么选：TikTok、Instagram、YouTube、X、Reddit、LinkedIn、Facebook、Threads 一张表说清
 
-先看你要的是自己账号的后台数据，还是别人公开的内容。后一种，DataXAPI 同一把 Key 能查这八个平台的公开内容，搜一次 TikTok 视频 $0.002，1,000 条 X 帖子约 $0.1，1,000 条 TikTok 视频约 $0.068，不用各平台的开发者账号。要分析评论原文，按下面的表选入口。免费试用，最多 333 次；失败不收费。
+先看你要的是自己账号的后台数据，还是别人公开的内容。后一种，DataXAPI 同一把 Key 能查这八个平台的公开内容，搜一次 TikTok 视频 $0.002，1,000 条 X 帖子约 $0.1，1,000 条 TikTok 视频约 $0.068，不用各平台的开发者账号。要分析评论原文，按下面的表选入口。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -136,4 +136,4 @@ npx dataxapi call tiktok.videos.search 'query=space station' --pages 5 --max-spe
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/overseas-social-media-data-api-how-to-choose/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/overseas-social-media-data-api-how-to-choose/

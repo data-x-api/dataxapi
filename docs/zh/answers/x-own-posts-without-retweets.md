@@ -1,6 +1,6 @@
 # 怎么只取一个 X（推特）账号自己发的帖子，不要转推？
 
-1 次调用一页：x.users.posts.list 传账号名，默认 tab=posts 取主页“帖子”栏，$0.002 一页；栏里的转推用 ext.is_retweet 标出，去掉这些就是他自己发的。tab=replies 只给他自己发的回复，tab=media 是带图和视频的。DataXAPI 有 20 多个X（推特）接口，一次 $0.0003 起，失败不收费；免费试用，最多 333 次。
+1 次调用一页：x.users.posts.list 传账号名，默认 tab=posts 取主页“帖子”栏，$0.002 一页；栏里的转推用 ext.is_retweet 标出，去掉这些就是他自己发的。tab=replies 只给他自己发的回复，tab=media 是带图和视频的。DataXAPI 有 20 多个X（推特）接口，一次 $0.0003 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -56,4 +56,4 @@ npx dataxapi call x.users.posts.list 'username=NASA' --pages 5 --max-spend 0.01 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/x-own-posts-without-retweets/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/x-own-posts-without-retweets/

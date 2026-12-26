@@ -1,6 +1,6 @@
 # Bilibili API in Python: videos and comments
 
-Bilibili's open platform is for uploaders managing their own channel, with no search among its scopes; the web pages' endpoints need a wbi signature and answer 412 once requests come fast. To search videos and read comments from a program, use a third-party data API. Below it is done with DataXAPI's Python SDK; the free trial covers up to 333 calls. 2 endpoints do it: Bilibili video search → Bilibili video comments. The worked example below is 11 calls and costs $0.022 in all; a failed call is not charged.
+Bilibili's open platform is for uploaders managing their own channel, with no search among its scopes; the web pages' endpoints need a wbi signature and answer 412 once requests come fast. To search videos and read comments from a program, use a third-party data API. Below it is done with DataXAPI's Python SDK; the trial covers 50 calls at the first endpoint’s price. 2 endpoints do it: Bilibili video search → Bilibili video comments. The worked example below is 11 calls and costs $0.022 in all; a failed call is not charged.
 
 Search a page of Bilibili videos on a keyword, take the top comments under the 10 most played, into one CSV: BV id, title, plays, comment text, comment likes.
 
@@ -131,4 +131,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/bilibili-api-python/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/guides/bilibili-api-python/

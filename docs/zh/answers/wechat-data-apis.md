@@ -1,6 +1,6 @@
 # 微信数据接口有哪些？公众号、视频号、搜一搜能取什么
 
-DataXAPI 有 29 个微信接口，一把 Key 都能调：公众号 8 个、视频号 15 个、搜一搜 6 个。微信官方接口只管你自己运营的账号，多数社媒数据接口没有微信，或者只有几个。免费试用，最多 333 次；失败不收费。
+DataXAPI 有 29 个微信接口，一把 Key 都能调：公众号 8 个、视频号 15 个、搜一搜 6 个。微信官方接口只管你自己运营的账号，多数社媒数据接口没有微信，或者只有几个。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -40,7 +40,7 @@ DataXAPI 有 29 个微信接口，一把 Key 都能调：公众号 8 个、视�
 
 ## 搜一搜：文章和视频、微信指数、联想词、小程序
 
-按关键词搜全微信的文章和视频，找公众号，取关键词最近 30 天的微信指数，取搜索框里的联想词，找小程序。6 个里有 1 个是备用版。
+按关键词搜全微信的文章和视频，找公众号，取关键词最近 30 天的[微信指数](../apis/wechat/index/keywords/history.md)（[在线查询](https://dataxapi.com/zh/tools/wechat-index/?ref=gh-answers)），取搜索框里的联想词，找小程序。6 个里有 1 个是备用版。
 
 ## 需要准备什么
 
@@ -101,4 +101,4 @@ npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-data-apis/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-data-apis/

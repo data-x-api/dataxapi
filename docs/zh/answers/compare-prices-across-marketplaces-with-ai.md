@@ -1,6 +1,6 @@
 # 怎么让 AI 自动跨平台比价？一句话查六个电商平台
 
-给 AI 接一个能同时查多个平台的接口，再说清查什么、怎么比。把 DataXAPI 的 MCP 接进 Claude、ChatGPT 或 Cursor，一句话就能同时搜亚马逊、沃尔玛、Temu、速卖通、Etsy 和 Shopee，六次搜索合计 $0.03094。免费试用，最多 333 次；失败不收费。
+给 AI 接一个能同时查多个平台的接口，再说清查什么、怎么比。把 DataXAPI 的 MCP 接进 Claude、ChatGPT 或 Cursor，一句话就能同时搜亚马逊、沃尔玛、Temu、速卖通、Etsy 和 Shopee，六次搜索合计 $0.03094。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -137,4 +137,4 @@ curl -G "https://api.dataxapi.com/v1/walmart/products/search" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/compare-prices-across-marketplaces-with-ai/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/compare-prices-across-marketplaces-with-ai/

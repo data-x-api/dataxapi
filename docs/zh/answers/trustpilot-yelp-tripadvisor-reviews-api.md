@@ -1,6 +1,6 @@
 # Trustpilot、Yelp、Tripadvisor、Airbnb 的评价怎么用接口拿？
 
-Yelp 官方带评价的套餐每月 $299 起，每家商户最多 3 条节选。用 DataXAPI 四家都能取全文，同一个 Key：Yelp 一页 10 条 $0.0003，Tripadvisor 一页 20 条 $0.0009，Trustpilot 20 条 $0.002，Airbnb 20 条 $0.003。免费试用，最多 333 次；失败不收费。
+Yelp 官方带评价的套餐每月 $299 起，每家商户最多 3 条节选。用 DataXAPI 四家都能取全文，同一个 Key：Yelp 一页 10 条 $0.0003，Tripadvisor 一页 20 条 $0.0009，Trustpilot 20 条 $0.002，Airbnb 20 条 $0.003。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -121,4 +121,4 @@ curl -G "https://api.dataxapi.com/v1/yelp/places/reviews/list" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/trustpilot-yelp-tripadvisor-reviews-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/trustpilot-yelp-tripadvisor-reviews-api/

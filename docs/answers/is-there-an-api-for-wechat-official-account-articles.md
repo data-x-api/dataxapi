@@ -1,6 +1,6 @@
 # Is there an API for WeChat Official Account articles?
 
-Yes. With DataXAPI you read a WeChat Official Account (公众号) article by its link, list an account's articles by its original ID, and get an article's reads, likes and featured comments. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Yes. With DataXAPI you read a WeChat Official Account (公众号) article by its link, list an account's articles by its original ID, and get an article's reads, likes and featured comments. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -77,4 +77,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/is-there-an-api-for-wechat-official-account-articles/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/is-there-an-api-for-wechat-official-account-articles/

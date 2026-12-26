@@ -1,6 +1,6 @@
 # 怎么用关键词查爆款内容排行？抖音、小红书按点赞排，视频号按最热排（API）
 
-1 次搜索取一页：抖音 douyin.videos.search 加 sort=popular 按最多点赞排（$0.02），小红书 xiaohongshu.notes.search 能按最多点赞、最多评论、最多收藏排（$0.02），视频号 wechat_channels.videos.search 能按最热排（$0.02），都能只看一天、一周或半年内发布的。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 次搜索取一页：抖音 douyin.videos.search 加 sort=popular 按最多点赞排（$0.02），小红书 xiaohongshu.notes.search 能按最多点赞、最多评论、最多收藏排（$0.02），视频号 wechat_channels.videos.search 能按最热排（$0.02），都能只看一天、一周或半年内发布的。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -74,4 +74,4 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/keyword-viral-content-ranking-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/keyword-viral-content-ranking-api/

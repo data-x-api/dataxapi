@@ -1,6 +1,6 @@
 # 小红书点点、抖音 AI 搜索的回答，能用接口拿到吗？
 
-能。DataXAPI 有小红书点点的接口，每次 $0.12684，返回回答全文和它列出的笔记链接；抖音 AI 搜索每次 $0.03036，返回回答全文。免费试用，最多 333 次；失败不收费。
+能。DataXAPI 有小红书点点的接口，每次 $0.12684，返回回答全文和它列出的笔记链接；抖音 AI 搜索每次 $0.03036，返回回答全文。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -74,4 +74,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-diandian-and-douyin-ai-search-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-diandian-and-douyin-ai-search-api/

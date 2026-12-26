@@ -1,6 +1,6 @@
 # WeChat returns ret=200013 freq control when listing an account's articles: what now?
 
-From 2026-07-30, tools that list other accounts' articles through the Official Account back end got ret=200013 on the first page. The author of the best-known one says the interface was closed, so slowing down or waiting is unlikely to help. To go on, use a data API that does not depend on your account's back end. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+From 2026-07-30, tools that list other accounts' articles through the Official Account back end got ret=200013 on the first page. The author of the best-known one says the interface was closed, so slowing down or waiting is unlikely to help. To go on, use a data API that does not depend on your account's back end. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -89,4 +89,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-ret-200013-freq-control/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-ret-200013-freq-control/

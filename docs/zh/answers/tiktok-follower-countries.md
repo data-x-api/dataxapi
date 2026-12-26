@@ -1,6 +1,6 @@
 # TikTok 账号的粉丝来自哪些国家？粉丝国家和语言分布怎么查
 
-1 次调用一页 50 个粉丝：tiktok.users.followers.list 传账号名，$0.002 一页，每个粉丝带国家或地区（ext.region）和语言（ext.language），从最新关注的开始；取几十页按国家计数，就是粉丝的国家分布。DataXAPI 有 30 多个TikTok接口，一次 $0.001 起，失败不收费；免费试用，最多 333 次。
+1 次调用一页 50 个粉丝：tiktok.users.followers.list 传账号名，$0.002 一页，每个粉丝带国家或地区（ext.region）和语言（ext.language），从最新关注的开始；取几十页按国家计数，就是粉丝的国家分布。DataXAPI 有 30 多个TikTok接口，一次 $0.001 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -52,4 +52,4 @@ npx dataxapi call tiktok.users.followers.list 'username=nasa' --pages 5 --max-sp
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-follower-countries/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-follower-countries/

@@ -1,6 +1,6 @@
 # What does a Douyin creator with 1 million followers charge on Xingtu? Checking rates by follower band
 
-1 search, 20 creators a page: every creator's rate is their own and there is no set price, so a batch in one follower band shows the spread best. douyin.xingtu.creators.search with a word of the name and followers_min=900000, followers_max=1100000, at $0.004 a page, gives integrated and custom video rates and expected CPMs in the full view. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 search, 20 creators a page: every creator's rate is their own and there is no set price, so a batch in one follower band shows the spread best. douyin.xingtu.creators.search with a word of the name and followers_min=900000, followers_max=1100000, at $0.004 a page, gives integrated and custom video rates and expected CPMs in the full view. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -61,4 +61,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-xingtu-rates-by-followers/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-xingtu-rates-by-followers/

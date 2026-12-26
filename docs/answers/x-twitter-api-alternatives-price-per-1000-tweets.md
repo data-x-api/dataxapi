@@ -1,6 +1,6 @@
 # Twitter (X) API alternatives in 2026: price per 1,000 tweets compared
 
-X's own API charges $5 for 1,000 tweets ($0.005 a post read). With DataXAPI a search, or an account's latest posts, is $0.002 a call of about 20, so 1,000 tweets come to about $0.10, with no subscription and no X developer account. The other services' public prices run from $0.10 to $1.50 per 1,000, some after a monthly plan (each read on its pricing page on 2026-12-03). The free trial covers up to 333 calls; a failed call is not charged.
+X's own API charges $5 for 1,000 tweets ($0.005 a post read). With DataXAPI a search, or an account's latest posts, is $0.002 a call of about 20, so 1,000 tweets come to about $0.10, with no subscription and no X developer account. The other services' public prices run from $0.10 to $1.50 per 1,000, some after a monthly plan (each read on its pricing page on 2026-12-03). The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -141,4 +141,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/x-twitter-api-alternatives-price-per-1000-tweets/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/x-twitter-api-alternatives-price-per-1000-tweets/

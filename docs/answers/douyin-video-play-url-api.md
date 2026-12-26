@@ -1,6 +1,6 @@
 # Douyin video download URL: getting a video's play address by API
 
-Call Douyin's video detail, douyin.videos.get, with the video's ID or link: ext.video_url in the answer is the address the video plays from, at $0.002 a call. Every video of a video search or an account's video list carries it too. The address expires, so use it soon. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Call Douyin's video detail, douyin.videos.get, with the video's ID or link: ext.video_url in the answer is the address the video plays from, at $0.002 a call. Every video of a video search or an account's video list carries it too. The address expires, so use it soon. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -178,4 +178,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-video-play-url-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-video-play-url-api/

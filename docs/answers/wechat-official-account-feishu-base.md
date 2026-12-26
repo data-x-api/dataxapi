@@ -1,6 +1,6 @@
 # How do I sync WeChat Official Account article data to a Feishu Base?
 
-With 1 “Send HTTP request” step in a Base automation you can call DataXAPI: when a row with an article link is added, read its title, reads and likes and write them back to that row, at $0.02 for the article and $0.02 for its numbers. Feishu says this step is meant for developers, and an article list cannot be split into rows there. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+With 1 “Send HTTP request” step in a Base automation you can call DataXAPI: when a row with an article link is added, read its title, reads and likes and write them back to that row, at $0.02 for the article and $0.02 for its numbers. Feishu says this step is meant for developers, and an article list cannot be split into rows there. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -92,4 +92,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-official-account-feishu-base/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-official-account-feishu-base/

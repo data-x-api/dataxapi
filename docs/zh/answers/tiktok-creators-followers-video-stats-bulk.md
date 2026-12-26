@@ -1,6 +1,6 @@
 # TikTok 达人的粉丝数和视频数据怎么批量查？一批账号的粉丝、获赞、近期播放和互动率
 
-把达人的账号名列成一张表，每个账号调一次 tiktok.users.get 取粉丝数、关注数、作品数和获赞数，再调一次 tiktok.users.videos.list 取一页视频（10 条）的播放、点赞、评论和分享；查 100 个达人，资料 $0.2、一页视频 $0.2，不用 TikTok 账号，也不用达人授权。TikTok 官方给品牌找达人的是 TikTok One：在网页里筛出达人，再逐个打开看详情，它的帮助页没有提到导出或 API（2026-12-03 读取）。DataXAPI 有 30 多个TikTok接口，一次 $0.001 起，失败不收费；免费试用，最多 333 次。
+把达人的账号名列成一张表，每个账号调一次 tiktok.users.get 取粉丝数、关注数、作品数和获赞数，再调一次 tiktok.users.videos.list 取一页视频（10 条）的播放、点赞、评论和分享；查 100 个达人，资料 $0.2、一页视频 $0.2，不用 TikTok 账号，也不用达人授权。TikTok 官方给品牌找达人的是 TikTok One：在网页里筛出达人，再逐个打开看详情，它的帮助页没有提到导出或 API（2026-12-03 读取）。DataXAPI 有 30 多个TikTok接口，一次 $0.001 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -127,4 +127,4 @@ curl -G "https://api.dataxapi.com/v1/tiktok/users/get" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-creators-followers-video-stats-bulk/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-creators-followers-video-stats-bulk/

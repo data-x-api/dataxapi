@@ -1,6 +1,6 @@
 # Finding Xingtu creators by CPM: the Douyin creators that cost least a thousand views
 
-1 search: douyin.xingtu.creators.search with cpm_max and sort=lowest_cpm finds creators by expected CPM, lowest first, 20 a page at $0.004. It needs a word of the name in query, and filters by followers and gender too. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 search: douyin.xingtu.creators.search with cpm_max and sort=lowest_cpm finds creators by expected CPM, lowest first, 20 a page at $0.004. It needs a word of the name in query, and filters by followers and gender too. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -65,4 +65,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-xingtu-find-creators-by-cpm/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-xingtu-find-creators-by-cpm/

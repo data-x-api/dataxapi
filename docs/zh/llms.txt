@@ -1,13 +1,13 @@
 # DataXAPI
 
-> 一个 HTTP 接口取市场数据，按次付费。所有接口的参数名、返回格式、报错结构都统一。89 个平台，495 个接口。免费试用最多 333 次，不用绑卡。
+> 一个 HTTP 接口取市场数据，按次付费。所有接口的参数名、返回格式、报错结构都统一。89 个平台，495 个接口。$0.10 试用金按起价 $0.0003 最多可调 333 次。小红书笔记详情每次 $0.02，可调 5 次。公众号文章正文每次 $0.02，可调 5 次。不用绑卡。
 
-生成自 catalog revision 2ab257e9aaf88344, price book 161。英文版：https://dataxapi.com/llms.txt
+生成自 catalog revision bcc5f20474afd972, price book 169。英文版：https://dataxapi.com/llms.txt
 
 ## 怎么调用
 
 - 基础地址 `https://api.dataxapi.com`。Key 放在 `Authorization: Bearer $DATAXAPI_API_KEY` 里，不要放进网址。
-- 接口编号就是把路径里的斜杠换成点：`douyin.videos.comments.list` 是 `GET /v1/douyin/videos/comments/list`。带 `urls`或`ids`或`keywords`或`brands`或`image_urls` 的请求用 POST 加 JSON 请求体，其余都是 GET。
+- 接口编号就是把路径里的斜杠换成点：`douyin.videos.comments.list` 是 `GET /v1/douyin/videos/comments/list`。带 `urls`或`ids`或`keywords`或`brands`或`image_urls` 的请求用 JSON POST，其他查询用 GET。异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
 - 一次调用返回一页：`data.item` 或 `data.items`，`page.next_cursor`（下一页把它作为 `cursor` 传回，每页单独计费），`meta.billing.amount` 是这次扣的美元。
 - 每次调用都带 `Idempotency-Key`：结果保存的 24 小时内，同一个键加同一个请求再发一次算同一次调用，不会扣两次（不带键重发是一次新调用）。`X-Max-Price` 会拒绝可能超过这个价格的调用。
 - 报错里有 `code`、`charged`、`retry`（no、yes、once、after_fix、same_key）和 `retry_after_seconds`。`not_found` 是确定的结果，不要重试。`charged: null` 表示不确定是否扣费：到 `/v1/calls/{request_id}` 查这次调用。
@@ -56,18 +56,18 @@
 
 `+`：另有备用版（参数和返回相同，价格更高），编号在平台或分组后加 `backup`，如 `weibo.backup.trends.list`。
 
-- [抖音](https://dataxapi.com/zh/apis/douyin.md) `douyin` (48): hashtags.videos.list, index.brands.history, index.brands.metrics, index.creators.videos.list, index.creators.audience.get, index.creators.metrics, index.keywords.audience.get, index.keywords.history, index.keywords.related, index.trends.list, index.videos.search, trends.list, users.get, users.history, users.search, users.videos.list+, videos.comments.list, videos.get, videos.metrics, videos.related, videos.search+, videos.trending, xingtu.creators.rates.get, xingtu.creators.search, xingtu.creators.get, xingtu.creators.audience.get+, xingtu.creators.metrics, xingtu.creators.videos.list, xingtu.creators.keywords.get, xingtu.creators.scores.get, xingtu.creators.content_mix.get, xingtu.creators.conversion.get, xingtu.campaigns.list, xingtu.videos.get, keywords.related, music.get, 另有 12 个
+- [抖音](https://dataxapi.com/zh/apis/douyin.md) `douyin` (48): hashtags.videos.list, index.brands.history, index.brands.metrics, index.creators.videos.list, index.creators.audience.get, index.creators.metrics, index.keywords.audience.get, index.keywords.history, index.keywords.related, index.trends.list, index.videos.search, trends.list, users.get, users.history, users.search, users.videos.list+, videos.comments.list, videos.get, videos.metrics, videos.related, videos.search+, videos.trending, xingtu.creators.rates.get, xingtu.creators.search, xingtu.creators.get, xingtu.creators.audience.get+, xingtu.creators.metrics, xingtu.creators.videos.list, xingtu.creators.keywords.get, xingtu.creators.scores.get, xingtu.creators.content_mix.get, xingtu.creators.conversion.get, xingtu.campaigns.list, xingtu.videos.get, keywords.related, shop.products.search, shop.products.get, shop.products.reviews.list, music.get, 另有 9 个
 - [B站](https://dataxapi.com/zh/apis/bilibili.md) `bilibili` (10): trends.list, users.get, users.videos.list+, videos.comments.list, videos.get, videos.search, videos.trending, 另有 3 个
 - [快手](https://dataxapi.com/zh/apis/kuaishou.md) `kuaishou` (8): trends.list, users.get, users.search, users.videos.list, videos.comments.list, videos.get, videos.search, 另有 1 个
 - [Telegram](https://dataxapi.com/zh/apis/telegram.md) `telegram` (3): channels.get, channels.messages.list, messages.get
 - [X（推特）](https://dataxapi.com/zh/apis/x.md) `x` (20): communities.posts.list, lists.posts.list, posts.article.get, posts.get, posts.quotes.list, posts.replies.list, posts.retweeters.list, posts.search, threads.posts.list, trends.list, users.followers.list, users.following.list, users.get, users.mentions.list, users.posts.list, users.search, communities.get, communities.members.list, lists.followers.list, lists.members.list
-- [Facebook](https://dataxapi.com/zh/apis/facebook.md) `facebook` (12): pages.get, pages.posts.list, posts.comments.list, posts.get, 另有 8 个
-- [Google 广告](https://dataxapi.com/zh/apis/google.md) `google` (5): ads.get, advertisers.ads.list, advertisers.search, 另有 2 个
+- [Facebook](https://dataxapi.com/zh/apis/facebook.md) `facebook` (12): pages.get, pages.posts.list, posts.comments.list, posts.get, posts.search, 另有 7 个
+- [Google 广告](https://dataxapi.com/zh/apis/google.md) `google` (5): ads.get, ads.media.get, advertisers.ads.list, domains.ads.list, advertisers.search
 - [LinkedIn](https://dataxapi.com/zh/apis/linkedin.md) `linkedin` (12): ads.get, ads.search, companies.get, companies.posts.list, posts.get, posts.search, 另有 6 个
-- [Meta 广告库](https://dataxapi.com/zh/apis/meta.md) `meta` (6): ads.get, ads.search, advertisers.ads.list, advertisers.search, 另有 2 个
+- [Meta 广告库](https://dataxapi.com/zh/apis/meta.md) `meta` (6): ads.get, ads.search, ads.history.search, advertisers.ads.list, advertisers.ads.history.list, advertisers.search
 - [Threads](https://dataxapi.com/zh/apis/threads.md) `threads` (5): posts.get, posts.search, users.get, users.posts.list, 另有 1 个
 - [Instagram](https://dataxapi.com/zh/apis/instagram.md) `instagram` (18): hashtags.posts.list, posts.comments.list, posts.get, users.get, users.posts.list, users.search, 另有 12 个
-- [TikTok](https://dataxapi.com/zh/apis/tiktok.md) `tiktok` (36): ads.search, ads.get, creative_center.ads.get, creative_center.ads.search, hashtags.videos.list, users.get, users.search, users.videos.list, videos.comments.list, videos.get, videos.search, shop.products.get, shop.products.reviews.list, shop.products.search, shop.sellers.products.list, users.followers.list, 另有 20 个
+- [TikTok](https://dataxapi.com/zh/apis/tiktok.md) `tiktok` (36): ads.search, ads.region.search, ads.get, creative_center.ads.get, creative_center.ads.metrics, creative_center.ads.top.get, creative_center.ads.top.list, creative_center.ads.top.search, creative_center.ads.search, hashtags.videos.list, users.get, users.search, users.videos.list, videos.comments.list, videos.get, videos.search, shop.products.get, shop.products.reviews.list, shop.products.search, shop.sellers.products.list, users.followers.list, 另有 15 个
 - [微博](https://dataxapi.com/zh/apis/weibo.md) `weibo` (13): posts.comments.list, posts.get, posts.likers.list, posts.search, trends.list+, users.followers.list, users.get, users.posts.list, users.search, 另有 4 个
 - [小红书](https://dataxapi.com/zh/apis/xiaohongshu.md) `xiaohongshu` (33): images.search, notes.get, notes.comments.list, notes.search, pgy.keywords.history, pgy.keywords.related, topics.notes.list, topics.get, trends.list, users.get, users.notes.list, users.search, shop.products.get, shop.products.reviews.list, shop.products.search, pgy.creators.search, pgy.creators.get, pgy.creators.audience.get, pgy.creators.metrics, pgy.creators.notes.list, keywords.related, videos.get, pgy.creators.followers.history, pgy.creators.related, pgy.notes.trending, pgy.creators.costs.metrics, pgy.creators.followers.metrics, pgy.creators.costs.history, pgy.notes.get, 另有 4 个
 - [YouTube](https://dataxapi.com/zh/apis/youtube.md) `youtube` (10): channels.get, channels.search, channels.videos.list, videos.comments.list, videos.get, videos.search, channels.posts.list, posts.get, 另有 2 个
@@ -77,7 +77,8 @@
 - [Reddit](https://dataxapi.com/zh/apis/reddit.md) `reddit` (12): posts.comments.list, posts.get, posts.search, posts.trending, subreddits.posts.list, trends.list, users.get, users.posts.list, subreddits.get, users.subreddits.list, 另有 2 个
 - [知乎](https://dataxapi.com/zh/apis/zhihu.md) `zhihu` (18): answers.comments.list, answers.get, articles.get, columns.articles.list, pins.get, posts.search, questions.answers.list, questions.get, trends.list, users.answers.list, users.articles.list, users.followers.list, users.get, users.pins.list, users.search, 另有 3 个
 - [Pinterest](https://dataxapi.com/zh/apis/pinterest.md) `pinterest` (2): pins.get, pins.search
-- [更多平台，接口都在全量清单里](https://dataxapi.com/zh/llms-full.txt): Google 地图 (4), 百度贴吧 (1), 今日头条 (7), 阿里巴巴国际站 (1), 1688 (4), 速卖通 (3), 亚马逊 (8), eBay (2), 得物 (1), 闲鱼 (4), Etsy (2), 京东 (4), Shopee (2), Shopify (1), 淘宝 (2), Temu (2), 沃尔玛 (1), 豆瓣 (2), 红果短剧 (1), 网页 (6), DuckDuckGo (1), Brave (1), Google 搜索 (16), 百度 (2), App Store (3), Google Play (3), Trustpilot (1), Airbnb (2), Tripadvisor (1), 企业数据 (2), Similarweb (3), SEO 数据 (4), Indeed (2), Glassdoor (1), Yelp (1), Zillow (2), ChatGPT (2), Gemini (1), Perplexity (2), DeepSeek (3), 千问 (3), 文心 (4), 豆包 (3), Copilot (1), Claude (2), 元宝 (2), Meta AI (2), 必应 (3), Naver (5), 智谱 (1), 秘塔 (1), 蚂蚁阿福 (1), 夸克 (2), Grok (1), Kimi (1), 讯飞星火 (1), 必应国内版 (1), 雅虎 (1), AI 提问量 (1), GPT Image (1), Nano Banana (1), Upwork (1), 即梦图片 (1), 即梦视频 (1), 万相 (1), 海螺 (1), PixVerse (1), 可灵 (1)
+- [百度贴吧](https://dataxapi.com/zh/apis/tieba.md) `tieba` (1): posts.search
+- [更多平台，接口都在全量清单里](https://dataxapi.com/zh/llms-full.txt): Google 地图 (4), 今日头条 (7), 阿里巴巴国际站 (1), 1688 (4), 速卖通 (3), 亚马逊 (8), eBay (2), 得物 (1), 闲鱼 (4), Etsy (2), 京东 (4), Shopee (2), Shopify (1), 淘宝 (2), Temu (2), 沃尔玛 (1), 豆瓣 (2), 红果短剧 (1), 网页 (6), DuckDuckGo (1), Brave (1), Google 搜索 (16), 百度 (2), App Store (3), Google Play (3), Trustpilot (1), Airbnb (2), Tripadvisor (1), 企业数据 (2), Similarweb (3), SEO 数据 (4), Indeed (2), Glassdoor (1), Yelp (1), Zillow (2), ChatGPT (2), Gemini (1), Perplexity (2), DeepSeek (3), 千问 (3), 文心 (4), 豆包 (3), Copilot (1), Claude (2), 元宝 (2), Meta AI (2), 必应 (3), Naver (5), 智谱 (1), 秘塔 (1), 蚂蚁阿福 (1), 夸克 (2), Grok (1), Kimi (1), 讯飞星火 (1), 必应国内版 (1), 雅虎 (1), AI 提问量 (1), GPT Image (1), Nano Banana (1), Upwork (1), 即梦图片 (1), 即梦视频 (1), 万相 (1), 海螺 (1), PixVerse (1), 可灵 (1)
 - 一条内容的文件（视频、音频、图片），8 个平台：平台编号后接 `videos.media.get`或`notes.media.get`或`posts.media.get`
 - 视频转文字，13 个平台：平台编号后接 `videos.transcript.get`或`ads.transcript.get`或`posts.transcript.get`
 - 评论下的回复，10 个平台：平台编号后接 `comments.replies.list`

@@ -39,7 +39,7 @@
 
 **星图和蒲公英**：星图 11 个接口，从找达人到报价、粉丝画像、转化能力和数据表现；蒲公英 7 个接口，从找博主到粉丝画像、数据表现和关键词指数。小红书和 TikTok Shop 的商品评价也有，都在同一把 Key 下。
 
-**和 Qovia 比**：Qovia 新账户只有 50 次试用，DataXAPI 免费试用，最多 333 次。Qovia 用银行卡或支付宝付款要另付 4.4% + $0.3 手续费，USDT 另付 2% + $0.3；DataXAPI 充多少到账多少。它的微信接口只有公众号搜号、文章列表、阅读数和视频号搜索 4 个，公众号正文和评论、视频号作品和搜一搜都没有列出。它的 MCP 文档写着 Claude Desktop 要靠 `mcp-remote` 和 Node.js 桥接，也没有列出 ChatGPT 的 OAuth 连接（2026-11-03）。
+**和 Qovia 比**：Qovia 新账户只有 50 次试用，DataXAPI 送 $0.1 试用金，查公众号文章正文每次 $0.02，够调 5 次。Qovia 用银行卡或支付宝付款要另付 4.4% + $0.3 手续费，USDT 另付 2% + $0.3；DataXAPI 充多少到账多少。它的微信接口只有公众号搜号、文章列表、阅读数和视频号搜索 4 个，公众号正文和评论、视频号作品和搜一搜都没有列出。它的 MCP 文档写着 Claude Desktop 要靠 `mcp-remote` 和 Node.js 桥接，也没有列出 ChatGPT 的 OAuth 连接（2026-11-03）。
 
 **微信覆盖**：公众号的文章列表、正文、阅读数和精选评论，视频号的作品和评论，搜一搜的文章和视频，都在同一把 Key 下。按编号、关键词、账号的调用都在调用时现取，每个返回带 `meta.fetched_at`。
 
@@ -138,4 +138,4 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/social-media-data-apis/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/social-media-data-apis/

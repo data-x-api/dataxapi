@@ -1,6 +1,6 @@
 # Google search volume vs AI prompt volume for one keyword
 
-DataXAPI looks up both in bulk. For coffee grinder, over the last 12 months in the US, that is about 105,000 Google searches a month and an estimated 12,000 questions to AI assistants: about 12% as many. Google volumes for up to 1,000 keywords cost $0.162 a call, and AI prompt estimates take up to 1,000 as well. The free trial covers up to 333 calls; a failed call is not charged.
+DataXAPI looks up both in bulk. For coffee grinder, over the last 12 months in the US, that is about 105,000 Google searches a month and an estimated 12,000 questions to AI assistants: about 12% as many. Google volumes for up to 1,000 keywords cost $0.162 a call, and AI prompt estimates take up to 1,000 as well. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -120,4 +120,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/google-search-volume-vs-ai-prompt-volume/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/google-search-volume-vs-ai-prompt-volume/

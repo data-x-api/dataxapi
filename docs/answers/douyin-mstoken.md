@@ -1,6 +1,6 @@
 # What is msToken on Douyin?
 
-As of 2026 msToken is a token on the requests Douyin's web pages send. We found no public explanation from Douyin; open-source projects keep it with the other values a request carries. With a data API you do not fetch or keep it: you give a link or a keyword, and a page of a video's comments is $0.002. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+As of 2026 msToken is a token on the requests Douyin's web pages send. We found no public explanation from Douyin; open-source projects keep it with the other values a request carries. With a data API you do not fetch or keep it: you give a link or a keyword, and a page of a video's comments is $0.002. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -70,4 +70,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-mstoken/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-mstoken/

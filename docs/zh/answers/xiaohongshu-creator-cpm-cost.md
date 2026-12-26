@@ -1,6 +1,6 @@
 # 怎么查小红书博主的 CPM、互动单价和阅读单价？
 
-用 xiaohongshu.pgy.creators.costs.metrics，传蒲公英博主编号，一次 $0.04：返回蒲公英“合作成本”里图文和视频的预估 CPM、预估互动单价、预估阅读单价、预估外溢进店单价，每项都带优于多少同行。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+用 xiaohongshu.pgy.creators.costs.metrics，传蒲公英博主编号，一次 $0.04：返回蒲公英“合作成本”里图文和视频的预估 CPM、预估互动单价、预估阅读单价、预估外溢进店单价，每项都带优于多少同行。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -67,4 +67,4 @@ npx dataxapi call xiaohongshu.pgy.creators.get 'id=5c0017ef6b58b740c92463fb'
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-creator-cpm-cost/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-creator-cpm-cost/

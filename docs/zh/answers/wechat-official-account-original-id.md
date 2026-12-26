@@ -1,6 +1,6 @@
 # 公众号原始 ID（gh_ 开头）是什么？
 
-原始 ID 是公众号固定的编号，gh_ 开头，形如 gh_0123456789ab（虚构）。它不是公众号名字；DataXAPI 的公众号接口用它作 id，文章的 author.id 就是它。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+原始 ID 是公众号固定的编号，gh_ 开头，形如 gh_0123456789ab（虚构）。它不是公众号名字；DataXAPI 的公众号接口用它作 id，文章的 author.id 就是它。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -78,4 +78,4 @@ npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-original-id/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-original-id/

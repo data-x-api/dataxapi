@@ -1,6 +1,6 @@
 # TikTok data API alternatives in 2026: price per 1,000 videos and comments compared
 
-TikTok's own Research API is for non-commercial researchers only: creators, advertisers and commercial users cannot get it. With DataXAPI a keyword search is $0.002 for 30 videos, about $0.068 for 1,000, and a video's comments come 50 a call, $0.04 for 1,000, with no subscription and no TikTok account. The other services' public prices for 1,000 videos run from about $0.05 to $3.70, by plan and by whether a monthly allowance is used in full (each read on its pricing page on 2026-12-03). The free trial covers up to 333 calls; a failed call is not charged.
+TikTok's own Research API is for non-commercial researchers only: creators, advertisers and commercial users cannot get it. With DataXAPI a keyword search is $0.002 for 30 videos, about $0.068 for 1,000, and a video's comments come 50 a call, $0.04 for 1,000, with no subscription and no TikTok account. The other services' public prices for 1,000 videos run from about $0.05 to $3.70, by plan and by whether a monthly allowance is used in full (each read on its pricing page on 2026-12-03). The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -145,4 +145,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/tiktok-data-api-alternatives-price-per-1000-videos/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/tiktok-data-api-alternatives-price-per-1000-videos/

@@ -1,6 +1,6 @@
 # 小红书视频怎么用 API 拿到视频地址和字幕？
 
-用小红书视频笔记接口 xiaohongshu.videos.get，传笔记编号或链接，一次 $0.02：返回视频文件地址（H.264 的 MP4）、时长、封面，以及平台给这条视频生成的中文字幕（SRT 文件，带时间轴）。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+用小红书视频笔记接口 xiaohongshu.videos.get，传笔记编号或链接，一次 $0.02：返回视频文件地址（H.264 的 MP4）、时长、封面，以及平台给这条视频生成的中文字幕（SRT 文件，带时间轴）。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -172,4 +172,4 @@ curl -G "https://api.dataxapi.com/v1/xiaohongshu/videos/media/get" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-video-url-subtitles-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-video-url-subtitles-api/

@@ -1,6 +1,6 @@
 # n8n 怎么接小红书数据
 
-有两种接法。按固定时间跑，用 HTTP Request 节点调 DataXAPI 的笔记搜索，一页 $0.02。要让 AI 决定读什么，用 MCP Client Tool 节点接 https://api.dataxapi.com/mcp。5 个词每天各搜一页，一个月 $3，不用小红书账号，也不用 Cookie。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+有两种接法。按固定时间跑，用 HTTP Request 节点调 DataXAPI 的笔记搜索，一页 $0.02。要让 AI 决定读什么，用 MCP Client Tool 节点接 https://api.dataxapi.com/mcp。5 个词每天各搜一页，一个月 $3，不用小红书账号，也不用 Cookie。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -89,4 +89,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-n8n/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-n8n/

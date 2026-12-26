@@ -1,6 +1,6 @@
 # 公众号 fakeid 是什么
 
-fakeid 是公众号后台的搜索和文章列表里代表一个公众号的编号。wechat-article-exporter 的作者把它和 __biz 当作同一个值。DataXAPI 不收它：公众号接口要的是原始编号，按名字查一次 $0.02，不用后台，也不用登录。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+fakeid 是公众号后台的搜索和文章列表里代表一个公众号的编号。wechat-article-exporter 的作者把它和 __biz 当作同一个值。DataXAPI 不收它：公众号接口要的是原始编号，按名字查一次 $0.02，不用后台，也不用登录。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -72,4 +72,4 @@ npx dataxapi call wechat.accounts.search 'query=36氪' --pages 5 --max-spend 0.1
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-fakeid/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-fakeid/

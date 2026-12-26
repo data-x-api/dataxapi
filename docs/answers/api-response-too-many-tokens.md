@@ -1,6 +1,6 @@
 # Social media API responses fill the AI's context and burn tokens: what to do
 
-Use an API whose answers are clean, then ask only for the fields you need. What an AI reads through DataXAPI takes 95% fewer tokens than the platform's raw JSON; with view: "compact", a page of 20 Douyin comments is 2,996 tokens. The free trial covers up to 333 calls; a failed call is not charged.
+Use an API whose answers are clean, then ask only for the fields you need. What an AI reads through DataXAPI takes 95% fewer tokens than the platform's raw JSON; with view: "compact", a page of 20 Douyin comments is 2,996 tokens. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -102,4 +102,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/api-response-too-many-tokens/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/api-response-too-many-tokens/

@@ -105,7 +105,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0400 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -404,4 +404,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/creators/audience/get/)
+Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/creators/audience/get/)

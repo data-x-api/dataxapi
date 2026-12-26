@@ -1,6 +1,6 @@
 # 公众号文章链接里的 mid、idx、sn 是什么意思？
 
-公众号文章长链接里，除了代表公众号的 __biz，还有 mid（文章所在的那次群发）、idx（它在这次群发里排第几篇）和 sn（校验参数）。四个齐全，链接才完整。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+公众号文章长链接里，除了代表公众号的 __biz，还有 mid（文章所在的那次群发）、idx（它在这次群发里排第几篇）和 sn（校验参数）。四个齐全，链接才完整。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -84,4 +84,4 @@ npx dataxapi call wechat_mp.articles.comments.list 'url=https://mp.weixin.qq.com
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-article-link-mid-idx-sn/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-article-link-mid-idx-sn/

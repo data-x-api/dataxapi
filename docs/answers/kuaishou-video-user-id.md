@@ -1,6 +1,6 @@
 # How to find Kuaishou video and user ids
 
-A video ID is the part starting with 3x after kuaishou.com/short-video/ in its web link; a user ID is digits, not the Kuaishou handle. With only a v.kuaishou.com short link or the whole share text, give it to DataXAPI's video details endpoint as it is, $0.002, and the answer carries the video's and the author's IDs. DataXAPI reads Kuaishou with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+A video ID is the part starting with 3x after kuaishou.com/short-video/ in its web link; a user ID is digits, not the Kuaishou handle. With only a v.kuaishou.com short link or the whole share text, give it to DataXAPI's video details endpoint as it is, $0.002, and the answer carries the video's and the author's IDs. DataXAPI reads Kuaishou with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -74,4 +74,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/kuaishou-video-user-id/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/kuaishou-video-user-id/

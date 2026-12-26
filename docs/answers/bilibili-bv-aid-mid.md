@@ -1,6 +1,6 @@
 # What are Bilibili BV ids, aids and mids?
 
-A BV id names a video: 12 characters starting with BV1, right after bilibili.com/video/ in its link; an aid is the same video's older number; a mid is a user's number, the digits after space.bilibili.com/. DataXAPI reads a video by BV id (or its link or b23.tv short link pasted as it is) and an uploader by mid, at $0.002 a call. DataXAPI reads Bilibili with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+A BV id names a video: 12 characters starting with BV1, right after bilibili.com/video/ in its link; an aid is the same video's older number; a mid is a user's number, the digits after space.bilibili.com/. DataXAPI reads a video by BV id (or its link or b23.tv short link pasted as it is) and an uploader by mid, at $0.002 a call. DataXAPI reads Bilibili with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -76,4 +76,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/bilibili-bv-aid-mid/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/bilibili-bv-aid-mid/

@@ -1,6 +1,6 @@
 # How do I save WeChat Official Account articles to Obsidian automatically?
 
-1 article is $0.02: read its title and text with wechat_mp.articles.get, write them to a .md file in your vault's folder, and Obsidian picks it up by itself. 10 accounts checked once a day, with 60 new articles a month, come to $7.20 a month. The text comes without images or headings. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 article is $0.02: read its title and text with wechat_mp.articles.get, write them to a .md file in your vault's folder, and Obsidian picks it up by itself. 10 accounts checked once a day, with 60 new articles a month, come to $7.20 a month. The text comes without images or headings. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -87,4 +87,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-articles-to-obsidian/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-articles-to-obsidian/

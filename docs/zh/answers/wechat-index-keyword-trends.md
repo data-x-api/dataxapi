@@ -1,6 +1,6 @@
 # 微信指数怎么查趋势，能批量取吗
 
-20 个词一轮 $2：wechat.index.keywords.history 取一个词最近 30 天的微信指数，一天一个数，每个词 $0.1。DataXAPI 有 7 个微信搜一搜接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+20 个词一轮 $2：wechat.index.keywords.history 取一个词最近 30 天的微信指数，一天一个数，每个词 $0.1。DataXAPI 有 7 个微信搜一搜接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -72,4 +72,4 @@ npx dataxapi call wechat.posts.search 'query=咖啡店开业' --pages 5 --max-sp
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-index-keyword-trends/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-index-keyword-trends/

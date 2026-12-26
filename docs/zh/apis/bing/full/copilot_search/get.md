@@ -90,7 +90,7 @@
 | 单次最高扣费 | $0.00624 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `screenshot=true`，要整屏截图 | 另加 $0.0006，拿到才收 |
 
-价格读取于 2026-12-24 22:54 UTC，按价目版本 161，2026-12-24 22:45 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -392,4 +392,4 @@ $0.00564 一次。单次最高扣费 $0.00624。
 
 ---
 
-最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/apis/bing/full/copilot_search/get/)
+最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/bing/full/copilot_search/get/)

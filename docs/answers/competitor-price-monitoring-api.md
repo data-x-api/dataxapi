@@ -1,6 +1,6 @@
 # Competitor price monitoring API: what a month costs
 
-Look each product up by its ID on a schedule with DataXAPI, keep every price and compare: Amazon, JD.com, Temu, AliExpress and 1688 are covered. There is no monthly fee, you pay for the lookups: 100 Amazon products once a day come to $9.00 a month, or $6.00 to watch the sellers' offers, up to 50 a lookup. The free trial covers up to 333 calls; a failed call is not charged.
+Look each product up by its ID on a schedule with DataXAPI, keep every price and compare: Amazon, JD.com, Temu, AliExpress and 1688 are covered. There is no monthly fee, you pay for the lookups: 100 Amazon products once a day come to $9.00 a month, or $6.00 to watch the sellers' offers, up to 50 a lookup. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -122,4 +122,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/competitor-price-monitoring-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/competitor-price-monitoring-api/

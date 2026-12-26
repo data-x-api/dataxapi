@@ -1,6 +1,6 @@
 # What is Xiaohongshu PGY?
 
-PGY (蒲公英, Pugongying, pgy.xiaohongshu.com) is Xiaohongshu (RedNote)'s own platform for sponsored notes and live-stream deals, where brands find creators, see their rates and place orders. DataXAPI reads PGY creators' rates, audiences and note figures, and its keyword search index. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+PGY (蒲公英, Pugongying, pgy.xiaohongshu.com) is Xiaohongshu (RedNote)'s own platform for sponsored notes and live-stream deals, where brands find creators, see their rates and place orders. DataXAPI reads PGY creators' rates, audiences and note figures, and its keyword search index. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -84,4 +84,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/what-is-xiaohongshu-pgy/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/what-is-xiaohongshu-pgy/

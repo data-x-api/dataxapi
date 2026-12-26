@@ -1,6 +1,6 @@
 # 抖音低粉爆款怎么找？能批量拉吗
 
-低粉爆款指粉丝不多、播放或点赞却很高的视频，适合找可复制的选题。能批量拉：DataXAPI 的抖音视频榜带 board=low_fan，返回最近一天的低粉爆款，含播放数、点赞数和作者粉丝数，一页 $0.002。要按行业找，用关键词搜索，一页 $0.02，再按作者粉丝数筛。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+低粉爆款指粉丝不多、播放或点赞却很高的视频，适合找可复制的选题。能批量拉：DataXAPI 的抖音视频榜带 board=low_fan，返回最近一天的低粉爆款，含播放数、点赞数和作者粉丝数，一页 $0.002。要按行业找，用关键词搜索，一页 $0.02，再按作者粉丝数筛。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -78,4 +78,4 @@ npx dataxapi call douyin.videos.trending --pages 5 --max-spend 0.01 --out 结果
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-low-fan-viral-videos/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-low-fan-viral-videos/

@@ -1,6 +1,6 @@
 # What is fakeid for a WeChat Official Account?
 
-As of 2026 fakeid is the ID that stands for an account in the Official Account back end's search and article list. The author of wechat-article-exporter treats it as the same value as __biz. DataXAPI does not take it: its account endpoints take the original ID, which you can find from a name at $0.02, with no back end and no login. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+As of 2026 fakeid is the ID that stands for an account in the Official Account back end's search and article list. The author of wechat-article-exporter treats it as the same value as __biz. DataXAPI does not take it: its account endpoints take the original ID, which you can find from a name at $0.02, with no back end and no login. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -70,4 +70,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-fakeid/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-fakeid/

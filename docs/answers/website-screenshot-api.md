@@ -1,6 +1,6 @@
 # Website screenshot API: a full page from a URL
 
-Send a URL to DataXAPI's web.screenshots.get and get a PNG of the whole page, top to bottom, with its width and height: $0.00234 each, $2.34 for 1,000. There is no browser to install, queue or restart. The free trial covers up to 333 calls; a failed call is not charged.
+Send a URL to DataXAPI's web.screenshots.get and get a PNG of the whole page, top to bottom, with its width and height: $0.00234 each, $2.34 for 1,000. There is no browser to install, queue or restart. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -96,4 +96,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/website-screenshot-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/website-screenshot-api/

@@ -1,6 +1,6 @@
 # 有抖音视频链接，怎么查到作者的星图达人编号和报价？
 
-2 步：先用 douyin.xingtu.videos.get 传视频链接，$0.004，返回里的 ext.author_xingtu_id 就是作者的星图达人编号；再把它传给 douyin.xingtu.creators.rates.get 取报价。星图收录的视频才有，多是星图达人的视频。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+2 步：先用 douyin.xingtu.videos.get 传视频链接，$0.004，返回里的 ext.author_xingtu_id 就是作者的星图达人编号；再把它传给 douyin.xingtu.creators.rates.get 取报价。星图收录的视频才有，多是星图达人的视频。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -71,4 +71,4 @@ npx dataxapi call douyin.xingtu.creators.metrics 'id=6763236383382306828'
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-video-to-xingtu-creator/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-video-to-xingtu-creator/

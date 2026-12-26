@@ -1,6 +1,6 @@
 # xiaohongshu-mcp says 300011 Account abnormal, or redirects to rednote abroad: what now?
 
-300011 Account abnormal came with a warning about third-party tools and scripts, one user of xiaohongshu-mcp reported in October 2026; since 2026-11-03, a logged-out request from abroad to a note page goes to rednote.com. To read public data without your account, DataXAPI takes a key and no cookie, from $0.02 a call. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+300011 Account abnormal came with a warning about third-party tools and scripts, one user of xiaohongshu-mcp reported in October 2026; since 2026-11-03, a logged-out request from abroad to a note page goes to rednote.com. To read public data without your account, DataXAPI takes a key and no cookie, from $0.02 a call. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -77,4 +77,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-mcp-300011/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-mcp-300011/

@@ -1,6 +1,6 @@
 # How do I connect Xiaohongshu data to Coze (扣子)?
 
-In 3 steps on coze.cn's developer platform: make a plugin of the type MCP with the address https://api.dataxapi.com/mcp and your key in a header, test and publish it, then add it to an agent or a workflow. One keyword and the comments on 5 notes come to $0.12 at $0.02 a call, and the model is paid for apart. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+In 3 steps on coze.cn's developer platform: make a plugin of the type MCP with the address https://api.dataxapi.com/mcp and your key in a header, test and publish it, then add it to an agent or a workflow. One keyword and the comments on 5 notes come to $0.12 at $0.02 a call, and the model is paid for apart. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -83,4 +83,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-coze/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-coze/

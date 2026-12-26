@@ -1,6 +1,6 @@
 # How to tell a Xiaohongshu note reported as sponsored
 
-3 endpoints mark it: ext.is_sponsored of xiaohongshu.notes.get and xiaohongshu.notes.search says whether a note was reported as sponsored, from $0.02 a call. For the brand, read brand of PGY's xiaohongshu.pgy.notes.get. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+3 endpoints mark it: ext.is_sponsored of xiaohongshu.notes.get and xiaohongshu.notes.search says whether a note was reported as sponsored, from $0.02 a call. For the brand, read brand of PGY's xiaohongshu.pgy.notes.get. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -77,4 +77,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-sponsored-note-detection/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-sponsored-note-detection/

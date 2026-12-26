@@ -31,13 +31,33 @@
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `version` | 文本 | 是 | 模型版本。取值：`3`。示例：`3`。 |
+| `version` | 文本 |  | 型号也可写 nano-banana-3、gemini-nano-banana-3，省略时使用 3。取值：`3`（默认）。示例：`3`。 |
 | `prompt` | 文本 | 是 | 描述要生成的内容，最多 4000 字符。示例：`A blue ceramic cup on a plain white table in soft daylight.`。 |
 | `size` | 文本 |  | 图片尺寸。取值：`1k`（默认）、`2k`、`4k`、`8k`。示例：`1k`。 |
-| `image_urls` | 文本列表 |  | 参考图的公网 HTTPS 直链。示例：`["https://example.org/image.jpg"]`。 |
-| `ratio` | 文本 |  | 视频支持 16:9、9:16，图片还支持 1:1、4:3、3:4。示例：`1:1`。 |
+| `image_urls` | 文本列表 |  | 参考图的 HTTPS 直链或上传引用。默认出方图，竖图可选 ratio=9:16。示例：`["https://example.org/image.jpg"]`。 |
+| `ratio` | 文本 |  | 画幅 1:1, 16:9, 9:16, 4:3, 3:4。示例：`1:1`。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
+
+直接 POST 提示词和规格就会下单。repeat 可一次生成 1 到 20 份，每份单独计费。可用 X-Max-Price 限制整单美元总额，超出不占用，不填按下单时的价格。held 是当前占用，max_charge 是最多扣款。
+
+图片可用 wait_seconds 等 0 到 120 秒，默认 0。已出图时直接下载 items[].file.url。没做完或断开连接，任务仍会继续。
+
+用 GET /v1/jobs/{job_id} 查进度，完成后 GET 每项的 result 路径，下载 data.item.url。
+
+每单保存一个新的 Idempotency-Key。没收到回包，用原键重发同一单，或 GET /v1/jobs?idempotency_key=原键。不带键每次都会新下单，丢了回包请按时间和接口在控制台的调用记录里找。
+
+用 MCP 的 call 直接传提示词和规格，图片默认等 40 秒，最多 45 秒。整单超过 1 美元且未填 max_price 时，只返回价格和待确认的 call。
+
+想先看价再买，可用 POST /v1/jobs/quote 免费报价。确认后只发 quote_ref，并带上 Idempotency-Key 和 X-Max-Price。
+
+在控制台选择本地参考图，或向 POST /v1/reference-images 发送图片原始字节，Content-Type 用 image/jpeg、image/png 或 image/webp。每张最多 4 MiB，每账户 24 小时最多 1000 张且合计最多 2 GiB。把 data.ref 放进 image_urls，限本账户在 quote_before 前报价，24 小时后自动删除。每次生成的图片和表单合计最多 24 MiB。也可直接传 data URI，每次请求解码后合计最多 3 MiB。MCP 只传 HTTPS 直链或引用。
+
+curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DATAXAPI_API_KEY" -H "Content-Type: image/jpeg" --data-binary @photo.jpg
+
+3 · 1k/2k/4k/8k · 1:1/16:9/9:16/4:3/3:4 · 最多 9 张参考图 · 处理时限 20 分钟
+
+一般要等多久？通常 1 到 2 分钟，忙时可到 7 分钟。
 
 这个接口只用 POST，参数放在 JSON 请求体里。
 
@@ -78,9 +98,10 @@
 | --- | --- |
 | 返回了数据 | 每张 $0.0336 起，按所选规格计费 |
 | 参数不合法、出错、超时 | 不收费 |
-| 单次最高扣费 | $0.3402 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 示例规格 version=3 size=1k | $0.0336 |
+| 单次最高扣费 | $0.3402 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-24 22:54 UTC，按价目版本 161，2026-12-24 22:45 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -122,32 +143,13 @@
 ### cURL
 
 ```bash
-# Runs as it is in bash or zsh, with jq installed
-# 1. Quote it: free, answers with a quote_ref
-QUOTE_REF=$(curl -s "https://api.dataxapi.com/v1/jobs/quote" \
+KEY=$(uuidgen) && echo "$KEY" &&
+curl "https://api.dataxapi.com/v1/nano_banana/images/generate" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"items":[{"capability":"nano_banana.images.generate","params":{"version":"3","prompt":"A blue ceramic cup on a plain white table in soft daylight.","size":"1k"}}]}' | jq -r .data.quote_ref)
-
-# 2. Submit the quote_ref: answers with a job_id at once
-JOB_ID=$(curl -s "https://api.dataxapi.com/v1/nano_banana/images/generate" \
-  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -H "Idempotency-Key: $(uuidgen)" \
-  -H "X-Max-Price: 0.3402" \
-  -d "{\"quote_ref\":\"$QUOTE_REF\"}" | jq -r .data.job_id)
-
-# 3. Read the job every 5 seconds until it is done
-while :; do
-  JOB=$(curl -s "https://api.dataxapi.com/v1/jobs/$JOB_ID" \
-    -H "Authorization: Bearer $DATAXAPI_API_KEY")
-  case $(printf '%s' "$JOB" | jq -r .data.status) in queued|running) sleep 5 ;; *) break ;; esac
-done
-
-# 4. Read the result by the item's request_id: it is in data.item
-REQUEST_ID=$(printf '%s' "$JOB" | jq -r '.data.items[0].request_id')
-curl "https://api.dataxapi.com/v1/calls/$REQUEST_ID/result" \
-  -H "Authorization: Bearer $DATAXAPI_API_KEY"
+  -H "Idempotency-Key: $KEY" \
+  -H "X-Max-Price: 0.0336" \
+  -d '{"version":"3","prompt":"A blue ceramic cup on a plain white table in soft daylight.","size":"1k","wait_seconds":60}'
 ```
 
 ### Python
@@ -159,7 +161,7 @@ from dataxapi import DataXAPI
 dx = DataXAPI()  # reads DATAXAPI_API_KEY
 # Quotes, submits and waits. It may take a few minutes.
 job = dx.jobs.run([{"capability": "nano_banana.images.generate", "params": {"version": "3", "prompt": "A blue ceramic cup on a plain white table in soft daylight.", "size": "1k"}}],
-                  options={"max_price": "0.3402"})
+                  options={"max_price": "0.0336"})
 result = dx.calls.result(job["items"][0]["request_id"])
 print(result["data"]["item"])
 ```
@@ -172,7 +174,7 @@ import { DataXAPI } from "@dataxapi/sdk";
 
 const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
 // Quotes, submits and waits. It may take a few minutes.
-const job = await dx.jobs.run([{ capability: "nano_banana.images.generate", params: { version: "3", prompt: "A blue ceramic cup on a plain white table in soft daylight.", size: "1k" } }], { maxPrice: "0.3402" });
+const job = await dx.jobs.run([{ capability: "nano_banana.images.generate", params: { version: "3", prompt: "A blue ceramic cup on a plain white table in soft daylight.", size: "1k" } }], { maxPrice: "0.0336" });
 const result = await dx.calls.result(job.items[0].request_id);
 console.log(result.data);
 ```
@@ -180,7 +182,7 @@ console.log(result.data);
 ### 命令行
 
 ```bash
-dataxapi call nano_banana.images.generate version=3 'prompt=A blue ceramic cup on a plain white table in soft daylight.' size=1k --max-price 0.3402 --yes
+dataxapi call nano_banana.images.generate version=3 'prompt=A blue ceramic cup on a plain white table in soft daylight.' size=1k --max-price 0.0336 --yes
 ```
 
 ### MCP
@@ -199,7 +201,38 @@ dataxapi call nano_banana.images.generate version=3 'prompt=A blue ceramic cup o
 }
 ```
 
-把这段加进你的 MCP 客户端，然后让你的 AI 调用 `nano_banana.images.generate`。
+把这段加进你的 MCP 客户端，然后让你的 AI 调用 `nano_banana.images.generate`。 用 call 传 prompt、规格和新的 idempotency_key，max_price 可限制总价。用 read_more 加任务号取下载链接。想先看价可用 describe 的 items。
+
+### 先看价再买
+
+```bash
+# Runs as it is in bash or zsh, with jq installed
+# 1. Quote it: free, answers with a quote_ref
+QUOTE_REF=$(curl -s "https://api.dataxapi.com/v1/jobs/quote" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"items":[{"capability":"nano_banana.images.generate","params":{"version":"3","prompt":"A blue ceramic cup on a plain white table in soft daylight.","size":"1k"}}]}' | jq -r .data.quote_ref)
+
+# 2. Submit the quote_ref: answers with a job_id at once
+JOB_ID=$(curl -s "https://api.dataxapi.com/v1/nano_banana/images/generate" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "X-Max-Price: 0.0336" \
+  -d "{\"quote_ref\":\"$QUOTE_REF\"}" | jq -r .data.job_id)
+
+# 3. Read the job every 5 seconds until it is done
+while :; do
+  JOB=$(curl -s "https://api.dataxapi.com/v1/jobs/$JOB_ID" \
+    -H "Authorization: Bearer $DATAXAPI_API_KEY")
+  case $(printf '%s' "$JOB" | jq -r .data.status) in queued|running) sleep 5 ;; *) break ;; esac
+done
+
+# 4. Read the result by the item's request_id: it is in data.item
+REQUEST_ID=$(printf '%s' "$JOB" | jq -r '.data.items[0].request_id')
+curl "https://api.dataxapi.com/v1/calls/$REQUEST_ID/result" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY"
+```
 
 ## 返回
 
@@ -258,7 +291,7 @@ dataxapi call nano_banana.images.generate version=3 'prompt=A blue ceramic cup o
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "problems": ["version is required", "prompt is required"],
+  "problems": ["prompt is required"],
   "docs_url": "https://dataxapi.com/docs/errors#invalid_params"
 }
 ```
@@ -277,11 +310,11 @@ dataxapi call nano_banana.images.generate version=3 'prompt=A blue ceramic cup o
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.3402",
+  "required": "0.0336",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.3402). Top up at top_up_url: $10 at least, about 29 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.3402）。到 top_up_url 充值：最低 $10，按这次的价格约够 29 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.0336). Top up at top_up_url: $10 at least, about 297 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.0336）。到 top_up_url 充值：最低 $10，按这次的价格约够 297 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -334,7 +367,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ### Nano Banana 图片生成 API 多少钱？
 
-每张 $0.0336 起，按所选规格计费。单次最高扣费 $0.3402。
+每张 $0.0336 起，按所选规格计费。按本页示例生成一份需要 $0.0336。
 
 ### 什么情况下不收费？
 
@@ -342,4 +375,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/apis/nano_banana/images/generate/)
+最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/nano_banana/images/generate/)

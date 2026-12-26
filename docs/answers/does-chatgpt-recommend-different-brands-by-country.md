@@ -1,6 +1,6 @@
 # Does ChatGPT recommend different brands by country?
 
-Yes, and where the market is local nearly all of them change. DataXAPI put 24 questions in English to ChatGPT from the US, the UK, Germany and Japan. On phone plans, car insurance or food delivery, not one first pick in the UK or Germany matched the US; asked again in the US, 9 of 11 did. For things sold worldwide, like running shoes or a CRM, the first pick mostly stays. An answer is $0.00216; 24 questions in four countries come to $0.20736. The free trial covers up to 333 calls; a failed call is not charged.
+Yes, and where the market is local nearly all of them change. DataXAPI put 24 questions in English to ChatGPT from the US, the UK, Germany and Japan. On phone plans, car insurance or food delivery, not one first pick in the UK or Germany matched the US; asked again in the US, 9 of 11 did. For things sold worldwide, like running shoes or a CRM, the first pick mostly stays. An answer is $0.00216; 24 questions in four countries come to $0.20736. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -103,4 +103,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/does-chatgpt-recommend-different-brands-by-country/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/does-chatgpt-recommend-different-brands-by-country/

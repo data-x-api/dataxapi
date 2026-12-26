@@ -1,6 +1,6 @@
 # 如何查看某个行业的公众号爆款文章
 
-10 个行业词约 $1.2：用 wechat.posts.search 按热度搜文章，再用 wechat_mp.articles.metrics 逐篇取阅读和点赞，按阅读排序。每次 $0.02。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+10 个行业词约 $1.2：用 wechat.posts.search 按热度搜文章，再用 wechat_mp.articles.metrics 逐篇取阅读和点赞，按阅读排序。每次 $0.02。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -89,4 +89,4 @@ npx dataxapi call wechat.posts.search 'query=咖啡店开业' --pages 5 --max-sp
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-hit-articles-by-industry/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-hit-articles-by-industry/

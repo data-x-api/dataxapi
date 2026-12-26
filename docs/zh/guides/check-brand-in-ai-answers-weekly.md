@@ -79,6 +79,8 @@ print(result["data"]["item"])
 
 ## 要知道的
 
+- 想在自己电脑上出周表，可以换一组三端。2026-12-26 测 HubSpot，我们按[脚本说明](https://github.com/data-x-api/ai-answers-api/blob/main/examples/weekly.md)导入 30 道 CRM 题，运行 `python3 weekly.py --brand HubSpot --max-spend 0.53 --yes`，看完报价输入 `yes`。豆包未登录网页版、DeepSeek 官方联网接口和 ChatGPT 网页版共 90 项，实扣 $0.5202。下周原命令重跑，按同题同端看提及和引用网址的变化。[查看合成样表](https://github.com/data-x-api/ai-answers-api/blob/main/examples/sample.csv)。
+- 脚本按正文匹配品牌名，是否推荐要读原文。未回答和拒答留空，只有明确引用的网址才算引用。要只补跑失败项，原命令加 `--retry-failed`，看完新报价再确认。
 - 为什么是 30 道题各问一遍，不是 10 道题各问 3 遍：花费一样，按我们的实测，前一种误差约 ±14 个百分点，后一种 ±23。两周用同一套题比，至少差出 10 个百分点再当真；要看得更细，就把题加到 100 道。
 - 题目固定，不要每周换。换了题，两周的数就没法比。
 - 提到、推荐、引用分三列记。提到你的缺点也算提到，但不是好事。
@@ -130,4 +132,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/check-brand-in-ai-answers-weekly/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/check-brand-in-ai-answers-weekly/

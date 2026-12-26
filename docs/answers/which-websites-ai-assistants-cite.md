@@ -1,6 +1,6 @@
 # Which websites do AI assistants cite? 554 answers tested
 
-Each looks in its own places. On December 22, 2026 DataXAPI put 57 buyer's questions about data APIs to 9 AI entries: 554 answers listed 958 source websites, and 70% of those appeared in one assistant only. 80% of the DeepSeek app's answers cited GitHub or another code host, 20% of Yuanbao's a WeChat article, and 68% of Google's English AI Overviews listed Reddit or another forum. To ask six of them 30 questions of your own comes to $2.4084. The free trial covers up to 333 calls; a failed call is not charged.
+Each looks in its own places. On December 22, 2026 DataXAPI put 57 buyer's questions about data APIs to 9 AI entries: 554 answers listed 958 source websites, and 70% of those appeared in one assistant only. 80% of the DeepSeek app's answers cited GitHub or another code host, 20% of Yuanbao's a WeChat article, and 68% of Google's English AI Overviews listed Reddit or another forum. To ask six of them 30 questions of your own comes to $2.4084. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -107,4 +107,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/which-websites-ai-assistants-cite/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/which-websites-ai-assistants-cite/

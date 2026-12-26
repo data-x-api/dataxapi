@@ -1,6 +1,6 @@
 # How do I export WeChat Channels data?
 
-300 videos of a peer's account come to about $0.46: find its ID with wechat_channels.users.search, page through wechat_channels.users.videos.list, and write the result to a table. For your own account, start with the data centre of WeChat's Channels assistant, whose page says it gets and downloads your videos' detailed data. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+300 videos of a peer's account come to about $0.46: find its ID with wechat_channels.users.search, page through wechat_channels.users.videos.list, and write the result to a table. For your own account, start with the data centre of WeChat's Channels assistant, whose page says it gets and downloads your videos' detailed data. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -106,4 +106,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/export-wechat-channels-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-wechat-channels-data/

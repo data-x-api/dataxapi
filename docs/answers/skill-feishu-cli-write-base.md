@@ -1,6 +1,6 @@
 # How do I get an AI to write WeChat articles into Feishu Base with Skills and the Feishu CLI?
 
-Up to 200 rows go into a Feishu Base in one write. Give your agent two Skills: DataXAPI's to read the articles, at $0.02 an account each time, and the official Feishu CLI's to write them with lark-cli base +record-batch-create. It needs no server, and no WeChat account or scan. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Up to 200 rows go into a Feishu Base in one write. Give your agent two Skills: DataXAPI's to read the articles, at $0.02 an account each time, and the official Feishu CLI's to write them with lark-cli base +record-batch-create. It needs no server, and no WeChat account or scan. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -78,4 +78,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/skill-feishu-cli-write-base/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/skill-feishu-cli-write-base/

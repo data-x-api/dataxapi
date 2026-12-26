@@ -1,6 +1,6 @@
 # Does eBay have a sold listings API? What works in 2026
 
-eBay has none you can sign up for, but DataXAPI searches sold listings across the site by keyword: up to 60 a call with price and sale date, for $0.006. eBay's own Marketplace Insights API is not open to new users, the Finding API was retired in February 2025, and the Browse API covers items on sale only. The free trial covers up to 333 calls; a failed call is not charged.
+eBay has none you can sign up for, but DataXAPI searches sold listings across the site by keyword: up to 60 a call with price and sale date, for $0.006. eBay's own Marketplace Insights API is not open to new users, the Finding API was retired in February 2025, and the Browse API covers items on sale only. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -142,4 +142,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/ebay-sold-listings-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/ebay-sold-listings-api/

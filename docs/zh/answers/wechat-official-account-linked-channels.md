@@ -1,6 +1,6 @@
 # 公众号关联的视频号怎么查？同一家的公众号和视频号一起盯
 
-1 次调用：wechat_mp.accounts.get 传公众号原始编号，$0.02，完整档的 ext.channels_id 就是它关联的视频号账号编号，直接传给视频号资料和作品列表，就能把同一家的公众号文章和视频号作品放在一起看。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 次调用：wechat_mp.accounts.get 传公众号原始编号，$0.02，完整档的 ext.channels_id 就是它关联的视频号账号编号，直接传给视频号资料和作品列表，就能把同一家的公众号文章和视频号作品放在一起看。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -73,4 +73,4 @@ npx dataxapi call wechat_channels.users.videos.list 'id=v2_060000231003b20faec8c
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-linked-channels/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-linked-channels/

@@ -1,6 +1,6 @@
 # How do I connect Xiaohongshu data to Dify? (MCP)
 
-Add https://api.dataxapi.com/mcp under Tools, MCP in Dify with your key in a header, and an Agent can read Xiaohongshu; for a fixed flow, call the endpoint from a workflow's HTTP Request node. A page of search is $0.02. One keyword and the comments on 5 notes come to $0.12, and the model is paid for apart. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Add https://api.dataxapi.com/mcp under Tools, MCP in Dify with your key in a header, and an Agent can read Xiaohongshu; for a fixed flow, call the endpoint from a workflow's HTTP Request node. A page of search is $0.02. One keyword and the comments on 5 notes come to $0.12, and the model is paid for apart. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -78,4 +78,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-dify/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-dify/

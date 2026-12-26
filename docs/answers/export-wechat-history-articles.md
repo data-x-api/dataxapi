@@ -1,6 +1,6 @@
 # How do I export a WeChat Official Account's past articles in bulk?
 
-WeChat's own interface only reads an account you run, and the old way through the back end has mostly stopped working since July 2026. To export another account's past articles, DataXAPI does it all on one key: list the articles by the account's original ID, read each full text by its link, then read its numbers and comments if you need them. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+WeChat's own interface only reads an account you run, and the old way through the back end has mostly stopped working since July 2026. To export another account's past articles, DataXAPI does it all on one key: list the articles by the account's original ID, read each full text by its link, then read its numbers and comments if you need them. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -104,4 +104,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/export-wechat-history-articles/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-wechat-history-articles/

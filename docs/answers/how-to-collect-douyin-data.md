@@ -1,6 +1,6 @@
 # How do I collect Douyin data? The creator center, the open platform, scrapers and data APIs
 
-5 ways: your own account's numbers are in Douyin's creator center; the open platform gives only an authorising account's own data; keyword and brand heat is in Ocean Engine's index (巨量算数); for other people's public videos, comments and accounts, in quantity or on a schedule, write a scraper or use a data API. With DataXAPI a video's data is $0.002 and a page of 20 comments $0.002, with no Douyin account of yours. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+5 ways: your own account's numbers are in Douyin's creator center; the open platform gives only an authorising account's own data; keyword and brand heat is in Ocean Engine's index (巨量算数); for other people's public videos, comments and accounts, in quantity or on a schedule, write a scraper or use a data API. With DataXAPI a video's data is $0.002 and a page of 20 comments $0.002, with no Douyin account of yours. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -23,13 +23,13 @@ Creators' rates and campaign results are in Xingtu (巨量星图), for brand and
 | --- | --- | --- | --- |
 | The creator center | Your own videos' plays, interactions and followers | Your own account | Reviewing your own account |
 | The open platform | What an authorising account itself published | An app, a reviewed permission, the user's consent | Apps that Douyin users sign in to |
-| Ocean Engine's index (巨量算数) | Keywords' and brands' Douyin index, related words, audiences | Looking up one at a time on its site | Heat before a campaign |
+| [Ocean Engine index API](../apis/douyin/index/keywords/history.md) · [lookup](https://dataxapi.com/tools/douyin-index/?ref=gh-answers) | Keywords' and brands' Douyin index, related words, audiences | Looking up one at a time on its site | Heat before a campaign |
 | Your own scraper | Whatever you can keep working | Signatures such as a_bogus, cookies, proxies, and repairs when the site changes | A developer and much data |
 | A data API (DataXAPI) | Videos, comments, accounts, and the index's and Xingtu's data, in one shape | A key, paid per call | Much data, on a schedule, or for an AI |
 
 ## What does an API get, at what price?
 
-For 10,000 comments: 500 pages × $0.002, $1.00. An account's 500 videos: 25 pages, $0.05. A failed call is not charged.
+Pay per call with no subscription. The [status page](https://dataxapi.com/status/?ref=gh-answers) is public. The [terms](https://dataxapi.com/terms/?ref=gh-answers) offer no SLA credits. For 10,000 comments: 500 pages × $0.002, $1.00. An account's 500 videos: 25 pages, $0.05. A failed call is not charged.
 
 | You want | Endpoint | Price |
 | --- | --- | --- |
@@ -108,4 +108,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/how-to-collect-douyin-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/how-to-collect-douyin-data/

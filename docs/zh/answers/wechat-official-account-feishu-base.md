@@ -1,6 +1,6 @@
 # 飞书多维表格怎么同步公众号文章数据
 
-在多维表格的自动化里加一步“发送 HTTP 请求”，调 DataXAPI：表里新增一行文章链接，就取回标题、阅读和点赞写回这一行，文章 $0.02、互动数 $0.02。飞书说明这一步面向开发者；文章列表在这里拆不成多行。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+在多维表格的自动化里加一步“发送 HTTP 请求”，调 DataXAPI：表里新增一行文章链接，就取回标题、阅读和点赞写回这一行，文章 $0.02、互动数 $0.02。飞书说明这一步面向开发者；文章列表在这里拆不成多行。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -94,4 +94,4 @@ npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-feishu-base/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-feishu-base/

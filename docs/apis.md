@@ -1049,7 +1049,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | [Google Maps place details](https://dataxapi.com/apis/google_maps/places/get.md) | Keyword · `GET /v1/google_maps/places/get` | Place | $0.0020/call |
 | [Google Maps place reviews](https://dataxapi.com/apis/google_maps/places/reviews/list.md) | ID · `GET /v1/google_maps/places/reviews/list` | Place review list | $0.0012/call |
 
-## Baidu Tieba API
+## [Baidu Tieba API](https://dataxapi.com/apis/tieba.md)
 
 1 endpoint · from $0.0210
 
@@ -1967,7 +1967,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Nano Banana API](https://dataxapi.com/apis/nano_banana/images/generate.md) | Model version + Prompt · `POST /v1/nano_banana/images/generate` | Generated file | From $0.0336/image |
+| [Nano Banana API](https://dataxapi.com/apis/nano_banana/images/generate.md) | Prompt · `POST /v1/nano_banana/images/generate` | Generated file | From $0.0336/image |
 
 ## Upwork API
 
@@ -2017,7 +2017,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate.md) | Model version + Prompt · `POST /v1/hailuo/videos/generate` | Generated file | From $0.0800/second |
+| [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate.md) | Prompt · `POST /v1/hailuo/videos/generate` | Generated file | From $0.0800/second |
 
 ## PixVerse API
 
@@ -2027,7 +2027,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [PixVerse API](https://dataxapi.com/apis/pixverse/videos/generate.md) | Model version + Prompt · `POST /v1/pixverse/videos/generate` | Generated file | From $0.035556/second |
+| [PixVerse API](https://dataxapi.com/apis/pixverse/videos/generate.md) | Prompt · `POST /v1/pixverse/videos/generate` | Generated file | From $0.035556/second |
 
 ## Kling API
 
@@ -2043,4 +2043,4 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-24 20:41 UTC. Catalog revision a5521a27adf54a12. [HTML version](https://dataxapi.com/apis/)
+Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/)

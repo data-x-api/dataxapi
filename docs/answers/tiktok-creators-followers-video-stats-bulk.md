@@ -1,6 +1,6 @@
 # How to look up TikTok creators' followers and video stats in bulk: followers, likes and recent views
 
-List the creators' handles, call tiktok.users.get once for each to get followers, following, video count and likes received, and tiktok.users.videos.list once for the plays, likes, comments and shares of a page of their videos (10); 100 creators come to $0.20 for the profiles and $0.20 for a page of videos each, with no TikTok account and no creator's authorization. TikTok One, TikTok's own place for brands to find creators, filters creators in its web app and opens them one by one, and its help pages mention no export or API (read on 2026-12-03). DataXAPI reads TikTok with 30+ endpoints, from $0.001 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+List the creators' handles, call tiktok.users.get once for each to get followers, following, video count and likes received, and tiktok.users.videos.list once for the plays, likes, comments and shares of a page of their videos (10); 100 creators come to $0.20 for the profiles and $0.20 for a page of videos each, with no TikTok account and no creator's authorization. TikTok One, TikTok's own place for brands to find creators, filters creators in its web app and opens them one by one, and its help pages mention no export or API (read on 2026-12-03). DataXAPI reads TikTok with 30+ endpoints, from $0.001 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -130,4 +130,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/tiktok-creators-followers-video-stats-bulk/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/tiktok-creators-followers-video-stats-bulk/

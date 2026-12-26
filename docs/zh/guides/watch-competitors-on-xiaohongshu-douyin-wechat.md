@@ -4,7 +4,7 @@
 
 核对日期：2026-12-24。价格以[线上目录](https://dataxapi.com/zh/pricing/?ref=gh-guide-monitor)为准。
 
-只交一张周表，可以按任务直接选脚本。看[达人作品的赞评变化](../apis/douyin/videos/batch/get.md)，看[同一品牌在抖音和小红书的新帖](../apis/douyin/videos/search.md)，或[从两份公众号目录选稿写简报](../apis/wechat_mp/articles/get.md)。每份都有脱敏样表、实扣金额和下周自己重跑的命令。
+只交一张周表，可以按任务直接选脚本。看[达人作品的赞评变化](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/douyin/videos/batch/get.md)，看[同一品牌在抖音和小红书的新帖](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/douyin/videos/search.md)，或[从两份公众号目录选稿写简报](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/wechat_mp/articles/get.md)。每份都有脱敏样表、实扣金额和下周自己重跑的命令。
 
 ## 群里收到的是这样
 

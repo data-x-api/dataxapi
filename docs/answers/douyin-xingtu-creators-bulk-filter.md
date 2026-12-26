@@ -1,6 +1,6 @@
 # How do I filter Xingtu creators in bulk and see their rates?
 
-30 pages of search come to $0.12 for about 600 creators: douyin.xingtu.creators.search with view=full gives followers, categories and two rates at $0.004 a page, then douyin.xingtu.creators.metrics at $0.004 and douyin.xingtu.creators.rates.get at $0.04 go deeper on your shortlist. Search matches words in creators' names, so you filter by category yourself. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+30 pages of search come to $0.12 for about 600 creators: douyin.xingtu.creators.search with view=full gives followers, categories and two rates at $0.004 a page, then douyin.xingtu.creators.metrics at $0.004 and douyin.xingtu.creators.rates.get at $0.04 go deeper on your shortlist. Search matches words in creators' names, so you filter by category yourself. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -84,4 +84,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-xingtu-creators-bulk-filter/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-xingtu-creators-bulk-filter/

@@ -1,6 +1,6 @@
 # Where a Xiaohongshu creator's notes get their traffic: explore, search, following
 
-1 call ($0.04) to xiaohongshu.pgy.creators.metrics gives the shares of a creator's impressions and reads from explore, search, following, note pages, nearby and elsewhere. Each set adds up to 1, over the last 30 or 90 days. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call ($0.04) to xiaohongshu.pgy.creators.metrics gives the shares of a creator's impressions and reads from explore, search, following, note pages, nearby and elsewhere. Each set adds up to 1, over the last 30 or 90 days. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -59,4 +59,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-note-traffic-sources/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-note-traffic-sources/

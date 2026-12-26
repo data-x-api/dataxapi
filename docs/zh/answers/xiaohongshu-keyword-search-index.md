@@ -1,6 +1,6 @@
 # 小红书关键词搜索指数怎么查？能批量查吗
 
-2 个地方能查：手动在小红书蒲公英的网页上一个个查；批量用 DataXAPI 的 xiaohongshu.pgy.keywords.history，一个词 $0.04，取最近约三个月逐日的搜索指数，还带每天和这个词有关的笔记数、曝光、阅读和互动。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+2 个地方能查：手动在小红书蒲公英的网页上一个个查；批量用 DataXAPI 的 xiaohongshu.pgy.keywords.history，一个词 $0.04，取最近约三个月逐日的搜索指数，还带每天和这个词有关的笔记数、曝光、阅读和互动。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -83,4 +83,4 @@ npx dataxapi call xiaohongshu.keywords.related 'keyword=露营'
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-keyword-search-index/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-keyword-search-index/

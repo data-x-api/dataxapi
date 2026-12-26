@@ -1,6 +1,6 @@
 # Can Xiaohongshu's open platform read notes and comments?
 
-Not at present. Its documentation opens one scope, basic_info (nickname, avatar, gender, region of a user who authorised your app); reading notes is listed as planned, and its API reference is authorisation and basic information only. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Not at present. Its documentation opens one scope, basic_info (nickname, avatar, gender, region of a user who authorised your app); reading notes is listed as planned, and its API reference is authorisation and basic information only. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -66,4 +66,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-open-platform-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-open-platform-api/

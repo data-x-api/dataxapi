@@ -1,6 +1,6 @@
 # 抖音热门 BGM 每天怎么自动取？抖音音乐榜 API
 
-1 次调用取全榜：douyin.trends.list 传 board=music，$0.002 一次，返回抖音音乐榜上的歌，每首带歌名、热度，完整档另有演唱者（ext.artist）；音乐榜不给名次，顺序就是榜上的顺序。每天定时调一次，就有一份每日热门 BGM 记录。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+1 次调用取全榜：douyin.trends.list 传 board=music，$0.002 一次，返回抖音音乐榜上的歌，每首带歌名、热度，完整档另有演唱者（ext.artist）；音乐榜不给名次，顺序就是榜上的顺序。每天定时调一次，就有一份每日热门 BGM 记录。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -56,4 +56,4 @@ npx dataxapi call douyin.trends.list --pages 5 --max-spend 0.01 --out 结果.jso
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-trending-bgm/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-trending-bgm/

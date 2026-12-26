@@ -1,6 +1,6 @@
 # 抖音视频的播放地址（下载链接）怎么用 API 拿到？
 
-用抖音视频详情接口 douyin.videos.get，传视频编号或链接，返回的 ext.video_url 就是视频的播放地址，一次 $0.002；视频搜索和账号作品列表返回的每条视频也带这个地址。地址会过期，拿到后尽快用。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+用抖音视频详情接口 douyin.videos.get，传视频编号或链接，返回的 ext.video_url 就是视频的播放地址，一次 $0.002；视频搜索和账号作品列表返回的每条视频也带这个地址。地址会过期，拿到后尽快用。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -180,4 +180,4 @@ curl -G "https://api.dataxapi.com/v1/douyin/videos/media/get" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-video-play-url-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-video-play-url-api/

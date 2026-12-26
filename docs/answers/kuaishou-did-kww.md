@@ -1,6 +1,6 @@
 # What are did and kww on Kuaishou?
 
-As of 2026, did is a cookie on Kuaishou's web pages and kww a value sent with some of its requests. We found no public explanation from Kuaishou; an article reads did as a device ID, and one open-source client sends kww from a cookie called kwfv1. With a data API you handle neither: a video's details are $0.002. DataXAPI reads Kuaishou with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+As of 2026, did is a cookie on Kuaishou's web pages and kww a value sent with some of its requests. We found no public explanation from Kuaishou; an article reads did as a device ID, and one open-source client sends kww from a cookie called kwfv1. With a data API you handle neither: a video's details are $0.002. DataXAPI reads Kuaishou with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -76,4 +76,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/kuaishou-did-kww/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/kuaishou-did-kww/

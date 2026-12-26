@@ -1,6 +1,6 @@
 # Brand monitoring on Chinese social media: Weibo, Douyin, Xiaohongshu
 
-Four steps, on one key for all 3 platforms: search Weibo, Douyin and Xiaohongshu for your brand terms on a schedule; pick out the posts with the most engagement; read their comments for what people say; raise an alert when something moves. With DataXAPI, 10 brand terms checked daily on all three come to $12.60 a month. The free trial covers up to 333 calls; a failed call is not charged.
+Four steps, on one key for all 3 platforms: search Weibo, Douyin and Xiaohongshu for your brand terms on a schedule; pick out the posts with the most engagement; read their comments for what people say; raise an alert when something moves. With DataXAPI, 10 brand terms checked daily on all three come to $12.60 a month. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -82,4 +82,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/chinese-social-media-brand-monitoring/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/chinese-social-media-brand-monitoring/

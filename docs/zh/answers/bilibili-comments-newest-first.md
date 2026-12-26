@@ -1,6 +1,6 @@
 # B 站视频评论怎么按最新时间取？
 
-1 个参数：bilibili.videos.comments.list 传 BV 号和 sort=latest，从最新的评论往前翻，每页 $0.002；默认 popular 是按热门排。两种排法每页都约 20 条。DataXAPI 有十几个B站接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+1 个参数：bilibili.videos.comments.list 传 BV 号和 sort=latest，从最新的评论往前翻，每页 $0.002；默认 popular 是按热门排。两种排法每页都约 20 条。DataXAPI 有十几个B站接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -68,4 +68,4 @@ npx dataxapi call bilibili.videos.comments.list 'id=BV1ECeJ65EZS' --pages 5 --ma
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/bilibili-comments-newest-first/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/bilibili-comments-newest-first/

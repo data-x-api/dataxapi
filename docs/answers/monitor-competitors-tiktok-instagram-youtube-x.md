@@ -1,6 +1,6 @@
 # How to monitor competitors on TikTok, Instagram, YouTube and X every day
 
-About $1.80 a month for five accounts on each of the four: put their handles in a text file and run the open-source tool social-media-monitor once a day. It tells you who posted something new and which post is growing fast, from what to what, and sends the report to Slack or Discord. The data is read through DataXAPI, so you need no account or developer app on any of the platforms. The free trial covers up to 333 calls; a failed call is not charged.
+About $1.80 a month for five accounts on each of the four: put their handles in a text file and run the open-source tool social-media-monitor once a day. It tells you who posted something new and which post is growing fast, from what to what, and sends the report to Slack or Discord. The data is read through DataXAPI, so you need no account or developer app on any of the platforms. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -30,7 +30,7 @@ Accounts and single posts on all four. Keywords only on TikTok and X: their sear
 
 **1. Get the tool.** It is one Python file, 3.9 or later, with nothing else to install. Copy the example list and put your competitors in it.
 
-**2. Add a key.** Create one in the [console](https://dataxapi.com/signin/?ref=gh-answers) and write it in `.env`. The free trial covers up to 333 calls, no card.
+**2. Add a key.** Create one in the [console](https://dataxapi.com/signin/?ref=gh-answers) and write it in `.env`. Your $0.10 in trial credit is applied at the price of each endpoint, no card required.
 
 **3. Look at the price, then run.** `plan` says the most a run can cost and spends nothing. The first `run` notes what is there as the starting point; from the second on you get what changed.
 
@@ -233,4 +233,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/monitor-competitors-tiktok-instagram-youtube-x/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/monitor-competitors-tiktok-instagram-youtube-x/

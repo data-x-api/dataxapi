@@ -2,7 +2,9 @@
 
 > 495 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision 2ab257e9aaf88344, price book 161。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision bcc5f20474afd972, price book 169。英文版：https://dataxapi.com/llms-full.txt
+
+异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
 
 ## 抖音
 
@@ -732,11 +734,11 @@
 
 ## GPT Image
 
-- [GPT Image 图片生成](https://dataxapi.com/zh/apis/gpt_image/images/generate.md) `POST /v1/gpt_image/images/generate` $0.00474/张起。用 GPT Image 2.6、2.5 或 2 按提示词生成图片，可传参考图，画质分高中低三档，按任务号取原图下载链接。
+- [GPT Image 图片生成](https://dataxapi.com/zh/apis/gpt_image/images/generate.md) `POST /v1/gpt_image/images/generate` $0.00474/张起。示例规格 version=2_6 size=1024x1024 quality=medium (X-Max-Price: 0.04347)。用 GPT Image 2.6、2.5 或 2 按提示词生成图片，可传参考图，画质分高中低三档，按任务号取原图下载链接。
 
 ## Nano Banana
 
-- [Nano Banana 图片生成](https://dataxapi.com/zh/apis/nano_banana/images/generate.md) `POST /v1/nano_banana/images/generate` $0.0336/张起。用 Nano Banana 3 按提示词生成或改图，可传参考图，尺寸从 1K 到 8K，按任务号取原图下载链接。
+- [Nano Banana 图片生成](https://dataxapi.com/zh/apis/nano_banana/images/generate.md) `POST /v1/nano_banana/images/generate` $0.0336/张起。示例规格 version=3 size=1k (X-Max-Price: 0.0336)。用 Nano Banana 3 按提示词生成或改图，可传参考图，尺寸从 1K 到 8K，按任务号取原图下载链接。
 
 ## Upwork
 
@@ -744,27 +746,27 @@
 
 ## 即梦图片
 
-- [即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate.md) `POST /v1/seedream/images/generate` $0.0350/张起。用即梦 Seedream 5.5 或 5.0 Pro 按提示词生成 1K、2K 图片，按任务号取原图下载链接。
+- [即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate.md) `POST /v1/seedream/images/generate` $0.0350/张起。示例规格 version=5_5 size=2k (X-Max-Price: 0.035)。用即梦 Seedream 5.5 或 5.0 Pro 按提示词生成 1K、2K 图片，按任务号取原图下载链接。
 
 ## 即梦视频
 
-- [即梦 Seedance 视频生成](https://dataxapi.com/zh/apis/seedance/videos/generate.md) `POST /v1/seedance/videos/generate` $0.03402/秒起。用即梦 Seedance 2.0 到 2.6 按提示词或首尾帧生成视频，清晰度按版本从 480p 到 4K，按秒计费，按任务号取文件。
+- [即梦 Seedance 视频生成](https://dataxapi.com/zh/apis/seedance/videos/generate.md) `POST /v1/seedance/videos/generate` $0.03402/秒起。示例规格 version=2_6 resolution=720p seconds=4 (X-Max-Price: 1.01088)。用即梦 Seedance 2.0 到 2.6 按提示词或首尾帧生成视频，清晰度按版本从 480p 到 4K，按秒计费，按任务号取文件。
 
 ## 万相
 
-- [通义万相视频生成](https://dataxapi.com/zh/apis/wan/videos/generate.md) `POST /v1/wan/videos/generate` $0.0500/秒起。用通义万相 3.0 按提示词或首尾帧生成视频，清晰度按版本从 480p 到 1080p，按秒计费，按任务号取文件。
+- [通义万相视频生成](https://dataxapi.com/zh/apis/wan/videos/generate.md) `POST /v1/wan/videos/generate` $0.0500/秒起。示例规格 version=3_0 resolution=480p seconds=5 (X-Max-Price: 0.25)。用通义万相 3.0 按提示词或首尾帧生成视频，清晰度按版本从 480p 到 1080p，按秒计费，按任务号取文件。
 
 ## 海螺
 
-- [海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate.md) `POST /v1/hailuo/videos/generate` $0.0800/秒起。用 MiniMax 海螺 H3 按提示词或首尾帧生成 768p 视频，按秒计费，按任务号取文件。
+- [海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate.md) `POST /v1/hailuo/videos/generate` $0.0800/秒起。示例规格 version=h3 resolution=768p seconds=1 (X-Max-Price: 0.08)。用 MiniMax 海螺 H3 按提示词或首尾帧生成 768p 视频，按秒计费，按任务号取文件。
 
 ## PixVerse
 
-- [PixVerse 视频生成](https://dataxapi.com/zh/apis/pixverse/videos/generate.md) `POST /v1/pixverse/videos/generate` $0.035556/秒起。用 PixVerse V7 按提示词或首尾帧生成视频，480p 到 2K，按秒计费，按任务号取文件。
+- [PixVerse 视频生成](https://dataxapi.com/zh/apis/pixverse/videos/generate.md) `POST /v1/pixverse/videos/generate` $0.035556/秒起。示例规格 version=v7 resolution=480p seconds=4 (X-Max-Price: 0.142223)。用 PixVerse V7 按提示词或首尾帧生成视频，480p 到 2K，按秒计费，按任务号取文件。
 
 ## 可灵
 
-- [可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate.md) `POST /v1/kling/videos/generate` $0.0940/秒起。用可灵 4.5、4.0 或 4.0 Flash 按提示词或首尾帧生成视频，清晰度按版本为 720p 或 1080p，按秒计费，按任务号取文件。
+- [可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate.md) `POST /v1/kling/videos/generate` $0.0940/秒起。示例规格 version=4_0 resolution=720p seconds=3 (X-Max-Price: 0.471)。用可灵 4.5、4.0 或 4.0 Flash 按提示词或首尾帧生成视频，清晰度按版本为 720p 或 1080p，按秒计费，按任务号取文件。
 
 ## 热榜
 

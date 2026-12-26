@@ -1,6 +1,6 @@
 # 小红书博主笔记的流量来自哪里？发现页、搜索、关注占比怎么查
 
-1 次调用：xiaohongshu.pgy.creators.metrics 一次 $0.04，traffic_sources 给出近 30 或 90 天笔记的曝光和阅读各自来自发现页、搜索、关注页、笔记详情页、附近和其他的占比，每组加起来是 1。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 次调用：xiaohongshu.pgy.creators.metrics 一次 $0.04，traffic_sources 给出近 30 或 90 天笔记的曝光和阅读各自来自发现页、搜索、关注页、笔记详情页、附近和其他的占比，每组加起来是 1。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -60,4 +60,4 @@ npx dataxapi call xiaohongshu.pgy.creators.notes.list 'id=5c0017ef6b58b740c92463
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-note-traffic-sources/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-note-traffic-sources/

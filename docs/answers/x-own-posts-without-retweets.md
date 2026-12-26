@@ -1,6 +1,6 @@
 # How to get only an X account's own posts, without retweets
 
-1 call a page: x.users.posts.list with the username, tab=posts by default, gives the profile's Posts tab at $0.002 a page; its retweets are marked by ext.is_retweet, and leaving them out leaves the account's own posts. tab=replies gives only the account's own replies, tab=media its posts with media. DataXAPI reads X (Twitter) with 20+ endpoints, from $0.0003 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call a page: x.users.posts.list with the username, tab=posts by default, gives the profile's Posts tab at $0.002 a page; its retweets are marked by ext.is_retweet, and leaving them out leaves the account's own posts. tab=replies gives only the account's own replies, tab=media its posts with media. DataXAPI reads X (Twitter) with 20+ endpoints, from $0.0003 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -58,4 +58,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/x-own-posts-without-retweets/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/x-own-posts-without-retweets/

@@ -1,6 +1,6 @@
 # GummySearch 的 Reddit 产品已关停，Reddit 研究现在用什么
 
-GummySearch 的 Reddit 产品已在 2025-11-30 关停，终身版用户的最后使用期限是 2026-11-30（据其官网，2026-12-02 核对）。要接着做，可以用 DataXAPI 读 Reddit 的公开帖子和评论，让你自己的 AI 来分析，一次 $0.002 起。DataXAPI 有十几个Reddit接口，一次 $0.0008 起，失败不收费；免费试用，最多 333 次。
+GummySearch 的 Reddit 产品已在 2025-11-30 关停，终身版用户的最后使用期限是 2026-11-30（据其官网，2026-12-02 核对）。要接着做，可以用 DataXAPI 读 Reddit 的公开帖子和评论，让你自己的 AI 来分析，一次 $0.002 起。DataXAPI 有十几个Reddit接口，一次 $0.0008 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -85,4 +85,4 @@ npx dataxapi call reddit.posts.search 'query=saturn rings' --pages 5 --max-spend
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/gummysearch-alternative-reddit/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/gummysearch-alternative-reddit/

@@ -1,6 +1,6 @@
 # How do I export Douyin data?
 
-Take it page by page with DataXAPI's Douyin endpoints: videos, accounts, comments, trend-index (巨量算数) figures and Xingtu rate cards all come back in one JSON shape, so paging through and saving is the export. Without code, the command line writes results to a file, and a Skill turns jobs like comments straight into a CSV table. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Take it page by page with DataXAPI's Douyin endpoints: videos, accounts, comments, trend-index (巨量算数) figures and Xingtu rate cards all come back in one JSON shape, so paging through and saving is the export. Without code, the command line writes results to a file, and a Skill turns jobs like comments straight into a CSV table. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -70,4 +70,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/export-douyin-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-douyin-data/

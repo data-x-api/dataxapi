@@ -1,6 +1,6 @@
 # Google 专利有没有 API？按关键词批量查专利
 
-Google 专利网站没有关键词搜索 API，官方给的是 BigQuery 里的公开数据集，要写 SQL。用 DataXAPI 直接按关键词查，一次 25 件，带公开号、申请人、发明人、申请日、公开日和 PDF 链接，每次 $0.0009。免费试用，最多 333 次；失败不收费。
+Google 专利网站没有关键词搜索 API，官方给的是 BigQuery 里的公开数据集，要写 SQL。用 DataXAPI 直接按关键词查，一次 25 件，带公开号、申请人、发明人、申请日、公开日和 PDF 链接，每次 $0.0009。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -105,4 +105,4 @@ curl -G "https://api.dataxapi.com/v1/google_search/patents/search" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/google-patents-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/google-patents-api/

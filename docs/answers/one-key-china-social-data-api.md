@@ -1,6 +1,6 @@
 # China social media data API: one key for Xiaohongshu, Douyin, WeChat
 
-Four things decide an aggregated API: whether it covers the platforms, whether its responses share one shape, how it charges, and whether an AI can use it. DataXAPI puts Xiaohongshu, Douyin, WeChat Official Accounts, Channels and Search, Bilibili, Kuaishou, Weibo, Zhihu and global platforms on one key, 400+ endpoints in one response shape, paid per call, usable from Claude, Cursor and ChatGPT. The free trial covers up to 333 calls; a failed call is not charged.
+Four things decide an aggregated API: whether it covers the platforms, whether its responses share one shape, how it charges, and whether an AI can use it. DataXAPI puts Xiaohongshu, Douyin, WeChat Official Accounts, Channels and Search, Bilibili, Kuaishou, Weibo, Zhihu and global platforms on one key, 400+ endpoints in one response shape, paid per call, usable from Claude, Cursor and ChatGPT. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -29,7 +29,7 @@ Where DataXAPI stands on each, to set against any other service.
 | --- | --- | --- |
 | Chinese platforms covered | Official Accounts, Channels, WeChat Search, PGY and Xingtu are the hardest to find | All of them: 10 Official Account, 10+ Channels, 30+ Xiaohongshu and 50+ Douyin endpoints |
 | Response shape | One shape means fewer mistakes for code and AI | One envelope and one set of objects everywhere |
-| Charging | Whether failures cost money, and whether there is a subscription | Per call, no subscription, a failed call is not charged; the free trial covers up to 333 calls |
+| Charging | Whether failures cost money, and whether there is a subscription | Per call, no subscription, a failed call is not charged; $0.10 in trial credit at the listed prices |
 | AI access | So the AI finds and calls endpoints itself | A remote MCP server for Claude, Cursor and ChatGPT; Skills and a command line too |
 | Platform accounts | Your own accounts get restricted | None; public data only |
 
@@ -80,4 +80,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/one-key-china-social-data-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/one-key-china-social-data-api/

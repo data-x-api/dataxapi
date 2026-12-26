@@ -1,6 +1,6 @@
 # One API for image and video generation models
 
-Yes. One DataXAPI key makes images with GPT Image, Nano Banana and Seedream, and video with Seedance, Kling, Wan, Hailuo and PixVerse. Quoting, submitting and fetching the file are the same for all; a new model means another endpoint and its own parameters. Images start at $0.00474 each and video at $0.03402 a second. The free trial covers up to 333 calls; a failed call is not charged.
+Yes. One DataXAPI key makes images with GPT Image, Nano Banana and Seedream, and video with Seedance, Kling, Wan, Hailuo and PixVerse. Quoting, submitting and fetching the file are the same for all; a new model means another endpoint and its own parameters. Images start at $0.00474 each and video at $0.03402 a second. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -115,4 +115,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/one-api-for-image-and-video-generation-models/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/one-api-for-image-and-video-generation-models/

@@ -1,6 +1,6 @@
 # 知乎问题 ID、回答 ID 怎么找
 
-问题编号是链接 zhihu.com/question/ 后面的数字；回答编号是 /answer/ 后面的数字；专栏文章是 zhuanlan.zhihu.com/p/ 后面的数字；用户是主页 zhihu.com/people/ 后面的用户名（url_token）。DataXAPI 的知乎接口收编号，也收原样粘贴的链接，每次 $0.002。DataXAPI 有十几个知乎接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+问题编号是链接 zhihu.com/question/ 后面的数字；回答编号是 /answer/ 后面的数字；专栏文章是 zhuanlan.zhihu.com/p/ 后面的数字；用户是主页 zhihu.com/people/ 后面的用户名（url_token）。DataXAPI 的知乎接口收编号，也收原样粘贴的链接，每次 $0.002。DataXAPI 有十几个知乎接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -77,4 +77,4 @@ npx dataxapi call zhihu.questions.answers.list 'id=55043447' --pages 5 --max-spe
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/zhihu-question-answer-id/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/zhihu-question-answer-id/

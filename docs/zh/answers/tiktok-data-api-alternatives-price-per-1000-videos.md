@@ -1,6 +1,6 @@
 # TikTok 数据 API 替代方案（2026）：每 1,000 条视频、评论多少钱，逐家对比
 
-TikTok 自己的 Research API 只给非商业的研究机构，创作者、广告主和商业用户都不能申请。用 DataXAPI，按关键词搜视频每次 $0.002、30 条，1,000 条约 $0.068；视频评论每次 50 条，1,000 条 $0.04，不用订阅，也不用 TikTok 账号。其他几家公开的价格，1,000 条视频从约 $0.05 到 $3.7，看套餐和月度额度用不用得满（2026-12-03 读取各家价格页）。免费试用，最多 333 次；失败不收费。
+TikTok 自己的 Research API 只给非商业的研究机构，创作者、广告主和商业用户都不能申请。用 DataXAPI，按关键词搜视频每次 $0.002、30 条，1,000 条约 $0.068；视频评论每次 50 条，1,000 条 $0.04，不用订阅，也不用 TikTok 账号。其他几家公开的价格，1,000 条视频从约 $0.05 到 $3.7，看套餐和月度额度用不用得满（2026-12-03 读取各家价格页）。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -143,4 +143,4 @@ curl -G "https://api.dataxapi.com/v1/tiktok/videos/search" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-data-api-alternatives-price-per-1000-videos/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-data-api-alternatives-price-per-1000-videos/

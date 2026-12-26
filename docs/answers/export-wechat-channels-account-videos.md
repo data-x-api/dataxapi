@@ -1,6 +1,6 @@
 # How do I export all of a WeChat Channels account's videos?
 
-Find the account's ID, then page through wechat_channels.users.videos.list. At about 15 videos a page and $0.02 a page, 300 videos come to $0.40, plus $0.06 for finding the account by name: $0.46 in all. Each row has the description, time, likes, comments, forwards and saves. No WeChat account of yours is used. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Find the account's ID, then page through wechat_channels.users.videos.list. At about 15 videos a page and $0.02 a page, 300 videos come to $0.40, plus $0.06 for finding the account by name: $0.46 in all. Each row has the description, time, likes, comments, forwards and saves. No WeChat account of yours is used. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -66,4 +66,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/export-wechat-channels-account-videos/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-wechat-channels-account-videos/

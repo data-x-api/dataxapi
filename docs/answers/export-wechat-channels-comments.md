@@ -1,6 +1,6 @@
 # Can WeChat Channels comments be exported?
 
-Yes: 3 pages of comments under each of 10 videos come to about $0.68, for about 720 comments, through wechat_channels.videos.comments.list at $0.02 a page. Each comment has its text, commenter's name, likes, time and IP location. We found no comment export in the Channels assistant's own description. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Yes: 3 pages of comments under each of 10 videos come to about $0.68, for about 720 comments, through wechat_channels.videos.comments.list at $0.02 a page. Each comment has its text, commenter's name, likes, time and IP location. We found no comment export in the Channels assistant's own description. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -86,4 +86,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/export-wechat-channels-comments/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-wechat-channels-comments/

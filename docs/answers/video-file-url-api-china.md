@@ -1,6 +1,6 @@
 # Is there an API that gets a video's file address? Douyin, Xiaohongshu and WeChat Channels
 
-1 call on each of 3 platforms: Douyin's douyin.videos.get gives ext.video_url ($0.002), a Xiaohongshu video note's xiaohongshu.videos.get gives ext.video_url and the platform's Chinese subtitles ($0.02), WeChat Channels' wechat_channels.videos.get gives ext.video_url with ext.decode_key to decrypt it ($0.02); the addresses expire, so use them straight away. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call on each of 3 platforms: Douyin's douyin.videos.get gives ext.video_url ($0.002), a Xiaohongshu video note's xiaohongshu.videos.get gives ext.video_url and the platform's Chinese subtitles ($0.02), WeChat Channels' wechat_channels.videos.get gives ext.video_url with ext.decode_key to decrypt it ($0.02); the addresses expire, so use them straight away. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -164,4 +164,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/video-file-url-api-china/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/video-file-url-api-china/

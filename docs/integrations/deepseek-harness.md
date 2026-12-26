@@ -91,4 +91,4 @@ From DeepSeek Harness's own documentation, read on 2026-11-04. Menus move: if a 
 
 ---
 
-Generated from catalog revision 2ab257e9aaf88344, price book 161. [Page](https://dataxapi.com/integrations/deepseek-harness/?ref=gh-answers)
+Generated from catalog revision bcc5f20474afd972, price book 169. [Page](https://dataxapi.com/integrations/deepseek-harness/?ref=gh-answers)

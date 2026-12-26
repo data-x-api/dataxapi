@@ -1,6 +1,6 @@
 # API for Xiaohongshu's Diandian and Douyin AI Search answers
 
-Yes. DataXAPI has an endpoint for Diandian, Xiaohongshu's AI assistant, at $0.12684 an answer, with the full text and links to the notes it lists, and one for Douyin's AI Search at $0.03036, with the full text. The free trial covers up to 333 calls; a failed call is not charged.
+Yes. DataXAPI has an endpoint for Diandian, Xiaohongshu's AI assistant, at $0.12684 an answer, with the full text and links to the notes it lists, and one for Douyin's AI Search at $0.03036, with the full text. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -74,4 +74,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-diandian-and-douyin-ai-search-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-diandian-and-douyin-ai-search-api/

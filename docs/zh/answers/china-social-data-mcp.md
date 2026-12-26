@@ -1,6 +1,6 @@
 # 有没有能让 Claude 查小红书、抖音、公众号的 MCP？
 
-有。DataXAPI 的 MCP 服务用一把 Key 读小红书、抖音、公众号、视频号、B站、快手、微博、知乎的公开数据，共 400 多个接口，在 Claude、Cursor、ChatGPT 里直接用一句话查，不用你的平台账号和 Cookie。免费试用，最多 333 次；失败不收费。
+有。DataXAPI 的 MCP 服务用一把 Key 读小红书、抖音、公众号、视频号、B站、快手、微博、知乎的公开数据，共 400 多个接口，在 Claude、Cursor、ChatGPT 里直接用一句话查，不用你的平台账号和 Cookie。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -76,4 +76,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/china-social-data-mcp/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/china-social-data-mcp/

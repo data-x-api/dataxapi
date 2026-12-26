@@ -1,6 +1,6 @@
 # 不写代码，怎么让 AI 帮你取公众号、小红书、抖音数据（可复制的话）
 
-先看 1 件事：你的 AI 能不能加工具。能加（Claude Code、Cursor、Codex 这类），贴一句话它自己接好；只能聊天的，让它写一个你电脑上运行的小脚本。一次调用 $0.002 起，失败不收费。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+先看 1 件事：你的 AI 能不能加工具。能加（Claude Code、Cursor、Codex 这类），贴一句话它自己接好；只能聊天的，让它写一个你电脑上运行的小脚本。一次调用 $0.002 起，失败不收费。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -78,4 +78,4 @@ npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/get-social-data-with-ai-no-code/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/get-social-data-with-ai-no-code/

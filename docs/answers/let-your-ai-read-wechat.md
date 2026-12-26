@@ -1,6 +1,6 @@
 # How do I let my AI read WeChat Official Accounts? (ChatGPT, Claude, Codex)
 
-Paste one sentence with your key into your AI, and it connects itself. Then ask in plain words: it lists an account's articles, reads the full text and reads the numbers, with what each call cost. No WeChat account of yours and no scan to log in. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Paste one sentence with your key into your AI, and it connects itself. Then ask in plain words: it lists an account's articles, reads the full text and reads the numbers, with what each call cost. No WeChat account of yours and no scan to log in. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -69,4 +69,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/let-your-ai-read-wechat/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/let-your-ai-read-wechat/

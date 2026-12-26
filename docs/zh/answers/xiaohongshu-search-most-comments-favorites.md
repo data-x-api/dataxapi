@@ -1,6 +1,6 @@
 # 小红书怎么搜最近一周评论最多、收藏最多的笔记？只看视频或图文
 
-1 次调用一页 20 篇：xiaohongshu.notes.search 传关键词，sort=most_comments 按评论最多、sort=most_favorites 按收藏最多，published_within=week 只要最近一周，type=video 或 image 只要视频或图文，$0.02 一页。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 次调用一页 20 篇：xiaohongshu.notes.search 传关键词，sort=most_comments 按评论最多、sort=most_favorites 按收藏最多，published_within=week 只要最近一周，type=video 或 image 只要视频或图文，$0.02 一页。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -75,4 +75,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-search-most-comments-favorites/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-search-most-comments-favorites/

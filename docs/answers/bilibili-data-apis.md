@@ -1,6 +1,6 @@
 # Bilibili API: videos, comments and uploader data
 
-Bilibili's open platform is for uploaders managing their own channel, and its scopes include no search; to find videos by keyword and read any video's details and comments, any uploader's videos and the popular lists, use a third-party data API. DataXAPI has 10+ Bilibili endpoints from $0.002 a call, with no account, cookie or wbi signature of yours. The free trial covers up to 333 calls; a failed call is not charged.
+Bilibili's open platform is for uploaders managing their own channel, and its scopes include no search; to find videos by keyword and read any video's details and comments, any uploader's videos and the popular lists, use a third-party data API. DataXAPI has 10+ Bilibili endpoints from $0.002 a call, with no account, cookie or wbi signature of yours. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -87,4 +87,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/bilibili-data-apis/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/bilibili-data-apis/

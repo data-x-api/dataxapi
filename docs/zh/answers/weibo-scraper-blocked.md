@@ -1,6 +1,6 @@
 # 微博爬虫被封之后怎么办
 
-不再自己爬，还有 2 条路：微博开放平台的商业数据 API，面向企业接入者，部分收费；或者按次计费的数据接口，比如 weibo.posts.search，一页约 10 条，$0.002。后者用 weibo.posts.comments.list 取评论，一页约 20 条，价钱一样，一把 Key，不用你的账号和 Cookie。DataXAPI 有十几个微博接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+不再自己爬，还有 2 条路：微博开放平台的商业数据 API，面向企业接入者，部分收费；或者按次计费的数据接口，比如 weibo.posts.search，一页约 10 条，$0.002。后者用 weibo.posts.comments.list 取评论，一页约 20 条，价钱一样，一把 Key，不用你的账号和 Cookie。DataXAPI 有十几个微博接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -109,4 +109,4 @@ curl -G "https://api.dataxapi.com/v1/weibo/posts/search" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/weibo-scraper-blocked/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/weibo-scraper-blocked/

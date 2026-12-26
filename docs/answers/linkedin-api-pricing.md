@@ -1,6 +1,6 @@
 # LinkedIn API pricing (2026): what LinkedIn's own API gives, and profiles, jobs, companies and posts per 1,000
 
-LinkedIn's own API is a matter of permissions: the ones any developer can add read only the signed-in member's own name, headline, photo and email, none reads other people's profiles, job listings, company pages or posts, and the rest need LinkedIn's approval. With DataXAPI a page of 10 job listings is $0.0008 ($0.08 for 1,000), a public profile $0.004 and a company page $0.002, with no LinkedIn app to apply for. The free trial covers up to 333 calls; a failed call is not charged.
+LinkedIn's own API is a matter of permissions: the ones any developer can add read only the signed-in member's own name, headline, photo and email, none reads other people's profiles, job listings, company pages or posts, and the rest need LinkedIn's approval. With DataXAPI a page of 10 job listings is $0.0008 ($0.08 for 1,000), a public profile $0.004 and a company page $0.002, with no LinkedIn app to apply for. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -134,4 +134,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/linkedin-api-pricing/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/linkedin-api-pricing/

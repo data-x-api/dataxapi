@@ -1,6 +1,6 @@
 # 怎么用 API 取一个 Reddit 社区历来或今年最高分的帖子？
 
-1 次调用一页 25 条：reddit.subreddits.posts.list 传社区名、sort=popular，再用 window 选时间段：all 历来、365d 最近一年、30d、7d、24h（默认），$0.002 一页，每条带得分、赞成比例、评论数和链接。DataXAPI 有十几个Reddit接口，一次 $0.0008 起，失败不收费；免费试用，最多 333 次。
+1 次调用一页 25 条：reddit.subreddits.posts.list 传社区名、sort=popular，再用 window 选时间段：all 历来、365d 最近一年、30d、7d、24h（默认），$0.002 一页，每条带得分、赞成比例、评论数和链接。DataXAPI 有十几个Reddit接口，一次 $0.0008 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -62,4 +62,4 @@ npx dataxapi call reddit.subreddits.posts.list 'id=nasa' --pages 5 --max-spend 0
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/reddit-top-posts-all-time/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/reddit-top-posts-all-time/

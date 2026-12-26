@@ -1,6 +1,6 @@
 # xiaohongshu-mcp keeps losing its login: is there a Xiaohongshu MCP that needs no login?
 
-Yes, if you only need to read. xiaohongshu-mcp works through your own account, so it drops when its cookies expire or when you log in to that account on another web page. DataXAPI's MCP server reads public notes and comments on a key, with no account or cookie of yours, from $0.02 a call. It cannot post, like or comment. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Yes, if you only need to read. xiaohongshu-mcp works through your own account, so it drops when its cookies expire or when you log in to that account on another web page. DataXAPI's MCP server reads public notes and comments on a key, with no account or cookie of yours, from $0.02 a call. It cannot post, like or comment. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -73,4 +73,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-mcp-without-login/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-mcp-without-login/

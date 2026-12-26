@@ -1,6 +1,6 @@
 # What are verifyFp and s_v_web_id on Douyin?
 
-As of 2026, they are one value under two names: s_v_web_id is a cookie on Douyin's web pages, and verifyFp and fp are the request parameters that carry it. We found no public explanation from Douyin; this is how open-source projects use it. With a data API you handle none of them: a video's details are $0.002. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+As of 2026, they are one value under two names: s_v_web_id is a cookie on Douyin's web pages, and verifyFp and fp are the request parameters that carry it. We found no public explanation from Douyin; this is how open-source projects use it. With a data API you handle none of them: a video's details are $0.002. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -73,4 +73,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-verifyfp-s-v-web-id/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-verifyfp-s-v-web-id/

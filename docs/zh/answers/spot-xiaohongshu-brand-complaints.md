@@ -1,6 +1,6 @@
 # 怎么低成本发现小红书上关于自己品牌的负面
 
-1 个品牌每天约 $0.32，一个月 $9.6：用 xiaohongshu.notes.search 按最新搜“品牌名 + 避雷、差评”这类词，用 xiaohongshu.notes.comments.list 读新笔记的评论，让 AI 挑出负面。每次 $0.02，只读公开数据。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 个品牌每天约 $0.32，一个月 $9.6：用 xiaohongshu.notes.search 按最新搜“品牌名 + 避雷、差评”这类词，用 xiaohongshu.notes.comments.list 读新笔记的评论，让 AI 挑出负面。每次 $0.02，只读公开数据。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -84,4 +84,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/spot-xiaohongshu-brand-complaints/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/spot-xiaohongshu-brand-complaints/

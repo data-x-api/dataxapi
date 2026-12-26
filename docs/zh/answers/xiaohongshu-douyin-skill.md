@@ -1,6 +1,6 @@
 # 小红书 Skill、抖音 Skill 怎么接
 
-告诉 agent 从地址装上就行：dataxapi-xiaohongshu 和 dataxapi-douyin 各自列出这个平台的接口、价格和调用方法。Skill 本身不收费，调用按次付费，抖音 $0.002 起，小红书 $0.02 起，要一把 Key，不用你的账号和 Cookie。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+告诉 agent 从地址装上就行：dataxapi-xiaohongshu 和 dataxapi-douyin 各自列出这个平台的接口、价格和调用方法。Skill 本身不收费，调用按次付费，抖音 $0.002 起，小红书 $0.02 起，要一把 Key，不用你的账号和 Cookie。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -79,4 +79,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-douyin-skill/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-douyin-skill/

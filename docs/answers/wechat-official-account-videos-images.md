@@ -1,6 +1,6 @@
 # Getting a WeChat account's Videos and Pictures tabs in bulk
 
-1 parameter: wechat_mp.accounts.articles.list with tab=videos lists an account's Videos tab and tab=images its Pictures tab, newest first, at $0.02 a page. The default, articles, is the Articles tab. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 parameter: wechat_mp.accounts.articles.list with tab=videos lists an account's Videos tab and tab=images its Pictures tab, newest first, at $0.02 a page. The default, articles, is the Articles tab. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -65,4 +65,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-official-account-videos-images/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-official-account-videos-images/

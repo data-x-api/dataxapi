@@ -1,6 +1,6 @@
 # What is a WeChat Channels account ID (…@finder), and what is an export ID?
 
-A WeChat Channels (视频号) account has an ID that starts with v2_ and ends in @finder, which DataXAPI's account endpoints take; it is not the sph… ID the app shows. An export ID (export/…) is the encrypted ID WeChat Search gives a video, and the video endpoints do not take it. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+A WeChat Channels (视频号) account has an ID that starts with v2_ and ends in @finder, which DataXAPI's account endpoints take; it is not the sph… ID the app shows. An export ID (export/…) is the encrypted ID WeChat Search gives a video, and the video endpoints do not take it. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -82,4 +82,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-channels-finder-id/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-channels-finder-id/

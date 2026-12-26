@@ -1,6 +1,6 @@
 # GummySearch for Reddit has closed: what to use for Reddit research now
 
-GummySearch for Reddit closed on 2025-11-30, and its last lifetime-deal access ended on 2026-11-30 (its site, checked 2026-12-02). To go on, you can read Reddit's public posts and comments with DataXAPI and have your own AI do the analysis, from $0.002 a call. DataXAPI reads Reddit with 10+ endpoints, from $0.0008 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+GummySearch for Reddit closed on 2025-11-30, and its last lifetime-deal access ended on 2026-11-30 (its site, checked 2026-12-02). To go on, you can read Reddit's public posts and comments with DataXAPI and have your own AI do the analysis, from $0.002 a call. DataXAPI reads Reddit with 10+ endpoints, from $0.0008 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -83,4 +83,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/gummysearch-alternative-reddit/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/gummysearch-alternative-reddit/

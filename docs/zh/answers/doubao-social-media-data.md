@@ -1,6 +1,6 @@
 # 豆包能查抖音、小红书、公众号的数据吗？在豆包电脑客户端里加一个自定义插件
 
-4 项填好就能查：在豆包电脑客户端左侧“插件·技能·伙伴”→ 右上角 + → 新建自定义插件，传输类型选 HTTP，服务器 URL 填 https://api.dataxapi.com/mcp，请求头 Authorization 填 Bearer 加你的 Key；之后在任务里直接用话问，搜一页抖音视频 $0.02。免费试用，最多 333 次；失败不收费。
+4 项填好就能查：在豆包电脑客户端左侧“插件·技能·伙伴”→ 右上角 + → 新建自定义插件，传输类型选 HTTP，服务器 URL 填 https://api.dataxapi.com/mcp，请求头 Authorization 填 Bearer 加你的 Key；之后在任务里直接用话问，搜一页抖音视频 $0.02。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -78,4 +78,4 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/doubao-social-media-data/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/doubao-social-media-data/

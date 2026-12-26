@@ -1,6 +1,6 @@
 # Can PGY's find-creator filters be used through an API?
 
-Yes, with 1 endpoint: xiaohongshu.pgy.creators.search takes the creator square's filters, by followers, rate, estimated CPM, median reads and interactions, category, specialty, persona, location, gender and the followers' gender and age, 20 a page at $0.04. Search terms are optional, and it orders 18 ways. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Yes, with 1 endpoint: xiaohongshu.pgy.creators.search takes the creator square's filters, by followers, rate, estimated CPM, median reads and interactions, category, specialty, persona, location, gender and the followers' gender and age, 20 a page at $0.04. Search terms are optional, and it orders 18 ways. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -82,4 +82,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-pgy-find-creator-filters-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-pgy-find-creator-filters-api/

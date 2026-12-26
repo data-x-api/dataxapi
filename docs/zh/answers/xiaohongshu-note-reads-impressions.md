@@ -1,6 +1,6 @@
 # 怎么看别人的小红书笔记阅读量？曝光量能查到吗
 
-1 篇 1 次调用，但只对蒲公英博主的笔记：小红书前台不显示阅读量，普通笔记接口也不给；笔记作者是蒲公英博主时，xiaohongshu.pgy.notes.get 传笔记编号，$0.04，返回曝光、阅读、点赞、收藏、评论、分享和带来的涨粉。品牌自己发的笔记取不到。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 篇 1 次调用，但只对蒲公英博主的笔记：小红书前台不显示阅读量，普通笔记接口也不给；笔记作者是蒲公英博主时，xiaohongshu.pgy.notes.get 传笔记编号，$0.04，返回曝光、阅读、点赞、收藏、评论、分享和带来的涨粉。品牌自己发的笔记取不到。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -85,4 +85,4 @@ npx dataxapi call xiaohongshu.pgy.creators.notes.list 'id=5c0017ef6b58b740c92463
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-note-reads-impressions/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-note-reads-impressions/

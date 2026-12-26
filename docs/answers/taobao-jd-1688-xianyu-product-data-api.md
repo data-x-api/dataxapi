@@ -1,6 +1,6 @@
 # Taobao, JD.com, 1688, Xianyu data API for non-sellers
 
-Yes. Once you sign up, DataXAPI searches Taobao and Tmall, JD.com, 1688 and Xianyu by keyword, with no shop and no app on any of their open platforms. One keyword on all four comes to $0.072; one product by its ID, on JD.com or 1688, is $0.005. The free trial covers up to 333 calls; a failed call is not charged.
+Yes. Once you sign up, DataXAPI searches Taobao and Tmall, JD.com, 1688 and Xianyu by keyword, with no shop and no app on any of their open platforms. One keyword on all four comes to $0.072; one product by its ID, on JD.com or 1688, is $0.005. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -178,4 +178,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/taobao-jd-1688-xianyu-product-data-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/taobao-jd-1688-xianyu-product-data-api/

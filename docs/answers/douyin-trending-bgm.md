@@ -1,6 +1,6 @@
 # How to get Douyin's trending background music every day: the Douyin music chart API
 
-1 call for the whole chart: douyin.trends.list with board=music, at $0.002, gives the songs on Douyin's music chart, each with its title and heat, and in the full view its performer (ext.artist). The chart gives no rank: the order is the chart's. Called once a day, it makes a daily record of trending background music. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call for the whole chart: douyin.trends.list with board=music, at $0.002, gives the songs on Douyin's music chart, each with its title and heat, and in the full view its performer (ext.artist). The chart gives no rank: the order is the chart's. Called once a day, it makes a daily record of trending background music. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -55,4 +55,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-trending-bgm/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-trending-bgm/

@@ -1,6 +1,6 @@
 # Weibo API in Python: search posts and get comments
 
-Weibo Open Platform's read endpoints centre on the authorising user, its comment endpoint returns that user's comments only, and an unreviewed app can authorise 15 test accounts; to search public posts and read comments from a program, use a third-party data API. Below it is done with DataXAPI's Python SDK; the free trial covers up to 333 calls. 2 endpoints do it: Weibo realtime search → Weibo post comments. The worked example below is 12 calls and costs $0.024 in all; a failed call is not charged.
+Weibo Open Platform's read endpoints centre on the authorising user, its comment endpoint returns that user's comments only, and an unreviewed app can authorise 15 test accounts; to search public posts and read comments from a program, use a third-party data API. Below it is done with DataXAPI's Python SDK; the trial covers 50 calls at the first endpoint’s price. 2 endpoints do it: Weibo realtime search → Weibo post comments. The worked example below is 12 calls and costs $0.024 in all; a failed call is not charged.
 
 Search two pages of Weibo posts on a keyword, take the comments under the 10 with the most comments, into one CSV: post text, reposts and comments, comment text, comment likes.
 
@@ -148,4 +148,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/weibo-api-python/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/guides/weibo-api-python/

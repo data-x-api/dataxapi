@@ -1,6 +1,6 @@
 # China trending API: Douyin, Weibo, Zhihu and Bilibili hot lists
 
-One endpoint a platform, each returning the whole list: Weibo's 50 hot searches, Zhihu's hot list, Bilibili's hot searches and popular list, Douyin's hot search list, Kuaishou's hot list and Xiaohongshu's trending topics. DataXAPI has them all on one key, $0.002 a call on Weibo, Zhihu, Bilibili, Douyin and Kuaishou; without code, the site's free hot list pages are updated every day. The free trial covers up to 333 calls; a failed call is not charged.
+One endpoint a platform, each returning the whole list: Weibo's 50 hot searches, Zhihu's hot list, Bilibili's hot searches and popular list, Douyin's hot search list, Kuaishou's hot list and Xiaohongshu's trending topics. DataXAPI has them all on one key, $0.002 a call on Weibo, Zhihu, Bilibili, Douyin and Kuaishou; without code, the site's free hot list pages are updated every day. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -51,7 +51,7 @@ Each call reads the list as it is now, so to compare over time, start storing it
 
 ## What does hourly cost?
 
-Five lists (Weibo, Zhihu, Bilibili, Douyin, Kuaishou) once an hour are 3,600 calls a month at $0.002, $7.20. Twice a day is $0.60. With Xiaohongshu added, six lists three times a day are $2.70. A failed call is not charged.
+Calls are prepaid with no subscription. The [status page](https://dataxapi.com/status/?ref=gh-answers) is public. The [terms](https://dataxapi.com/terms/?ref=gh-answers) offer no SLA credits. Five lists (Weibo, Zhihu, Bilibili, Douyin, Kuaishou) once an hour are 3,600 calls a month at $0.002, $7.20. Twice a day is $0.60. With Xiaohongshu added, six lists three times a day are $2.70. A failed call is not charged.
 
 ## After the list?
 
@@ -105,4 +105,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/china-trending-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/china-trending-api/

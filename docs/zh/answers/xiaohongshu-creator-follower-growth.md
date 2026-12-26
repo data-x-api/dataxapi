@@ -1,6 +1,6 @@
 # 怎么看一个小红书博主每天的涨粉、掉粉？
 
-用 xiaohongshu.pgy.creators.followers.history，传蒲公英博主编号，一次 $0.04：返回最近 30 天或 60 天每天的粉丝总数，以及这段时间净增多少、涨了百分之几。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+用 xiaohongshu.pgy.creators.followers.history，传蒲公英博主编号，一次 $0.04：返回最近 30 天或 60 天每天的粉丝总数，以及这段时间净增多少、涨了百分之几。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -68,4 +68,4 @@ npx dataxapi call xiaohongshu.pgy.creators.search --pages 5 --max-spend 0.2 --ou
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-creator-follower-growth/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-creator-follower-growth/

@@ -131,7 +131,7 @@
 | [即梦图片](#即梦图片) | 1 | — |
 | [Shopify](#shopify) | 1 | — |
 | [讯飞星火](#讯飞星火) | 1 | — |
-| [百度贴吧](#百度贴吧) | 1 | — |
+| [百度贴吧 API](#百度贴吧-api) | 1 | [`apis/tieba.md`](apis/tieba.md) |
 | [Tripadvisor](#tripadvisor) | 1 | — |
 | [Trustpilot](#trustpilot) | 1 | — |
 | [Upwork](#upwork) | 1 | — |
@@ -1027,7 +1027,7 @@
 |---|---|---|
 | [讯飞星火网页版回答与来源 API](apis/spark/answers/get.md) | `spark.answers.get` | $0.07608 / 次 |
 
-## 百度贴吧
+## 百度贴吧 API
 
 | 接口 | 编号 | 价格 |
 |---|---|---|

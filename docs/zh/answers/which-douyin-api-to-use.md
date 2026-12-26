@@ -1,6 +1,6 @@
 # 抖音接口怎么选：搜索、账号、评论各用哪个
 
-3 个接口够日常用：手里是关键词，用 douyin.videos.search（$0.02）；是账号链接，用 douyin.users.videos.list（$0.002）；是视频，用 douyin.videos.comments.list（$0.002）。要你的用户登录授权你的应用，才选抖音开放平台。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+3 个接口够日常用：手里是关键词，用 douyin.videos.search（$0.02）；是账号链接，用 douyin.users.videos.list（$0.002）；是视频，用 douyin.videos.comments.list（$0.002）。要你的用户登录授权你的应用，才选抖音开放平台。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -20,7 +20,7 @@
 
 ## 按手里有什么来选
 
-链接原样贴就行：网页链接、手机分享链接、v.douyin.com 短链接、整段分享口令，收 `url` 的接口都认。
+查播放量用 [douyin.videos.metrics](../apis/douyin/videos/metrics.md)。`douyin.videos.get` 返回详情和互动数，不含播放量。链接原样贴就行：网页链接、手机分享链接、v.douyin.com 短链接、整段分享口令，收 `url` 的接口都认。
 
 | 手里有 | 想要 | 接口 | 每次 |
 | --- | --- | --- | --- |
@@ -99,4 +99,4 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/which-douyin-api-to-use/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/which-douyin-api-to-use/

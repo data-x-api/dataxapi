@@ -1,6 +1,6 @@
 # Which Douyin API should I use for search, accounts and comments?
 
-3 endpoints cover the usual jobs: with a keyword, douyin.videos.search at $0.02; with an account's link, douyin.users.videos.list at $0.002; with a video, douyin.videos.comments.list at $0.002. Choose Douyin's open platform when your own users sign in and authorise your app. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+3 endpoints cover the usual jobs: with a keyword, douyin.videos.search at $0.02; with an account's link, douyin.users.videos.list at $0.002; with a video, douyin.videos.comments.list at $0.002. Choose Douyin's open platform when your own users sign in and authorise your app. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -20,7 +20,7 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 ## Choose by what you have
 
-Links can be pasted as they are: web links, phone share links, v.douyin.com short links and a whole share text all work where an endpoint takes `url`.
+For play counts, use [douyin.videos.metrics](../apis/douyin/videos/metrics.md). `douyin.videos.get` returns details and interactions but omits views. Links can be pasted as they are: web links, phone share links, v.douyin.com short links and a whole share text all work where an endpoint takes `url`.
 
 | You have | You want | Endpoint | Each |
 | --- | --- | --- | --- |
@@ -97,4 +97,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/which-douyin-api-to-use/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/which-douyin-api-to-use/

@@ -1,6 +1,6 @@
 # How do I get X (Twitter) trends for a country?
 
-Call DataXAPI's X (Twitter) trends with the country's two-letter code as region, and you get its top 30 trends with their rank. Ten countries are covered: US, GB, CA, AU, IN, JP, DE, FR, BR and MX; without region the list is worldwide. DataXAPI reads X (Twitter) with 20+ endpoints, from $0.0003 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Call DataXAPI's X (Twitter) trends with the country's two-letter code as region, and you get its top 30 trends with their rank. Ten countries are covered: US, GB, CA, AU, IN, JP, DE, FR, BR and MX; without region the list is worldwide. DataXAPI reads X (Twitter) with 20+ endpoints, from $0.0003 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -61,4 +61,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/how-to-get-x-trends-for-a-country/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/how-to-get-x-trends-for-a-country/

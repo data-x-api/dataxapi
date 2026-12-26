@@ -1,6 +1,6 @@
 # 怎么查别人公众号文章的评论？不登录，按文章链接取精选评论和回复
 
-1 个文章链接就能取：wechat_mp.articles.comments.list 按链接取一页这篇文章的精选评论，带正文、评论者、点赞数、回复数、发布时间、IP 属地、是否置顶，每次 $0.02；一条评论下面的回复用 wechat_mp.comments.replies.list，每次 $0.02。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 个文章链接就能取：wechat_mp.articles.comments.list 按链接取一页这篇文章的精选评论，带正文、评论者、点赞数、回复数、发布时间、IP 属地、是否置顶，每次 $0.02；一条评论下面的回复用 wechat_mp.comments.replies.list，每次 $0.02。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -74,4 +74,4 @@ npx dataxapi call wechat_mp.articles.comments.list 'url=https://mp.weixin.qq.com
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-comments-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-comments-api/

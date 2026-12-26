@@ -1,6 +1,6 @@
 # 公众号、视频号 MCP：在 Claude、Cursor 里查微信数据
 
-DataXAPI 的 MCP 服务能读公众号文章全文、阅读数、评论，视频号作品和评论，以及微信搜一搜：公众号 10 个、视频号十几个、搜一搜 7 个接口。接进 Claude、Cursor 或 ChatGPT 后用一句话查，不用你的微信号，一次 $0.02 起。免费试用，最多 333 次；失败不收费。
+DataXAPI 的 MCP 服务能读公众号文章全文、阅读数、评论，视频号作品和评论，以及微信搜一搜：公众号 10 个、视频号十几个、搜一搜 7 个接口。接进 Claude、Cursor 或 ChatGPT 后用一句话查，不用你的微信号，一次 $0.02 起。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -77,4 +77,4 @@ npx dataxapi call wechat.accounts.search 'query=36氪' --pages 5 --max-spend 0.1
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-mcp/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-mcp/

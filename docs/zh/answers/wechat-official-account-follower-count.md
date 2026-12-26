@@ -1,6 +1,6 @@
 # 公众号粉丝数能查到吗？怎么拿到估计的活跃粉丝、头条平均阅读和发文频率
 
-1 次搜索就有估计值：平台不公开公众号的粉丝数，wechat_mp.accounts.search 按名字搜公众号，每个账号带估计的活跃粉丝数、头条平均阅读和点赞、每周发文数和最近发文时间，每个账号 $0.05635。这些是估计值，不是官方数，可能滞后。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 次搜索就有估计值：平台不公开公众号的粉丝数，wechat_mp.accounts.search 按名字搜公众号，每个账号带估计的活跃粉丝数、头条平均阅读和点赞、每周发文数和最近发文时间，每个账号 $0.05635。这些是估计值，不是官方数，可能滞后。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -81,4 +81,4 @@ npx dataxapi call wechat.accounts.search 'query=36氪' --pages 5 --max-spend 0.1
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-follower-count/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-follower-count/

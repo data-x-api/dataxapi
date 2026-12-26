@@ -1,6 +1,6 @@
 # 有没有能提取视频链接的接口？抖音、小红书、视频号拿视频文件地址
 
-3 个平台各 1 次调用：抖音 douyin.videos.get 返回 ext.video_url（$0.002），小红书视频笔记 xiaohongshu.videos.get 返回 ext.video_url 和平台的中文字幕（$0.02），视频号 wechat_channels.videos.get 返回 ext.video_url 和解密用的 ext.decode_key（$0.02）；地址会过期，拿到就用。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+3 个平台各 1 次调用：抖音 douyin.videos.get 返回 ext.video_url（$0.002），小红书视频笔记 xiaohongshu.videos.get 返回 ext.video_url 和平台的中文字幕（$0.02），视频号 wechat_channels.videos.get 返回 ext.video_url 和解密用的 ext.decode_key（$0.02）；地址会过期，拿到就用。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -165,4 +165,4 @@ curl -G "https://api.dataxapi.com/v1/wechat_channels/videos/media/get" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/video-file-url-api-china/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/video-file-url-api-china/

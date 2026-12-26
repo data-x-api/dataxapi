@@ -1,6 +1,6 @@
 # 有没有一个 API 能同时调多个生图和生视频模型？
 
-有。DataXAPI 一个 Key 能调 GPT Image、Nano Banana、即梦 Seedream 生图，也能调即梦 Seedance、可灵、万相、海螺、PixVerse 生视频。报价、提交、取文件是同一套步骤，换模型只改接口编号和它自己的参数。生图 $0.00474 起一张，生视频 $0.03402 起一秒。免费试用，最多 333 次；失败不收费。
+有。DataXAPI 一个 Key 能调 GPT Image、Nano Banana、即梦 Seedream 生图，也能调即梦 Seedance、可灵、万相、海螺、PixVerse 生视频。报价、提交、取文件是同一套步骤，换模型只改接口编号和它自己的参数。生图 $0.00474 起一张，生视频 $0.03402 起一秒。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -115,4 +115,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/one-api-for-image-and-video-generation-models/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/one-api-for-image-and-video-generation-models/

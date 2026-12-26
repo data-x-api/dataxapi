@@ -1,6 +1,6 @@
 # LinkedIn Ad Library API: search a company's ads by keyword or name
 
-1 call, about 24 ads a page: linkedin.ads.search with a keyword (query) or a company name (advertiser), and region if wanted, at $0.002 a page, each ad with advertiser, copy, headline, image and video creatives, landing page, run dates, impressions band and the language and location it targets. DataXAPI reads LinkedIn with 10+ endpoints, from $0.0008 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call, about 24 ads a page: linkedin.ads.search with a keyword (query) or a company name (advertiser), and region if wanted, at $0.002 a page, each ad with advertiser, copy, headline, image and video creatives, landing page, run dates, impressions band and the language and location it targets. DataXAPI reads LinkedIn with 10+ endpoints, from $0.0008 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -51,4 +51,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/linkedin-ad-library-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/linkedin-ad-library-api/

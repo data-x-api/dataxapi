@@ -1,6 +1,6 @@
 # 怎么把一个抖音博主所有视频的口播文案批量提取出来：四种做法和 50 条的总价
 
-要的是视频里说的话，不是标题，所以要两步：先列出这个博主的全部作品，再逐条把语音转成文字。用 DataXAPI 可以一次做完，50 条一分钟以内的口播约 $0.3，不用登录抖音；不会写代码就把主页链接交给 AI 助手，会用命令行就跑一个现成的开源脚本，每条视频一份逐字稿，另有一份合并稿。免费试用，最多 333 次；失败不收费。
+要的是视频里说的话，不是标题，所以要两步：先列出这个博主的全部作品，再逐条把语音转成文字。用 DataXAPI 可以一次做完，50 条一分钟以内的口播约 $0.3，不用登录抖音；不会写代码就把主页链接交给 AI 助手，会用命令行就跑一个现成的开源脚本，每条视频一份逐字稿，另有一份合并稿。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -151,4 +151,4 @@ npx dataxapi call douyin.users.videos.list 'id=MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-creator-videos-transcripts-bulk/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-creator-videos-transcripts-bulk/

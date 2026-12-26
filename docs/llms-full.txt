@@ -2,7 +2,9 @@
 
 > 495 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 2ab257e9aaf88344, price book 161.
+Generated from catalog revision bcc5f20474afd972, price book 169.
+
+Jobs use JSON POST. For images and videos send prompt and settings directly. Save an Idempotency-Key per order. GET /v1/jobs/{job_id} for progress. To check prices first POST /v1/jobs/quote.
 
 ## Douyin
 
@@ -732,11 +734,11 @@ Generated from catalog revision 2ab257e9aaf88344, price book 161.
 
 ## GPT Image
 
-- [GPT Image API](https://dataxapi.com/apis/gpt_image/images/generate.md) `POST /v1/gpt_image/images/generate` From $0.00474/image. Generate images from a prompt with GPT Image 2.6, 2.5 or 2, with reference images and three quality levels, and fetch the original file by job ID.
+- [GPT Image API](https://dataxapi.com/apis/gpt_image/images/generate.md) `POST /v1/gpt_image/images/generate` From $0.00474/image. Example settings version=2_6 size=1024x1024 quality=medium (X-Max-Price: 0.04347). Generate images from a prompt with GPT Image 2.6, 2.5 or 2, with reference images and three quality levels, and fetch the original file by job ID.
 
 ## Nano Banana
 
-- [Nano Banana API](https://dataxapi.com/apis/nano_banana/images/generate.md) `POST /v1/nano_banana/images/generate` From $0.0336/image. Generate or edit images from a prompt with Nano Banana 3, from 1K to 8K, with reference images, and fetch the original file by job ID.
+- [Nano Banana API](https://dataxapi.com/apis/nano_banana/images/generate.md) `POST /v1/nano_banana/images/generate` From $0.0336/image. Example settings version=3 size=1k (X-Max-Price: 0.0336). Generate or edit images from a prompt with Nano Banana 3, from 1K to 8K, with reference images, and fetch the original file by job ID.
 
 ## Upwork
 
@@ -744,27 +746,27 @@ Generated from catalog revision 2ab257e9aaf88344, price book 161.
 
 ## Seedream
 
-- [Seedream API](https://dataxapi.com/apis/seedream/images/generate.md) `POST /v1/seedream/images/generate` From $0.0350/image. Generate 1K or 2K images from a prompt with ByteDance's Seedream 5.5 or 5.0 Pro, and fetch the original file by job ID.
+- [Seedream API](https://dataxapi.com/apis/seedream/images/generate.md) `POST /v1/seedream/images/generate` From $0.0350/image. Example settings version=5_5 size=2k (X-Max-Price: 0.035). Generate 1K or 2K images from a prompt with ByteDance's Seedream 5.5 or 5.0 Pro, and fetch the original file by job ID.
 
 ## Seedance
 
-- [Seedance API](https://dataxapi.com/apis/seedance/videos/generate.md) `POST /v1/seedance/videos/generate` From $0.03402/second. Generate video from a prompt or from first and last frames with ByteDance's Seedance 2.0 to 2.6, from 480p to 4K by version, billed by the second.
+- [Seedance API](https://dataxapi.com/apis/seedance/videos/generate.md) `POST /v1/seedance/videos/generate` From $0.03402/second. Example settings version=2_6 resolution=720p seconds=4 (X-Max-Price: 1.01088). Generate video from a prompt or from first and last frames with ByteDance's Seedance 2.0 to 2.6, from 480p to 4K by version, billed by the second.
 
 ## Wan
 
-- [Wan video API](https://dataxapi.com/apis/wan/videos/generate.md) `POST /v1/wan/videos/generate` From $0.0500/second. Generate video from a prompt or from first and last frames with Alibaba's Wan 3.0, from 480p to 1080p by version, billed by the second.
+- [Wan video API](https://dataxapi.com/apis/wan/videos/generate.md) `POST /v1/wan/videos/generate` From $0.0500/second. Example settings version=3_0 resolution=480p seconds=5 (X-Max-Price: 0.25). Generate video from a prompt or from first and last frames with Alibaba's Wan 3.0, from 480p to 1080p by version, billed by the second.
 
 ## Hailuo
 
-- [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate.md) `POST /v1/hailuo/videos/generate` From $0.0800/second. Generate 768p video from a prompt or from first and last frames with MiniMax's Hailuo H3, billed by the second.
+- [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate.md) `POST /v1/hailuo/videos/generate` From $0.0800/second. Example settings version=h3 resolution=768p seconds=1 (X-Max-Price: 0.08). Generate 768p video from a prompt or from first and last frames with MiniMax's Hailuo H3, billed by the second.
 
 ## PixVerse
 
-- [PixVerse API](https://dataxapi.com/apis/pixverse/videos/generate.md) `POST /v1/pixverse/videos/generate` From $0.035556/second. Generate video from a prompt or from first and last frames with PixVerse V7, 480p to 2K, billed by the second.
+- [PixVerse API](https://dataxapi.com/apis/pixverse/videos/generate.md) `POST /v1/pixverse/videos/generate` From $0.035556/second. Example settings version=v7 resolution=480p seconds=4 (X-Max-Price: 0.142223). Generate video from a prompt or from first and last frames with PixVerse V7, 480p to 2K, billed by the second.
 
 ## Kling
 
-- [Kling API](https://dataxapi.com/apis/kling/videos/generate.md) `POST /v1/kling/videos/generate` From $0.0940/second. Generate video from a prompt or from first and last frames with Kling 4.5, 4.0 or 4.0 Flash, at 720p or 1080p by version, billed by the second.
+- [Kling API](https://dataxapi.com/apis/kling/videos/generate.md) `POST /v1/kling/videos/generate` From $0.0940/second. Example settings version=4_0 resolution=720p seconds=3 (X-Max-Price: 0.471). Generate video from a prompt or from first and last frames with Kling 4.5, 4.0 or 4.0 Flash, at 720p or 1080p by version, billed by the second.
 
 ## Trend boards
 

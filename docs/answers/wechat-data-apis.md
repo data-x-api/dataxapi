@@ -1,6 +1,6 @@
 # What WeChat data APIs are there? Official Accounts, Channels and WeChat Search
 
-DataXAPI has 29 WeChat endpoints on one key: 8 for Official Accounts, 15 for Channels and 6 for WeChat Search. WeChat's own interface only manages an account you run, and most social data APIs have no WeChat at all, or only a few endpoints. The free trial covers up to 333 calls; a failed call is not charged.
+DataXAPI has 29 WeChat endpoints on one key: 8 for Official Accounts, 15 for Channels and 6 for WeChat Search. WeChat's own interface only manages an account you run, and most social data APIs have no WeChat at all, or only a few endpoints. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -40,7 +40,7 @@ Find an account by name or videos by keyword; then an account's videos, a video'
 
 ## WeChat Search: articles, videos, index, suggestions, mini programs
 
-Search articles and videos across WeChat by keyword, find accounts, read a keyword's WeChat Index for the last 30 days, get the suggestions under a keyword, and find mini programs. One of the 6 is a backup version.
+Search articles and videos across WeChat by keyword, find accounts, read a keyword’s [WeChat Index](../apis/wechat/index/keywords/history.md) for the last 30 days ([lookup in Chinese](https://dataxapi.com/zh/tools/wechat-index/)), get the suggestions under a keyword, and find mini programs. One of the 6 is a backup version.
 
 ## What it takes
 
@@ -99,4 +99,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-data-apis/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-data-apis/

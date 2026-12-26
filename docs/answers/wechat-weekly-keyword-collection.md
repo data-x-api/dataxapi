@@ -1,6 +1,6 @@
 # How to have an AI collect one kind of WeChat article every week (offers, jobs, tenders)
 
-From 1 call a keyword a week: wechat.posts.search with the keyword, type=article, published_within=week and sort=latest gives a page of the week's Official Account articles, at $0.02, with title, digest, account name, time and link; wechat_mp.articles.get reads each one in full. DataXAPI reads WeChat Search with 7 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+From 1 call a keyword a week: wechat.posts.search with the keyword, type=article, published_within=week and sort=latest gives a page of the week's Official Account articles, at $0.02, with title, digest, account name, time and link; wechat_mp.articles.get reads each one in full. DataXAPI reads WeChat Search with 7 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -73,4 +73,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-weekly-keyword-collection/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-weekly-keyword-collection/

@@ -1,6 +1,6 @@
 # How do I check keyword trends in the WeChat Index, in bulk?
 
-20 keywords come to $2 a round: wechat.index.keywords.history gives a keyword's WeChat Index over the last 30 days, one figure a day, at $0.10 a word. DataXAPI reads WeChat Search with 7 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+20 keywords come to $2 a round: wechat.index.keywords.history gives a keyword's WeChat Index over the last 30 days, one figure a day, at $0.10 a word. DataXAPI reads WeChat Search with 7 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -71,4 +71,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-index-keyword-trends/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-index-keyword-trends/

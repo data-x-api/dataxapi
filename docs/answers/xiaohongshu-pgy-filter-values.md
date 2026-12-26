@@ -1,6 +1,6 @@
 # Which values do PGY's creator filters take for category, feature, persona and location? The full list
 
-148 categories, 53 content features, 118 personas and 428 locations: every value category, feature_tag, persona and location of xiaohongshu.pgy.creators.search take, in PGY's own words. A value outside them is refused with a 400 before any charge; a search is $0.04. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+148 categories, 53 content features, 118 personas and 428 locations: every value category, feature_tag, persona and location of xiaohongshu.pgy.creators.search take, in PGY's own words. A value outside them is refused with a 400 before any charge; a search is $0.04. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -82,4 +82,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-pgy-filter-values/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-pgy-filter-values/

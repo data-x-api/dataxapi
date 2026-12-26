@@ -1,6 +1,6 @@
 # 小红书蒲公英 CPE 和抖音星图 CPE 有什么不同？
 
-两个都是单次互动成本，但分子不同。蒲公英结案 CPE 是笔记用作广告素材后的全部投广消耗除以互动量；星图结案 CPE 是任务金额除以点赞、评论、分享之和。两个数不能直接比。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+两个都是单次互动成本，但分子不同。蒲公英结案 CPE 是笔记用作广告素材后的全部投广消耗除以互动量；星图结案 CPE 是任务金额除以点赞、评论、分享之和。两个数不能直接比。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -75,4 +75,4 @@ npx dataxapi call xiaohongshu.pgy.creators.search --pages 5 --max-spend 0.2 --ou
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-pgy-cpe-vs-xingtu-cpe/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-pgy-cpe-vs-xingtu-cpe/

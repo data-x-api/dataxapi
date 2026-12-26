@@ -1,6 +1,6 @@
 # Where are a Douyin video's commenters? Exporting and counting comment IP locations
 
-1 page of 20 a call at $0.002: douyin.videos.comments.list with the video's ID or link and view=full gives each comment's ext.ip_location (a province, a country abroad). Page through and count by province for where the commenters are; replies, from douyin.comments.replies.list, carry it too. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 page of 20 a call at $0.002: douyin.videos.comments.list with the video's ID or link and view=full gives each comment's ext.ip_location (a province, a country abroad). Page through and count by province for where the commenters are; replies, from douyin.comments.replies.list, carry it too. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -67,4 +67,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-comment-ip-location-stats/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-comment-ip-location-stats/

@@ -1,6 +1,6 @@
 # 怎么每天自动看抖音同行发了什么：新视频、涨得快的那条，推到飞书
 
-可以全自动：用开源工具 social-media-monitor 加 DataXAPI 的抖音接口，每天定时查一遍同行账号、关键词和你点名的视频，一个账号一天 $0.002，20 个账号一天 $0.04，一个关键词一天 $0.04 到 $0.08，不用登录抖音。谁发了新视频、哪条一天里涨得特别快，写成一份日报推到飞书、企业微信或钉钉；不会写代码，交给电脑上的 AI 助手装。免费试用，最多 333 次；失败不收费。
+可以全自动：用开源工具 social-media-monitor 加 DataXAPI 的抖音接口，每天定时查一遍同行账号、关键词和你点名的视频，一个账号一天 $0.002，20 个账号一天 $0.04，一个关键词一天 $0.04 到 $0.08，不用登录抖音。谁发了新视频、哪条一天里涨得特别快，写成一份日报推到飞书、企业微信或钉钉；不会写代码，交给电脑上的 AI 助手装。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -223,4 +223,4 @@ npx dataxapi call douyin.users.videos.list 'id=MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-competitor-monitor-daily/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-competitor-monitor-daily/

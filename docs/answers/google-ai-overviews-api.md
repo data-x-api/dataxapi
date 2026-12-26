@@ -1,6 +1,6 @@
 # How to scrape Google AI Overviews with an API
 
-Send the search to DataXAPI's google_search.ai_overviews.get with a country and get the Overview's full text and its source URLs, $0.00192 each or $1.92 for 1,000. Where Google shows no Overview, status says no_answer, so there is no results page to read through. The free trial covers up to 333 calls; a failed call is not charged.
+Send the search to DataXAPI's google_search.ai_overviews.get with a country and get the Overview's full text and its source URLs, $0.00192 each or $1.92 for 1,000. Where Google shows no Overview, status says no_answer, so there is no results page to read through. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -85,4 +85,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/google-ai-overviews-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/google-ai-overviews-api/

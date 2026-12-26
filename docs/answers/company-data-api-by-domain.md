@@ -1,6 +1,6 @@
 # Company data API: look up a company by its domain
 
-Give DataXAPI a company's domain and get its name, description, industry, headcount band, founding year and LinkedIn page for $0.025. If you do not know the companies yet, describe the business in a sentence and get 10 that match for $0.0065. The free trial covers up to 333 calls; a failed call is not charged.
+Give DataXAPI a company's domain and get its name, description, industry, headcount band, founding year and LinkedIn page for $0.025. If you do not know the companies yet, describe the business in a sentence and get 10 that match for $0.0065. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -97,4 +97,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/company-data-api-by-domain/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/company-data-api-by-domain/

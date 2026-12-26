@@ -1,6 +1,6 @@
 # Kuaishou API in Python: videos and comments
 
-Kuaishou Open Platform reads the authorising user's own videos, and its documents list no comment or search endpoint; to search videos and read comments from a program, use a third-party data API. Below it is done with DataXAPI's Python SDK; the free trial covers up to 333 calls. 2 endpoints do it: Kuaishou video search → Kuaishou video comments. The worked example below is 11 calls and costs $0.04 in all; a failed call is not charged.
+Kuaishou Open Platform reads the authorising user's own videos, and its documents list no comment or search endpoint; to search videos and read comments from a program, use a third-party data API. Below it is done with DataXAPI's Python SDK; the trial covers 5 calls at the first endpoint’s price. 2 endpoints do it: Kuaishou video search → Kuaishou video comments. The worked example below is 11 calls and costs $0.04 in all; a failed call is not charged.
 
 Search a page of Kuaishou videos on a keyword, take the comments under the first 10, into one CSV: caption, plays, comment text, comment likes, time.
 
@@ -130,4 +130,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/kuaishou-api-python/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/guides/kuaishou-api-python/

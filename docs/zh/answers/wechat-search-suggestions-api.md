@@ -1,6 +1,6 @@
 # 微信搜一搜联想词（下拉词）怎么批量取？
 
-用 wechat.keywords.related：传 1 个词，返回搜一搜搜索框给的约 10 个联想词和名次，一次 $0.1。批量就是每个词调一次，让 AI 或脚本循环跑。DataXAPI 有 7 个微信搜一搜接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+用 wechat.keywords.related：传 1 个词，返回搜一搜搜索框给的约 10 个联想词和名次，一次 $0.1。批量就是每个词调一次，让 AI 或脚本循环跑。DataXAPI 有 7 个微信搜一搜接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -72,4 +72,4 @@ npx dataxapi call wechat.posts.search 'query=咖啡店开业' --pages 5 --max-sp
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-search-suggestions-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-search-suggestions-api/

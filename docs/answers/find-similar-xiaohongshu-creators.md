@@ -1,6 +1,6 @@
 # How to find Xiaohongshu creators similar to one you like
 
-Call xiaohongshu.pgy.creators.related with one creator's PGY ID: it returns the creators PGY recommends as similar, 4 a call at $0.04, page by page, usually a handful to a few dozen in all, each with ID, name, handle, categories, followers and rates. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Call xiaohongshu.pgy.creators.related with one creator's PGY ID: it returns the creators PGY recommends as similar, 4 a call at $0.04, page by page, usually a handful to a few dozen in all, each with ID, name, handle, categories, followers and rates. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -60,4 +60,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/find-similar-xiaohongshu-creators/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/find-similar-xiaohongshu-creators/

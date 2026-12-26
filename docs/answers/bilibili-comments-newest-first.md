@@ -1,6 +1,6 @@
 # Bilibili video comments, newest first, by API
 
-1 parameter: sort=latest makes bilibili.videos.comments.list page back from the newest comment, at $0.002 a page. The default, popular, orders by popularity. Both orders give about 20 a page. DataXAPI reads Bilibili with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 parameter: sort=latest makes bilibili.videos.comments.list page back from the newest comment, at $0.002 a page. The default, popular, orders by popularity. Both orders give about 20 a page. DataXAPI reads Bilibili with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -67,4 +67,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/bilibili-comments-newest-first/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/bilibili-comments-newest-first/

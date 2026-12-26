@@ -1,6 +1,6 @@
 # 社媒数据接口给 AI 用要多少 token？每个接口逐个实测
 
-226 个接口各取一份录制的真实返回逐个数过：平台原始 JSON 合计 919.4 万 token，AI 通过 DataXAPI 的 MCP 读到 45.2 万 token，少 95%；直接调接口拿到的 JSON 96.1 万 token，少 90%。免费试用，最多 333 次；失败不收费。
+226 个接口各取一份录制的真实返回逐个数过：平台原始 JSON 合计 919.4 万 token，AI 通过 DataXAPI 的 MCP 读到 45.2 万 token，少 95%；直接调接口拿到的 JSON 96.1 万 token，少 90%。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -303,4 +303,4 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/social-media-api-token-benchmark/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/social-media-api-token-benchmark/

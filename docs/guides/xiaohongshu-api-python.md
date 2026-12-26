@@ -1,6 +1,6 @@
 # Does Xiaohongshu (RedNote) have an API? Get notes and comments with Python
 
-Xiaohongshu's open platform covers e-commerce only (orders, products, logistics), with no endpoint for notes, comments or search; to read notes and comments from a program, use a third-party data API. Below it is done with DataXAPI's Python SDK; the free trial covers up to 333 calls. 2 endpoints do it: Xiaohongshu note search → Xiaohongshu note comments. The worked example below is 11 calls and costs $0.22 in all; a failed call is not charged.
+Xiaohongshu's open platform covers e-commerce only (orders, products, logistics), with no endpoint for notes, comments or search; to read notes and comments from a program, use a third-party data API. Below it is done with DataXAPI's Python SDK; the trial covers 5 calls at the first endpoint’s price. 2 endpoints do it: Xiaohongshu note search → Xiaohongshu note comments. The worked example below is 11 calls and costs $0.22 in all; a failed call is not charged.
 
 Search for a page of notes on a keyword, take the comments under the first 10, and write one CSV: note title, likes, comment text, comment likes, time. First `pip install dataxapi`, with your key in the `DATAXAPI_API_KEY` environment variable.
 
@@ -142,4 +142,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/xiaohongshu-api-python/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/guides/xiaohongshu-api-python/

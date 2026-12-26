@@ -1,6 +1,6 @@
 # 扣子怎么接公众号数据
 
-在扣子开发平台（coze.cn）建一个 MCP 类型的插件，地址填 https://api.dataxapi.com/mcp，请求头带 Key，发布后加到智能体或工作流。查到一个号、列出文章、读其中 3 篇是 $0.1，每次 $0.02，模型的费用另算。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+在扣子开发平台（coze.cn）建一个 MCP 类型的插件，地址填 https://api.dataxapi.com/mcp，请求头带 Key，发布后加到智能体或工作流。查到一个号、列出文章、读其中 3 篇是 $0.1，每次 $0.02，模型的费用另算。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -85,4 +85,4 @@ npx dataxapi call wechat.accounts.search 'query=36氪' --pages 5 --max-spend 0.1
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-coze/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-coze/

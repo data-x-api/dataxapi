@@ -1,6 +1,6 @@
 # 抖音评论区的人都在哪个省？评论 IP 属地批量导出和统计
 
-1 页 20 条一次 $0.002：douyin.videos.comments.list 传视频编号或链接，加 view=full，每条评论带 ext.ip_location（省份，海外为国家）；一直翻页取完，按省份数一数就是评论区的地域分布，回复用 douyin.comments.replies.list 同样带属地。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+1 页 20 条一次 $0.002：douyin.videos.comments.list 传视频编号或链接，加 view=full，每条评论带 ext.ip_location（省份，海外为国家）；一直翻页取完，按省份数一数就是评论区的地域分布，回复用 douyin.comments.replies.list 同样带属地。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -67,4 +67,4 @@ npx dataxapi call douyin.videos.comments.list 'id=7694940173372575014' --pages 5
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-comment-ip-location-stats/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-comment-ip-location-stats/

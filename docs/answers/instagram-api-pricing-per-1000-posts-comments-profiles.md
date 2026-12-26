@@ -1,6 +1,6 @@
 # Instagram API pricing in 2026: is Meta's own API free, and what 1,000 posts, comments and profiles cost elsewhere
 
-Meta gives no price for Instagram's own API, but it reads other accounts within 200 calls an hour per user of the app: Business Discovery for professional accounts, counts only, and hashtag search for 30 hashtags in 7 days, after App Review. With DataXAPI 1,000 of an account's posts come to about $0.168, 1,000 comments about $0.134 and 1,000 profiles $1.10, with no Meta app and no subscription. The other services' public prices run from about €0.60 to $2.70 for 1,000 posts and from $1.30 to $6.67 for 1,000 profiles, by plan and by whether an allowance is used in full (each read on its pricing page on 2026-12-04). The free trial covers up to 333 calls; a failed call is not charged.
+Meta gives no price for Instagram's own API, but it reads other accounts within 200 calls an hour per user of the app: Business Discovery for professional accounts, counts only, and hashtag search for 30 hashtags in 7 days, after App Review. With DataXAPI 1,000 of an account's posts come to about $0.168, 1,000 comments about $0.134 and 1,000 profiles $1.10, with no Meta app and no subscription. The other services' public prices run from about €0.60 to $2.70 for 1,000 posts and from $1.30 to $6.67 for 1,000 profiles, by plan and by whether an allowance is used in full (each read on its pricing page on 2026-12-04). The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -146,4 +146,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/instagram-api-pricing-per-1000-posts-comments-profiles/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/instagram-api-pricing-per-1000-posts-comments-profiles/

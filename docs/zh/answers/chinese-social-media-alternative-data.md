@@ -1,6 +1,6 @@
 # 用中国社媒数据做投研（另类数据）：能取哪些信号，怎么取
 
-从平台上直接取消费者和品牌的信号：抖音、微信、小红书的关键词和品牌热度，小红书笔记和商品评价，微博热议，达人投放。DataXAPI 有 400 多个接口，一把 Key；抖音品牌指数一次 $0.002，小红书笔记搜索一页 $0.02。免费试用，最多 333 次；失败不收费。
+从平台上直接取消费者和品牌的信号：抖音、微信、小红书的关键词和品牌热度，小红书笔记和商品评价，微博热议，达人投放。DataXAPI 有 400 多个接口，一把 Key；抖音品牌指数一次 $0.002，小红书笔记搜索一页 $0.02。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -81,4 +81,4 @@ npx dataxapi call wechat.index.keywords.history 'keyword=咖啡'
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/chinese-social-media-alternative-data/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/chinese-social-media-alternative-data/

@@ -1,6 +1,6 @@
 # How do I export TikTok comments to CSV?
 
-Run dataxapi run comments platform=tiktok id=VIDEO_ID pages=10 --out comments.csv. It takes up to 500 comments at 50 a page, as a CSV of comment ID, text, commenter, likes, replies and time, and comes to $0.02 at $0.002 a page. No TikTok account of yours is used. DataXAPI reads TikTok with 30+ endpoints, from $0.001 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Run dataxapi run comments platform=tiktok id=VIDEO_ID pages=10 --out comments.csv. It takes up to 500 comments at 50 a page, as a CSV of comment ID, text, commenter, likes, replies and time, and comes to $0.02 at $0.002 a page. No TikTok account of yours is used. DataXAPI reads TikTok with 30+ endpoints, from $0.001 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -64,4 +64,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/export-tiktok-comments-csv/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-tiktok-comments-csv/

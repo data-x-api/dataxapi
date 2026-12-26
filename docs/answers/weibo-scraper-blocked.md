@@ -1,6 +1,6 @@
 # My Weibo scraper got blocked: what now?
 
-2 routes need no scraper: Weibo's own business data API, for companies and partly paid, or a per-call data API such as weibo.posts.search, about 10 posts a page at $0.002. On the second, weibo.posts.comments.list gives about 20 comments a page at the same price, with one key and no account or cookie of yours. DataXAPI reads Weibo with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+2 routes need no scraper: Weibo's own business data API, for companies and partly paid, or a per-call data API such as weibo.posts.search, about 10 posts a page at $0.002. On the second, weibo.posts.comments.list gives about 20 comments a page at the same price, with one key and no account or cookie of yours. DataXAPI reads Weibo with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -107,4 +107,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/weibo-scraper-blocked/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/weibo-scraper-blocked/

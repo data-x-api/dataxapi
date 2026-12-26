@@ -1,6 +1,6 @@
 # B站有 API 吗？用 Python 拉取视频和评论
 
-B 站开放平台给 UP 主管理自己的频道，权限里没有搜索；网页上的接口要 wbi 签名，频率一高就返回 412。要用程序搜视频、读评论，用第三方数据接口。下面用 DataXAPI 的 Python SDK 演示，免费试用，最多 333 次。用 2 个接口：B站视频搜索 → B站视频评论。下面的示例一共 11 次调用，合计 $0.022；失败的调用不收费。
+B 站开放平台给 UP 主管理自己的频道，权限里没有搜索；网页上的接口要 wbi 签名，频率一高就返回 412。要用程序搜视频、读评论，用第三方数据接口。下面用 DataXAPI 的 Python SDK 演示，按第一步的接口单价，试用金够调 50 次。用 2 个接口：B站视频搜索 → B站视频评论。下面的示例一共 11 次调用，合计 $0.022；失败的调用不收费。
 
 按关键词搜一页 B 站视频，取播放最多的 10 个的热门评论，写进一张 CSV：BV 号、标题、播放数、评论正文、评论点赞数。
 
@@ -132,4 +132,4 @@ npx dataxapi call bilibili.videos.search 'query=机械键盘' --pages 5 --max-sp
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/bilibili-api-python/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/bilibili-api-python/

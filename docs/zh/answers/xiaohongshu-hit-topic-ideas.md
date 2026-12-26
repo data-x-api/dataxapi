@@ -1,6 +1,6 @@
 # 小红书爆款选题怎么批量找
 
-1 个种子词一轮约 $0.26：用 xiaohongshu.pgy.keywords.related 拓词，挑 10 个词用 xiaohongshu.notes.search 按最热搜，再看 xiaohongshu.trends.list 的热点话题。约 200 篇笔记进一张表，按收藏和评论挑选题。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 个种子词一轮约 $0.26：用 xiaohongshu.pgy.keywords.related 拓词，挑 10 个词用 xiaohongshu.notes.search 按最热搜，再看 xiaohongshu.trends.list 的热点话题。约 200 篇笔记进一张表，按收藏和评论挑选题。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -78,4 +78,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-hit-topic-ideas/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-hit-topic-ideas/

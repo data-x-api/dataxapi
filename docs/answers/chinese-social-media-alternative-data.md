@@ -1,6 +1,6 @@
 # Chinese social media alternative data for investment research
 
-Read consumer and brand signals from the platforms themselves: keyword and brand heat on Douyin, WeChat and Xiaohongshu, Xiaohongshu notes and product reviews, Weibo talk, and creator campaigns. DataXAPI has 400+ endpoints on one key: Douyin's brand index is $0.002 a call, a page of Xiaohongshu note search $0.02. The free trial covers up to 333 calls; a failed call is not charged.
+Read consumer and brand signals from the platforms themselves: keyword and brand heat on Douyin, WeChat and Xiaohongshu, Xiaohongshu notes and product reviews, Weibo talk, and creator campaigns. DataXAPI has 400+ endpoints on one key: Douyin's brand index is $0.002 a call, a page of Xiaohongshu note search $0.02. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -79,4 +79,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/chinese-social-media-alternative-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/chinese-social-media-alternative-data/

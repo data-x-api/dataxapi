@@ -1,6 +1,6 @@
 # BettaFish 没有数据怎么办：怎么接小红书、抖音的公开数据
 
-BettaFish 的 Insight Agent 查的是它自己的数据库，这个库要靠自带的 MindSpider 爬虫填，每个平台第一次都要扫码登录。不想为它养账号，可以用数据接口把公开的笔记、视频和评论写进同样的表：用 DataXAPI 一个话题约 $0.92，不用你的账号。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+BettaFish 的 Insight Agent 查的是它自己的数据库，这个库要靠自带的 MindSpider 爬虫填，每个平台第一次都要扫码登录。不想为它养账号，可以用数据接口把公开的笔记、视频和评论写进同样的表：用 DataXAPI 一个话题约 $0.92，不用你的账号。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -92,4 +92,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/bettafish-data-source/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/bettafish-data-source/

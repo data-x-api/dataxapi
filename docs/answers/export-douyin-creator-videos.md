@@ -1,6 +1,6 @@
 # How do I export all of a Douyin creator's video data?
 
-Page through douyin.users.videos.list with the account's link, then turn the result into a table. At about 20 videos a page and $0.002 a page, 1,000 videos come to $0.10, with captions, likes, comments, shares, saves and time. Plays are not in that list: reading them for all 1,000 adds $2. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Page through douyin.users.videos.list with the account's link, then turn the result into a table. At about 20 videos a page and $0.002 a page, 1,000 videos come to $0.10, with captions, likes, comments, shares, saves and time. Plays are not in that list: reading them for all 1,000 adds $2. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -75,4 +75,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/export-douyin-creator-videos/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-douyin-creator-videos/

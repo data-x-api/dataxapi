@@ -1,6 +1,6 @@
 # How do I get Xiaohongshu data into n8n?
 
-Two ways. For a fixed schedule, an HTTP Request node calls DataXAPI's note search, at $0.02 a page. To let an AI decide what to read, an MCP Client Tool node connects to https://api.dataxapi.com/mcp. 5 keywords searched once a day come to $3 a month, with no Xiaohongshu account and no cookie. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Two ways. For a fixed schedule, an HTTP Request node calls DataXAPI's note search, at $0.02 a page. To let an AI decide what to read, an MCP Client Tool node connects to https://api.dataxapi.com/mcp. 5 keywords searched once a day come to $3 a month, with no Xiaohongshu account and no cookie. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -87,4 +87,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-n8n/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-n8n/

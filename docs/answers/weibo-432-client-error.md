@@ -1,6 +1,6 @@
 # What does status 432 mean on Weibo?
 
-432 is the HTTP status people report from Weibo's mobile API at m.weibo.cn, shown as 432 Client Error. We found no public explanation from Weibo; the author of weibo-crawler reads it as a limit for a while, or a cookie problem. With a data API you do not deal with it: a page of an account's posts is $0.002, with no cookie of yours. DataXAPI reads Weibo with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+432 is the HTTP status people report from Weibo's mobile API at m.weibo.cn, shown as 432 Client Error. We found no public explanation from Weibo; the author of weibo-crawler reads it as a limit for a while, or a cookie problem. With a data API you do not deal with it: a page of an account's posts is $0.002, with no cookie of yours. DataXAPI reads Weibo with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -81,4 +81,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/weibo-432-client-error/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/weibo-432-client-error/

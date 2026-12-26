@@ -1,6 +1,6 @@
 # 小红书有 API 吗？用 Python 拉取笔记和评论
 
-小红书开放平台只管电商（订单、商品、物流），没有笔记、评论和搜索接口；要用程序读笔记和评论，用第三方数据接口。下面用 DataXAPI 的 Python SDK 演示，免费试用，最多 333 次。用 2 个接口：小红书笔记搜索 → 小红书笔记评论。下面的示例一共 11 次调用，合计 $0.22；失败的调用不收费。
+小红书开放平台只管电商（订单、商品、物流），没有笔记、评论和搜索接口；要用程序读笔记和评论，用第三方数据接口。下面用 DataXAPI 的 Python SDK 演示，按第一步的接口单价，试用金够调 5 次。用 2 个接口：小红书笔记搜索 → 小红书笔记评论。下面的示例一共 11 次调用，合计 $0.22；失败的调用不收费。
 
 按关键词搜出一页笔记，取前 10 篇的评论，写进一张 CSV：笔记标题、点赞数、评论正文、评论点赞数、时间。先 `pip install dataxapi`，Key 放在环境变量 `DATAXAPI_API_KEY`。
 
@@ -132,4 +132,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/xiaohongshu-api-python/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/xiaohongshu-api-python/

@@ -1,6 +1,6 @@
 # Google Ads Transparency Center API: an advertiser's ads, their copy and where they ran
 
-3 endpoints: google.advertisers.search finds the advertiser ID by name, google.advertisers.ads.list lists their ads (40 a page, with format, first and last shown, screenshot), and google.ads.get gives one ad's headline, description, landing page, regions and impressions range, at $0.002 a call. DataXAPI reads Google Ads with 5 endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+3 endpoints: google.advertisers.search finds the advertiser ID by name, google.advertisers.ads.list lists their ads (40 a page, with format, first and last shown, screenshot), and google.ads.get gives one ad's headline, description, landing page, regions and impressions range, at $0.002 a call. DataXAPI reads Google Ads with 5 endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -54,4 +54,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/google-ads-transparency-center-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/google-ads-transparency-center-api/

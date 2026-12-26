@@ -1,6 +1,6 @@
 # 抖音博主所有视频数据怎么导出
 
-用账号主页链接一页页调 douyin.users.videos.list，再转成表格。每页约 20 条、$0.002，1,000 条约 $0.1，带文案、点赞、评论、分享、收藏和发布时间。列表里没有播放数，1,000 条都要播放数再加 $2。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+用账号主页链接一页页调 douyin.users.videos.list，再转成表格。每页约 20 条、$0.002，1,000 条约 $0.1，带文案、点赞、评论、分享、收藏和发布时间。列表里没有播放数，1,000 条都要播放数再加 $2。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -77,4 +77,4 @@ npx dataxapi call douyin.users.videos.list 'id=MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-douyin-creator-videos/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-douyin-creator-videos/

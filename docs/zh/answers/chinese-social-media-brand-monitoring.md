@@ -1,6 +1,6 @@
 # 中文社媒品牌监测怎么做？微博、抖音、小红书一起查
 
-四步：按品牌词定时搜微博、抖音、小红书；挑出互动高的内容；取它们的评论看大家在说什么；有变化就提醒。DataXAPI 一把 Key 调这三个平台的搜索和评论接口，10 个品牌词三个平台每天各查一次，一个月 $12.6。免费试用，最多 333 次；失败不收费。
+四步：按品牌词定时搜微博、抖音、小红书；挑出互动高的内容；取它们的评论看大家在说什么；有变化就提醒。DataXAPI 一把 Key 调这三个平台的搜索和评论接口，10 个品牌词三个平台每天各查一次，一个月 $12.6。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -84,4 +84,4 @@ npx dataxapi call weibo.posts.search 'query=新能源汽车' --pages 5 --max-spe
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/chinese-social-media-brand-monitoring/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/chinese-social-media-brand-monitoring/

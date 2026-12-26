@@ -1,6 +1,6 @@
 # Weibo video plays by API
 
-1 field: metrics.views is a Weibo video's plays on posts of the author's own, from weibo.posts.get ($0.002 a call), a user's posts and the search alike. On a repost of someone's video it is null, the count being the original's. DataXAPI reads Weibo with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 field: metrics.views is a Weibo video's plays on posts of the author's own, from weibo.posts.get ($0.002 a call), a user's posts and the search alike. On a repost of someone's video it is null, the count being the original's. DataXAPI reads Weibo with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -70,4 +70,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/weibo-video-play-count/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/weibo-video-play-count/

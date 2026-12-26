@@ -1,6 +1,6 @@
 # Douyin and Xiaohongshu search box suggestions (autocomplete) by API, in bulk
 
-Douyin's is douyin.keywords.related and Xiaohongshu's xiaohongshu.keywords.related: send 1 keyword and get the about 10 suggestions that platform's search box lists for it, with their places, at $0.02 a call each; WeChat Search's is wechat.keywords.related. The free trial covers up to 333 calls; a failed call is not charged.
+Douyin's is douyin.keywords.related and Xiaohongshu's xiaohongshu.keywords.related: send 1 keyword and get the about 10 suggestions that platform's search box lists for it, with their places, at $0.02 a call each; WeChat Search's is wechat.keywords.related. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -62,4 +62,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-xiaohongshu-search-suggestions-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-xiaohongshu-search-suggestions-api/

@@ -1,6 +1,6 @@
 # 可灵、即梦、万相、海螺视频 API 每秒多少钱？
 
-DataXAPI 都按秒收费，同一个 Key 换着用：即梦 Seedance $0.03402 起，PixVerse $0.035556 起，万相 $0.05 起，海螺 $0.08，可灵 $0.094 起。5 秒 720p 的视频，便宜的一条约 $0.36，贵的约 $1.26。免费试用，最多 333 次；失败不收费。
+DataXAPI 都按秒收费，同一个 Key 换着用：即梦 Seedance $0.03402 起，PixVerse $0.035556 起，万相 $0.05 起，海螺 $0.08，可灵 $0.094 起。5 秒 720p 的视频，便宜的一条约 $0.36，贵的约 $1.26。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -107,4 +107,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kling-seedance-wan-video-api-price-per-second/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kling-seedance-wan-video-api-price-per-second/

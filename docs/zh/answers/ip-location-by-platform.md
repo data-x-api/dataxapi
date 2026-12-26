@@ -1,6 +1,6 @@
 # 怎么批量查账号和评论的 IP 属地？8 个平台 28 个接口逐项对照
 
-28 个接口带 IP 属地，都在完整档的 ext.ip_location 里，请求加 view=full：抖音、小红书、公众号、视频号、微博、知乎、快手的账号或评论，B 站的视频，给的是平台显示的省份，海外为国家；下表逐个平台列出哪个接口有。免费试用，最多 333 次；失败不收费。
+28 个接口带 IP 属地，都在完整档的 ext.ip_location 里，请求加 view=full：抖音、小红书、公众号、视频号、微博、知乎、快手的账号或评论，B 站的视频，给的是平台显示的省份，海外为国家；下表逐个平台列出哪个接口有。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -93,4 +93,4 @@ npx dataxapi call douyin.videos.comments.list 'id=7694940173372575014' --pages 5
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/ip-location-by-platform/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/ip-location-by-platform/

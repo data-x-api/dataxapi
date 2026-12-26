@@ -1,6 +1,6 @@
 # 抖音 verifyFp、s_v_web_id 是什么
 
-截至 2026 年，它们是同一个值的两种叫法：s_v_web_id 是抖音网页版的 Cookie，verifyFp、fp 是带上它的请求参数。我们没有查到抖音的公开说明，这是开源项目的用法。用数据接口都不用处理：一条视频详情 $0.002。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+截至 2026 年，它们是同一个值的两种叫法：s_v_web_id 是抖音网页版的 Cookie，verifyFp、fp 是带上它的请求参数。我们没有查到抖音的公开说明，这是开源项目的用法。用数据接口都不用处理：一条视频详情 $0.002。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -74,4 +74,4 @@ npx dataxapi call douyin.videos.comments.list 'id=7694940173372575014' --pages 5
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-verifyfp-s-v-web-id/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-verifyfp-s-v-web-id/

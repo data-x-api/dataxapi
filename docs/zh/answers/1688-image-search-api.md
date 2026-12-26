@@ -1,6 +1,6 @@
 # 1688 以图搜货怎么用 API 做？一张图找到同款货源
 
-把商品图的链接传给 DataXAPI 的 alibaba_1688.products.image.search，返回 1688 上最相近的 5 个货源，带批发价、店铺和货号，每次 $0.015。亚马逊、Temu 上看到的商品，拿主图就能反查。免费试用，最多 333 次；失败不收费。
+把商品图的链接传给 DataXAPI 的 alibaba_1688.products.image.search，返回 1688 上最相近的 5 个货源，带批发价、店铺和货号，每次 $0.015。亚马逊、Temu 上看到的商品，拿主图就能反查。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -125,4 +125,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/1688-image-search-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/1688-image-search-api/

@@ -1,6 +1,6 @@
 # 微博视频的播放量怎么用 API 取？
 
-1 个字段：metrics.views 在原创视频微博上就是播放（观看）次数，微博详情 weibo.posts.get、用户微博列表和微博搜索都有，$0.002 一次；转发别人视频的微博为 null，那个数是原视频的。DataXAPI 有十几个微博接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+1 个字段：metrics.views 在原创视频微博上就是播放（观看）次数，微博详情 weibo.posts.get、用户微博列表和微博搜索都有，$0.002 一次；转发别人视频的微博为 null，那个数是原视频的。DataXAPI 有十几个微博接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -71,4 +71,4 @@ npx dataxapi call weibo.users.posts.list 'id=2803301701' --pages 5 --max-spend 0
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/weibo-video-play-count/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/weibo-video-play-count/

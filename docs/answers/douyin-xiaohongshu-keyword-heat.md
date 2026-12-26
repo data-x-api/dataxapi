@@ -1,6 +1,6 @@
 # How do I check a keyword's heat on Douyin and Xiaohongshu before advertising?
 
-2 official indexes answer it: on Douyin, the trend index (巨量算数); on Xiaohongshu, the search index in PGY (蒲公英). Both can be looked up by hand on their own sites. For dozens of keywords or a regular check, DataXAPI reads both on one key, at $0.006 for up to 5 Douyin keywords and $0.04 for one Xiaohongshu keyword. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+2 official indexes answer it: on Douyin, the trend index (巨量算数); on Xiaohongshu, the search index in PGY (蒲公英). Both can be looked up by hand on their own sites. For dozens of keywords or a regular check, DataXAPI reads both on one key, at $0.006 for up to 5 Douyin keywords and $0.04 for one Xiaohongshu keyword. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -88,4 +88,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-xiaohongshu-keyword-heat/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-xiaohongshu-keyword-heat/

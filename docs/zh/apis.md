@@ -1049,7 +1049,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | [Google 地图地点详情](https://dataxapi.com/zh/apis/google_maps/places/get.md) | 关键词 · `GET /v1/google_maps/places/get` | 地点 | $0.0020/次 |
 | [Google 地图地点评价](https://dataxapi.com/zh/apis/google_maps/places/reviews/list.md) | 编号 · `GET /v1/google_maps/places/reviews/list` | 地点评价列表 | $0.0012/次 |
 
-## 百度贴吧 API
+## [百度贴吧 API](https://dataxapi.com/zh/apis/tieba.md)
 
 1 个接口 · $0.0210 起
 
@@ -1967,7 +1967,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Nano Banana 图片生成](https://dataxapi.com/zh/apis/nano_banana/images/generate.md) | 模型版本 + 提示词 · `POST /v1/nano_banana/images/generate` | 生成的文件 | $0.0336/张起 |
+| [Nano Banana 图片生成](https://dataxapi.com/zh/apis/nano_banana/images/generate.md) | 提示词 · `POST /v1/nano_banana/images/generate` | 生成的文件 | $0.0336/张起 |
 
 ## Upwork API
 
@@ -2017,7 +2017,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate.md) | 模型版本 + 提示词 · `POST /v1/hailuo/videos/generate` | 生成的文件 | $0.0800/秒起 |
+| [海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate.md) | 提示词 · `POST /v1/hailuo/videos/generate` | 生成的文件 | $0.0800/秒起 |
 
 ## PixVerse API
 
@@ -2027,7 +2027,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [PixVerse 视频生成](https://dataxapi.com/zh/apis/pixverse/videos/generate.md) | 模型版本 + 提示词 · `POST /v1/pixverse/videos/generate` | 生成的文件 | $0.035556/秒起 |
+| [PixVerse 视频生成](https://dataxapi.com/zh/apis/pixverse/videos/generate.md) | 提示词 · `POST /v1/pixverse/videos/generate` | 生成的文件 | $0.035556/秒起 |
 
 ## 可灵 API
 
@@ -2043,4 +2043,4 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/)
+最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/)

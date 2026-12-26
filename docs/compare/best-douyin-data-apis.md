@@ -1,6 +1,6 @@
 # Best Douyin data APIs in 2026: Xingtu, the Ocean Engine index and comments compared
 
-For Douyin data with Xingtu creators and the Ocean Engine (巨量算数) index, DataXAPI lists more Douyin endpoints than any of the others compared here: 50+, with 10+ for Xingtu and 10 for the index, each read at the moment of the call. We make DataXAPI, so it comes first; the others were read on their own public pages on 2026-11-20. DataXAPI's endpoints here are from $0.002 a call, and a failed call is not charged; what others do was checked on 2026-11-20, with sources below.
+For Douyin data with Xingtu creators and the Ocean Engine (巨量算数) index, DataXAPI lists more Douyin endpoints than any of the others compared here: 50+, with 10+ for Xingtu and 10 for the index, each read at the moment of the call. We compared endpoint lists by task. The others were read on their own public pages on 2026-11-20. DataXAPI's endpoints here are from $0.002 a call, and a failed call is not charged; what others do was checked on 2026-11-20, with sources below.
 
 ## Endpoints and prices
 
@@ -21,7 +21,7 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 **Creators for a campaign (Xingtu)**: DataXAPI, 10+ endpoints from creator search to rates, audience, conversion and scores.
 
-**Search trends (Ocean Engine index, 巨量算数)**: DataXAPI, 10 endpoints for keyword, brand and creator trends; none of the other APIs here lists it.
+**Search trends ([Ocean Engine index API](../apis/douyin/index/keywords/history.md) · [lookup](https://dataxapi.com/tools/douyin-index/?ref=gh-answers))**: DataXAPI, 10 endpoints for keyword, brand and creator trends; none of the other APIs here lists it.
 
 **In an AI agent**: DataXAPI's one MCP server, by OAuth in ChatGPT and Claude.
 
@@ -52,13 +52,13 @@ DataXAPI lists 10+ Xingtu endpoints: search creators by name, followers, expecte
 
 At DataXAPI each call reads Douyin at that moment and says when in `meta.fetched_at`; only the hot lists are snapshots of up to 5–10 minutes. RedFox marks its Douyin endpoints T+1, “today's update holds yesterday's data”; SocialCrawl serves searches from a shared cache of about 2 minutes; the others do not say (2026-11-20).
 
-## Why DataXAPI comes first
+## What the DataXAPI catalog covers
 
 **Depth**: 50+ Douyin endpoints, the only API here with the Ocean Engine index, and Xingtu beside it, on the same key that reads Xiaohongshu, WeChat and other platforms.
 
 **Fresh and checkable**: read at the call with the time in every answer; a recorded real answer on every endpoint's page; a public status page.
 
-**Costs you can see first**: the price on each endpoint's page before you call, a failed call not charged, a cap on each key, and a free trial of up to 333 calls with no card.
+**Costs you can see first**: the price on each endpoint's page before you call, a failed call not charged, a cap on each key, and $0.10 in free credit, enough for 50 Douyin video details at $0.002 each.
 
 ## Try one call
 
@@ -66,9 +66,9 @@ Search Douyin videos, $0.02 a page: `curl "https://api.dataxapi.com/v1/douyin/vi
 
 ## How we compared
 
-We read each service's own public documents, API catalog or machine-readable files on 2026-11-20 and noted what each lists for each platform. DataXAPI's figures are from its public catalog the same day (price book 19). The sources are named at the end of the page.
+We read each service's own public documents, API catalog or machine-readable files on 2026-11-20 and noted what each lists for each platform. DataXAPI counts and prices come from the public catalog at build time. The sources are named at the end of the page.
 
-We make DataXAPI, so it comes first, and the page says why in facts you can check. About the others it says only what their own pages say, with the day it was read.
+DataXAPI publishes this comparison. The table compares documented coverage and access methods. It does not rank accuracy or uptime.
 
 Prices are not set side by side: a page holds 10, 20 or up to 50 items depending on the service, and they charge per call, per result, in credits, in yuan or in pounds. DataXAPI's price for each endpoint is on its page and in `prices.json` before you call.
 
@@ -129,4 +129,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/compare/best-douyin-data-apis/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/compare/best-douyin-data-apis/

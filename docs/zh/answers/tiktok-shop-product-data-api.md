@@ -1,6 +1,6 @@
 # 不要卖家授权，怎么用 API 取 TikTok Shop 的商品数据？
 
-4 个接口，不用卖家授权：TikTok Shop 的官方开放接口是给卖家和服务商管理自己店铺用的，要店铺授权；要看任意商品，DataXAPI 按搜索词、商品编号、店铺编号取美国站的商品、价格、评分、销量和评价，每次 $0.002。DataXAPI 有 30 多个TikTok接口，一次 $0.001 起，失败不收费；免费试用，最多 333 次。
+4 个接口，不用卖家授权：TikTok Shop 的官方开放接口是给卖家和服务商管理自己店铺用的，要店铺授权；要看任意商品，DataXAPI 按搜索词、商品编号、店铺编号取美国站的商品、价格、评分、销量和评价，每次 $0.002。DataXAPI 有 30 多个TikTok接口，一次 $0.001 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -57,4 +57,4 @@ npx dataxapi call tiktok.shop.products.reviews.list 'id=1732488007561286228'
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-shop-product-data-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-shop-product-data-api/

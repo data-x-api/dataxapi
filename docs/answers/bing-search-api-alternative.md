@@ -1,6 +1,6 @@
 # Bing Search API is retired: what to use instead
 
-The Bing Search APIs were retired on August 11, 2025. If you need Bing's own results, DataXAPI returns the whole page for $0.0045, with organic results, ads and the AI summary. If you just need web search for a program or an AI, Google's or Brave's results cost less, $0.0009 a search. The free trial covers up to 333 calls; a failed call is not charged.
+The Bing Search APIs were retired on August 11, 2025. If you need Bing's own results, DataXAPI returns the whole page for $0.0045, with organic results, ads and the AI summary. If you just need web search for a program or an AI, Google's or Brave's results cost less, $0.0009 a search. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -190,4 +190,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/bing-search-api-alternative/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/bing-search-api-alternative/

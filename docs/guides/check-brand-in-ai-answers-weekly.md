@@ -79,6 +79,8 @@ Prices are the prices in force when this page was built. A failed call costs not
 
 ## Good to know
 
+- For a local report, we tested a different mix on December 26, 2026. We loaded 30 CRM questions into the [weekly script](https://github.com/data-x-api/ai-answers-api/blob/main/examples/weekly.md), ran `python3 weekly.py --brand HubSpot --max-spend 0.53 --english --yes` and typed `yes` after checking the quote. Doubao web (signed out), the DeepSeek API with web search and ChatGPT web cost $0.5202 for 90 answers. Repeat next week to compare mentions and cited URLs for matching questions on each endpoint. [See a synthetic CSV](https://github.com/data-x-api/ai-answers-api/blob/main/examples/sample.csv).
+- The script matches brand names in answer text. Read the wording to judge recommendations. Missing answers and refusals stay blank. Only explicitly cited URLs count. Add `--retry-failed` to quote and retry only failed items.
 - Why 30 questions once, not 10 questions 3 times: the cost is the same, and in our test the first has a margin of about ±14 points and the second ±23. With the same set each week, take a change seriously from about 10 points up. For a finer reading, go to 100 questions.
 - Keep the questions the same. Change them and two weeks cannot be compared.
 - Keep named, recommended and cited in three columns. Being named for a drawback is still being named, and not good news.
@@ -130,4 +132,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/check-brand-in-ai-answers-weekly/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/guides/check-brand-in-ai-answers-weekly/

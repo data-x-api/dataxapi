@@ -1,6 +1,6 @@
 # BettaFish has no data: how do I feed it public Xiaohongshu and Douyin data?
 
-About $0.92 a topic with DataXAPI, using no account of yours: BettaFish's Insight Agent reads its own database, which its MindSpider crawler is meant to fill, with a scan to log in on each platform the first time. If you would rather not keep accounts for it, write public notes, videos and comments from a data API into the same tables. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+About $0.92 a topic with DataXAPI, using no account of yours: BettaFish's Insight Agent reads its own database, which its MindSpider crawler is meant to fill, with a scan to log in on each platform the first time. If you would rather not keep accounts for it, write public notes, videos and comments from a data API into the same tables. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -90,4 +90,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/bettafish-data-source/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/bettafish-data-source/

@@ -1,6 +1,6 @@
 # 给 AI agent 用的社媒数据 MCP 有哪些？WorkBuddy、豆包、千问办公、扣子、Dify 都能接的那种
 
-1 个远程地址就能接：DataXAPI 的 MCP 服务是 https://api.dataxapi.com/mcp，请求头带上你的 Key，不用部署，也不用登录任何平台账号；接上后 AI 能读抖音、小红书、公众号、视频号、微博、B 站、知乎和海外平台的公开数据，按次付费，搜一次小红书 $0.02。免费试用，最多 333 次；失败不收费。
+1 个远程地址就能接：DataXAPI 的 MCP 服务是 https://api.dataxapi.com/mcp，请求头带上你的 Key，不用部署，也不用登录任何平台账号；接上后 AI 能读抖音、小红书、公众号、视频号、微博、B 站、知乎和海外平台的公开数据，按次付费，搜一次小红书 $0.02。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -106,4 +106,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/social-media-data-mcp-for-ai-agents/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/social-media-data-mcp-for-ai-agents/

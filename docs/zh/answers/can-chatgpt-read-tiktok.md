@@ -1,6 +1,6 @@
 # ChatGPT 能读 TikTok 吗？
 
-接上 DataXAPI 就能：在 ChatGPT 里把 DataXAPI 的 MCP 服务添加成连接器，它就能搜 TikTok、读视频的数据和字幕、翻评论。DataXAPI 有 30 多个TikTok接口，一次 $0.001 起，失败不收费；免费试用，最多 333 次。
+接上 DataXAPI 就能：在 ChatGPT 里把 DataXAPI 的 MCP 服务添加成连接器，它就能搜 TikTok、读视频的数据和字幕、翻评论。DataXAPI 有 30 多个TikTok接口，一次 $0.001 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -71,4 +71,4 @@ npx dataxapi call tiktok.videos.search 'query=space station' --pages 5 --max-spe
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/can-chatgpt-read-tiktok/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/can-chatgpt-read-tiktok/

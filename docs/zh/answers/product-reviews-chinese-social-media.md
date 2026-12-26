@@ -1,6 +1,6 @@
 # 用户口碑怎么批量取？小红书、抖音评论和电商评价
 
-口碑在三个地方：小红书笔记和评论、抖音视频评论、小红书商城的买家评价。DataXAPI 一把 Key 都能取：小红书评论一页 $0.02，抖音评论一页 $0.002，商品评价一页 $0.02，取回来交给 AI 归类就行。免费试用，最多 333 次；失败不收费。
+口碑在三个地方：小红书笔记和评论、抖音视频评论、小红书商城的买家评价。DataXAPI 一把 Key 都能取：小红书评论一页 $0.02，抖音评论一页 $0.002，商品评价一页 $0.02，取回来交给 AI 归类就行。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -115,4 +115,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/product-reviews-chinese-social-media/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/product-reviews-chinese-social-media/

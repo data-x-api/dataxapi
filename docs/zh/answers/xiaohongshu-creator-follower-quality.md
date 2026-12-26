@@ -1,6 +1,6 @@
 # 怎么看小红书博主的粉丝是不是真粉？活跃、阅读、购买粉丝怎么查
 
-用 xiaohongshu.pgy.creators.followers.metrics，传蒲公英博主编号，一次 $0.04：返回粉丝数、近 30 天净增，以及活跃粉丝、互动粉丝、阅读粉丝、购买粉丝各有多少、占全部粉丝的比例和超过了多少同类博主。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+用 xiaohongshu.pgy.creators.followers.metrics，传蒲公英博主编号，一次 $0.04：返回粉丝数、近 30 天净增，以及活跃粉丝、互动粉丝、阅读粉丝、购买粉丝各有多少、占全部粉丝的比例和超过了多少同类博主。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -63,4 +63,4 @@ npx dataxapi call xiaohongshu.pgy.creators.followers.history 'id=5c0017ef6b58b74
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-creator-follower-quality/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-creator-follower-quality/

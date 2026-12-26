@@ -1,6 +1,6 @@
 # WeChat Search for Official Account articles alone, without Channels videos
 
-1 parameter: wechat.posts.search with type=article returns Official Account articles alone, at $0.02 a page. type=video returns Channels videos alone and both come mixed when it is left out; results can be ordered by newest or hottest and kept within a day, a week or half a year. DataXAPI reads WeChat Search with 7 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 parameter: wechat.posts.search with type=article returns Official Account articles alone, at $0.02 a page. type=video returns Channels videos alone and both come mixed when it is left out; results can be ordered by newest or hottest and kept within a day, a week or half a year. DataXAPI reads WeChat Search with 7 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -69,4 +69,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-search-articles-only/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-search-articles-only/

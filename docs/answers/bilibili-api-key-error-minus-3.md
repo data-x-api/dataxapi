@@ -1,6 +1,6 @@
 # What does Bilibili's API校验密匙错误 (code -3) mean?
 
--3 is the code that comes with Bilibili's message API校验密匙错误 (API key check failed). We found no public explanation from Bilibili, and the reports we read come from third-party clients. If you only use such a client, update it or ask its author. To read Bilibili data from a program, a data API asks for no Bilibili app key: a page of search is $0.002. DataXAPI reads Bilibili with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+-3 is the code that comes with Bilibili's message API校验密匙错误 (API key check failed). We found no public explanation from Bilibili, and the reports we read come from third-party clients. If you only use such a client, update it or ask its author. To read Bilibili data from a program, a data API asks for no Bilibili app key: a page of search is $0.002. DataXAPI reads Bilibili with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -86,4 +86,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/bilibili-api-key-error-minus-3/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/bilibili-api-key-error-minus-3/

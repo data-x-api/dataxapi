@@ -1,6 +1,6 @@
 # What do mid, idx and sn mean in a WeChat article link?
 
-Beside the account's __biz, a WeChat Official Account article's long link carries mid, the send the article went out in, idx, its place in that send, and sn, a check string. A link is only whole with all four. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Beside the account's __biz, a WeChat Official Account article's long link carries mid, the send the article went out in, idx, its place in that send, and sn, a check string. A link is only whole with all four. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -82,4 +82,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-article-link-mid-idx-sn/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-article-link-mid-idx-sn/

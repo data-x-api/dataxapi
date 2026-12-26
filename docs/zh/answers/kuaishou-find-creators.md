@@ -1,6 +1,6 @@
 # 快手达人怎么找？按粉丝数排、只看认证或正在直播的账号、按性别筛
 
-1 次调用一页 20 个：kuaishou.users.search 传关键词，sort=most_followers 按粉丝从多到少，filter=verified 只要认证账号、filter=live 只要正在直播的，gender 按性别筛，$0.02 一页；再用 kuaishou.users.get 看 IP 属地和有没有快手小店。DataXAPI 有十几个快手接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+1 次调用一页 20 个：kuaishou.users.search 传关键词，sort=most_followers 按粉丝从多到少，filter=verified 只要认证账号、filter=live 只要正在直播的，gender 按性别筛，$0.02 一页；再用 kuaishou.users.get 看 IP 属地和有没有快手小店。DataXAPI 有十几个快手接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -72,4 +72,4 @@ npx dataxapi call kuaishou.users.search 'query=人民日报' --pages 5 --max-spe
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kuaishou-find-creators/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kuaishou-find-creators/

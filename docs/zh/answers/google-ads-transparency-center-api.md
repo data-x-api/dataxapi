@@ -1,6 +1,6 @@
 # Google 广告透明度中心 API：查一个广告主的广告、文案和投放地区
 
-3 个接口：google.advertisers.search 按名称找广告主编号，google.advertisers.ads.list 取他的广告（一页 40 条，带形态、首次和最近展示时间、截图），google.ads.get 取单条的标题、描述、落地页、展示过的地区和展示量区间，每次 $0.002。DataXAPI 有 5 个Google 广告接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+3 个接口：google.advertisers.search 按名称找广告主编号，google.advertisers.ads.list 取他的广告（一页 40 条，带形态、首次和最近展示时间、截图），google.ads.get 取单条的标题、描述、落地页、展示过的地区和展示量区间，每次 $0.002。DataXAPI 有 5 个Google 广告接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -54,4 +54,4 @@ npx dataxapi call google.advertisers.ads.list 'id=AR16735076323512287233' --page
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/google-ads-transparency-center-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/google-ads-transparency-center-api/

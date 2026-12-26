@@ -1,6 +1,6 @@
 # DeepSeek 能查抖音、小红书、公众号的数据吗？让它真的调接口的两种接法
 
-2 种接法：在 DeepSeek Harness 里加一条 MCP 客户端，或者在既能接 MCP、又能把模型选成 DeepSeek 的客户端里，接上 DataXAPI 的 https://api.dataxapi.com/mcp；这样 DeepSeek 取的是平台此刻的公开数据，按次付费，搜一页抖音视频 $0.02。免费试用，最多 333 次；失败不收费。
+2 种接法：在 DeepSeek Harness 里加一条 MCP 客户端，或者在既能接 MCP、又能把模型选成 DeepSeek 的客户端里，接上 DataXAPI 的 https://api.dataxapi.com/mcp；这样 DeepSeek 取的是平台此刻的公开数据，按次付费，搜一页抖音视频 $0.02。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -79,4 +79,4 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/deepseek-social-media-data/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/deepseek-social-media-data/

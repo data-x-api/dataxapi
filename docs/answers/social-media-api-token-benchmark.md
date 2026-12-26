@@ -1,6 +1,6 @@
 # How many tokens does a social media API response take in an AI? Every endpoint measured
 
-Every one of 226 endpoints counted on one recorded real response: the platforms' raw JSON comes to 9.2M tokens, what an AI reads through DataXAPI's MCP server to 452k, 95% fewer; the JSON of a direct API call to 961k, 90% fewer. The free trial covers up to 333 calls; a failed call is not charged.
+Every one of 226 endpoints counted on one recorded real response: the platforms' raw JSON comes to 9.2M tokens, what an AI reads through DataXAPI's MCP server to 452k, 95% fewer; the JSON of a direct API call to 961k, 90% fewer. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -302,4 +302,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/social-media-api-token-benchmark/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/social-media-api-token-benchmark/

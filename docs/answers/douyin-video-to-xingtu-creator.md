@@ -1,6 +1,6 @@
 # From a Douyin video link to its creator's Xingtu ID and rates
 
-2 steps: douyin.xingtu.videos.get ($0.004) turns a video link into its author's Xingtu creator ID, ext.author_xingtu_id; douyin.xingtu.creators.rates.get then gives the rates. Only videos Xingtu has carry it, mostly those of Xingtu creators. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+2 steps: douyin.xingtu.videos.get ($0.004) turns a video link into its author's Xingtu creator ID, ext.author_xingtu_id; douyin.xingtu.creators.rates.get then gives the rates. Only videos Xingtu has carry it, mostly those of Xingtu creators. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -70,4 +70,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-video-to-xingtu-creator/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-video-to-xingtu-creator/

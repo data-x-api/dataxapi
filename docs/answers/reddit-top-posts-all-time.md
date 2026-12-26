@@ -1,6 +1,6 @@
 # How to get a subreddit's top posts of all time or this year via API
 
-1 call, 25 posts a page: reddit.subreddits.posts.list with the subreddit, sort=popular and a window: all, 365d, 30d, 7d or 24h (the default), at $0.002 a page, each post with its score, upvote ratio, comments and link. DataXAPI reads Reddit with 10+ endpoints, from $0.0008 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call, 25 posts a page: reddit.subreddits.posts.list with the subreddit, sort=popular and a window: all, 365d, 30d, 7d or 24h (the default), at $0.002 a page, each post with its score, upvote ratio, comments and link. DataXAPI reads Reddit with 10+ endpoints, from $0.0008 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -60,4 +60,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/reddit-top-posts-all-time/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/reddit-top-posts-all-time/

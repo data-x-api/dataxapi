@@ -1,6 +1,6 @@
 # Every figure on a Xiaohongshu PGY creator page: can an API get it? Field by field
 
-9 endpoints by PGY creator ID give the figures of a creator's PGY page module by module, at $0.04 a call each; the tables below name the field of each. They cover the profile and rates, the data summary by scale and by cost, service, growth, the core figures trend, note performance, followers and note cases. Which of the creator square's filters work is said too; live-stream creators' figures cannot be had at present. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+9 endpoints by PGY creator ID give the figures of a creator's PGY page module by module, at $0.04 a call each; the tables below name the field of each. They cover the profile and rates, the data summary by scale and by cost, service, growth, the core figures trend, note performance, followers and note cases. Which of the creator square's filters work is said too; live-stream creators' figures cannot be had at present. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -149,4 +149,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-pgy-creator-page-fields/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-pgy-creator-page-fields/

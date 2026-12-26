@@ -1,6 +1,6 @@
 # Can you see the reads and impressions of someone else's Xiaohongshu note?
 
-1 call a note, for PGY creators' notes only: Xiaohongshu shows no reads, and the ordinary note endpoints give none; when a note's author is a PGY creator, xiaohongshu.pgy.notes.get gives its impressions, reads, likes, saves, comments, shares and follows, at $0.04. A brand's own notes cannot be read this way. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call a note, for PGY creators' notes only: Xiaohongshu shows no reads, and the ordinary note endpoints give none; when a note's author is a PGY creator, xiaohongshu.pgy.notes.get gives its impressions, reads, likes, saves, comments, shares and follows, at $0.04. A brand's own notes cannot be read this way. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -84,4 +84,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-note-reads-impressions/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-note-reads-impressions/

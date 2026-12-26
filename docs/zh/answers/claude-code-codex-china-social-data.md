@@ -1,6 +1,6 @@
 # 在 Claude Code、Codex 里怎么取抖音、公众号、小红书数据？
 
-接上 DataXAPI 的 MCP：把带 Key 的一句话贴给 Claude Code 或 Codex，它自己接好；之后用大白话让它取，400 多个接口一把 Key。抖音视频搜索一页 $0.02，公众号文章列表一页 $0.02。免费试用，最多 333 次；失败不收费。
+接上 DataXAPI 的 MCP：把带 Key 的一句话贴给 Claude Code 或 Codex，它自己接好；之后用大白话让它取，400 多个接口一把 Key。抖音视频搜索一页 $0.02，公众号文章列表一页 $0.02。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -90,4 +90,4 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/claude-code-codex-china-social-data/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/claude-code-codex-china-social-data/

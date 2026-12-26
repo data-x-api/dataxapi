@@ -1,6 +1,6 @@
 # Kling, Seedance, Wan and Hailuo video API: price per second
 
-DataXAPI charges all of them by the second, with one key: Seedance from $0.03402, PixVerse from $0.035556, Wan from $0.05, Hailuo $0.08 and Kling from $0.094. A 5-second 720p clip is about $0.36 on the cheapest of them and $1.26 on the dearest. The free trial covers up to 333 calls; a failed call is not charged.
+DataXAPI charges all of them by the second, with one key: Seedance from $0.03402, PixVerse from $0.035556, Wan from $0.05, Hailuo $0.08 and Kling from $0.094. A 5-second 720p clip is about $0.36 on the cheapest of them and $1.26 on the dearest. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -107,4 +107,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/kling-seedance-wan-video-api-price-per-second/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/kling-seedance-wan-video-api-price-per-second/

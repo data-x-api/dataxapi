@@ -1,6 +1,6 @@
 # 查网站流量用什么 API？总访问量和自然搜索流量的区别
 
-DataXAPI 查一个网站的总访问量和渠道占比，每个域名 $0.002，1,000 个 $2.00；查它从 Google 自然搜索拿多少流量、有多少外链，每个 $0.0075。这是两个不同的数，接口分别是 similarweb.sites.metrics 和 seo.domains.metrics，都是估算。免费试用，最多 333 次；失败不收费。
+DataXAPI 查一个网站的总访问量和渠道占比，每个域名 $0.002，1,000 个 $2.00；查它从 Google 自然搜索拿多少流量、有多少外链，每个 $0.0075。这是两个不同的数，接口分别是 similarweb.sites.metrics 和 seo.domains.metrics，都是估算。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -143,4 +143,4 @@ curl -G "https://api.dataxapi.com/v1/similarweb/sites/metrics" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/website-traffic-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/website-traffic-api/

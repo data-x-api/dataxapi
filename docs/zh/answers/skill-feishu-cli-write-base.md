@@ -1,6 +1,6 @@
 # 怎么用 Skill 和飞书 CLI 让 AI 把公众号文章写进多维表格
 
-一次最多往多维表格写 200 行。给 agent 装两个 Skill：DataXAPI 的负责读文章，每个号查一次 $0.02；飞书官方 CLI 的负责写入，用 lark-cli base +record-batch-create。不用搭服务器，也不用微信号和扫码。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+一次最多往多维表格写 200 行。给 agent 装两个 Skill：DataXAPI 的负责读文章，每个号查一次 $0.02；飞书官方 CLI 的负责写入，用 lark-cli base +record-batch-create。不用搭服务器，也不用微信号和扫码。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -80,4 +80,4 @@ npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/skill-feishu-cli-write-base/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/skill-feishu-cli-write-base/

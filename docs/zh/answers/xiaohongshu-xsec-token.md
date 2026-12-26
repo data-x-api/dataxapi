@@ -1,6 +1,6 @@
 # 小红书 xsec_token 是什么？
 
-xsec_token 是小红书加在笔记链接和主页链接后面的访问令牌，通常和 xsec_source 一起出现。用 DataXAPI 不用管它：笔记接口只要笔记编号，搜索结果的 url 里已经带好了令牌。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+xsec_token 是小红书加在笔记链接和主页链接后面的访问令牌，通常和 xsec_source 一起出现。用 DataXAPI 不用管它：笔记接口只要笔记编号，搜索结果的 url 里已经带好了令牌。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -78,4 +78,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-xsec-token/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-xsec-token/

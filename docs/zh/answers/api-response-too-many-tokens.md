@@ -1,6 +1,6 @@
 # 社媒接口返回太长，AI 上下文被塞满、token 烧得快怎么办？
 
-先换返回干净的接口，再只取要的字段。AI 通过 DataXAPI 读到的比平台原始 JSON 少 95% 的 token；再加 view: "compact"，一页 20 条抖音评论只要 2,996 token。免费试用，最多 333 次；失败不收费。
+先换返回干净的接口，再只取要的字段。AI 通过 DataXAPI 读到的比平台原始 JSON 少 95% 的 token；再加 view: "compact"，一页 20 条抖音评论只要 2,996 token。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -103,4 +103,4 @@ npx dataxapi call tiktok.videos.search 'query=space station' --pages 5 --max-spe
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/api-response-too-many-tokens/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/api-response-too-many-tokens/

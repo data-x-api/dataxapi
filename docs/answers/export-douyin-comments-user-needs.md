@@ -1,6 +1,6 @@
 # How do I export Douyin comments in bulk to find what users want?
 
-List the videos, take each one's comments page by page, and give the table to your AI to sort by need. One page of an account's videos and 5 pages of comments under each of its 20 videos are 101 calls at $0.002: $0.202, for about 2,000 comments. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+List the videos, take each one's comments page by page, and give the table to your AI to sort by need. One page of an account's videos and 5 pages of comments under each of its 20 videos are 101 calls at $0.002: $0.202, for about 2,000 comments. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -76,4 +76,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/export-douyin-comments-user-needs/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-douyin-comments-user-needs/

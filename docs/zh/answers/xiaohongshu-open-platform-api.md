@@ -1,6 +1,6 @@
 # 小红书开放平台能拿到笔记和评论吗
 
-目前拿不到。它的文档只开放了一个权限 basic_info（授权用户的昵称、头像、性别、地区），读笔记写的是规划中，API 参考里也只有授权和基本信息相关的接口。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+目前拿不到。它的文档只开放了一个权限 basic_info（授权用户的昵称、头像、性别、地区），读笔记写的是规划中，API 参考里也只有授权和基本信息相关的接口。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -68,4 +68,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-open-platform-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-open-platform-api/

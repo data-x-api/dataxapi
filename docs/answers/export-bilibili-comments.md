@@ -1,6 +1,6 @@
 # How do I export Bilibili comments in bulk?
 
-1,000 comments come to about $0.10: page through bilibili.videos.comments.list with the video's BV number, 20 comments a page at $0.002, and write them to a table. Replies are a separate call. The count of danmaku comes too. DataXAPI reads Bilibili with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1,000 comments come to about $0.10: page through bilibili.videos.comments.list with the video's BV number, 20 comments a page at $0.002, and write them to a table. Replies are a separate call. The count of danmaku comes too. DataXAPI reads Bilibili with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -83,4 +83,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/export-bilibili-comments/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-bilibili-comments/

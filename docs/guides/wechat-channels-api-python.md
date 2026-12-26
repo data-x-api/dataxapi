@@ -1,6 +1,6 @@
 # WeChat Channels API in Python: account videos and comments
 
-WeChat gives developers no endpoint for reading other accounts' Channels videos and comments; to read them from a program, use a third-party data API. Below it is done with DataXAPI's Python SDK; the free trial covers up to 333 calls. 3 endpoints do it: WeChat Channels account search → WeChat Channels account videos → WeChat Channels video comments. The worked example below is 8 calls and costs $0.20 in all; a failed call is not charged.
+WeChat gives developers no endpoint for reading other accounts' Channels videos and comments; to read them from a program, use a third-party data API. Below it is done with DataXAPI's Python SDK; the trial covers 1 calls at the first endpoint’s price. 3 endpoints do it: WeChat Channels account search → WeChat Channels account videos → WeChat Channels video comments. The worked example below is 8 calls and costs $0.20 in all; a failed call is not charged.
 
 Find a Channels account by name, take its last two pages of videos, then the comments under the first 5, into one CSV: caption, likes, comment text, comment likes, time.
 
@@ -149,4 +149,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/wechat-channels-api-python/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/guides/wechat-channels-api-python/

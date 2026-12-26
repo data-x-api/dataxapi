@@ -1,6 +1,6 @@
 # 抖音热点数据怎么用程序拉
 
-3 个接口，每次 $0.002：douyin.trends.list 取热搜和上升热点，douyin.index.trends.list 取巨量算数的实时和飙升热点，douyin.videos.trending 取最近一天的视频榜。全部 11 个榜每小时各取一页，一个月 $15.84。只想手动看，热点宝的地址是 douhot.douyin.com，打开要用抖音账号扫码登录。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+3 个接口，每次 $0.002：douyin.trends.list 取热搜和上升热点，douyin.index.trends.list 取巨量算数的实时和飙升热点，douyin.videos.trending 取最近一天的视频榜。全部 11 个榜每小时各取一页，一个月 $15.84。只想手动看，热点宝的地址是 douhot.douyin.com，打开要用抖音账号扫码登录。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -99,4 +99,4 @@ npx dataxapi call douyin.trends.list --pages 5 --max-spend 0.01 --out 结果.jso
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-hot-topics-by-program/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-hot-topics-by-program/

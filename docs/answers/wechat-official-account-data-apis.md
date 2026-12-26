@@ -1,6 +1,6 @@
 # Which APIs get WeChat Official Account data: past articles, full text, reads, comments?
 
-All of them. WeChat's own interface only manages an account you run. DataXAPI has 8 Official Account endpoints that read any public account on one key: past articles, full text, reads and likes, comments and replies, the account and who is behind it. The free trial covers up to 333 calls; a failed call is not charged.
+All of them. WeChat's own interface only manages an account you run. DataXAPI has 8 Official Account endpoints that read any public account on one key: past articles, full text, reads and likes, comments and replies, the account and who is behind it. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -83,4 +83,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-official-account-data-apis/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-official-account-data-apis/

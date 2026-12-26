@@ -1,6 +1,6 @@
 # TikTok Shop 热销榜怎么用接口拿？官方接口和第三方有什么区别
 
-有 TikTok Shop 店铺并授权的，可以用官方 2026 年 4 月上线的热销接口，给前 100 名，GMV 是区间。没有店铺，用 DataXAPI 按站点直接取热销商品，带销量、价格和店铺，每次 $0.002，支持马来西亚、泰国、菲律宾、新加坡、越南。免费试用，最多 333 次；失败不收费。
+有 TikTok Shop 店铺并授权的，可以用官方 2026 年 4 月上线的热销接口，给前 100 名，GMV 是区间。没有店铺，用 DataXAPI 按站点直接取热销商品，带销量、价格和店铺，每次 $0.002，支持马来西亚、泰国、菲律宾、新加坡、越南。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -135,4 +135,4 @@ curl -G "https://api.dataxapi.com/v1/tiktok/shop/products/trending" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-shop-best-sellers-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-shop-best-sellers-api/

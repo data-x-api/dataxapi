@@ -1,6 +1,6 @@
 # Reddit 的帖子和评论怎么批量抓取：不写代码的做法、脚本和价格
 
-先按社区或关键词拿到帖子，再用帖子编号翻它的评论。用 DataXAPI 做，1,000 条社区帖子约 $0.08，1,000 条评论约 $0.25，不用 Reddit 账号，也不用申请官方接口；可以让 AI 助手直接出表，也可以用下面的脚本。免费试用，最多 333 次；失败不收费。
+先按社区或关键词拿到帖子，再用帖子编号翻它的评论。用 DataXAPI 做，1,000 条社区帖子约 $0.08，1,000 条评论约 $0.25，不用 Reddit 账号，也不用申请官方接口；可以让 AI 助手直接出表，也可以用下面的脚本。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -234,4 +234,4 @@ npx dataxapi call reddit.subreddits.posts.list 'id=nasa' --pages 5 --max-spend 0
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/reddit-posts-comments-bulk/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/reddit-posts-comments-bulk/

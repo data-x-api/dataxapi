@@ -1,6 +1,6 @@
 # How do I use AI to audit and review an account?
 
-1 Douyin account comes to about $0.026 a review: douyin.users.get for its profile, douyin.users.videos.list for its latest 20 or so videos, douyin.users.history for how its numbers moved over 7 or 30 days, and douyin.videos.metrics for the plays of 10 videos. On Xiaohongshu, xiaohongshu.users.notes.list is $0.02 a page. The endpoints give the figures; your AI reads them and you check its reasoning. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 Douyin account comes to about $0.026 a review: douyin.users.get for its profile, douyin.users.videos.list for its latest 20 or so videos, douyin.users.history for how its numbers moved over 7 or 30 days, and douyin.videos.metrics for the plays of 10 videos. On Xiaohongshu, xiaohongshu.users.notes.list is $0.02 a page. The endpoints give the figures; your AI reads them and you check its reasoning. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -100,4 +100,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/ai-account-audit-and-review/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/ai-account-audit-and-review/

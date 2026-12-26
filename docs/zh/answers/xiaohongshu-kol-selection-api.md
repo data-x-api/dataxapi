@@ -1,6 +1,6 @@
 # MCN 和品牌怎么批量给小红书博主选号、建达人库？
 
-按蒲公英博主编号依次调 6 个接口，每个 $0.04 一次：资料和报价、合作成本、粉丝概览、粉丝画像、数据表现、核心数据趋势，拼成一行一个博主的表。编号从蒲公英博主搜索里取，失败不扣费。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+按蒲公英博主编号依次调 6 个接口，每个 $0.04 一次：资料和报价、合作成本、粉丝概览、粉丝画像、数据表现、核心数据趋势，拼成一行一个博主的表。编号从蒲公英博主搜索里取，失败不扣费。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -70,4 +70,4 @@ npx dataxapi call xiaohongshu.pgy.creators.search --pages 5 --max-spend 0.2 --ou
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-kol-selection-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-kol-selection-api/

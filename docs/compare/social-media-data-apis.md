@@ -39,7 +39,7 @@ The table is not a ranking. A cell saying the other side's page does not list so
 
 **Xingtu and PGY**: 11 Xingtu endpoints, from finding creators to rates, audiences, conversion and metrics; 7 PGY endpoints, from finding creators to audiences, metrics and keyword indexes. Product reviews from Xiaohongshu and TikTok Shop too, all under one key.
 
-**Against Qovia**: a new Qovia account gets 50 trial calls; DataXAPI's free trial goes up to 333. Paying Qovia by card or Alipay adds a 4.4% + $0.30 fee, and USDT 2% + $0.30; at DataXAPI what you top up is what you get. Its WeChat endpoints are four: account search, article lists, reads and Channels search, with no Official Account text or comments, Channels videos or WeChat Search listed. Its MCP docs have Claude Desktop bridged through `mcp-remote` and Node.js, and list no OAuth connection for ChatGPT (2026-11-03).
+**Against Qovia**: a new Qovia account gets 50 trial calls; DataXAPI gives $0.10 in credit, enough for 5 WeChat article calls at $0.02 each. Paying Qovia by card or Alipay adds a 4.4% + $0.30 fee, and USDT 2% + $0.30; at DataXAPI what you top up is what you get. Its WeChat endpoints are four: account search, article lists, reads and Channels search, with no Official Account text or comments, Channels videos or WeChat Search listed. Its MCP docs have Claude Desktop bridged through `mcp-remote` and Node.js, and list no OAuth connection for ChatGPT (2026-11-03).
 
 **WeChat coverage**: Official Account article lists, text, reads and featured comments, Channels videos and comments, and articles and videos from WeChat Search, all under one key. Calls by ID, keyword or account are fetched at call time, and every response carries `meta.fetched_at`.
 
@@ -136,4 +136,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/compare/social-media-data-apis/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/compare/social-media-data-apis/

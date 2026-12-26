@@ -1,6 +1,6 @@
 # How do I turn a WeChat Official Account into RSS?
 
-As of 2026 we found no RSS output in WeChat's official documentation, so the feed has to be made. There are two ways: host an open-source service such as wewe-rss, which needs a server and a WeRead login and whose repository was archived in May 2026; or read each account's article list with DataXAPI and write the RSS file yourself, at $0.02 an account each time you check. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+As of 2026 we found no RSS output in WeChat's official documentation, so the feed has to be made. There are two ways: host an open-source service such as wewe-rss, which needs a server and a WeRead login and whose repository was archived in May 2026; or read each account's article list with DataXAPI and write the RSS file yourself, at $0.02 an account each time you check. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -80,4 +80,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-official-account-rss/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-official-account-rss/

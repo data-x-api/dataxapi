@@ -1,6 +1,6 @@
 # Zhihu API in Python: questions and answers
 
-Yes: Zhihu's data platform has search and question answers, but search gives up to 10 results and answers come as summaries; for whole answers, comments and paged search, use a third-party data API. Below it is done with DataXAPI's Python SDK; the free trial covers up to 333 calls. 2 endpoints do it: Zhihu content search → Zhihu question answers. The worked example below is 6 calls and costs $0.012 in all; a failed call is not charged.
+Yes: Zhihu's data platform has search and question answers, but search gives up to 10 results and answers come as summaries; for whole answers, comments and paged search, use a third-party data API. Below it is done with DataXAPI's Python SDK; the trial covers 50 calls at the first endpoint’s price. 2 endpoints do it: Zhihu content search → Zhihu question answers. The worked example below is 6 calls and costs $0.012 in all; a failed call is not charged.
 
 Search answers on a keyword, then the first page of answers in full, 20 at most, under the questions of the 5 most upvoted, into one CSV: question, author, upvotes, text.
 
@@ -144,4 +144,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/zhihu-api-python/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/guides/zhihu-api-python/

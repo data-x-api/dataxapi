@@ -1,6 +1,6 @@
 # How to list only a Xiaohongshu creator's sponsored notes
 
-1 call: xiaohongshu.pgy.creators.notes.list with tab=sponsored lists a creator's sponsored notes with the brand, reads, likes and saves, at $0.04 a page. tab=cross_domain gives the cross-domain sponsored notes alone, those with shop visitors. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call: xiaohongshu.pgy.creators.notes.list with tab=sponsored lists a creator's sponsored notes with the brand, reads, likes and saves, at $0.04 a page. tab=cross_domain gives the cross-domain sponsored notes alone, those with shop visitors. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -60,4 +60,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-creator-sponsored-notes/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-creator-sponsored-notes/

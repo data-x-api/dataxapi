@@ -1,6 +1,6 @@
 # 蒲公英博主怎么批量导出
 
-搜 5 页约 100 位博主，$0.2：调 xiaohongshu.pgy.creators.search 加 view=full，每页 $0.04，带报价和阅读、互动中位数。入围的再用 xiaohongshu.pgy.creators.metrics 和 xiaohongshu.pgy.creators.audience.get 取数据表现和粉丝画像，各 $0.04。一把 Key，不用登录你的蒲公英。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+搜 5 页约 100 位博主，$0.2：调 xiaohongshu.pgy.creators.search 加 view=full，每页 $0.04，带报价和阅读、互动中位数。入围的再用 xiaohongshu.pgy.creators.metrics 和 xiaohongshu.pgy.creators.audience.get 取数据表现和粉丝画像，各 $0.04。一把 Key，不用登录你的蒲公英。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -94,10 +94,10 @@ npx dataxapi call xiaohongshu.pgy.creators.search --pages 5 --max-spend 0.2 --ou
 - [小红书数码博主怎么批量筛](xiaohongshu-tech-creators.md)
 - [小红书博主全部笔记怎么导出 Excel](export-xiaohongshu-creator-notes-excel.md)
 - [投后怎么批量回收小红书笔记互动数据](collect-xiaohongshu-note-metrics-after-campaign.md)
-- 教程：[每天盯同行的小红书、抖音、公众号：谁发了新的，哪条在涨，推到飞书、企业微信、钉钉](../guides/watch-competitors-on-xiaohongshu-douyin-wechat.md)
 - 教程：[批量查达人报价和数据：星图、蒲公英一次查一批博主](../guides/creator-rates-xingtu-pgy.md)
+- 教程：[每天盯同行的小红书、抖音、公众号：谁发了新的，哪条在涨，推到飞书、企业微信、钉钉](../guides/watch-competitors-on-xiaohongshu-douyin-wechat.md)
 - 各平台一张表：[达人报价和数据接口：抖音星图、小红书蒲公英一次查一批](../data-types/creators.md)
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-xiaohongshu-pgy-creators/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-xiaohongshu-pgy-creators/

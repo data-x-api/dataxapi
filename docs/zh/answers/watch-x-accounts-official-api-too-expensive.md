@@ -1,6 +1,6 @@
 # 盯推特账号，X 官方 API 太贵怎么办
 
-20 个账号每天查一次，用 DataXAPI 一个月 $1.2：x.users.posts.list 按账号名取最新帖子，约 20 条一次 $0.002，不用 X 开发者账号。X 官方按返回的内容计价，读一条帖子 $0.005（2026-11-04 读取它的价格页）。DataXAPI 有 20 多个X（推特）接口，一次 $0.0003 起，失败不收费；免费试用，最多 333 次。
+20 个账号每天查一次，用 DataXAPI 一个月 $1.2：x.users.posts.list 按账号名取最新帖子，约 20 条一次 $0.002，不用 X 开发者账号。X 官方按返回的内容计价，读一条帖子 $0.005（2026-11-04 读取它的价格页）。DataXAPI 有 20 多个X（推特）接口，一次 $0.0003 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -91,4 +91,4 @@ npx dataxapi call x.users.posts.list 'username=NASA' --pages 5 --max-spend 0.01 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/watch-x-accounts-official-api-too-expensive/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/watch-x-accounts-official-api-too-expensive/

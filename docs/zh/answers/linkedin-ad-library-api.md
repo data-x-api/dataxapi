@@ -1,6 +1,6 @@
 # LinkedIn 广告库 API：按关键词或公司名查广告
 
-1 次调用一页约 24 条：linkedin.ads.search 传关键词（query）或公司名（advertiser），可加国家 region，$0.002 一页，每条带广告主、文案、标题、图片和视频素材、落地页、投放起止时间、展示量档位、定向的语言和地区。DataXAPI 有十几个LinkedIn接口，一次 $0.0008 起，失败不收费；免费试用，最多 333 次。
+1 次调用一页约 24 条：linkedin.ads.search 传关键词（query）或公司名（advertiser），可加国家 region，$0.002 一页，每条带广告主、文案、标题、图片和视频素材、落地页、投放起止时间、展示量档位、定向的语言和地区。DataXAPI 有十几个LinkedIn接口，一次 $0.0008 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -51,4 +51,4 @@ npx dataxapi call linkedin.ads.search 'query=cloud security' --pages 5 --max-spe
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/linkedin-ad-library-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/linkedin-ad-library-api/

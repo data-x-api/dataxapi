@@ -1,6 +1,6 @@
 # How to have AI compare prices across marketplaces
 
-Give the AI one source that reads them all, and say how to compare. With DataXAPI's MCP server in Claude, ChatGPT or Cursor, one sentence searches 6 marketplaces, Amazon, Walmart, Temu, AliExpress, Etsy and Shopee, for $0.03094 in all. The free trial covers up to 333 calls; a failed call is not charged.
+Give the AI one source that reads them all, and say how to compare. With DataXAPI's MCP server in Claude, ChatGPT or Cursor, one sentence searches 6 marketplaces, Amazon, Walmart, Temu, AliExpress, Etsy and Shopee, for $0.03094 in all. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -138,4 +138,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/compare-prices-across-marketplaces-with-ai/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/compare-prices-across-marketplaces-with-ai/

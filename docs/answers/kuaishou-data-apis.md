@@ -1,6 +1,6 @@
 # Kuaishou data API: videos, users and comments
 
-Kuaishou Open Platform reads the authorising user's own videos, and its documents list no comment or search endpoint; to find videos by keyword and read any video's details and comments or any account's videos, use a third-party data API. DataXAPI has 10+ Kuaishou endpoints: a video's details or a page of its comments is $0.002, a page of video search $0.02. The free trial covers up to 333 calls; a failed call is not charged.
+Kuaishou Open Platform reads the authorising user's own videos, and its documents list no comment or search endpoint; to find videos by keyword and read any video's details and comments or any account's videos, use a third-party data API. DataXAPI has 10+ Kuaishou endpoints: a video's details or a page of its comments is $0.002, a page of video search $0.02. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -89,4 +89,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/kuaishou-data-apis/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/kuaishou-data-apis/

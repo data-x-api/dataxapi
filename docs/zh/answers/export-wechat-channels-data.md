@@ -1,6 +1,6 @@
 # 视频号数据怎么导出
 
-同行账号 300 条作品约 $0.46：用 wechat_channels.users.search 找到账号编号，一页页调 wechat_channels.users.videos.list，写成表格。自己的号先用视频号助手的数据中心，它的页面写着能获取和下载作品的详细数据。DataXAPI 有十几个微信视频号接口，一次 $0.015 起，失败不收费；免费试用，最多 333 次。
+同行账号 300 条作品约 $0.46：用 wechat_channels.users.search 找到账号编号，一页页调 wechat_channels.users.videos.list，写成表格。自己的号先用视频号助手的数据中心，它的页面写着能获取和下载作品的详细数据。DataXAPI 有十几个微信视频号接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -107,4 +107,4 @@ npx dataxapi call wechat_channels.users.videos.list 'id=v2_060000231003b20faec8c
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-wechat-channels-data/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-wechat-channels-data/

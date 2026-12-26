@@ -1,6 +1,6 @@
 # How do I collect hit topic ideas on Xiaohongshu in bulk?
 
-1 seed keyword comes to about $0.26 a round: expand it with xiaohongshu.pgy.keywords.related, search 10 of the words with xiaohongshu.notes.search sorted by heat, and add the hot topics of xiaohongshu.trends.list. That is about 200 notes in one table, to pick from by saves and comments. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 seed keyword comes to about $0.26 a round: expand it with xiaohongshu.pgy.keywords.related, search 10 of the words with xiaohongshu.notes.search sorted by heat, and add the hot topics of xiaohongshu.trends.list. That is about 200 notes in one table, to pick from by saves and comments. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -76,4 +76,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-hit-topic-ideas/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-hit-topic-ideas/

@@ -1,6 +1,6 @@
 # WeChat Search autocomplete suggestions API: getting them in bulk
 
-Use wechat.keywords.related: send 1 keyword and get the about 10 suggestions WeChat Search lists in its box, with their places, at $0.10 a call. In bulk, call it once a word, from an AI or a loop in a script. DataXAPI reads WeChat Search with 7 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Use wechat.keywords.related: send 1 keyword and get the about 10 suggestions WeChat Search lists in its box, with their places, at $0.10 a call. In bulk, call it once a word, from an AI or a loop in a script. DataXAPI reads WeChat Search with 7 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -71,4 +71,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-search-suggestions-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-search-suggestions-api/

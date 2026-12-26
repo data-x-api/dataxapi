@@ -1,6 +1,6 @@
 # 怎么查一个 TikTok、Instagram 账号是哪国的、哪年注册的
 
-用 DataXAPI 传用户名就能查：TikTok 返回账号登记的地区代码，每次 $0.0025；Instagram 返回注册年月、所在国家和改过几次名，每次 $0.0015。适合合作前核对达人、筛掉买来的号。免费试用，最多 333 次；失败不收费。
+用 DataXAPI 传用户名就能查：TikTok 返回账号登记的地区代码，每次 $0.0025；Instagram 返回注册年月、所在国家和改过几次名，每次 $0.0015。适合合作前核对达人、筛掉买来的号。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -97,4 +97,4 @@ curl -G "https://api.dataxapi.com/v1/instagram/users/history/get" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-instagram-account-country-and-age/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/tiktok-instagram-account-country-and-age/

@@ -1,6 +1,6 @@
 # Google Patents API: search patents by keyword
 
-Google Patents has no keyword search API; what Google publishes is a dataset in BigQuery, queried in SQL. DataXAPI searches by keyword: 25 patents a call with publication number, assignee, inventor, filing and publication dates and PDF link, for $0.0009. The free trial covers up to 333 calls; a failed call is not charged.
+Google Patents has no keyword search API; what Google publishes is a dataset in BigQuery, queried in SQL. DataXAPI searches by keyword: 25 patents a call with publication number, assignee, inventor, filing and publication dates and PDF link, for $0.0009. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -105,4 +105,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/google-patents-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/google-patents-api/

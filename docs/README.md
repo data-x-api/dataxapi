@@ -113,7 +113,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Seedream](#seedream) | 1 | — |
 | [Shopify](#shopify) | 1 | — |
 | [iFLYTEK Spark](#iflytek-spark) | 1 | — |
-| [Baidu Tieba](#baidu-tieba) | 1 | — |
+| [Baidu Tieba API](#baidu-tieba-api) | 1 | [`apis/tieba.md`](apis/tieba.md) |
 | [Tripadvisor](#tripadvisor) | 1 | — |
 | [Trustpilot](#trustpilot) | 1 | — |
 | [Upwork](#upwork) | 1 | — |
@@ -1009,7 +1009,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 |---|---|---|
 | [iFLYTEK Spark web answers API](apis/spark/answers/get.md) | `spark.answers.get` | $0.07608 / call |
 
-## Baidu Tieba
+## Baidu Tieba API
 
 | Endpoint | ID | Price |
 |---|---|---|

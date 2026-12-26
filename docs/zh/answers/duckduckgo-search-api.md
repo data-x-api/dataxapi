@@ -1,6 +1,6 @@
 # DuckDuckGo 有搜索 API 吗？官方接口能拿到什么
 
-DuckDuckGo 自己的公开接口只返回词条式的即时答案，不返回网页搜索结果。要网页结果，用 DataXAPI 按关键词查，一次 20 条，带名次、标题、链接和摘要，每次 $0.0015，支持 site: 限定网站。免费试用，最多 333 次；失败不收费。
+DuckDuckGo 自己的公开接口只返回词条式的即时答案，不返回网页搜索结果。要网页结果，用 DataXAPI 按关键词查，一次 20 条，带名次、标题、链接和摘要，每次 $0.0015，支持 site: 限定网站。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -119,4 +119,4 @@ curl -G "https://api.dataxapi.com/v1/duckduckgo/results/search" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/duckduckgo-search-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/duckduckgo-search-api/

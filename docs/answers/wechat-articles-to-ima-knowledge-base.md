@@ -1,6 +1,6 @@
 # How do I send WeChat Official Account articles to an ima knowledge base automatically?
 
-10 accounts checked once a day come to $6 a month: read each account's new article links with wechat_mp.accounts.articles.list, at $0.02 a check, and hand them to import_urls in ima's own Skill, which takes 1 to 10 links at a time. By hand, ima imports articles one by one from inside WeChat. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+10 accounts checked once a day come to $6 a month: read each account's new article links with wechat_mp.accounts.articles.list, at $0.02 a check, and hand them to import_urls in ima's own Skill, which takes 1 to 10 links at a time. By hand, ima imports articles one by one from inside WeChat. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -90,4 +90,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-articles-to-ima-knowledge-base/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-articles-to-ima-knowledge-base/

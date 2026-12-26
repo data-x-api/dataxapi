@@ -1,6 +1,6 @@
 # 怎么查某个国家的 X 热搜？
 
-调 DataXAPI 的 X（推特）趋势榜接口，region 传国家的两位代码，就能拿到这个国家当前前 30 个趋势和名次。支持 10 个国家：US、GB、CA、AU、IN、JP、DE、FR、BR、MX；不传 region 是全球榜。DataXAPI 有 20 多个X（推特）接口，一次 $0.0003 起，失败不收费；免费试用，最多 333 次。
+调 DataXAPI 的 X（推特）趋势榜接口，region 传国家的两位代码，就能拿到这个国家当前前 30 个趋势和名次。支持 10 个国家：US、GB、CA、AU、IN、JP、DE、FR、BR、MX；不传 region 是全球榜。DataXAPI 有 20 多个X（推特）接口，一次 $0.0003 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -60,4 +60,4 @@ npx dataxapi call x.posts.search 'query=weather forecast' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-to-get-x-trends-for-a-country/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-to-get-x-trends-for-a-country/

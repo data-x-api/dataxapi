@@ -1,6 +1,6 @@
 # 蒲公英找博主的类目、擅长内容、人设、所在地能填哪些值？全表
 
-148 个类目、53 个擅长内容、118 个人设、428 个所在地：这是 xiaohongshu.pgy.creators.search 的 category、feature_tag、persona、location 收的全部值，照蒲公英的原话写，字典外的值回 400、不扣费；一次搜索 $0.04。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+148 个类目、53 个擅长内容、118 个人设、428 个所在地：这是 xiaohongshu.pgy.creators.search 的 category、feature_tag、persona、location 收的全部值，照蒲公英的原话写，字典外的值回 400、不扣费；一次搜索 $0.04。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -83,4 +83,4 @@ npx dataxapi call xiaohongshu.pgy.creators.search --pages 5 --max-spend 0.2 --ou
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-pgy-filter-values/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-pgy-filter-values/

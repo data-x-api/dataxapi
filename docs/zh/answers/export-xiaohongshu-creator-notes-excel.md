@@ -1,6 +1,6 @@
 # 小红书博主全部笔记怎么导出 Excel
 
-用博主的主页链接一页页调 xiaohongshu.users.notes.list，再转成表格。每页约 20 篇、$0.02，500 篇约 $0.5。这样拿到的正文是前 100 个字，500 篇都要全文再加 $10。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+用博主的主页链接一页页调 xiaohongshu.users.notes.list，再转成表格。每页约 20 篇、$0.02，500 篇约 $0.5。这样拿到的正文是前 100 个字，500 篇都要全文再加 $10。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -91,10 +91,10 @@ npx dataxapi call xiaohongshu.users.notes.list 'id=63bed214000000002702b862' --p
 - [小红书数据怎么导出？](export-xiaohongshu-data.md)
 - [蒲公英博主怎么批量导出](export-xiaohongshu-pgy-creators.md)
 - [小红书数据怎么采集？官方后台、插件、爬虫、数据接口怎么选](how-to-collect-xiaohongshu-data.md)
-- 教程：[每天盯同行的小红书、抖音、公众号：谁发了新的，哪条在涨，推到飞书、企业微信、钉钉](../guides/watch-competitors-on-xiaohongshu-douyin-wechat.md)
 - 教程：[批量查达人报价和数据：星图、蒲公英一次查一批博主](../guides/creator-rates-xingtu-pgy.md)
+- 教程：[每天盯同行的小红书、抖音、公众号：谁发了新的，哪条在涨，推到飞书、企业微信、钉钉](../guides/watch-competitors-on-xiaohongshu-douyin-wechat.md)
 - 各平台一张表：[达人报价和数据接口：抖音星图、小红书蒲公英一次查一批](../data-types/creators.md)
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-xiaohongshu-creator-notes-excel/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-xiaohongshu-creator-notes-excel/

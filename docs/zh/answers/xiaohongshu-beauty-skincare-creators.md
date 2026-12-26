@@ -1,6 +1,6 @@
 # 小红书美妆护肤博主怎么批量筛：按类目、粉丝、报价、CPM、近期合作行业
 
-1 次搜索一页 20 位：xiaohongshu.pgy.creators.search 传 category=护肤（或“美妆”“面部保养”等）、industry=beauty、粉丝和报价范围，$0.04 一页，完整档带图文和视频报价、阅读和互动中位数；再用 xiaohongshu.pgy.creators.costs.metrics 取每位的预估 CPM。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 次搜索一页 20 位：xiaohongshu.pgy.creators.search 传 category=护肤（或“美妆”“面部保养”等）、industry=beauty、粉丝和报价范围，$0.04 一页，完整档带图文和视频报价、阅读和互动中位数；再用 xiaohongshu.pgy.creators.costs.metrics 取每位的预估 CPM。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -64,4 +64,4 @@ npx dataxapi call xiaohongshu.pgy.creators.search --pages 5 --max-spend 0.2 --ou
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-beauty-skincare-creators/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-beauty-skincare-creators/

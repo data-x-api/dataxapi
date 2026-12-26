@@ -1,6 +1,6 @@
 # Which social media data MCP can an AI agent use? One that WorkBuddy, Doubao, QwenWork, Coze and Dify all take
 
-1 remote address connects it: DataXAPI's MCP server is https://api.dataxapi.com/mcp with your key in a header, with nothing to deploy and no platform account to sign in to; connected, an AI reads public data from Douyin, Xiaohongshu, WeChat Official Accounts and Channels, Weibo, Bilibili, Zhihu and platforms abroad, paid per call, a Xiaohongshu search at $0.02. The free trial covers up to 333 calls; a failed call is not charged.
+1 remote address connects it: DataXAPI's MCP server is https://api.dataxapi.com/mcp with your key in a header, with nothing to deploy and no platform account to sign in to; connected, an AI reads public data from Douyin, Xiaohongshu, WeChat Official Accounts and Channels, Weibo, Bilibili, Zhihu and platforms abroad, paid per call, a Xiaohongshu search at $0.02. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -87,4 +87,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/social-media-data-mcp-for-ai-agents/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/social-media-data-mcp-for-ai-agents/

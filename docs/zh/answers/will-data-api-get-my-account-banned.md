@@ -1,6 +1,6 @@
 # 用数据接口会封我的小红书、抖音账号吗
 
-调用 DataXAPI 用的是我们的 Key，不碰你的平台账号和 Cookie，所以这次调用里没有你的账号。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+调用 DataXAPI 用的是我们的 Key，不碰你的平台账号和 Cookie，所以这次调用里没有你的账号。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -71,4 +71,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/will-data-api-get-my-account-banned/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/will-data-api-get-my-account-banned/

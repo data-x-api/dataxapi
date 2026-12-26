@@ -1,6 +1,6 @@
 # How do I look up a Xiaohongshu keyword's search index? Can it be done in bulk?
 
-2 places: by hand, one at a time, on Xiaohongshu PGY's (蒲公英) site; in bulk with DataXAPI's xiaohongshu.pgy.keywords.history, $0.04 a keyword, for its search index by day over about the last three months, with each day's related notes, impressions, reads and interactions. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+2 places: by hand, one at a time, on Xiaohongshu PGY's (蒲公英) site; in bulk with DataXAPI's xiaohongshu.pgy.keywords.history, $0.04 a keyword, for its search index by day over about the last three months, with each day's related notes, impressions, reads and interactions. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -81,4 +81,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-keyword-search-index/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-keyword-search-index/

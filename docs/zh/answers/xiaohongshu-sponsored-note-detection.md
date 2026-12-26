@@ -1,6 +1,6 @@
 # 小红书报备的品牌合作笔记怎么识别？
 
-3 个接口都标了：笔记详情 xiaohongshu.notes.get 和笔记搜索 xiaohongshu.notes.search 的 ext.is_sponsored 说明是不是报备过的合作笔记（App 里标“合作”的那种），$0.02 一次。要知道合作的品牌，用蒲公英的 xiaohongshu.pgy.notes.get 看 brand。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+3 个接口都标了：笔记详情 xiaohongshu.notes.get 和笔记搜索 xiaohongshu.notes.search 的 ext.is_sponsored 说明是不是报备过的合作笔记（App 里标“合作”的那种），$0.02 一次。要知道合作的品牌，用蒲公英的 xiaohongshu.pgy.notes.get 看 brand。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -79,4 +79,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-sponsored-note-detection/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-sponsored-note-detection/

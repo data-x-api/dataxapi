@@ -1,6 +1,6 @@
 # What are Bilibili's 412 error and wbi?
 
-They are two things. 412 is an HTTP status that open-source tools report as Bilibili's risk control stopping a request. wbi is a signature on some of Bilibili's web requests, seen in addresses like /x/space/wbi/arc/search. With a data API you handle neither: a page of search is $0.002, and you send only your key and a keyword. DataXAPI reads Bilibili with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+They are two things. 412 is an HTTP status that open-source tools report as Bilibili's risk control stopping a request. wbi is a signature on some of Bilibili's web requests, seen in addresses like /x/space/wbi/arc/search. With a data API you handle neither: a page of search is $0.002, and you send only your key and a keyword. DataXAPI reads Bilibili with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -72,4 +72,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/bilibili-412-wbi/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/bilibili-412-wbi/

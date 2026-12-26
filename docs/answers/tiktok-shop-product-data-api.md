@@ -1,6 +1,6 @@
 # TikTok Shop product data API without seller authorization
 
-4 endpoints, no seller authorization: TikTok Shop's official API is for sellers and their partners to run their own shops, with the shop's authorization. To read any product, DataXAPI gets US-store products by search term, product ID or shop ID, with price, rating, units sold and reviews, at $0.002 a call. DataXAPI reads TikTok with 30+ endpoints, from $0.001 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+4 endpoints, no seller authorization: TikTok Shop's official API is for sellers and their partners to run their own shops, with the shop's authorization. To read any product, DataXAPI gets US-store products by search term, product ID or shop ID, with price, rating, units sold and reviews, at $0.002 a call. DataXAPI reads TikTok with 30+ endpoints, from $0.001 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -57,4 +57,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/tiktok-shop-product-data-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/tiktok-shop-product-data-api/

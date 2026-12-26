@@ -1,6 +1,6 @@
 # Every figure on a WeChat Official Account article and profile: can an API get it? Field by field
 
-7 Official Account endpoints give the figures of an article page and an account's profile, most at $0.02 a call: title, text, lead or second, cover, digest, byline, the read-more link, the IP location, reads, likes, recommends, shares, saves, comments, featured comments and replies, and the account's IP location, original articles, linked Channels account, profile tabs and owner. The tables below name the field of each. Followers are not published. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+7 Official Account endpoints give the figures of an article page and an account's profile, most at $0.02 a call: title, text, lead or second, cover, digest, byline, the read-more link, the IP location, reads, likes, recommends, shares, saves, comments, featured comments and replies, and the account's IP location, original articles, linked Channels account, profile tabs and owner. The tables below name the field of each. Followers are not published. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -116,4 +116,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-official-account-page-fields/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-official-account-page-fields/

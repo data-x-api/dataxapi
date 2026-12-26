@@ -1,6 +1,6 @@
 # What are aweme_id and modal_id on Douyin, and what is a v.douyin.com link?
 
-aweme_id is a Douyin post's ID, a long string of digits. modal_id is the same ID in a web address when a video opens over a feed, a search or a profile. A v.douyin.com link is the app's short link. DataXAPI's video endpoints take the ID as id, or any of these links as url. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+aweme_id is a Douyin post's ID, a long string of digits. modal_id is the same ID in a web address when a video opens over a feed, a search or a profile. A v.douyin.com link is the app's short link. DataXAPI's video endpoints take the ID as id, or any of these links as url. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -79,4 +79,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-aweme-id-modal-id/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-aweme-id-modal-id/

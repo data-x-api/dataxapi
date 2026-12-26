@@ -1,6 +1,6 @@
 # 知乎爬虫爬不了了怎么办
 
-不再自己爬，有 2 条路：知乎数据开放平台，有搜索、热榜和问题回答，按它的额度和价格走；或者按次计费的数据接口。后者用 zhihu.posts.search 搜回答和文章，一页约 18 条，用 zhihu.questions.answers.list 取问题排在前面的 20 条回答和正文，每次 $0.002，一把 Key，不用你的账号和 Cookie。DataXAPI 有十几个知乎接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+不再自己爬，有 2 条路：知乎数据开放平台，有搜索、热榜和问题回答，按它的额度和价格走；或者按次计费的数据接口。后者用 zhihu.posts.search 搜回答和文章，一页约 18 条，用 zhihu.questions.answers.list 取问题排在前面的 20 条回答和正文，每次 $0.002，一把 Key，不用你的账号和 Cookie。DataXAPI 有十几个知乎接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -110,4 +110,4 @@ curl -G "https://api.dataxapi.com/v1/zhihu/posts/search" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/zhihu-scraper-not-working/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/zhihu-scraper-not-working/

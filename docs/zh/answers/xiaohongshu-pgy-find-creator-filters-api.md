@@ -1,6 +1,6 @@
 # 蒲公英找博主的筛选条件，能用 API 调吗？
 
-能，1 个接口：xiaohongshu.pgy.creators.search 收找博主广场上的筛选条件，粉丝数、报价、预估 CPM、阅读和互动中位数、类目、擅长内容、人设、所在地、性别、粉丝性别和年龄、近期合作行业都能筛，有 18 种排序，每页 20 位、$0.04。搜索词可以不填，只按条件找。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+能，1 个接口：xiaohongshu.pgy.creators.search 收找博主广场上的筛选条件，粉丝数、报价、预估 CPM、阅读和互动中位数、类目、擅长内容、人设、所在地、性别、粉丝性别和年龄、近期合作行业都能筛，有 18 种排序，每页 20 位、$0.04。搜索词可以不填，只按条件找。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -83,4 +83,4 @@ npx dataxapi call xiaohongshu.pgy.creators.search --pages 5 --max-spend 0.2 --ou
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-pgy-find-creator-filters-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-pgy-find-creator-filters-api/

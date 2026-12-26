@@ -1,6 +1,6 @@
 # Meta 广告库 API：按关键词搜广告、查一个 Facebook 主页投的全部广告
 
-1 次调用一页 30 条：meta.ads.search 按关键词搜 Meta 广告库里正在投放的广告，meta.advertisers.ads.list 按广告主编号取一个主页投的广告，各 $0.002 一页，带文案、标题、图片和视频素材、落地页和投放起止时间；主页的广告主编号是 facebook.pages.get 的 ext.ad_library_id。DataXAPI 有 7 个Meta 广告库接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+1 次调用一页 30 条：meta.ads.search 按关键词搜 Meta 广告库里正在投放的广告，meta.advertisers.ads.list 按广告主编号取一个主页投的广告，各 $0.002 一页，带文案、标题、图片和视频素材、落地页和投放起止时间；主页的广告主编号是 facebook.pages.get 的 ext.ad_library_id。DataXAPI 有 7 个Meta 广告库接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -65,4 +65,4 @@ npx dataxapi call meta.ads.search 'query=running shoes' --pages 5 --max-spend 0.
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/meta-ad-library-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/meta-ad-library-api/

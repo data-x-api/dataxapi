@@ -1,6 +1,6 @@
 # What is x-zse-96 on Zhihu?
 
-x-zse-96 is a signature header on the requests Zhihu's web pages send. We found no public explanation from Zhihu; open-source projects add it to each signed request. With a data API you do not produce it: a page of a question's answers is $0.002, and you send only your key and the question. DataXAPI reads Zhihu with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+x-zse-96 is a signature header on the requests Zhihu's web pages send. We found no public explanation from Zhihu; open-source projects add it to each signed request. With a data API you do not produce it: a page of a question's answers is $0.002, and you send only your key and the question. DataXAPI reads Zhihu with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -71,4 +71,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/zhihu-x-zse-96/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/zhihu-x-zse-96/

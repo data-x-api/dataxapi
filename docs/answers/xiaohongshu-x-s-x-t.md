@@ -1,6 +1,6 @@
 # What are x-s and x-t on Xiaohongshu?
 
-As of 2026, x-s and x-t are signature headers on the requests Xiaohongshu's web pages send. We found no public explanation from Xiaohongshu; open-source projects add them to each request, with x-s-common. With a data API you do not produce them: a page of search is $0.02, and you send only your key and a keyword. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+As of 2026, x-s and x-t are signature headers on the requests Xiaohongshu's web pages send. We found no public explanation from Xiaohongshu; open-source projects add them to each request, with x-s-common. With a data API you do not produce them: a page of search is $0.02, and you send only your key and a keyword. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -79,4 +79,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-x-s-x-t/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-x-s-x-t/

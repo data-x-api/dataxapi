@@ -1,6 +1,6 @@
 # B站 API 有哪些？视频、评论、UP 主数据怎么取
 
-B 站开放平台给 UP 主管理自己频道用，权限里没有搜索；要按关键词找视频、读任一视频的详情和评论、任一 UP 主的投稿和热门榜，用第三方数据接口。DataXAPI 有十几个 B 站接口，每次 $0.002 起，不用你的账号和 Cookie，也不用处理 wbi 签名。免费试用，最多 333 次；失败不收费。
+B 站开放平台给 UP 主管理自己频道用，权限里没有搜索；要按关键词找视频、读任一视频的详情和评论、任一 UP 主的投稿和热门榜，用第三方数据接口。DataXAPI 有十几个 B 站接口，每次 $0.002 起，不用你的账号和 Cookie，也不用处理 wbi 签名。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -89,4 +89,4 @@ npx dataxapi call bilibili.videos.search 'query=机械键盘' --pages 5 --max-sp
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/bilibili-data-apis/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/bilibili-data-apis/

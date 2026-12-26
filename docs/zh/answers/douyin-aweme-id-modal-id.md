@@ -1,6 +1,6 @@
 # 抖音 aweme_id、modal_id 是什么？v.douyin.com 短链接怎么用？
 
-aweme_id 是抖音作品的编号，一长串数字。modal_id 是在信息流、搜索页或主页上弹出视频时，网址里带的同一个编号。v.douyin.com 是 App 的短链接。DataXAPI 的视频接口收编号（id），也收这几种链接（url）。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+aweme_id 是抖音作品的编号，一长串数字。modal_id 是在信息流、搜索页或主页上弹出视频时，网址里带的同一个编号。v.douyin.com 是 App 的短链接。DataXAPI 的视频接口收编号（id），也收这几种链接（url）。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -79,4 +79,4 @@ npx dataxapi call douyin.videos.comments.list 'id=7694940173372575014' --pages 5
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-aweme-id-modal-id/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-aweme-id-modal-id/

@@ -1,6 +1,6 @@
 # 谷歌地图的商家和评价怎么批量采集：一百家店、每家二十条评价多少钱
 
-分两步：先按关键词和坐标搜出一片区域的店，再拿每家店的地点编号取评价。用 DataXAPI 做，一百家店、每家最新二十条评价约 $0.134，不用谷歌账号，不会写代码可以让 AI 助手直接出表。谷歌官方的 Places API 每家店最多返回五条评价。免费试用，最多 333 次；失败不收费。
+分两步：先按关键词和坐标搜出一片区域的店，再拿每家店的地点编号取评价。用 DataXAPI 做，一百家店、每家最新二十条评价约 $0.134，不用谷歌账号，不会写代码可以让 AI 助手直接出表。谷歌官方的 Places API 每家店最多返回五条评价。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -217,8 +217,8 @@ npx dataxapi call google_maps.places.nearby.search 'query=pizza' 'coordinates=37
 
 ---
 
-目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/answers/google-maps-places-reviews-bulk/?ref=gh-answers)
+目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/answers/google-maps-places-reviews-bulk/?ref=gh-answers)
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/google-maps-places-reviews-bulk/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/google-maps-places-reviews-bulk/

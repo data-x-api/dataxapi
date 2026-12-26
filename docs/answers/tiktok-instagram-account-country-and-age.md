@@ -1,6 +1,6 @@
 # What country is a TikTok or Instagram account from?
 
-DataXAPI looks it up by username: TikTok gives the region code the account is registered under for $0.0025, and Instagram gives the month it joined, its country and how many times it changed its name for $0.0015. It is a check to run before you pay a creator. The free trial covers up to 333 calls; a failed call is not charged.
+DataXAPI looks it up by username: TikTok gives the region code the account is registered under for $0.0025, and Instagram gives the month it joined, its country and how many times it changed its name for $0.0015. It is a check to run before you pay a creator. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -97,4 +97,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/tiktok-instagram-account-country-and-age/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/tiktok-instagram-account-country-and-age/

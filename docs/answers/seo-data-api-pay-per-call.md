@@ -1,6 +1,6 @@
 # SEO data API by the call: backlinks, rankings, traffic
 
-Yes, DataXAPI sells it by the lookup. Domain rating and organic traffic cost $0.0075, backlinks at $0.015 for 20, ranked keywords at $0.065 for 100, a site's whole traffic at $0.002. There is no monthly fee: you pay for the lookups you make. The free trial covers up to 333 calls; a failed call is not charged.
+Yes, DataXAPI sells it by the lookup. Domain rating and organic traffic cost $0.0075, backlinks at $0.015 for 20, ranked keywords at $0.065 for 100, a site's whole traffic at $0.002. There is no monthly fee: you pay for the lookups you make. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -129,4 +129,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/seo-data-api-pay-per-call/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/seo-data-api-pay-per-call/

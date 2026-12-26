@@ -1,6 +1,6 @@
 # Claude Code、Cursor、Codex 怎么读小红书，不用 Cookie
 
-接上 DataXAPI 的 MCP：把带 Key 的一句话贴给 agent，它自己就接好了。之后直接用大白话问，它用这把 Key 搜笔记、读评论，不用你的账号和 Cookie，一次 $0.02 起。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+接上 DataXAPI 的 MCP：把带 Key 的一句话贴给 agent，它自己就接好了。之后直接用大白话问，它用这把 Key 搜笔记、读评论，不用你的账号和 Cookie，一次 $0.02 起。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -76,4 +76,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/claude-code-cursor-codex-read-xiaohongshu/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/claude-code-cursor-codex-read-xiaohongshu/

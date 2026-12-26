@@ -1,6 +1,6 @@
 # 导出一个公众号最近 30 篇文章和阅读数，要花多少钱、多久？一次实测的账单
 
-2026 年 12 月 2 日实测：用 DataXAPI 导出「36氪」最近 30 篇文章的标题、链接和阅读、点赞、分享数，共 32 次调用，实扣 $0.64，一次调一个，共用 3 分 15 秒。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+2026 年 12 月 2 日实测：用 DataXAPI 导出「36氪」最近 30 篇文章的标题、链接和阅读、点赞、分享数，共 32 次调用，实扣 $0.64，一次调一个，共用 3 分 15 秒。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -145,4 +145,4 @@ curl -G "https://api.dataxapi.com/v1/wechat_mp/articles/metrics" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-export-30-articles-cost-test/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-export-30-articles-cost-test/

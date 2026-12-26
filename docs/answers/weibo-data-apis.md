@@ -1,6 +1,6 @@
 # Weibo data API: posts, comments and trending
 
-Weibo Open Platform's read endpoints centre on the authorising user, and its comment endpoint returns that user's comments only; to search public posts and read any post's comments and likes, any account's posts and followers, and the hot search list, use a third-party data API. DataXAPI has 10+ Weibo endpoints from $0.002 a call. The free trial covers up to 333 calls; a failed call is not charged.
+Weibo Open Platform's read endpoints centre on the authorising user, and its comment endpoint returns that user's comments only; to search public posts and read any post's comments and likes, any account's posts and followers, and the hot search list, use a third-party data API. DataXAPI has 10+ Weibo endpoints from $0.002 a call. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -90,4 +90,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/weibo-data-apis/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/weibo-data-apis/

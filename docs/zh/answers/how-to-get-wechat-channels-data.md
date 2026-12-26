@@ -1,6 +1,6 @@
 # 视频号数据怎么获取？
 
-用 DataXAPI 的视频号接口，按作品编号或账号编号取：作品的点赞、评论、转发、收藏数，作品下面的评论，账号资料和作品，账号各个合集里的视频，以及通过微信搜一搜按关键词搜视频号视频。DataXAPI 有十几个微信视频号接口，一次 $0.015 起，失败不收费；免费试用，最多 333 次。
+用 DataXAPI 的视频号接口，按作品编号或账号编号取：作品的点赞、评论、转发、收藏数，作品下面的评论，账号资料和作品，账号各个合集里的视频，以及通过微信搜一搜按关键词搜视频号视频。DataXAPI 有十几个微信视频号接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -75,4 +75,4 @@ npx dataxapi call wechat_channels.videos.comments.list 'id=14559898883113486609'
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-to-get-wechat-channels-data/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-to-get-wechat-channels-data/

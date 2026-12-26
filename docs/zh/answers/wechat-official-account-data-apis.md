@@ -1,6 +1,6 @@
 # 公众号数据 API 有哪些？历史文章、全文、阅读数、评论都能取吗
 
-都能。微信官方接口只管你自己运营的号。DataXAPI 有 8 个公众号接口，一把 Key 就能读任意公开的公众号：历史文章、全文、阅读和点赞、评论和回复、账号资料和主体。免费试用，最多 333 次；失败不收费。
+都能。微信官方接口只管你自己运营的号。DataXAPI 有 8 个公众号接口，一把 Key 就能读任意公开的公众号：历史文章、全文、阅读和点赞、评论和回复、账号资料和主体。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -85,4 +85,4 @@ npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-data-apis/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-data-apis/

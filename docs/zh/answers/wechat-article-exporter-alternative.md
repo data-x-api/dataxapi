@@ -1,6 +1,6 @@
 # wechat-article-exporter 停了，还能用什么批量导出公众号文章
 
-wechat-article-exporter 已于 2026 年 7 月 30 日停止维护，在线站 10 月下线，作者说它依赖的接口被关了。要批量或定期取，用数据接口：不用你的账号，不用扫码，按次付费。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+wechat-article-exporter 已于 2026 年 7 月 30 日停止维护，在线站 10 月下线，作者说它依赖的接口被关了。要批量或定期取，用数据接口：不用你的账号，不用扫码，按次付费。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -81,4 +81,4 @@ npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-article-exporter-alternative/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-article-exporter-alternative/

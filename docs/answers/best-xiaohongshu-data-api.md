@@ -1,6 +1,6 @@
 # Which Xiaohongshu data API? The official platform, third-party APIs or your own scraper
 
-Xiaohongshu's open platform currently opens only basic user information; reading notes is listed as planned. So for public notes and comments there are two ways: scrape them yourself, or use a third-party API. DataXAPI has 30 Xiaohongshu endpoints on one key, with no account or cookie of yours. The free trial covers up to 333 calls; a failed call is not charged.
+Xiaohongshu's open platform currently opens only basic user information; reading notes is listed as planned. So for public notes and comments there are two ways: scrape them yourself, or use a third-party API. DataXAPI has 30 Xiaohongshu endpoints on one key, with no account or cookie of yours. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -105,4 +105,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/best-xiaohongshu-data-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/best-xiaohongshu-data-api/

@@ -1,6 +1,6 @@
 # Does Doubao answer differently by province? 10 tested
 
-For local services, completely; for things sold nationwide, hardly. DataXAPI put 10 questions to Doubao's website from Guangdong and from Sichuan. Asked about dermatology clinics or driving schools, the two had not one name in common; asked about an electric car for ¥150,000 or a robot vacuum, they named the same brands. If your business is local, test by province, and better by city, at $0.02292 an answer. The free trial covers up to 333 calls; a failed call is not charged.
+For local services, completely; for things sold nationwide, hardly. DataXAPI put 10 questions to Doubao's website from Guangdong and from Sichuan. Asked about dermatology clinics or driving schools, the two had not one name in common; asked about an electric car for ¥150,000 or a robot vacuum, they named the same brands. If your business is local, test by province, and better by city, at $0.02292 an answer. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -83,4 +83,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/does-doubao-answer-differ-by-province/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/does-doubao-answer-differ-by-province/

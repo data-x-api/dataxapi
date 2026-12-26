@@ -1,6 +1,6 @@
 # What do Xiaohongshu error codes 300011, 300012 and 300013 mean?
 
-300011, 300012 and 300013 are codes in the answer when Xiaohongshu's web requests are refused: their messages speak of an abnormal account, a network problem and abnormal access frequency. We found no public explanation from Xiaohongshu beyond those messages. With a data API no account or network of yours is in the request, and a failed call is not charged. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+300011, 300012 and 300013 are codes in the answer when Xiaohongshu's web requests are refused: their messages speak of an abnormal account, a network problem and abnormal access frequency. We found no public explanation from Xiaohongshu beyond those messages. With a data API no account or network of yours is in the request, and a failed call is not charged. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -95,4 +95,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-300011-300013-error-codes/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-300011-300013-error-codes/

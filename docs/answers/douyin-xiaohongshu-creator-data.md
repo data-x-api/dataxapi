@@ -1,6 +1,6 @@
 # Creator (KOL) data from Douyin and Xiaohongshu: profiles, posts and rates
 
-Douyin creators' rates, audiences and reach are in Xingtu and Xiaohongshu's in PGY, each behind a brand account and clicked through one by one. DataXAPI reads them in bulk on one key: a Xingtu creator's rates are $0.04, a PGY creator's details $0.04, with no Xingtu or PGY account of yours. The free trial covers up to 333 calls; a failed call is not charged.
+Douyin creators' rates, audiences and reach are in Xingtu and Xiaohongshu's in PGY, each behind a brand account and clicked through one by one. DataXAPI reads them in bulk on one key: a Xingtu creator's rates are $0.04, a PGY creator's details $0.04, with no Xingtu or PGY account of yours. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -75,4 +75,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-xiaohongshu-creator-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-xiaohongshu-creator-data/

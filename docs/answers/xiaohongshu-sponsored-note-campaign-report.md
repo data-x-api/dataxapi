@@ -1,6 +1,6 @@
 # A Xiaohongshu sponsored note's campaign figures (impressions, reads, follows) by API
 
-1 call a note: xiaohongshu.pgy.notes.get gives a note's impressions, reads, follows and reported brand, at $0.04 a call. It also gives the likes, saves, comments and shares, and the click-through band of the brand's components. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call a note: xiaohongshu.pgy.notes.get gives a note's impressions, reads, follows and reported brand, at $0.04 a call. It also gives the likes, saves, comments and shares, and the click-through band of the brand's components. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -79,4 +79,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-sponsored-note-campaign-report/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-sponsored-note-campaign-report/

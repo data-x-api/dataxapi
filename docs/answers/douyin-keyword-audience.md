@@ -1,6 +1,6 @@
 # Who searches a word on Douyin? Keyword audience by age, gender, region and TGI
 
-1 call at $0.002: douyin.index.keywords.audience.get with a keyword and a date range gives the people following that word on Douyin (Ocean Engine Index), grouped by age, gender, province, city, city tier and interest, each group with its share and TGI; douyin.index.keywords.history gives the word's heat over the same days. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call at $0.002: douyin.index.keywords.audience.get with a keyword and a date range gives the people following that word on Douyin (Ocean Engine Index), grouped by age, gender, province, city, city tier and interest, each group with its share and TGI; douyin.index.keywords.history gives the word's heat over the same days. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -62,4 +62,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-keyword-audience/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-keyword-audience/

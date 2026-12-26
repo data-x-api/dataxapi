@@ -1,6 +1,6 @@
 # Douyin, WeChat and Xiaohongshu data in Claude Code and Codex
 
-Connect DataXAPI's MCP server: paste one sentence with your key into Claude Code or Codex and it sets itself up; then ask in plain words, with 400+ endpoints on one key. A page of Douyin video search is $0.02, a page of an Official Account's articles $0.02. The free trial covers up to 333 calls; a failed call is not charged.
+Connect DataXAPI's MCP server: paste one sentence with your key into Claude Code or Codex and it sets itself up; then ask in plain words, with 400+ endpoints on one key. A page of Douyin video search is $0.02, a page of an Official Account's articles $0.02. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -88,4 +88,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/claude-code-codex-china-social-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/claude-code-codex-china-social-data/

@@ -1,6 +1,6 @@
 # Watching X (Twitter) accounts, and the official API costs too much: what now?
 
-20 accounts checked once a day come to $1.20 a month with DataXAPI: x.users.posts.list reads an account's latest posts by its handle, about 20 for $0.002 a call, with no X developer account. X's own API charges by what it returns: $0.005 for each post read, as its pricing page said on 2026-11-04. DataXAPI reads X (Twitter) with 20+ endpoints, from $0.0003 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+20 accounts checked once a day come to $1.20 a month with DataXAPI: x.users.posts.list reads an account's latest posts by its handle, about 20 for $0.002 a call, with no X developer account. X's own API charges by what it returns: $0.005 for each post read, as its pricing page said on 2026-11-04. DataXAPI reads X (Twitter) with 20+ endpoints, from $0.0003 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -92,4 +92,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/watch-x-accounts-official-api-too-expensive/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/watch-x-accounts-official-api-too-expensive/

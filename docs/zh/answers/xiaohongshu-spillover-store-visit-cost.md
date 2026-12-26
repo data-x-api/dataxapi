@@ -1,6 +1,6 @@
 # 小红书“外溢进店单价”是什么，怎么查？
 
-外溢进店单价是蒲公英估的、投一篇笔记平均每带来 1 位进店访客的花费：用 xiaohongshu.pgy.creators.costs.metrics 传博主编号和 tab=sponsored，一次 $0.04，返回图文和视频各自的外溢进店单价和优于多少同行。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+外溢进店单价是蒲公英估的、投一篇笔记平均每带来 1 位进店访客的花费：用 xiaohongshu.pgy.creators.costs.metrics 传博主编号和 tab=sponsored，一次 $0.04，返回图文和视频各自的外溢进店单价和优于多少同行。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -60,4 +60,4 @@ npx dataxapi call xiaohongshu.pgy.creators.search --pages 5 --max-spend 0.2 --ou
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-spillover-store-visit-cost/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-spillover-store-visit-cost/

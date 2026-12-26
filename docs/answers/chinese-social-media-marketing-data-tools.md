@@ -1,6 +1,6 @@
 # Chinese social media marketing data tools: official tools and APIs
 
-Each platform has its own data tools: Ocean Engine's index and Xingtu for Douyin, PGY for Xiaohongshu, WeChat Index for WeChat, and each platform's hot lists. They serve well by hand on the web; for bulk, schedules, programs or an AI, DataXAPI reads most of what they show on one key. The free trial covers up to 333 calls; a failed call is not charged.
+Each platform has its own data tools: Ocean Engine's index and Xingtu for Douyin, PGY for Xiaohongshu, WeChat Index for WeChat, and each platform's hot lists. They serve well by hand on the web; for bulk, schedules, programs or an AI, DataXAPI reads most of what they show on one key. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -22,10 +22,10 @@ Each tool is the platform's own, linked at the end; the right column is the Data
 
 | Tool | Shows | Takes | Endpoint |
 | --- | --- | --- | --- |
-| Ocean Engine index (Douyin) | Keyword heat, related words, audiences, brand index | A login | `douyin.index.keywords.history` and others, from $0.006 |
+| [Ocean Engine index API](../apis/douyin/index/keywords/history.md) · [lookup](https://dataxapi.com/tools/douyin-index/?ref=gh-answers) | Keyword heat, related words, audiences, brand index | A login | `douyin.index.keywords.history` and others, from $0.006 |
 | Xingtu | Douyin creators' rates, audiences, reach | A brand or agency account | `douyin.xingtu.creators.rates.get` and others |
 | Xiaohongshu PGY | Creators' rates, audiences, keyword search index | A brand account | `xiaohongshu.pgy.creators.get`, `xiaohongshu.pgy.keywords.history` |
-| WeChat Index | A keyword's heat over 30 days | Looked up inside WeChat | `wechat.index.keywords.history`, $0.10 |
+| [WeChat Index API](../apis/wechat/index/keywords/history.md) · [lookup in Chinese](https://dataxapi.com/zh/tools/wechat-index/) | A keyword's heat over 30 days | Looked up inside WeChat | `wechat.index.keywords.history`, $0.10 |
 | Douyin hot spots | Douyin's hot and rising topics | A login | `douyin.trends.list`, `douyin.index.trends.list` |
 | Weibo, Zhihu and Bilibili hot lists | What is hot now | Open to all | `weibo.trends.list`, `zhihu.trends.list`, `bilibili.trends.list` |
 
@@ -73,4 +73,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/chinese-social-media-marketing-data-tools/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/chinese-social-media-marketing-data-tools/

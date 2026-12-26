@@ -1,6 +1,6 @@
 # How to read the IP location of accounts and comments in bulk: 28 endpoints on 8 platforms
 
-28 endpoints give the IP location, as ext.ip_location in the full view (ask with view=full): accounts or comments on Douyin, Xiaohongshu, WeChat Official Accounts, Channels, Weibo, Zhihu and Kuaishou, and Bilibili videos, as the platform shows it, a province or a country abroad. The table names the endpoint on each platform. The free trial covers up to 333 calls; a failed call is not charged.
+28 endpoints give the IP location, as ext.ip_location in the full view (ask with view=full): accounts or comments on Douyin, Xiaohongshu, WeChat Official Accounts, Channels, Weibo, Zhihu and Kuaishou, and Bilibili videos, as the platform shows it, a province or a country abroad. The table names the endpoint on each platform. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -91,4 +91,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/ip-location-by-platform/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/ip-location-by-platform/

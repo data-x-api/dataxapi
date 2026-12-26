@@ -1,6 +1,6 @@
 # Does a Douyin account have a shop showcase, sell live, or carry a business badge?
 
-1 call to douyin.users.get with view=full ($0.002) says whether an account has a showcase, may sell live, is live now or has a business badge. It gives ext.has_shop, ext.live_commerce, ext.is_live, ext.is_business, what the badge says and the IP location. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call to douyin.users.get with view=full ($0.002) says whether an account has a showcase, may sell live, is live now or has a business badge. It gives ext.has_shop, ext.live_commerce, ext.is_live, ext.is_business, what the badge says and the IP location. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -78,4 +78,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-account-showcase-live-selling/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-account-showcase-live-selling/

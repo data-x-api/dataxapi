@@ -1,6 +1,6 @@
 # Can ChatGPT read TikTok?
 
-It can once DataXAPI is connected: add DataXAPI's MCP server to ChatGPT as a connector, and ChatGPT can search TikTok, read a video's counts and transcript, and go through its comments. DataXAPI reads TikTok with 30+ endpoints, from $0.001 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+It can once DataXAPI is connected: add DataXAPI's MCP server to ChatGPT as a connector, and ChatGPT can search TikTok, read a video's counts and transcript, and go through its comments. DataXAPI reads TikTok with 30+ endpoints, from $0.001 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -72,4 +72,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/can-chatgpt-read-tiktok/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/can-chatgpt-read-tiktok/

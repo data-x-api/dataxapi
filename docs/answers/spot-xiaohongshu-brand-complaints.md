@@ -1,6 +1,6 @@
 # How do I spot complaints about my brand on Xiaohongshu at low cost?
 
-1 brand comes to about $0.32 a day, $9.60 a month: search xiaohongshu.notes.search for your name with words like 避雷 and 差评, newest first, read the comments under the new notes with xiaohongshu.notes.comments.list, and let your AI pick out the complaints. Each call is $0.02. It reads public data only. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 brand comes to about $0.32 a day, $9.60 a month: search xiaohongshu.notes.search for your name with words like 避雷 and 差评, newest first, read the comments under the new notes with xiaohongshu.notes.comments.list, and let your AI pick out the complaints. Each call is $0.02. It reads public data only. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -82,4 +82,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/spot-xiaohongshu-brand-complaints/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/spot-xiaohongshu-brand-complaints/

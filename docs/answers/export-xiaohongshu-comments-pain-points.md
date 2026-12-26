@@ -1,6 +1,6 @@
 # How do I export Xiaohongshu comments in bulk to find what users complain about?
 
-Search notes on the topic, take each note's comments page by page, and give the table to your AI to sort by complaint. One page of search and 3 pages of comments under each of 20 notes are 61 calls at $0.02: $1.22, for about 600 comments. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Search notes on the topic, take each note's comments page by page, and give the table to your AI to sort by complaint. One page of search and 3 pages of comments under each of 20 notes are 61 calls at $0.02: $1.22, for about 600 comments. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -67,4 +67,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/export-xiaohongshu-comments-pain-points/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-xiaohongshu-comments-pain-points/

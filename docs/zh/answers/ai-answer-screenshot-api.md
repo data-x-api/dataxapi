@@ -1,6 +1,6 @@
 # AI 回答能带截图吗？给客户看的证据怎么批量拿
 
-能。用 DataXAPI 问豆包、元宝、DeepSeek、千问、Kimi、文心或 ChatGPT、Gemini、Perplexity 时，加一个参数 screenshot=true，除了回答全文和引用网址，还给一张整屏截图。国内 AI 每张另加 $0.02292，海外 AI 每张另加 $0.0006，拿到才收。也可以设成只在提到你的品牌时才截。免费试用，最多 333 次；失败不收费。
+能。用 DataXAPI 问豆包、元宝、DeepSeek、千问、Kimi、文心或 ChatGPT、Gemini、Perplexity 时，加一个参数 screenshot=true，除了回答全文和引用网址，还给一张整屏截图。国内 AI 每张另加 $0.02292，海外 AI 每张另加 $0.0006，拿到才收。也可以设成只在提到你的品牌时才截。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -87,4 +87,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/ai-answer-screenshot-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/ai-answer-screenshot-api/

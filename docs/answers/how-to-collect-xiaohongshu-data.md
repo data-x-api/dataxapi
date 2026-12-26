@@ -1,6 +1,6 @@
 # How do I collect Xiaohongshu data? The official back ends, plugins, scrapers and data APIs
 
-5 ways, depending on whose data you want and how much: your own account's numbers are in Xiaohongshu's creator platform, and a campaign's sponsored notes in PGY (蒲公英); for other people's public notes, comments and creators, copy a few dozen by hand or with a plugin, and for many, or on a schedule, write a scraper or use a data API. With DataXAPI a note search is $0.02 (about 20 notes a page), with no Xiaohongshu account of yours. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+5 ways, depending on whose data you want and how much: your own account's numbers are in Xiaohongshu's creator platform, and a campaign's sponsored notes in PGY (蒲公英); for other people's public notes, comments and creators, copy a few dozen by hand or with a plugin, and for many, or on a schedule, write a scraper or use a data API. With DataXAPI a note search is $0.02 (about 20 notes a page), with no Xiaohongshu account of yours. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -97,4 +97,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/how-to-collect-xiaohongshu-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/how-to-collect-xiaohongshu-data/

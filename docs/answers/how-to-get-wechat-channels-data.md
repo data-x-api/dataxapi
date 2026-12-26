@@ -1,6 +1,6 @@
 # How do I get WeChat Channels data?
 
-Call DataXAPI's WeChat Channels (视频号) endpoints with a video's or an account's ID: a video's likes, comments, forwards and saves, the comments under it, an account's profile and videos, the videos in its collections, and a keyword search of Channels videos through WeChat Search. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Call DataXAPI's WeChat Channels (视频号) endpoints with a video's or an account's ID: a video's likes, comments, forwards and saves, the comments under it, an account's profile and videos, the videos in its collections, and a keyword search of Channels videos through WeChat Search. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -74,4 +74,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/how-to-get-wechat-channels-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/how-to-get-wechat-channels-data/

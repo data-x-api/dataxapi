@@ -1,6 +1,6 @@
 # Screenshots of AI answers by API: proof for your reports
 
-Yes. When you ask Doubao, Yuanbao, DeepSeek, Qwen, Kimi, ERNIE, ChatGPT, Gemini or Perplexity through DataXAPI, add screenshot=true and you get a full screenshot along with the answer and the URLs it cites. It adds $0.02292 on the Chinese assistants and $0.0006 on the others, charged only when it is delivered. You can also have it taken only when your brand is named. The free trial covers up to 333 calls; a failed call is not charged.
+Yes. When you ask Doubao, Yuanbao, DeepSeek, Qwen, Kimi, ERNIE, ChatGPT, Gemini or Perplexity through DataXAPI, add screenshot=true and you get a full screenshot along with the answer and the URLs it cites. It adds $0.02292 on the Chinese assistants and $0.0006 on the others, charged only when it is delivered. You can also have it taken only when your brand is named. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -88,4 +88,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/ai-answer-screenshot-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/ai-answer-screenshot-api/

@@ -1,6 +1,6 @@
 # WeChat Official Account follower count: estimated followers, lead-article reads and posting rate
 
-1 search gives estimates: WeChat does not publish an account's followers, and wechat_mp.accounts.search finds accounts by name, each with estimated active followers, average lead-article reads and likes, articles a week and when it last published, at $0.05635 an account. They are estimates, not official figures, and may lag. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 search gives estimates: WeChat does not publish an account's followers, and wechat_mp.accounts.search finds accounts by name, each with estimated active followers, average lead-article reads and likes, articles a week and when it last published, at $0.05635 an account. They are estimates, not official figures, and may lag. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -79,4 +79,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-official-account-follower-count/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-official-account-follower-count/

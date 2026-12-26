@@ -1,6 +1,6 @@
 # 100 万粉丝的星图报价怎么查？按粉丝段批量查抖音达人报价
 
-1 次搜索一页 20 位：报价每个达人都不一样，没有固定价，按粉丝段拉一批看分布最准。douyin.xingtu.creators.search 传昵称里的词和 followers_min=900000、followers_max=1100000，$0.004 一页，完整档带植入和定制视频报价、预期 CPM。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+1 次搜索一页 20 位：报价每个达人都不一样，没有固定价，按粉丝段拉一批看分布最准。douyin.xingtu.creators.search 传昵称里的词和 followers_min=900000、followers_max=1100000，$0.004 一页，完整档带植入和定制视频报价、预期 CPM。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -62,4 +62,4 @@ npx dataxapi call douyin.xingtu.creators.search 'query=美食' --pages 5 --max-s
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-xingtu-rates-by-followers/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-xingtu-rates-by-followers/

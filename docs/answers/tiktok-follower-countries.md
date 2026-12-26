@@ -1,6 +1,6 @@
 # Which countries are a TikTok account's followers from? Followers by country and language
 
-1 call, 50 followers a page: tiktok.users.followers.list with the account's username, at $0.002 a page, gives each follower's country or region (ext.region) and language (ext.language), newest followers first; tens of pages counted by country give the followers' spread. DataXAPI reads TikTok with 30+ endpoints, from $0.001 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call, 50 followers a page: tiktok.users.followers.list with the account's username, at $0.002 a page, gives each follower's country or region (ext.region) and language (ext.language), newest followers first; tens of pages counted by country give the followers' spread. DataXAPI reads TikTok with 30+ endpoints, from $0.001 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -52,4 +52,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/tiktok-follower-countries/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/tiktok-follower-countries/

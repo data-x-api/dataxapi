@@ -1,6 +1,6 @@
 # GPT Image, Nano Banana and Seedream API: price per image
 
-DataXAPI charges by the image, with one key for every model: GPT Image from $0.00474, Nano Banana from $0.0336, Seedream from $0.035. The price goes by version, size and quality; each one is in the table below. The free trial covers up to 333 calls; a failed call is not charged.
+DataXAPI charges by the image, with one key for every model: GPT Image from $0.00474, Nano Banana from $0.0336, Seedream from $0.035. The price goes by version, size and quality; each one is in the table below. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -102,4 +102,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/gpt-image-nano-banana-seedream-api-prices/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/gpt-image-nano-banana-seedream-api-prices/

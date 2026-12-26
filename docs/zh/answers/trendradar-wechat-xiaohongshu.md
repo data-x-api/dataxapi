@@ -1,6 +1,6 @@
 # TrendRadar 怎么加公众号、小红书数据
 
-走它的 RSS 源。TrendRadar 默认的热榜里没有公众号和小红书，但 config.yaml 的 rss.feeds 能填任意 RSS 地址。所以用 DataXAPI 定时取，写成 RSS 文件，把地址填进去就行。20 个公众号加 10 个关键词每天查一次，一天 $0.6。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+走它的 RSS 源。TrendRadar 默认的热榜里没有公众号和小红书，但 config.yaml 的 rss.feeds 能填任意 RSS 地址。所以用 DataXAPI 定时取，写成 RSS 文件，把地址填进去就行。20 个公众号加 10 个关键词每天查一次，一天 $0.6。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -78,4 +78,4 @@ npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/trendradar-wechat-xiaohongshu/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/trendradar-wechat-xiaohongshu/

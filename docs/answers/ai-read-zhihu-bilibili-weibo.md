@@ -1,6 +1,6 @@
 # How do I let my AI read Zhihu, Bilibili and Weibo?
 
-1 sentence with your key connects all three: paste it into Claude Code, Cursor or Codex, the agent sets up DataXAPI's MCP server, and then it searches Zhihu, Bilibili and Weibo when you ask, at $0.002 a call, with no account or cookie of yours. DataXAPI reads Zhihu with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 sentence with your key connects all three: paste it into Claude Code, Cursor or Codex, the agent sets up DataXAPI's MCP server, and then it searches Zhihu, Bilibili and Weibo when you ask, at $0.002 a call, with no account or cookie of yours. DataXAPI reads Zhihu with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -98,4 +98,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/ai-read-zhihu-bilibili-weibo/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/ai-read-zhihu-bilibili-weibo/

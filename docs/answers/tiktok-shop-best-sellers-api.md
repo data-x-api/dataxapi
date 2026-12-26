@@ -1,6 +1,6 @@
 # TikTok Shop best sellers API: official or no seller account
 
-With a TikTok Shop seller's authorisation you can use the official Bestsellers API, out since April 2026: the top 100, with GMV as a range. Without one, DataXAPI gives a market's best-selling products with units sold, price and shop for $0.002 a call, for Malaysia, Thailand, the Philippines, Singapore and Vietnam. The free trial covers up to 333 calls; a failed call is not charged.
+With a TikTok Shop seller's authorisation you can use the official Bestsellers API, out since April 2026: the top 100, with GMV as a range. Without one, DataXAPI gives a market's best-selling products with units sold, price and shop for $0.002 a call, for Malaysia, Thailand, the Philippines, Singapore and Vietnam. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -135,4 +135,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/tiktok-shop-best-sellers-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/tiktok-shop-best-sellers-api/

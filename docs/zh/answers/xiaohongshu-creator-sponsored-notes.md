@@ -1,6 +1,6 @@
 # 怎么只看一个小红书博主的合作笔记（商单）？
 
-1 次调用：xiaohongshu.pgy.creators.notes.list 传蒲公英博主编号和 tab=sponsored，返回他的合作笔记，每篇带合作品牌、阅读、点赞、收藏，一页 $0.04；tab=cross_domain 只看带外溢进店的跨域合作笔记。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 次调用：xiaohongshu.pgy.creators.notes.list 传蒲公英博主编号和 tab=sponsored，返回他的合作笔记，每篇带合作品牌、阅读、点赞、收藏，一页 $0.04；tab=cross_domain 只看带外溢进店的跨域合作笔记。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -61,4 +61,4 @@ npx dataxapi call xiaohongshu.pgy.creators.notes.list 'id=5c0017ef6b58b740c92463
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-creator-sponsored-notes/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-creator-sponsored-notes/

@@ -1,6 +1,6 @@
 # 抖音上搜某个词的都是什么人？关键词人群画像（年龄、性别、地域、兴趣、TGI）怎么查
 
-1 次调用 $0.002：douyin.index.keywords.audience.get 传一个关键词和起止日期，返回巨量算数里关注这个词的人群，按年龄、性别、省份、城市、城市等级、兴趣分组，每组带占比和 TGI；配 douyin.index.keywords.history 看同一段时间的热度走势。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+1 次调用 $0.002：douyin.index.keywords.audience.get 传一个关键词和起止日期，返回巨量算数里关注这个词的人群，按年龄、性别、省份、城市、城市等级、兴趣分组，每组带占比和 TGI；配 douyin.index.keywords.history 看同一段时间的热度走势。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -62,4 +62,4 @@ npx dataxapi call douyin.index.keywords.related 'keyword=露营' 'until=2026-10-
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-keyword-audience/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-keyword-audience/

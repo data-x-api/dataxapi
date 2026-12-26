@@ -1,6 +1,6 @@
 # 小红书爆款笔记榜怎么用 API 拿到？
 
-用 xiaohongshu.pgy.notes.trending 取蒲公英内容广场的热门笔记榜，一次 34 条、$0.04，不用给编号：8 个榜（小红书热门、产品种草、电商推广、蒲公英合作等），看整榜或只看某个词，近 3、7、14、30 天，每条带阅读、点赞、收藏、评论和博主信息。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+用 xiaohongshu.pgy.notes.trending 取蒲公英内容广场的热门笔记榜，一次 34 条、$0.04，不用给编号：8 个榜（小红书热门、产品种草、电商推广、蒲公英合作等），看整榜或只看某个词，近 3、7、14、30 天，每条带阅读、点赞、收藏、评论和博主信息。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -77,4 +77,4 @@ npx dataxapi call xiaohongshu.pgy.notes.trending --pages 5 --max-spend 0.2 --out
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-trending-notes-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-trending-notes-api/

@@ -1,6 +1,6 @@
 # Weibo MCP server for Claude and Cursor
 
-DataXAPI's MCP server has 10+ Weibo endpoints: live search, whole posts, comments and replies, likers, accounts and followers, and the hot search list. In Claude, Cursor or ChatGPT you ask in a sentence at $0.002 a call, with no Weibo account of yours. The free trial covers up to 333 calls; a failed call is not charged.
+DataXAPI's MCP server has 10+ Weibo endpoints: live search, whole posts, comments and replies, likers, accounts and followers, and the hot search list. In Claude, Cursor or ChatGPT you ask in a sentence at $0.002 a call, with no Weibo account of yours. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -73,4 +73,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/weibo-mcp/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/weibo-mcp/

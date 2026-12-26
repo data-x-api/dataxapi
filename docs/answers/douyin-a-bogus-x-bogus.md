@@ -1,6 +1,6 @@
 # What are a_bogus and X-Bogus on Douyin?
 
-As of 2026 they are signature parameters on the requests Douyin's web pages send. We found no public explanation from Douyin; open-source projects describe them as values a request has to carry. With a data API you do not produce either: you give a video link, a keyword or an account, and $0.002 buys a video's details. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+As of 2026 they are signature parameters on the requests Douyin's web pages send. We found no public explanation from Douyin; open-source projects describe them as values a request has to carry. With a data API you do not produce either: you give a video link, a keyword or an account, and $0.002 buys a video's details. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -83,4 +83,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-a-bogus-x-bogus/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-a-bogus-x-bogus/

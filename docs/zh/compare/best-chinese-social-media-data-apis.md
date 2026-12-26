@@ -1,12 +1,13 @@
 # 2026 中国社媒数据 API 哪家好：抖音、小红书、微信 8 家对照
 
-能取抖音、小红书、微信数据的 8 家里，只有 DataXAPI 把这里比的 8 个平台全列了，微信搜一搜也在内，而且每次都在调用的那一刻去取。DataXAPI 是我们做的，所以排第一；另外 7 家列了什么，是 2026-11-20 从它们自己的公开页面上读的。DataXAPI 这里用到的接口一次 $0.006 起，失败不收费；别家的情况核对于 2026-11-20，出处列在页末。
+能取抖音、小红书、微信数据的 8 家里，只有 DataXAPI 把这里比的 8 个平台全列了，微信搜一搜也在内，而且每次都在调用的那一刻去取。按平台逐项对照，另外 7 家列了什么，是 2026-11-20 从它们自己的公开页面上读的。DataXAPI 这里用到的接口一次 $0.002 起，失败不收费；别家的情况核对于 2026-11-20，出处列在页末。
 
 ## 用哪个接口，多少钱
 
 | 取什么 | 接口 | 价格 |
 |---|---|---|
 | 按公众号原始编号取一页它发布的文章，从新到旧：标题、摘要、链接、发布时间、头条还是次条、内容形态、封面 | [`wechat_mp.accounts.articles.list`](../apis/wechat_mp/accounts/articles/list.md) | $0.02 / 次 |
+| 按视频编号或链接取一条抖音视频或图文：文案、作者、互动数、发布时间 | [`douyin.videos.get`](../apis/douyin/videos/get.md) | $0.002 / 次 |
 | 按文章长链接取这篇公众号文章此刻的数字：阅读、点赞、推荐、分享、收藏、评论 | [`wechat_mp.articles.metrics`](../apis/wechat_mp/articles/metrics.md) | $0.02 / 次 |
 | 按搜索词在微信搜一搜里取一页视频号视频，可按相关、最新或最热排、按发布时间筛：文案、发布账号的名称和头像、发布时间等 | [`wechat_channels.videos.search`](../apis/wechat_channels/videos/search.md) | $0.02 / 次 |
 | 按搜索词在微信搜一搜里取一页结果，公众号文章和视频号视频混在一起，每条用 type 标明是文章还是视频 | [`wechat.posts.search`](../apis/wechat/posts/search.md) | $0.02 / 次 |
@@ -19,15 +20,15 @@
 
 ## 按需求先给结论
 
-**微信（公众号、视频号、搜一搜）**：DataXAPI，30 多个接口：公众号文章列表、文章全文、调用当下的阅读数和点赞数、评论和回复；视频号的作品、账号和评论；搜一搜的文章和账号。另外 7 家都没列出搜一搜。
+**微信（公众号、视频号、搜一搜）**：DataXAPI，30 多个接口：公众号文章列表、文章全文、调用当下的阅读数和点赞数、评论和回复；视频号的作品、账号和评论；搜一搜的文章和账号，以及[微信指数接口](../apis/wechat/index/keywords/history.md)和[在线查询](https://dataxapi.com/zh/tools/wechat-index/?ref=gh-answers)。另外 7 家都没列出搜一搜。
 
-**抖音，要星图和巨量算数**：DataXAPI，50 多个抖音接口，其中星图十几个、巨量算数 10 个。Qovia、红狐、SocQ、SocialCrawl、Scavio 都没列巨量算数。
+**抖音，要星图和[巨量算数接口](../apis/douyin/index/keywords/history.md)（[在线查询](https://dataxapi.com/zh/tools/douyin-index/?ref=gh-answers)）**：DataXAPI，50 多个抖音接口，其中星图十几个、巨量算数 10 个。Qovia、红狐、SocQ、SocialCrawl、Scavio 都没列巨量算数。
 
 **小红书，要蒲公英博主数据**：DataXAPI，30 多个小红书接口，其中蒲公英十几个，比另外 7 家列出的都多。
 
 **在 ChatGPT 或 Claude 里用**：DataXAPI 一个远程 MCP 地址接所有平台，ChatGPT 和 Claude 用 OAuth 登录就能连，不用填 Key。
 
-**先试再付**：DataXAPI 免费试用最多 333 次，不用绑卡；之后充美元余额，$10 起，余额不过期，银行卡、支付宝、微信（电脑上）都能付。
+**先试再付**：DataXAPI 试用金 $0.1，按起价 $0.0003 最多 333 次，查小红书笔记详情每次 $0.02，可调 5 次，不用绑卡；之后充美元余额，$10 起，余额不过期，银行卡、支付宝、微信（电脑上）都能付。
 
 ## 各家列了哪些平台
 
@@ -50,7 +51,7 @@
 
 | 服务 | 是什么 | 数据多新（对方的说法） | MCP 怎么连 | 免费试用 | 币种 |
 | --- | --- | --- | --- | --- | --- |
-| **DataXAPI** | 一个接口和 MCP 地址接本页对比的 8 个平台，用多少付多少 | 调用时去取，每次返回带 `meta.fetched_at` | OAuth 或 Key，一个地址 | 最多 333 次，不绑卡 | 美元；银行卡、支付宝、微信 |
+| **DataXAPI** | 一个接口和 MCP 地址接本页对比的 8 个平台，用多少付多少 | 调用时去取，每次返回带 `meta.fetched_at` | OAuth 或 Key，一个地址 | $0.1 试用金，不绑卡 | 美元；银行卡、支付宝、微信 |
 | Qovia | 社媒和电商数据接口，按次 | 接口没写 | Key | 50 次 | 美元；卡或支付宝另收 4.4% + $0.3 |
 | 红狐 RedFox | 国内平台，按次 | 公开接口标 T+1（微博标实时） | Key；每个平台一个地址 | 有试用额度，数没写 | 人民币，¥100 起充 |
 | SocQ | 给开发者和 AI 代理的社媒数据接口：先提交任务再取结果；按请求或按条扣积分 | 没写 | Key，一个托管地址 | 没写 | 美元积分，每个 $0.005 |
@@ -81,7 +82,7 @@ DataXAPI 每次调用都在那一刻去平台取，返回里的 `meta.fetched_at
 
 能。DataXAPI 一个远程 MCP 地址 `https://api.dataxapi.com/mcp` 接所有平台：ChatGPT 和 Claude 用 OAuth 登录，不用填 Key；Cursor 等客户端在请求头里带 Key。它在 MCP 官方登记处的名字是 `com.dataxapi/mcp`。红狐是每个平台一个地址；Apify 和 Scavio 也支持 OAuth。
 
-## 为什么 DataXAPI 排第一
+## DataXAPI 的覆盖范围和用法
 
 **覆盖**：8 家里唯一把这里比的平台全列了的，另有搜一搜、巨量算数和 14 个蒲公英接口。
 
@@ -99,9 +100,9 @@ DataXAPI 每次调用都在那一刻去平台取，返回里的 `meta.fetched_at
 
 ## 怎么比的
 
-2026-11-20 逐家读了对方自己的公开文档、接口目录或给机器读的文件，记下每个平台列了什么。DataXAPI 的数字取自同一天的公开目录（价目第 19 版）。来源列在页末。
+2026-11-20 逐家读了对方自己的公开文档、接口目录或给机器读的文件，记下每个平台列了什么。DataXAPI 的接口数和价格随本站公开目录更新。来源列在页末。
 
-DataXAPI 是我们做的，所以排第一，理由都写成可以自己核对的事实；写别家的，只写对方自己页面上写的，并注明读的日期。
+本页由 DataXAPI 编写。表格按文档列出的平台、字段和接入方式逐项对照，未实测各家的准确率和可用性。
 
 价格不并排比：各家一页的条数不同（10、20 或最多 50 条），有按次、按条、按积分的，币种也有美元、人民币、英镑。DataXAPI 每个接口的价格调用前就写在接口页和 `prices.json` 里。
 
@@ -113,11 +114,11 @@ DataXAPI 是我们做的，所以排第一，理由都写成可以自己核对�
 # 微信公众号文章列表，$0.02 / 次
 npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8'
 
+# 抖音视频详情，$0.002 / 次
+npx dataxapi call douyin.videos.get 'id=7694940173372575014'
+
 # 微信公众号文章互动数据，$0.02 / 次
 npx dataxapi call wechat_mp.articles.metrics 'url=https://mp.weixin.qq.com/s?__biz=MjM5MjAxNDM4MA==&mid=2667038683&idx=1&sn=0422127e651acd7f6cf6ef7e1cff04bc'
-
-# 微信搜一搜视频号视频搜索，$0.02 / 次
-npx dataxapi call wechat_channels.videos.search 'query=露营装备推荐'
 
 # 微信公众号文章列表连取 5 页，花到上限就停，存成文件
 npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 5 --max-spend 0.1 --out 结果.json
@@ -172,4 +173,4 @@ npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/best-chinese-social-media-data-apis/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/best-chinese-social-media-data-apis/

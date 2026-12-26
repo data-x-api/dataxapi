@@ -1,6 +1,6 @@
 # 小红书笔记评论怎么批量导出，分析用户痛点
 
-搜出这个话题的笔记，一页页取每篇的评论，把表交给 AI 按痛点归类。搜一页，再取 20 篇笔记各 3 页评论，共 61 次调用，每次 $0.02，$1.22，约 600 条评论。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+搜出这个话题的笔记，一页页取每篇的评论，把表交给 AI 按痛点归类。搜一页，再取 20 篇笔记各 3 页评论，共 61 次调用，每次 $0.02，$1.22，约 600 条评论。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -69,4 +69,4 @@ npx dataxapi call xiaohongshu.notes.comments.list 'id=6a9c5884000000002b002d95' 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-xiaohongshu-comments-pain-points/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-xiaohongshu-comments-pain-points/

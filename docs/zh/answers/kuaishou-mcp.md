@@ -1,6 +1,6 @@
 # 快手 MCP：在 Claude、Cursor 里查快手数据
 
-DataXAPI 的 MCP 服务里有十几个快手接口：视频和账号搜索、作品详情、评论和回复、账号作品、热榜。接进 Claude、Cursor 或 ChatGPT 后用一句话查，不用你的快手账号和设备，作品详情一次 $0.002。免费试用，最多 333 次；失败不收费。
+DataXAPI 的 MCP 服务里有十几个快手接口：视频和账号搜索、作品详情、评论和回复、账号作品、热榜。接进 Claude、Cursor 或 ChatGPT 后用一句话查，不用你的快手账号和设备，作品详情一次 $0.002。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -73,4 +73,4 @@ npx dataxapi call kuaishou.videos.search 'query=露营装备' --pages 5 --max-sp
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kuaishou-mcp/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kuaishou-mcp/

@@ -1,6 +1,6 @@
 # Kuaishou MCP server for Claude and Cursor
 
-DataXAPI's MCP server has 10+ Kuaishou endpoints: video and account search, video details, comments and replies, accounts' videos and the hot list. In Claude, Cursor or ChatGPT you ask in a sentence, with no Kuaishou account or device of yours; a video's details are $0.002. The free trial covers up to 333 calls; a failed call is not charged.
+DataXAPI's MCP server has 10+ Kuaishou endpoints: video and account search, video details, comments and replies, accounts' videos and the hot list. In Claude, Cursor or ChatGPT you ask in a sentence, with no Kuaishou account or device of yours; a video's details are $0.002. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -72,4 +72,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/kuaishou-mcp/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/kuaishou-mcp/

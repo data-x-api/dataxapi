@@ -1,6 +1,6 @@
 # How do I find Douyin videos that took off from small accounts, and can I pull them in bulk?
 
-At $0.002 a page, DataXAPI's Douyin video board with board=low_fan gives them in bulk: videos with few followers behind them and many plays or likes, useful for finding topics you can repeat. It covers the last day, with plays, likes and the author's followers. For one field, search a keyword at $0.02 a page and filter by the author's followers. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+At $0.002 a page, DataXAPI's Douyin video board with board=low_fan gives them in bulk: videos with few followers behind them and many plays or likes, useful for finding topics you can repeat. It covers the last day, with plays, likes and the author's followers. For one field, search a keyword at $0.02 a page and filter by the author's followers. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -76,4 +76,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-low-fan-viral-videos/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-low-fan-viral-videos/

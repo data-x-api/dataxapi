@@ -1,6 +1,6 @@
 # 微博 mid、uid、bid 是什么？怎么从链接里拿
 
-uid 是用户编号，主页链接 weibo.com/u/ 后面的数字；mid 是一条微博的数字编号；bid 是同一条微博在电脑版链接里的字母数字写法，比如 weibo.com/uid/后面那段。DataXAPI 取微博时传数字编号，或者把任意一种链接原样填进 url，一次 $0.002。DataXAPI 有十几个微博接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+uid 是用户编号，主页链接 weibo.com/u/ 后面的数字；mid 是一条微博的数字编号；bid 是同一条微博在电脑版链接里的字母数字写法，比如 weibo.com/uid/后面那段。DataXAPI 取微博时传数字编号，或者把任意一种链接原样填进 url，一次 $0.002。DataXAPI 有十几个微博接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -73,4 +73,4 @@ npx dataxapi call weibo.posts.comments.list 'id=5352434046339577' --pages 5 --ma
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/weibo-mid-uid-bid/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/weibo-mid-uid-bid/

@@ -1,6 +1,6 @@
 # Google AI 概览（AI Overviews）怎么用 API 抓取？
 
-把搜索词发给 DataXAPI 的 google_search.ai_overviews.get，选好国家，取回概览全文和来源网址，每条 $0.00192，1,000 条 $1.92。没有出现概览的搜索词，status 会写明 no_answer，不用自己去结果页里判断。免费试用，最多 333 次；失败不收费。
+把搜索词发给 DataXAPI 的 google_search.ai_overviews.get，选好国家，取回概览全文和来源网址，每条 $0.00192，1,000 条 $1.92。没有出现概览的搜索词，status 会写明 no_answer，不用自己去结果页里判断。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -84,4 +84,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/google-ai-overviews-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/google-ai-overviews-api/

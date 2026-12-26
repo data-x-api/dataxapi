@@ -1,6 +1,6 @@
 # Xiaohongshu video to text: the transcript from the platform's own subtitles
 
-1 endpoint does it, with no speech recognition of your own: Xiaohongshu makes Chinese subtitles for its videos, and xiaohongshu.videos.get returns the subtitle file's address (ext.subtitle_url, SRT) with the video at $0.02 a call. Download it and drop the timings: that is the transcript. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 endpoint does it, with no speech recognition of your own: Xiaohongshu makes Chinese subtitles for its videos, and xiaohongshu.videos.get returns the subtitle file's address (ext.subtitle_url, SRT) with the video at $0.02 a call. Download it and drop the timings: that is the transcript. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -168,4 +168,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-video-to-text/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-video-to-text/

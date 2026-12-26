@@ -1,6 +1,6 @@
 # DuckDuckGo search API: what the official one returns
 
-DuckDuckGo's own public API returns instant answers about a topic, not web search results. For the results, DataXAPI takes a query and returns 20 with position, title, link and snippet for $0.0015 a call, and site: works too. The free trial covers up to 333 calls; a failed call is not charged.
+DuckDuckGo's own public API returns instant answers about a topic, not web search results. For the results, DataXAPI takes a query and returns 20 with position, title, link and snippet for $0.0015 a call, and site: works too. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -123,4 +123,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/duckduckgo-search-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/duckduckgo-search-api/

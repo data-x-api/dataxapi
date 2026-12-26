@@ -1,6 +1,6 @@
 # Does Douyin Xingtu have an API? What the official one reads, and how to read any creator
 
-2 kinds of API: Ocean Engine's open platform has Xingtu endpoints that, with the account's authorisation, read a client's own tasks, orders and post-campaign reports. To read any creator's rates, audience and figures, DataXAPI has 11 Xingtu endpoints for creators and videos, the search at $0.004 a page, with no authorisation. The free trial covers up to 333 calls; a failed call is not charged.
+2 kinds of API: Ocean Engine's open platform has Xingtu endpoints that, with the account's authorisation, read a client's own tasks, orders and post-campaign reports. To read any creator's rates, audience and figures, DataXAPI has 11 Xingtu endpoints for creators and videos, the search at $0.004 a page, with no authorisation. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -92,4 +92,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-xingtu-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-xingtu-api/

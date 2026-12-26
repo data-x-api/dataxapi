@@ -1,6 +1,6 @@
 # How do I collect WeChat Official Account data? Past articles, reads and comments in bulk
 
-4 ways: your own account's numbers are in the Official Account back end's analytics, and the official interface also serves only the accounts you run; other people's articles can be copied by hand, exported with an open-source tool, or read in bulk through a data API. With DataXAPI a page of about 10 of an account's past articles is $0.02, and an article's reads, likes, ‘wows’ and shares $0.02, with no WeChat or Official Account of yours. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+4 ways: your own account's numbers are in the Official Account back end's analytics, and the official interface also serves only the accounts you run; other people's articles can be copied by hand, exported with an open-source tool, or read in bulk through a data API. With DataXAPI a page of about 10 of an account's past articles is $0.02, and an article's reads, likes, ‘wows’ and shares $0.02, with no WeChat or Official Account of yours. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -105,4 +105,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/how-to-collect-wechat-official-account-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/how-to-collect-wechat-official-account-data/

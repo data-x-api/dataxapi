@@ -1,6 +1,6 @@
 # 小红书接口返回 461 是什么意思
 
-461 是小红书拦下请求时返回的 HTTP 状态码。我们没有查到小红书的公开说明；开源项目 MediaCrawler 把它当作出现了验证码，作者说一般是被 block 了。用数据接口不用处理它：请求里没有你的账号，失败不收费。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+461 是小红书拦下请求时返回的 HTTP 状态码。我们没有查到小红书的公开说明；开源项目 MediaCrawler 把它当作出现了验证码，作者说一般是被 block 了。用数据接口不用处理它：请求里没有你的账号，失败不收费。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -81,4 +81,4 @@ curl -G "https://api.dataxapi.com/v1/xiaohongshu/notes/search" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-461-status-code/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-461-status-code/

@@ -1,6 +1,6 @@
 # Which company is behind a WeChat Official Account? Owner, verification and registration date
 
-1 call: wechat_mp.accounts.owner.get with the account's original ID, at $0.10, gives the owner's name and type (company, government, media, individual…), its registration number such as the unified social credit code, its country or region, the verification and its date, and when the account was registered. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 call: wechat_mp.accounts.owner.get with the account's original ID, at $0.10, gives the owner's name and type (company, government, media, individual…), its registration number such as the unified social credit code, its country or region, the verification and its date, and when the account was registered. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -77,4 +77,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-official-account-owner/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-official-account-owner/

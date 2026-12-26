@@ -1,6 +1,6 @@
 # How does QwenWork get Xiaohongshu, Douyin and WeChat data? Add one connector
 
-4 fields and it reads them: in the QwenWork desktop app, 扩展 → 连接器 on the left → + 添加 → 手动填写配置, server type Streamable HTTP, address https://api.dataxapi.com/mcp, header Authorization set to Bearer and your key; a page of Xiaohongshu note search at $0.02. The free trial covers up to 333 calls; a failed call is not charged.
+4 fields and it reads them: in the QwenWork desktop app, 扩展 → 连接器 on the left → + 添加 → 手动填写配置, server type Streamable HTTP, address https://api.dataxapi.com/mcp, header Authorization set to Bearer and your key; a page of Xiaohongshu note search at $0.02. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -77,4 +77,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/qwenwork-social-media-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/qwenwork-social-media-data/

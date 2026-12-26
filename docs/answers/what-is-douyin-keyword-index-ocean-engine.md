@@ -1,6 +1,6 @@
 # What is the Douyin keyword index (Ocean Engine)?
 
-It is the keyword index of Ocean Engine Trend Insight (巨量算数, Juliang Suanshu), a tool for how attention moves on Douyin and Toutiao. It scores a keyword day by day with a search index and a composite index: scores, not counts. DataXAPI returns them for Douyin, with related keywords, the audience behind a keyword and the tool's topic boards. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+It is the keyword index of Ocean Engine Trend Insight (巨量算数, Juliang Suanshu), a tool for how attention moves on Douyin and Toutiao. It scores a keyword day by day with a search index and a composite index: scores, not counts. DataXAPI returns them for Douyin, with related keywords, the audience behind a keyword and the tool's topic boards. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -84,4 +84,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/what-is-douyin-keyword-index-ocean-engine/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/what-is-douyin-keyword-index-ocean-engine/

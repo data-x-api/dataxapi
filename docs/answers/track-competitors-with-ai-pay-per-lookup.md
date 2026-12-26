@@ -1,6 +1,6 @@
 # How can my AI watch competitors each week without an annual plan?
 
-Give your AI the list of accounts and ask it each week. It reads what each one published and how it did through DataXAPI, paid per lookup, with the data cost at the end. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Give your AI the list of accounts and ask it each week. It reads what each one published and how it did through DataXAPI, paid per lookup, with the data cost at the end. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -78,4 +78,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/track-competitors-with-ai-pay-per-lookup/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/track-competitors-with-ai-pay-per-lookup/

@@ -1,6 +1,6 @@
 # B站 MCP：在 Claude、Cursor 里查 B站视频和评论
 
-DataXAPI 的 MCP 服务里有十几个 B 站接口：视频搜索、视频详情、评论和回复、UP 主和投稿、综合热门和热搜。接进 Claude、Cursor 或 ChatGPT 后用一句话查，每次 $0.002，不用你的账号，也不用处理 wbi 签名。免费试用，最多 333 次；失败不收费。
+DataXAPI 的 MCP 服务里有十几个 B 站接口：视频搜索、视频详情、评论和回复、UP 主和投稿、综合热门和热搜。接进 Claude、Cursor 或 ChatGPT 后用一句话查，每次 $0.002，不用你的账号，也不用处理 wbi 签名。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -74,4 +74,4 @@ npx dataxapi call bilibili.videos.search 'query=机械键盘' --pages 5 --max-sp
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/bilibili-mcp/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/bilibili-mcp/

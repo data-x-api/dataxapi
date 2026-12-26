@@ -1,6 +1,6 @@
 # 网页整页截图用什么 API？给一个网址就出图
 
-把网址传给 DataXAPI 的 web.screenshots.get，返回从顶到底的整页 PNG 和它的宽高，每张 $0.00234，1,000 张 $2.34。不用自己装浏览器、排队和清内存。免费试用，最多 333 次；失败不收费。
+把网址传给 DataXAPI 的 web.screenshots.get，返回从顶到底的整页 PNG 和它的宽高，每张 $0.00234，1,000 张 $2.34。不用自己装浏览器、排队和清内存。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -96,4 +96,4 @@ curl -G "https://api.dataxapi.com/v1/web/screenshots/get" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/website-screenshot-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/website-screenshot-api/

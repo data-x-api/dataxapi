@@ -1,6 +1,6 @@
 # URL to Markdown API: web pages as text an AI can read
 
-Send the address to DataXAPI's web.pages.get and get the title and the text as Markdown, with the description where the page has one: $0.0015 a page, $1.50 for 1,000. With a question and no address yet, google_search.sources.search searches and converts up to five pages in one call. The free trial covers up to 333 calls; a failed call is not charged.
+Send the address to DataXAPI's web.pages.get and get the title and the text as Markdown, with the description where the page has one: $0.0015 a page, $1.50 for 1,000. With a question and no address yet, google_search.sources.search searches and converts up to five pages in one call. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -115,4 +115,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/url-to-markdown-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/url-to-markdown-api/

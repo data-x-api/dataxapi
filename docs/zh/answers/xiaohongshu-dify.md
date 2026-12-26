@@ -1,6 +1,6 @@
 # Dify 怎么接小红书数据（MCP）
 
-在 Dify 的工具、MCP 里添加 https://api.dataxapi.com/mcp，请求头带 Key，Agent 就能读小红书；流程固定的，用工作流的 HTTP 请求节点直接调接口。搜索一页 $0.02。搜一个词、再看 5 篇笔记的评论是 $0.12，模型的费用另算。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+在 Dify 的工具、MCP 里添加 https://api.dataxapi.com/mcp，请求头带 Key，Agent 就能读小红书；流程固定的，用工作流的 HTTP 请求节点直接调接口。搜索一页 $0.02。搜一个词、再看 5 篇笔记的评论是 $0.12，模型的费用另算。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -86,4 +86,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-dify/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-dify/

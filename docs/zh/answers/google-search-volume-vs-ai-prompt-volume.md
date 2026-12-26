@@ -1,6 +1,6 @@
 # 一个词在 Google 被搜多少次，在 AI 里被问多少次？
 
-DataXAPI 两个数都能批量查。以 coffee grinder（咖啡磨豆机）为例，美国近 12 个月 Google 上平均每月搜 10.5 万次，在 AI 助手里估算每月被问 1.2 万次，约是 Google 的 12%。Google 月搜索量一次最多 1,000 个词，$0.162；AI 提问量估算同样一次最多 1,000 个词。免费试用，最多 333 次；失败不收费。
+DataXAPI 两个数都能批量查。以 coffee grinder（咖啡磨豆机）为例，美国近 12 个月 Google 上平均每月搜 10.5 万次，在 AI 助手里估算每月被问 1.2 万次，约是 Google 的 12%。Google 月搜索量一次最多 1,000 个词，$0.162；AI 提问量估算同样一次最多 1,000 个词。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -120,4 +120,4 @@ curl "https://api.dataxapi.com/v1/google_search/keywords/volume/get" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/google-search-volume-vs-ai-prompt-volume/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/google-search-volume-vs-ai-prompt-volume/

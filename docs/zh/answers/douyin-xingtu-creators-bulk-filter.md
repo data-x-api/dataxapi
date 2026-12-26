@@ -1,6 +1,6 @@
 # 星图怎么批量筛达人、看报价
 
-搜 30 页约 600 位达人，$0.12：douyin.xingtu.creators.search 加 view=full，每页 $0.004，带粉丝、类目和两档报价；入围的再用 douyin.xingtu.creators.metrics（$0.004）和 douyin.xingtu.creators.rates.get（$0.04）细看。搜索按昵称里的词匹配，类目要你自己筛。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+搜 30 页约 600 位达人，$0.12：douyin.xingtu.creators.search 加 view=full，每页 $0.004，带粉丝、类目和两档报价；入围的再用 douyin.xingtu.creators.metrics（$0.004）和 douyin.xingtu.creators.rates.get（$0.04）细看。搜索按昵称里的词匹配，类目要你自己筛。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -85,4 +85,4 @@ npx dataxapi call douyin.xingtu.creators.search 'query=美食' --pages 5 --max-s
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-xingtu-creators-bulk-filter/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-xingtu-creators-bulk-filter/

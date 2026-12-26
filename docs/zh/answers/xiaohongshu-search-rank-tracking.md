@@ -1,6 +1,6 @@
 # 小红书笔记搜索排名怎么批量查
 
-对每个关键词调 xiaohongshu.notes.search，在结果里找你的笔记编号，排第几就是这次搜索的名次。一页约 20 篇、$0.02，30 个词每天查一次，看前 20 名，一周 $4.2。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+对每个关键词调 xiaohongshu.notes.search，在结果里找你的笔记编号，排第几就是这次搜索的名次。一页约 20 篇、$0.02，30 个词每天查一次，看前 20 名，一周 $4.2。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -67,4 +67,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-search-rank-tracking/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-search-rank-tracking/

@@ -1,6 +1,6 @@
 # 小红书合作笔记的结案数据（曝光、阅读、涨粉）怎么用 API 取？
 
-1 篇笔记 1 次调用：xiaohongshu.pgy.notes.get 传笔记编号，$0.04，返回蒲公英给这篇笔记的曝光、阅读、点赞、收藏、评论、分享、带来的关注、报备的品牌，以及品牌组件的点击率档位。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 篇笔记 1 次调用：xiaohongshu.pgy.notes.get 传笔记编号，$0.04，返回蒲公英给这篇笔记的曝光、阅读、点赞、收藏、评论、分享、带来的关注、报备的品牌，以及品牌组件的点击率档位。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -79,4 +79,4 @@ npx dataxapi call xiaohongshu.pgy.creators.notes.list 'id=5c0017ef6b58b740c92463
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-sponsored-note-campaign-report/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-sponsored-note-campaign-report/

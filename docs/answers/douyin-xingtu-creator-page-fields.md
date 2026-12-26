@@ -1,6 +1,6 @@
 # Every figure on a Douyin Xingtu creator page: can an API get it? Field by field
 
-11 Xingtu endpoints give the figures of a creator's Xingtu page module by module, from $0.002 a call; the tables below name the field of each. They cover the profile, integrated and custom video rates, expected CPM and CPE, reach, the Xingtu scores, the audience, conversion and the videos. The follower trend day by day and sponsored videos' own figures cannot be had. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+11 Xingtu endpoints give the figures of a creator's Xingtu page module by module, from $0.002 a call; the tables below name the field of each. They cover the profile, integrated and custom video rates, expected CPM and CPE, reach, the Xingtu scores, the audience, conversion and the videos. The follower trend day by day and sponsored videos' own figures cannot be had. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -130,4 +130,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-xingtu-creator-page-fields/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-xingtu-creator-page-fields/

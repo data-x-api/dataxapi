@@ -1,6 +1,6 @@
 # eBay 有查已成交价格的 API 吗？2026 年还能用的办法
 
-eBay 官方没有对外开放的，但用 DataXAPI 能按关键词查全站成交，一次最多 60 条，带成交价和成交时间，每次 $0.006。官方的 Marketplace Insights 目前不对新用户开放，老的 Finding API 已在 2025 年 2 月下线，Browse API 只查在售。免费试用，最多 333 次；失败不收费。
+eBay 官方没有对外开放的，但用 DataXAPI 能按关键词查全站成交，一次最多 60 条，带成交价和成交时间，每次 $0.006。官方的 Marketplace Insights 目前不对新用户开放，老的 Finding API 已在 2025 年 2 月下线，Browse API 只查在售。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -140,4 +140,4 @@ curl -G "https://api.dataxapi.com/v1/ebay/sold/list" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/ebay-sold-listings-api/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/ebay-sold-listings-api/

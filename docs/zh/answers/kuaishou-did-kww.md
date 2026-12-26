@@ -1,6 +1,6 @@
 # 快手 did、kww 是什么
 
-截至 2026 年，did 是快手网页版上的一个 Cookie，kww 是它部分请求上带的值。我们没有查到快手的公开说明；有文章把 did 说成设备编号，有个开源客户端发送的 kww 取自名为 kwfv1 的 Cookie。用数据接口都不用处理：一条视频详情 $0.002。DataXAPI 有十几个快手接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+截至 2026 年，did 是快手网页版上的一个 Cookie，kww 是它部分请求上带的值。我们没有查到快手的公开说明；有文章把 did 说成设备编号，有个开源客户端发送的 kww 取自名为 kwfv1 的 Cookie。用数据接口都不用处理：一条视频详情 $0.002。DataXAPI 有十几个快手接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -76,4 +76,4 @@ npx dataxapi call kuaishou.videos.comments.list 'id=3x5pf8ia4zc76tc' --pages 5 -
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kuaishou-did-kww/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kuaishou-did-kww/

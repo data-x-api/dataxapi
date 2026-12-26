@@ -1,6 +1,6 @@
 # How do I get the comments on someone else's WeChat article? Featured comments and replies by link
 
-1 article link is enough: wechat_mp.articles.comments.list takes the link and gives a page of the article's featured comments, with text, commenter, likes, reply count, time posted, IP location and whether it is pinned, at $0.02 a call; the replies under one comment come from wechat_mp.comments.replies.list, at $0.02. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 article link is enough: wechat_mp.articles.comments.list takes the link and gives a page of the article's featured comments, with text, commenter, likes, reply count, time posted, IP location and whether it is pinned, at $0.02 a call; the replies under one comment come from wechat_mp.comments.replies.list, at $0.02. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -72,4 +72,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-official-account-comments-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-official-account-comments-api/

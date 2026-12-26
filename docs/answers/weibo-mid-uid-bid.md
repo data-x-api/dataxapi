@@ -1,6 +1,6 @@
 # What are Weibo mid, uid and bid?
 
-A uid is a user's number, the digits after weibo.com/u/ (for example 2803301701); a mid is one post's number; a bid is the same post written in letters and digits in its desktop link, the part after weibo.com/uid/. DataXAPI reads a post by its number, or any of its links pasted into url as it is, at $0.002 a call. DataXAPI reads Weibo with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+A uid is a user's number, the digits after weibo.com/u/ (for example 2803301701); a mid is one post's number; a bid is the same post written in letters and digits in its desktop link, the part after weibo.com/uid/. DataXAPI reads a post by its number, or any of its links pasted into url as it is, at $0.002 a call. DataXAPI reads Weibo with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -72,4 +72,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/weibo-mid-uid-bid/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/weibo-mid-uid-bid/

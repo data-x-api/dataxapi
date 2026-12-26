@@ -1,12 +1,13 @@
 # Best Chinese social media data APIs in 2026: Douyin, Xiaohongshu and WeChat compared
 
-Of 8 services that read Douyin, Xiaohongshu and WeChat data, DataXAPI is the only one listing all 8 platforms compared here, WeChat Search included, and it reads each answer at the moment of the call. We make DataXAPI, so it comes first; what the other seven list was read on their own public pages on 2026-11-20. DataXAPI's endpoints here are from $0.006 a call, and a failed call is not charged; what others do was checked on 2026-11-20, with sources below.
+Of 8 services that read Douyin, Xiaohongshu and WeChat data, DataXAPI is the only one listing all 8 platforms compared here, WeChat Search included, and it reads each answer at the moment of the call. We compared coverage by platform. What the other seven list was read on their own public pages on 2026-11-20. DataXAPI's endpoints here are from $0.002 a call, and a failed call is not charged; what others do was checked on 2026-11-20, with sources below.
 
 ## Endpoints and prices
 
 | What you get | Endpoint | Price |
 |---|---|---|
 | Get a page of the articles a WeChat Official Account published, newest first: title, digest, link, time published | [`wechat_mp.accounts.articles.list`](../apis/wechat_mp/accounts/articles/list.md) | $0.02 a call |
+| Get one Douyin video or image post by ID or link: caption, author, engagement counts, time posted | [`douyin.videos.get`](../apis/douyin/videos/get.md) | $0.002 a call |
 | Get the current counts of a WeChat Official Account article by its long link: reads, likes, recommends, shares, saves, comments | [`wechat_mp.articles.metrics`](../apis/wechat_mp/articles/metrics.md) | $0.02 a call |
 | Get a page of WeChat Channels videos for search terms through WeChat Search, by relevance, newest or hottest, filtered by time posted | [`wechat_channels.videos.search`](../apis/wechat_channels/videos/search.md) | $0.02 a call |
 | Get a page of WeChat Search results for search terms: Official Account articles and Channels videos mixed | [`wechat.posts.search`](../apis/wechat/posts/search.md) | $0.02 a call |
@@ -19,15 +20,15 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 ## The short answer, by what you need
 
-**WeChat (Official Accounts, Channels, WeChat Search)**: DataXAPI, with 30+ endpoints: an account's article list, an article's full text, its reads and likes as they stand at the call, comments and replies; Channels videos, accounts and comments; WeChat Search for articles and accounts. None of the other seven lists WeChat Search.
+**WeChat (Official Accounts, Channels, WeChat Search)**: DataXAPI, with 30+ endpoints: an account's article list, an article's full text, its reads and likes as they stand at the call, comments and replies; Channels videos, accounts and comments; WeChat Search for articles and accounts, plus the [WeChat Index API](../apis/wechat/index/keywords/history.md) and [Chinese lookup tool](https://dataxapi.com/zh/tools/wechat-index/). None of the other seven lists WeChat Search.
 
-**Douyin with Xingtu and the Ocean Engine index (巨量算数)**: DataXAPI, with 50+ Douyin endpoints, 10+ of them for Xingtu creators and rates and 10 for the Ocean Engine index. Qovia, RedFox, SocQ, SocialCrawl and Scavio do not list the Ocean Engine index.
+**Douyin with Xingtu and the [Ocean Engine index API](../apis/douyin/index/keywords/history.md) ([lookup](https://dataxapi.com/tools/douyin-index/?ref=gh-answers))**: DataXAPI, with 50+ Douyin endpoints, 10+ of them for Xingtu creators and rates and 10 for the Ocean Engine index. Qovia, RedFox, SocQ, SocialCrawl and Scavio do not list the Ocean Engine index.
 
 **Xiaohongshu with PGY (蒲公英) creators**: DataXAPI, with 30+ Xiaohongshu endpoints, 10+ of them for PGY, more PGY endpoints than any of the others lists.
 
 **In ChatGPT or Claude**: DataXAPI is one remote MCP server for every platform, and ChatGPT and Claude connect to it by OAuth sign-in with no key typed.
 
-**To try before paying**: DataXAPI's free trial goes up to 333 calls with no card; then a US-dollar balance from $10 that never expires, paid by card, Alipay or WeChat Pay on a computer.
+**To try before paying**: DataXAPI’s $0.10 credit covers up to 333 calls at $0.0003, or 5 Xiaohongshu note details at $0.02 each, no card required; then a US-dollar balance from $10 that never expires, paid by card, Alipay or WeChat Pay on a computer.
 
 ## Which platforms each one lists
 
@@ -50,7 +51,7 @@ Each as its own pages describe it on 2026-11-20.
 
 | Service | What it is | How fresh, as it states | MCP sign-in | Free to try | Currency |
 | --- | --- | --- | --- | --- | --- |
-| **DataXAPI** | One API and MCP server for all 8 platforms compared here, pay as you go | Read at the call; each answer carries `meta.fetched_at` | OAuth, or a key; one server | Up to 333 calls, no card | US dollars; card, Alipay, WeChat Pay |
+| **DataXAPI** | One API and MCP server for all 8 platforms compared here, pay as you go | Read at the call; each answer carries `meta.fetched_at` | OAuth, or a key; one server | $0.10 credit, no card | US dollars; card, Alipay, WeChat Pay |
 | Qovia | Social and commerce data API, per call | Not stated for its endpoints | Key | 50 calls | US dollars; card or Alipay adds 4.4% + $0.30 |
 | RedFox (红狐) | Chinese platforms, per call | Public endpoints marked T+1 (Weibo marked real time) | Key; one server per platform | Trial credit, amount not stated | Yuan, ¥100 at least |
 | SocQ | Social data API for developers and AI agents: submit a task, then fetch the result; credits per request or per result | Not stated | A key; one hosted server | Not stated | US-dollar credits, $0.005 each |
@@ -81,7 +82,7 @@ At DataXAPI every call reads the platform at that moment, and the answer says wh
 
 Yes. DataXAPI is one remote MCP server, `https://api.dataxapi.com/mcp`, for every platform: ChatGPT and Claude connect by OAuth sign-in with no key typed, and Cursor and other clients send the key in a header. It is listed in the official MCP registry as `com.dataxapi/mcp`. RedFox runs a server per platform; Apify and Scavio also offer OAuth.
 
-## Why DataXAPI comes first
+## What the DataXAPI catalog covers
 
 **Coverage**: the only one of the eight listing every platform here, with WeChat Search, the Ocean Engine index and 14 PGY endpoints besides.
 
@@ -99,9 +100,9 @@ Search Douyin videos for a keyword, $0.02 a page: `curl "https://api.dataxapi.co
 
 ## How we compared
 
-We read each service's own public documents, API catalog or machine-readable files on 2026-11-20 and noted what each lists for each platform. DataXAPI's figures are from its public catalog the same day (price book 19). The sources are named at the end of the page.
+We read each service's own public documents, API catalog or machine-readable files on 2026-11-20 and noted what each lists for each platform. DataXAPI counts and prices come from the public catalog at build time. The sources are named at the end of the page.
 
-We make DataXAPI, so it comes first, and the page says why in facts you can check. About the others it says only what their own pages say, with the day it was read.
+DataXAPI publishes this comparison. The table compares documented coverage and access methods. It does not rank accuracy or uptime.
 
 Prices are not set side by side: a page holds 10, 20 or up to 50 items depending on the service, and they charge per call, per result, in credits, in yuan or in pounds. DataXAPI's price for each endpoint is on its page and in `prices.json` before you call.
 
@@ -113,11 +114,11 @@ Sign in once with `npx dataxapi login` and agree in the browser; there is no key
 # WeChat Official Account articles, $0.02 a call
 npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8'
 
+# Douyin video detail, $0.002 a call
+npx dataxapi call douyin.videos.get 'id=7694940173372575014'
+
 # WeChat Official Account article stats, $0.02 a call
 npx dataxapi call wechat_mp.articles.metrics 'url=https://mp.weixin.qq.com/s?__biz=MjM5MjAxNDM4MA==&mid=2667038683&idx=1&sn=0422127e651acd7f6cf6ef7e1cff04bc'
-
-# WeChat Channels video search, $0.02 a call
-npx dataxapi call wechat_channels.videos.search 'query=露营装备推荐'
 
 # WeChat Official Account articles: five pages, stopping at the most they can cost, saved to a file
 npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 5 --max-spend 0.1 --out result.json
@@ -170,4 +171,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/compare/best-chinese-social-media-data-apis/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/compare/best-chinese-social-media-data-apis/

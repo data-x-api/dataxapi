@@ -1,6 +1,6 @@
 # DataXAPI 可靠吗、靠谱吗？能自己核对的事实
 
-能核对、能控制的有 5 项：失败不收费，状态页公开，每把 Key 能设金额上限，X-Max-Price 能限定一次调用最多花多少，Idempotency-Key 防止同一次调用扣两次。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+能核对、能控制的有 5 项：失败不收费，状态页公开，每把 Key 能设金额上限，X-Max-Price 能限定一次调用最多花多少，Idempotency-Key 防止同一次调用扣两次。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -14,7 +14,7 @@
 
 ## 能核对、能控制的
 
-这些都可以先用试用金试，再决定充不充值。
+可以先用试用金核对。[公开状态页](https://dataxapi.com/zh/status/?ref=gh-answers)统计近 30 天接口能接收调用的时间占比。按[服务条款](https://dataxapi.com/zh/terms/?ref=gh-answers)，没有可用性 SLA，服务中断不自动赔付。
 
 | 是什么 | 怎么用 |
 | --- | --- |
@@ -86,4 +86,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/is-dataxapi-reliable/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/is-dataxapi-reliable/

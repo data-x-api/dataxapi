@@ -1,6 +1,6 @@
 # wechat-article-exporter has stopped: what else exports WeChat articles in bulk?
 
-wechat-article-exporter stopped on 2026-07-30 and its site went down in October; its author says the interface it stood on was closed. To do it in bulk or on a schedule, use a data API: no account of yours and no scan to log in, paid per call. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+wechat-article-exporter stopped on 2026-07-30 and its site went down in October; its author says the interface it stood on was closed. To do it in bulk or on a schedule, use a data API: no account of yours and no scan to log in, paid per call. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -79,4 +79,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-article-exporter-alternative/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-article-exporter-alternative/

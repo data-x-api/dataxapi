@@ -1,6 +1,6 @@
 # Trustpilot, Yelp, Tripadvisor and Airbnb reviews API
 
-On Yelp's own API, plans with reviews start at $299 a month, for up to 3 excerpts per business. DataXAPI returns full reviews from all four with one key: Yelp $0.0003 for 10, Tripadvisor $0.0009 for 20, Trustpilot $0.002 for 20, Airbnb $0.003 for 20. The free trial covers up to 333 calls; a failed call is not charged.
+On Yelp's own API, plans with reviews start at $299 a month, for up to 3 excerpts per business. DataXAPI returns full reviews from all four with one key: Yelp $0.0003 for 10, Tripadvisor $0.0009 for 20, Trustpilot $0.002 for 20, Airbnb $0.003 for 20. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -121,4 +121,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/trustpilot-yelp-tripadvisor-reviews-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/trustpilot-yelp-tripadvisor-reviews-api/

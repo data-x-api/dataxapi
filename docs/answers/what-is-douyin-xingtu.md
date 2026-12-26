@@ -1,6 +1,6 @@
 # What is Douyin Xingtu?
 
-Xingtu (巨量星图, xingtu.cn) is Douyin's own marketplace for sponsored content, where brands and agencies find creators, see their rates and figures, and place orders. DataXAPI reads creators' Xingtu profiles, rate cards, audiences, performance and scores by Xingtu creator ID. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Xingtu (巨量星图, xingtu.cn) is Douyin's own marketplace for sponsored content, where brands and agencies find creators, see their rates and figures, and place orders. DataXAPI reads creators' Xingtu profiles, rate cards, audiences, performance and scores by Xingtu creator ID. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -84,4 +84,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/what-is-douyin-xingtu/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/what-is-douyin-xingtu/

@@ -1,6 +1,6 @@
 # 怎么用 AI 给账号做诊断和复盘
 
-1 个抖音账号复盘一次约 $0.026：douyin.users.get 取资料，douyin.users.videos.list 取最新约 20 条视频，douyin.users.history 取 7 天或 30 天的变化，douyin.videos.metrics 取 10 条的播放数。小红书用 xiaohongshu.users.notes.list，一页 $0.02。数字由接口给，AI 来读，你来核对它的判断。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+1 个抖音账号复盘一次约 $0.026：douyin.users.get 取资料，douyin.users.videos.list 取最新约 20 条视频，douyin.users.history 取 7 天或 30 天的变化，douyin.videos.metrics 取 10 条的播放数。小红书用 xiaohongshu.users.notes.list，一页 $0.02。数字由接口给，AI 来读，你来核对它的判断。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -101,4 +101,4 @@ npx dataxapi call douyin.users.videos.list 'id=MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/ai-account-audit-and-review/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/ai-account-audit-and-review/

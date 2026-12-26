@@ -1,6 +1,6 @@
 # 巨量算数关键词指数是什么、能拿到什么？
 
-巨量算数是巨量引擎的内容消费趋势工具，关键词指数是它给一个词按天打的分：搜索指数和综合指数，都是分数，不是次数。DataXAPI 能取抖音端的逐日指数、关联词、搜索人群画像和热点榜，不用登录巨量算数。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+巨量算数是巨量引擎的内容消费趋势工具，关键词指数是它给一个词按天打的分：搜索指数和综合指数，都是分数，不是次数。DataXAPI 能取抖音端的逐日指数、关联词、搜索人群画像和热点榜，不用登录巨量算数。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -84,4 +84,4 @@ npx dataxapi call douyin.index.keywords.audience.get 'keyword=咖啡' 'since=202
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/what-is-douyin-keyword-index-ocean-engine/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/what-is-douyin-keyword-index-ocean-engine/

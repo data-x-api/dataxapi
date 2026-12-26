@@ -1,6 +1,6 @@
 # Website traffic API: total visits vs search traffic
 
-DataXAPI returns a site's total visits and channels for $0.002 a domain, $2.00 for 1,000, and its Google organic traffic and backlinks for $0.0075. They are two different numbers, similarweb.sites.metrics and seo.domains.metrics, and both are estimates. The free trial covers up to 333 calls; a failed call is not charged.
+DataXAPI returns a site's total visits and channels for $0.002 a domain, $2.00 for 1,000, and its Google organic traffic and backlinks for $0.0075. They are two different numbers, similarweb.sites.metrics and seo.domains.metrics, and both are estimates. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -143,4 +143,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/website-traffic-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/website-traffic-api/

@@ -6,9 +6,9 @@
 
 ## 复制这段提示词
 
-> 读 https://dataxapi.com/agents.md，在这个 agent 里帮我接好 DataXAPI。我的 API Key 是 dx_…，之后所有 DataXAPI 的调用都用它。
+> 读 https://dataxapi.com/zh/agents.md，在这个 agent 里帮我接好 DataXAPI。我的 API Key 是 dx_…，之后所有 DataXAPI 的调用都用它。
 
-贴给你的 AI. 它会去读提示词指向的那一页，自己接好。 Claude Code、Cursor、Codex、n8n、Cherry Studio、Trae、扣子 Coze、Dify、ChatGPT、Claude、飞书 都有接入步骤.
+贴给你的 AI. 它会去读提示词指向的那一页，自己接好。 WorkBuddy、Claude Code、Cursor、Codex、n8n、Cherry Studio、Trae、扣子 Coze、Dify、ChatGPT、Claude、飞书 都有接入步骤.
 
 现在问点什么：
 
@@ -91,6 +91,7 @@
 
 每个客户端的接入步骤，最后连的都是同一个地址： `https://api.dataxapi.com/mcp`
 
+- [WorkBuddy 的接入步骤](https://dataxapi.com/zh/integrations/workbuddy/) (4 项)
 - [Claude Code 的接入步骤](https://dataxapi.com/zh/integrations/claude-code/) (1 条命令)
 - [Cursor 的接入步骤](https://dataxapi.com/zh/integrations/cursor/) (1 条命令)
 - [Codex 的接入步骤](https://dataxapi.com/zh/integrations/codex/) (1 条命令)
@@ -139,4 +140,4 @@ ChatGPT 和 Claude 网页版连接器不用安装命令行工具。Claude Code�
 
 ---
 
-按目录修订号 2ab257e9aaf88344、价目版本 161生成。 [网页版](https://dataxapi.com/zh/mcp/)
+按目录修订号 bcc5f20474afd972、价目版本 169生成。 [网页版](https://dataxapi.com/zh/mcp/)

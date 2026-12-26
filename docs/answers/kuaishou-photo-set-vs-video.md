@@ -1,6 +1,6 @@
 # Is a Kuaishou post a video or a photo set? Telling them apart by API
 
-1 field tells: type is video for a video and image for a photo set, in kuaishou.videos.get ($0.002 a call), the search and a user's posts. A video also has its length, ext.duration in seconds; a photo set has none. DataXAPI reads Kuaishou with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 field tells: type is video for a video and image for a photo set, in kuaishou.videos.get ($0.002 a call), the search and a user's posts. A video also has its length, ext.duration in seconds; a photo set has none. DataXAPI reads Kuaishou with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -70,4 +70,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/kuaishou-photo-set-vs-video/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/kuaishou-photo-set-vs-video/

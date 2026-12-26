@@ -1,6 +1,6 @@
 # Is a WeChat article the headline or a second article? Telling them apart by API
 
-1 field tells: ext.position is 1 for the headline and 2 or more for a second article, in every item of wechat_mp.accounts.articles.list ($0.02 a page). One article by link, wechat_mp.articles.get, has it too. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+1 field tells: ext.position is 1 for the headline and 2 or more for a second article, in every item of wechat_mp.accounts.articles.list ($0.02 a page). One article by link, wechat_mp.articles.get, has it too. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -67,4 +67,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/wechat-article-headline-position/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/wechat-article-headline-position/

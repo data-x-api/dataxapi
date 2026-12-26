@@ -1,6 +1,6 @@
 # My Xiaohongshu scraper keeps getting blocked: what does keeping it up cost against paying per call?
 
-30 keywords searched once a day come to $18 a month at $0.02 a page, with no account, cookie or proxy of yours. A scraper of your own has no fee per call: what it costs is accounts, proxies, a server and the hours of repair each time it is blocked. Add those up for a month and divide by the price, and you have the number of calls where the two meet. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+30 keywords searched once a day come to $18 a month at $0.02 a page, with no account, cookie or proxy of yours. A scraper of your own has no fee per call: what it costs is accounts, proxies, a server and the hours of repair each time it is blocked. Add those up for a month and divide by the price, and you have the number of calls where the two meet. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -93,4 +93,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-scraper-blocked-cost/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-scraper-blocked-cost/

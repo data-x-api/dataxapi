@@ -1,6 +1,6 @@
 # 快手作品 ID、用户 ID 怎么找？短链接怎么转
 
-作品编号是作品网页链接 kuaishou.com/short-video/ 后面 3x 开头的那一段；用户编号是一串数字，不是快手号。手里只有 v.kuaishou.com 短链接或整段分享文字，原样交给 DataXAPI 的作品详情接口就行，一次 $0.002，返回里带作品编号和作者编号。DataXAPI 有十几个快手接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+作品编号是作品网页链接 kuaishou.com/short-video/ 后面 3x 开头的那一段；用户编号是一串数字，不是快手号。手里只有 v.kuaishou.com 短链接或整段分享文字，原样交给 DataXAPI 的作品详情接口就行，一次 $0.002，返回里带作品编号和作者编号。DataXAPI 有十几个快手接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -74,4 +74,4 @@ npx dataxapi call kuaishou.users.search 'query=人民日报' --pages 5 --max-spe
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kuaishou-video-user-id/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kuaishou-video-user-id/

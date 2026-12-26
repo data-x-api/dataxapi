@@ -1,6 +1,6 @@
 # 抖音搜索指数等于搜索次数吗？
 
-不等于。巨量算数在自己的指标说明里写明，“搜索指数并不等于实际搜索量”：它是平台把这个词和相关内容的搜索量加权求和算出的分数。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+不等于。巨量算数在自己的指标说明里写明，“搜索指数并不等于实际搜索量”：它是平台把这个词和相关内容的搜索量加权求和算出的分数。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -66,4 +66,4 @@ npx dataxapi call douyin.index.trends.list
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-search-index-vs-search-count/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-search-index-vs-search-count/

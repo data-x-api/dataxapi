@@ -1,6 +1,6 @@
 # 抖音 MCP：在 Claude、Cursor 里查抖音视频和评论
 
-DataXAPI 的 MCP 服务里有 50 多个抖音接口：视频搜索、视频详情、评论和回复、账号作品、热榜、巨量算数和星图达人。接进 Claude、Cursor 或 ChatGPT 后用一句话查，不用你的抖音账号，视频搜索一页 $0.02。免费试用，最多 333 次；失败不收费。
+DataXAPI 的 MCP 服务里有 50 多个抖音接口：视频搜索、视频详情、评论和回复、账号作品、热榜、巨量算数和星图达人。接进 Claude、Cursor 或 ChatGPT 后用一句话查，不用你的抖音账号，视频搜索一页 $0.02。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -76,4 +76,4 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-mcp/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-mcp/

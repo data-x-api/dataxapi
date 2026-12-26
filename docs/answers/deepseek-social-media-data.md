@@ -1,6 +1,6 @@
 # Can DeepSeek get Douyin, Xiaohongshu and WeChat data? Two ways to have it call the endpoints
 
-2 ways: add an MCP client in DeepSeek Harness, or, in a client that takes both MCP and a DeepSeek model, connect DataXAPI at https://api.dataxapi.com/mcp; DeepSeek then reads the platforms' public data as it is now, paid per call, a page of Douyin video search at $0.02. The free trial covers up to 333 calls; a failed call is not charged.
+2 ways: add an MCP client in DeepSeek Harness, or, in a client that takes both MCP and a DeepSeek model, connect DataXAPI at https://api.dataxapi.com/mcp; DeepSeek then reads the platforms' public data as it is now, paid per call, a page of Douyin video search at $0.02. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -77,4 +77,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/deepseek-social-media-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/deepseek-social-media-data/

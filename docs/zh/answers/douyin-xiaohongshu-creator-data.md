@@ -1,6 +1,6 @@
 # 抖音、小红书达人数据怎么批量取？KOL 资料、作品和报价
 
-抖音的达人报价、粉丝画像和传播数据在星图，小红书的在蒲公英，两边的后台都要商家账号，一个个点。DataXAPI 一把 Key 批量取：星图达人报价一位 $0.04，蒲公英博主详情一位 $0.04，不用你的星图和蒲公英账号。免费试用，最多 333 次；失败不收费。
+抖音的达人报价、粉丝画像和传播数据在星图，小红书的在蒲公英，两边的后台都要商家账号，一个个点。DataXAPI 一把 Key 批量取：星图达人报价一位 $0.04，蒲公英博主详情一位 $0.04，不用你的星图和蒲公英账号。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -93,4 +93,4 @@ npx dataxapi call douyin.xingtu.creators.search 'query=美食' --pages 5 --max-s
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-xiaohongshu-creator-data/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-xiaohongshu-creator-data/

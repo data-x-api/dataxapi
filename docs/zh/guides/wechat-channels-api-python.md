@@ -1,6 +1,6 @@
 # 视频号有 API 吗？用 Python 取账号作品和评论
 
-微信没有给开发者读别人视频号作品和评论的接口；要用程序读，用第三方数据接口。下面用 DataXAPI 的 Python SDK 演示，免费试用，最多 333 次。用 3 个接口：微信视频号账号搜索 → 微信视频号用户作品 → 微信视频号作品评论。下面的示例一共 8 次调用，合计 $0.2；失败的调用不收费。
+微信没有给开发者读别人视频号作品和评论的接口；要用程序读，用第三方数据接口。下面用 DataXAPI 的 Python SDK 演示，按第一步的接口单价，试用金够调 1 次。用 3 个接口：微信视频号账号搜索 → 微信视频号用户作品 → 微信视频号作品评论。下面的示例一共 8 次调用，合计 $0.2；失败的调用不收费。
 
 按名称找到视频号，取它最近两页作品，再取前 5 条的评论，写进一张 CSV：作品文案、点赞数、评论正文、评论点赞数、时间。
 
@@ -150,4 +150,4 @@ npx dataxapi call wechat_channels.users.videos.list 'id=v2_060000231003b20faec8c
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/wechat-channels-api-python/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/wechat-channels-api-python/

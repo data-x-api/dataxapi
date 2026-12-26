@@ -1,6 +1,6 @@
 # Which AI assistants can you query by API? Full list
 
-All the ones people use, in China and elsewhere. DataXAPI reaches over 40 AI entries with one key: the phone apps and websites of Doubao, Yuanbao, DeepSeek, Qwen and ERNIE, the Kimi app, and ChatGPT, Gemini, Perplexity, Grok, Copilot, Google AI Overviews and more. You get the answer people see and the URLs it cites, from any of 31 Chinese provinces or over 200 countries and territories, with a full screenshot if you ask. ChatGPT is $0.00216 an answer and the Doubao app $0.02292. The free trial covers up to 333 calls; a failed call is not charged.
+All the ones people use, in China and elsewhere. DataXAPI reaches over 40 AI entries with one key: the phone apps and websites of Doubao, Yuanbao, DeepSeek, Qwen and ERNIE, the Kimi app, and ChatGPT, Gemini, Perplexity, Grok, Copilot, Google AI Overviews and more. You get the answer people see and the URLs it cites, from any of 31 Chinese provinces or over 200 countries and territories, with a full screenshot if you ask. ChatGPT is $0.00216 an answer and the Doubao app $0.02292. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -130,4 +130,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/which-ai-assistants-have-an-answers-api/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/which-ai-assistants-have-an-answers-api/

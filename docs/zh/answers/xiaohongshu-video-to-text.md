@@ -1,6 +1,6 @@
 # 小红书视频怎么转文字？用平台字幕直接拿文字稿
 
-1 个接口就够，不用自己做语音识别：小红书会给视频生成中文字幕，xiaohongshu.videos.get 一次 $0.02 把字幕文件地址（ext.subtitle_url，SRT 格式）连同视频一起返回，下载后去掉时间轴就是文字稿。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+1 个接口就够，不用自己做语音识别：小红书会给视频生成中文字幕，xiaohongshu.videos.get 一次 $0.02 把字幕文件地址（ext.subtitle_url，SRT 格式）连同视频一起返回，下载后去掉时间轴就是文字稿。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -170,4 +170,4 @@ curl -G "https://api.dataxapi.com/v1/xiaohongshu/videos/transcript/get" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-video-to-text/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-video-to-text/

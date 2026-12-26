@@ -1,6 +1,6 @@
 # Xiaohongshu PGY or Douyin Xingtu: how they differ, and their creator data side by side
 
-2 platforms, each its own: PGY is Xiaohongshu's creator collaboration platform and Xingtu Douyin's, and their rates, CPMs and audiences are counted differently. Both can be read by creator ID: a PGY creator at $0.04 a call, a Xingtu creator at $0.004; the table below sets their fields side by side. The free trial covers up to 333 calls; a failed call is not charged.
+2 platforms, each its own: PGY is Xiaohongshu's creator collaboration platform and Xingtu Douyin's, and their rates, CPMs and audiences are counted differently. Both can be read by creator ID: a PGY creator at $0.04 a call, a Xingtu creator at $0.004; the table below sets their fields side by side. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -74,4 +74,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-pgy-vs-douyin-xingtu/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-pgy-vs-douyin-xingtu/

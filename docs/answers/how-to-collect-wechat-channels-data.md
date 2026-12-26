@@ -1,6 +1,6 @@
 # How do I collect WeChat Channels data? The Channels assistant, WeChat Search and data APIs
 
-4 ways: your own account's numbers are in the Channels assistant; other people's videos you watch in WeChat or find in WeChat Search; collecting them yourself means imitating the WeChat client, a high bar; in quantity or on a schedule, use a data API. With DataXAPI a page of about 15 of an account's videos is $0.02, and a video's likes, comments, shares and saves $0.015, with no WeChat account of yours. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+4 ways: your own account's numbers are in the Channels assistant; other people's videos you watch in WeChat or find in WeChat Search; collecting them yourself means imitating the WeChat client, a high bar; in quantity or on a schedule, use a data API. With DataXAPI a page of about 15 of an account's videos is $0.02, and a video's likes, comments, shares and saves $0.015, with no WeChat account of yours. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -148,4 +148,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/how-to-collect-wechat-channels-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/how-to-collect-wechat-channels-data/

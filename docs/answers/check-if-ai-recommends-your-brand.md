@@ -1,6 +1,6 @@
 # How to check whether AI recommends your brand, with an API
 
-DataXAPI is an API for this: it puts your questions to ChatGPT, Gemini, Perplexity, Doubao or DeepSeek and returns the full answer with every source. Send 30 to 100 questions customers ask that do not name you, the same set each time, and record three things apart: whether the answer names you, whether it recommends you, and whether it cites your site. 30 questions on ChatGPT come to $0.0648 and 100 to $0.216. The free trial covers up to 333 calls; a failed call is not charged.
+DataXAPI is an API for this: it puts your questions to ChatGPT, Gemini, Perplexity, Doubao or DeepSeek and returns the full answer with every source. Send 30 to 100 questions customers ask that do not name you, the same set each time, and record three things apart: whether the answer names you, whether it recommends you, and whether it cites your site. 30 questions on ChatGPT come to $0.0648 and 100 to $0.216. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -100,4 +100,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/check-if-ai-recommends-your-brand/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/check-if-ai-recommends-your-brand/

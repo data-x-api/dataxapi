@@ -1,6 +1,6 @@
 # 微博 432 错误是什么意思
 
-432 是用户反馈的微博移动端接口（m.weibo.cn）返回的 HTTP 状态码，显示为 432 Client Error。我们没有查到微博的公开说明；weibo-crawler 的作者认为是被暂时限制，或者是 Cookie 的问题。用数据接口不用处理它：账号的微博一页 $0.002，不用你的 Cookie。DataXAPI 有十几个微博接口，一次 $0.002 起，失败不收费；免费试用，最多 333 次。
+432 是用户反馈的微博移动端接口（m.weibo.cn）返回的 HTTP 状态码，显示为 432 Client Error。我们没有查到微博的公开说明；weibo-crawler 的作者认为是被暂时限制，或者是 Cookie 的问题。用数据接口不用处理它：账号的微博一页 $0.002，不用你的 Cookie。DataXAPI 有十几个微博接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -82,4 +82,4 @@ curl -G "https://api.dataxapi.com/v1/weibo/users/posts/list" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/weibo-432-client-error/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/weibo-432-client-error/

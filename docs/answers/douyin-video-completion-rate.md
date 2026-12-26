@@ -1,6 +1,6 @@
 # Douyin video completion rate and plays: Xingtu's video report by API
 
-Call douyin.xingtu.videos.get with the video's ID or link, at $0.004 a call: it returns Xingtu's report on the video, with plays, completion rate, interaction rate, likes, comments, shares, saves and length. Only for videos Xingtu covers, mostly its creators'. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+Call douyin.xingtu.videos.get with the video's ID or link, at $0.004 a call: it returns Xingtu's report on the video, with plays, completion rate, interaction rate, likes, comments, shares, saves and length. Only for videos Xingtu covers, mostly its creators'. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -80,4 +80,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-video-completion-rate/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-video-completion-rate/

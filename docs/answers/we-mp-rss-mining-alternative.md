@@ -1,6 +1,6 @@
 # A miner turned up in a we-mp-rss container: what now for WeChat RSS?
 
-On 2026-10-31 a user found a mining process in a we-mp-rss container, using about 7 CPU cores; how it got in is not established. To stop running a container and scanning a code, an Official Account's latest articles come from one call at $0.02, and you make the RSS from those. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+On 2026-10-31 a user found a mining process in a we-mp-rss container, using about 7 CPU cores; how it got in is not established. To stop running a container and scanning a code, an Official Account's latest articles come from one call at $0.02, and you make the RSS from those. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -73,4 +73,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/we-mp-rss-mining-alternative/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/we-mp-rss-mining-alternative/

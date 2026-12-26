@@ -1,6 +1,6 @@
 # 公众号历史文章怎么批量导出
 
-微信官方接口只能读你自己运营的号，老教程里走公众号后台的办法在 2026 年 7 月后也大多失效了。现在要批量导出别人公众号的历史文章，用 DataXAPI 一把 Key 走完：按原始编号取文章列表，按链接取全文，需要的话再取阅读数和评论。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费；免费试用，最多 333 次。
+微信官方接口只能读你自己运营的号，老教程里走公众号后台的办法在 2026 年 7 月后也大多失效了。现在要批量导出别人公众号的历史文章，用 DataXAPI 一把 Key 走完：按原始编号取文章列表，按链接取全文，需要的话再取阅读数和评论。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -132,4 +132,4 @@ npx dataxapi call wechat.accounts.search 'query=36氪' --pages 5 --max-spend 0.1
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-wechat-history-articles/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-wechat-history-articles/

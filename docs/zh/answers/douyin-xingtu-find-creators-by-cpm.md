@@ -1,6 +1,6 @@
 # 星图怎么按 CPM 找达人？筛出 CPM 低的抖音达人
 
-1 次搜索就能筛：douyin.xingtu.creators.search 传昵称里的词，加 cpm_max（预期 CPM 不高于多少元）和 sort=lowest_cpm（CPM 从低到高），还可以按粉丝数和性别筛，每页 20 位、$0.004。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+1 次搜索就能筛：douyin.xingtu.creators.search 传昵称里的词，加 cpm_max（预期 CPM 不高于多少元）和 sort=lowest_cpm（CPM 从低到高），还可以按粉丝数和性别筛，每页 20 位、$0.004。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -66,4 +66,4 @@ npx dataxapi call douyin.xingtu.creators.search 'query=美食' --pages 5 --max-s
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-xingtu-find-creators-by-cpm/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-xingtu-find-creators-by-cpm/

@@ -1,6 +1,6 @@
 # WeChat Official Account articles API in Python: history and reads (third-party)
 
-WeChat's own Official Account API works only on your own account, and from July 2025 individual and unverified accounts lose even the list of published articles; there is no endpoint for reading another account. To read any account's articles and reads, use a third-party data API. Below it is done with DataXAPI's Python SDK; the free trial covers up to 333 calls. 3 endpoints do it: WeChat Official Account live search → WeChat Official Account articles → WeChat Official Account article stats. The worked example below is 34 calls and costs $0.68 in all; a failed call is not charged.
+WeChat's own Official Account API works only on your own account, and from July 2025 individual and unverified accounts lose even the list of published articles; there is no endpoint for reading another account. To read any account's articles and reads, use a third-party data API. Below it is done with DataXAPI's Python SDK; the trial covers 5 calls at the first endpoint’s price. 3 endpoints do it: WeChat Official Account live search → WeChat Official Account articles → WeChat Official Account article stats. The worked example below is 34 calls and costs $0.68 in all; a failed call is not charged.
 
 Find an account by name, take its last 3 pages of articles, then each article's reads, likes and shares, into one CSV.
 
@@ -160,4 +160,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/wechat-official-account-api-python/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/guides/wechat-official-account-api-python/

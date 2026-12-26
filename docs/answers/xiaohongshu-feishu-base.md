@@ -1,6 +1,6 @@
 # How do I sync Xiaohongshu note data to a Feishu Base?
 
-With 1 “Send HTTP request” step in a Base automation you can call DataXAPI: when a row with a note link is added, read its title, likes, comments and favorites and write them back to that row, at $0.02 a note. Feishu says this step is meant for developers, and a search result cannot be split into rows there. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+With 1 “Send HTTP request” step in a Base automation you can call DataXAPI: when a row with a note link is added, read its title, likes, comments and favorites and write them back to that row, at $0.02 a note. Feishu says this step is meant for developers, and a search result cannot be split into rows there. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -91,4 +91,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/xiaohongshu-feishu-base/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-feishu-base/

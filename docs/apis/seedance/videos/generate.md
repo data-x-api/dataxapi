@@ -31,14 +31,46 @@ The first 8 rows of a response recorded 2026-12-19 18:16 UTC.
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `version` | text | Yes | Model version. Values: `2_0`, `2_0_fast`, `2_0_mini`, `2_5`, `2_5_flash`, `2_6`, `2_6_flash`. Example: `2_0`. |
+| `version` | text | Yes | Also accepts 2.0, seedance-2.0, 2.0-fast, seedance-2.0-fast, 2.0-mini, seedance-2.0-mini, 2.5, seedance-2.5, 2.5-flash, seedance-2.5-flash, 2.6, seedance-2.6, 2.6-flash, seedance-2.6-flash. Values: `2_0`, `2_0_fast`, `2_0_mini`, `2_5`, `2_5_flash`, `2_6`, `2_6_flash`. Example: `2_0`. |
 | `prompt` | text | Yes | Describe the result in up to 4000 characters. Example: `A blue ceramic cup on a plain white table in soft daylight.`. |
 | `resolution` | text |  | Video resolution. Values: `480p`, `720p` (default), `1080p`, `4k`. Example: `720p`. |
-| `image_urls` | list of text |  | Public HTTPS URLs of the first or first and last frames. Example: `["https://example.org/image.jpg"]`. |
-| `ratio` | text |  | 16:9 or 9:16, also 1:1, 4:3 or 3:4 for images. Example: `16:9`. |
-| `seconds` | text |  | Whole seconds supported by the version, default 5. Example: `5`. |
+| `image_urls` | list of text |  | HTTPS URLs or uploaded refs for the first or first and last frames. Example: `["https://example.org/image.jpg"]`. |
+| `ratio` | text |  | Aspect ratio 16:9, 9:16. Example: `16:9`. |
+| `seconds` | text |  | Whole seconds as an integer or string, default 5. Example: `5`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
+
+POST the prompt and settings to order. Use repeat for 1 to 20 separately billed items. X-Max-Price caps the total in USD. Orders above the cap hold nothing. Omit it to accept current prices. held is the outstanding hold and max_charge is the most you can pay.
+
+Videos return a job ID immediately.
+
+GET /v1/jobs/{job_id} for progress. GET each delivered item's result path and download data.item.url.
+
+Save a new Idempotency-Key for each order. If the response is lost, repeat the same request with that key or GET /v1/jobs?idempotency_key=YOUR_KEY. Without a key each request buys a new job. Check the console call log by time and endpoint before sending again.
+
+In MCP, use call with the prompt and settings. Images wait 40 seconds by default (45 maximum). Above $1 total, omitting max_price returns a quote and a call to confirm.
+
+To check the price first, POST /v1/jobs/quote for free. To buy, send only quote_ref with Idempotency-Key and X-Max-Price headers.
+
+Choose a local image in the console or POST file bytes to /v1/reference-images with Content-Type image/jpeg, image/png or image/webp. Limit 4 MiB each, 1,000 images and 2 GiB per account per 24 hours. Use data.ref in image_urls on the same account before quote_before. Images expire after 24 hours. Keep files and form fields within 24 MiB per generation. Data URIs in image_urls allow 3 MiB decoded in total per request. MCP accepts HTTPS links or refs only.
+
+curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DATAXAPI_API_KEY" -H "Content-Type: image/jpeg" --data-binary @photo.jpg
+
+2_0 · 480p/720p/1080p/4k · 16:9/9:16 · 4–15 s · optional first or first and last frames · 32 min processing limit
+
+2_0_fast · 480p/720p · 16:9/9:16 · 4–15 s · optional first or first and last frames · 32 min processing limit
+
+2_0_mini · 480p/720p · 16:9/9:16 · 4–15 s · optional first or first and last frames · 32 min processing limit
+
+2_5 · 480p/720p/1080p/4k · 16:9/9:16 · 4–15 s · optional first or first and last frames · 32 min processing limit
+
+2_5_flash · 480p/720p · 16:9/9:16 · 4–15 s · optional first or first and last frames · 32 min processing limit
+
+2_6 · 720p/1080p/4k · 16:9/9:16 · 4–30 s · optional first or first and last frames · 32 min processing limit
+
+2_6_flash · 720p/1080p · 16:9/9:16 · 4–30 s · optional first or first and last frames · 32 min processing limit
+
+How long does it take? Usually 3 to 5 minutes.
 
 Every request to this endpoint is a POST, with its parameters in the JSON body.
 
@@ -97,9 +129,10 @@ One object per call: there is nothing to page.
 | --- | --- |
 | A result with data | from $0.03402 per second, depending on settings |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $30.3264 (send `X-Max-Price` to refuse anything above your own limit) |
+| Example settings version=2_6 resolution=720p seconds=4 | $1.01088 |
+| The most one call can cost | $30.3264 (highest price for one output across all settings) |
 
-Prices as read 2026-12-24 22:54 UTC, under price book 161, in effect since 2026-12-24 22:45 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -141,32 +174,13 @@ The key is read from the environment; no key is ever written into a page.
 ### cURL
 
 ```bash
-# Runs as it is in bash or zsh, with jq installed
-# 1. Quote it: free, answers with a quote_ref
-QUOTE_REF=$(curl -s "https://api.dataxapi.com/v1/jobs/quote" \
+KEY=$(uuidgen) && echo "$KEY" &&
+curl "https://api.dataxapi.com/v1/seedance/videos/generate" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"items":[{"capability":"seedance.videos.generate","params":{"version":"2_6","prompt":"A blue ceramic cup on a plain white table in soft daylight.","resolution":"720p","seconds":"4"}}]}' | jq -r .data.quote_ref)
-
-# 2. Submit the quote_ref: answers with a job_id at once
-JOB_ID=$(curl -s "https://api.dataxapi.com/v1/seedance/videos/generate" \
-  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -H "Idempotency-Key: $(uuidgen)" \
-  -H "X-Max-Price: 30.3264" \
-  -d "{\"quote_ref\":\"$QUOTE_REF\"}" | jq -r .data.job_id)
-
-# 3. Read the job every 5 seconds until it is done
-while :; do
-  JOB=$(curl -s "https://api.dataxapi.com/v1/jobs/$JOB_ID" \
-    -H "Authorization: Bearer $DATAXAPI_API_KEY")
-  case $(printf '%s' "$JOB" | jq -r .data.status) in queued|running) sleep 5 ;; *) break ;; esac
-done
-
-# 4. Read the result by the item's request_id: it is in data.item
-REQUEST_ID=$(printf '%s' "$JOB" | jq -r '.data.items[0].request_id')
-curl "https://api.dataxapi.com/v1/calls/$REQUEST_ID/result" \
-  -H "Authorization: Bearer $DATAXAPI_API_KEY"
+  -H "Idempotency-Key: $KEY" \
+  -H "X-Max-Price: 1.01088" \
+  -d '{"version":"2_6","prompt":"A blue ceramic cup on a plain white table in soft daylight.","resolution":"720p","seconds":"4"}'
 ```
 
 ### Python
@@ -178,7 +192,7 @@ from dataxapi import DataXAPI
 dx = DataXAPI()  # reads DATAXAPI_API_KEY
 # Quotes, submits and waits. It may take a few minutes.
 job = dx.jobs.run([{"capability": "seedance.videos.generate", "params": {"version": "2_6", "prompt": "A blue ceramic cup on a plain white table in soft daylight.", "resolution": "720p", "seconds": "4"}}],
-                  options={"max_price": "30.3264"})
+                  options={"max_price": "1.01088"})
 result = dx.calls.result(job["items"][0]["request_id"])
 print(result["data"]["item"])
 ```
@@ -191,7 +205,7 @@ import { DataXAPI } from "@dataxapi/sdk";
 
 const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
 // Quotes, submits and waits. It may take a few minutes.
-const job = await dx.jobs.run([{ capability: "seedance.videos.generate", params: { version: "2_6", prompt: "A blue ceramic cup on a plain white table in soft daylight.", resolution: "720p", seconds: "4" } }], { maxPrice: "30.3264" });
+const job = await dx.jobs.run([{ capability: "seedance.videos.generate", params: { version: "2_6", prompt: "A blue ceramic cup on a plain white table in soft daylight.", resolution: "720p", seconds: "4" } }], { maxPrice: "1.01088" });
 const result = await dx.calls.result(job.items[0].request_id);
 console.log(result.data);
 ```
@@ -199,7 +213,7 @@ console.log(result.data);
 ### CLI
 
 ```bash
-dataxapi call seedance.videos.generate version=2_6 'prompt=A blue ceramic cup on a plain white table in soft daylight.' resolution=720p seconds=4 --max-price 30.3264 --yes
+dataxapi call seedance.videos.generate version=2_6 'prompt=A blue ceramic cup on a plain white table in soft daylight.' resolution=720p seconds=4 --max-price 1.01088 --yes
 ```
 
 ### MCP
@@ -218,7 +232,38 @@ dataxapi call seedance.videos.generate version=2_6 'prompt=A blue ceramic cup on
 }
 ```
 
-Add this to your MCP client, then ask your agent to call `seedance.videos.generate`.
+Add this to your MCP client, then ask your agent to call `seedance.videos.generate`. Send prompt, settings and a fresh idempotency_key with call. max_price caps the total. Use read_more with the job ID for links, or describe with items to check prices before ordering.
+
+### Check the price before ordering
+
+```bash
+# Runs as it is in bash or zsh, with jq installed
+# 1. Quote it: free, answers with a quote_ref
+QUOTE_REF=$(curl -s "https://api.dataxapi.com/v1/jobs/quote" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"items":[{"capability":"seedance.videos.generate","params":{"version":"2_6","prompt":"A blue ceramic cup on a plain white table in soft daylight.","resolution":"720p","seconds":"4"}}]}' | jq -r .data.quote_ref)
+
+# 2. Submit the quote_ref: answers with a job_id at once
+JOB_ID=$(curl -s "https://api.dataxapi.com/v1/seedance/videos/generate" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "X-Max-Price: 1.01088" \
+  -d "{\"quote_ref\":\"$QUOTE_REF\"}" | jq -r .data.job_id)
+
+# 3. Read the job every 5 seconds until it is done
+while :; do
+  JOB=$(curl -s "https://api.dataxapi.com/v1/jobs/$JOB_ID" \
+    -H "Authorization: Bearer $DATAXAPI_API_KEY")
+  case $(printf '%s' "$JOB" | jq -r .data.status) in queued|running) sleep 5 ;; *) break ;; esac
+done
+
+# 4. Read the result by the item's request_id: it is in data.item
+REQUEST_ID=$(printf '%s' "$JOB" | jq -r '.data.items[0].request_id')
+curl "https://api.dataxapi.com/v1/calls/$REQUEST_ID/result" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY"
+```
 
 ## Responses
 
@@ -278,7 +323,9 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "problems": ["version is required", "prompt is required"],
+  "problems": [
+    "version: 2_0 / 2.0 / seedance-2.0, 2_0_fast / 2.0-fast / seedance-2.0-fast, 2_0_mini / 2.0-mini / seedance-2.0-mini, 2_5 / 2.5 / seedance-2.5, 2_5_flash / 2.5-flash / seedance-2.5-flash, 2_6 / 2.6 / seedance-2.6, 2_6_flash / 2.6-flash / seedance-2.6-flash"
+  ],
   "docs_url": "https://dataxapi.com/docs/errors#invalid_params"
 }
 ```
@@ -297,11 +344,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "30.3264",
+  "required": "1.01088",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($30.3264). Top up at top_up_url: $10 at least, about 0 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$30.3264）。到 top_up_url 充值：最低 $10，按这次的价格约够 0 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($1.01088). Top up at top_up_url: $10 at least, about 9 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$1.01088）。到 top_up_url 充值：最低 $10，按这次的价格约够 9 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -354,7 +401,7 @@ Related: [AI images and video data](https://dataxapi.com/categories/ai-generatio
 
 ### How much does the Seedance API API cost?
 
-from $0.03402 per second, depending on settings. The most one call can cost is $30.3264.
+from $0.03402 per second, depending on settings. One output with the example settings costs $1.01088.
 
 ### When am I not charged?
 
@@ -362,4 +409,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/seedance/videos/generate/)
+Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/seedance/videos/generate/)

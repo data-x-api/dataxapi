@@ -1,6 +1,6 @@
 # Track your brand in Doubao, DeepSeek, Yuanbao and Qwen
 
-Ask Doubao, Yuanbao, Qwen and DeepSeek in their phone apps with DataXAPI, and score each apart: the four hardly share a source, and each app differs from its own website. Prices start at $0.02292 an answer, with the full text and the URLs cited; 30 questions to each once come to $2.8584. The free trial covers up to 333 calls; a failed call is not charged.
+Ask Doubao, Yuanbao, Qwen and DeepSeek in their phone apps with DataXAPI, and score each apart: the four hardly share a source, and each app differs from its own website. Prices start at $0.02292 an answer, with the full text and the URLs cited; 30 questions to each once come to $2.8584. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -93,4 +93,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/track-your-brand-in-chinese-ai-assistants/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/track-your-brand-in-chinese-ai-assistants/

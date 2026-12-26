@@ -1,6 +1,6 @@
 # My Zhihu scraper stopped working: what now?
 
-2 routes need no scraper: Zhihu's own data platform, with search, a hot list and question answers under its own quotas, or a per-call data API. On the second, zhihu.posts.search gives about 18 answers and articles a page and zhihu.questions.answers.list the first 20 answers to a question with their text, each at $0.002, with one key and no account or cookie of yours. DataXAPI reads Zhihu with 10+ endpoints, from $0.002 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+2 routes need no scraper: Zhihu's own data platform, with search, a hot list and question answers under its own quotas, or a per-call data API. On the second, zhihu.posts.search gives about 18 answers and articles a page and zhihu.questions.answers.list the first 20 answers to a question with their text, each at $0.002, with one key and no account or cookie of yours. DataXAPI reads Zhihu with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -108,4 +108,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/zhihu-scraper-not-working/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/zhihu-scraper-not-working/

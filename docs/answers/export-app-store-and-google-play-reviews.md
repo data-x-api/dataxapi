@@ -1,6 +1,6 @@
 # Export App Store and Google Play reviews, rivals' too
 
-For your own app, Apple and Google have official APIs, though Google's covers the last week only; for a rival's app neither will do. With DataXAPI, an app ID or package name pages through any app's reviews: 30 a page from the App Store, 40 from Google Play, $0.003 a page. The free trial covers up to 333 calls; a failed call is not charged.
+For your own app, Apple and Google have official APIs, though Google's covers the last week only; for a rival's app neither will do. With DataXAPI, an app ID or package name pages through any app's reviews: 30 a page from the App Store, 40 from Google Play, $0.003 a page. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -125,4 +125,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/export-app-store-and-google-play-reviews/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-app-store-and-google-play-reviews/

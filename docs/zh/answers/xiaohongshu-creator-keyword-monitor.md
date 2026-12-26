@@ -1,6 +1,6 @@
 # 怎么监控小红书博主更新并自动提醒：博主和关键词每天查，有新笔记推到群里
 
-能自动监控，也不用写代码：把博主主页链接和关键词交给电脑上的 AI 助手，让它装好开源工具 social-media-monitor，每天定时用 DataXAPI 的小红书接口查一遍，盯一个博主一天 $0.02，一个关键词一天 $0.02 到 $0.06，不用登录小红书账号。有新笔记就写进日报，推到飞书、企业微信或钉钉。免费试用，最多 333 次；失败不收费。
+能自动监控，也不用写代码：把博主主页链接和关键词交给电脑上的 AI 助手，让它装好开源工具 social-media-monitor，每天定时用 DataXAPI 的小红书接口查一遍，盯一个博主一天 $0.02，一个关键词一天 $0.02 到 $0.06，不用登录小红书账号。有新笔记就写进日报，推到飞书、企业微信或钉钉。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -214,4 +214,4 @@ npx dataxapi call xiaohongshu.users.notes.list 'id=63bed214000000002702b862' --p
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-creator-keyword-monitor/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-creator-keyword-monitor/

@@ -1,6 +1,6 @@
 # How do I export Xiaohongshu PGY creators in bulk?
 
-5 pages of search come to $0.20 for about 100 creators with their rates and medians: call xiaohongshu.pgy.creators.search with view=full, at $0.04 a page. For your shortlist, xiaohongshu.pgy.creators.metrics and xiaohongshu.pgy.creators.audience.get add performance and audience, at $0.04 each. One key, and no PGY login of yours. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; a failed call is not charged, and the free trial covers up to 333 calls.
+5 pages of search come to $0.20 for about 100 creators with their rates and medians: call xiaohongshu.pgy.creators.search with view=full, at $0.04 a page. For your shortlist, xiaohongshu.pgy.creators.metrics and xiaohongshu.pgy.creators.audience.get add performance and audience, at $0.04 each. One key, and no PGY login of yours. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -98,4 +98,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/export-xiaohongshu-pgy-creators/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-xiaohongshu-pgy-creators/

@@ -1,6 +1,6 @@
 # How do I collect Instagram data? The official API, the Meta Content Library, scrapers and data APIs
 
-5 ways, depending on whose data you want and how much: your own professional account (business or creator) through Instagram's own API; academic research through the Meta Content Library, on application; for other people's public posts, comments, profiles and reels, look at a few dozen by hand, and for many, or on a schedule, write a scraper or use a data API. With DataXAPI a page of 12 of an account's posts is $0.002 and a page of about 15 comments $0.002, with no Instagram account of yours. The free trial covers up to 333 calls; a failed call is not charged.
+5 ways, depending on whose data you want and how much: your own professional account (business or creator) through Instagram's own API; academic research through the Meta Content Library, on application; for other people's public posts, comments, profiles and reels, look at a few dozen by hand, and for many, or on a schedule, write a scraper or use a data API. With DataXAPI a page of 12 of an account's posts is $0.002 and a page of about 15 comments $0.002, with no Instagram account of yours. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -126,4 +126,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/how-to-collect-instagram-data/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/how-to-collect-instagram-data/

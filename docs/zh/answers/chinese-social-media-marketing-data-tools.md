@@ -1,6 +1,6 @@
 # 中国社媒营销数据工具大全：巨量算数、蒲公英、星图、微信指数等官方工具和数据接口
 
-各平台都有自己的官方数据工具：抖音看巨量算数和星图，小红书看蒲公英，微信看微信指数，热点看各家热榜。它们在网页上手动查很好用；要批量、定时或接进程序和 AI，DataXAPI 一把 Key 能取这些工具里的大部分数据。免费试用，最多 333 次；失败不收费。
+各平台都有自己的官方数据工具：抖音看巨量算数和星图，小红书看蒲公英，微信看微信指数，热点看各家热榜。它们在网页上手动查很好用；要批量、定时或接进程序和 AI，DataXAPI 一把 Key 能取这些工具里的大部分数据。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -22,10 +22,10 @@
 
 | 工具 | 看什么 | 要什么 | 对应接口 |
 | --- | --- | --- | --- |
-| 巨量算数（抖音指数） | 关键词热度、关联词、人群画像、品牌指数 | 登录查看 | `douyin.index.keywords.history` 等，$0.006 起 |
+| [巨量算数接口](../apis/douyin/index/keywords/history.md) · [在线查询](https://dataxapi.com/zh/tools/douyin-index/?ref=gh-answers) | 关键词热度、关联词、人群画像、品牌指数 | 登录查看 | `douyin.index.keywords.history` 等，$0.006 起 |
 | 巨量星图 | 抖音达人报价、粉丝画像、传播数据 | 商家或机构账号 | `douyin.xingtu.creators.rates.get` 等 |
 | 小红书蒲公英 | 博主报价、粉丝画像、关键词搜索指数 | 品牌账号 | `xiaohongshu.pgy.creators.get`、`xiaohongshu.pgy.keywords.history` |
-| 微信指数 | 关键词近 30 天的热度 | 在微信里查 | `wechat.index.keywords.history`，$0.1 |
+| [微信指数接口](../apis/wechat/index/keywords/history.md) · [在线查询](https://dataxapi.com/zh/tools/wechat-index/?ref=gh-answers) | 关键词近 30 天的热度 | 在微信里查 | `wechat.index.keywords.history`，$0.1 |
 | 抖音热点宝 | 抖音热点和上升话题 | 登录查看 | `douyin.trends.list`、`douyin.index.trends.list` |
 | 微博热搜、知乎热榜、B站热门 | 当下的热点 | 打开就能看 | `weibo.trends.list`、`zhihu.trends.list`、`bilibili.trends.list` |
 
@@ -75,4 +75,4 @@ npx dataxapi call xiaohongshu.pgy.creators.get 'id=5c0017ef6b58b740c92463fb'
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/chinese-social-media-marketing-data-tools/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/chinese-social-media-marketing-data-tools/

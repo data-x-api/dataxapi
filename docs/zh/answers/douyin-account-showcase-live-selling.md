@@ -1,6 +1,6 @@
 # 怎么查一个抖音号有没有商品橱窗、能不能直播带货、是不是蓝 V？
 
-1 次调用：douyin.users.get 传主页链接、加 view=full，$0.002，返回 ext.has_shop（有没有橱窗）、ext.live_commerce（能不能直播带货）、ext.is_live（是否正在直播）、ext.is_business（是否蓝 V）、认证那行字和 IP 属地。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费；免费试用，最多 333 次。
+1 次调用：douyin.users.get 传主页链接、加 view=full，$0.002，返回 ext.has_shop（有没有橱窗）、ext.live_commerce（能不能直播带货）、ext.is_live（是否正在直播）、ext.is_business（是否蓝 V）、认证那行字和 IP 属地。DataXAPI 有 50 多个抖音接口，一次 $0.0015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -79,4 +79,4 @@ npx dataxapi call douyin.xingtu.creators.search 'query=美食' --pages 5 --max-s
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-account-showcase-live-selling/
+价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-account-showcase-live-selling/

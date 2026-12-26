@@ -1,6 +1,6 @@
 # Douyin API for developers: third-party Douyin data APIs and what they return
 
-Douyin Open Platform gives an app the data of the user who authorises it, and its keyword search of videos is not open at present; to read public videos, accounts, comments, hot lists and Xingtu creators, use a third-party data API. DataXAPI has 50+ Douyin endpoints on one key: a page of video search is $0.02, a page of comments $0.002. The free trial covers up to 333 calls; a failed call is not charged.
+Douyin Open Platform gives an app the data of the user who authorises it, and its keyword search of videos is not open at present; to read public videos, accounts, comments, hot lists and Xingtu creators, use a third-party data API. DataXAPI has 50+ Douyin endpoints on one key: a page of video search is $0.02, a page of comments $0.002. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -108,4 +108,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/answers/douyin-third-party-data-apis/
+Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/douyin-third-party-data-apis/
