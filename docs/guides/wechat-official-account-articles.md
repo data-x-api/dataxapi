@@ -38,6 +38,7 @@ Prices are the prices in force when this page was built. A failed call costs not
 ## Good to know
 
 - Only need one article's full text? Give its link to the article endpoint (step 1 above): one call returns the title, the whole text and the account, with no list needed.
+- For a [weekly WeChat digest](../apis/wechat_mp/articles/get.md), cap two index pages and two full articles at $0.08 per run.
 - A page holds the articles of about 10 pushes: about 10 articles for an account that sends one at a time, up to 80 for one that sends eight. A cursor works for an hour; after that, start again from the first page.
 - Some pages hold more: a page is every article of a few pushes, and one has held 63.
 - The list gives each article's digest in `text`, not its whole text, and no counts. Get the full text from the article detail and the reads and likes from the article stats, both by the article's `url`.

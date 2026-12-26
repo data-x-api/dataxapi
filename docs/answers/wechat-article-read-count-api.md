@@ -39,6 +39,8 @@ Only the long link with `__biz`, `mid`, `idx` and `sn` is taken, not the short `
 
 Yes, with `wechat_mp.articles.full.get`, $0.04 an article, with the same long link. It returns the title, text, time published and account, with the reads, likes, shares, saves and comments as they are now; `view=full` adds the recommends (在看). For the counts alone, `wechat_mp.articles.metrics` above is enough; its recommends also need `view=full`.
 
+To write a [weekly WeChat digest](../apis/wechat_mp/articles/get.md) without collecting read counts, shortlist articles first, then fetch the selected stories.
+
 Its parameters, a recorded response and its price: [WeChat article with its counts](../apis/wechat_mp/articles/full/get.md).
 
 What reading an account's latest 30 articles one by one costs and how long it takes: [a measured bill](wechat-export-30-articles-cost-test.md).

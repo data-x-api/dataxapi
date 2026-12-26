@@ -21,6 +21,8 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 All three return the same kind of post object, so one table compares them.
 
+To decide what to open first, try the [Douyin and RedNote shortlist](../apis/douyin/videos/search.md). One page each cost $0.04 before any comment lookups.
+
 For this [one-time sample of 20 labeled comments](https://dataxapi.com/solutions/word-of-mouth/?ref=gh-answers#comment-sample), searching for two brands on Douyin and Xiaohongshu and reading one page of comments on each of four posts cost $0.124 in total.
 
 | Step | Weibo | Douyin | Xiaohongshu |

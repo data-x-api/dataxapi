@@ -20,6 +20,8 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 Two ways. Use the ready-made Skill, Keyword search and mentions: give it the keyword and the platforms, and it runs one search a platform and says the most the run can cost. Or call each platform's search yourself, such as `weibo.posts.search`, `douyin.videos.search` and `xiaohongshu.notes.search`. Both return the same post object, with the same field names for author, text, counts and time posted.
 
+Hand your team a [Douyin and RedNote shortlist](../apis/douyin/videos/search.md) with deduplicated links for review.
+
 | Platform | Search endpoint | A call |
 | --- | --- | --- |
 | Weibo | `weibo.posts.search` (newest first) | $0.002 |

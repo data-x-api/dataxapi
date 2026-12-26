@@ -17,6 +17,8 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 20 Official Accounts, one list page each at $0.02: $0.40. Add reads for 30 new articles at $0.02 each: $0.60. So about $1 a week; more if you read full text or add Xiaohongshu and Douyin accounts.
 
+Pick the output you need first. Try a [weekly Douyin report](../apis/douyin/videos/batch/get.md) for a roster, a [Douyin and RedNote shortlist](../apis/douyin/videos/search.md) for a brand term or a [weekly WeChat digest](../apis/wechat_mp/articles/get.md) for editors. Each includes a script, sample rows and a spending cap.
+
 ## How to run it every week
 
 Many AI clients can run a task on a schedule: put the list in a file, ask it to read the file and write the result to a table or a chat. Give that key a daily limit.

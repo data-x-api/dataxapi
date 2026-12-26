@@ -18,6 +18,8 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 The article detail takes a link and returns the title, the full text, the time and the account. The article list takes the account's original ID and returns titles, digests, links and times, newest first. The stats return reads, likes, recommends, shares, saves and comments; the comments endpoint returns the featured comments; the profile gives the account's name, IP location, number of original articles and its linked WeChat Channels (视频号) account.
 
+For an industry newsletter, choose stories before fetching full text. The [weekly WeChat digest](../apis/wechat_mp/articles/get.md) shows the itemized bill for two accounts and a sample with source links.
+
 All of it is public: what anyone sees when opening the article. No WeChat account, login or cookie of yours is used.
 
 ## Links and IDs

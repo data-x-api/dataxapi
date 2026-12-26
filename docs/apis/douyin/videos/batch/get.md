@@ -25,6 +25,28 @@ The first 6 rows of a response recorded 2026-12-19 11:18 UTC.
 | metrics.shares | 101,205 |
 | metrics.favorites | 495,545 |
 
+## Which Douyin creator posts are still gaining engagement?
+
+For a weekly creator report on Dec 26, 2026, we used DataXAPI to pull one public page per Douyin creator (`douyin.users.videos.list`, 3 × $0.002). We took the three newest posts per page and refreshed likes and comments in one `douyin.videos.batch.get` call (9 × $0.00115). The first CSV cost $0.01635. The cap per run is $0.029, including up to $0.023 for the batch.
+
+The pages held 4, 20 and 23 posts. Here is one masked row per creator. Week one sets the baseline. Next week the script checks last week’s picks again, even if they drop off page one. It matches creator and post IDs and subtracts the previous counts. At most 18 posts go into the batch. Missing counts stay blank.
+
+| Post | Likes | Comments | Change in likes |
+| --- | --- | --- | --- |
+| A1 | 6 | 0 | — |
+| B1 | 2743 | 169 | — |
+| C1 | 48 | 2 | — |
+
+Use Python 3.9+ and set `DATAXAPI_API_KEY`. Run `git clone https://github.com/data-x-api/douyin-api.git` once and work from the `douyin-api` directory. Omit `--yes` for a free estimate.
+
+Put up to three Douyin `sec_uid` values starting with MS4w in `creators.txt`, one per line. Xingtu IDs won’t work. Keep the CSV intact and run the command yourself next week on the same day in the same folder. You get one snapshot per calendar week.
+
+`python3 examples/creator_week.py creators.txt --english --yes`
+
+Ask your AI “Use DataXAPI to pull one page per creator. Batch the newest three from each with last week’s picks. Show changes in likes and comments by post, with links. Cap spending at $0.029.”
+
+A post gets one more check after it leaves the newest three. Skip this sample if you need to track specific placements indefinitely, verify sponsorship or attribute sales.
+
 ## Parameters
 
 | Parameter | Type | required | Description |

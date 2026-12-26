@@ -21,6 +21,8 @@
 
 两边都先按关键词搜出达人编号，再按编号取其余数据；抖音星图一次最多取 50 位的资料。
 
+已经选好达人，想知道哪些作品还在涨？用抖音账号编号做[抖音投放周表](../apis/douyin/videos/batch/get.md)。3 个账号首周实扣 $0.01635。
+
 | 数据 | 抖音星图 | 小红书蒲公英 |
 | --- | --- | --- |
 | 搜达人 | `douyin.xingtu.creators.search` | `xiaohongshu.pgy.creators.search` |

@@ -39,6 +39,8 @@
 
 能，用 `wechat_mp.articles.full.get`，每篇 $0.04，填同样的长链接。返回标题、正文、发布时间和公众号，以及此刻的阅读、点赞、分享、收藏和评论数；加 `view=full` 还有在看数。只要数字时，用上面的 `wechat_mp.articles.metrics` 就够了，在看数同样要加 `view=full`。
 
+做简报只需要正文和原链，见[公众号选稿周报](../apis/wechat_mp/articles/get.md)。先选稿再读，不查阅读数。
+
 参数、真实返回和价格见[公众号文章正文加互动数接口](../apis/wechat_mp/articles/full/get.md)。
 
 一个号最近 30 篇逐篇取一遍阅读数要花多少、要多久，见[一次实测的账单](wechat-export-30-articles-cost-test.md)。

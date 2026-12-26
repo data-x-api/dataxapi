@@ -21,6 +21,8 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 On both, search by keyword for the creator IDs first, then read the rest by ID; Xingtu profiles come up to 50 a call.
 
+Already booked the creators? The [weekly Douyin report](../apis/douyin/videos/batch/get.md) tracks engagement by post. Three accounts cost $0.01635 in the first week.
+
 | Data | Douyin Xingtu | Xiaohongshu PGY |
 | --- | --- | --- |
 | Find creators | `douyin.xingtu.creators.search` | `xiaohongshu.pgy.creators.search` |

@@ -56,6 +56,7 @@ Prices are the prices in force when this page was built. A failed call costs not
 ## Good to know
 
 - A Xingtu creator ID is a string of digits and is not the Douyin account ID; the other Xingtu endpoints take it too. Search results carry no Douyin account ID or handle (`account_id`, `username`): get them from the Xingtu creator profile, by ID.
+- Once rates are agreed, use the Douyin sec_uid for a [weekly check on the three newest posts per creator](../apis/douyin/videos/batch/get.md), including changes since last week.
 - `currency` gives the currency of the rates. A kind of work with no fixed rate (one settled by views, say) has a `null` `amount`.
 - Search matches creators' names, not what they post about; a `page.next_cursor` is good for an hour. A rate card that cannot be found is not charged.
 
