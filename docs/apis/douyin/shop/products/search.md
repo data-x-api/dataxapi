@@ -21,6 +21,21 @@ Figures, prices and dates recorded 2026-12-09 13:05 UTC. Names and texts are wri
 | Title of the product | 露营桌 便携装 |
 | Current price | 5.9 CNY |
 
+## Which video promotes this bag of cat food?
+
+Search `douyin.shop.products.search` with `query=猫粮` (cat food) and `view=full`. List the product ID, title and displayed price of each card on the first page in order. On December 26, 2026, only card 7 of 10 included a video ID. Here are two cards with the creator’s name withheld.
+
+Collect the distinct nonempty `ext.video_id` values. Send the first 20 as `ids` to `douyin.videos.batch.get` in one call. Match each returned video by `id` to its card before adding the creator and engagement. Leave those cells blank for missing or unmatched IDs. Skip the batch if no card has an ID for a video.
+
+| Product card | Price | Video creator | Likes / comments / shares / saves |
+| --- | --- | --- | --- |
+| 佰萃金标 cat food | ¥29 |  |  |
+| 蓝氏 baked cat food, 50 g × 4 | ¥9.90 | Creator A | 112 / 4 / 44 / 48 |
+
+Content ideas only. A keyword match does not establish that a post promotes this product. One page each from `douyin.videos.search` and `xiaohongshu.notes.search` for the same term returned 7 videos and 16 notes. Keep these in a separate list, even when titles match.
+
+DataXAPI charged $0.0665 for this example, with a maximum of $0.088 for one run as described. Product search costs $0.025. Batch details cost $0.00115 per distinct post returned, with a minimum charge of $0.0015 per batch. We paid that minimum for one video. A batch of 20 costs $0.023. Each content search costs $0.02.
+
 ## Parameters
 
 | Parameter | Type | required | Description |

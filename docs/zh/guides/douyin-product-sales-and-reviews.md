@@ -2,7 +2,7 @@
 
 能，不用开抖店。按词搜抖音商城，把搜到的商品按已售件数排好，存成 CSV；再给商品编号，单独导出差评。搜一页 $0.025，每件商品的销量再取一次 $0.025：实测“露营桌”一页 10 件商品花了 $0.275，一件商品的差评一页 $0.025。
 
-核对日期：2026-12-25。
+核对日期：2026-12-25。选品示例核对于 2026-12-26。
 
 ## 准备，只做一次
 
@@ -40,6 +40,52 @@ desk-商品.csv：10 条
 
 - 不加 `--yes` 只报价，不调用。`--budget 0.5` 把这次封顶在 $0.5，不写就是 $1。
 - 中断了或预算用完了，用同一条命令再跑，只取剩下的，取过的页不再付费。翻页位置保留 1 小时，隔久了换一个 `--out` 重取。
+
+## 选品时，哪条视频在带这件猫粮？
+
+用 DataXAPI 搜“猫粮”，先列一页商品卡（$0.025），再把卡上的视频编号去重，最多取前 20 个批量查一次（每条成功返回的不同作品 $0.00115，单次最低 $0.0015，最多 $0.023）。没有编号就跳过。另搜一页抖音视频和一页小红书笔记，各 $0.02。2026-12-26 实测 10 张卡只有 1 张带视频编号，合计 **$0.0665**。照下方代码跑一次，**最多 $0.088**，不需要运行上面的商品详情或评价命令。
+
+| 商品卡（节选） | 卡片价 | 关联视频作者 | 赞 / 评 / 转 / 藏 |
+|---|---:|---|---|
+| 佰萃金标猫粮 | ¥29 | | |
+| 蓝氏鲜焙生骨肉猫粮 50g × 4 | ¥9.90 | 作者 A（已隐去昵称） | 112 / 4 / 44 / 48 |
+
+**内容参考，不等于这件商品的带货视频**。同词搜到 7 条抖音视频、16 篇小红书笔记，单独列在商品表之后。即使标题相似、点赞更多，也不往商品行里填。
+
+把下面代码存成 `pick.py`，与准备步骤下载的 `dataxapi.py` 放在一起，运行 `python3 pick.py`。换词只改 `query`。
+
+```python
+from dataxapi import Api
+
+api = Api("guide-douyin-pick")
+query = "猫粮"
+
+def items(endpoint, cap, **params):
+    return api.call(endpoint, max_price=cap, **params)["data"]["items"]
+
+cards = items("douyin.shop.products.search", "0.025", query=query, view="full")
+video_ids = [(card.get("ext") or {}).get("video_id") for card in cards]
+ids = list(dict.fromkeys(i for i in video_ids if i))[:20]
+posts = items("douyin.videos.batch.get", "0.023", ids=ids) if ids else []
+videos = {p["id"]: p for p in posts if p.get("type") == "video"}
+
+print("商品编号", "商品", "卡片价", "视频编号", "作者", "赞", "评", "转", "藏", sep="\t")
+for card, vid in zip(cards, video_ids):
+    post = videos.get(vid, {})
+    author, stats = post.get("author") or {}, post.get("metrics") or {}
+    print(card["id"], card["title"], card.get("price") or "", vid or "",
+          author.get("name") or "", *(stats.get(k, "") for k in
+          ("likes", "comments", "shares", "favorites")), sep="\t")
+
+print("内容参考，不等于这件商品的带货视频", "作品编号", "摘要", sep="\t")
+for platform, endpoint in [("抖音", "douyin.videos.search"), ("小红书", "xiaohongshu.notes.search")]:
+    for post in items(endpoint, "0.02", query=query):
+        text = post.get("title") or post.get("text") or ""
+        print(platform, post["id"], " ".join(text.split())[:60], sep="\t")
+print("本次扣费 $", api.charged, sep="")
+```
+
+[商品搜索参数与选品示例（中文）](https://dataxapi.com/zh/apis/douyin/shop/products/search/#run) · [Product selection example in English](https://dataxapi.com/apis/douyin/shop/products/search/#run)
 
 ## 只看差评
 
