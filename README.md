@@ -139,7 +139,7 @@ our main repository at every release. Questions and bugs: open an issue.
 | MCP server | `https://api.dataxapi.com/mcp` | hosted |
 | MCP server on stdio | `npx -y @dataxapi/mcp` or `uvx dataxapi-mcp` | [data-x-api/dataxapi-mcp](https://github.com/data-x-api/dataxapi-mcp) |
 | Agent Skills | `npx skills add data-x-api/skills` | [data-x-api/skills](https://github.com/data-x-api/skills) |
-| Dify plugin | In Dify: Install plugin → GitHub → `data-x-api/dify-plugin-dataxapi` (Marketplace listing in review) | [data-x-api/dify-plugin-dataxapi](https://github.com/data-x-api/dify-plugin-dataxapi) |
+| Dify plugin | Install from [Dify Marketplace](https://marketplace.dify.ai/plugins/dataxapi/dataxapi), enter your DataXAPI key, then run Xiaohongshu note search for one page. Pass one note ID to Xiaohongshu note comments for one page ($0.02 each, $0.04 total). | [data-x-api/dify-plugin-dataxapi](https://github.com/data-x-api/dify-plugin-dataxapi) |
 | n8n node | `n8n-nodes-dataxapi` | [data-x-api/n8n-nodes-dataxapi](https://github.com/data-x-api/n8n-nodes-dataxapi) |
 | LangChain tools | `pip install langchain-dataxapi` | [data-x-api/langchain-dataxapi](https://github.com/data-x-api/langchain-dataxapi) |
 | Claude Code plugin | `/plugin install dataxapi --marketplace data-x-api/claude-dataxapi` | [data-x-api/claude-dataxapi](https://github.com/data-x-api/claude-dataxapi) |
