@@ -1,6 +1,6 @@
 # Data API catalog
 
-Browse 495 endpoints on 89 platforms for social media, e-commerce, search and SEO, AI search and GEO, ads, creators, AI images and video and more. Use one key and pay as you go, from $0.0003 a call. Each endpoint lists its inputs, results and price.
+Browse 525 endpoints on 93 platforms for social media, e-commerce, web search, SEO, AI search and GEO, ads, creators, AI images and video and more. Use one key and pay as you go, from $0.0003 a call. Each endpoint lists its inputs, results and price.
 
 ## [Douyin API](https://dataxapi.com/apis/douyin.md)
 
@@ -1038,7 +1038,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 ## Google Maps API
 
-4 endpoints · from $0.0012
+5 endpoints · from $0.0012
 
 ### Places (4)
 
@@ -1048,6 +1048,12 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | [Google Maps place search](https://dataxapi.com/apis/google_maps/places/search.md) | Keyword + Where the account or creator is, as the platform writes it · `GET /v1/google_maps/places/search` | Place list | $0.0020/call |
 | [Google Maps place details](https://dataxapi.com/apis/google_maps/places/get.md) | Keyword · `GET /v1/google_maps/places/get` | Place | $0.0020/call |
 | [Google Maps place reviews](https://dataxapi.com/apis/google_maps/places/reviews/list.md) | ID · `GET /v1/google_maps/places/reviews/list` | Place review list | $0.0012/call |
+
+### Contacts (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Google Maps business contacts](https://dataxapi.com/apis/google_maps/contacts/search.md) | Keyword + Where the account or creator is, as the platform writes it · `GET /v1/google_maps/contacts/search` | Business contact list | $0.0050/call |
 
 ## [Baidu Tieba API](https://dataxapi.com/apis/tieba.md)
 
@@ -1309,16 +1315,20 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | --- | --- | --- | --- |
 | [Hongguo short drama details](https://dataxapi.com/apis/hongguo/series/get.md) | ID · `GET /v1/hongguo/series/get` | Short drama | $0.0035/call |
 
-## Web API
+## [Web API](https://dataxapi.com/apis/web.md)
 
-6 endpoints · from $0.0015
+10 endpoints · from $0.0010
 
-### Pages (2)
+### Pages (6)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [URL to Markdown](https://dataxapi.com/apis/web/pages/get.md) | URL · `GET /v1/web/pages/get` | Web page | $0.0015/call |
+| [Page SEO audit](https://dataxapi.com/apis/web/pages/audit/get.md) | URL · `GET /v1/web/pages/audit/get` | Page SEO audit | $0.0010/call |
+| [URL to Markdown](https://dataxapi.com/apis/web/pages/get.md) | URL · `GET /v1/web/pages/get` | Web page | $0.0010/call |
+| [Page speed and Lighthouse audit](https://dataxapi.com/apis/web/pages/speed/get.md) | URL · `POST /v1/web/pages/speed/get` | Page speed and Lighthouse report | $0.0100/call |
 | [Site crawl](https://dataxapi.com/apis/web/pages/list.md) | URL · `GET /v1/web/pages/list` | Site page list | $0.0015/call |
+| [Relevant passages from many pages](https://dataxapi.com/apis/web/pages/passages/list.md) | URLs + Keyword · `POST /v1/web/pages/passages/list` | Relevant passages of a page list | $0.0015/item |
+| [Extract fields from a web page](https://dataxapi.com/apis/web/pages/records/list.md) | URL + Names of the fields to extract · `POST /v1/web/pages/records/list` | Record read from a page list | $0.0020/call |
 
 ### HTML (1)
 
@@ -1356,17 +1366,23 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 ## Brave API
 
-1 endpoint · from $0.0009
+1 endpoint · from $0.0013
 
 ### Search results (1)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Brave search results](https://dataxapi.com/apis/brave/results/search.md) | Keyword · `GET /v1/brave/results/search` | Web search result list | $0.0009/call |
+| [Brave search results](https://dataxapi.com/apis/brave/results/search.md) | Keyword · `GET /v1/brave/results/search` | Web search result list | $0.0013/call |
 
 ## [Google Search API](https://dataxapi.com/apis/google_search.md)
 
-16 endpoints · from $0.0003
+25 endpoints · from $0.0003
+
+### Videos (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Google Videos search](https://dataxapi.com/apis/google_search/videos/search.md) | Keyword · `GET /v1/google_search/videos/search` | Web search result list | $0.0015/call |
 
 ### Images (1)
 
@@ -1374,13 +1390,21 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | --- | --- | --- | --- |
 | [Google Images search](https://dataxapi.com/apis/google_search/images/search.md) | Keyword · `GET /v1/google_search/images/search` | Web image list | $0.0009/call |
 
-### Keywords (3)
+### Keywords (5)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
+| [Google Trends comparison](https://dataxapi.com/apis/google_search/keywords/comparison/list.md) | Several terms in one request + Country or region code · `POST /v1/google_search/keywords/comparison/list` | Search interest series list | $0.0040/call |
 | [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history.md) | The keyword asked about + Country or region code · `GET /v1/google_search/keywords/history` | Search interest series | $0.0040/call |
+| [Google search interest by region](https://dataxapi.com/apis/google_search/keywords/regions/list.md) | Several terms in one request · `POST /v1/google_search/keywords/regions/list` | Search interest by region list | $0.0040/call |
 | [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related.md) | Keyword · `GET /v1/google_search/keywords/related` | Search suggestion list | $0.0009/call |
 | [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get.md) | Several terms in one request · `POST /v1/google_search/keywords/volume/get` | Monthly keyword metrics list | $0.162/call |
+
+### Products (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Google Shopping search](https://dataxapi.com/apis/google_search/products/search.md) | Keyword · `GET /v1/google_search/products/search` | Product list | $0.0010/call |
 
 ### Search and read (1)
 
@@ -1416,7 +1440,21 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Google News search](https://dataxapi.com/apis/google_search/news/search.md) | Keyword · `GET /v1/google_search/news/search` | News result list | $0.0003/call |
+| [Google News search](https://dataxapi.com/apis/google_search/news/search.md) | Keyword · `GET /v1/google_search/news/search` | News result list | $0.0007/call |
+
+### Flights (2)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Google Flights search](https://dataxapi.com/apis/google_search/flights/search.md) | Three-letter code of the departure airport + Three-letter code of the arrival airport + Departure date, such as 2027-03-10 · `GET /v1/google_search/flights/search` | Flight list | $0.0030/call |
+| [Google Flights price calendar](https://dataxapi.com/apis/google_search/flights/calendar/list.md) | Three-letter code of the departure airport + Three-letter code of the arrival airport + First snapshot date + Last snapshot date · `GET /v1/google_search/flights/calendar/list` | Lowest fare by day list | $0.0030/call |
+
+### Hotels (2)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Google Hotels search](https://dataxapi.com/apis/google_search/hotels/search.md) | Keyword + Check-in date, such as 2027-03-10 + Check-out date, after the check-in · `GET /v1/google_search/hotels/search` | Hotel list | $0.0030/call |
+| [Google hotel details and offers](https://dataxapi.com/apis/google_search/hotels/get.md) | ID + Check-in date, such as 2027-03-10 + Check-out date, after the check-in · `GET /v1/google_search/hotels/get` | Hotel | $0.0030/call |
 
 ### Jobs (1)
 
@@ -1449,9 +1487,15 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | --- | --- | --- | --- |
 | [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list.md) | Redirect links to resolve · `POST /v1/google_search/links/list` | Redirect target list | $0.00018/call |
 
+### Image search (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Google Lens image search](https://dataxapi.com/apis/google_search/lens/search.md) | Image URL · `GET /v1/google_search/lens/search` | Web image list | $0.0015/call |
+
 ## [Baidu API](https://dataxapi.com/apis/baidu.md)
 
-2 endpoints · from $0.0050
+3 endpoints · from $0.0050
 
 ### Answers (1)
 
@@ -1459,11 +1503,17 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | --- | --- | --- | --- |
 | [Baidu AI Search answers](https://dataxapi.com/apis/baidu/answers/get.md) | Question · `POST /v1/baidu/answers/get` | AI answer and sources | $0.0075/call |
 
+### Keywords (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Baidu Index of a keyword for one day](https://dataxapi.com/apis/baidu/keywords/index/get.md) | The keyword asked about · `GET /v1/baidu/keywords/index/get` | Search index of one day | $0.0650/call |
+
 ### Search results (1)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Baidu search results](https://dataxapi.com/apis/baidu/results/search.md) | Keyword · `POST /v1/baidu/results/search` | Search result with placement list | $0.0050/call |
+| [Baidu search results](https://dataxapi.com/apis/baidu/results/search.md) | Keyword · `GET/POST /v1/baidu/results/search` | Search result with its position list | $0.0050/call |
 
 ## [App Store API](https://dataxapi.com/apis/app_store.md)
 
@@ -1531,7 +1581,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | [Company search](https://dataxapi.com/apis/company/profiles/search.md) | Keyword · `GET /v1/company/profiles/search` | Company profile list | $0.0065/call |
 | [Company data by domain](https://dataxapi.com/apis/company/profiles/get.md) | A website's domain, such as example.com · `GET /v1/company/profiles/get` | Company profile | $0.0250/call |
 
-## Similarweb API
+## [Similarweb API](https://dataxapi.com/apis/similarweb.md)
 
 3 endpoints · from $0.0020
 
@@ -1543,23 +1593,51 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | [Similarweb website traffic](https://dataxapi.com/apis/similarweb/sites/metrics.md) | A website's domain, such as example.com · `GET /v1/similarweb/sites/metrics` | Estimated site visits | $0.0020/call |
 | [Similarweb similar sites](https://dataxapi.com/apis/similarweb/sites/related.md) | A website's domain, such as example.com · `GET /v1/similarweb/sites/related` | Similar website list | $0.0020/call |
 
-## [SEO data API](https://dataxapi.com/apis/seo.md)
+## [Ahrefs API](https://dataxapi.com/apis/ahrefs.md)
 
 4 endpoints · from $0.0055
 
-### Keywords (1)
+### Keywords (2)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Keyword ideas and difficulty](https://dataxapi.com/apis/seo/keywords/related.md) | The keyword asked about + Country or region code · `GET /v1/seo/keywords/related` | Keyword idea list | $0.0055/call |
+| [Ahrefs keyword difficulty and volume](https://dataxapi.com/apis/ahrefs/keywords/metrics.md) | The keyword asked about · `GET /v1/ahrefs/keywords/metrics` | Keyword metrics | $0.0080/call |
+| [Ahrefs keyword ideas and difficulty bands](https://dataxapi.com/apis/ahrefs/keywords/related.md) | The keyword asked about + Country or region code · `GET /v1/ahrefs/keywords/related` | Keyword idea list | $0.0055/call |
 
-### Domains (3)
+### Domains (2)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Backlinks of a domain](https://dataxapi.com/apis/seo/domains/backlinks/list.md) | A website's domain, such as example.com · `GET /v1/seo/domains/backlinks/list` | Backlink list | $0.0150/call |
-| [Domain rating and organic traffic](https://dataxapi.com/apis/seo/domains/metrics.md) | A website's domain, such as example.com · `GET /v1/seo/domains/metrics` | Domain rating and traffic | $0.0075/call |
+| [Ahrefs backlinks of a domain](https://dataxapi.com/apis/ahrefs/domains/backlinks/list.md) | A website's domain, such as example.com · `GET /v1/ahrefs/domains/backlinks/list` | Backlink list | $0.0150/call |
+| [Ahrefs domain rating and organic traffic](https://dataxapi.com/apis/ahrefs/domains/metrics.md) | A website's domain, such as example.com · `GET /v1/ahrefs/domains/metrics` | Domain rating and traffic | $0.0075/call |
+
+## [SEO data API](https://dataxapi.com/apis/seo.md)
+
+9 endpoints · from $0.0300
+
+### Keywords (2)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Bulk keyword volume and difficulty](https://dataxapi.com/apis/seo/keywords/metrics/list.md) | Several terms in one request · `POST /v1/seo/keywords/metrics/list` | Keyword metrics list | $0.0450/call |
+| [Long-tail keyword suggestions](https://dataxapi.com/apis/seo/keywords/suggestions/list.md) | The keyword asked about · `GET /v1/seo/keywords/suggestions/list` | Keyword metrics list | $0.0450/call |
+
+### Domains (6)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Anchor text of a site's backlinks](https://dataxapi.com/apis/seo/domains/anchors/list.md) | A website's domain, such as example.com · `GET /v1/seo/domains/anchors/list` | Backlink anchor text list | $0.0400/call |
+| [Search competitors of a site](https://dataxapi.com/apis/seo/domains/competitors/list.md) | A website's domain, such as example.com · `GET /v1/seo/domains/competitors/list` | Search competitor list | $0.0300/call |
+| [Keyword gap between two sites](https://dataxapi.com/apis/seo/domains/keyword_gap/list.md) | A website's domain, such as example.com + The competitor's domain · `GET /v1/seo/domains/keyword_gap/list` | Keyword compared between two sites list | $0.0350/call |
+| [Pages of a site with Google traffic](https://dataxapi.com/apis/seo/domains/pages/list.md) | A website's domain, such as example.com · `GET /v1/seo/domains/pages/list` | Page with search traffic list | $0.0450/call |
 | [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list.md) | A website's domain, such as example.com · `GET /v1/seo/domains/ranked_keywords/list` | Ranked organic keyword list | $0.0650/call |
+| [Referring domains of a site](https://dataxapi.com/apis/seo/domains/referring_domains/list.md) | A website's domain, such as example.com · `GET /v1/seo/domains/referring_domains/list` | Referring domain list | $0.0400/call |
+
+### Backlinks (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Backlinks of a site or page in detail](https://dataxapi.com/apis/seo/backlinks/list.md) | URL · `GET /v1/seo/backlinks/list` | Backlink list | $0.0500/call |
 
 ## [Indeed API](https://dataxapi.com/apis/indeed.md)
 
@@ -1799,7 +1877,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 ## Bing API
 
-3 endpoints · from $0.00156
+4 endpoints · from $0.0013
 
 ### Copilot Search (1)
 
@@ -1813,6 +1891,12 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | --- | --- | --- | --- |
 | [Bing SERP](https://dataxapi.com/apis/bing/full/results/search.md) | Keyword · `GET /v1/bing/full/results/search` | Search results page | $0.0045/call |
 | [Bing Copilot Search answers (full)](https://dataxapi.com/apis/bing/full/copilot_search/get.md) | Question · `POST /v1/bing/full/copilot_search/get` | AI answer and sources | $0.00564/call |
+
+### Search results (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Bing web results](https://dataxapi.com/apis/bing/results/search.md) | Keyword · `GET /v1/bing/results/search` | Web search result list | $0.0013/call |
 
 ## Naver API
 
@@ -1981,13 +2065,13 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 ## Seedream API
 
-1 endpoint · from $0.0350
+1 endpoint · from $0.0180
 
 ### Images (1)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Seedream API](https://dataxapi.com/apis/seedream/images/generate.md) | Model version + Prompt · `POST /v1/seedream/images/generate` | Generated file | From $0.0350/image |
+| [Seedream API](https://dataxapi.com/apis/seedream/images/generate.md) | Model version + Prompt · `POST /v1/seedream/images/generate` | Generated file | From $0.0180/image |
 
 ## Seedance API
 
@@ -2019,6 +2103,16 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | --- | --- | --- | --- |
 | [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate.md) | Prompt · `POST /v1/hailuo/videos/generate` | Generated file | From $0.0800/second |
 
+## MAGI API
+
+1 endpoint · from $0.0800
+
+### Videos (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [MAGI-2 video API](https://dataxapi.com/apis/magi/videos/generate.md) | Prompt · `POST /v1/magi/videos/generate` | Generated file | From $0.0800/second |
+
 ## PixVerse API
 
 1 endpoint · from $0.035556
@@ -2031,16 +2125,43 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 ## Kling API
 
-1 endpoint · from $0.0940
+1 endpoint · from $0.0840
 
 ### Videos (1)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Kling API](https://dataxapi.com/apis/kling/videos/generate.md) | Model version + Prompt · `POST /v1/kling/videos/generate` | Generated file | From $0.0940/second |
+| [Kling API](https://dataxapi.com/apis/kling/videos/generate.md) | Model version + Prompt · `POST /v1/kling/videos/generate` | Generated file | From $0.0840/second |
+
+## [Semrush API](https://dataxapi.com/apis/semrush.md)
+
+2 endpoints · from $0.0080
+
+### Keywords (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Semrush keyword research](https://dataxapi.com/apis/semrush/keywords/metrics.md) | The keyword asked about · `GET /v1/semrush/keywords/metrics` | Keyword metrics | $0.0080/call |
+
+### Domains (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Semrush domain overview](https://dataxapi.com/apis/semrush/domains/metrics.md) | A website's domain, such as example.com · `GET /v1/semrush/domains/metrics` | Domain SEO overview | $0.0080/call |
+
+## G2 API
+
+2 endpoints · from $0.0020
+
+### Products (2)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [G2 software alternatives](https://dataxapi.com/apis/g2/products/alternatives/list.md) | Product ID or URL · `GET /v1/g2/products/alternatives/list` | Alternative software list | $0.0020/call |
+| [G2 software reviews](https://dataxapi.com/apis/g2/products/reviews/list.md) | Product ID or URL · `GET /v1/g2/products/reviews/list` | Software review list | $0.0030/call |
 
 ---
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/)

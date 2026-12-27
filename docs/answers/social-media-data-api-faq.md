@@ -1,6 +1,6 @@
 # Chinese social media data API FAQ, platform by platform
 
-DataXAPI's 400+ endpoints read what each platform shows publicly; they do not log in to your account, cannot post, like or comment, and read no private messages or back-office data. Below, platform by platform, is what it can and cannot get, with the questions most asked about charging, accounts and compliance. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
+DataXAPI's 500+ endpoints read what each platform shows publicly; they do not log in to your account, cannot post, like or comment, and read no private messages or back-office data. Below, platform by platform, is what it can and cannot get, with the questions most asked about charging, accounts and compliance. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -91,4 +91,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/social-media-data-api-faq/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/social-media-data-api-faq/

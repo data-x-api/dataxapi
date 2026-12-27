@@ -10,7 +10,7 @@ For 10,000 Google searches a month, the lowest bill is $9 and the highest $150. 
 | Get a whole Google US results page in one call: ranked organic results plus People Also Ask, related searches, videos and products | [`google_search.full.results.search`](../apis/google_search/full/results/search.md) | $0.00138 a call |
 | See the AI Overview Google shows for a search: its full text and the pages it cites | [`google_search.ai_overviews.get`](../apis/google_search/ai_overviews/get.md) | $0.00192 a call |
 | Get the local businesses Google shows for a keyword and city: 20 a call with address, rating, review count and coordinates | [`google_search.local_results.search`](../apis/google_search/local_results/search.md) | $0.0003 a call |
-| Search Google News by keyword: headline, publisher, time published, link and snippet, 20 a call | [`google_search.news.search`](../apis/google_search/news/search.md) | $0.0003 a call |
+| Search Google News by keyword: headline, publisher, time published and link, with a snippet where there is one, up to 20 a call | [`google_search.news.search`](../apis/google_search/news/search.md) | $0.0007 a call |
 | Search Google Images by keyword: image link, size, thumbnail and the page each is on, 20 a call | [`google_search.images.search`](../apis/google_search/images/search.md) | $0.0009 a call |
 
 Errors and timeouts are not charged. Each ID opens its parameters and fields.
@@ -33,7 +33,7 @@ The Custom Search JSON API is closed to new customers, and existing ones must mo
 
 ## What else besides the web results?
 
-Many searches open with an AI Overview. The same key reads the rest of the page's kinds: AI Overviews at $1.92 per 1,000, Maps businesses at $0.30, News at $0.30 and Images at $0.90.
+Many searches open with an AI Overview. The same key reads the rest of the page's kinds: AI Overviews at $1.92 per 1,000, Maps businesses at $0.30, News at $0.70 and Images at $0.90.
 
 ## Run it
 
@@ -136,4 +136,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/compare/google-serp-apis/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/compare/google-serp-apis/

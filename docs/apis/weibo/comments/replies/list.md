@@ -81,7 +81,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0100 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -377,7 +377,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Web search and scraping, SEO and website traffic, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Douyin comment replies](https://dataxapi.com/apis/douyin/comments/replies/list/), [Bilibili comment replies](https://dataxapi.com/apis/bilibili/comments/replies/list/), [Kuaishou comment replies](https://dataxapi.com/apis/kuaishou/comments/replies/list/), [Instagram comment replies](https://dataxapi.com/apis/instagram/comments/replies/list/), [TikTok comment replies](https://dataxapi.com/apis/tiktok/comments/replies/list/), [Xiaohongshu comment replies](https://dataxapi.com/apis/xiaohongshu/comments/replies/list/), [YouTube comment replies](https://dataxapi.com/apis/youtube/comments/replies/list/), [WeChat Channels comment replies](https://dataxapi.com/apis/wechat_channels/comments/replies/list/), [Zhihu comment replies](https://dataxapi.com/apis/zhihu/comments/replies/list/)
 
@@ -409,4 +409,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/weibo/comments/replies/list/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/weibo/comments/replies/list/)

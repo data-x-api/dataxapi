@@ -31,7 +31,7 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 
 ## Example
 
-One item from `seo.domains.ranked_keywords.list`, as recorded 2026-12-17 23:39 UTC. Names, text, IDs and links are examples; the figures are as recorded.
+One item from `seo.domains.ranked_keywords.list`, as recorded 2026-12-26 14:40 UTC. Names, text, IDs and links are examples; the figures are as recorded.
 
 ```jsonc
 {
@@ -39,12 +39,12 @@ One item from `seo.domains.ranked_keywords.list`, as recorded 2026-12-17 23:39 U
   "url": "https://www.dataxapi.com/examples/1896195481040206",
   "rank": 1,
   "absolute_rank": 2,
-  "volume": 70,
-  "difficulty": 7,
+  "volume": 550000,
+  "difficulty": 0,
   "intent": "informational",
   "cpc": null,
-  "traffic": 14.037192344665527,
-  "updated_at": "2026-09-25T10:20:59.000Z"
+  "traffic": 301515.90625,
+  "updated_at": "2026-11-20T17:54:10.000Z"
 }
 ```
 
@@ -60,4 +60,4 @@ One item from `seo.domains.ranked_keywords.list`, as recorded 2026-12-17 23:39 U
 
 ---
 
-Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/docs/objects/ranked_keyword/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/ranked_keyword/)

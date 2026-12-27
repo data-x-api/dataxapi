@@ -8,10 +8,10 @@ The Bing Search APIs were retired on August 11, 2025. If you need Bing's own res
 |---|---|---|
 | Get a whole Bing US results page in one call: organic results, ads, related searches, and the AI summary with its citations | [`bing.full.results.search`](../apis/bing/full/results/search.md) | $0.0045 a call |
 | Get Google's organic results for a query: position, title, link and snippet, by country, language and city, up to two pages | [`google_search.results.search`](../apis/google_search/results/search.md) | $0.0009 a call |
-| Get Brave Search's web results for a query: position, title, link and snippet, by country, 20 a call | [`brave.results.search`](../apis/brave/results/search.md) | $0.0009 a call |
+| Get Brave Search's web results for a query: position, title, link and snippet, by country, 20 a call | [`brave.results.search`](../apis/brave/results/search.md) | $0.0013 a call |
 | Search Google and get the text of up to five result pages as Markdown in the same call, ready for an AI to read | [`google_search.sources.search`](../apis/google_search/sources/search.md) | $0.0075 a call |
 | Get the answer Copilot gives inside Bing search and the pages it cites: the AI answer Bing users see first | [`bing.copilot_search.get`](../apis/bing/copilot_search/get.md) | $0.00156 a call |
-| Search Google News by keyword: headline, publisher, time published, link and snippet, 20 a call | [`google_search.news.search`](../apis/google_search/news/search.md) | $0.0003 a call |
+| Search Google News by keyword: headline, publisher, time published and link, with a snippet where there is one, up to 20 a call | [`google_search.news.search`](../apis/google_search/news/search.md) | $0.0007 a call |
 
 Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
@@ -29,10 +29,10 @@ Start from what you used it for:
 | --- | --- | --- |
 | Bing rankings and ads | [`bing.full.results.search`](../apis/bing/full/results/search.md) | $4.50 |
 | Web search for a program | [`google_search.results.search`](../apis/google_search/results/search.md) | $0.90 |
-| Web search that is not Google | [`brave.results.search`](../apis/brave/results/search.md) | $0.90 |
+| Web search that is not Google | [`brave.results.search`](../apis/brave/results/search.md) | $1.30 |
 | Reading for an AI, with page text | [`google_search.sources.search`](../apis/google_search/sources/search.md) | $7.50 |
 | What Bing's Copilot answers | [`bing.copilot_search.get`](../apis/bing/copilot_search/get.md) | $1.56 |
-| News | [`google_search.news.search`](../apis/google_search/news/search.md) | $0.30 |
+| News | [`google_search.news.search`](../apis/google_search/news/search.md) | $0.70 |
 
 ## How much code changes?
 
@@ -49,7 +49,7 @@ npx dataxapi call bing.full.results.search 'query=coffee grinder'
 # Google search results, $0.0009 a call
 npx dataxapi call google_search.results.search 'query=ceramic pour over'
 
-# Brave search results, $0.0009 a call
+# Brave search results, $0.0013 a call
 npx dataxapi call brave.results.search 'query=ceramic pour over'
 
 # Google search results: five pages, stopping at the most they can cost, saved to a file
@@ -190,4 +190,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/bing-search-api-alternative/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/bing-search-api-alternative/

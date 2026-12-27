@@ -22,6 +22,19 @@ Recorded 2026-10-29 09:45 UTC. Editing inputs does not change this sample. Names
 | Author | 人… |
 | Posted (UTC) | 2026-10-10 09:13 |
 
+## Which WeChat Official Account published this article?
+
+Remove duplicate links. Pass each original URL to `wechat_mp.articles.get` as `url`. Keep the link. From `data.item`, take the article title (`title`), account name (`author.name`) and account ID (`author.id`). The two links below cost $0.0200 each, $0.0400 in total.
+
+Only have a topic? Start with one page of [WeChat Search](https://dataxapi.com/apis/wechat/posts/search/) using `type=article`. Search omits account IDs. Pick two distinct `url` values from `data.items` and fetch both articles. The three calls cost at most $0.0600.
+
+| Source | Article title | Account | Account ID |
+| --- | --- | --- | --- |
+| [A](https://mp.weixin.qq.com/s?__biz=MzI2NDk5NzA0Mw==&mid=2248914950&idx=2&sn=c1ff65a344f3c002a1ba10411a50125d) | 开发「读心术」防止AI作恶，清华团队首轮融资近亿元丨36氪独家 | 36氪 | gh_240fbf8b33e4 |
+| [B](https://mp.weixin.qq.com/s?__biz=MzI2NDk5NzA0Mw==&mid=2248914405&idx=3&sn=cb14fcea9f6aa6314441ef483d5078ee) | 获深创投、华控、IDG、TCL等数亿投资，这家清华系量子计算公司已交付整机丨36氪首发 | 36氪 | gh_240fbf8b33e4 |
+
+Both links lead to one account ID. Keep both links but list the account once. Keep namesakes separate and flag missing IDs for review with the original link. Pass each confirmed `author.id` as `id` to [list the account’s articles](https://dataxapi.com/apis/wechat_mp/accounts/articles/list/), billed separately per page.
+
 ## Build a weekly industry digest from two WeChat Official Accounts
 
 On Dec 26, 2026 we used DataXAPI with two known WeChat Official Account IDs. One public index page per account (`wechat_mp.accounts.articles.list`, 2 × $0.02) yielded 41 and 10 articles from the past week. An editor picked two, fetched their full text by URL (`wechat_mp.articles.get`, 2 × $0.02) and wrote one sentence per story in a CSV with source links. We spent $0.08, the cap for this run. Stop at the index for $0.04.
@@ -116,7 +129,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -367,7 +380,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
+Part of DataXAPI's Social media data. The same key also works for: Creators, Ads, E-commerce, Web search and scraping, SEO and website traffic, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [Bilibili video detail](https://dataxapi.com/apis/bilibili/videos/get/), [Douyin video detail](https://dataxapi.com/apis/douyin/videos/get/), [Kuaishou video detail](https://dataxapi.com/apis/kuaishou/videos/get/), [Telegram message detail](https://dataxapi.com/apis/telegram/messages/get/), [X post detail](https://dataxapi.com/apis/x/posts/get/), [Facebook post detail](https://dataxapi.com/apis/facebook/posts/get/), [LinkedIn post detail](https://dataxapi.com/apis/linkedin/posts/get/), [Threads post detail](https://dataxapi.com/apis/threads/posts/get/), [Instagram post detail](https://dataxapi.com/apis/instagram/posts/get/), [TikTok video detail](https://dataxapi.com/apis/tiktok/videos/get/), [Weibo post detail](https://dataxapi.com/apis/weibo/posts/get/), [Xiaohongshu note detail](https://dataxapi.com/apis/xiaohongshu/notes/get/), [YouTube video detail](https://dataxapi.com/apis/youtube/videos/get/), [WeChat Channels video detail](https://dataxapi.com/apis/wechat_channels/videos/get/), [Reddit post detail](https://dataxapi.com/apis/reddit/posts/get/), [Zhihu answer detail](https://dataxapi.com/apis/zhihu/answers/get/), [Zhihu article detail](https://dataxapi.com/apis/zhihu/articles/get/), [Zhihu pin detail](https://dataxapi.com/apis/zhihu/pins/get/), [Zhihu question detail](https://dataxapi.com/apis/zhihu/questions/get/), [Pinterest pin detail](https://dataxapi.com/apis/pinterest/pins/get/)
 
@@ -397,4 +410,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/wechat_mp/articles/get/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/wechat_mp/articles/get/)

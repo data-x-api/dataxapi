@@ -22,6 +22,14 @@
 | 雀104游戏机色、雾山绿色售罄了，会在本周四晚8点补第二批货，目… | 小… | 52 | 35 | 2026-10-12 10:43 |
 | 当时我正准备中期考核 她被房东赶出来只好窝在宿舍里 跟我说给我2… | 无… | 0 | 0 | 2026-10-12 15:49 |
 
+## 怎么把微博和抖音合成一份英文品牌简报？
+
+用同一个品牌词（如 `query=瑞幸咖啡`）搜微博和[抖音](https://dataxapi.com/zh/apis/douyin/videos/search/)，抖音加 `sort=latest`。各取第一页，最多 $0.0220，模型费用另计。
+
+给两边的 `data.items` 标上平台，保留 `id`、`published_at`、`text` 和 `url`。跳过缺编号、文字或原链的记录，合并后按平台和编号去重，最新在前。没有可用记录就停。
+
+只把平台、编号和文字交给模型，请它按原文给每条相关内容写一句英文摘要，带回平台和编号。按这两项匹配日期和原链。微博长文可能截短，抖音只取了文案，发给同事前点开原链核对。
+
 ## 参数
 
 | 参数 | 类型 | 必填 | 说明 |
@@ -98,7 +106,7 @@
 | 一次调用（一页）最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 10 页：一次请求最多 $0.0200；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-27 06:22 UTC，按价目版本 184，2026-12-27 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -395,7 +403,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、网页搜索与抓取、SEO 与网站流量、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 同一件事的其他平台：[B站视频搜索](https://dataxapi.com/zh/apis/bilibili/videos/search/)、[抖音视频搜索](https://dataxapi.com/zh/apis/douyin/videos/search/)、[快手视频搜索](https://dataxapi.com/zh/apis/kuaishou/videos/search/)、[LinkedIn 帖子搜索](https://dataxapi.com/zh/apis/linkedin/posts/search/)、[Threads 帖子搜索](https://dataxapi.com/zh/apis/threads/posts/search/)、[TikTok 视频搜索](https://dataxapi.com/zh/apis/tiktok/videos/search/)、[X 帖子搜索](https://dataxapi.com/zh/apis/x/posts/search/)、[小红书笔记搜索](https://dataxapi.com/zh/apis/xiaohongshu/notes/search/)、[YouTube 视频搜索](https://dataxapi.com/zh/apis/youtube/videos/search/)、[微信搜一搜视频号视频搜索](https://dataxapi.com/zh/apis/wechat_channels/videos/search/)、[微信搜一搜综合搜索](https://dataxapi.com/zh/apis/wechat/posts/search/)、[微信搜一搜综合搜索（备用版）](https://dataxapi.com/zh/apis/wechat/backup/posts/search/)、[微信搜一搜视频号视频搜索（备用版）](https://dataxapi.com/zh/apis/wechat_channels/backup/videos/search/)、[Reddit 帖子搜索](https://dataxapi.com/zh/apis/reddit/posts/search/)、[知乎内容搜索](https://dataxapi.com/zh/apis/zhihu/posts/search/)、[Pinterest 图钉搜索](https://dataxapi.com/zh/apis/pinterest/pins/search/)、[抖音视频搜索（备用版）](https://dataxapi.com/zh/apis/douyin/backup/videos/search/)
 
@@ -423,4 +431,4 @@ $0.0020 一次。一次调用（一页）最高扣费 $0.0020。带 limit 一次
 
 ---
 
-最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/weibo/posts/search/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/apis/weibo/posts/search/)

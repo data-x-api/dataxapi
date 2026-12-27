@@ -1,6 +1,6 @@
 # 查网站流量用什么 API？总访问量和自然搜索流量的区别
 
-DataXAPI 查一个网站的总访问量和渠道占比，每个域名 $0.002，1,000 个 $2.00；查它从 Google 自然搜索拿多少流量、有多少外链，每个 $0.0075。这是两个不同的数，接口分别是 similarweb.sites.metrics 和 seo.domains.metrics，都是估算。试用金 $0.1，按所选接口单价扣费，失败不收费。
+DataXAPI 查一个网站的总访问量和渠道占比，每个域名 $0.002，1,000 个 $2.00；查它从 Google 自然搜索拿多少流量、有多少外链，每个 $0.0075。这是两个不同的数，接口分别是 similarweb.sites.metrics 和 ahrefs.domains.metrics，都是估算。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -9,7 +9,7 @@ DataXAPI 查一个网站的总访问量和渠道占比，每个域名 $0.002，1
 | 用域名查一个网站的月访问量和近三个月走势、访客国家分布、全球排名、跳出率、停留时间，以及搜索、社交、AI 等渠道各占多少 | [`similarweb.sites.metrics`](../apis/similarweb/sites/metrics.md) | $0.002 / 次 |
 | 用域名找和它同类的网站，一次最多 20 个，按相似度从高到低排：域名、相似度、分类、在主要国家的排名、访问量级和简介 | [`similarweb.sites.related`](../apis/similarweb/sites/related.md) | $0.002 / 次 |
 | 用域名查一个网站的访客画像：男女占比、六个年龄段的分布，以及访客还常去哪些网站、关注什么话题和分类 | [`similarweb.sites.audience.get`](../apis/similarweb/sites/audience/get.md) | $0.002 / 次 |
-| 用域名一次查权重（DR）、每月自然流量、流量价值、外链数和引用域名数 | [`seo.domains.metrics`](../apis/seo/domains/metrics.md) | $0.0075 / 次 |
+| 用域名一次查 Ahrefs 数据：权重（DR）、每月自然流量、流量价值、外链数和引用域名数 | [`ahrefs.domains.metrics`](../apis/ahrefs/domains/metrics.md) | $0.0075 / 次 |
 
 出错、超时不收费。参数和返回字段点接口编号看。
 
@@ -17,7 +17,7 @@ DataXAPI 查一个网站的总访问量和渠道占比，每个域名 $0.002，1
 
 2026 年 12 月 22 日查的。左边是全站访问，数据月份是 2026 年 11 月；右边只估 Google 自然搜索带来的访问。
 
-|  | 全站流量 `similarweb.sites.metrics` | 搜索流量 `seo.domains.metrics` |
+|  | 全站流量 `similarweb.sites.metrics` | 搜索流量 `ahrefs.domains.metrics` |
 | --- | --- | --- |
 | 月访问 | 5.336 亿 | 4,645 万 |
 | 渠道占比 | 直接访问 32%，自然搜索 24%，付费搜索 20%，外链跳转 4% | — |
@@ -143,4 +143,4 @@ curl -G "https://api.dataxapi.com/v1/similarweb/sites/metrics" \
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/website-traffic-api/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/website-traffic-api/

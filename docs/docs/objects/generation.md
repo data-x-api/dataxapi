@@ -1,6 +1,6 @@
 # Generated file object
 
-8 generation endpoints share 11 response fields. Images are billed per image and videos per second.
+9 generation endpoints share 11 response fields. Images are billed per image and videos per second.
 
 For machines: [generation schema](https://dataxapi.com/openapi.json#/components/schemas/generation), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -50,7 +50,7 @@ One endpoint may still leave out a field another gives: each endpoint's page lis
 
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
-| [Seedream API](https://dataxapi.com/apis/seedream/images/generate.md) | `POST /v1/seedream/images/generate` | Generated file | $0.0350 / image |
+| [Seedream API](https://dataxapi.com/apis/seedream/images/generate.md) | `POST /v1/seedream/images/generate` | Generated file | $0.0180 / image |
 
 ### Seedance
 
@@ -70,6 +70,12 @@ One endpoint may still leave out a field another gives: each endpoint's page lis
 | --- | --- | --- | --- |
 | [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate.md) | `POST /v1/hailuo/videos/generate` | Generated file | $0.0800 / second |
 
+### MAGI
+
+| Endpoint | Path | Returns | Price |
+| --- | --- | --- | --- |
+| [MAGI-2 video API](https://dataxapi.com/apis/magi/videos/generate.md) | `POST /v1/magi/videos/generate` | Generated file | $0.0800 / second |
+
 ### PixVerse
 
 | Endpoint | Path | Returns | Price |
@@ -80,7 +86,7 @@ One endpoint may still leave out a field another gives: each endpoint's page lis
 
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
-| [Kling API](https://dataxapi.com/apis/kling/videos/generate.md) | `POST /v1/kling/videos/generate` | Generated file | $0.0940 / second |
+| [Kling API](https://dataxapi.com/apis/kling/videos/generate.md) | `POST /v1/kling/videos/generate` | Generated file | $0.0840 / second |
 
 ## Example
 
@@ -113,4 +119,4 @@ One item from `gpt_image.images.generate`, as recorded 2026-12-19 09:16 UTC. Nam
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/generation/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/generation/)

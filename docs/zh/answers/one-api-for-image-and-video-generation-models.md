@@ -6,12 +6,12 @@
 
 | 取什么 | 接口 | 价格 |
 |---|---|---|
-| 用 GPT Image 2.6、2.5 或 2 按提示词生成图片，可传参考图，画质分高中低三档，按任务号取原图下载链接 | [`gpt_image.images.generate`](../apis/gpt_image/images/generate.md) | $0.00474 到 $0.21072 / 张 |
-| 用 Nano Banana 3 按提示词生成或改图，可传参考图，尺寸从 1K 到 8K，按任务号取原图下载链接 | [`nano_banana.images.generate`](../apis/nano_banana/images/generate.md) | $0.0336 到 $0.3402 / 张 |
-| 用即梦 Seedream 5.5 或 5.0 Pro 按提示词生成 1K、2K 图片，按任务号取原图下载链接 | [`seedream.images.generate`](../apis/seedream/images/generate.md) | $0.035 到 $0.09 / 张 |
+| 用 GPT Image 2.6、2.5（含 Sunburst、Flare） 或 2 按提示词生成图片，可传参考图等 | [`gpt_image.images.generate`](../apis/gpt_image/images/generate.md) | $0.00474 到 $0.21072 / 张 |
+| 用 Nano Banana 3、2.1、Pro 按提示词生成或改图，可传参考图，尺寸从 1K 到 8K等 | [`nano_banana.images.generate`](../apis/nano_banana/images/generate.md) | $0.0336 到 $0.3402 / 张 |
+| 用即梦 Seedream 5.5（含竖图）、5.0 Flash 或 5.0 Pro 按提示词生成 1K、2K 图片等 | [`seedream.images.generate`](../apis/seedream/images/generate.md) | $0.018 到 $0.09 / 张 |
 | 用即梦 Seedance 2.0 到 2.6 按提示词或首尾帧生成视频，清晰度按版本从 480p 到 4K，按秒计费等 | [`seedance.videos.generate`](../apis/seedance/videos/generate.md) | $0.03402 到 $1.01088 / 秒 |
-| 用可灵 4.5、4.0 或 4.0 Flash 按提示词或首尾帧生成视频，清晰度按版本为 720p 或 1080p等 | [`kling.videos.generate`](../apis/kling/videos/generate.md) | $0.094 到 $0.246 / 秒 |
-| 用通义万相 3.0 按提示词或首尾帧生成视频，清晰度按版本从 480p 到 1080p，按秒计费，按任务号取文件 | [`wan.videos.generate`](../apis/wan/videos/generate.md) | $0.05 到 $0.28 / 秒 |
+| 用可灵 4.5、4.0、4.0 Flash 或 3.0 按提示词或首尾帧生成视频等 | [`kling.videos.generate`](../apis/kling/videos/generate.md) | $0.084 到 $0.246 / 秒 |
+| 用通义万相 3.0、3.0 Prime、HappyWan、HappyWan Prime 按提示词或首尾帧生成视频等 | [`wan.videos.generate`](../apis/wan/videos/generate.md) | $0.05 到 $0.28 / 秒 |
 | 用 MiniMax 海螺 H3 按提示词或首尾帧生成 768p 视频，按秒计费，按任务号取文件 | [`hailuo.videos.generate`](../apis/hailuo/videos/generate.md) | $0.08 / 秒 |
 | 用 PixVerse V7 按提示词或首尾帧生成视频，480p 到 2K，按秒计费，按任务号取文件 | [`pixverse.videos.generate`](../apis/pixverse/videos/generate.md) | $0.035555555555555556 到 $0.26666666666666666 / 秒 |
 
@@ -25,9 +25,9 @@
 | --- | --- | --- | --- | --- |
 | [`gpt_image.images.generate`](../apis/gpt_image/images/generate.md) | 2.6、2.5、2 | `size`、`quality` | 参考图，最多 9 张 | $0.00474/张 |
 | [`nano_banana.images.generate`](../apis/nano_banana/images/generate.md) | 3 | `size`，1K 到 8K | 参考图，最多 9 张 | $0.0336/张 |
-| [`seedream.images.generate`](../apis/seedream/images/generate.md) | 5.5、5.0 Pro | `size`，1K 或 2K | 只收文字 | $0.035/张 |
+| [`seedream.images.generate`](../apis/seedream/images/generate.md) | 5.5、5.0 Pro | `size`，1K 或 2K | 只收文字 | $0.018/张 |
 | [`seedance.videos.generate`](../apis/seedance/videos/generate.md) | 2.6、2.5、2.0 及快速版 | `resolution`、`seconds` | 首帧或首尾帧 | $0.03402/秒 |
-| [`kling.videos.generate`](../apis/kling/videos/generate.md) | 4.5、4.0、4.0 Flash | `resolution`、`seconds` | 首帧或首尾帧 | $0.094/秒 |
+| [`kling.videos.generate`](../apis/kling/videos/generate.md) | 4.5、4.0、4.0 Flash | `resolution`、`seconds` | 首帧或首尾帧 | $0.084/秒 |
 | [`wan.videos.generate`](../apis/wan/videos/generate.md) | 3.0 等 | `resolution`、`seconds` | 3.0 收首帧或首尾帧 | $0.05/秒 |
 | [`hailuo.videos.generate`](../apis/hailuo/videos/generate.md) | H3 | 768p、`seconds` | 首帧或首尾帧 | $0.08/秒 |
 | [`pixverse.videos.generate`](../apis/pixverse/videos/generate.md) | V7 | `resolution`、`seconds` | 首帧或首尾帧 | $0.035556/秒 |
@@ -58,7 +58,7 @@ npx dataxapi call gpt_image.images.generate 'version=2_6' 'prompt=A blue ceramic
 # Nano Banana 图片生成，$0.0336 到 $0.3402 / 张
 npx dataxapi call nano_banana.images.generate 'version=3' 'prompt=A blue ceramic cup on a plain white table in soft daylight.' 'size=1k'
 
-# 即梦 Seedream 图片生成，$0.035 到 $0.09 / 张
+# 即梦 Seedream 图片生成，$0.018 到 $0.09 / 张
 npx dataxapi call seedream.images.generate 'version=5_5' 'prompt=A blue ceramic cup on a plain white table in soft daylight.' 'size=2k'
 ```
 
@@ -115,4 +115,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/one-api-for-image-and-video-generation-models/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/one-api-for-image-and-video-generation-models/

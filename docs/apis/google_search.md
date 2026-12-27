@@ -13,7 +13,7 @@ DataXAPI returns Google's organic results for $0.0009 a search ($0.90 for 1,000)
 
 Also known as: Google 搜索, 谷歌搜索
 
-## The 16 endpoints for Google Search, and what each returns
+## The 25 endpoints for Google Search, and what each returns
 
 - [Google search with page text](https://dataxapi.com/apis/google_search/sources/search.md): Search Google and get the text of up to five result pages as Markdown in the same call, ready for an AI to read.
 - [Google search results](https://dataxapi.com/apis/google_search/results/search.md): Get Google's organic results for a query: position, title, link and snippet, by country, language and city, up to two pages.
@@ -22,8 +22,14 @@ Also known as: Google 搜索, 谷歌搜索
 - [Google Scholar search](https://dataxapi.com/apis/google_search/scholar/search.md): Search Google Scholar by keyword: paper title, year, publication, citation count, snippet and PDF link.
 - [Google Patents search](https://dataxapi.com/apis/google_search/patents/search.md): Search Google Patents by keyword: publication number, title, assignee, inventor, filing and publication dates, and PDF link.
 - [Google local results](https://dataxapi.com/apis/google_search/local_results/search.md): Get the local businesses Google shows for a keyword and city: 20 a call with address, rating, review count and coordinates.
-- [Google News search](https://dataxapi.com/apis/google_search/news/search.md): Search Google News by keyword: headline, publisher, time published, link and snippet, 20 a call.
+- [Google News search](https://dataxapi.com/apis/google_search/news/search.md): Search Google News by keyword: headline, publisher, time published and link, with a snippet where there is one, up to 20 a call.
 - [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history.md): See how searches for a term moved on Google over the last 12 months (0 to 100), or from the last hour back to 2004, by country.
+- [Google Trends comparison](https://dataxapi.com/apis/google_search/keywords/comparison/list.md): Compare 2 to 5 keywords on one Google Trends scale: a series for each, where 100 is the busiest moment of any of them, from the last hour back to 2004, by country.
+- [Google search interest by region](https://dataxapi.com/apis/google_search/keywords/regions/list.md): See where 1 to 5 keywords are searched most: by country, or by state or province within one country. One keyword gives relative interest, 100 in the top place; several give each one's percentage in every place.
+- [Google Flights search](https://dataxapi.com/apis/google_search/flights/search.md): Search Google Flights for one day between two airports, one way or round trip: each flight's price, airline, flight numbers, times, stops and total duration.
+- [Google Flights price calendar](https://dataxapi.com/apis/google_search/flights/calendar/list.md): Get the lowest fare for each day of a span on one route, one way or a round trip of set length, up to 120 days a call, to see which day is cheapest.
+- [Google Hotels search](https://dataxapi.com/apis/google_search/hotels/search.md): Search Google Hotels by place and dates: each hotel's nightly and total price, rating, reviews, stars, amenities, position and photos, about 20 a call.
+- [Google hotel details and offers](https://dataxapi.com/apis/google_search/hotels/get.md): Look up one hotel by ID: the nightly and total price and booking link on each site that sells it, with its address, phone, website, check-in and check-out times and amenities.
 - [Google Jobs search](https://dataxapi.com/apis/google_search/jobs/search.md): Search the openings Google gathers from job sites: title, company, location, description and every apply link.
 - [Google AI Overviews](https://dataxapi.com/apis/google_search/ai_overviews/get.md): See the AI Overview Google shows for a search: its full text and the pages it cites. Options include country, US state, city.
 - [Google AI Mode answers](https://dataxapi.com/apis/google_search/ai_mode/get.md): Ask Google's AI Mode a question and get the full answer and the pages it cites. Options include country, US state, city, full screenshots.
@@ -31,8 +37,17 @@ Also known as: Google 搜索, 谷歌搜索
 - [Google SERP](https://dataxapi.com/apis/google_search/full/results/search.md): Get a whole Google US results page in one call: ranked organic results plus People Also Ask, related searches, videos and products.
 - [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list.md): Turn up to 20 Google redirect links into the addresses they point to, in one call.
 - [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get.md): Get the US monthly search volume of up to 1,000 keywords in one call, with month-by-month figures.
+- [Google Shopping search](https://dataxapi.com/apis/google_search/products/search.md): Search Google Shopping by keyword: product title, current and original price, seller, rating, review count, image and link across stores, in 18 countries, up to 10 a call. Made for comparing prices.
+- [Google Videos search](https://dataxapi.com/apis/google_search/videos/search.md): Search Google Videos by keyword: title, link, position and description of videos on YouTube, Facebook, news sites and elsewhere, from the last day, week or year if you wish, 10 a call.
+- [Google Lens image search](https://dataxapi.com/apis/google_search/lens/search.md): Give the URL of a picture and Google Lens finds the same and similar pictures online and the pages they are on, up to 60 a call. For tracing a picture's source, copies and look-alike products.
 
 ## Endpoints
+
+### Videos (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Google Videos search](https://dataxapi.com/apis/google_search/videos/search.md) | Keyword · `GET /v1/google_search/videos/search` | Web search result list | $0.0015/call |
 
 ### Images (1)
 
@@ -40,13 +55,21 @@ Also known as: Google 搜索, 谷歌搜索
 | --- | --- | --- | --- |
 | [Google Images search](https://dataxapi.com/apis/google_search/images/search.md) | Keyword · `GET /v1/google_search/images/search` | Web image list | $0.0009/call |
 
-### Keywords (3)
+### Keywords (5)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
+| [Google Trends comparison](https://dataxapi.com/apis/google_search/keywords/comparison/list.md) | Several terms in one request + Country or region code · `POST /v1/google_search/keywords/comparison/list` | Search interest series list | $0.0040/call |
 | [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history.md) | The keyword asked about + Country or region code · `GET /v1/google_search/keywords/history` | Search interest series | $0.0040/call |
+| [Google search interest by region](https://dataxapi.com/apis/google_search/keywords/regions/list.md) | Several terms in one request · `POST /v1/google_search/keywords/regions/list` | Search interest by region list | $0.0040/call |
 | [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related.md) | Keyword · `GET /v1/google_search/keywords/related` | Search suggestion list | $0.0009/call |
 | [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get.md) | Several terms in one request · `POST /v1/google_search/keywords/volume/get` | Monthly keyword metrics list | $0.162/call |
+
+### Products (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Google Shopping search](https://dataxapi.com/apis/google_search/products/search.md) | Keyword · `GET /v1/google_search/products/search` | Product list | $0.0010/call |
 
 ### Search and read (1)
 
@@ -82,7 +105,21 @@ Also known as: Google 搜索, 谷歌搜索
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
-| [Google News search](https://dataxapi.com/apis/google_search/news/search.md) | Keyword · `GET /v1/google_search/news/search` | News result list | $0.0003/call |
+| [Google News search](https://dataxapi.com/apis/google_search/news/search.md) | Keyword · `GET /v1/google_search/news/search` | News result list | $0.0007/call |
+
+### Flights (2)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Google Flights search](https://dataxapi.com/apis/google_search/flights/search.md) | Three-letter code of the departure airport + Three-letter code of the arrival airport + Departure date, such as 2027-03-10 · `GET /v1/google_search/flights/search` | Flight list | $0.0030/call |
+| [Google Flights price calendar](https://dataxapi.com/apis/google_search/flights/calendar/list.md) | Three-letter code of the departure airport + Three-letter code of the arrival airport + First snapshot date + Last snapshot date · `GET /v1/google_search/flights/calendar/list` | Lowest fare by day list | $0.0030/call |
+
+### Hotels (2)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Google Hotels search](https://dataxapi.com/apis/google_search/hotels/search.md) | Keyword + Check-in date, such as 2027-03-10 + Check-out date, after the check-in · `GET /v1/google_search/hotels/search` | Hotel list | $0.0030/call |
+| [Google hotel details and offers](https://dataxapi.com/apis/google_search/hotels/get.md) | ID + Check-in date, such as 2027-03-10 + Check-out date, after the check-in · `GET /v1/google_search/hotels/get` | Hotel | $0.0030/call |
 
 ### Jobs (1)
 
@@ -115,6 +152,12 @@ Also known as: Google 搜索, 谷歌搜索
 | --- | --- | --- | --- |
 | [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list.md) | Redirect links to resolve · `POST /v1/google_search/links/list` | Redirect target list | $0.00018/call |
 
+### Image search (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Google Lens image search](https://dataxapi.com/apis/google_search/lens/search.md) | Image URL · `GET /v1/google_search/lens/search` | Web image list | $0.0015/call |
+
 ## DataXAPI tested: 68% of English AI Overviews list a forum as a source
 
 We looked up 57 buyer's questions, and every one had an AI Overview, with 8 sites among its sources at the median, twice ChatGPT's 4. In English 68% of them listed Reddit or another forum and 32% GitHub or another code host; in Chinese 63% listed developer communities such as CSDN. An overview gives a list of sources without saying which were used in the text, so all are counted.
@@ -143,8 +186,8 @@ Read on 2026-12-22 in the platform's own documents: [Google: Custom Search JSON 
 
 ## Good to know before you call
 
-- **Page sizes**: A list returns 5 to 1000 items a page, depending on the endpoint. 2 of the 11 lists go on to a next page: `page.next_cursor`, passed back as `cursor`, each page a call of its own. The others return one page only.
-- **Fields it cannot give**: 5 of the 16 endpoints cannot fill every field of the object they return. Each endpoint's page lists which, and every answer repeats them in `meta.unavailable`: a missing field is never a silent zero.
+- **Page sizes**: A list returns 5 to 1000 items a page, depending on the endpoint. 2 of the 19 lists go on to a next page: `page.next_cursor`, passed back as `cursor`, each page a call of its own. The others return one page only.
+- **Fields it cannot give**: 10 of the 25 endpoints cannot fill every field of the object they return. Each endpoint's page lists which, and every answer repeats them in `meta.unavailable`: a missing field is never a silent zero.
 
 ## Questions
 
@@ -158,7 +201,7 @@ Organic results come to $9.00; the whole page, with People Also Ask, related sea
 
 ### What Google Search data can I get through the API?
 
-16 endpoints: images, keywords, sources, results, scholar, patents, local results, full. Each endpoint's page gives its parameters and fields, with a recorded response.
+25 endpoints: videos, images, keywords, products, sources, flights, hotels, full. Each endpoint's page gives its parameters and fields, with a recorded response.
 
 ### How do I call the Google Search API?
 
@@ -193,4 +236,4 @@ Per call, no subscription. From $0.00018 a call; each endpoint's page shows its 
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/apis/google_search/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/google_search/)

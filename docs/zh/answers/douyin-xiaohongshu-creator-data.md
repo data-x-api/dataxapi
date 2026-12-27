@@ -31,6 +31,12 @@
 | 数据表现 | `douyin.xingtu.creators.metrics`：播放中位数、互动率、完播率 | `xiaohongshu.pgy.creators.metrics`：曝光、阅读、互动中位数 |
 | 近期作品 | `douyin.xingtu.creators.videos.list` | `xiaohongshu.pgy.creators.notes.list` |
 
+## 同样是 4,000 元预算，能请到谁？
+
+用 DataXAPI 分别查 `douyin.xingtu.creators.search` 和 `xiaohongshu.pgy.creators.search`。都传 `query=护肤`、`view=full`，各取一页共 $0.044。每行保留平台、达人编号、查询日，再按合作形式分列。
+
+2026 年 12 月 6 日两页各 20 人。星图第 2 行植入报价 2,000 元，定制价空着。蒲公英第 12 行图文 4,000 元，视频 7,000 元。同一预算能选这条图文，不能据此定视频。只筛大于零且不超预算的对应列，缺价先待核。只有一位候选人时，拿该平台的编号查这一个人的报价即可。
+
 ## 真跑一次：20 位厨房类达人，报价差 50 倍
 
 2026 年 12 月 23 日，我们在抖音星图搜名字带“厨房”、粉丝 10 万到 100 万的达人，一次回来 20 位，扣 $0.004。其中 16 位有植入报价，从 ¥1,000 到 ¥50,000。
@@ -93,4 +99,4 @@ npx dataxapi call douyin.xingtu.creators.search 'query=美食' --pages 5 --max-s
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-xiaohongshu-creator-data/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/douyin-xiaohongshu-creator-data/

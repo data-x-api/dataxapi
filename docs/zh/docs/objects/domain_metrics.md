@@ -1,6 +1,6 @@
 # Domain rating and traffic（域名权重与流量）对象
 
-Domain rating and traffic（域名权重与流量）对象有 6 个字段，由SEO 数据的 1 个接口返回。每次调用 $0.0075。它是预览结构，之后可能调整。
+Domain rating and traffic（域名权重与流量）对象有 6 个字段，由Ahrefs的 1 个接口返回。每次调用 $0.0075。它是预览结构，之后可能调整。
 
 给机器读：[domain_metrics schema](https://dataxapi.com/openapi.json#/components/schemas/domain_metrics)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -19,15 +19,15 @@ Domain rating and traffic（域名权重与流量）对象有 6 个字段，由S
 
 ## 返回 Domain rating and traffic（域名权重与流量）的接口
 
-### SEO 数据
+### Ahrefs
 
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [域名权重与自然流量](https://dataxapi.com/zh/apis/seo/domains/metrics.md) | `GET /v1/seo/domains/metrics` | 域名权重与流量 | $0.0075 / 次 |
+| [Ahrefs 域名权重与自然流量](https://dataxapi.com/zh/apis/ahrefs/domains/metrics.md) | `GET /v1/ahrefs/domains/metrics` | 域名权重与流量 | $0.0075 / 次 |
 
 ## 示例
 
-`seo.domains.metrics` 返回的一条，录制于 2026-12-18 06:59 UTC。名字、正文和编号是示例，链接也是；数字是原样。
+`ahrefs.domains.metrics` 返回的一条，录制于 2026-12-18 06:59 UTC。名字、正文和编号是示例，链接也是；数字是原样。
 
 ```jsonc
 {
@@ -40,7 +40,7 @@ Domain rating and traffic（域名权重与流量）对象有 6 个字段，由S
 }
 ```
 
-[完整的返回在这个接口的页面上 →](https://dataxapi.com/zh/apis/seo/domains/metrics.md)
+[完整的返回在这个接口的页面上 →](https://dataxapi.com/zh/apis/ahrefs/domains/metrics.md)
 
 ## 相关
 
@@ -52,4 +52,4 @@ Domain rating and traffic（域名权重与流量）对象有 6 个字段，由S
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/domain_metrics/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/domain_metrics/)

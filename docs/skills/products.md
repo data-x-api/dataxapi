@@ -96,4 +96,4 @@ Platforms it runs on: [1688 API](../apis/alibaba_1688.md), [AliExpress API](../a
 
 ---
 
-Generated from catalog revision bcc5f20474afd972, price book 169. [Page](https://dataxapi.com/skills/products/?ref=gh-answers)
+Generated from catalog revision 974cce55a7e1570e, price book 184. [Page](https://dataxapi.com/skills/products/?ref=gh-answers)

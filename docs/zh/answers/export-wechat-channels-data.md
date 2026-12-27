@@ -25,6 +25,12 @@
 | 能拿到什么 | 它的页面写的是：视频、直播和粉丝数据，获取和下载作品的详细数据 | 每条作品的文案、发布时间、点赞、评论、转发、收藏 |
 | 要注意 | 只能看你登录的那个号 | 任何账号，一把 Key |
 
+## 交表前，用同一条作品核一次数字
+
+把视频号账号编号交给 DataXAPI，用 `wechat_channels.users.videos.list` 取一页，再把第一条的作品编号传给 `wechat_channels.videos.metrics`。一页加一条共 $0.035。
+
+2026 年 12 月 6 日这页有 15 条。第一条在两次返回里都是 109 赞、22 评论、932 转发、422 收藏。把两次取数时间也放进表里，数有变化就分两列保留。公开列表没给播放数，该格留空。自有号可另从视频号助手按作品补上并标明出处。
+
 ## 导出一个账号
 
 1. 拿账号编号，`v2_` 开头、`@finder` 结尾。`wechat_channels.users.search` 按一字不差的名称找，$0.06。App 里显示的 `sph` 开头的 ID 这里不能用。
@@ -107,4 +113,4 @@ npx dataxapi call wechat_channels.users.videos.list 'id=v2_060000231003b20faec8c
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-wechat-channels-data/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-wechat-channels-data/

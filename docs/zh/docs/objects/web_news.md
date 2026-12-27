@@ -1,6 +1,6 @@
 # News result（新闻条目）对象
 
-News result（新闻条目）对象有 6 个字段，由Google 搜索的 1 个接口返回。每次调用 $0.0003。它是预览结构，之后可能调整。
+News result（新闻条目）对象有 6 个字段，由Google 搜索的 1 个接口返回。每次调用 $0.0007。它是预览结构，之后可能调整。
 
 给机器读：[web_news schema](https://dataxapi.com/openapi.json#/components/schemas/web_news)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -23,18 +23,18 @@ News result（新闻条目）对象有 6 个字段，由Google 搜索的 1 个�
 
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search.md) | `GET /v1/google_search/news/search` | 新闻条目列表 | $0.0003 / 次 |
+| [Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search.md) | `GET /v1/google_search/news/search` | 新闻条目列表 | $0.0007 / 次 |
 
 ## 示例
 
-`google_search.news.search` 返回的一条，录制于 2026-12-17 23:38 UTC。名字、正文和编号是示例，链接也是；数字是原样。
+`google_search.news.search` 返回的一条，录制于 2026-12-26 08:57 UTC。名字、正文和编号是示例，链接也是；数字是原样。
 
 ```jsonc
 {
   "url": "https://www.dataxapi.com/examples/1168987559984316",
   "title": "Everything I pack for ceramic pour over",
   "source": "Outdoor Weekly",
-  "published_at": "2026-12-17T16:52:46.000Z",
+  "published_at": "2026-12-24T19:00:00.000Z",
   "aggregator": false,
   "snippet": "Three things nobody tells you about ceramic pour over."
 }
@@ -52,4 +52,4 @@ News result（新闻条目）对象有 6 个字段，由Google 搜索的 1 个�
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/web_news/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/web_news/)

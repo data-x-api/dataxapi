@@ -1,6 +1,6 @@
 # 在 Claude Code、Codex 里怎么取抖音、公众号、小红书数据？
 
-接上 DataXAPI 的 MCP：把带 Key 的一句话贴给 Claude Code 或 Codex，它自己接好；之后用大白话让它取，400 多个接口一把 Key。抖音视频搜索一页 $0.02，公众号文章列表一页 $0.02。试用金 $0.1，按所选接口单价扣费，失败不收费。
+接上 DataXAPI 的 MCP：把带 Key 的一句话贴给 Claude Code 或 Codex，它自己接好；之后用大白话让它取，500 多个接口一把 Key。抖音视频搜索一页 $0.02，公众号文章列表一页 $0.02。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -36,6 +36,12 @@
 | 这个公众号最近 30 篇文章的标题和阅读数，存成表 | `wechat_mp.accounts.articles.list`、`wechat_mp.articles.metrics` |
 | 小红书上测评防晒霜的笔记，前 5 篇的评论区在吐槽什么 | `xiaohongshu.notes.search`、`xiaohongshu.notes.comments.list` |
 | 写个脚本，每天把这 10 个抖音号的新视频存进数据库 | `douyin.users.videos.list` |
+
+## 贴两条链接，先判断值不值得读完
+
+把一篇公众号文章和一条小红书笔记的公开链接发给编程助手：“用 DataXAPI 的 `wechat_mp.articles.get` 和 `xiaohongshu.notes.get` 各查一次，链接填 `url`。只显示标题、正文前 80 字和原链，等我选，不查评论。”这两次共 $0.04，缩短显示只节省上下文。
+
+把两份实测返回按这个要求排成两行，公众号那行是 11 月 27 日的“8点1氪”早报，正文 6,633 字。笔记那行是 12 月 24 日的“一平米阳台排四茬”，正文 1,088 字。两行都能从 `url` 回到原文。没有正文时只交标题和链接，先请你核对链接，不续写摘要。
 
 ## 为什么不会把上下文塞满？
 
@@ -90,4 +96,4 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/claude-code-codex-china-social-data/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/claude-code-codex-china-social-data/

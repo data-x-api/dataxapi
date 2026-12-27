@@ -1,6 +1,6 @@
 # Search interest series object
 
-The Search interest series object has 5 fields and is returned by 1 endpoint on Google Search. A call costs $0.0040. It is a preview structure and may still change.
+The Search interest series object has 5 fields and is returned by 2 endpoints on Google Search. A call costs $0.0040. It is a preview structure and may still change.
 
 For machines: [search_interest schema](https://dataxapi.com/openapi.json#/components/schemas/search_interest), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -24,6 +24,7 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
 | [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history.md) | `GET /v1/google_search/keywords/history` | Search interest series | $0.0040 / call |
+| [Google Trends comparison](https://dataxapi.com/apis/google_search/keywords/comparison/list.md) | `POST /v1/google_search/keywords/comparison/list` | Search interest series list | $0.0040 / call |
 
 ## Example
 
@@ -54,4 +55,4 @@ One item from `google_search.keywords.history`, as recorded 2026-12-17 23:39 UTC
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/search_interest/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/search_interest/)

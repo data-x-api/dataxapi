@@ -14,7 +14,7 @@
 | 把问题发给网页版腾讯元宝，取回回答全文、引用的公众号文章和网页 | [`yuanbao.answers.get`](../apis/yuanbao/answers/get.md) | $0.02292 / 次，带深度思考加 $0.02292，带截图加 $0.02292 |
 | 把问题发给网页版千问，取回回答全文、引用网页和搜索词 | [`qwen.answers.get`](../apis/qwen/answers/get.md) | $0.0075 / 次 |
 | 让 DeepSeek 联网回答一个问题，走官方接口，通常十秒内返回正文和来源，可按广州、成都检索 | [`deepseek.answers.get`](../apis/deepseek/answers/get.md) | $0.00768 / 次 |
-| 给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读 | [`web.pages.get`](../apis/web/pages/get.md) | $0.0015 / 次 |
+| 给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读 | [`web.pages.get`](../apis/web/pages/get.md) | $0.001 / 次 |
 | 按文章链接取一篇公众号文章：标题、正文、发布时间、公众号的名称和编号，以及头条还是次条、内容形态、封面、摘要、署名作者等 | [`wechat_mp.articles.get`](../apis/wechat_mp/articles/get.md) | $0.02 / 次 |
 
 出错、超时不收费。参数和返回字段点接口编号看。
@@ -40,7 +40,7 @@
 
 ## 拿到引用之后做什么？
 
-读它们引用的原文，看别人是怎么写的。公众号文章用 `wechat_mp.articles.get`，普通网页用 `web.pages.get`（每页 $0.0015），同一个 Key 全能读。
+读它们引用的原文，看别人是怎么写的。公众号文章用 `wechat_mp.articles.get`，普通网页用 `web.pages.get`（每页 $0.001），同一个 Key 全能读。
 
 ## 直接跑
 
@@ -95,4 +95,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/track-your-brand-in-chinese-ai-assistants/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/track-your-brand-in-chinese-ai-assistants/

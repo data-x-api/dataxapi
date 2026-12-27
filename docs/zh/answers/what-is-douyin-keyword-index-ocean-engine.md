@@ -27,6 +27,12 @@
 
 组合词是多个词去重后加权求和，从添加后第二天开始出数，不补之前的数据。其他指数也是加权算出的：话题热度指数看内容量、投稿、观看、点赞、分享、评论；视频指数看播放、点赞、分享、评论、吸粉；品牌指数综合品牌相关的内容、广告、搜索、直播数据。内容关联度 = 两个词共同出现的次数 ÷ 两个词各自出现次数之和。
 
+## 把一周指数和同一个词的视频放在一起看
+
+用 DataXAPI 查“烘焙”。在 `douyin.index.keywords.history` 里填 `keyword=烘焙`，取 2026 年 12 月 17 日至 23 日的 `search_index`，七天相加是 2,955,224。12 月 24 日再用 `douyin.videos.search` 查 `query=烘焙`，按最多点赞排近一周第一页，7 条视频的发布日期都落在这七天里，最高 104,490 赞。两次合计 $0.026。
+
+自己复查时换成最近七个有数据的完整日，视频按发布时间筛进同一段。指数缺天就标出日期，不补零。左边看热度变化，右边点开作品找题材，不能把指数换算成搜索人数，也不能把这一页当全站视频量。
+
 ## 通过 DataXAPI 能拿到什么
 
 `douyin.index.keywords.history` 按你给的日期取一个词逐日的 `search_index` 和 `composite_index`，一次至多 5 个词。`douyin.index.keywords.related` 取一周里和它一起被搜、或在内容里一起出现的词；`douyin.index.keywords.audience.get` 取这个词背后人群的年龄、性别、省份、城市和兴趣分布。
@@ -84,4 +90,4 @@ npx dataxapi call douyin.index.keywords.audience.get 'keyword=咖啡' 'since=202
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/what-is-douyin-keyword-index-ocean-engine/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/what-is-douyin-keyword-index-ocean-engine/

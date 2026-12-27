@@ -1,11 +1,11 @@
 # 网页转 Markdown API
 
-给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读。每次取一个对象；$0.0015 一次。出错和超时不收费。
+给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读。每次取一个对象；$0.0010 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/web/pages/get`
 - 编号：`web.pages.get`
 - 也叫：网页抓取、抓取网页正文、网页转 Markdown
-- 价格：$0.0015 / 次
+- 价格：$0.0010 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：1 个对象, 一个网页对象
 - 返回网页，预览结构，以后可能调整
@@ -59,11 +59,11 @@
 
 | 情况 | 收费 |
 | --- | --- |
-| 返回了数据 | $0.0015，每次调用收一次 |
+| 返回了数据 | $0.0010，每次调用收一次 |
 | 参数不合法、出错、超时 | 不收费 |
-| 单次最高扣费 | $0.0015 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 单次最高扣费 | $0.0010 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-27 06:22 UTC，按价目版本 184，2026-12-27 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -191,9 +191,9 @@ dataxapi call web.pages.get url=https://example.org/
     "replayed": false,
     "unavailable": { "html": "capability" },
     "billing": {
-      "amount": "0.0015",
+      "amount": "0.001",
       "currency": "USD",
-      "balance_after": "9.9985"
+      "balance_after": "9.999"
     }
   }
 }
@@ -232,11 +232,11 @@ dataxapi call web.pages.get url=https://example.org/
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.0015",
+  "required": "0.001",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.0015). Top up at top_up_url: $10 at least, about 6,666 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.0015）。到 top_up_url 充值：最低 $10，按这次的价格约够 6,666 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.001). Top up at top_up_url: $10 at least, about 10,000 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.001）。到 top_up_url 充值：最低 $10，按这次的价格约够 10,000 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -252,7 +252,7 @@ dataxapi call web.pages.get url=https://example.org/
   "message": "The object does not exist, is private or was deleted",
   "message_zh": "对象不存在、私密或已删除",
   "charged": true,
-  "amount": "0.0015",
+  "amount": "0.001",
   "retry": "no",
   "retry_after_seconds": null,
   "param": null,
@@ -295,21 +295,21 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 搜索与 SEO 数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
+这是 DataXAPI 网页搜索与抓取数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、SEO 与网站流量、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
-其他平台的搜索与 SEO 数据：[DuckDuckGo 搜索结果](https://dataxapi.com/zh/apis/duckduckgo/results/search/)、[Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search/)、[Google 搜索并读取网页正文](https://dataxapi.com/zh/apis/google_search/sources/search/)、[Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search/)、[Google 搜索联想词](https://dataxapi.com/zh/apis/google_search/keywords/related/)、[Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search/)、[Google 学术搜索](https://dataxapi.com/zh/apis/google_search/scholar/search/)、[Google 专利搜索](https://dataxapi.com/zh/apis/google_search/patents/search/)、[百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search/)、[Google 本地商户结果](https://dataxapi.com/zh/apis/google_search/local_results/search/)、[Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search/)、[Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history/)、[Similarweb 网站流量估算](https://dataxapi.com/zh/apis/similarweb/sites/metrics/)、[域名权重与自然流量](https://dataxapi.com/zh/apis/seo/domains/metrics/)、[域名外链列表](https://dataxapi.com/zh/apis/seo/domains/backlinks/list/)、[网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list/)、[关键词拓展与难度](https://dataxapi.com/zh/apis/seo/keywords/related/)、[Google 搜索结果整页（SERP）](https://dataxapi.com/zh/apis/google_search/full/results/search/)、[必应搜索结果整页（SERP）](https://dataxapi.com/zh/apis/bing/full/results/search/)、[Naver 搜索结果](https://dataxapi.com/zh/apis/naver/results/search/)、[雅虎搜索结果](https://dataxapi.com/zh/apis/yahoo/results/search/)、[Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list/)、[AI 提问量估算](https://dataxapi.com/zh/apis/ai_search/keywords/volume/get/)、[Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get/)、[Similarweb 相似网站](https://dataxapi.com/zh/apis/similarweb/sites/related/)
+其他平台的网页搜索与抓取数据：[DuckDuckGo 搜索结果](https://dataxapi.com/zh/apis/duckduckgo/results/search/)、[Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search/)、[Google 搜索并读取网页正文](https://dataxapi.com/zh/apis/google_search/sources/search/)、[Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search/)、[Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search/)、[Google 学术搜索](https://dataxapi.com/zh/apis/google_search/scholar/search/)、[Google 专利搜索](https://dataxapi.com/zh/apis/google_search/patents/search/)、[百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search/)、[Google 本地商户结果](https://dataxapi.com/zh/apis/google_search/local_results/search/)、[Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search/)、[Google 航班搜索](https://dataxapi.com/zh/apis/google_search/flights/search/)、[Google 航班价格日历](https://dataxapi.com/zh/apis/google_search/flights/calendar/list/)、[Google 酒店搜索](https://dataxapi.com/zh/apis/google_search/hotels/search/)、[Google 酒店详情与报价](https://dataxapi.com/zh/apis/google_search/hotels/get/)、[Google 搜索结果整页（SERP）](https://dataxapi.com/zh/apis/google_search/full/results/search/)、[必应搜索结果整页（SERP）](https://dataxapi.com/zh/apis/bing/full/results/search/)、[Naver 搜索结果](https://dataxapi.com/zh/apis/naver/results/search/)、[雅虎搜索结果](https://dataxapi.com/zh/apis/yahoo/results/search/)、[Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list/)、[必应网页搜索结果](https://dataxapi.com/zh/apis/bing/results/search/)、[Google 视频搜索](https://dataxapi.com/zh/apis/google_search/videos/search/)
 
-网页的接口：[网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get/)、[网页 HTML 抓取](https://dataxapi.com/zh/apis/web/html/get/)、[整站网页正文抓取](https://dataxapi.com/zh/apis/web/pages/list/)、[网站链接发现](https://dataxapi.com/zh/apis/web/urls/list/)、[全网搜索](https://dataxapi.com/zh/apis/web/results/search/)、[网页整页长截图](https://dataxapi.com/zh/apis/web/screenshots/get/)
+网页的接口：[网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get/)、[网页 HTML 抓取](https://dataxapi.com/zh/apis/web/html/get/)、[整站网页正文抓取](https://dataxapi.com/zh/apis/web/pages/list/)、[网站链接发现](https://dataxapi.com/zh/apis/web/urls/list/)、[全网搜索](https://dataxapi.com/zh/apis/web/results/search/)、[网页 SEO 体检](https://dataxapi.com/zh/apis/web/pages/audit/get/)、[网页速度与 Lighthouse 体检](https://dataxapi.com/zh/apis/web/pages/speed/get/)、[网页整页长截图](https://dataxapi.com/zh/apis/web/screenshots/get/)、[批量读网页并只取相关段落](https://dataxapi.com/zh/apis/web/pages/passages/list/)、[按字段抽取网页数据](https://dataxapi.com/zh/apis/web/pages/records/list/)
 
 怎么做和常见问题：[怎么找出 AI 引用了哪些网页，再把原文读下来分析](https://dataxapi.com/zh/guides/read-the-pages-ai-assistants-cite/)、[怎么用程序检查我的产品有没有被 AI 推荐？](https://dataxapi.com/zh/answers/check-if-ai-recommends-your-brand/)、[怎么监测品牌在豆包、元宝、DeepSeek、千问里的表现？](https://dataxapi.com/zh/answers/track-your-brand-in-chinese-ai-assistants/)、[给 AI Agent 用的联网搜索 API 怎么选？](https://dataxapi.com/zh/answers/web-search-api-for-ai-agents/)、[网页转 Markdown 用什么 API？给 AI 读网页](https://dataxapi.com/zh/answers/url-to-markdown-api/)、[网页整页截图用什么 API？给一个网址就出图](https://dataxapi.com/zh/answers/website-screenshot-api/)
 
-相关：[搜索与 SEO 数据](https://dataxapi.com/zh/categories/search-seo/)、[网页对象的字段](https://dataxapi.com/zh/docs/objects/web_page/)
+相关：[网页的全部接口](https://dataxapi.com/zh/apis/web/)、[网页搜索与抓取数据](https://dataxapi.com/zh/categories/web-search/)、[网页对象的字段](https://dataxapi.com/zh/docs/objects/web_page/)
 
 ## 常见问题
 
 ### 网页转 Markdown API 多少钱？
 
-$0.0015 一次。单次最高扣费 $0.0015。
+$0.0010 一次。单次最高扣费 $0.0010。
 
 ### 什么情况下不收费？
 
@@ -321,4 +321,4 @@ $0.0015 一次。单次最高扣费 $0.0015。
 
 ---
 
-最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/web/pages/get/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/apis/web/pages/get/)

@@ -39,52 +39,55 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Xiaohongshu (RedNote) API](#xiaohongshu-rednote-api) | 37 | [`apis/xiaohongshu.md`](apis/xiaohongshu.md) |
 | [Douyin API](#douyin-api) | 54 | [`apis/douyin.md`](apis/douyin.md) |
 | [TikTok API](#tiktok-api) | 39 | [`apis/tiktok.md`](apis/tiktok.md) |
+| [Google Search API](#google-search-api) | 25 | [`apis/google_search.md`](apis/google_search.md) |
 | [Instagram API](#instagram-api) | 21 | [`apis/instagram.md`](apis/instagram.md) |
 | [X (Twitter) API](#x-twitter-api) | 21 | [`apis/x.md`](apis/x.md) |
 | [Zhihu API](#zhihu-api) | 19 | [`apis/zhihu.md`](apis/zhihu.md) |
 | [Weibo API](#weibo-api) | 17 | [`apis/weibo.md`](apis/weibo.md) |
-| [Google Search API](#google-search-api) | 16 | [`apis/google_search.md`](apis/google_search.md) |
 | [Bilibili API](#bilibili-api) | 14 | [`apis/bilibili.md`](apis/bilibili.md) |
 | [LinkedIn API](#linkedin-api) | 13 | [`apis/linkedin.md`](apis/linkedin.md) |
 | [Reddit API](#reddit-api) | 13 | [`apis/reddit.md`](apis/reddit.md) |
 | [Facebook API](#facebook-api) | 12 | [`apis/facebook.md`](apis/facebook.md) |
 | [YouTube API](#youtube-api) | 12 | [`apis/youtube.md`](apis/youtube.md) |
 | [Kuaishou API](#kuaishou-api) | 11 | [`apis/kuaishou.md`](apis/kuaishou.md) |
+| [Web scraping API](#web-scraping-api) | 10 | [`apis/web.md`](apis/web.md) |
+| [SEO data API](#seo-data-api) | 9 | [`apis/seo.md`](apis/seo.md) |
 | [Amazon API](#amazon-api) | 8 | [`apis/amazon.md`](apis/amazon.md) |
 | [Meta Ad Library API](#meta-ad-library-api) | 7 | [`apis/meta.md`](apis/meta.md) |
 | [Toutiao](#toutiao) | 7 | — |
-| [Web](#web) | 6 | — |
 | [Google Ads API](#google-ads-api) | 5 | [`apis/google.md`](apis/google.md) |
+| [Google Maps](#google-maps) | 5 | — |
 | [Naver](#naver) | 5 | — |
 | [Threads API](#threads-api) | 5 | [`apis/threads.md`](apis/threads.md) |
+| [Ahrefs API](#ahrefs-api) | 4 | [`apis/ahrefs.md`](apis/ahrefs.md) |
 | [1688 API](#1688-api) | 4 | [`apis/alibaba_1688.md`](apis/alibaba_1688.md) |
+| [Bing](#bing) | 4 | — |
 | [ERNIE answers API](#ernie-answers-api) | 4 | [`apis/ernie.md`](apis/ernie.md) |
-| [Google Maps](#google-maps) | 4 | — |
 | [JD.com API](#jdcom-api) | 4 | [`apis/jd.md`](apis/jd.md) |
-| [SEO data API](#seo-data-api) | 4 | [`apis/seo.md`](apis/seo.md) |
 | [Xianyu API](#xianyu-api) | 4 | [`apis/xianyu.md`](apis/xianyu.md) |
 | [AliExpress API](#aliexpress-api) | 3 | [`apis/aliexpress.md`](apis/aliexpress.md) |
 | [App Store API](#app-store-api) | 3 | [`apis/app_store.md`](apis/app_store.md) |
-| [Bing](#bing) | 3 | — |
+| [Baidu search and AI answers API](#baidu-search-and-ai-answers-api) | 3 | [`apis/baidu.md`](apis/baidu.md) |
 | [DeepSeek answers API](#deepseek-answers-api) | 3 | [`apis/deepseek.md`](apis/deepseek.md) |
 | [Doubao answers API](#doubao-answers-api) | 3 | [`apis/doubao.md`](apis/doubao.md) |
 | [Google Play API](#google-play-api) | 3 | [`apis/google_play.md`](apis/google_play.md) |
 | [Qwen answers API](#qwen-answers-api) | 3 | [`apis/qwen.md`](apis/qwen.md) |
-| [Similarweb](#similarweb) | 3 | — |
+| [Similarweb API](#similarweb-api) | 3 | [`apis/similarweb.md`](apis/similarweb.md) |
 | [Telegram API](#telegram-api) | 3 | [`apis/telegram.md`](apis/telegram.md) |
 | [Airbnb API](#airbnb-api) | 2 | [`apis/airbnb.md`](apis/airbnb.md) |
-| [Baidu search and AI answers API](#baidu-search-and-ai-answers-api) | 2 | [`apis/baidu.md`](apis/baidu.md) |
 | [ChatGPT answers API](#chatgpt-answers-api) | 2 | [`apis/chatgpt.md`](apis/chatgpt.md) |
 | [Claude](#claude) | 2 | — |
 | [Company data](#company-data) | 2 | — |
 | [Douban](#douban) | 2 | — |
 | [eBay API](#ebay-api) | 2 | [`apis/ebay.md`](apis/ebay.md) |
 | [Etsy API](#etsy-api) | 2 | [`apis/etsy.md`](apis/etsy.md) |
+| [G2](#g2) | 2 | — |
 | [Indeed API](#indeed-api) | 2 | [`apis/indeed.md`](apis/indeed.md) |
 | [Meta AI](#meta-ai) | 2 | — |
 | [Perplexity answers API](#perplexity-answers-api) | 2 | [`apis/perplexity.md`](apis/perplexity.md) |
 | [Pinterest API](#pinterest-api) | 2 | [`apis/pinterest.md`](apis/pinterest.md) |
 | [Quark](#quark) | 2 | — |
+| [Semrush API](#semrush-api) | 2 | [`apis/semrush.md`](apis/semrush.md) |
 | [Shopee API](#shopee-api) | 2 | [`apis/shopee.md`](apis/shopee.md) |
 | [Taobao API](#taobao-api) | 2 | [`apis/taobao.md`](apis/taobao.md) |
 | [Temu API](#temu-api) | 2 | [`apis/temu.md`](apis/temu.md) |
@@ -106,6 +109,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Hongguo](#hongguo) | 1 | — |
 | [Kimi](#kimi) | 1 | — |
 | [Kling](#kling) | 1 | — |
+| [MAGI](#magi) | 1 | — |
 | [Metaso](#metaso) | 1 | — |
 | [Nano Banana](#nano-banana) | 1 | — |
 | [PixVerse](#pixverse) | 1 | — |
@@ -317,6 +321,36 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [TikTok video transcript API](apis/tiktok/videos/transcript/get.md) | `tiktok.videos.transcript.get` | $0.0020 / call |
 | [TikTok For You feed sample API](apis/tiktok/videos/trending.md) | `tiktok.videos.trending` | $0.0015 / call |
 
+## Google Search API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Google AI Mode answers API](apis/google_search/ai_mode/get.md) | `google_search.ai_mode.get` | $0.00372 / call |
+| [Google AI Overviews API](apis/google_search/ai_overviews/get.md) | `google_search.ai_overviews.get` | $0.00192 / call |
+| [Google Flights price calendar API](apis/google_search/flights/calendar/list.md) | `google_search.flights.calendar.list` | $0.0030 / call |
+| [Google Flights search API](apis/google_search/flights/search.md) | `google_search.flights.search` | $0.0030 / call |
+| [Google AI Overviews (full) API](apis/google_search/full/ai_overviews/get.md) | `google_search.full.ai_overviews.get` | $0.00564 / call |
+| [Google SERP API](apis/google_search/full/results/search.md) | `google_search.full.results.search` | $0.00138 / call |
+| [Google hotel details and offers API](apis/google_search/hotels/get.md) | `google_search.hotels.get` | $0.0030 / call |
+| [Google Hotels search API](apis/google_search/hotels/search.md) | `google_search.hotels.search` | $0.0030 / call |
+| [Google Images search API](apis/google_search/images/search.md) | `google_search.images.search` | $0.0009 / call |
+| [Google Jobs search API](apis/google_search/jobs/search.md) | `google_search.jobs.search` | $0.0020 / call |
+| [Google Trends comparison API](apis/google_search/keywords/comparison/list.md) | `google_search.keywords.comparison.list` | $0.0040 / call |
+| [Google search interest over time API](apis/google_search/keywords/history.md) | `google_search.keywords.history` | $0.0040 / call |
+| [Google search interest by region API](apis/google_search/keywords/regions/list.md) | `google_search.keywords.regions.list` | $0.0040 / call |
+| [Google autocomplete API](apis/google_search/keywords/related.md) | `google_search.keywords.related` | $0.0009 / call |
+| [Google keyword search volume API](apis/google_search/keywords/volume/get.md) | `google_search.keywords.volume.get` | $0.162 / call |
+| [Google Lens image search API](apis/google_search/lens/search.md) | `google_search.lens.search` | $0.0015 / call |
+| [Google redirect link resolver API](apis/google_search/links/list.md) | `google_search.links.list` | $0.00018 / call |
+| [Google local results API](apis/google_search/local_results/search.md) | `google_search.local_results.search` | $0.0003 / call |
+| [Google News search API](apis/google_search/news/search.md) | `google_search.news.search` | $0.0007 / call |
+| [Google Patents search API](apis/google_search/patents/search.md) | `google_search.patents.search` | $0.0009 / call |
+| [Google Shopping search API](apis/google_search/products/search.md) | `google_search.products.search` | $0.0010 / call |
+| [Google search results API](apis/google_search/results/search.md) | `google_search.results.search` | $0.0009 / call |
+| [Google Scholar search API](apis/google_search/scholar/search.md) | `google_search.scholar.search` | $0.0020 / call |
+| [Google search with page text API](apis/google_search/sources/search.md) | `google_search.sources.search` | $0.0075 / call |
+| [Google Videos search API](apis/google_search/videos/search.md) | `google_search.videos.search` | $0.0015 / call |
+
 ## Instagram API
 
 | Endpoint | ID | Price |
@@ -414,27 +448,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Weibo user profile API](apis/weibo/users/get.md) | `weibo.users.get` | $0.0020 / call |
 | [Weibo user posts API](apis/weibo/users/posts/list.md) | `weibo.users.posts.list` | $0.0020 / call |
 | [Weibo user search API](apis/weibo/users/search.md) | `weibo.users.search` | $0.0020 / call |
-
-## Google Search API
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [Google AI Mode answers API](apis/google_search/ai_mode/get.md) | `google_search.ai_mode.get` | $0.00372 / call |
-| [Google AI Overviews API](apis/google_search/ai_overviews/get.md) | `google_search.ai_overviews.get` | $0.00192 / call |
-| [Google AI Overviews (full) API](apis/google_search/full/ai_overviews/get.md) | `google_search.full.ai_overviews.get` | $0.00564 / call |
-| [Google SERP API](apis/google_search/full/results/search.md) | `google_search.full.results.search` | $0.00138 / call |
-| [Google Images search API](apis/google_search/images/search.md) | `google_search.images.search` | $0.0009 / call |
-| [Google Jobs search API](apis/google_search/jobs/search.md) | `google_search.jobs.search` | $0.0020 / call |
-| [Google search interest over time API](apis/google_search/keywords/history.md) | `google_search.keywords.history` | $0.0040 / call |
-| [Google autocomplete API](apis/google_search/keywords/related.md) | `google_search.keywords.related` | $0.0009 / call |
-| [Google keyword search volume API](apis/google_search/keywords/volume/get.md) | `google_search.keywords.volume.get` | $0.162 / call |
-| [Google redirect link resolver API](apis/google_search/links/list.md) | `google_search.links.list` | $0.00018 / call |
-| [Google local results API](apis/google_search/local_results/search.md) | `google_search.local_results.search` | $0.0003 / call |
-| [Google News search API](apis/google_search/news/search.md) | `google_search.news.search` | $0.0003 / call |
-| [Google Patents search API](apis/google_search/patents/search.md) | `google_search.patents.search` | $0.0009 / call |
-| [Google search results API](apis/google_search/results/search.md) | `google_search.results.search` | $0.0009 / call |
-| [Google Scholar search API](apis/google_search/scholar/search.md) | `google_search.scholar.search` | $0.0020 / call |
-| [Google search with page text API](apis/google_search/sources/search.md) | `google_search.sources.search` | $0.0075 / call |
 
 ## Bilibili API
 
@@ -541,6 +554,35 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Kuaishou video search API](apis/kuaishou/videos/search.md) | `kuaishou.videos.search` | $0.0200 / call |
 | [Kuaishou video transcript (video to text) API](apis/kuaishou/videos/transcript/get.md) | `kuaishou.videos.transcript.get` | $0.0020 / call, plus each minute recognised |
 
+## Web scraping API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Web page HTML API](apis/web/html/get.md) | `web.html.get` | $0.0015 / call |
+| [Page SEO audit API](apis/web/pages/audit/get.md) | `web.pages.audit.get` | $0.0010 / call |
+| [URL to Markdown API](apis/web/pages/get.md) | `web.pages.get` | $0.0010 / call |
+| [Site crawl API](apis/web/pages/list.md) | `web.pages.list` | $0.0015 / call |
+| [Relevant passages from many pages API](apis/web/pages/passages/list.md) | `web.pages.passages.list` | $0.0015 / item |
+| [Extract fields from a web page API](apis/web/pages/records/list.md) | `web.pages.records.list` | $0.0020 / call |
+| [Page speed and Lighthouse audit API](apis/web/pages/speed/get.md) | `web.pages.speed.get` | $0.0100 / call |
+| [Web search API](apis/web/results/search.md) | `web.results.search` | $0.0015 / call |
+| [Full-page screenshot API](apis/web/screenshots/get.md) | `web.screenshots.get` | $0.00234 / call |
+| [Site URL discovery API](apis/web/urls/list.md) | `web.urls.list` | $0.0015 / call |
+
+## SEO data API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Backlinks of a site or page in detail API](apis/seo/backlinks/list.md) | `seo.backlinks.list` | $0.0500 / call |
+| [Anchor text of a site's backlinks API](apis/seo/domains/anchors/list.md) | `seo.domains.anchors.list` | $0.0400 / call |
+| [Search competitors of a site API](apis/seo/domains/competitors/list.md) | `seo.domains.competitors.list` | $0.0300 / call |
+| [Keyword gap between two sites API](apis/seo/domains/keyword_gap/list.md) | `seo.domains.keyword_gap.list` | $0.0350 / call |
+| [Pages of a site with Google traffic API](apis/seo/domains/pages/list.md) | `seo.domains.pages.list` | $0.0450 / call |
+| [Keywords a site ranks for API](apis/seo/domains/ranked_keywords/list.md) | `seo.domains.ranked_keywords.list` | $0.0650 / call |
+| [Referring domains of a site API](apis/seo/domains/referring_domains/list.md) | `seo.domains.referring_domains.list` | $0.0400 / call |
+| [Bulk keyword volume and difficulty API](apis/seo/keywords/metrics/list.md) | `seo.keywords.metrics.list` | $0.0450 / call |
+| [Long-tail keyword suggestions API](apis/seo/keywords/suggestions/list.md) | `seo.keywords.suggestions.list` | $0.0450 / call |
+
 ## Amazon API
 
 | Endpoint | ID | Price |
@@ -578,17 +620,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Toutiao account profile API](apis/toutiao/users/get.md) | `toutiao.users.get` | $0.0300 / call |
 | [Toutiao account posts API](apis/toutiao/users/posts/list.md) | `toutiao.users.posts.list` | $0.0300 / call |
 
-## Web
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [Web page HTML API](apis/web/html/get.md) | `web.html.get` | $0.0015 / call |
-| [URL to Markdown API](apis/web/pages/get.md) | `web.pages.get` | $0.0015 / call |
-| [Site crawl API](apis/web/pages/list.md) | `web.pages.list` | $0.0015 / call |
-| [Web search API](apis/web/results/search.md) | `web.results.search` | $0.0015 / call |
-| [Full-page screenshot API](apis/web/screenshots/get.md) | `web.screenshots.get` | $0.00234 / call |
-| [Site URL discovery API](apis/web/urls/list.md) | `web.urls.list` | $0.0015 / call |
-
 ## Google Ads API
 
 | Endpoint | ID | Price |
@@ -598,6 +629,16 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Google advertiser's ads API](apis/google/advertisers/ads/list.md) | `google.advertisers.ads.list` | $0.0020 / call |
 | [Google advertiser search API](apis/google/advertisers/search.md) | `google.advertisers.search` | $0.0020 / call |
 | [Google ads by website domain API](apis/google/domains/ads/list.md) | `google.domains.ads.list` | $0.0020 / call |
+
+## Google Maps
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Google Maps business contacts API](apis/google_maps/contacts/search.md) | `google_maps.contacts.search` | $0.0050 / call |
+| [Google Maps place details API](apis/google_maps/places/get.md) | `google_maps.places.get` | $0.0020 / call |
+| [Google Maps nearby search API](apis/google_maps/places/nearby/search.md) | `google_maps.places.nearby.search` | $0.0020 / call |
+| [Google Maps place reviews API](apis/google_maps/places/reviews/list.md) | `google_maps.places.reviews.list` | $0.0012 / call |
+| [Google Maps place search API](apis/google_maps/places/search.md) | `google_maps.places.search` | $0.0020 / call |
 
 ## Naver
 
@@ -619,6 +660,15 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Threads user posts API](apis/threads/users/posts/list.md) | `threads.users.posts.list` | $0.0020 / call |
 | [Threads user search API](apis/threads/users/search.md) | `threads.users.search` | $0.0020 / call |
 
+## Ahrefs API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Ahrefs backlinks of a domain API](apis/ahrefs/domains/backlinks/list.md) | `ahrefs.domains.backlinks.list` | $0.0150 / call |
+| [Ahrefs domain rating and organic traffic API](apis/ahrefs/domains/metrics.md) | `ahrefs.domains.metrics` | $0.0075 / call |
+| [Ahrefs keyword difficulty and volume API](apis/ahrefs/keywords/metrics.md) | `ahrefs.keywords.metrics` | $0.0080 / call |
+| [Ahrefs keyword ideas and difficulty bands API](apis/ahrefs/keywords/related.md) | `ahrefs.keywords.related` | $0.0055 / call |
+
 ## 1688 API
 
 | Endpoint | ID | Price |
@@ -627,6 +677,15 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [1688 search by image API](apis/alibaba_1688/products/image/search.md) | `alibaba_1688.products.image.search` | $0.0150 / call |
 | [1688 product reviews API](apis/alibaba_1688/products/reviews/list.md) | `alibaba_1688.products.reviews.list` | $0.0150 / call |
 | [1688 product search API](apis/alibaba_1688/products/search.md) | `alibaba_1688.products.search` | $0.0020 / call |
+
+## Bing
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Bing Copilot Search answers API](apis/bing/copilot_search/get.md) | `bing.copilot_search.get` | $0.00156 / call |
+| [Bing Copilot Search answers (full) API](apis/bing/full/copilot_search/get.md) | `bing.full.copilot_search.get` | $0.00564 / call |
+| [Bing SERP API](apis/bing/full/results/search.md) | `bing.full.results.search` | $0.0045 / call |
+| [Bing web results API](apis/bing/results/search.md) | `bing.results.search` | $0.0013 / call |
 
 ## ERNIE answers API
 
@@ -637,15 +696,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [ERNIE web answers (full) API](apis/ernie/full/answers/get.md) | `ernie.full.answers.get` | $0.0075 / call |
 | [ERNIE web answers with optional screenshots API](apis/ernie/web/answers/get.md) | `ernie.web.answers.get` | $0.02292 / call |
 
-## Google Maps
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [Google Maps place details API](apis/google_maps/places/get.md) | `google_maps.places.get` | $0.0020 / call |
-| [Google Maps nearby search API](apis/google_maps/places/nearby/search.md) | `google_maps.places.nearby.search` | $0.0020 / call |
-| [Google Maps place reviews API](apis/google_maps/places/reviews/list.md) | `google_maps.places.reviews.list` | $0.0012 / call |
-| [Google Maps place search API](apis/google_maps/places/search.md) | `google_maps.places.search` | $0.0020 / call |
-
 ## JD.com API
 
 | Endpoint | ID | Price |
@@ -654,15 +704,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [JD.com product reviews API](apis/jd/products/reviews/list.md) | `jd.products.reviews.list` | $0.0200 / call |
 | [JD.com product search API](apis/jd/products/search.md) | `jd.products.search` | $0.0200 / call |
 | [JD.com variant prices and stock API](apis/jd/products/skus/list.md) | `jd.products.skus.list` | $0.0250 / call |
-
-## SEO data API
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [Backlinks of a domain API](apis/seo/domains/backlinks/list.md) | `seo.domains.backlinks.list` | $0.0150 / call |
-| [Domain rating and organic traffic API](apis/seo/domains/metrics.md) | `seo.domains.metrics` | $0.0075 / call |
-| [Keywords a site ranks for API](apis/seo/domains/ranked_keywords/list.md) | `seo.domains.ranked_keywords.list` | $0.0650 / call |
-| [Keyword ideas and difficulty API](apis/seo/keywords/related.md) | `seo.keywords.related` | $0.0055 / call |
 
 ## Xianyu API
 
@@ -689,13 +730,13 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [App Store reviews API](apis/app_store/apps/reviews/list.md) | `app_store.apps.reviews.list` | $0.0030 / call |
 | [App Store search API](apis/app_store/apps/search.md) | `app_store.apps.search` | $0.0009 / call |
 
-## Bing
+## Baidu search and AI answers API
 
 | Endpoint | ID | Price |
 |---|---|---|
-| [Bing Copilot Search answers API](apis/bing/copilot_search/get.md) | `bing.copilot_search.get` | $0.00156 / call |
-| [Bing Copilot Search answers (full) API](apis/bing/full/copilot_search/get.md) | `bing.full.copilot_search.get` | $0.00564 / call |
-| [Bing SERP API](apis/bing/full/results/search.md) | `bing.full.results.search` | $0.0045 / call |
+| [Baidu AI Search answers API](apis/baidu/answers/get.md) | `baidu.answers.get` | $0.0075 / call |
+| [Baidu Index of a keyword for one day API](apis/baidu/keywords/index/get.md) | `baidu.keywords.index.get` | $0.0650 / call |
+| [Baidu search results API](apis/baidu/results/search.md) | `baidu.results.search` | $0.0050 / call |
 
 ## DeepSeek answers API
 
@@ -729,7 +770,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Qwen app answers API](apis/qwen/app/answers/get.md) | `qwen.app.answers.get` | $0.02292 / call |
 | [Qwen web answers with optional screenshots API](apis/qwen/web/answers/get.md) | `qwen.web.answers.get` | $0.02292 / call |
 
-## Similarweb
+## Similarweb API
 
 | Endpoint | ID | Price |
 |---|---|---|
@@ -751,13 +792,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 |---|---|---|
 | [Airbnb reviews API](apis/airbnb/listings/reviews/list.md) | `airbnb.listings.reviews.list` | $0.0030 / call |
 | [Airbnb listings search API](apis/airbnb/listings/search.md) | `airbnb.listings.search` | $0.0030 / call |
-
-## Baidu search and AI answers API
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [Baidu AI Search answers API](apis/baidu/answers/get.md) | `baidu.answers.get` | $0.0075 / call |
-| [Baidu search results API](apis/baidu/results/search.md) | `baidu.results.search` | $0.0050 / call |
 
 ## ChatGPT answers API
 
@@ -801,6 +835,13 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Etsy listing details API](apis/etsy/products/get.md) | `etsy.products.get` | $0.0003 / call |
 | [Etsy product search API](apis/etsy/products/search.md) | `etsy.products.search` | $0.0020 / call |
 
+## G2
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [G2 software alternatives API](apis/g2/products/alternatives/list.md) | `g2.products.alternatives.list` | $0.0020 / call |
+| [G2 software reviews API](apis/g2/products/reviews/list.md) | `g2.products.reviews.list` | $0.0030 / call |
+
 ## Indeed API
 
 | Endpoint | ID | Price |
@@ -835,6 +876,13 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 |---|---|---|
 | [Quark chat answers API](apis/quark/chat/get.md) | `quark.chat.get` | $0.02292 / call |
 | [Quark AI search answers API](apis/quark/search/get.md) | `quark.search.get` | $0.02292 / call |
+
+## Semrush API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Semrush domain overview API](apis/semrush/domains/metrics.md) | `semrush.domains.metrics` | $0.0080 / call |
+| [Semrush keyword research API](apis/semrush/keywords/metrics.md) | `semrush.keywords.metrics` | $0.0080 / call |
 
 ## Shopee API
 
@@ -899,7 +947,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 
 | Endpoint | ID | Price |
 |---|---|---|
-| [Brave search results API](apis/brave/results/search.md) | `brave.results.search` | $0.0009 / call |
+| [Brave search results API](apis/brave/results/search.md) | `brave.results.search` | $0.0013 / call |
 
 ## Copilot answers API
 
@@ -935,7 +983,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 
 | Endpoint | ID | Price |
 |---|---|---|
-| [GPT Image API API](apis/gpt_image/images/generate.md) | `gpt_image.images.generate` | $0.00474 / image |
+| [GPT Image API](apis/gpt_image/images/generate.md) | `gpt_image.images.generate` | $0.00474 / image |
 
 ## Grok
 
@@ -947,7 +995,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 
 | Endpoint | ID | Price |
 |---|---|---|
-| [Hailuo video API API](apis/hailuo/videos/generate.md) | `hailuo.videos.generate` | $0.0800 / second |
+| [Hailuo video API](apis/hailuo/videos/generate.md) | `hailuo.videos.generate` | $0.0800 / second |
 
 ## Hongguo
 
@@ -965,7 +1013,13 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 
 | Endpoint | ID | Price |
 |---|---|---|
-| [Kling API API](apis/kling/videos/generate.md) | `kling.videos.generate` | $0.0940 / second |
+| [Kling API](apis/kling/videos/generate.md) | `kling.videos.generate` | $0.0840 / second |
+
+## MAGI
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [MAGI-2 video API](apis/magi/videos/generate.md) | `magi.videos.generate` | $0.0800 / second |
 
 ## Metaso
 
@@ -977,25 +1031,25 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 
 | Endpoint | ID | Price |
 |---|---|---|
-| [Nano Banana API API](apis/nano_banana/images/generate.md) | `nano_banana.images.generate` | $0.0336 / image |
+| [Nano Banana API](apis/nano_banana/images/generate.md) | `nano_banana.images.generate` | $0.0336 / image |
 
 ## PixVerse
 
 | Endpoint | ID | Price |
 |---|---|---|
-| [PixVerse API API](apis/pixverse/videos/generate.md) | `pixverse.videos.generate` | $0.035556 / second |
+| [PixVerse API](apis/pixverse/videos/generate.md) | `pixverse.videos.generate` | $0.035556 / second |
 
 ## Seedance
 
 | Endpoint | ID | Price |
 |---|---|---|
-| [Seedance API API](apis/seedance/videos/generate.md) | `seedance.videos.generate` | $0.03402 / second |
+| [Seedance API](apis/seedance/videos/generate.md) | `seedance.videos.generate` | $0.03402 / second |
 
 ## Seedream
 
 | Endpoint | ID | Price |
 |---|---|---|
-| [Seedream API API](apis/seedream/images/generate.md) | `seedream.images.generate` | $0.0350 / image |
+| [Seedream API](apis/seedream/images/generate.md) | `seedream.images.generate` | $0.0180 / image |
 
 ## Shopify
 
@@ -1043,7 +1097,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 
 | Endpoint | ID | Price |
 |---|---|---|
-| [Wan video API API](apis/wan/videos/generate.md) | `wan.videos.generate` | $0.0500 / second |
+| [Wan video API](apis/wan/videos/generate.md) | `wan.videos.generate` | $0.0500 / second |
 
 ## Yahoo
 

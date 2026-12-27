@@ -1,6 +1,6 @@
 # Search interest series（搜索热度序列）对象
 
-Search interest series（搜索热度序列）对象有 5 个字段，由Google 搜索的 1 个接口返回。每次调用 $0.0040。它是预览结构，之后可能调整。
+Search interest series（搜索热度序列）对象有 5 个字段，由Google 搜索的 2 个接口返回。每次调用 $0.0040。它是预览结构，之后可能调整。
 
 给机器读：[search_interest schema](https://dataxapi.com/openapi.json#/components/schemas/search_interest)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -24,6 +24,7 @@ Search interest series（搜索热度序列）对象有 5 个字段，由Google 
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history.md) | `GET /v1/google_search/keywords/history` | 搜索热度序列 | $0.0040 / 次 |
+| [Google 搜索热度对比](https://dataxapi.com/zh/apis/google_search/keywords/comparison/list.md) | `POST /v1/google_search/keywords/comparison/list` | 搜索热度序列列表 | $0.0040 / 次 |
 
 ## 示例
 
@@ -54,4 +55,4 @@ Search interest series（搜索热度序列）对象有 5 个字段，由Google 
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/search_interest/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/search_interest/)

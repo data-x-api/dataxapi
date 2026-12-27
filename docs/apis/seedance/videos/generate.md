@@ -1,4 +1,4 @@
-# Seedance API API
+# Seedance API
 
 Generate video from a prompt or from first and last frames with ByteDance's Seedance 2.0 to 2.6, from 480p to 4K by version, billed by the second. One object a call; from $0.03402 per second, depending on settings. Errors and timeouts are not charged.
 
@@ -34,8 +34,9 @@ The first 8 rows of a response recorded 2026-12-19 18:16 UTC.
 | `version` | text | Yes | Also accepts 2.0, seedance-2.0, 2.0-fast, seedance-2.0-fast, 2.0-mini, seedance-2.0-mini, 2.5, seedance-2.5, 2.5-flash, seedance-2.5-flash, 2.6, seedance-2.6, 2.6-flash, seedance-2.6-flash. Values: `2_0`, `2_0_fast`, `2_0_mini`, `2_5`, `2_5_flash`, `2_6`, `2_6_flash`. Example: `2_0`. |
 | `prompt` | text | Yes | Describe the result in up to 4000 characters. Example: `A blue ceramic cup on a plain white table in soft daylight.`. |
 | `resolution` | text |  | Video resolution. Values: `480p`, `720p` (default), `1080p`, `4k`. Example: `720p`. |
-| `image_urls` | list of text |  | HTTPS URLs or uploaded refs for the first or first and last frames. Example: `["https://example.org/image.jpg"]`. |
-| `ratio` | text |  | Aspect ratio 16:9, 9:16. Example: `16:9`. |
+| `image_urls` | list of text |  | HTTPS URLs or uploaded refs. Set their role with image_mode. Example: `["https://example.org/image.jpg"]`. |
+| `image_mode` | text |  | Omit to set the first frame or both ends. Use reference to keep a product or person recognizable without fixing the opening shot. Versions and image counts: 2_0_fast (1–9), 2_5 (1–30). Values: `reference`. Example: `reference`. |
+| `ratio` | text |  | Aspect ratio 16:9, 9:16. Use auto to match a supported first-frame ratio. Omit for 16:9. Reference mode also accepts 1:1, 4:3, 3:4, 21:9, adaptive (automatic framing). Example: `16:9`. |
 | `seconds` | text |  | Whole seconds as an integer or string, default 5. Example: `5`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
@@ -44,7 +45,7 @@ POST the prompt and settings to order. Use repeat for 1 to 20 separately billed 
 
 Videos return a job ID immediately.
 
-GET /v1/jobs/{job_id} for progress. GET each delivered item's result path and download data.item.url.
+GET /v1/jobs/{job_id} for progress. GET each delivered item's result path and download data.item.url. The CLI waits up to 600 seconds by default. To resume with the original key, run dataxapi job --key "$KEY" --wait 600 or replace the order step with dx.jobs.by_key(key) in Python or dx.jobs.byKey(key) in TypeScript.
 
 Save a new Idempotency-Key for each order. If the response is lost, repeat the same request with that key or GET /v1/jobs?idempotency_key=YOUR_KEY. Without a key each request buys a new job. Check the console call log by time and endpoint before sending again.
 
@@ -56,37 +57,53 @@ Choose a local image in the console or POST file bytes to /v1/reference-images w
 
 curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DATAXAPI_API_KEY" -H "Content-Type: image/jpeg" --data-binary @photo.jpg
 
-2_0 · 480p/720p/1080p/4k · 16:9/9:16 · 4–15 s · optional first or first and last frames · 32 min processing limit
+With CLI 1.3.2 or later, run dataxapi upload ./photo.jpg and put the printed reference in image_urls.
 
-2_0_fast · 480p/720p · 16:9/9:16 · 4–15 s · optional first or first and last frames · 32 min processing limit
+Omit image_mode for the first frame or both ends. Use reference to keep a product or person recognizable while starting with a different shot.
 
-2_0_mini · 480p/720p · 16:9/9:16 · 4–15 s · optional first or first and last frames · 32 min processing limit
+{"version":"2_0_fast","prompt":"Show this lamp by a window. Keep the shade’s color and shape.","image_mode":"reference","image_urls":["https://dataxapi.com/samples/generation/gpt-image.webp","https://dataxapi.com/samples/generation/nano-banana.webp"],"ratio":"3:4","resolution":"480p","seconds":4}
 
-2_5 · 480p/720p/1080p/4k · 16:9/9:16 · 4–15 s · optional first or first and last frames · 32 min processing limit
+2_0 · 480p/720p/1080p/4k · 16:9/9:16 · 4–15 s · optional first or first and last frames · auto matches the first frame, default 16:9 · 32 min processing limit
 
-2_5_flash · 480p/720p · 16:9/9:16 · 4–15 s · optional first or first and last frames · 32 min processing limit
+2_0_fast · 480p/720p · 16:9/9:16 · 4–15 s · optional first or first and last frames · auto matches the first frame, default 16:9 · image_mode=reference for appearance, 1–9 images · 4–15 s · 16:9/9:16/1:1/4:3/3:4/21:9/adaptive · 32 min processing limit
 
-2_6 · 720p/1080p/4k · 16:9/9:16 · 4–30 s · optional first or first and last frames · 32 min processing limit
+2_0_mini · 480p/720p · 16:9/9:16 · 4–15 s · optional first or first and last frames · auto matches the first frame, default 16:9 · 32 min processing limit
 
-2_6_flash · 720p/1080p · 16:9/9:16 · 4–30 s · optional first or first and last frames · 32 min processing limit
+2_5 · 480p/720p/1080p/4k · 16:9/9:16 · 4–30 s · optional first or first and last frames · auto matches the first frame, default 16:9 · image_mode=reference for appearance, 1–30 images · 4–30 s · 16:9/9:16/1:1/4:3/3:4/21:9/adaptive · 32 min processing limit
+
+2_5_flash · 480p/720p · 16:9/9:16 · 4–30 s · optional first or first and last frames · auto matches the first frame, default 16:9 · 32 min processing limit
+
+2_6 · 720p/1080p/4k · 16:9/9:16 · 4–30 s · optional first or first and last frames · auto matches the first frame, default 16:9 · 32 min processing limit
+
+2_6_flash · 720p/1080p · 16:9/9:16 · 4–30 s · optional first or first and last frames · auto matches the first frame, default 16:9 · 32 min processing limit
 
 How long does it take? Usually 3 to 5 minutes.
 
 Every request to this endpoint is a POST, with its parameters in the JSON body.
 
+`version=2_0` and `image_mode` cannot be given together.
+
 `version=2_0_fast` and `resolution=1080p` cannot be given together.
 
 `version=2_0_fast` and `resolution=4k` cannot be given together.
+
+`version=2_0_mini` and `image_mode` cannot be given together.
 
 `version=2_0_mini` and `resolution=1080p` cannot be given together.
 
 `version=2_0_mini` and `resolution=4k` cannot be given together.
 
+`version=2_5_flash` and `image_mode` cannot be given together.
+
 `version=2_5_flash` and `resolution=1080p` cannot be given together.
 
 `version=2_5_flash` and `resolution=4k` cannot be given together.
 
+`version=2_6` and `image_mode` cannot be given together.
+
 `version=2_6` and `resolution=480p` cannot be given together.
+
+`version=2_6_flash` and `image_mode` cannot be given together.
 
 `version=2_6_flash` and `resolution=480p` cannot be given together.
 
@@ -132,7 +149,7 @@ One object per call: there is nothing to page.
 | Example settings version=2_6 resolution=720p seconds=4 | $1.01088 |
 | The most one call can cost | $30.3264 (highest price for one output across all settings) |
 
-Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -163,7 +180,7 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 503 | `upstream_busy` | Busy just now; retry shortly | No | Yes |
 | 503 | `capability_paused` | This endpoint is paused | No | Yes |
 | 503 | `overloaded` | The service is busy; retry shortly | No | Yes |
-| 504 | `timeout` | The data did not arrive in time; retry with the same idempotency key | No | Yes |
+| 504 | `timeout` | The data did not arrive in time; retry with the same idempotency key | No | The same Idempotency-Key retrieves the original job. Use a new key only to start a new job after failure. |
 
 [All error codes](https://dataxapi.com/docs/errors/)
 
@@ -186,34 +203,53 @@ curl "https://api.dataxapi.com/v1/seedance/videos/generate" \
 ### Python
 
 ```python
-# pip install dataxapi
+# pip install -U dataxapi  # 1.3.2+
+from uuid import uuid4
 from dataxapi import DataXAPI
-
 dx = DataXAPI()  # reads DATAXAPI_API_KEY
-# Quotes, submits and waits. It may take a few minutes.
-job = dx.jobs.run([{"capability": "seedance.videos.generate", "params": {"version": "2_6", "prompt": "A blue ceramic cup on a plain white table in soft daylight.", "resolution": "720p", "seconds": "4"}}],
-                  options={"max_price": "1.01088"})
-result = dx.calls.result(job["items"][0]["request_id"])
-print(result["data"]["item"])
+key = str(uuid4())
+print(key, flush=True)
+# To resume, replace generate with: job = dx.jobs.by_key("PASTE_PRINTED_KEY")
+job = dx.jobs.generate("seedance.videos.generate", {"version":"2_6","prompt":"A blue ceramic cup on a plain white table in soft daylight.","resolution":"720p","seconds":"4"},
+    options={"idempotency_key": key, "max_price": "1.01088"})
+print(job["job_id"], job["held"], job["max_charge"], flush=True)
+for item in dx.jobs.wait(job)["items"]:
+    if item["status"] == "delivered":
+        file = item.get("file") or dx.calls.result(item["request_id"])["data"]["item"]
+        print(file["url"])
+    else:
+        print(item["request_id"], item.get("next_step") or item.get("error"))
 ```
 
 ### TypeScript
 
 ```typescript
-// npm i @dataxapi/sdk
+// npm i @dataxapi/sdk@^1.3.2
 import { DataXAPI } from "@dataxapi/sdk";
-
 const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
-// Quotes, submits and waits. It may take a few minutes.
-const job = await dx.jobs.run([{ capability: "seedance.videos.generate", params: { version: "2_6", prompt: "A blue ceramic cup on a plain white table in soft daylight.", resolution: "720p", seconds: "4" } }], { maxPrice: "1.01088" });
-const result = await dx.calls.result(job.items[0].request_id);
-console.log(result.data);
+const key = crypto.randomUUID();
+console.log(key);
+// To resume, replace generate with: const job = await dx.jobs.byKey("PASTE_PRINTED_KEY");
+const job = await dx.jobs.generate("seedance.videos.generate", {"version":"2_6","prompt":"A blue ceramic cup on a plain white table in soft daylight.","resolution":"720p","seconds":"4"},
+  { idempotencyKey: key, maxPrice: "1.01088" });
+console.log(job.job_id, job.held, job.max_charge);
+for (const item of (await dx.jobs.wait(job)).items) {
+  if (item.status !== "delivered") {
+    console.error(item.request_id, "next_step" in item ? item.next_step : item.error);
+  } else if (item.file) {
+    console.log(item.file.url);
+  } else {
+    const { data } = await dx.calls.result(item.request_id);
+    if ("item" in data) console.log(data.item?.url);
+  }
+}
 ```
 
 ### CLI
 
 ```bash
-dataxapi call seedance.videos.generate version=2_6 'prompt=A blue ceramic cup on a plain white table in soft daylight.' resolution=720p seconds=4 --max-price 1.01088 --yes
+KEY=$(uuidgen) && echo "$KEY" &&
+dataxapi call seedance.videos.generate version=2_6 'prompt=A blue ceramic cup on a plain white table in soft daylight.' resolution=720p seconds=4 --direct --idempotency-key "$KEY" --max-price 1.01088
 ```
 
 ### MCP
@@ -387,9 +423,9 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's AI images and video data. The same key also works for: Social media, Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate.
+Part of DataXAPI's AI images and video data. The same key also works for: Social media, Creators, Ads, E-commerce, Web search and scraping, SEO and website traffic, AI search and GEO, Apps and reviews, Jobs and real estate.
 
-The same thing on other platforms: [Wan video API](https://dataxapi.com/apis/wan/videos/generate/), [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate/), [PixVerse API](https://dataxapi.com/apis/pixverse/videos/generate/), [Kling API](https://dataxapi.com/apis/kling/videos/generate/)
+The same thing on other platforms: [Wan video API](https://dataxapi.com/apis/wan/videos/generate/), [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate/), [MAGI-2 video API](https://dataxapi.com/apis/magi/videos/generate/), [PixVerse API](https://dataxapi.com/apis/pixverse/videos/generate/), [Kling API](https://dataxapi.com/apis/kling/videos/generate/)
 
 More AI images and video data on other platforms: [GPT Image API](https://dataxapi.com/apis/gpt_image/images/generate/), [Nano Banana API](https://dataxapi.com/apis/nano_banana/images/generate/), [Seedream API](https://dataxapi.com/apis/seedream/images/generate/)
 
@@ -399,7 +435,7 @@ Related: [AI images and video data](https://dataxapi.com/categories/ai-generatio
 
 ## Questions
 
-### How much does the Seedance API API cost?
+### How much does the Seedance API cost?
 
 from $0.03402 per second, depending on settings. One output with the example settings costs $1.01088.
 
@@ -409,4 +445,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/seedance/videos/generate/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/seedance/videos/generate/)

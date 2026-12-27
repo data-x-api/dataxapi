@@ -23,6 +23,12 @@
 
 列表里没有播放数。之后想更新互动数又不想重翻列表，用 `wechat_channels.videos.metrics` 逐条取，每条 $0.015，300 条 $4.5。
 
+## 最近五条的典型表现，别直接取表头五行
+
+2026 年 12 月 6 日，DataXAPI 的 `wechat_channels.users.videos.list` 返回 15 条作品，排在最前面的三条都发在 11 月，下面却有 12 月的新作。手里已有账号编号，取这一页花 $0.02。
+
+把导出表按作品编号去重，再按 `published_at` 从新到旧排。前五条发布于 12 月 2 日至 5 日，点赞依次为 38、322、310、310、470。在表格里选这五格用 `MEDIAN` 算，得到 310 赞。要看同一周就先筛日期，不足五条标实际条数，不从上一周凑数。
+
 ## 直接跑
 
 先登录一次：`npx dataxapi login`，在浏览器里点同意，不用复制 Key。下面是示例参数，换成你自己的。
@@ -67,4 +73,4 @@ npx dataxapi call wechat_channels.users.videos.list 'id=v2_060000231003b20faec8c
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-wechat-channels-account-videos/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-wechat-channels-account-videos/

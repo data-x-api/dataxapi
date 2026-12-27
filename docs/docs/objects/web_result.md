@@ -1,6 +1,6 @@
 # Web search result object
 
-4 endpoints on 4 platforms return the Web search result object with the same 7 fields, so code written for one platform reads the others unchanged. A call costs from $0.0009. It is a preview structure and may still change.
+6 endpoints on 5 platforms return the Web search result object with the same 7 fields, so code written for one platform reads the others unchanged. A call costs from $0.0009. It is a preview structure and may still change.
 
 For machines: [web_result schema](https://dataxapi.com/openapi.json#/components/schemas/web_result), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -25,8 +25,8 @@ A platform stands against a field when none of its endpoints gives it.
 | Field | Not available on |
 | --- | --- |
 | `published_at` | DuckDuckGo, Brave, Google Search |
-| `excerpt` | DuckDuckGo, Brave, Google Search |
-| `related_searches` | Web, DuckDuckGo, Brave |
+| `excerpt` | DuckDuckGo, Brave, Google Search, Bing |
+| `related_searches` | Web, DuckDuckGo, Brave, Bing |
 
 One endpoint may still leave out a field another gives: each endpoint's page lists what it cannot give, and every answer says so in `meta.unavailable`.
 
@@ -48,13 +48,20 @@ One endpoint may still leave out a field another gives: each endpoint's page lis
 
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
-| [Brave search results](https://dataxapi.com/apis/brave/results/search.md) | `GET /v1/brave/results/search` | Web search result list | $0.0009 / call |
+| [Brave search results](https://dataxapi.com/apis/brave/results/search.md) | `GET /v1/brave/results/search` | Web search result list | $0.0013 / call |
 
 ### Google Search
 
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
 | [Google search results](https://dataxapi.com/apis/google_search/results/search.md) | `GET /v1/google_search/results/search` | Web search result list | $0.0009 / call |
+| [Google Videos search](https://dataxapi.com/apis/google_search/videos/search.md) | `GET /v1/google_search/videos/search` | Web search result list | $0.0015 / call |
+
+### Bing
+
+| Endpoint | Path | Returns | Price |
+| --- | --- | --- | --- |
+| [Bing web results](https://dataxapi.com/apis/bing/results/search.md) | `GET /v1/bing/results/search` | Web search result list | $0.0013 / call |
 
 ## Example
 
@@ -83,4 +90,4 @@ One item from `web.results.search`, as recorded 2026-12-24 21:45 UTC. Names, tex
 
 ---
 
-Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/docs/objects/web_result/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/web_result/)

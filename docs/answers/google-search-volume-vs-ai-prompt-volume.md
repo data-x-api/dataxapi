@@ -9,7 +9,7 @@ DataXAPI looks up both in bulk. For coffee grinder, over the last 12 months in t
 | Get the US monthly search volume of up to 1,000 keywords in one call, with month-by-month figures | [`google_search.keywords.volume.get`](../apis/google_search/keywords/volume/get.md) | $0.162 a call |
 | Estimate how often people in the US ask AI assistants about a keyword each month, up to 1,000 keywords a call, with month-by-month figures | [`ai_search.keywords.volume.get`](../apis/ai_search/keywords/volume/get.md) | $0.018 a call, plus $0.00018 a keyword |
 | See how searches for a term moved on Google over the last 12 months (0 to 100), or from the last hour back to 2004, by country | [`google_search.keywords.history`](../apis/google_search/keywords/history.md) | $0.004 a call |
-| Enter a keyword and country and get related keywords and the questions people ask, each with a volume range and difficulty, up to 40 a call | [`seo.keywords.related`](../apis/seo/keywords/related.md) | $0.0055 a call |
+| Enter a keyword and country and get Ahrefs related keywords and the questions people ask, each with a volume range and a difficulty band | [`ahrefs.keywords.related`](../apis/ahrefs/keywords/related.md) | $0.0055 a call |
 
 Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
@@ -120,4 +120,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/google-search-volume-vs-ai-prompt-volume/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/google-search-volume-vs-ai-prompt-volume/

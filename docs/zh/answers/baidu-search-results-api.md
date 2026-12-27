@@ -1,12 +1,12 @@
 # 百度搜索结果有没有 API？官方接口和取排名的区别
 
-有两种。要看百度搜索页上的名次、哪条是广告，用 DataXAPI 的 baidu.results.search，每次 $0.005，每条标明名次、广告还是自然结果。只是让 AI 查资料，百度千帆有官方搜索接口，返回网页摘要和网址，每月送 1,500 次（按天发放，约每天 50 次），要实名认证。试用金 $0.1，按所选接口单价扣费，失败不收费。
+有两种。要看百度搜索页上哪些网页排在第几，用 DataXAPI 的 baidu.results.search，每次 $0.005，每条带名次、标题、链接和摘要。只是让 AI 查资料，百度千帆有官方搜索接口，返回网页摘要和网址，每月送 1,500 次（按天发放，约每天 50 次），要实名认证。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
 | 取什么 | 接口 | 价格 |
 |---|---|---|
-| 按关键词取百度网页搜索结果：名次、标题、链接、摘要，并标明每条是广告还是自然结果 | [`baidu.results.search`](../apis/baidu/results/search.md) | $0.005 / 次 |
+| 按关键词取百度网页搜索第一页的结果：名次、标题、链接和摘要，一般 4 到 8 秒返回 | [`baidu.results.search`](../apis/baidu/results/search.md) | $0.005 / 次 |
 | 把问题交给百度 AI 搜索，取回回答全文和引用的网页，看百度用户搜这个问题时先读到什么 | [`baidu.answers.get`](../apis/baidu/answers/get.md) | $0.0075 / 次 |
 
 出错、超时不收费。参数和返回字段点接口编号看。
@@ -17,14 +17,14 @@
 
 |  | 百度千帆搜索接口 | DataXAPI 百度搜索结果 |
 | --- | --- | --- |
-| 适合做什么 | 让 AI 查实时信息、补充回答 | 看排名、盯广告、查品牌词 |
-| 返回什么 | 网页标题、来源、链接、摘要、日期 | 名次、标题、链接、摘要、是否广告 |
+| 适合做什么 | 让 AI 查实时信息、补充回答 | 看排名、查品牌词、盯对手 |
+| 返回什么 | 网页标题、来源、链接、摘要、日期 | 名次、标题、链接、摘要 |
 | 开始之前 | 百度智能云账号，实名认证，开通千帆 | 注册后拿 Key 就能调 |
 | 费用 | 每月 1,500 次免费，按天发放；开通付费后，超出当天额度的按量计费 | 每次 $0.005，没有月费 |
 
 ## 怎么用它盯自己的百度排名？
 
-列出你关心的词，每天查一次，在结果里找自己的域名，记下名次和它前面有几条广告。50 个词每天一次，一个月 $7.5。名次按整页算，广告也占位置：我们查“装修公司”，第一条自然结果排在第 6 位。所以把整页名次和自然结果里的顺序都记下来；点击掉了、自然顺序没变，就看看上面的广告是不是多了。
+列出你关心的词，每天查一次，在结果里找自己的域名，记下名次和排在它前面的是谁。50 个词每天一次，一个月 $7.5。名次按整页算，百度自己的板块也占位置：我们查“装修公司”，排第 1 的就是百度的“精选商户”。所以把整页名次和前面几条的域名都记下来；点击掉了，就看看前面多出来的是谁。
 
 ## 百度的 AI 回答也能一起看吗？
 
@@ -44,6 +44,14 @@ npx dataxapi call baidu.answers.get 'prompt=适合小户型的扫地机器人推
 
 AI 回答、生图、生视频这类接口，命令会先报价，你确认了才下单。
 
+不想装东西，用 cURL 也一样，Key 在[控制台](https://dataxapi.com/zh/console/?ref=gh-answers)拿：
+
+```bash
+curl -G "https://api.dataxapi.com/v1/baidu/results/search" \
+  --data-urlencode "query=ceramic pour over" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY"
+```
+
 ## 返回长什么样
 
 `baidu.results.search` 录下的返回，数字和日期是真的，名称和文字是示意：
@@ -57,24 +65,23 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
       {
         "url": "https://www.dataxapi.com/examples/1819531838984850",
         "title": "ceramic pour over入门指南：一篇讲清楚",
-        "kind": "paid",
         "position": 1,
         "snippet": "把ceramic pour over从头到尾讲清楚，看完少走弯路"
       },
-      // … 另有 11 条
+      // … 另有 7 条
     ]
   },
   "page": {
     "next_cursor": null,
     "cursor_expires_at": null,
     "has_more": false,
-    "returned": 12
+    "returned": 8
   },
   "warnings": [],
   "meta": {
     "capability": "baidu.results.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:41:08.000Z",
+    "fetched_at": "2026-12-26T08:57:14.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
@@ -104,4 +111,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/baidu-search-results-api/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/baidu-search-results-api/

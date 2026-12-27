@@ -1,6 +1,6 @@
 # 在扣子 Coze 里用 DataXAPI
 
-让扣子 Coze 读到 89 个平台的公开数据。填一次 5 项配置：5 个工具，495 个接口，一次 $0.0003 起，失败的调用不收费。能不能让扣子 Coze 查小红书、抖音？可以：接上以后它直接读公开数据，三步接好。
+让扣子 Coze 读到 93 个平台的公开数据。填一次 5 项配置：5 个工具，525 个接口，一次 $0.0003 起，失败的调用不收费。能不能让扣子 Coze 查小红书、抖音？可以：接上以后它直接读公开数据，三步接好。
 
 更新于 2026-11-25
 
@@ -30,7 +30,7 @@
 
 > 列出 DataXAPI 的工具。
 
-DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参数和价格，`call` 调用（只有它扣费），`read_more` 在 24 小时内重读结果，`account` 看余额。目录里有 89 个平台的 495 个接口。
+DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参数和价格，`call` 调用（只有它扣费），`read_more` 在 24 小时内重读结果，`account` 看余额。目录里有 93 个平台的 525 个接口。
 
 ## 第一次对话
 
@@ -93,4 +93,4 @@ DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参�
 
 ---
 
-按目录修订号 bcc5f20474afd972、价目版本 169生成。 [网页版](https://dataxapi.com/zh/integrations/coze/?ref=gh-answers)
+按目录修订号 974cce55a7e1570e、价目版本 184生成。 [网页版](https://dataxapi.com/zh/integrations/coze/?ref=gh-answers)

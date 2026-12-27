@@ -1,6 +1,6 @@
 # Generated file（生成的文件）对象
 
-8 个生成接口共用 11 个返回字段。图片按张计费，视频按秒计费。
+9 个生成接口共用 11 个返回字段。图片按张计费，视频按秒计费。
 
 给机器读：[generation schema](https://dataxapi.com/openapi.json#/components/schemas/generation)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -50,7 +50,7 @@
 
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate.md) | `POST /v1/seedream/images/generate` | 生成的文件 | $0.0350 / 张 |
+| [即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate.md) | `POST /v1/seedream/images/generate` | 生成的文件 | $0.0180 / 张 |
 
 ### 即梦视频
 
@@ -70,6 +70,12 @@
 | --- | --- | --- | --- |
 | [海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate.md) | `POST /v1/hailuo/videos/generate` | 生成的文件 | $0.0800 / 秒 |
 
+### MAGI
+
+| 接口 | 路径 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [MAGI-2 视频生成](https://dataxapi.com/zh/apis/magi/videos/generate.md) | `POST /v1/magi/videos/generate` | 生成的文件 | $0.0800 / 秒 |
+
 ### PixVerse
 
 | 接口 | 路径 | 返回 | 价格 |
@@ -80,7 +86,7 @@
 
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate.md) | `POST /v1/kling/videos/generate` | 生成的文件 | $0.0940 / 秒 |
+| [可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate.md) | `POST /v1/kling/videos/generate` | 生成的文件 | $0.0840 / 秒 |
 
 ## 示例
 
@@ -113,4 +119,4 @@
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/generation/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/generation/)

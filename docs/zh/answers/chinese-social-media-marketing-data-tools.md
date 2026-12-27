@@ -33,6 +33,12 @@
 
 要一次查几十上百个词和达人、每天定时看、存进表格，或者让 AI 帮你查，就用接口：一把 Key，不用在每个后台分别登录，按次付费，失败不收费。
 
+## 一张跨平台周报，哪些数字能放在一起？
+
+只复盘自己的号，直接看后台。临时给同事看几篇，手工导表并保留原链。要每周用同一个口径挑内容，可以让 DataXAPI 搜“露营装备”，在小红书、抖音按最新取近一周内容，在微信搜一搜取近一周文章，各一页共 $0.06。
+
+2026 年 11 月 25 日这次，周表里“露营装备”一行填的是 19 篇笔记、7 条视频、36 篇文章。下一列写“各抽一页”，点开原链核题。公众号搜索没给互动数就留空。每个平台单独和上周同样的一页比，不把三列相加当市场总量。
+
 ## 直接跑
 
 先登录一次：`npx dataxapi login`，在浏览器里点同意，不用复制 Key。下面是示例参数，换成你自己的。
@@ -75,4 +81,4 @@ npx dataxapi call xiaohongshu.pgy.creators.get 'id=5c0017ef6b58b740c92463fb'
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/chinese-social-media-marketing-data-tools/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/chinese-social-media-marketing-data-tools/

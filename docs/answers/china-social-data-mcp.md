@@ -1,6 +1,6 @@
 # China social data MCP for Claude and Cursor: Xiaohongshu, Douyin, WeChat
 
-Yes. DataXAPI's MCP server has 400+ endpoints on one key for public data from Xiaohongshu, Douyin, WeChat Official Accounts and Channels, Bilibili, Kuaishou, Weibo and Zhihu, asked in a sentence in Claude, Cursor or ChatGPT, with no platform account or cookie of yours. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
+Yes. DataXAPI's MCP server has 500+ endpoints on one key for public data from Xiaohongshu, Douyin, WeChat Official Accounts and Channels, Bilibili, Kuaishou, Weibo and Zhihu, asked in a sentence in Claude, Cursor or ChatGPT, with no platform account or cookie of yours. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -74,4 +74,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/china-social-data-mcp/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/china-social-data-mcp/

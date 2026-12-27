@@ -1,6 +1,6 @@
 # Official open platform or third-party data API? What each gives, by platform
 
-It depends on whose data you want: an official open platform gives the data of the user who authorises your app, which suits an app those users sign in to; to read other people's public content, such as videos and notes for a keyword, any video's comments or any account's videos, use a third-party data API. With DataXAPI one key reads 80+ platforms, and a page of Douyin video search is $0.02, with no platform account or user consent. DataXAPI's endpoints here are from $0.002 a call, and a failed call is not charged; what others do was checked on 2026-11-20, with sources below.
+It depends on whose data you want: an official open platform gives the data of the user who authorises your app, which suits an app those users sign in to; to read other people's public content, such as videos and notes for a keyword, any video's comments or any account's videos, use a third-party data API. With DataXAPI one key reads 90+ platforms, and a page of Douyin video search is $0.02, with no platform account or user consent. DataXAPI's endpoints here are from $0.002 a call, and a failed call is not charged; what others do was checked on 2026-11-20, with sources below.
 
 ## Endpoints and prices
 
@@ -67,7 +67,7 @@ Calls by ID, keyword or account are fetched at call time, and every response car
 
 ---
 
-Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/compare/official-open-platform-vs-data-api/?ref=gh-answers)
+Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/compare/official-open-platform-vs-data-api/?ref=gh-answers)
 
 ## Run it
 
@@ -132,4 +132,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/compare/official-open-platform-vs-data-api/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/compare/official-open-platform-vs-data-api/

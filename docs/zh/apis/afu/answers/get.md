@@ -94,7 +94,7 @@
 | 带 `screenshot=true`，要整屏截图 | 另加 $0.02292，拿到才收 |
 | 带 `thinking=true`，开深度思考 | 另加 $0.02292，拿到才收 |
 
-价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-27 06:22 UTC，按价目版本 184，2026-12-27 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -380,7 +380,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI AI 搜索与 GEO 数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、搜索与 SEO、应用与点评、招聘与房产、AI 生图与视频。
+这是 DataXAPI AI 搜索与 GEO 数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、网页搜索与抓取、SEO 与网站流量、应用与点评、招聘与房产、AI 生图与视频。
 
 同一件事的其他平台：[ChatGPT 网页版回答与引用](https://dataxapi.com/zh/apis/chatgpt/answers/get/)、[Gemini 网页版回答与引用](https://dataxapi.com/zh/apis/gemini/answers/get/)、[Perplexity 网页版回答与引用](https://dataxapi.com/zh/apis/perplexity/answers/get/)、[Google AI 概览（AI Overviews）](https://dataxapi.com/zh/apis/google_search/ai_overviews/get/)、[DeepSeek 联网回答（官方接口）](https://dataxapi.com/zh/apis/deepseek/answers/get/)、[千问网页版回答与引用](https://dataxapi.com/zh/apis/qwen/answers/get/)、[文心网页版回答与引用](https://dataxapi.com/zh/apis/ernie/answers/get/)、[豆包网页版回答（未登录）](https://dataxapi.com/zh/apis/doubao/answers/get/)、[百度 AI 搜索回答](https://dataxapi.com/zh/apis/baidu/answers/get/)、[Google AI 模式回答（AI Mode）](https://dataxapi.com/zh/apis/google_search/ai_mode/get/)、[微软 Copilot 回答与引用](https://dataxapi.com/zh/apis/copilot/answers/get/)、[Claude 联网回答](https://dataxapi.com/zh/apis/claude/answers/get/)、[元宝网页版回答与引用](https://dataxapi.com/zh/apis/yuanbao/answers/get/)、[Perplexity Sonar 接口回答](https://dataxapi.com/zh/apis/perplexity/api/answers/get/)、[Meta AI 回答与引用](https://dataxapi.com/zh/apis/meta_ai/answers/get/)、[必应 Copilot 搜索回答](https://dataxapi.com/zh/apis/bing/copilot_search/get/)、[Naver AI 简报](https://dataxapi.com/zh/apis/naver/ai_briefing/get/)、[Naver AI Tab 回答](https://dataxapi.com/zh/apis/naver/ai_tab/get/)、[亚马逊 AI 购物助手回答](https://dataxapi.com/zh/apis/amazon/assistant/get/)、[豆包网页版回答与引用](https://dataxapi.com/zh/apis/doubao/web/answers/get/)、[智谱清言回答与引用](https://dataxapi.com/zh/apis/zhipu/answers/get/)、[秘塔 AI 搜索回答](https://dataxapi.com/zh/apis/metaso/answers/get/)、[夸克 AI 搜索回答](https://dataxapi.com/zh/apis/quark/search/get/)、[夸克对话回答](https://dataxapi.com/zh/apis/quark/chat/get/)、[抖音 AI 搜索回答](https://dataxapi.com/zh/apis/douyin/ai_search/get/)、[小红书点点网页版回答](https://dataxapi.com/zh/apis/xiaohongshu/diandian/get/)、[豆包 App 回答与引用](https://dataxapi.com/zh/apis/doubao/app/answers/get/)、[元宝 App 回答与引用](https://dataxapi.com/zh/apis/yuanbao/app/answers/get/)、[千问 App 回答与引用](https://dataxapi.com/zh/apis/qwen/app/answers/get/)、[DeepSeek App 回答与引用](https://dataxapi.com/zh/apis/deepseek/app/answers/get/)、[文心 App 回答与引用](https://dataxapi.com/zh/apis/ernie/app/answers/get/)、[小红书点点 App 回答](https://dataxapi.com/zh/apis/xiaohongshu/app/diandian/get/)、[ChatGPT 手机网页版回答（完整档）](https://dataxapi.com/zh/apis/chatgpt/full/answers/get/)、[Google AI 概览（完整档）](https://dataxapi.com/zh/apis/google_search/full/ai_overviews/get/)、[必应 Copilot 搜索回答（完整档）](https://dataxapi.com/zh/apis/bing/full/copilot_search/get/)、[Naver AI 简报（完整档）](https://dataxapi.com/zh/apis/naver/full/ai_briefing/get/)、[Naver AI Tab 回答（完整档）](https://dataxapi.com/zh/apis/naver/full/ai_tab/get/)、[文心网页版回答（完整档）](https://dataxapi.com/zh/apis/ernie/full/answers/get/)、[Grok 网页版回答与来源](https://dataxapi.com/zh/apis/grok/answers/get/)、[DeepSeek 网页版回答与引用](https://dataxapi.com/zh/apis/deepseek/web/answers/get/)、[千问网页版回答与截图](https://dataxapi.com/zh/apis/qwen/web/answers/get/)、[文心网页版回答与截图](https://dataxapi.com/zh/apis/ernie/web/answers/get/)、[Kimi App 回答与引用](https://dataxapi.com/zh/apis/kimi/app/answers/get/)、[讯飞星火网页版回答与来源](https://dataxapi.com/zh/apis/spark/answers/get/)、[必应国内版 AI 搜索回答](https://dataxapi.com/zh/apis/bing_cn/ai_search/get/)、[微博智搜回答与视频](https://dataxapi.com/zh/apis/weibo/ai_search/get/)、[小红书点点网页版回答与截图](https://dataxapi.com/zh/apis/xiaohongshu/web/diandian/get/)、[知乎直答回答与引文](https://dataxapi.com/zh/apis/zhihu/zhida/get/)、[微信搜一搜 AI 回答（测试中）](https://dataxapi.com/zh/apis/wechat/ai_search/get/)、[Claude 网页版回答与来源](https://dataxapi.com/zh/apis/claude/web/answers/get/)、[Meta AI 网页版回答（完整档）](https://dataxapi.com/zh/apis/meta_ai/full/answers/get/)
 
@@ -398,4 +398,4 @@ $0.02652 一次。单次最高扣费 $0.07236。
 
 ---
 
-最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/afu/answers/get/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/apis/afu/answers/get/)

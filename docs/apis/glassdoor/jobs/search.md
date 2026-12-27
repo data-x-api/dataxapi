@@ -81,7 +81,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0030 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0150 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -341,7 +341,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Jobs and real estate data. The same key also works for: Social media, Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, AI images and video.
+Part of DataXAPI's Jobs and real estate data. The same key also works for: Social media, Creators, Ads, E-commerce, Web search and scraping, SEO and website traffic, AI search and GEO, Apps and reviews, AI images and video.
 
 More Jobs and real estate data on other platforms: [Google Jobs search](https://dataxapi.com/apis/google_search/jobs/search/), [LinkedIn job details](https://dataxapi.com/apis/linkedin/jobs/get/), [Indeed job details](https://dataxapi.com/apis/indeed/jobs/get/), [Indeed job search](https://dataxapi.com/apis/indeed/jobs/search/), [Company search](https://dataxapi.com/apis/company/profiles/search/), [Company data by domain](https://dataxapi.com/apis/company/profiles/get/), [Zillow property search](https://dataxapi.com/apis/zillow/listings/search/), [Zillow property details and Zestimate](https://dataxapi.com/apis/zillow/listings/get/), [Airbnb listings search](https://dataxapi.com/apis/airbnb/listings/search/), [Upwork freelance project search](https://dataxapi.com/apis/upwork/jobs/search/)
 
@@ -369,4 +369,4 @@ An absent target can also return an empty list.
 
 ---
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/glassdoor/jobs/search/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/glassdoor/jobs/search/)

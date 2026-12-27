@@ -1,6 +1,6 @@
 # Keyword idea object
 
-The Keyword idea object has 5 fields and is returned by 1 endpoint on SEO data. A call costs $0.0055. It is a preview structure and may still change.
+The Keyword idea object has 5 fields and is returned by 1 endpoint on Ahrefs. A call costs $0.0055. It is a preview structure and may still change.
 
 For machines: [keyword_idea schema](https://dataxapi.com/openapi.json#/components/schemas/keyword_idea), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -18,15 +18,15 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 
 ## Endpoints that return Keyword idea
 
-### SEO data
+### Ahrefs
 
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
-| [Keyword ideas and difficulty](https://dataxapi.com/apis/seo/keywords/related.md) | `GET /v1/seo/keywords/related` | Keyword idea list | $0.0055 / call |
+| [Ahrefs keyword ideas and difficulty bands](https://dataxapi.com/apis/ahrefs/keywords/related.md) | `GET /v1/ahrefs/keywords/related` | Keyword idea list | $0.0055 / call |
 
 ## Example
 
-One item from `seo.keywords.related`, as recorded 2026-12-17 23:39 UTC. Names, text, IDs and links are examples; the figures are as recorded.
+One item from `ahrefs.keywords.related`, as recorded 2026-12-17 23:39 UTC. Names, text, IDs and links are examples; the figures are as recorded.
 
 ```jsonc
 {
@@ -38,7 +38,7 @@ One item from `seo.keywords.related`, as recorded 2026-12-17 23:39 UTC. Names, t
 }
 ```
 
-[The whole response is on the endpoint's page →](https://dataxapi.com/apis/seo/keywords/related.md)
+[The whole response is on the endpoint's page →](https://dataxapi.com/apis/ahrefs/keywords/related.md)
 
 ## Related
 
@@ -50,4 +50,4 @@ One item from `seo.keywords.related`, as recorded 2026-12-17 23:39 UTC. Names, t
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/keyword_idea/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/keyword_idea/)

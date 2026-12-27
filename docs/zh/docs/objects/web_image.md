@@ -1,6 +1,6 @@
 # Web image（网页图片）对象
 
-Web image（网页图片）对象有 6 个字段，由Google 搜索的 1 个接口返回。每次调用 $0.0009。它是预览结构，之后可能调整。
+Web image（网页图片）对象有 6 个字段，由Google 搜索的 2 个接口返回。每次调用 $0.0009 起。它是预览结构，之后可能调整。
 
 给机器读：[web_image schema](https://dataxapi.com/openapi.json#/components/schemas/web_image)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -24,6 +24,7 @@ Web image（网页图片）对象有 6 个字段，由Google 搜索的 1 个接�
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search.md) | `GET /v1/google_search/images/search` | 网页图片列表 | $0.0009 / 次 |
+| [Google 以图搜图](https://dataxapi.com/zh/apis/google_search/lens/search.md) | `GET /v1/google_search/lens/search` | 网页图片列表 | $0.0015 / 次 |
 
 ## 示例
 
@@ -52,4 +53,4 @@ Web image（网页图片）对象有 6 个字段，由Google 搜索的 1 个接�
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/web_image/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/web_image/)

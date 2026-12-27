@@ -74,7 +74,7 @@
 | 一次调用（一页）最高扣费 | $0.0009 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.0045；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-27 06:22 UTC，按价目版本 184，2026-12-27 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -334,9 +334,9 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 应用与点评数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、招聘与房产、AI 生图与视频。
+这是 DataXAPI 应用与点评数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、网页搜索与抓取、SEO 与网站流量、AI 搜索与 GEO、招聘与房产、AI 生图与视频。
 
-其他平台的应用与点评数据：[App Store 应用评价](https://dataxapi.com/zh/apis/app_store/apps/reviews/list/)、[Google Play 应用评价](https://dataxapi.com/zh/apis/google_play/apps/reviews/list/)、[Trustpilot 企业评价](https://dataxapi.com/zh/apis/trustpilot/companies/reviews/list/)、[Airbnb 房源评价](https://dataxapi.com/zh/apis/airbnb/listings/reviews/list/)、[Yelp 商户评价](https://dataxapi.com/zh/apis/yelp/places/reviews/list/)、[App Store 应用详情](https://dataxapi.com/zh/apis/app_store/apps/get/)、[App Store 应用搜索](https://dataxapi.com/zh/apis/app_store/apps/search/)、[Google Play 应用详情](https://dataxapi.com/zh/apis/google_play/apps/get/)、[Google Play 应用搜索](https://dataxapi.com/zh/apis/google_play/apps/search/)
+其他平台的应用与点评数据：[App Store 应用评价](https://dataxapi.com/zh/apis/app_store/apps/reviews/list/)、[Google Play 应用评价](https://dataxapi.com/zh/apis/google_play/apps/reviews/list/)、[Trustpilot 企业评价](https://dataxapi.com/zh/apis/trustpilot/companies/reviews/list/)、[Airbnb 房源评价](https://dataxapi.com/zh/apis/airbnb/listings/reviews/list/)、[Yelp 商户评价](https://dataxapi.com/zh/apis/yelp/places/reviews/list/)、[App Store 应用详情](https://dataxapi.com/zh/apis/app_store/apps/get/)、[App Store 应用搜索](https://dataxapi.com/zh/apis/app_store/apps/search/)、[Google Play 应用详情](https://dataxapi.com/zh/apis/google_play/apps/get/)、[Google Play 应用搜索](https://dataxapi.com/zh/apis/google_play/apps/search/)、[G2 软件评价](https://dataxapi.com/zh/apis/g2/products/reviews/list/)、[G2 同类替代软件](https://dataxapi.com/zh/apis/g2/products/alternatives/list/)
 
 怎么做和常见问题：[Trustpilot、Yelp、Tripadvisor、Airbnb 的评价怎么用接口拿？](https://dataxapi.com/zh/answers/trustpilot-yelp-tripadvisor-reviews-api/)
 
@@ -362,4 +362,4 @@ $0.0009 一次。一次调用（一页）最高扣费 $0.0009。带 limit 一次
 
 ---
 
-最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/tripadvisor/places/reviews/list/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/apis/tripadvisor/places/reviews/list/)

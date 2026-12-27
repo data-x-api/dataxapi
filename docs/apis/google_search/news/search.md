@@ -1,11 +1,11 @@
 # Google News search API
 
-Search Google News by keyword: headline, publisher, time published, link and snippet, 20 a call. Up to 20 items a call; $0.0003 per call. Errors and timeouts are not charged.
+Search Google News by keyword: headline, publisher, time published and link, with a snippet where there is one, up to 20 a call. Up to 20 items a call; $0.0007 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/google_search/news/search`
 - ID: `google_search.news.search`
 - Also known as: Google News, Google News headlines
-- Price: $0.0003 / call
+- Price: $0.0007 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 20 a page, everything in one answer, no paging
 - Returns news result, a preview structure that may still change
@@ -14,13 +14,13 @@ Search Google News by keyword: headline, publisher, time published, link and sni
 
 ## What you get
 
-Figures, prices and dates recorded 2026-12-17 23:38 UTC. Names and texts are written for the example.
+Figures, prices and dates recorded 2026-12-26 08:57 UTC. Names and texts are written for the example.
 
 | Field | Content |
 | --- | --- |
 | Title | Everything I pack for ceramic pour over |
 | Snippet | Three things nobody tells you about ceramic pour over. |
-| Publication time | 2026-12-17 16:52 UTC |
+| Publication time | 2026-12-24 19:00 UTC |
 | Publisher | Outdoor Weekly |
 | Link is to the news aggregator | No |
 
@@ -52,7 +52,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 272 B, `standard` 431 B, `full` 431 B (measured on the response recorded 2026-12-17 23:38 UTC).
+Typical size of one item: `compact` 286 B, `standard` 411 B, `full` 411 B (measured on the response recorded 2026-12-26 08:57 UTC).
 
 ## Paging
 
@@ -64,11 +64,11 @@ Everything comes in one page; no cursor is issued.
 
 | Case | Charged |
 | --- | --- |
-| A result with data | $0.0003, once per call |
+| A result with data | $0.0007, once per call |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0003 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call can cost | $0.0007 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -165,9 +165,9 @@ Add this to your MCP client, then ask your agent to call `google_search.news.sea
 
 ### 200
 
-From a response recorded 2026-12-17 23:38 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
+From a response recorded 2026-12-26 08:57 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 8.8 KB in the standard view (5.7 KB compact, 8.8 KB full).
+Size as sent: 8.4 KB in the standard view (6.0 KB compact, 8.4 KB full).
 
 ```jsonc
 {
@@ -179,7 +179,7 @@ Size as sent: 8.8 KB in the standard view (5.7 KB compact, 8.8 KB full).
         "url": "https://www.dataxapi.com/examples/1168987559984316",
         "title": "Everything I pack for ceramic pour over",
         "source": "Outdoor Weekly",
-        "published_at": "2026-12-17T16:52:46.000Z",
+        "published_at": "2026-12-24T19:00:00.000Z",
         "aggregator": false,
         "snippet": "Three things nobody tells you about ceramic pour over."
       },
@@ -196,14 +196,14 @@ Size as sent: 8.8 KB in the standard view (5.7 KB compact, 8.8 KB full).
   "meta": {
     "capability": "google_search.news.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:38:51.000Z",
+    "fetched_at": "2026-12-26T08:57:12.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
     "billing": {
-      "amount": "0.0003",
+      "amount": "0.0007",
       "currency": "USD",
-      "balance_after": "9.9997"
+      "balance_after": "9.9993"
     }
   }
 }
@@ -211,7 +211,7 @@ Size as sent: 8.8 KB in the standard view (5.7 KB compact, 8.8 KB full).
 
 ### Empty
 
-From a response recorded 2026-12-17 23:40 UTC. The request ID and balance are made up.
+From a response recorded 2026-12-26 08:57 UTC. The request ID and balance are made up.
 
 Size as sent: 408 B in the standard view (408 B compact, 408 B full).
 
@@ -230,11 +230,15 @@ Size as sent: 408 B in the standard view (408 B compact, 408 B full).
   "meta": {
     "capability": "google_search.news.search",
     "result_status": "empty",
-    "fetched_at": "2026-12-17T23:40:11.000Z",
+    "fetched_at": "2026-12-26T08:57:12.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.0007",
+      "currency": "USD",
+      "balance_after": "9.9993"
+    }
   }
 }
 ```
@@ -272,11 +276,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.0003",
+  "required": "0.0007",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.0003). Top up at top_up_url: $10 at least, about 33,333 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.0003）。到 top_up_url 充值：最低 $10，按这次的价格约够 33,333 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.0007). Top up at top_up_url: $10 at least, about 14,285 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.0007）。到 top_up_url 充值：最低 $10，按这次的价格约够 14,285 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -315,21 +319,21 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Search and SEO data. The same key also works for: Social media, Creators, Ads, E-commerce, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
+Part of DataXAPI's Web search and scraping data. The same key also works for: Social media, Creators, Ads, E-commerce, SEO and website traffic, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
-More Search and SEO data on other platforms: [URL to Markdown](https://dataxapi.com/apis/web/pages/get/), [Web page HTML](https://dataxapi.com/apis/web/html/get/), [Site crawl](https://dataxapi.com/apis/web/pages/list/), [Site URL discovery](https://dataxapi.com/apis/web/urls/list/), [Web search](https://dataxapi.com/apis/web/results/search/), [DuckDuckGo search results](https://dataxapi.com/apis/duckduckgo/results/search/), [Brave search results](https://dataxapi.com/apis/brave/results/search/), [Baidu search results](https://dataxapi.com/apis/baidu/results/search/), [Similarweb website traffic](https://dataxapi.com/apis/similarweb/sites/metrics/), [Domain rating and organic traffic](https://dataxapi.com/apis/seo/domains/metrics/), [Backlinks of a domain](https://dataxapi.com/apis/seo/domains/backlinks/list/), [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list/), [Keyword ideas and difficulty](https://dataxapi.com/apis/seo/keywords/related/), [Bing SERP](https://dataxapi.com/apis/bing/full/results/search/), [Naver search results](https://dataxapi.com/apis/naver/results/search/)
+More Web search and scraping data on other platforms: [URL to Markdown](https://dataxapi.com/apis/web/pages/get/), [Web page HTML](https://dataxapi.com/apis/web/html/get/), [Site crawl](https://dataxapi.com/apis/web/pages/list/), [Site URL discovery](https://dataxapi.com/apis/web/urls/list/), [Web search](https://dataxapi.com/apis/web/results/search/), [DuckDuckGo search results](https://dataxapi.com/apis/duckduckgo/results/search/)
 
-Google Search endpoints: [Google search with page text](https://dataxapi.com/apis/google_search/sources/search/), [Google search results](https://dataxapi.com/apis/google_search/results/search/), [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related/), [Google Images search](https://dataxapi.com/apis/google_search/images/search/), [Google Scholar search](https://dataxapi.com/apis/google_search/scholar/search/), [Google Patents search](https://dataxapi.com/apis/google_search/patents/search/), [Google local results](https://dataxapi.com/apis/google_search/local_results/search/), [Google News search](https://dataxapi.com/apis/google_search/news/search/), [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history/), [Google Jobs search](https://dataxapi.com/apis/google_search/jobs/search/), [Google AI Overviews](https://dataxapi.com/apis/google_search/ai_overviews/get/), [Google AI Mode answers](https://dataxapi.com/apis/google_search/ai_mode/get/), [Google AI Overviews (full)](https://dataxapi.com/apis/google_search/full/ai_overviews/get/), [Google SERP](https://dataxapi.com/apis/google_search/full/results/search/), [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list/), [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get/)
+Google Search endpoints: [Google search with page text](https://dataxapi.com/apis/google_search/sources/search/), [Google search results](https://dataxapi.com/apis/google_search/results/search/), [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related/), [Google Images search](https://dataxapi.com/apis/google_search/images/search/), [Google Scholar search](https://dataxapi.com/apis/google_search/scholar/search/), [Google Patents search](https://dataxapi.com/apis/google_search/patents/search/), [Google local results](https://dataxapi.com/apis/google_search/local_results/search/), [Google News search](https://dataxapi.com/apis/google_search/news/search/), [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history/), [Google Trends comparison](https://dataxapi.com/apis/google_search/keywords/comparison/list/), [Google search interest by region](https://dataxapi.com/apis/google_search/keywords/regions/list/), [Google Flights search](https://dataxapi.com/apis/google_search/flights/search/), [Google Flights price calendar](https://dataxapi.com/apis/google_search/flights/calendar/list/), [Google Hotels search](https://dataxapi.com/apis/google_search/hotels/search/), [Google hotel details and offers](https://dataxapi.com/apis/google_search/hotels/get/), [Google Jobs search](https://dataxapi.com/apis/google_search/jobs/search/), [Google AI Overviews](https://dataxapi.com/apis/google_search/ai_overviews/get/), [Google AI Mode answers](https://dataxapi.com/apis/google_search/ai_mode/get/), [Google AI Overviews (full)](https://dataxapi.com/apis/google_search/full/ai_overviews/get/), [Google SERP](https://dataxapi.com/apis/google_search/full/results/search/), [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list/), [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get/), [Google Shopping search](https://dataxapi.com/apis/google_search/products/search/), [Google Videos search](https://dataxapi.com/apis/google_search/videos/search/), [Google Lens image search](https://dataxapi.com/apis/google_search/lens/search/)
 
 How-to guides and answers: [Bing Search API is retired: what to use instead](https://dataxapi.com/answers/bing-search-api-alternative/), [Web search API for AI agents: how to choose, and prices](https://dataxapi.com/answers/web-search-api-for-ai-agents/), [Google SERP API pricing: 5 services compared](https://dataxapi.com/compare/google-serp-apis/)
 
-Related: [All Google Search endpoints](https://dataxapi.com/apis/google_search/), [Search and SEO data](https://dataxapi.com/categories/search-seo/), [The news result object's fields](https://dataxapi.com/docs/objects/web_news/)
+Related: [All Google Search endpoints](https://dataxapi.com/apis/google_search/), [Web search and scraping data](https://dataxapi.com/categories/web-search/), [The news result object's fields](https://dataxapi.com/docs/objects/web_news/)
 
 ## Questions
 
 ### How much does the Google News search API cost?
 
-$0.0003 per call. The most one call can cost is $0.0003.
+$0.0007 per call. The most one call can cost is $0.0007.
 
 ### When am I not charged?
 
@@ -341,4 +345,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/google_search/news/search/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/google_search/news/search/)

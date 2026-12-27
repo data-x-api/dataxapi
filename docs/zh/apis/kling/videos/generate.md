@@ -1,16 +1,16 @@
 # 可灵视频生成 API
 
-用可灵 4.5、4.0 或 4.0 Flash 按提示词或首尾帧生成视频，清晰度按版本为 720p 或 1080p，按秒计费，按任务号取文件。每次取一个对象；每秒 $0.0940 起，按所选规格计费。出错和超时不收费。
+用可灵 4.5、4.0、4.0 Flash 或 3.0 按提示词或首尾帧生成视频，清晰度按版本为 720p 或 1080p，按秒计费，按任务号取文件。3.0 为无声视频。每次取一个对象；每秒 $0.0840 起，按所选规格计费。出错和超时不收费。
 
 - 地址：`POST https://api.dataxapi.com/v1/kling/videos/generate`
 - 编号：`kling.videos.generate`
 - 也叫：AI 生成视频、文生视频、图生视频
-- 价格：$0.0940 / 秒
+- 价格：$0.0840 / 秒
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：1 个对象, 一个生成的文件对象
 - 返回生成的文件，预览结构，以后可能调整
-- [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=kling.videos.generate&params=%7B%22version%22%3A%224_0%22%2C%22prompt%22%3A%22A+blue+ceramic+cup+on+a+plain+white+table+in+soft+daylight.%22%2C%22resolution%22%3A%22720p%22%2C%22seconds%22%3A%223%22%7D)
-- 英文名：[Kling API API](https://dataxapi.com/apis/kling/videos/generate/)
+- [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=kling.videos.generate&params=%7B%22version%22%3A%224_0%22%2C%22prompt%22%3A%22%E9%95%9C%E5%A4%B4%E7%BC%93%E6%85%A2%E9%9D%A0%E8%BF%91%E7%AA%97%E8%BE%B9%E7%9A%84%E8%96%84%E8%8D%B7%E7%BB%BF%E8%89%B2%E5%8F%B0%E7%81%AF%EF%BC%8C%E7%AA%97%E5%B8%98%E8%BD%BB%E8%BD%BB%E9%A3%98%E5%8A%A8%EF%BC%8C%E5%8F%B0%E7%81%AF%E4%BA%AE%E8%B5%B7%E6%9A%96%E5%85%89%E3%80%82%22%2C%22resolution%22%3A%22720p%22%2C%22seconds%22%3A%223%22%7D)
+- 英文名：[Kling API](https://dataxapi.com/apis/kling/videos/generate/)
 
 ## 能拿到什么
 
@@ -31,11 +31,11 @@
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `version` | 文本 | 是 | 型号也可写 4.5、kling-4.5、4.0、kling-4.0、4.0-flash、kling-4.0-flash。取值：`4_5`、`4_0`、`4_0_flash`。示例：`4_0`。 |
+| `version` | 文本 | 是 | 型号也可写 4.5、kling-4.5、4.0、kling-4.0、4.0-flash、kling-4.0-flash、3.0、kling-3.0。取值：`4_5`、`4_0`、`4_0_flash`、`3_0`。示例：`4_0`。 |
 | `prompt` | 文本 | 是 | 描述要生成的内容，最多 4000 字符。示例：`A blue ceramic cup on a plain white table in soft daylight.`。 |
 | `resolution` | 文本 |  | 视频分辨率。取值：`1080p`、`720p`（默认）。示例：`720p`。 |
 | `image_urls` | 文本列表 |  | 首帧或首尾帧的 HTTPS 直链或上传引用。示例：`["https://example.org/image.jpg"]`。 |
-| `ratio` | 文本 |  | 画幅 16:9, 9:16。示例：`16:9`。 |
+| `ratio` | 文本 |  | 画幅 16:9, 9:16。带首帧可选 auto 匹配支持的画幅，省略仍为 16:9。示例：`16:9`。 |
 | `seconds` | 文本 |  | 整数或数字字符串，默认 5 秒。示例：`5`。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
@@ -44,7 +44,7 @@
 
 视频立即返回任务号。
 
-用 GET /v1/jobs/{job_id} 查进度，完成后 GET 每项的 result 路径，下载 data.item.url。
+用 GET /v1/jobs/{job_id} 查进度，完成后 GET 每项的 result 路径，下载 data.item.url。命令行默认等 600 秒。中断后用原键继续查，运行 dataxapi job --key "$KEY" --wait 600，或用 Python 的 dx.jobs.by_key(key)、TypeScript 的 dx.jobs.byKey(key) 代替下单那一步。
 
 每单保存一个新的 Idempotency-Key。没收到回包，用原键重发同一单，或 GET /v1/jobs?idempotency_key=原键。不带键每次都会新下单，丢了回包请按时间和接口在控制台的调用记录里找。
 
@@ -56,13 +56,17 @@
 
 curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DATAXAPI_API_KEY" -H "Content-Type: image/jpeg" --data-binary @photo.jpg
 
+命令行 1.3.2 及以上可运行 dataxapi upload ./photo.jpg，把输出的引用放进 image_urls。
+
 4_5 · 1080p · 16:9/9:16 · 5/10 秒 · 可传首帧或首尾帧 · 处理时限 47 分钟
 
-4_0 · 720p/1080p · 16:9/9:16 · 3/5/10 秒 · 可传首帧或首尾帧 · 处理时限 47 分钟
+4_0 · 可传首帧或首尾帧 720p/1080p 5–15 秒 16:9/9:16 · 可传首帧或首尾帧 720p/1080p 3/5/10 秒 16:9/9:16 · 处理时限 47 分钟
 
-4_0_flash · 720p · 16:9/9:16 · 3/5/10 秒 · 可传首帧或首尾帧 · 处理时限 52 分钟
+4_0_flash · 720p · 16:9/9:16 · 5–15 秒 · 可传首帧或首尾帧 · 处理时限 52 分钟
 
-一般要等多久？4.0 Flash 目前通常 10 到 25 分钟，4.5 约 7 分钟。赶时间可以用 Seedance 2.6 Flash 或 PixVerse V7。
+3_0 · 720p/1080p · 16:9/9:16 · 5–10 秒 · 可传首帧或首尾帧 · auto 跟首帧，省略为 16:9 · 处理时限 32 分钟
+
+一般要等多久？4.0 Flash 实测约 2 分钟，4.0 约 9 分钟，4.5 约 7 分钟。3.0 无声版实测约 1 分钟 31 秒。
 
 这个接口只用 POST，参数放在 JSON 请求体里。
 
@@ -105,12 +109,12 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 
 | 情况 | 收费 |
 | --- | --- |
-| 返回了数据 | 每秒 $0.0940 起，按所选规格计费 |
+| 返回了数据 | 每秒 $0.0840 起，按所选规格计费 |
 | 参数不合法、出错、超时 | 不收费 |
 | 示例规格 version=4_0 resolution=720p seconds=3 | $0.471 |
-| 单次最高扣费 | $2.46 (所有规格中单份的最高价) |
+| 单次最高扣费 | $3.525 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-27 06:22 UTC，按价目版本 184，2026-12-27 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -141,7 +145,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 | 503 | `upstream_busy` | 现在请求较多，请稍后重试 | 未扣费 | 能 |
 | 503 | `capability_paused` | 这个接口已暂停 | 未扣费 | 能 |
 | 503 | `overloaded` | 服务繁忙，请稍后重试 | 未扣费 | 能 |
-| 504 | `timeout` | 没有在时限内取到数据，可以用同一个幂等键重试 | 未扣费 | 能 |
+| 504 | `timeout` | 没有在时限内取到数据，可以用同一个幂等键重试 | 未扣费 | 同一个 Idempotency-Key 只会找回原单。确认没做成后，换新键重做。 |
 
 [全部错误码](https://dataxapi.com/zh/docs/errors/)
 
@@ -158,40 +162,59 @@ curl "https://api.dataxapi.com/v1/kling/videos/generate" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $KEY" \
   -H "X-Max-Price: 0.471" \
-  -d '{"version":"4_0","prompt":"A blue ceramic cup on a plain white table in soft daylight.","resolution":"720p","seconds":"3"}'
+  -d '{"version":"4_0","prompt":"镜头缓慢靠近窗边的薄荷绿色台灯，窗帘轻轻飘动，台灯亮起暖光。","resolution":"720p","seconds":"3"}'
 ```
 
 ### Python
 
 ```python
-# pip install dataxapi
+# pip install -U dataxapi  # 1.3.2+
+from uuid import uuid4
 from dataxapi import DataXAPI
-
 dx = DataXAPI()  # reads DATAXAPI_API_KEY
-# Quotes, submits and waits. It may take a few minutes.
-job = dx.jobs.run([{"capability": "kling.videos.generate", "params": {"version": "4_0", "prompt": "A blue ceramic cup on a plain white table in soft daylight.", "resolution": "720p", "seconds": "3"}}],
-                  options={"max_price": "0.471"})
-result = dx.calls.result(job["items"][0]["request_id"])
-print(result["data"]["item"])
+key = str(uuid4())
+print(key, flush=True)
+# To resume, replace generate with: job = dx.jobs.by_key("PASTE_PRINTED_KEY")
+job = dx.jobs.generate("kling.videos.generate", {"version":"4_0","prompt":"镜头缓慢靠近窗边的薄荷绿色台灯，窗帘轻轻飘动，台灯亮起暖光。","resolution":"720p","seconds":"3"},
+    options={"idempotency_key": key, "max_price": "0.471"})
+print(job["job_id"], job["held"], job["max_charge"], flush=True)
+for item in dx.jobs.wait(job)["items"]:
+    if item["status"] == "delivered":
+        file = item.get("file") or dx.calls.result(item["request_id"])["data"]["item"]
+        print(file["url"])
+    else:
+        print(item["request_id"], item.get("next_step") or item.get("error"))
 ```
 
 ### TypeScript
 
 ```typescript
-// npm i @dataxapi/sdk
+// npm i @dataxapi/sdk@^1.3.2
 import { DataXAPI } from "@dataxapi/sdk";
-
 const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
-// Quotes, submits and waits. It may take a few minutes.
-const job = await dx.jobs.run([{ capability: "kling.videos.generate", params: { version: "4_0", prompt: "A blue ceramic cup on a plain white table in soft daylight.", resolution: "720p", seconds: "3" } }], { maxPrice: "0.471" });
-const result = await dx.calls.result(job.items[0].request_id);
-console.log(result.data);
+const key = crypto.randomUUID();
+console.log(key);
+// To resume, replace generate with: const job = await dx.jobs.byKey("PASTE_PRINTED_KEY");
+const job = await dx.jobs.generate("kling.videos.generate", {"version":"4_0","prompt":"镜头缓慢靠近窗边的薄荷绿色台灯，窗帘轻轻飘动，台灯亮起暖光。","resolution":"720p","seconds":"3"},
+  { idempotencyKey: key, maxPrice: "0.471" });
+console.log(job.job_id, job.held, job.max_charge);
+for (const item of (await dx.jobs.wait(job)).items) {
+  if (item.status !== "delivered") {
+    console.error(item.request_id, "next_step" in item ? item.next_step : item.error);
+  } else if (item.file) {
+    console.log(item.file.url);
+  } else {
+    const { data } = await dx.calls.result(item.request_id);
+    if ("item" in data) console.log(data.item?.url);
+  }
+}
 ```
 
 ### 命令行
 
 ```bash
-dataxapi call kling.videos.generate version=4_0 'prompt=A blue ceramic cup on a plain white table in soft daylight.' resolution=720p seconds=3 --max-price 0.471 --yes
+KEY=$(uuidgen) && echo "$KEY" &&
+dataxapi call kling.videos.generate version=4_0 'prompt=镜头缓慢靠近窗边的薄荷绿色台灯，窗帘轻轻飘动，台灯亮起暖光。' resolution=720p seconds=3 --direct --idempotency-key "$KEY" --max-price 0.471
 ```
 
 ### MCP
@@ -220,7 +243,7 @@ dataxapi call kling.videos.generate version=4_0 'prompt=A blue ceramic cup on a 
 QUOTE_REF=$(curl -s "https://api.dataxapi.com/v1/jobs/quote" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"items":[{"capability":"kling.videos.generate","params":{"version":"4_0","prompt":"A blue ceramic cup on a plain white table in soft daylight.","resolution":"720p","seconds":"3"}}]}' | jq -r .data.quote_ref)
+  -d '{"items":[{"capability":"kling.videos.generate","params":{"version":"4_0","prompt":"镜头缓慢靠近窗边的薄荷绿色台灯，窗帘轻轻飘动，台灯亮起暖光。","resolution":"720p","seconds":"3"}}]}' | jq -r .data.quote_ref)
 
 # 2. Submit the quote_ref: answers with a job_id at once
 JOB_ID=$(curl -s "https://api.dataxapi.com/v1/kling/videos/generate" \
@@ -302,7 +325,7 @@ curl "https://api.dataxapi.com/v1/calls/$REQUEST_ID/result" \
   "retry_after_seconds": null,
   "param": null,
   "problems": [
-    "version: 4_5 / 4.5 / kling-4.5, 4_0 / 4.0 / kling-4.0, 4_0_flash / 4.0-flash / kling-4.0-flash"
+    "version: 4_5 / 4.5 / kling-4.5, 4_0 / 4.0 / kling-4.0, 4_0_flash / 4.0-flash / kling-4.0-flash, 3_0 / 3.0 / kling-3.0"
   ],
   "docs_url": "https://dataxapi.com/docs/errors#invalid_params"
 }
@@ -365,9 +388,9 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI AI 生图与视频数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产。
+这是 DataXAPI AI 生图与视频数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、网页搜索与抓取、SEO 与网站流量、AI 搜索与 GEO、应用与点评、招聘与房产。
 
-同一件事的其他平台：[即梦 Seedance 视频生成](https://dataxapi.com/zh/apis/seedance/videos/generate/)、[通义万相视频生成](https://dataxapi.com/zh/apis/wan/videos/generate/)、[海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate/)、[PixVerse 视频生成](https://dataxapi.com/zh/apis/pixverse/videos/generate/)
+同一件事的其他平台：[即梦 Seedance 视频生成](https://dataxapi.com/zh/apis/seedance/videos/generate/)、[通义万相视频生成](https://dataxapi.com/zh/apis/wan/videos/generate/)、[海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate/)、[MAGI-2 视频生成](https://dataxapi.com/zh/apis/magi/videos/generate/)、[PixVerse 视频生成](https://dataxapi.com/zh/apis/pixverse/videos/generate/)
 
 其他平台的 AI 生图与视频数据：[GPT Image 图片生成](https://dataxapi.com/zh/apis/gpt_image/images/generate/)、[Nano Banana 图片生成](https://dataxapi.com/zh/apis/nano_banana/images/generate/)、[即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate/)
 
@@ -379,7 +402,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ### 可灵视频生成 API 多少钱？
 
-每秒 $0.0940 起，按所选规格计费。按本页示例生成一份需要 $0.471。
+每秒 $0.0840 起，按所选规格计费。按本页示例生成一份需要 $0.471。
 
 ### 什么情况下不收费？
 
@@ -387,4 +410,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/kling/videos/generate/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/apis/kling/videos/generate/)

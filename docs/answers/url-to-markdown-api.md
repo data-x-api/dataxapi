@@ -1,12 +1,12 @@
 # URL to Markdown API: web pages as text an AI can read
 
-Send the address to DataXAPI's web.pages.get and get the title and the text as Markdown, with the description where the page has one: $0.0015 a page, $1.50 for 1,000. With a question and no address yet, google_search.sources.search searches and converts up to five pages in one call. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
+Send the address to DataXAPI's web.pages.get and get the title and the text as Markdown, with the description where the page has one: $0.001 a page, $1.00 for 1,000. With a question and no address yet, google_search.sources.search searches and converts up to five pages in one call. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
 | What you get | Endpoint | Price |
 |---|---|---|
-| Give a URL and get the page back as Markdown with its title and description, ready for an AI to read | [`web.pages.get`](../apis/web/pages/get.md) | $0.0015 a call |
+| Give a URL and get the page back as Markdown with its title and description, ready for an AI to read | [`web.pages.get`](../apis/web/pages/get.md) | $0.001 a call |
 | Search Google and get the text of up to five result pages as Markdown in the same call, ready for an AI to read | [`google_search.sources.search`](../apis/google_search/sources/search.md) | $0.0075 a call |
 | Give a URL and get the page's HTML, title, description and final address after redirects | [`web.html.get`](../apis/web/html/get.md) | $0.0015 a call |
 | Get one WeChat Official Account article by its link: title, text, time published, the account's name and IDs | [`wechat_mp.articles.get`](../apis/wechat_mp/articles/get.md) | $0.02 a call |
@@ -35,7 +35,7 @@ Start from what you have in hand:
 
 | You have | Endpoint | Returns | A call |
 | --- | --- | --- | --- |
-| One address | [`web.pages.get`](../apis/web/pages/get.md) | That page as Markdown | $0.0015 |
+| One address | [`web.pages.get`](../apis/web/pages/get.md) | That page as Markdown | $0.001 |
 | A question | [`google_search.sources.search`](../apis/google_search/sources/search.md) | Up to 5 relevant pages as Markdown | $0.0075 |
 | A need for the tags | [`web.html.get`](../apis/web/html/get.md) | The page's HTML | $0.0015 |
 | A WeChat article link | [`wechat_mp.articles.get`](../apis/wechat_mp/articles/get.md) | The article's text, author and date | $0.02 |
@@ -49,7 +49,7 @@ Store one row a page: address, title, time read and the Markdown. Split it at th
 Sign in once with `npx dataxapi login` and agree in the browser; there is no key to copy. The parameters are examples: put in your own.
 
 ```bash
-# URL to Markdown, $0.0015 a call
+# URL to Markdown, $0.001 a call
 npx dataxapi call web.pages.get 'url=https://example.org/'
 
 # Google search with page text, $0.0075 a call
@@ -93,9 +93,9 @@ What `web.pages.get` returned when it was recorded. The figures and dates are re
     "replayed": false,
     "unavailable": { "html": "capability" },
     "billing": {
-      "amount": "0.0015",
+      "amount": "0.001",
       "currency": "USD",
-      "balance_after": "9.9985"
+      "balance_after": "9.999"
     }
   }
 }
@@ -115,4 +115,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/url-to-markdown-api/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/url-to-markdown-api/

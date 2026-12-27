@@ -1,6 +1,6 @@
 # Product, price and review APIs: Amazon, eBay, Walmart, Temu, TikTok Shop, Taobao, JD.com, 1688 and more
 
-Search products and read one product's price, sales and reviews: DataXAPI has 35 such endpoints on 16 platforms, from $0.0003 a call. One key for all of them, no login to any platform, errors are not charged, and a new account has a free trial with no card. People use them to compare prices, research products, watch competitors' prices and read what buyers say.
+Search products and read one product's price, sales and reviews: DataXAPI has 36 such endpoints on 17 platforms, from $0.0003 a call. One key for all of them, no login to any platform, errors are not charged, and a new account has a free trial with no card. People use them to compare prices, research products, watch competitors' prices and read what buyers say.
 
 ## All endpoints and prices
 
@@ -41,6 +41,7 @@ Search products and read one product's price, sales and reviews: DataXAPI has 35
 | Dewu | [Dewu (POIZON) product price](../apis/dewu/products/get.md) | `dewu.products.get` | $0.015 a call |
 | Shopee | [Shopee product search](../apis/shopee/products/search.md) | `shopee.products.search` | $0.015 a call |
 | Walmart | [Walmart product search](../apis/walmart/products/search.md) | `walmart.products.search` | $0.003 a call |
+| Google Search | [Google Shopping search](../apis/google_search/products/search.md) | `google_search.products.search` | $0.001 a call |
 
 ## What each one returns
 
@@ -79,6 +80,7 @@ Search products and read one product's price, sales and reviews: DataXAPI has 35
 - **Temu product search**: Search Temu by keyword: up to 40 products a call with price, review count, images and product ID.
 - **Walmart product search**: Search Walmart US by keyword: title, current and original price, rating, review count, seller, image and item ID, about 40 products a call.
 - **Xianyu product search**: Search second-hand listings on Xianyu (Goofish) by keyword: 20 a call with asking price, images, ID and link.
+- **Google Shopping search**: Search Google Shopping by keyword: product title, current and original price, seller, rating, review count, image and link across stores, in 18 countries, up to 10 a call.
 
 ## Run it
 
@@ -104,4 +106,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-25. All endpoints: [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-answers)
+Prices as of 2026-12-27. All endpoints: [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-answers)

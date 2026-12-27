@@ -1,9 +1,9 @@
 {
- "revision": "bcc5f20474afd972",
- "generated_from": "catalog revision bcc5f20474afd972, price book 169",
+ "revision": "974cce55a7e1570e",
+ "generated_from": "catalog revision 974cce55a7e1570e, price book 184",
  "prices": {
-  "version": "169",
-  "effective_at": "2026-12-26T03:39:36.913Z",
+  "version": "184",
+  "effective_at": "2026-12-27T06:20:49.829Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -3491,10 +3491,10 @@
    "id": "web.pages.get",
    "path": "/v1/web/pages/get",
    "unit": "call",
-   "price": "0.0015",
-   "max_charge": "0.0015",
+   "price": "0.001",
+   "max_charge": "0.001",
    "charge_when_empty": "0",
-   "charge_when_not_found": "0.0015",
+   "charge_when_not_found": "0.001",
    "docs": "https://dataxapi.com/apis/web/pages/get/"
   },
   {
@@ -3547,9 +3547,9 @@
    "id": "brave.results.search",
    "path": "/v1/brave/results/search",
    "unit": "call",
-   "price": "0.0009",
-   "max_charge": "0.0009",
-   "charge_when_empty": "0.0009",
+   "price": "0.0013",
+   "max_charge": "0.0013",
+   "charge_when_empty": "0.0013",
    "docs": "https://dataxapi.com/apis/brave/results/search/"
   },
   {
@@ -3612,7 +3612,7 @@
    "unit": "call",
    "price": "0.005",
    "max_charge": "0.005",
-   "charge_when_empty": "0",
+   "charge_when_empty": "0.005",
    "docs": "https://dataxapi.com/apis/baidu/results/search/"
   },
   {
@@ -3628,9 +3628,9 @@
    "id": "google_search.news.search",
    "path": "/v1/google_search/news/search",
    "unit": "call",
-   "price": "0.0003",
-   "max_charge": "0.0003",
-   "charge_when_empty": "0",
+   "price": "0.0007",
+   "max_charge": "0.0007",
+   "charge_when_empty": "0.0007",
    "docs": "https://dataxapi.com/apis/google_search/news/search/"
   },
   {
@@ -3753,22 +3753,22 @@
    "docs": "https://dataxapi.com/apis/similarweb/sites/metrics/"
   },
   {
-   "id": "seo.domains.metrics",
-   "path": "/v1/seo/domains/metrics",
+   "id": "ahrefs.domains.metrics",
+   "path": "/v1/ahrefs/domains/metrics",
    "unit": "call",
    "price": "0.0075",
    "max_charge": "0.0075",
    "charge_when_empty": "0",
-   "docs": "https://dataxapi.com/apis/seo/domains/metrics/"
+   "docs": "https://dataxapi.com/apis/ahrefs/domains/metrics/"
   },
   {
-   "id": "seo.domains.backlinks.list",
-   "path": "/v1/seo/domains/backlinks/list",
+   "id": "ahrefs.domains.backlinks.list",
+   "path": "/v1/ahrefs/domains/backlinks/list",
    "unit": "call",
    "price": "0.015",
    "max_charge": "0.015",
    "charge_when_empty": "0.015",
-   "docs": "https://dataxapi.com/apis/seo/domains/backlinks/list/"
+   "docs": "https://dataxapi.com/apis/ahrefs/domains/backlinks/list/"
   },
   {
    "id": "seo.domains.ranked_keywords.list",
@@ -3780,13 +3780,166 @@
    "docs": "https://dataxapi.com/apis/seo/domains/ranked_keywords/list/"
   },
   {
-   "id": "seo.keywords.related",
-   "path": "/v1/seo/keywords/related",
+   "id": "ahrefs.keywords.related",
+   "path": "/v1/ahrefs/keywords/related",
    "unit": "call",
    "price": "0.0055",
    "max_charge": "0.0055",
    "charge_when_empty": "0.0055",
-   "docs": "https://dataxapi.com/apis/seo/keywords/related/"
+   "docs": "https://dataxapi.com/apis/ahrefs/keywords/related/"
+  },
+  {
+   "id": "seo.keywords.metrics.list",
+   "path": "/v1/seo/keywords/metrics/list",
+   "unit": "call",
+   "price": "0.045",
+   "max_charge": "0.045",
+   "charge_when_empty": "0.045",
+   "docs": "https://dataxapi.com/apis/seo/keywords/metrics/list/"
+  },
+  {
+   "id": "seo.keywords.suggestions.list",
+   "path": "/v1/seo/keywords/suggestions/list",
+   "unit": "call",
+   "price": "0.045",
+   "max_charge": "0.045",
+   "charge_when_empty": "0.045",
+   "docs": "https://dataxapi.com/apis/seo/keywords/suggestions/list/"
+  },
+  {
+   "id": "seo.domains.pages.list",
+   "path": "/v1/seo/domains/pages/list",
+   "unit": "call",
+   "price": "0.045",
+   "max_charge": "0.045",
+   "charge_when_empty": "0.045",
+   "docs": "https://dataxapi.com/apis/seo/domains/pages/list/"
+  },
+  {
+   "id": "seo.backlinks.list",
+   "path": "/v1/seo/backlinks/list",
+   "unit": "call",
+   "price": "0.05",
+   "max_charge": "0.05",
+   "charge_when_empty": "0.05",
+   "docs": "https://dataxapi.com/apis/seo/backlinks/list/"
+  },
+  {
+   "id": "seo.domains.competitors.list",
+   "path": "/v1/seo/domains/competitors/list",
+   "unit": "call",
+   "price": "0.03",
+   "max_charge": "0.03",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/seo/domains/competitors/list/"
+  },
+  {
+   "id": "seo.domains.keyword_gap.list",
+   "path": "/v1/seo/domains/keyword_gap/list",
+   "unit": "call",
+   "price": "0.035",
+   "max_charge": "0.035",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/seo/domains/keyword_gap/list/"
+  },
+  {
+   "id": "seo.domains.referring_domains.list",
+   "path": "/v1/seo/domains/referring_domains/list",
+   "unit": "call",
+   "price": "0.04",
+   "max_charge": "0.04",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/seo/domains/referring_domains/list/"
+  },
+  {
+   "id": "seo.domains.anchors.list",
+   "path": "/v1/seo/domains/anchors/list",
+   "unit": "call",
+   "price": "0.04",
+   "max_charge": "0.04",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/seo/domains/anchors/list/"
+  },
+  {
+   "id": "web.pages.audit.get",
+   "path": "/v1/web/pages/audit/get",
+   "unit": "call",
+   "price": "0.001",
+   "max_charge": "0.001",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/web/pages/audit/get/"
+  },
+  {
+   "id": "web.pages.speed.get",
+   "path": "/v1/web/pages/speed/get",
+   "unit": "call",
+   "price": "0.01",
+   "max_charge": "0.01",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/web/pages/speed/get/"
+  },
+  {
+   "id": "baidu.keywords.index.get",
+   "path": "/v1/baidu/keywords/index/get",
+   "unit": "call",
+   "price": "0.065",
+   "max_charge": "0.065",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/baidu/keywords/index/get/"
+  },
+  {
+   "id": "google_search.keywords.comparison.list",
+   "path": "/v1/google_search/keywords/comparison/list",
+   "unit": "call",
+   "price": "0.004",
+   "max_charge": "0.004",
+   "charge_when_empty": "0.004",
+   "docs": "https://dataxapi.com/apis/google_search/keywords/comparison/list/"
+  },
+  {
+   "id": "google_search.keywords.regions.list",
+   "path": "/v1/google_search/keywords/regions/list",
+   "unit": "call",
+   "price": "0.004",
+   "max_charge": "0.004",
+   "charge_when_empty": "0.004",
+   "docs": "https://dataxapi.com/apis/google_search/keywords/regions/list/"
+  },
+  {
+   "id": "google_search.flights.search",
+   "path": "/v1/google_search/flights/search",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0.003",
+   "docs": "https://dataxapi.com/apis/google_search/flights/search/"
+  },
+  {
+   "id": "google_search.flights.calendar.list",
+   "path": "/v1/google_search/flights/calendar/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0.003",
+   "docs": "https://dataxapi.com/apis/google_search/flights/calendar/list/"
+  },
+  {
+   "id": "google_search.hotels.search",
+   "path": "/v1/google_search/hotels/search",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0.003",
+   "docs": "https://dataxapi.com/apis/google_search/hotels/search/"
+  },
+  {
+   "id": "google_search.hotels.get",
+   "path": "/v1/google_search/hotels/get",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/google_search/hotels/get/"
   },
   {
    "id": "google_search.jobs.search",
@@ -4458,7 +4611,43 @@
     "2/1536x1024/high": "0.16464",
     "2/1024x1536/low": "0.00474",
     "2/1024x1536/medium": "0.04116",
-    "2/1024x1536/high": "0.16464"
+    "2/1024x1536/high": "0.16464",
+    "2_6_sunburst/1024x1024/low": "0.02472",
+    "2_6_sunburst/1024x1024/medium": "0.04347",
+    "2_6_sunburst/1024x1024/high": "0.05268",
+    "2_6_sunburst/1536x1024/low": "0.01992",
+    "2_6_sunburst/1536x1024/medium": "0.03396",
+    "2_6_sunburst/1536x1024/high": "0.04116",
+    "2_6_sunburst/1024x1536/low": "0.01992",
+    "2_6_sunburst/1024x1536/medium": "0.03396",
+    "2_6_sunburst/1024x1536/high": "0.04116",
+    "2_6_flare/1024x1024/low": "0.02472",
+    "2_6_flare/1024x1024/medium": "0.04347",
+    "2_6_flare/1024x1024/high": "0.05268",
+    "2_6_flare/1536x1024/low": "0.01992",
+    "2_6_flare/1536x1024/medium": "0.03396",
+    "2_6_flare/1536x1024/high": "0.04116",
+    "2_6_flare/1024x1536/low": "0.01992",
+    "2_6_flare/1024x1536/medium": "0.03396",
+    "2_6_flare/1024x1536/high": "0.04116",
+    "2_5_sunburst/1024x1024/low": "0.00588",
+    "2_5_sunburst/1024x1024/medium": "0.01317",
+    "2_5_sunburst/1024x1024/high": "0.05268",
+    "2_5_sunburst/1536x1024/low": "0.00474",
+    "2_5_sunburst/1536x1024/medium": "0.01029",
+    "2_5_sunburst/1536x1024/high": "0.04116",
+    "2_5_sunburst/1024x1536/low": "0.00474",
+    "2_5_sunburst/1024x1536/medium": "0.01029",
+    "2_5_sunburst/1024x1536/high": "0.04116",
+    "2_5_flare/1024x1024/low": "0.00588",
+    "2_5_flare/1024x1024/medium": "0.01317",
+    "2_5_flare/1024x1024/high": "0.05268",
+    "2_5_flare/1536x1024/low": "0.00474",
+    "2_5_flare/1536x1024/medium": "0.01029",
+    "2_5_flare/1536x1024/high": "0.04116",
+    "2_5_flare/1024x1536/low": "0.00474",
+    "2_5_flare/1024x1536/medium": "0.01029",
+    "2_5_flare/1024x1536/high": "0.04116"
    },
    "max_charge": "0.21072",
    "charge_when_empty": "0",
@@ -4477,7 +4666,13 @@
     "3/1k": "0.0336",
     "3/2k": "0.0504",
     "3/4k": "0.1134",
-    "3/8k": "0.3402"
+    "3/8k": "0.3402",
+    "pro/1k": "0.1344",
+    "pro/2k": "0.1344",
+    "pro/4k": "0.24",
+    "2_1/1k": "0.0336",
+    "2_1/2k": "0.0504",
+    "2_1/4k": "0.1134"
    },
    "max_charge": "0.3402",
    "charge_when_empty": "0",
@@ -4560,8 +4755,10 @@
    ],
    "tiers": {
     "5_5/2k": "0.035",
+    "5_5/1024x1536": "0.02",
     "5_0_pro/1k": "0.045",
-    "5_0_pro/2k": "0.09"
+    "5_0_pro/2k": "0.09",
+    "5_0_flash/1024x1536": "0.018"
    },
    "max_charge": "0.09",
    "charge_when_empty": "0",
@@ -4619,9 +4816,12 @@
     "3_0_prime/1080p": "0.28",
     "happywan/480p": "0.05",
     "happywan/720p": "0.1",
-    "happywan/1080p": "0.2"
+    "happywan/1080p": "0.2",
+    "happywan_prime/480p": "0.068",
+    "happywan_prime/720p": "0.14",
+    "happywan_prime/1080p": "0.28"
    },
-   "max_charge": "9",
+   "max_charge": "12.6",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/wan/videos/generate/"
   },
@@ -4640,6 +4840,22 @@
    "max_charge": "1.2",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/hailuo/videos/generate/"
+  },
+  {
+   "id": "magi.videos.generate",
+   "path": "/v1/magi/videos/generate",
+   "unit": "unit",
+   "price": "0.08",
+   "priced_by": [
+    "version",
+    "resolution"
+   ],
+   "tiers": {
+    "2/1080p": "0.08"
+   },
+   "max_charge": "2.4",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/magi/videos/generate/"
   },
   {
    "id": "pixverse.videos.generate",
@@ -4673,9 +4889,11 @@
     "4_5/1080p": "0.246",
     "4_0/720p": "0.157",
     "4_0/1080p": "0.235",
-    "4_0_flash/720p": "0.094"
+    "4_0_flash/720p": "0.094",
+    "3_0/720p": "0.084",
+    "3_0/1080p": "0.112"
    },
-   "max_charge": "2.46",
+   "max_charge": "3.525",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/kling/videos/generate/"
   },
@@ -4696,6 +4914,117 @@
    "max_charge": "0.002",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/similarweb/sites/audience/get/"
+  },
+  {
+   "id": "ahrefs.keywords.metrics",
+   "path": "/v1/ahrefs/keywords/metrics",
+   "unit": "call",
+   "price": "0.008",
+   "max_charge": "0.008",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.008",
+   "docs": "https://dataxapi.com/apis/ahrefs/keywords/metrics/"
+  },
+  {
+   "id": "semrush.domains.metrics",
+   "path": "/v1/semrush/domains/metrics",
+   "unit": "call",
+   "price": "0.008",
+   "max_charge": "0.008",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.008",
+   "docs": "https://dataxapi.com/apis/semrush/domains/metrics/"
+  },
+  {
+   "id": "semrush.keywords.metrics",
+   "path": "/v1/semrush/keywords/metrics",
+   "unit": "call",
+   "price": "0.008",
+   "max_charge": "0.008",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/semrush/keywords/metrics/"
+  },
+  {
+   "id": "web.pages.passages.list",
+   "path": "/v1/web/pages/passages/list",
+   "unit": "item",
+   "price": "0.0015",
+   "minimum": "0.0015",
+   "max_charge": "0.03",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/web/pages/passages/list/"
+  },
+  {
+   "id": "web.pages.records.list",
+   "path": "/v1/web/pages/records/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/web/pages/records/list/"
+  },
+  {
+   "id": "bing.results.search",
+   "path": "/v1/bing/results/search",
+   "unit": "call",
+   "price": "0.0013",
+   "max_charge": "0.0013",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/bing/results/search/"
+  },
+  {
+   "id": "google_search.products.search",
+   "path": "/v1/google_search/products/search",
+   "unit": "call",
+   "price": "0.001",
+   "max_charge": "0.001",
+   "charge_when_empty": "0.001",
+   "docs": "https://dataxapi.com/apis/google_search/products/search/"
+  },
+  {
+   "id": "google_search.videos.search",
+   "path": "/v1/google_search/videos/search",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0.0015",
+   "docs": "https://dataxapi.com/apis/google_search/videos/search/"
+  },
+  {
+   "id": "google_search.lens.search",
+   "path": "/v1/google_search/lens/search",
+   "unit": "call",
+   "price": "0.0015",
+   "max_charge": "0.0015",
+   "charge_when_empty": "0.0015",
+   "docs": "https://dataxapi.com/apis/google_search/lens/search/"
+  },
+  {
+   "id": "google_maps.contacts.search",
+   "path": "/v1/google_maps/contacts/search",
+   "unit": "call",
+   "price": "0.005",
+   "max_charge": "0.005",
+   "charge_when_empty": "0.005",
+   "docs": "https://dataxapi.com/apis/google_maps/contacts/search/"
+  },
+  {
+   "id": "g2.products.reviews.list",
+   "path": "/v1/g2/products/reviews/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/g2/products/reviews/list/"
+  },
+  {
+   "id": "g2.products.alternatives.list",
+   "path": "/v1/g2/products/alternatives/list",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/g2/products/alternatives/list/"
   },
   {
    "id": "bilibili.backup.users.videos.list",

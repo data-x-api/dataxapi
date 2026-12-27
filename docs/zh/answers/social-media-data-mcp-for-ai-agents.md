@@ -47,6 +47,12 @@ DataXAPI 适合国内和海外平台都要、希望只接一个地址的人。
 
 AI 先用 `find` 按一句话找到要用的接口，再用 `call` 取数据。每个平台的内容、评论、账号都用同一种返回格式，所以跨平台对比时 AI 不用每家重学一遍字段；返回去掉了平台原始 JSON 里和数据无关的部分，占的 token 少。
 
+## 让助手把三条出处一起交回来
+
+接好 DataXAPI 后直接问：“搜露营装备。用 `xiaohongshu.notes.search`、`douyin.videos.search`、`wechat.posts.search` 各取近一周第一页，前两家按最新排。每家只交第一条的标题和原链。没有结果就把平台名留下，链接留空，不翻页。”三次合计 $0.06。
+
+2026 年 11 月 25 日这三页分别有 19 篇笔记、7 条视频、36 篇文章。各取首行的 `title` 和 `url`，三行都有链接。要在 Python 里做同一张表，可用 `pip install -U langchain-dataxapi`，配置 `DATAXAPI_API_KEY`，把 `DataXAPIToolkit().get_tools()` 交给 LangChain 智能体，再发上面那段话。已有 MCP 的助手不用再装包。
+
 ## 在 AI 里怎么用？
 
 接上 DataXAPI 后直接说：“用 DataXAPI 搜小红书上‘露营’最多点赞的笔记，再看前 5 篇的评论在抱怨什么”。
@@ -106,4 +112,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/social-media-data-mcp-for-ai-agents/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/social-media-data-mcp-for-ai-agents/

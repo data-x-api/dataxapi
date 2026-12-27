@@ -1,6 +1,6 @@
 # Web page object
 
-The Web page object has 6 fields and is returned by 2 endpoints on Web. A call costs $0.0015. It is a preview structure and may still change.
+The Web page object has 6 fields and is returned by 2 endpoints on Web. A call costs from $0.0010. It is a preview structure and may still change.
 
 For machines: [web_page schema](https://dataxapi.com/openapi.json#/components/schemas/web_page), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -23,7 +23,7 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
-| [URL to Markdown](https://dataxapi.com/apis/web/pages/get.md) | `GET /v1/web/pages/get` | Web page | $0.0015 / call |
+| [URL to Markdown](https://dataxapi.com/apis/web/pages/get.md) | `GET /v1/web/pages/get` | Web page | $0.0010 / call |
 | [Web page HTML](https://dataxapi.com/apis/web/html/get.md) | `GET /v1/web/html/get` | Web page | $0.0015 / call |
 
 ## Example
@@ -52,4 +52,4 @@ One item from `web.pages.get`, as recorded 2026-12-17 23:38 UTC. Names, text, ID
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/web_page/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/web_page/)

@@ -1,6 +1,6 @@
 # 一个 Key 调小红书、抖音、公众号：社媒数据 API 聚合怎么选
 
-选聚合接口看四件事：平台全不全、返回格式是否统一、怎么计费、能不能接进 AI。DataXAPI 一把 Key 调小红书、抖音、公众号、视频号、搜一搜、B站、快手、微博、知乎和海外平台，共 400 多个接口，返回同一种格式，按次计费，可以接进 Claude、Cursor、ChatGPT。试用金 $0.1，按所选接口单价扣费，失败不收费。
+选聚合接口看四件事：平台全不全、返回格式是否统一、怎么计费、能不能接进 AI。DataXAPI 一把 Key 调小红书、抖音、公众号、视频号、搜一搜、B站、快手、微博、知乎和海外平台，共 500 多个接口，返回同一种格式，按次计费，可以接进 Claude、Cursor、ChatGPT。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
@@ -102,4 +102,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/one-key-china-social-data-api/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/one-key-china-social-data-api/

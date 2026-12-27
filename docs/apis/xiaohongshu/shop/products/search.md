@@ -80,7 +80,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.1 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -349,9 +349,9 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's E-commerce data. The same key also works for: Social media, Creators, Ads, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
+Part of DataXAPI's E-commerce data. The same key also works for: Social media, Creators, Ads, Web search and scraping, SEO and website traffic, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
-The same thing on other platforms: [TikTok Shop product search](https://dataxapi.com/apis/tiktok/shop/products/search/), [Alibaba.com product search](https://dataxapi.com/apis/alibaba/products/search/), [1688 product search](https://dataxapi.com/apis/alibaba_1688/products/search/), [AliExpress product search](https://dataxapi.com/apis/aliexpress/products/search/), [Amazon product search](https://dataxapi.com/apis/amazon/products/search/), [eBay product search](https://dataxapi.com/apis/ebay/products/search/), [Etsy product search](https://dataxapi.com/apis/etsy/products/search/), [JD.com product search](https://dataxapi.com/apis/jd/products/search/), [Shopee product search](https://dataxapi.com/apis/shopee/products/search/), [Taobao product search](https://dataxapi.com/apis/taobao/products/search/), [Temu product search](https://dataxapi.com/apis/temu/products/search/), [Walmart product search](https://dataxapi.com/apis/walmart/products/search/), [Xianyu product search](https://dataxapi.com/apis/xianyu/products/search/)
+The same thing on other platforms: [TikTok Shop product search](https://dataxapi.com/apis/tiktok/shop/products/search/), [Alibaba.com product search](https://dataxapi.com/apis/alibaba/products/search/), [1688 product search](https://dataxapi.com/apis/alibaba_1688/products/search/), [AliExpress product search](https://dataxapi.com/apis/aliexpress/products/search/), [Amazon product search](https://dataxapi.com/apis/amazon/products/search/), [eBay product search](https://dataxapi.com/apis/ebay/products/search/), [Etsy product search](https://dataxapi.com/apis/etsy/products/search/), [JD.com product search](https://dataxapi.com/apis/jd/products/search/), [Shopee product search](https://dataxapi.com/apis/shopee/products/search/), [Taobao product search](https://dataxapi.com/apis/taobao/products/search/), [Temu product search](https://dataxapi.com/apis/temu/products/search/), [Walmart product search](https://dataxapi.com/apis/walmart/products/search/), [Xianyu product search](https://dataxapi.com/apis/xianyu/products/search/), [Google Shopping search](https://dataxapi.com/apis/google_search/products/search/)
 
 Xiaohongshu Shop endpoints: [Xiaohongshu product detail](https://dataxapi.com/apis/xiaohongshu/shop/products/get/), [Xiaohongshu product reviews](https://dataxapi.com/apis/xiaohongshu/shop/products/reviews/list/), [Xiaohongshu product search](https://dataxapi.com/apis/xiaohongshu/shop/products/search/)
 
@@ -379,4 +379,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/xiaohongshu/shop/products/search/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/xiaohongshu/shop/products/search/)

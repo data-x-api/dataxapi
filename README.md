@@ -51,7 +51,7 @@
 | 每周测一次豆包、元宝、ChatGPT 提没提到我的品牌 | [官网教程](https://dataxapi.com/zh/guides/check-brand-in-ai-answers-weekly/?ref=gh-dataxapi) | 30 道题问三家 $1.44 |
 | **搜索和网页** | | |
 | 给 AI Agent 加联网搜索 | [官网问答](https://dataxapi.com/zh/answers/web-search-api-for-ai-agents/?ref=gh-dataxapi) | 每千次 $0.90 起 |
-| 必应搜索 API 停了，换一个 | [20 行代码换掉旧接口](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/bing-search-api-alternative.md) | 每千次：Google 或 Brave 结果 $0.90，必应结果 $4.50 |
+| 必应搜索 API 停了，换一个 | [20 行代码换掉旧接口](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/bing-search-api-alternative.md) | 每千次：Google 结果 $0.90，Brave $1.30，必应结果 $4.50 |
 | 给一个网址，截整页长图 | [官网问答](https://dataxapi.com/zh/answers/website-screenshot-api/?ref=gh-dataxapi) | 一张 $0.00234 |
 | 比较最多 100 个竞品网站的月访问量估算和来自 AI 助手的流量占比 | [seo-research-skills](https://github.com/data-x-api/seo-research-skills) | 每站 $0.002，100 站 $0.20 |
 | **应用评价** | | |
@@ -69,7 +69,7 @@ In English: [250 questions](https://github.com/data-x-api/dataxapi/tree/main/doc
 ## 分平台起价
 
 <!-- prices:start -->
-价格来自线上接口目录，2026-12-25 的价目，单位美元；起价是这个平台最便宜的一个接口调用一次的价格，Google 那行只算自然结果。全部接口和价格见[价格页](https://dataxapi.com/zh/pricing/?ref=gh-dataxapi)。
+价格来自线上接口目录，2026-12-27 的价目，单位美元；起价是这个平台最便宜的一个接口调用一次的价格，Google 那行只算自然结果。全部接口和价格见[价格页](https://dataxapi.com/zh/pricing/?ref=gh-dataxapi)。
 
 | 平台 | 起价（一次） | 常用的一次多少钱 |
 |---|---:|---|
@@ -114,7 +114,7 @@ In English: [250 questions](https://github.com/data-x-api/dataxapi/tree/main/doc
 | Google 搜索 | $0.0009 | Google 搜索结果 $0.0009；Google 搜索并读取网页正文 $0.0075；Google AI 概览（AI Overviews） $0.00192 |
 | 必应 | $0.0045 | 必应搜索结果整页（SERP） $0.0045 |
 | 百度 | $0.005 | 百度搜索结果 $0.005 |
-| 任意网页 | $0.0015 | 网页转 Markdown $0.0015；网页整页长截图 $0.00234 |
+| 任意网页 | $0.001 | 网页转 Markdown $0.001；网页整页长截图 $0.00234 |
 | **应用评价** | | |
 | App Store | $0.0009 | App Store 应用评价 $0.003；App Store 应用详情 $0.0009 |
 | Google Play | $0.0009 | Google Play 应用评价 $0.003；Google Play 应用详情 $0.0009 |

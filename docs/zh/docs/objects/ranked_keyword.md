@@ -31,7 +31,7 @@ Ranked organic keyword（自然排名词）对象有 10 个字段，由SEO 数�
 
 ## 示例
 
-`seo.domains.ranked_keywords.list` 返回的一条，录制于 2026-12-17 23:39 UTC。名字、正文和编号是示例，链接也是；数字是原样。
+`seo.domains.ranked_keywords.list` 返回的一条，录制于 2026-12-26 14:40 UTC。名字、正文和编号是示例，链接也是；数字是原样。
 
 ```jsonc
 {
@@ -39,12 +39,12 @@ Ranked organic keyword（自然排名词）对象有 10 个字段，由SEO 数�
   "url": "https://www.dataxapi.com/examples/1896195481040206",
   "rank": 1,
   "absolute_rank": 2,
-  "volume": 70,
-  "difficulty": 7,
+  "volume": 550000,
+  "difficulty": 0,
   "intent": "informational",
   "cpc": null,
-  "traffic": 14.037192344665527,
-  "updated_at": "2026-09-25T10:20:59.000Z"
+  "traffic": 301515.90625,
+  "updated_at": "2026-11-20T17:54:10.000Z"
 }
 ```
 
@@ -60,4 +60,4 @@ Ranked organic keyword（自然排名词）对象有 10 个字段，由SEO 数�
 
 ---
 
-最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/docs/objects/ranked_keyword/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/ranked_keyword/)

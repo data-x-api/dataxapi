@@ -1,6 +1,6 @@
 # Backlink object
 
-The Backlink object has 5 fields and is returned by 1 endpoint on SEO data. A call costs $0.0150. It is a preview structure and may still change.
+2 endpoints on 2 platforms return the Backlink object with the same 16 fields, so code written for one platform reads the others unchanged. A call costs from $0.0150. It is a preview structure and may still change.
 
 For machines: [backlink schema](https://dataxapi.com/openapi.json#/components/schemas/backlink), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -15,18 +15,56 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 | `title` | text | `compact` | Title |
 | `anchor` | text | `compact` | Anchor |
 | `domain_rating` | number | `compact` | Domain rating |
+| `source_domain` | text | `compact` | Domain of the linking site |
+| `links_from_domain` | integer | `compact` | How many links that site gives in all |
+| `source_rank` | integer | `compact` | Strength of the linking site, 0 to 1000 |
+| `page_rank` | integer | `standard` | Strength of the referring page, 0 to 1000 |
+| `dofollow` | yes/no | `compact` | Whether it is a dofollow link; false is nofollow |
+| `link_type` | text | `compact` | Kind of link: anchor text, an image, a redirect, a canonical address or other: `anchor`, `image`, `redirect`, `canonical`, `other` |
+| `spam_score` | integer | `compact` | How spammy the referring page looks, 0 to 100 |
+| `first_seen_at` | time | `compact` | When the link was first seen |
+| `last_seen_at` | time | `compact` | When the link was last seen |
+| `source_lang` | text | `standard` | Language of the referring page, two letters |
+| `source_region` | text | `standard` | Country or region of the linking site, two uppercase letters |
+
+## What a platform cannot give
+
+A platform stands against a field when none of its endpoints gives it.
+
+| Field | Not available on |
+| --- | --- |
+| `domain_rating` | SEO data |
+| `source_domain` | Ahrefs |
+| `links_from_domain` | Ahrefs |
+| `source_rank` | Ahrefs |
+| `page_rank` | Ahrefs |
+| `dofollow` | Ahrefs |
+| `link_type` | Ahrefs |
+| `spam_score` | Ahrefs |
+| `first_seen_at` | Ahrefs |
+| `last_seen_at` | Ahrefs |
+| `source_lang` | Ahrefs |
+| `source_region` | Ahrefs |
+
+One endpoint may still leave out a field another gives: each endpoint's page lists what it cannot give, and every answer says so in `meta.unavailable`.
 
 ## Endpoints that return Backlink
+
+### Ahrefs
+
+| Endpoint | Path | Returns | Price |
+| --- | --- | --- | --- |
+| [Ahrefs backlinks of a domain](https://dataxapi.com/apis/ahrefs/domains/backlinks/list.md) | `GET /v1/ahrefs/domains/backlinks/list` | Backlink list | $0.0150 / call |
 
 ### SEO data
 
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
-| [Backlinks of a domain](https://dataxapi.com/apis/seo/domains/backlinks/list.md) | `GET /v1/seo/domains/backlinks/list` | Backlink list | $0.0150 / call |
+| [Backlinks of a site or page in detail](https://dataxapi.com/apis/seo/backlinks/list.md) | `GET /v1/seo/backlinks/list` | Backlink list | $0.0500 / call |
 
 ## Example
 
-One item from `seo.domains.backlinks.list`, as recorded 2026-12-17 23:39 UTC. Names, text, IDs and links are examples; the figures are as recorded.
+One item from `ahrefs.domains.backlinks.list`, as recorded 2026-12-17 23:39 UTC. Names, text, IDs and links are examples; the figures are as recorded.
 
 ```jsonc
 {
@@ -38,7 +76,7 @@ One item from `seo.domains.backlinks.list`, as recorded 2026-12-17 23:39 UTC. Na
 }
 ```
 
-[The whole response is on the endpoint's page →](https://dataxapi.com/apis/seo/domains/backlinks/list.md)
+[The whole response is on the endpoint's page →](https://dataxapi.com/apis/ahrefs/domains/backlinks/list.md)
 
 ## Related
 
@@ -50,4 +88,4 @@ One item from `seo.domains.backlinks.list`, as recorded 2026-12-17 23:39 UTC. Na
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/backlink/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/backlink/)

@@ -10,7 +10,7 @@
 - 返回：1 个对象, 一个生成的文件对象
 - 返回生成的文件，预览结构，以后可能调整
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=pixverse.videos.generate&params=%7B%22version%22%3A%22v7%22%2C%22prompt%22%3A%22A+blue+ceramic+cup+on+a+plain+white+table+in+soft+daylight.%22%2C%22resolution%22%3A%22480p%22%2C%22seconds%22%3A%224%22%7D)
-- 英文名：[PixVerse API API](https://dataxapi.com/apis/pixverse/videos/generate/)
+- 英文名：[PixVerse API](https://dataxapi.com/apis/pixverse/videos/generate/)
 
 ## 能拿到什么
 
@@ -44,7 +44,7 @@
 
 视频立即返回任务号。
 
-用 GET /v1/jobs/{job_id} 查进度，完成后 GET 每项的 result 路径，下载 data.item.url。
+用 GET /v1/jobs/{job_id} 查进度，完成后 GET 每项的 result 路径，下载 data.item.url。命令行默认等 600 秒。中断后用原键继续查，运行 dataxapi job --key "$KEY" --wait 600，或用 Python 的 dx.jobs.by_key(key)、TypeScript 的 dx.jobs.byKey(key) 代替下单那一步。
 
 每单保存一个新的 Idempotency-Key。没收到回包，用原键重发同一单，或 GET /v1/jobs?idempotency_key=原键。不带键每次都会新下单，丢了回包请按时间和接口在控制台的调用记录里找。
 
@@ -55,6 +55,8 @@
 在控制台选择本地参考图，或向 POST /v1/reference-images 发送图片原始字节，Content-Type 用 image/jpeg、image/png 或 image/webp。每张最多 4 MiB，每账户 24 小时最多 1000 张且合计最多 2 GiB。把 data.ref 放进 image_urls，限本账户在 quote_before 前报价，24 小时后自动删除。每次生成的图片和表单合计最多 24 MiB。也可直接传 data URI，每次请求解码后合计最多 3 MiB。MCP 只传 HTTPS 直链或引用。
 
 curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DATAXAPI_API_KEY" -H "Content-Type: image/jpeg" --data-binary @photo.jpg
+
+命令行 1.3.2 及以上可运行 dataxapi upload ./photo.jpg，把输出的引用放进 image_urls。
 
 v7 · 480p/720p/1080p/2k · 16:9/9:16 · 4–60 秒 · 可传首帧或首尾帧 · 处理时限 32 分钟
 
@@ -102,7 +104,7 @@ v7 · 480p/720p/1080p/2k · 16:9/9:16 · 4–60 秒 · 可传首帧或首尾帧 
 | 示例规格 version=v7 resolution=480p seconds=4 | $0.142223 |
 | 单次最高扣费 | $16 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-27 06:22 UTC，按价目版本 184，2026-12-27 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -133,7 +135,7 @@ v7 · 480p/720p/1080p/2k · 16:9/9:16 · 4–60 秒 · 可传首帧或首尾帧 
 | 503 | `upstream_busy` | 现在请求较多，请稍后重试 | 未扣费 | 能 |
 | 503 | `capability_paused` | 这个接口已暂停 | 未扣费 | 能 |
 | 503 | `overloaded` | 服务繁忙，请稍后重试 | 未扣费 | 能 |
-| 504 | `timeout` | 没有在时限内取到数据，可以用同一个幂等键重试 | 未扣费 | 能 |
+| 504 | `timeout` | 没有在时限内取到数据，可以用同一个幂等键重试 | 未扣费 | 同一个 Idempotency-Key 只会找回原单。确认没做成后，换新键重做。 |
 
 [全部错误码](https://dataxapi.com/zh/docs/errors/)
 
@@ -156,34 +158,53 @@ curl "https://api.dataxapi.com/v1/pixverse/videos/generate" \
 ### Python
 
 ```python
-# pip install dataxapi
+# pip install -U dataxapi  # 1.3.2+
+from uuid import uuid4
 from dataxapi import DataXAPI
-
 dx = DataXAPI()  # reads DATAXAPI_API_KEY
-# Quotes, submits and waits. It may take a few minutes.
-job = dx.jobs.run([{"capability": "pixverse.videos.generate", "params": {"version": "v7", "prompt": "A blue ceramic cup on a plain white table in soft daylight.", "resolution": "480p", "seconds": "4"}}],
-                  options={"max_price": "0.142223"})
-result = dx.calls.result(job["items"][0]["request_id"])
-print(result["data"]["item"])
+key = str(uuid4())
+print(key, flush=True)
+# To resume, replace generate with: job = dx.jobs.by_key("PASTE_PRINTED_KEY")
+job = dx.jobs.generate("pixverse.videos.generate", {"version":"v7","prompt":"A blue ceramic cup on a plain white table in soft daylight.","resolution":"480p","seconds":"4"},
+    options={"idempotency_key": key, "max_price": "0.142223"})
+print(job["job_id"], job["held"], job["max_charge"], flush=True)
+for item in dx.jobs.wait(job)["items"]:
+    if item["status"] == "delivered":
+        file = item.get("file") or dx.calls.result(item["request_id"])["data"]["item"]
+        print(file["url"])
+    else:
+        print(item["request_id"], item.get("next_step") or item.get("error"))
 ```
 
 ### TypeScript
 
 ```typescript
-// npm i @dataxapi/sdk
+// npm i @dataxapi/sdk@^1.3.2
 import { DataXAPI } from "@dataxapi/sdk";
-
 const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
-// Quotes, submits and waits. It may take a few minutes.
-const job = await dx.jobs.run([{ capability: "pixverse.videos.generate", params: { version: "v7", prompt: "A blue ceramic cup on a plain white table in soft daylight.", resolution: "480p", seconds: "4" } }], { maxPrice: "0.142223" });
-const result = await dx.calls.result(job.items[0].request_id);
-console.log(result.data);
+const key = crypto.randomUUID();
+console.log(key);
+// To resume, replace generate with: const job = await dx.jobs.byKey("PASTE_PRINTED_KEY");
+const job = await dx.jobs.generate("pixverse.videos.generate", {"version":"v7","prompt":"A blue ceramic cup on a plain white table in soft daylight.","resolution":"480p","seconds":"4"},
+  { idempotencyKey: key, maxPrice: "0.142223" });
+console.log(job.job_id, job.held, job.max_charge);
+for (const item of (await dx.jobs.wait(job)).items) {
+  if (item.status !== "delivered") {
+    console.error(item.request_id, "next_step" in item ? item.next_step : item.error);
+  } else if (item.file) {
+    console.log(item.file.url);
+  } else {
+    const { data } = await dx.calls.result(item.request_id);
+    if ("item" in data) console.log(data.item?.url);
+  }
+}
 ```
 
 ### 命令行
 
 ```bash
-dataxapi call pixverse.videos.generate version=v7 'prompt=A blue ceramic cup on a plain white table in soft daylight.' resolution=480p seconds=4 --max-price 0.142223 --yes
+KEY=$(uuidgen) && echo "$KEY" &&
+dataxapi call pixverse.videos.generate version=v7 'prompt=A blue ceramic cup on a plain white table in soft daylight.' resolution=480p seconds=4 --direct --idempotency-key "$KEY" --max-price 0.142223
 ```
 
 ### MCP
@@ -355,9 +376,9 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI AI 生图与视频数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产。
+这是 DataXAPI AI 生图与视频数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、网页搜索与抓取、SEO 与网站流量、AI 搜索与 GEO、应用与点评、招聘与房产。
 
-同一件事的其他平台：[即梦 Seedance 视频生成](https://dataxapi.com/zh/apis/seedance/videos/generate/)、[通义万相视频生成](https://dataxapi.com/zh/apis/wan/videos/generate/)、[海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate/)、[可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate/)
+同一件事的其他平台：[即梦 Seedance 视频生成](https://dataxapi.com/zh/apis/seedance/videos/generate/)、[通义万相视频生成](https://dataxapi.com/zh/apis/wan/videos/generate/)、[海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate/)、[MAGI-2 视频生成](https://dataxapi.com/zh/apis/magi/videos/generate/)、[可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate/)
 
 其他平台的 AI 生图与视频数据：[GPT Image 图片生成](https://dataxapi.com/zh/apis/gpt_image/images/generate/)、[Nano Banana 图片生成](https://dataxapi.com/zh/apis/nano_banana/images/generate/)、[即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate/)
 
@@ -377,4 +398,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/pixverse/videos/generate/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/apis/pixverse/videos/generate/)

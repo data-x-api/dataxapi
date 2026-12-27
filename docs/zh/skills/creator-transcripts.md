@@ -118,4 +118,4 @@ dataxapi run creator-transcripts platform=douyin account=MS4wLjABAAAAZ0aPDJzFhBr
 
 ---
 
-按目录修订号 bcc5f20474afd972、价目版本 169生成。 [网页版](https://dataxapi.com/zh/skills/creator-transcripts/?ref=gh-answers)
+按目录修订号 974cce55a7e1570e、价目版本 184生成。 [网页版](https://dataxapi.com/zh/skills/creator-transcripts/?ref=gh-answers)

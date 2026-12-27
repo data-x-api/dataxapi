@@ -1,8 +1,8 @@
 # DataXAPI：全部接口
 
-> 495 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
+> 525 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision bcc5f20474afd972, price book 169。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision 974cce55a7e1570e, price book 184。英文版：https://dataxapi.com/llms-full.txt
 
 异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
 
@@ -414,6 +414,7 @@
 - [Google 地图地点详情](https://dataxapi.com/zh/apis/google_maps/places/get.md) `GET /v1/google_maps/places/get` $0.002 一次。按名称（最好带上地址或城市）在 Google 地图上找最匹配的一个地点：名称、类别、地址、经纬度、电话、网站、评分、评价数、营业时间、是否永久停业和地点编号。
 - [Google 地图地点评价](https://dataxapi.com/zh/apis/google_maps/places/reviews/list.md) `GET /v1/google_maps/places/reviews/list` $0.0012 一次。按地点编号取 Google 地图上这个地点的 20 条评价，最新的或最相关的在前：星级、正文、时间、点赞数、评价者和商家回复。
 - [Google 地图周边搜索](https://dataxapi.com/zh/apis/google_maps/places/nearby/search.md) `GET /v1/google_maps/places/nearby/search` $0.002 一次。按关键词在 Google 地图上搜某个经纬度附近的地点和商家，一页约 20 个，可往后翻：名称、类别、地址、经纬度、电话、网站、评分、评价数、一句话介绍和地点编号。
+- [Google 地图商家联系方式](https://dataxapi.com/zh/apis/google_maps/contacts/search.md) `GET /v1/google_maps/contacts/search` $0.005 一次。按行业和城市找商家，返回电话、网站、网站上公开的邮箱和 Facebook、Instagram、领英等主页，附地址、评分和评价数，一次最多 20 家。
 
 ## 百度贴吧
 
@@ -519,12 +520,16 @@
 
 ## 网页
 
-- [网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get.md) `GET /v1/web/pages/get` $0.0015 一次。给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读。
+- [网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get.md) `GET /v1/web/pages/get` $0.001 一次。给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读。
 - [网页 HTML 抓取](https://dataxapi.com/zh/apis/web/html/get.md) `GET /v1/web/html/get` $0.0015 一次。给一个网址，返回网页的 HTML、标题、描述和跳转后的最终地址。
 - [整站网页正文抓取](https://dataxapi.com/zh/apis/web/pages/list.md) `GET /v1/web/pages/list` $0.0015 一次。给一个入口网址，一次读出同一网站最多 10 个页面的标题和正文。
 - [网站链接发现](https://dataxapi.com/zh/apis/web/urls/list.md) `GET /v1/web/urls/list` $0.0015 一次。给一个入口网址，列出同一网站里能找到的页面地址，默认 10 个，一次最多 200 个。
 - [全网搜索](https://dataxapi.com/zh/apis/web/results/search.md) `GET /v1/web/results/search` $0.0015 一次。按关键词搜全网，返回最多 10 个网页的标题、链接、摘要和正文节选，适合给 AI 助手联网用。
+- [网页 SEO 体检](https://dataxapi.com/zh/apis/web/pages/audit/get.md) `GET /v1/web/pages/audit/get` $0.001 一次。给一个网址做 SEO 体检：总分、标题和描述、各级标题、字数、内外链数、加载时间，以及三十多项检查里哪些没过。要体检整个网站，先用 web.urls.list 列出网址，再逐页查。
+- [网页速度与 Lighthouse 体检](https://dataxapi.com/zh/apis/web/pages/speed/get.md) `POST /v1/web/pages/speed/get` $0.01 一次。用 Lighthouse 测一个网页：性能、SEO、无障碍、最佳实践四个分，LCP、CLS、TBT 等速度指标，以及没过的检查。默认按手机测，可选电脑。先提交，再用返回的编号取结果，通常半分钟到一分钟。
 - [网页整页长截图](https://dataxapi.com/zh/apis/web/screenshots/get.md) `GET /v1/web/screenshots/get` $0.00234 一次。给一个网址，返回从顶到底的整页 PNG 截图和图片尺寸。
+- [批量读网页并只取相关段落](https://dataxapi.com/zh/apis/web/pages/passages/list.md) `POST /v1/web/pages/passages/list` 按返回条数 $0.0015 一条，每次最少 $0.0015、最多 $0.03。一次给最多 20 个网址和一个问题，只返回每个网页里和问题相关的段落（Markdown），省掉整页正文，适合给 AI 找资料。按读到的网页数收费。
+- [按字段抽取网页数据](https://dataxapi.com/zh/apis/web/pages/records/list.md) `POST /v1/web/pages/records/list` $0.002 一次。给一个网址和你要的字段名（如标题、价格、库存），返回网页上每一条数据的这些字段，不用写选择器。列表页一次最多 50 条，详情页是 1 条。
 
 ## DuckDuckGo
 
@@ -532,7 +537,7 @@
 
 ## Brave
 
-- [Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search.md) `GET /v1/brave/results/search` $0.0009 一次。按关键词取 Brave 搜索的网页结果：名次、标题、链接和摘要，可指定国家，一次 20 条。
+- [Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search.md) `GET /v1/brave/results/search` $0.0013 一次。按关键词取 Brave 搜索的网页结果：名次、标题、链接和摘要，可指定国家，一次 20 条。
 
 ## Google 搜索
 
@@ -543,8 +548,14 @@
 - [Google 学术搜索](https://dataxapi.com/zh/apis/google_search/scholar/search.md) `GET /v1/google_search/scholar/search` $0.002 一次。按关键词搜 Google 学术，返回论文标题、年份、出处、被引次数、摘要和 PDF 链接。
 - [Google 专利搜索](https://dataxapi.com/zh/apis/google_search/patents/search.md) `GET /v1/google_search/patents/search` $0.0009 一次。按关键词搜 Google 专利，返回公开号、标题、申请人、发明人、申请日、公开日和 PDF 链接。
 - [Google 本地商户结果](https://dataxapi.com/zh/apis/google_search/local_results/search.md) `GET /v1/google_search/local_results/search` $0.0003 一次。按关键词和城市取 Google 搜索给出的本地商户，一次 20 家，含地址、评分、评价数和经纬度。
-- [Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search.md) `GET /v1/google_search/news/search` $0.0003 一次。按关键词搜 Google 新闻，返回标题、媒体、发布时间、链接和摘要，一次 20 条。
+- [Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search.md) `GET /v1/google_search/news/search` $0.0007 一次。按关键词搜 Google 新闻，返回标题、媒体、发布时间和链接，有摘要的带摘要，一次最多 20 条。
 - [Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history.md) `GET /v1/google_search/keywords/history` $0.004 一次。查一个词在 Google 上的搜索热度走势（0 到 100），默认近 12 个月，可选近 1 小时到 2004 年至今，可指定国家。
+- [Google 搜索热度对比](https://dataxapi.com/zh/apis/google_search/keywords/comparison/list.md) `POST /v1/google_search/keywords/comparison/list` $0.004 一次。把 2 到 5 个词放在同一把尺子上比 Google 搜索热度：每个词一条走势，几个词里最热的那一刻为 100，可选近 1 小时到 2004 年至今，可指定国家。
+- [Google 搜索热度的地区分布](https://dataxapi.com/zh/apis/google_search/keywords/regions/list.md) `POST /v1/google_search/keywords/regions/list` $0.004 一次。查 1 到 5 个词在哪些地方搜得多：不填国家给各国，填了给这个国家的各州、各省。一个词给相对热度（最热的地方为 100），几个词给它们在每个地方各占的百分比。
+- [Google 航班搜索](https://dataxapi.com/zh/apis/google_search/flights/search.md) `GET /v1/google_search/flights/search` $0.003 一次。在 Google 航班上查某天从一个机场到另一个机场的航班：单程或往返，每班给价格、航空公司、航班号、起降时刻、中转和总时长。
+- [Google 航班价格日历](https://dataxapi.com/zh/apis/google_search/flights/calendar/list.md) `GET /v1/google_search/flights/calendar/list` $0.003 一次。查一条航线在一段日期里每天的最低机票价，单程或固定天数的往返，一次最多 120 天，一眼看出哪天便宜。
+- [Google 酒店搜索](https://dataxapi.com/zh/apis/google_search/hotels/search.md) `GET /v1/google_search/hotels/search` $0.003 一次。在 Google 酒店上按地点和入住日期查酒店：每家给每晚价和总价、评分、评价数、星级、设施、位置和图片，一次约 20 家。
+- [Google 酒店详情与报价](https://dataxapi.com/zh/apis/google_search/hotels/get.md) `GET /v1/google_search/hotels/get` $0.003 一次。用酒店编号查一家酒店的详情和各渠道报价：Booking、官网等每家的每晚价、总价和预订链接，加上地址、电话、官网、入住退房时间和设施。
 - [Google 职位搜索](https://dataxapi.com/zh/apis/google_search/jobs/search.md) `GET /v1/google_search/jobs/search` $0.002 一次。按职位和地点搜 Google 汇总的招聘信息：职位、公司、地点、职位说明和各家申请链接。
 - [Google AI 概览（AI Overviews）](https://dataxapi.com/zh/apis/google_search/ai_overviews/get.md) `POST /v1/google_search/ai_overviews/get` $0.00192 一次。查一个搜索词在 Google 上有没有出现 AI 概览，取回概览全文和它引用的网页。可选国家、美国州、城市。
 - [Google AI 模式回答（AI Mode）](https://dataxapi.com/zh/apis/google_search/ai_mode/get.md) `POST /v1/google_search/ai_mode/get` $0.00372 一次，要整屏截图另加 $0.0006，拿到才加。把问题交给 Google 的 AI Mode，取回回答全文和它引用的网页。可选国家、美国州、城市、整屏截图。
@@ -552,10 +563,14 @@
 - [Google 搜索结果整页（SERP）](https://dataxapi.com/zh/apis/google_search/full/results/search.md) `GET /v1/google_search/full/results/search` $0.00138 一次。一次取 Google 美国搜索结果整页：自然结果和名次，加上大家还在问、相关搜索、视频和商品。
 - [Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list.md) `POST /v1/google_search/links/list` $0.00018 一次。把最多 20 个 Google 跳转链接一次还原成真正的网址。
 - [Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get.md) `POST /v1/google_search/keywords/volume/get` $0.162 一次。一次查最多 1,000 个词在美国 Google 的月搜索量，附逐月数据。
+- [Google 购物搜索](https://dataxapi.com/zh/apis/google_search/products/search.md) `GET /v1/google_search/products/search` $0.001 一次。按关键词搜 Google 购物，返回各家店的商品标题、现价和原价、店铺、评分和评价数、图片和链接，可选 18 个国家，一次最多 10 个，适合比价。
+- [Google 视频搜索](https://dataxapi.com/zh/apis/google_search/videos/search.md) `GET /v1/google_search/videos/search` $0.0015 一次。按关键词搜 Google 视频，返回 YouTube、Facebook 和新闻网站等各处视频的标题、链接、名次和简介，可只看最近一天、一周或一年，一次 10 条。
+- [Google 以图搜图](https://dataxapi.com/zh/apis/google_search/lens/search.md) `GET /v1/google_search/lens/search` $0.0015 一次。给一张图片的网址，用 Google Lens 找到网上相同和相似的图片，以及它们出现在哪些网页，一次最多 60 条。适合查盗图、找图片出处和同款。
 
 ## 百度
 
-- [百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search.md) `POST /v1/baidu/results/search` $0.005 一次。按关键词取百度网页搜索结果：名次、标题、链接、摘要，并标明每条是广告还是自然结果。
+- [百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search.md) `GET|POST /v1/baidu/results/search` $0.005 一次。按关键词取百度网页搜索第一页的结果：名次、标题、链接和摘要，一般 4 到 8 秒返回。
+- [百度指数（一个词一天）](https://dataxapi.com/zh/apis/baidu/keywords/index/get.md) `GET /v1/baidu/keywords/index/get` $0.065 一次。查一个词在某一天的百度搜索指数：全国、某个省或某个市，电脑、手机或合计。一次给一个词、一天的一个数，不是一条曲线；要看走势，换日期多查几次。
 - [百度 AI 搜索回答](https://dataxapi.com/zh/apis/baidu/answers/get.md) `POST /v1/baidu/answers/get` $0.0075 一次。把问题交给百度 AI 搜索，取回回答全文和引用的网页，看百度用户搜这个问题时先读到什么。
 
 ## App Store
@@ -572,7 +587,7 @@
 
 ## Trustpilot
 
-- [Trustpilot 企业评价](https://dataxapi.com/zh/apis/trustpilot/companies/reviews/list.md) `GET /v1/trustpilot/companies/reviews/list` $0.002 一次。填一个公司的网站域名，取它在 Trustpilot 上最近的 20 条评价：标题、正文、星级和时间。
+- [Trustpilot 企业评价](https://dataxapi.com/zh/apis/trustpilot/companies/reviews/list.md) `GET /v1/trustpilot/companies/reviews/list` $0.002 一次。填一个公司的网站域名，取它在 Trustpilot 上最近的 20 条评价：标题、正文、星级和时间。可只要指定星级和语言的。
 
 ## Airbnb
 
@@ -594,12 +609,24 @@
 - [Similarweb 相似网站](https://dataxapi.com/zh/apis/similarweb/sites/related.md) `GET /v1/similarweb/sites/related` $0.002 一次。用域名找和它同类的网站，一次最多 20 个，按相似度从高到低排：域名、相似度、分类、在主要国家的排名、访问量级和简介。
 - [Similarweb 网站访客画像](https://dataxapi.com/zh/apis/similarweb/sites/audience/get.md) `POST /v1/similarweb/sites/audience/get` $0.002 一次。用域名查一个网站的访客画像：男女占比、六个年龄段的分布，以及访客还常去哪些网站、关注什么话题和分类。先提交，再用返回的编号取结果，通常 40 到 60 秒，少数网站要一分半左右。
 
+## Ahrefs
+
+- [Ahrefs 域名权重与自然流量](https://dataxapi.com/zh/apis/ahrefs/domains/metrics.md) `GET /v1/ahrefs/domains/metrics` $0.0075 一次。用域名一次查 Ahrefs 数据：权重（DR）、每月自然流量、流量价值、外链数和引用域名数。小站没有月流量时，可以用 semrush.domains.metrics 查自然流量。
+- [Ahrefs 域名外链列表](https://dataxapi.com/zh/apis/ahrefs/domains/backlinks/list.md) `GET /v1/ahrefs/domains/backlinks/list` $0.015 一次。用域名列出 Ahrefs 收录的、指向它的外链：来源网页、目标网页、标题、锚文本和来源域名的权重。
+- [Ahrefs 关键词拓展与难度档次](https://dataxapi.com/zh/apis/ahrefs/keywords/related.md) `GET /v1/ahrefs/keywords/related` $0.0055 一次。输入一个词和国家，拿到 Ahrefs 的相关词和大家常问的问题，附搜索量区间和难度档次，一次最多 40 个。要查一个词的准确搜索量和难度分，用 ahrefs.keywords.metrics。
+- [Ahrefs 关键词难度与搜索量](https://dataxapi.com/zh/apis/ahrefs/keywords/metrics.md) `GET /v1/ahrefs/keywords/metrics` $0.008 一次。查你输入的这一个词在 Ahrefs 的准确数字：难度分（0 到 100）、月搜索量、每次点击出价，以及排进前 10 大约要多少个网站的外链。要扩展相关词，用 ahrefs.keywords.related；通常要 12 到 29 秒，只要搜索量、想快点，用 semrush.keywords.metrics。
+
 ## SEO 数据
 
-- [域名权重与自然流量](https://dataxapi.com/zh/apis/seo/domains/metrics.md) `GET /v1/seo/domains/metrics` $0.0075 一次。用域名一次查权重（DR）、每月自然流量、流量价值、外链数和引用域名数。
-- [域名外链列表](https://dataxapi.com/zh/apis/seo/domains/backlinks/list.md) `GET /v1/seo/domains/backlinks/list` $0.015 一次。用域名列出指向它的外链：来源网页、目标网页、标题、锚文本和来源域名的权重。
-- [网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list.md) `GET /v1/seo/domains/ranked_keywords/list` $0.065 一次。用域名查它在 Google（默认美国，可换国家和语言）有排名的关键词：名次、月搜索量、难度和落地页，一页最多 100 个。
-- [关键词拓展与难度](https://dataxapi.com/zh/apis/seo/keywords/related.md) `GET /v1/seo/keywords/related` $0.0055 一次。输入一个词和国家，拿到相关词和大家常问的问题，附搜索量区间和难度，一次最多 40 个。
+- [网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list.md) `GET /v1/seo/domains/ranked_keywords/list` $0.065 一次。用域名查它在 Google（默认美国，可换国家和语言）有排名的关键词：名次、月搜索量、难度、估算流量和落地页，带来流量最多的排在最前，一页最多 100 个。
+- [批量关键词搜索量与难度](https://dataxapi.com/zh/apis/seo/keywords/metrics/list.md) `POST /v1/seo/keywords/metrics/list` $0.045 一次。一次查最多 100 个词在 Google 的准确数字：月搜索量、难度（0 到 100）、每次点击出价、搜索意图和最近 12 个月的走势，可选 94 个国家和地区。1 个词和 100 个词同价，攒够一批再查；只查一个词用 semrush.keywords.metrics。
+- [长尾关键词拓展](https://dataxapi.com/zh/apis/seo/keywords/suggestions/list.md) `GET /v1/seo/keywords/suggestions/list` $0.045 一次。从一个词拓展出最多 100 个包含它的长尾词，搜索量高的在前，每个带准确的月搜索量、难度（0 到 100）、每次点击出价、搜索意图和最近 12 个月的走势。
+- [网站有搜索流量的页面](https://dataxapi.com/zh/apis/seo/domains/pages/list.md) `GET /v1/seo/domains/pages/list` $0.045 一次。输入域名，看这个网站哪些页面从 Google 拿流量：列出排名关键词最多的页面，最多 100 个，每个带月自然流量估算、流量价值和排进前 3、前 10 的词数。
+- [网站或网址的外链明细](https://dataxapi.com/zh/apis/seo/backlinks/list.md) `GET /v1/seo/backlinks/list` $0.05 一次。查谁链接到一个网站或一个网址：最多 100 个来源网站，每个给一条链接的来源页、锚文本、是否 dofollow、首次和最近发现时间、来源权重和垃圾分。
+- [网站的搜索竞争对手](https://dataxapi.com/zh/apis/seo/domains/competitors/list.md) `GET /v1/seo/domains/competitors/list` $0.03 一次。输入域名，看在 Google 搜索里和它抢同一批关键词的网站：最多 50 个，每个带共同关键词数、平均排名、总关键词数和流量估算。YouTube、Reddit 这类什么词都有排名的大站也会出现。
+- [两个网站的关键词对比](https://dataxapi.com/zh/apis/seo/domains/keyword_gap/list.md) `GET /v1/seo/domains/keyword_gap/list` $0.035 一次。填你的网站和一个对手的网站，查对手在 Google 有排名、你没有的关键词，或两边都有排名的关键词：最多 100 个，给对手带来流量最多的排在最前，带搜索量、难度、点击出价、搜索意图、两边的排名和网页。
+- [网站的引用域名](https://dataxapi.com/zh/apis/seo/domains/referring_domains/list.md) `GET /v1/seo/domains/referring_domains/list` $0.04 一次。输入域名，查有哪些网站链到它：最多 100 个，权重高的在前，每个带外链条数、放链接的网页数、nofollow 数、垃圾分和首次发现时间。
+- [网站的外链锚文本](https://dataxapi.com/zh/apis/seo/domains/anchors/list.md) `GET /v1/seo/domains/anchors/list` $0.04 一次。输入域名，查别人链到它时用了哪些文字：最多 100 种，权重高的在前，每种带外链条数、用它的网站数、nofollow 数、垃圾分和首次发现时间。
 
 ## Indeed
 
@@ -682,6 +709,7 @@
 - [必应 Copilot 搜索回答](https://dataxapi.com/zh/apis/bing/copilot_search/get.md) `POST /v1/bing/copilot_search/get` $0.00156 一次。取必应搜索里 Copilot 对一个问题的回答和引用网页，是必应用户最先看到的 AI 答案。
 - [必应 Copilot 搜索回答（完整档）](https://dataxapi.com/zh/apis/bing/full/copilot_search/get.md) `POST /v1/bing/full/copilot_search/get` $0.00564 一次，要整屏截图另加 $0.0006，拿到才加。取必应 Copilot 搜索的完整回答和全部引用。可选国家、美国州、整屏截图。
 - [必应搜索结果整页（SERP）](https://dataxapi.com/zh/apis/bing/full/results/search.md) `GET /v1/bing/full/results/search` $0.0045 一次。一次取必应美国搜索结果整页：自然结果、广告、相关搜索和 AI 摘要及其引用。
+- [必应网页搜索结果](https://dataxapi.com/zh/apis/bing/results/search.md) `GET /v1/bing/results/search` $0.0013 一次。按关键词取必应第一页的网页结果：名次、标题、链接、摘要和发布日期，可选国家，一次 10 条。
 
 ## Naver
 
@@ -734,11 +762,11 @@
 
 ## GPT Image
 
-- [GPT Image 图片生成](https://dataxapi.com/zh/apis/gpt_image/images/generate.md) `POST /v1/gpt_image/images/generate` $0.00474/张起。示例规格 version=2_6 size=1024x1024 quality=medium (X-Max-Price: 0.04347)。用 GPT Image 2.6、2.5 或 2 按提示词生成图片，可传参考图，画质分高中低三档，按任务号取原图下载链接。
+- [GPT Image 图片生成](https://dataxapi.com/zh/apis/gpt_image/images/generate.md) `POST /v1/gpt_image/images/generate` $0.00474/张起。示例规格 version=2_6 size=1024x1024 quality=medium (X-Max-Price: 0.04347)。用 GPT Image 2.6、2.5（含 Sunburst、Flare） 或 2 按提示词生成图片，可传参考图，画质分高中低三档，按任务号取原图下载链接。
 
 ## Nano Banana
 
-- [Nano Banana 图片生成](https://dataxapi.com/zh/apis/nano_banana/images/generate.md) `POST /v1/nano_banana/images/generate` $0.0336/张起。示例规格 version=3 size=1k (X-Max-Price: 0.0336)。用 Nano Banana 3 按提示词生成或改图，可传参考图，尺寸从 1K 到 8K，按任务号取原图下载链接。
+- [Nano Banana 图片生成](https://dataxapi.com/zh/apis/nano_banana/images/generate.md) `POST /v1/nano_banana/images/generate` $0.0336/张起。示例规格 version=3 size=1k (X-Max-Price: 0.0336)。用 Nano Banana 3、2.1、Pro 按提示词生成或改图，可传参考图，尺寸从 1K 到 8K，按任务号取原图下载链接。
 
 ## Upwork
 
@@ -746,7 +774,7 @@
 
 ## 即梦图片
 
-- [即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate.md) `POST /v1/seedream/images/generate` $0.0350/张起。示例规格 version=5_5 size=2k (X-Max-Price: 0.035)。用即梦 Seedream 5.5 或 5.0 Pro 按提示词生成 1K、2K 图片，按任务号取原图下载链接。
+- [即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate.md) `POST /v1/seedream/images/generate` $0.0180/张起。示例规格 version=5_5 size=2k (X-Max-Price: 0.035)。用即梦 Seedream 5.5（含竖图）、5.0 Flash 或 5.0 Pro 按提示词生成 1K、2K 图片，按任务号取原图下载链接。
 
 ## 即梦视频
 
@@ -754,11 +782,15 @@
 
 ## 万相
 
-- [通义万相视频生成](https://dataxapi.com/zh/apis/wan/videos/generate.md) `POST /v1/wan/videos/generate` $0.0500/秒起。示例规格 version=3_0 resolution=480p seconds=5 (X-Max-Price: 0.25)。用通义万相 3.0 按提示词或首尾帧生成视频，清晰度按版本从 480p 到 1080p，按秒计费，按任务号取文件。
+- [通义万相视频生成](https://dataxapi.com/zh/apis/wan/videos/generate.md) `POST /v1/wan/videos/generate` $0.0500/秒起。示例规格 version=3_0 resolution=480p seconds=5 (X-Max-Price: 0.25)。用通义万相 3.0、3.0 Prime、HappyWan、HappyWan Prime 按提示词或首尾帧生成视频，清晰度按版本从 480p 到 1080p，按秒计费，按任务号取文件。
 
 ## 海螺
 
 - [海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate.md) `POST /v1/hailuo/videos/generate` $0.0800/秒起。示例规格 version=h3 resolution=768p seconds=1 (X-Max-Price: 0.08)。用 MiniMax 海螺 H3 按提示词或首尾帧生成 768p 视频，按秒计费，按任务号取文件。
+
+## MAGI
+
+- [MAGI-2 视频生成](https://dataxapi.com/zh/apis/magi/videos/generate.md) `POST /v1/magi/videos/generate` $0.0800/秒起。示例规格 version=2 resolution=1080p seconds=4 (X-Max-Price: 0.32)。用 MAGI-2 生成 4 到 30 秒的 1080p 视频。输入提示词，也可指定首帧或首尾帧，按秒计费。
 
 ## PixVerse
 
@@ -766,7 +798,17 @@
 
 ## 可灵
 
-- [可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate.md) `POST /v1/kling/videos/generate` $0.0940/秒起。示例规格 version=4_0 resolution=720p seconds=3 (X-Max-Price: 0.471)。用可灵 4.5、4.0 或 4.0 Flash 按提示词或首尾帧生成视频，清晰度按版本为 720p 或 1080p，按秒计费，按任务号取文件。
+- [可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate.md) `POST /v1/kling/videos/generate` $0.0840/秒起。示例规格 version=4_0 resolution=720p seconds=3 (X-Max-Price: 0.471)。用可灵 4.5、4.0、4.0 Flash 或 3.0 按提示词或首尾帧生成视频，清晰度按版本为 720p 或 1080p，按秒计费，按任务号取文件。3.0 为无声视频。
+
+## Semrush
+
+- [Semrush 网站总览](https://dataxapi.com/zh/apis/semrush/domains/metrics.md) `GET /v1/semrush/domains/metrics` $0.008 一次。用域名一次查 Semrush 的网站总览：权威度、自然搜索和广告的流量与关键词数、流量价值、外链和引用域名数、AI 可见度，以及带来流量最多的 10 个词。
+- [Semrush 关键词数据](https://dataxapi.com/zh/apis/semrush/keywords/metrics.md) `GET /v1/semrush/keywords/metrics` $0.008 一次。查一个词的 Semrush 数据：月搜索量、难度、每次点击出价、广告竞争度和搜索意图，同一次还给最多 30 个相关词和 30 个问句，各带搜索量和难度。约 6 秒返回，只查一个词要快就用它。
+
+## G2
+
+- [G2 软件评价](https://dataxapi.com/zh/apis/g2/products/reviews/list.md) `GET /v1/g2/products/reviews/list` $0.003 一次。填 G2 产品代号或网址，翻页取这款软件的用户评价：评分、标题、喜欢什么、不喜欢什么、解决了什么问题、公司规模和时间，一页 20 条。
+- [G2 同类替代软件](https://dataxapi.com/zh/apis/g2/products/alternatives/list.md) `GET /v1/g2/products/alternatives/list` $0.002 一次。填 G2 产品代号或网址，取 G2 给这款软件列的替代品：名字、评分、评价数、用户说它哪点更好或更差、共同的类目，一次约 10 款。
 
 ## 热榜
 

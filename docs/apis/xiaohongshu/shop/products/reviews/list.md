@@ -75,7 +75,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -346,7 +346,7 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's E-commerce data. The same key also works for: Social media, Creators, Ads, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
+Part of DataXAPI's E-commerce data. The same key also works for: Social media, Creators, Ads, Web search and scraping, SEO and website traffic, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
 The same thing on other platforms: [TikTok Shop product reviews](https://dataxapi.com/apis/tiktok/shop/products/reviews/list/), [1688 product reviews](https://dataxapi.com/apis/alibaba_1688/products/reviews/list/), [AliExpress product reviews](https://dataxapi.com/apis/aliexpress/products/reviews/list/), [Amazon product reviews](https://dataxapi.com/apis/amazon/products/reviews/list/), [JD.com product reviews](https://dataxapi.com/apis/jd/products/reviews/list/)
 
@@ -382,4 +382,4 @@ A product that does not exist cannot be told from a product without reviews: bot
 
 ---
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/xiaohongshu/shop/products/reviews/list/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/xiaohongshu/shop/products/reviews/list/)

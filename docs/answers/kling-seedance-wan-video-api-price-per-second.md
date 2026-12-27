@@ -1,14 +1,14 @@
 # Kling, Seedance, Wan and Hailuo video API: price per second
 
-DataXAPI charges all of them by the second, with one key: Seedance from $0.03402, PixVerse from $0.035556, Wan from $0.05, Hailuo $0.08 and Kling from $0.094. A 5-second 720p clip is about $0.36 on the cheapest of them and $1.26 on the dearest. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
+DataXAPI charges all of them by the second, with one key: Seedance from $0.03402, PixVerse from $0.035556, Wan from $0.05, Hailuo $0.08 and Kling from $0.084. A 5-second 720p clip is about $0.36 on the cheapest of them and $1.26 on the dearest. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
 | What you get | Endpoint | Price |
 |---|---|---|
-| Generate video from a prompt or from first and last frames with Kling 4.5, 4.0 or 4.0 Flash, at 720p or 1080p by version | [`kling.videos.generate`](../apis/kling/videos/generate.md) | $0.094 to $0.246 a second |
+| Generate video from a prompt or from first and last frames with Kling 4.5, 4.0, 4.0 Flash or 3.0, at 720p or 1080p by version | [`kling.videos.generate`](../apis/kling/videos/generate.md) | $0.084 to $0.246 a second |
 | Generate video from a prompt or from first and last frames with ByteDance's Seedance 2.0 to 2.6, from 480p to 4K by version | [`seedance.videos.generate`](../apis/seedance/videos/generate.md) | $0.03402 to $1.01088 a second |
-| Generate video from a prompt or from first and last frames with Alibaba's Wan 3.0, from 480p to 1080p by version, billed by the second | [`wan.videos.generate`](../apis/wan/videos/generate.md) | $0.05 to $0.28 a second |
+| Generate video from a prompt or from first and last frames with Alibaba's Wan 3.0, 3.0 Prime, HappyWan or HappyWan Prime | [`wan.videos.generate`](../apis/wan/videos/generate.md) | $0.05 to $0.28 a second |
 | Generate 768p video from a prompt or from first and last frames with MiniMax's Hailuo H3, billed by the second | [`hailuo.videos.generate`](../apis/hailuo/videos/generate.md) | $0.08 a second |
 | Generate video from a prompt or from first and last frames with PixVerse V7, 480p to 2K, billed by the second | [`pixverse.videos.generate`](../apis/pixverse/videos/generate.md) | $0.035555555555555556 to $0.26666666666666666 a second |
 
@@ -45,7 +45,7 @@ Quote first and see the most the clip can cost. Submitting gives a job ID at onc
 Sign in once with `npx dataxapi login` and agree in the browser; there is no key to copy. The parameters are examples: put in your own.
 
 ```bash
-# Kling API, $0.094 to $0.246 a second
+# Kling API, $0.084 to $0.246 a second
 npx dataxapi call kling.videos.generate 'version=4_0' 'prompt=A blue ceramic cup on a plain white table in soft daylight.' 'resolution=720p' 'seconds=3'
 
 # Seedance API, $0.03402 to $1.01088 a second
@@ -107,4 +107,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/kling-seedance-wan-video-api-price-per-second/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/kling-seedance-wan-video-api-price-per-second/

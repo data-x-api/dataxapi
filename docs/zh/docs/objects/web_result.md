@@ -1,6 +1,6 @@
 # Web search result（网页搜索结果）对象
 
-4 个平台的 4 个接口都返回 Web search result（网页搜索结果）对象，7 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0009 起。它是预览结构，之后可能调整。
+5 个平台的 6 个接口都返回 Web search result（网页搜索结果）对象，7 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.0009 起。它是预览结构，之后可能调整。
 
 给机器读：[web_result schema](https://dataxapi.com/openapi.json#/components/schemas/web_result)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -25,8 +25,8 @@
 | 字段 | 给不了的平台 |
 | --- | --- |
 | `published_at` | DuckDuckGo、Brave、Google 搜索 |
-| `excerpt` | DuckDuckGo、Brave、Google 搜索 |
-| `related_searches` | 网页、DuckDuckGo、Brave |
+| `excerpt` | DuckDuckGo、Brave、Google 搜索、必应 |
+| `related_searches` | 网页、DuckDuckGo、Brave、必应 |
 
 同一个平台上，可能一个接口给不了、另一个接口能给：每个接口的页面列着它给不了的字段，每次返回也都写在 `meta.unavailable` 里。
 
@@ -48,13 +48,20 @@
 
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search.md) | `GET /v1/brave/results/search` | 网页搜索结果列表 | $0.0009 / 次 |
+| [Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search.md) | `GET /v1/brave/results/search` | 网页搜索结果列表 | $0.0013 / 次 |
 
 ### Google 搜索
 
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search.md) | `GET /v1/google_search/results/search` | 网页搜索结果列表 | $0.0009 / 次 |
+| [Google 视频搜索](https://dataxapi.com/zh/apis/google_search/videos/search.md) | `GET /v1/google_search/videos/search` | 网页搜索结果列表 | $0.0015 / 次 |
+
+### 必应
+
+| 接口 | 路径 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [必应网页搜索结果](https://dataxapi.com/zh/apis/bing/results/search.md) | `GET /v1/bing/results/search` | 网页搜索结果列表 | $0.0013 / 次 |
 
 ## 示例
 
@@ -83,4 +90,4 @@
 
 ---
 
-最后核对于 2026-12-24 22:54 UTC。目录修订号 2ab257e9aaf88344。 [网页版](https://dataxapi.com/zh/docs/objects/web_result/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/web_result/)

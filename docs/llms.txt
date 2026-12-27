@@ -1,13 +1,13 @@
 # DataXAPI
 
-> Market data over one HTTP interface, paid per call. Every endpoint shares one set of parameter names, one envelope and one error structure. 495 endpoints on 89 platforms. $0.10 in trial credit covers up to 333 calls at the starting price of $0.0003, or 5 calls for Xiaohongshu note details at $0.02 each, or 5 calls for WeChat Official Account articles at $0.02 each. No card required.
+> Market data over one HTTP interface, paid per call. Every endpoint shares one set of parameter names, one envelope and one error structure. 525 endpoints on 93 platforms. $0.10 in trial credit covers up to 333 calls at the starting price of $0.0003, or 5 calls for Xiaohongshu note details at $0.02 each, or 5 calls for WeChat Official Account articles at $0.02 each. No card required.
 
-Generated from catalog revision bcc5f20474afd972, price book 169. In Chinese: https://dataxapi.com/zh/llms.txt
+Generated from catalog revision 974cce55a7e1570e, price book 184. In Chinese: https://dataxapi.com/zh/llms.txt
 
 ## Call it
 
 - Base URL `https://api.dataxapi.com`. The key goes in `Authorization: Bearer $DATAXAPI_API_KEY`, never in the address.
-- An endpoint's ID is its path with dots: `douyin.videos.comments.list` is `GET /v1/douyin/videos/comments/list`. A request with `urls` or `ids` or `keywords` or `brands` or `image_urls` uses JSON POST. Other reads use GET. Jobs use JSON POST. For images and videos send prompt and settings directly. Save an Idempotency-Key per order. GET /v1/jobs/{job_id} for progress. To check prices first POST /v1/jobs/quote.
+- An endpoint's ID is its path with dots: `douyin.videos.comments.list` is `GET /v1/douyin/videos/comments/list`. A request with `urls` or `extract` or `ids` or `keywords` or `brands` or `image_urls` uses JSON POST. Other reads use GET. Jobs use JSON POST. For images and videos send prompt and settings directly. Save an Idempotency-Key per order. GET /v1/jobs/{job_id} for progress. To check prices first POST /v1/jobs/quote.
 - One call returns one page: `data.item` or `data.items`, `page.next_cursor` (pass it as `cursor`; each page is charged on its own) and `meta.billing.amount` in US dollars.
 - Send an `Idempotency-Key` with every call: the same key with the same request, sent again within the 24 hours its result is kept, is the same call and is never charged twice (a call sent again without its key is a new call). `X-Max-Price` refuses a call that could cost more than you say.
 - An error says `code`, `charged`, `retry` (no, yes, once, after_fix, same_key) and `retry_after_seconds`. `not_found` is final: do not retry it. `charged: null` means not known: look the call up at `/v1/calls/{request_id}`.
@@ -78,7 +78,7 @@ A skill package per platform, with its endpoints, prices and the questions each 
 - [Zhihu](https://dataxapi.com/apis/zhihu.md) `zhihu` (18): answers.comments.list, answers.get, articles.get, columns.articles.list, pins.get, posts.search, questions.answers.list, questions.get, trends.list, users.answers.list, users.articles.list, users.followers.list, users.get, users.pins.list, users.search, 3 more
 - [Pinterest](https://dataxapi.com/apis/pinterest.md) `pinterest` (2): pins.get, pins.search
 - [Baidu Tieba](https://dataxapi.com/apis/tieba.md) `tieba` (1): posts.search
-- [More platforms, each endpoint in the full list](https://dataxapi.com/llms-full.txt): Google Maps (4), Toutiao (7), Alibaba.com (1), 1688 (4), AliExpress (3), Amazon (8), eBay (2), Dewu (1), Xianyu (4), Etsy (2), JD.com (4), Shopee (2), Shopify (1), Taobao (2), Temu (2), Walmart (1), Douban (2), Hongguo (1), Web (6), DuckDuckGo (1), Brave (1), Google Search (16), Baidu (2), App Store (3), Google Play (3), Trustpilot (1), Airbnb (2), Tripadvisor (1), Company data (2), Similarweb (3), SEO data (4), Indeed (2), Glassdoor (1), Yelp (1), Zillow (2), ChatGPT (2), Gemini (1), Perplexity (2), DeepSeek (3), Qwen (3), ERNIE (4), Doubao (3), Copilot (1), Claude (2), Yuanbao (2), Meta AI (2), Bing (3), Naver (5), Zhipu (1), Metaso (1), Ant Afu (1), Quark (2), Grok (1), Kimi (1), iFLYTEK Spark (1), Bing China (1), Yahoo (1), AI prompt volume (1), GPT Image (1), Nano Banana (1), Upwork (1), Seedream (1), Seedance (1), Wan (1), Hailuo (1), PixVerse (1), Kling (1)
+- [More platforms, each endpoint in the full list](https://dataxapi.com/llms-full.txt): Google Maps (5), Toutiao (7), Alibaba.com (1), 1688 (4), AliExpress (3), Amazon (8), eBay (2), Dewu (1), Xianyu (4), Etsy (2), JD.com (4), Shopee (2), Shopify (1), Taobao (2), Temu (2), Walmart (1), Douban (2), Hongguo (1), Web (10), DuckDuckGo (1), Brave (1), Google Search (25), Baidu (3), App Store (3), Google Play (3), Trustpilot (1), Airbnb (2), Tripadvisor (1), Company data (2), Similarweb (3), Ahrefs (4), SEO data (9), Indeed (2), Glassdoor (1), Yelp (1), Zillow (2), ChatGPT (2), Gemini (1), Perplexity (2), DeepSeek (3), Qwen (3), ERNIE (4), Doubao (3), Copilot (1), Claude (2), Yuanbao (2), Meta AI (2), Bing (4), Naver (5), Zhipu (1), Metaso (1), Ant Afu (1), Quark (2), Grok (1), Kimi (1), iFLYTEK Spark (1), Bing China (1), Yahoo (1), AI prompt volume (1), GPT Image (1), Nano Banana (1), Upwork (1), Seedream (1), Seedance (1), Wan (1), Hailuo (1), MAGI (1), PixVerse (1), Kling (1), Semrush (2), G2 (2)
 - Files of a post (video, audio, pictures), 8 platforms: `videos.media.get` or `notes.media.get` or `posts.media.get` after the platform's ID
 - What a video says, as text, 13 platforms: `videos.transcript.get` or `ads.transcript.get` or `posts.transcript.get` after the platform's ID
 - The replies under a comment, 10 platforms: `comments.replies.list` after the platform's ID
@@ -91,6 +91,8 @@ A skill package per platform, with its endpoints, prices and the questions each 
 
 ## Answers by task
 
+- Give an AI the web: search it, read a page, extract fields: https://dataxapi.com/categories/web-search.md
+- SEO: Ahrefs, Semrush and Similarweb data, keywords, backlinks, rankings, website traffic: https://dataxapi.com/categories/seo.md
 - WeChat Official Account articles, followers, owner: https://dataxapi.com/answers/export-wechat-history-articles.md
 - PGY filter values for finding creators: https://dataxapi.com/answers/xiaohongshu-pgy-filter-values.md
 - Keyword heat and who searches it: https://dataxapi.com/answers/douyin-keyword-audience.md

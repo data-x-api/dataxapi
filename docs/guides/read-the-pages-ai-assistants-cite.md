@@ -1,6 +1,6 @@
 # How to find the pages AI cites and read them in full
 
-One DataXAPI call to ChatGPT returns the URLs it really cites; another turns each page into Markdown to take apart. 3 endpoints do it: ChatGPT answers with citations → URL to Markdown → WeChat Official Account article detail. The worked example below is 55 calls and costs $0.1816 in all; a failed call is not charged.
+One DataXAPI call to ChatGPT returns the URLs it really cites; another turns each page into Markdown to take apart. 3 endpoints do it: ChatGPT answers with citations → URL to Markdown → WeChat Official Account article detail. The worked example below is 55 calls and costs $0.1616 in all; a failed call is not charged.
 
 You end up with a list: which pages an AI used to answer a question, the full text of each, what they have in common, and which kind you do not have.
 
@@ -9,7 +9,7 @@ You end up with a list: which pages an AI used to answer a question, the full te
 | What you get | Endpoint | Price |
 |---|---|---|
 | Send a question to ChatGPT on the web and get back the answer users see, the pages it cites and what it searched for | [`chatgpt.answers.get`](../apis/chatgpt/answers/get.md) | $0.00216 a call |
-| Give a URL and get the page back as Markdown with its title and description, ready for an AI to read | [`web.pages.get`](../apis/web/pages/get.md) | $0.0015 a call |
+| Give a URL and get the page back as Markdown with its title and description, ready for an AI to read | [`web.pages.get`](../apis/web/pages/get.md) | $0.001 a call |
 | Get one WeChat Official Account article by its link: title, text, time published, the account's name and IDs | [`wechat_mp.articles.get`](../apis/wechat_mp/articles/get.md) | $0.02 a call |
 
 Errors and timeouts are not charged. Each ID opens its parameters and fields.
@@ -34,7 +34,7 @@ print(result["data"]["item"])
 
 ### Step 2: URL to Markdown
 
-Read each source as Markdown. Look at the first paragraph: does it give the answer, a price, a figure at once? ([URL to Markdown](../apis/web/pages/get.md), $0.0015 / a call)
+Read each source as Markdown. Look at the first paragraph: does it give the answer, a price, a figure at once? ([URL to Markdown](../apis/web/pages/get.md), $0.001 / a call)
 
 ```python
 # pip install dataxapi
@@ -65,9 +65,9 @@ print(result["data"]["item"])
 | Endpoint | Calls | Price | Subtotal |
 | --- | --- | --- | --- |
 | [ChatGPT answers with citations](../apis/chatgpt/answers/get.md) | 10 | $0.00216 | $0.0216 |
-| [URL to Markdown](../apis/web/pages/get.md) | 40 | $0.0015 | $0.06 |
+| [URL to Markdown](../apis/web/pages/get.md) | 40 | $0.001 | $0.04 |
 | [WeChat Official Account article detail](../apis/wechat_mp/articles/get.md) | 5 | $0.02 | $0.10 |
-| Total | 55 |  | $0.1816 |
+| Total | 55 |  | $0.1616 |
 
 Prices are the prices in force when this page was built. A failed call costs nothing.
 
@@ -85,7 +85,7 @@ Sign in once with `npx dataxapi login` and agree in the browser; there is no key
 # ChatGPT answers with citations, $0.00216 a call
 npx dataxapi call chatgpt.answers.get 'prompt=Which running shoes are best for flat feet?'
 
-# URL to Markdown, $0.0015 a call
+# URL to Markdown, $0.001 a call
 npx dataxapi call web.pages.get 'url=https://example.org/'
 
 # WeChat Official Account article detail, $0.02 a call
@@ -124,4 +124,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/read-the-pages-ai-assistants-cite/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/guides/read-the-pages-ai-assistants-cite/

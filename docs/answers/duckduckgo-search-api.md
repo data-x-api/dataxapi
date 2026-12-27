@@ -8,7 +8,7 @@ DuckDuckGo's own public API returns instant answers about a topic, not web searc
 |---|---|---|
 | Get DuckDuckGo's web results for a query: position, title, link and snippet, 20 a call | [`duckduckgo.results.search`](../apis/duckduckgo/results/search.md) | $0.0015 a call |
 | Get Google's organic results for a query: position, title, link and snippet, by country, language and city, up to two pages | [`google_search.results.search`](../apis/google_search/results/search.md) | $0.0009 a call |
-| Get Brave Search's web results for a query: position, title, link and snippet, by country, 20 a call | [`brave.results.search`](../apis/brave/results/search.md) | $0.0009 a call |
+| Get Brave Search's web results for a query: position, title, link and snippet, by country, 20 a call | [`brave.results.search`](../apis/brave/results/search.md) | $0.0013 a call |
 
 Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
@@ -29,7 +29,7 @@ Very. We ran 10 English queries on both and looked at the first 10 results: on a
 | --- | --- | --- | --- |
 | DuckDuckGo | [`duckduckgo.results.search`](../apis/duckduckgo/results/search.md) | 20 | $0.0015 |
 | Google | [`google_search.results.search`](../apis/google_search/results/search.md) | A page, by country, language and city | $0.0009 |
-| Brave | [`brave.results.search`](../apis/brave/results/search.md) | Up to 20, by country | $0.0009 |
+| Brave | [`brave.results.search`](../apis/brave/results/search.md) | Up to 20, by country | $0.0013 |
 
 ## How do you see what it has of one site?
 
@@ -46,7 +46,7 @@ npx dataxapi call duckduckgo.results.search 'query=ceramic pour over'
 # Google search results, $0.0009 a call
 npx dataxapi call google_search.results.search 'query=ceramic pour over'
 
-# Brave search results, $0.0009 a call
+# Brave search results, $0.0013 a call
 npx dataxapi call brave.results.search 'query=ceramic pour over'
 
 # Google search results: five pages, stopping at the most they can cost, saved to a file
@@ -123,4 +123,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/duckduckgo-search-api/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/duckduckgo-search-api/

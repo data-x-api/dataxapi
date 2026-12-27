@@ -1,6 +1,6 @@
 # Use DataXAPI in Codex
 
-Give Codex public data from 89 platforms. Paste one prompt and it sets itself up: 5 tools, 495 endpoints, from $0.0003 a call, and a failed call is never charged. Can Codex read Xiaohongshu and Douyin? Yes: once connected it reads their public data itself, in three steps.
+Give Codex public data from 93 platforms. Paste one prompt and it sets itself up: 5 tools, 525 endpoints, from $0.0003 a call, and a failed call is never charged. Can Codex read Xiaohongshu and Douyin? Yes: once connected it reads their public data itself, in three steps.
 
 Updated 2026-11-25
 
@@ -42,7 +42,7 @@ Listing tools and checking prices with find are free. To verify authorization, u
 
 > List the DataXAPI tools.
 
-DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 495 endpoints on 89 platforms.
+DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 525 endpoints on 93 platforms.
 
 ## A first conversation
 
@@ -101,4 +101,4 @@ From Codex's own documentation, read on 2026-10-29. Menus move: if a step differ
 
 ---
 
-Generated from catalog revision bcc5f20474afd972, price book 169. [Page](https://dataxapi.com/integrations/codex/?ref=gh-answers)
+Generated from catalog revision 974cce55a7e1570e, price book 184. [Page](https://dataxapi.com/integrations/codex/?ref=gh-answers)

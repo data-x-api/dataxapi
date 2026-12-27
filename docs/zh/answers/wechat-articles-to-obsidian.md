@@ -27,6 +27,22 @@ Obsidian 的帮助文档写着：笔记是 vault 里的 Markdown 纯文本文件
 | 日期和公众号 | `published_at`、`author.name` |
 | 正文 | `text` |
 
+## 怎样把整个公众号下载成 Markdown，再导出 PDF？
+
+装好 uv，把 DataXAPI 的 Key 设为环境变量 `DATAXAPI_API_KEY`。把“36氪”换成准确的号名，先跑 `uvx wechat-article-export 36氪 --all --inventory --max-spend 1 --yes`，只读目录。看 `inventory.csv` 和终端里的篇数、预计总价，再决定要不要取全文。查号和翻目录也计费。
+
+按号名首次导出 100 篇，假设目录有 10 页，不取阅读数，查号 1 次、目录 10 次、正文 100 次共约 $2.22。下面的 `1` 是这个目录累计最多花 1 美元，估价超过它就先调高上限。已读的目录页会复用。
+
+2026 年 12 月 23 日的[整号实测记录](https://github.com/data-x-api/wechat-article-export)用的是“马理青年学者论坛”的原始编号。存完两篇按 Ctrl+C，保留整个输出目录再跑原命令，三页共 10、10、11 篇，最终存下 31 篇全文，合计 $0.68。临时没取到的看 `retry.csv`，用同一把 Key 在原目录续跑。
+
+确认号名和预算后，去掉 --inventory 下载公开全文：
+
+```bash
+uvx wechat-article-export 36氪 --all --max-spend 1 --yes
+```
+
+在 `export/36氪/` 里用 `index.csv` 对照每篇的 Markdown 文件。把 `.md` 文件复制进 Obsidian 的库，打开要交的那篇，选“导出为 PDF”。图片只留链接，导出前先看预览里有没有缺图。
+
 ## 每天自动跑
 
 用 `wechat.accounts.search` 查一次每个号的原始编号。之后定时对每个号调 `wechat_mp.accounts.articles.list`，每页约 10 篇，用每条的 `id` 和存下的比对。每篇新文章把 `url` 传给 `wechat_mp.articles.get`，写成文件。可以用 cron 或 launchd 跑，机器要能访问 vault 文件夹。
@@ -89,4 +105,4 @@ npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-articles-to-obsidian/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-articles-to-obsidian/

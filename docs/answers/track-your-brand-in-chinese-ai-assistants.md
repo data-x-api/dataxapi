@@ -14,7 +14,7 @@ Ask Doubao, Yuanbao, Qwen and DeepSeek in their phone apps with DataXAPI, and sc
 | Send a question to Tencent Yuanbao on the web and get the answer with the WeChat articles and pages it cites | [`yuanbao.answers.get`](../apis/yuanbao/answers/get.md) | $0.02292 a call, $0.02292 more with deep thinking, $0.02292 more with a screenshot |
 | Send a question to Alibaba's Qwen on the web and get the full answer, the pages it cites and its searches | [`qwen.answers.get`](../apis/qwen/answers/get.md) | $0.0075 a call |
 | Have DeepSeek answer a question with web search over its official API: text and sources, usually within ten seconds | [`deepseek.answers.get`](../apis/deepseek/answers/get.md) | $0.00768 a call |
-| Give a URL and get the page back as Markdown with its title and description, ready for an AI to read | [`web.pages.get`](../apis/web/pages/get.md) | $0.0015 a call |
+| Give a URL and get the page back as Markdown with its title and description, ready for an AI to read | [`web.pages.get`](../apis/web/pages/get.md) | $0.001 a call |
 | Get one WeChat Official Account article by its link: title, text, time published, the account's name and IDs | [`wechat_mp.articles.get`](../apis/wechat_mp/articles/get.md) | $0.02 a call |
 
 Errors and timeouts are not charged. Each ID opens its parameters and fields.
@@ -40,7 +40,7 @@ In Chinese, in the customer's words. Match your Chinese name, your English name 
 
 ## What do you do with the citations?
 
-Read the pages they cite and see how others wrote them: `wechat_mp.articles.get` for a WeChat article, `web.pages.get` for any web page ($0.0015 a page), all with the same key.
+Read the pages they cite and see how others wrote them: `wechat_mp.articles.get` for a WeChat article, `web.pages.get` for any web page ($0.001 a page), all with the same key.
 
 ## Run it
 
@@ -93,4 +93,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/track-your-brand-in-chinese-ai-assistants/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/track-your-brand-in-chinese-ai-assistants/

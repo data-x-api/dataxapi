@@ -8,7 +8,7 @@ DuckDuckGo 自己的公开接口只返回词条式的即时答案，不返回网
 |---|---|---|
 | 按关键词取 DuckDuckGo 的网页结果：名次、标题、链接和摘要，支持用 site: 限定网站，一次 20 条 | [`duckduckgo.results.search`](../apis/duckduckgo/results/search.md) | $0.0015 / 次 |
 | 按关键词取 Google 自然搜索结果：名次、标题、链接和摘要，可指定国家、语言和城市，最多翻两页 | [`google_search.results.search`](../apis/google_search/results/search.md) | $0.0009 / 次 |
-| 按关键词取 Brave 搜索的网页结果：名次、标题、链接和摘要，可指定国家，一次 20 条 | [`brave.results.search`](../apis/brave/results/search.md) | $0.0009 / 次 |
+| 按关键词取 Brave 搜索的网页结果：名次、标题、链接和摘要，可指定国家，一次 20 条 | [`brave.results.search`](../apis/brave/results/search.md) | $0.0013 / 次 |
 
 出错、超时不收费。参数和返回字段点接口编号看。
 
@@ -29,7 +29,7 @@ DuckDuckGo 自己的公开接口只返回词条式的即时答案，不返回网
 | --- | --- | --- | --- |
 | DuckDuckGo | [`duckduckgo.results.search`](../apis/duckduckgo/results/search.md) | 20 条 | $0.0015 |
 | Google | [`google_search.results.search`](../apis/google_search/results/search.md) | 一页，可选国家、语言、城市 | $0.0009 |
-| Brave | [`brave.results.search`](../apis/brave/results/search.md) | 最多 20 条，可选国家 | $0.0009 |
+| Brave | [`brave.results.search`](../apis/brave/results/search.md) | 最多 20 条，可选国家 | $0.0013 |
 
 ## 怎么用它盯一个网站被收录了什么？
 
@@ -46,7 +46,7 @@ npx dataxapi call duckduckgo.results.search 'query=ceramic pour over'
 # Google 搜索结果，$0.0009 / 次
 npx dataxapi call google_search.results.search 'query=ceramic pour over'
 
-# Brave 搜索结果，$0.0009 / 次
+# Brave 搜索结果，$0.0013 / 次
 npx dataxapi call brave.results.search 'query=ceramic pour over'
 
 # Google 搜索结果连取 5 页，花到上限就停，存成文件
@@ -119,4 +119,4 @@ curl -G "https://api.dataxapi.com/v1/duckduckgo/results/search" \
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/duckduckgo-search-api/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/duckduckgo-search-api/

@@ -1,11 +1,11 @@
 # Google 新闻搜索 API
 
-按关键词搜 Google 新闻，返回标题、媒体、发布时间、链接和摘要，一次 20 条。每次最多 20 条；$0.0003 一次。出错和超时不收费。
+按关键词搜 Google 新闻，返回标题、媒体、发布时间和链接，有摘要的带摘要，一次最多 20 条。每次最多 20 条；$0.0007 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/google_search/news/search`
 - 编号：`google_search.news.search`
 - 也叫：谷歌新闻、谷歌资讯搜索
-- 价格：$0.0003 / 次
+- 价格：$0.0007 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
 - 返回：每页 20 条, 一次给全，不翻页
 - 返回新闻条目，预览结构，以后可能调整
@@ -14,13 +14,13 @@
 
 ## 能拿到什么
 
-数字、价格和日期录制于 2026-12-17 23:38 UTC，名称和文字为示意。
+数字、价格和日期录制于 2026-12-26 08:57 UTC，名称和文字为示意。
 
 | 字段 | 内容 |
 | --- | --- |
 | 标题 | Everything I pack for ceramic pour over |
 | 摘要 | Three things nobody tells you about ceramic pour over. |
-| 发布时间 | 2026-12-17 16:52 UTC |
+| 发布时间 | 2026-12-24 19:00 UTC |
 | 来源媒体 | Outdoor Weekly |
 | 链接是否仍指向新闻聚合页 | 否 |
 
@@ -52,7 +52,7 @@
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 272 B、`standard` 431 B、`full` 431 B（按 2026-12-17 23:38 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 286 B、`standard` 411 B、`full` 411 B（按 2026-12-26 08:57 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -64,11 +64,11 @@
 
 | 情况 | 收费 |
 | --- | --- |
-| 返回了数据 | $0.0003，每次调用收一次 |
+| 返回了数据 | $0.0007，每次调用收一次 |
 | 参数不合法、出错、超时 | 不收费 |
-| 单次最高扣费 | $0.0003 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
+| 单次最高扣费 | $0.0007 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-27 06:22 UTC，按价目版本 184，2026-12-27 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -165,9 +165,9 @@ dataxapi call google_search.news.search 'query=ceramic pour over'
 
 ### 200
 
-取自 2026-12-17 23:38 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
+取自 2026-12-26 08:57 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 8.8 KB（精简 5.7 KB，完整 8.8 KB）。
+返回大小：标准档 8.4 KB（精简 6.0 KB，完整 8.4 KB）。
 
 ```jsonc
 {
@@ -179,7 +179,7 @@ dataxapi call google_search.news.search 'query=ceramic pour over'
         "url": "https://www.dataxapi.com/examples/1168987559984316",
         "title": "Everything I pack for ceramic pour over",
         "source": "Outdoor Weekly",
-        "published_at": "2026-12-17T16:52:46.000Z",
+        "published_at": "2026-12-24T19:00:00.000Z",
         "aggregator": false,
         "snippet": "Three things nobody tells you about ceramic pour over."
       },
@@ -196,14 +196,14 @@ dataxapi call google_search.news.search 'query=ceramic pour over'
   "meta": {
     "capability": "google_search.news.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:38:51.000Z",
+    "fetched_at": "2026-12-26T08:57:12.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
     "billing": {
-      "amount": "0.0003",
+      "amount": "0.0007",
       "currency": "USD",
-      "balance_after": "9.9997"
+      "balance_after": "9.9993"
     }
   }
 }
@@ -211,7 +211,7 @@ dataxapi call google_search.news.search 'query=ceramic pour over'
 
 ### 空结果
 
-取自 2026-12-17 23:40 UTC 录下的真实返回。请求号和余额是示意。
+取自 2026-12-26 08:57 UTC 录下的真实返回。请求号和余额是示意。
 
 返回大小：标准档 408 B（精简 408 B，完整 408 B）。
 
@@ -230,11 +230,15 @@ dataxapi call google_search.news.search 'query=ceramic pour over'
   "meta": {
     "capability": "google_search.news.search",
     "result_status": "empty",
-    "fetched_at": "2026-12-17T23:40:11.000Z",
+    "fetched_at": "2026-12-26T08:57:12.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.0007",
+      "currency": "USD",
+      "balance_after": "9.9993"
+    }
   }
 }
 ```
@@ -272,11 +276,11 @@ dataxapi call google_search.news.search 'query=ceramic pour over'
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.0003",
+  "required": "0.0007",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.0003). Top up at top_up_url: $10 at least, about 33,333 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.0003）。到 top_up_url 充值：最低 $10，按这次的价格约够 33,333 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.0007). Top up at top_up_url: $10 at least, about 14,285 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.0007）。到 top_up_url 充值：最低 $10，按这次的价格约够 14,285 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -315,21 +319,21 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 搜索与 SEO 数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
+这是 DataXAPI 网页搜索与抓取数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、SEO 与网站流量、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
-其他平台的搜索与 SEO 数据：[网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get/)、[网页 HTML 抓取](https://dataxapi.com/zh/apis/web/html/get/)、[整站网页正文抓取](https://dataxapi.com/zh/apis/web/pages/list/)、[网站链接发现](https://dataxapi.com/zh/apis/web/urls/list/)、[全网搜索](https://dataxapi.com/zh/apis/web/results/search/)、[DuckDuckGo 搜索结果](https://dataxapi.com/zh/apis/duckduckgo/results/search/)、[Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search/)、[百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search/)、[Similarweb 网站流量估算](https://dataxapi.com/zh/apis/similarweb/sites/metrics/)、[域名权重与自然流量](https://dataxapi.com/zh/apis/seo/domains/metrics/)、[域名外链列表](https://dataxapi.com/zh/apis/seo/domains/backlinks/list/)、[网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list/)、[关键词拓展与难度](https://dataxapi.com/zh/apis/seo/keywords/related/)、[必应搜索结果整页（SERP）](https://dataxapi.com/zh/apis/bing/full/results/search/)、[Naver 搜索结果](https://dataxapi.com/zh/apis/naver/results/search/)
+其他平台的网页搜索与抓取数据：[网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get/)、[网页 HTML 抓取](https://dataxapi.com/zh/apis/web/html/get/)、[整站网页正文抓取](https://dataxapi.com/zh/apis/web/pages/list/)、[网站链接发现](https://dataxapi.com/zh/apis/web/urls/list/)、[全网搜索](https://dataxapi.com/zh/apis/web/results/search/)、[DuckDuckGo 搜索结果](https://dataxapi.com/zh/apis/duckduckgo/results/search/)
 
-Google 搜索的接口：[Google 搜索并读取网页正文](https://dataxapi.com/zh/apis/google_search/sources/search/)、[Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search/)、[Google 搜索联想词](https://dataxapi.com/zh/apis/google_search/keywords/related/)、[Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search/)、[Google 学术搜索](https://dataxapi.com/zh/apis/google_search/scholar/search/)、[Google 专利搜索](https://dataxapi.com/zh/apis/google_search/patents/search/)、[Google 本地商户结果](https://dataxapi.com/zh/apis/google_search/local_results/search/)、[Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search/)、[Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history/)、[Google 职位搜索](https://dataxapi.com/zh/apis/google_search/jobs/search/)、[Google AI 概览（AI Overviews）](https://dataxapi.com/zh/apis/google_search/ai_overviews/get/)、[Google AI 模式回答（AI Mode）](https://dataxapi.com/zh/apis/google_search/ai_mode/get/)、[Google AI 概览（完整档）](https://dataxapi.com/zh/apis/google_search/full/ai_overviews/get/)、[Google 搜索结果整页（SERP）](https://dataxapi.com/zh/apis/google_search/full/results/search/)、[Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list/)、[Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get/)
+Google 搜索的接口：[Google 搜索并读取网页正文](https://dataxapi.com/zh/apis/google_search/sources/search/)、[Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search/)、[Google 搜索联想词](https://dataxapi.com/zh/apis/google_search/keywords/related/)、[Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search/)、[Google 学术搜索](https://dataxapi.com/zh/apis/google_search/scholar/search/)、[Google 专利搜索](https://dataxapi.com/zh/apis/google_search/patents/search/)、[Google 本地商户结果](https://dataxapi.com/zh/apis/google_search/local_results/search/)、[Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search/)、[Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history/)、[Google 搜索热度对比](https://dataxapi.com/zh/apis/google_search/keywords/comparison/list/)、[Google 搜索热度的地区分布](https://dataxapi.com/zh/apis/google_search/keywords/regions/list/)、[Google 航班搜索](https://dataxapi.com/zh/apis/google_search/flights/search/)、[Google 航班价格日历](https://dataxapi.com/zh/apis/google_search/flights/calendar/list/)、[Google 酒店搜索](https://dataxapi.com/zh/apis/google_search/hotels/search/)、[Google 酒店详情与报价](https://dataxapi.com/zh/apis/google_search/hotels/get/)、[Google 职位搜索](https://dataxapi.com/zh/apis/google_search/jobs/search/)、[Google AI 概览（AI Overviews）](https://dataxapi.com/zh/apis/google_search/ai_overviews/get/)、[Google AI 模式回答（AI Mode）](https://dataxapi.com/zh/apis/google_search/ai_mode/get/)、[Google AI 概览（完整档）](https://dataxapi.com/zh/apis/google_search/full/ai_overviews/get/)、[Google 搜索结果整页（SERP）](https://dataxapi.com/zh/apis/google_search/full/results/search/)、[Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list/)、[Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get/)、[Google 购物搜索](https://dataxapi.com/zh/apis/google_search/products/search/)、[Google 视频搜索](https://dataxapi.com/zh/apis/google_search/videos/search/)、[Google 以图搜图](https://dataxapi.com/zh/apis/google_search/lens/search/)
 
 怎么做和常见问题：[必应搜索 API 停了用什么替代？](https://dataxapi.com/zh/answers/bing-search-api-alternative/)、[给 AI Agent 用的联网搜索 API 怎么选？](https://dataxapi.com/zh/answers/web-search-api-for-ai-agents/)、[Google 搜索结果 API 多少钱：5 家按每月 1 万次对比](https://dataxapi.com/zh/compare/google-serp-apis/)
 
-相关：[Google 搜索的全部接口](https://dataxapi.com/zh/apis/google_search/)、[搜索与 SEO 数据](https://dataxapi.com/zh/categories/search-seo/)、[新闻条目对象的字段](https://dataxapi.com/zh/docs/objects/web_news/)
+相关：[Google 搜索的全部接口](https://dataxapi.com/zh/apis/google_search/)、[网页搜索与抓取数据](https://dataxapi.com/zh/categories/web-search/)、[新闻条目对象的字段](https://dataxapi.com/zh/docs/objects/web_news/)
 
 ## 常见问题
 
 ### Google 新闻搜索 API 多少钱？
 
-$0.0003 一次。单次最高扣费 $0.0003。
+$0.0007 一次。单次最高扣费 $0.0007。
 
 ### 什么情况下不收费？
 
@@ -341,4 +345,4 @@ $0.0003 一次。单次最高扣费 $0.0003。
 
 ---
 
-最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/google_search/news/search/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/apis/google_search/news/search/)

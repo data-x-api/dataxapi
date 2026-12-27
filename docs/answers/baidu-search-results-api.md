@@ -1,12 +1,12 @@
 # Baidu search results API: the official one and rankings
 
-There are two. For what Baidu's results page shows, in what order and which are ads, DataXAPI's baidu.results.search marks each result's position and whether it is an ad, for $0.005 a call. For AI to look things up, Baidu Qianfan has an official search API with summaries and links: 1,500 free calls a month handed out at about 50 a day, with real-name verification. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
+There are two. For what Baidu's results page shows and in what order, DataXAPI's baidu.results.search costs $0.005 a call and gives each result's position, title, link and snippet. For AI to look things up, Baidu Qianfan has an official search API with summaries and links: 1,500 free calls a month handed out at about 50 a day, with real-name verification. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
 | What you get | Endpoint | Price |
 |---|---|---|
-| Get Baidu's web results for a query: position, title, link and snippet, each marked as an ad or organic | [`baidu.results.search`](../apis/baidu/results/search.md) | $0.005 a call |
+| Get the first page of Baidu's web results for a query: position, title, link and snippet, usually in 4 to 8 seconds | [`baidu.results.search`](../apis/baidu/results/search.md) | $0.005 a call |
 | Ask Baidu AI Search a question and get the full answer and the pages it cites: what Baidu users read first | [`baidu.answers.get`](../apis/baidu/answers/get.md) | $0.0075 a call |
 
 Errors and timeouts are not charged. Each ID opens its parameters and fields.
@@ -17,14 +17,14 @@ What is official was read in Baidu AI Cloud's documents on December 22, 2026.
 
 |  | Baidu Qianfan search API | DataXAPI Baidu results |
 | --- | --- | --- |
-| Made for | Letting AI look up current information | Rankings, ads, brand searches |
-| Returns | Title, source, link, summary, date | Position, title, link, snippet, ad or not |
+| Made for | Letting AI look up current information | Rankings, brand searches, rivals |
+| Returns | Title, source, link, summary, date | Position, title, link, snippet |
 | To start | A Baidu AI Cloud account, real-name verification, Qianfan enabled | Sign up, take the key, call |
 | Cost | 1,500 calls a month free, handed out daily; with billing on, what passes the day's allowance is charged by use | $0.005 a call, no monthly fee |
 
 ## How do you track your ranking on Baidu?
 
-List your keywords, search each once a day, find your domain in the results, and keep its position with the number of ads above it. 50 keywords daily come to $7.50 a month. Positions count the whole page, ads included: when we searched “装修公司” (renovation companies), the first organic result was 6th. So keep both the position on the page and the order among organic results; when clicks fall and the order has not moved, look for new ads above you.
+List your keywords, search each once a day, find your domain in the results, and keep its position and who is above it. 50 keywords daily come to $7.50 a month. Positions count the whole page, Baidu's own blocks included: when we searched “装修公司” (renovation companies), Baidu's list of picked businesses came 1st. So keep the position on the page and the domains above you; when clicks fall, see who has moved in.
 
 ## Can you read Baidu's AI answers as well?
 
@@ -44,6 +44,14 @@ npx dataxapi call baidu.answers.get 'prompt=适合小户型的扫地机器人推
 
 For AI answers, images and videos the command shows a quote first and orders only when you confirm.
 
+Nothing to install, with cURL; the key is in the [console](https://dataxapi.com/console/?ref=gh-answers):
+
+```bash
+curl -G "https://api.dataxapi.com/v1/baidu/results/search" \
+  --data-urlencode "query=ceramic pour over" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY"
+```
+
 ## What comes back
 
 What `baidu.results.search` returned when it was recorded. The figures and dates are real; names and text are examples:
@@ -57,24 +65,23 @@ What `baidu.results.search` returned when it was recorded. The figures and dates
       {
         "url": "https://www.dataxapi.com/examples/1819531838984850",
         "title": "ceramic pour over入门指南：一篇讲清楚",
-        "kind": "paid",
         "position": 1,
         "snippet": "把ceramic pour over从头到尾讲清楚，看完少走弯路"
       },
-      // … 11 more
+      // … 7 more
     ]
   },
   "page": {
     "next_cursor": null,
     "cursor_expires_at": null,
     "has_more": false,
-    "returned": 12
+    "returned": 8
   },
   "warnings": [],
   "meta": {
     "capability": "baidu.results.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:41:08.000Z",
+    "fetched_at": "2026-12-26T08:57:14.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
@@ -104,4 +111,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/baidu-search-results-api/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/baidu-search-results-api/

@@ -1,11 +1,11 @@
 # Brave search results API
 
-Get Brave Search's web results for a query: position, title, link and snippet, by country, 20 a call. Up to 20 items a call; $0.0009 per call. Errors and timeouts are not charged.
+Get Brave Search's web results for a query: position, title, link and snippet, by country, 20 a call. Up to 20 items a call; $0.0013 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/brave/results/search`
 - ID: `brave.results.search`
 - Also known as: Brave search API
-- Price: $0.0009 / call
+- Price: $0.0013 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 20 a page, everything in one answer, no paging
 - Returns web search result, a preview structure that may still change
@@ -14,7 +14,7 @@ Get Brave Search's web results for a query: position, title, link and snippet, b
 
 ## What you get
 
-Figures, prices and dates recorded 2026-12-17 23:39 UTC. Names and texts are written for the example.
+Figures, prices and dates recorded 2026-12-26 14:49 UTC. Names and texts are written for the example.
 
 | Field | Content |
 | --- | --- |
@@ -52,7 +52,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 162 B, `standard` 315 B, `full` 315 B (measured on the response recorded 2026-12-17 23:39 UTC).
+Typical size of one item: `compact` 173 B, `standard` 312 B, `full` 312 B (measured on the response recorded 2026-12-26 14:49 UTC).
 
 ## Paging
 
@@ -64,11 +64,11 @@ Everything comes in one page; no cursor is issued.
 
 | Case | Charged |
 | --- | --- |
-| A result with data | $0.0009, once per call |
+| A result with data | $0.0013, once per call |
 | Invalid parameters, a failure or a timeout | not charged |
-| The most one call can cost | $0.0009 (send `X-Max-Price` to refuse anything above your own limit) |
+| The most one call can cost | $0.0013 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -165,9 +165,9 @@ Add this to your MCP client, then ask your agent to call `brave.results.search`.
 
 ### 200
 
-From a response recorded 2026-12-17 23:39 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
+From a response recorded 2026-12-26 14:49 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 6.6 KB in the standard view (3.6 KB compact, 6.6 KB full).
+Size as sent: 6.6 KB in the standard view (3.9 KB compact, 6.6 KB full).
 
 ```jsonc
 {
@@ -194,7 +194,7 @@ Size as sent: 6.6 KB in the standard view (3.6 KB compact, 6.6 KB full).
   "meta": {
     "capability": "brave.results.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:39:03.000Z",
+    "fetched_at": "2026-12-26T14:49:44.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
@@ -203,9 +203,9 @@ Size as sent: 6.6 KB in the standard view (3.6 KB compact, 6.6 KB full).
       "related_searches": "capability"
     },
     "billing": {
-      "amount": "0.0009",
+      "amount": "0.0013",
       "currency": "USD",
-      "balance_after": "9.9991"
+      "balance_after": "9.9987"
     }
   }
 }
@@ -213,7 +213,7 @@ Size as sent: 6.6 KB in the standard view (3.6 KB compact, 6.6 KB full).
 
 ### Empty
 
-From a response recorded 2026-12-17 23:40 UTC. The request ID and balance are made up.
+From a response recorded 2026-12-26 14:49 UTC. The request ID and balance are made up.
 
 Size as sent: 485 B in the standard view (485 B compact, 485 B full).
 
@@ -232,7 +232,7 @@ Size as sent: 485 B in the standard view (485 B compact, 485 B full).
   "meta": {
     "capability": "brave.results.search",
     "result_status": "empty",
-    "fetched_at": "2026-12-17T23:40:19.000Z",
+    "fetched_at": "2026-12-26T14:49:44.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {
@@ -241,9 +241,9 @@ Size as sent: 485 B in the standard view (485 B compact, 485 B full).
       "related_searches": "capability"
     },
     "billing": {
-      "amount": "0.0009",
+      "amount": "0.0013",
       "currency": "USD",
-      "balance_after": "9.9991"
+      "balance_after": "9.9987"
     }
   }
 }
@@ -282,11 +282,11 @@ An example written to the specification, not a recorded response.
   "retry": "after_fix",
   "retry_after_seconds": null,
   "param": null,
-  "required": "0.0009",
+  "required": "0.0013",
   "available": "0",
   "top_up_url": "https://dataxapi.com/console/billing/?amount=10",
-  "next_step": "The balance does not cover this call ($0.0009). Top up at top_up_url: $10 at least, about 11,111 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
-  "next_step_zh": "余额不够这次调用（$0.0009）。到 top_up_url 充值：最低 $10，按这次的价格约够 11,111 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
+  "next_step": "The balance does not cover this call ($0.0013). Top up at top_up_url: $10 at least, about 7,692 calls at this price; a card or Alipay, and the balance never expires. Then send the same request again, unchanged. Nothing was charged for this one.",
+  "next_step_zh": "余额不够这次调用（$0.0013）。到 top_up_url 充值：最低 $10，按这次的价格约够 7,692 次；支付宝、银行卡都能付，余额不过期。到账后把同一个请求原样再发一次。这次没有扣钱。",
   "docs_url": "https://dataxapi.com/docs/errors#insufficient_balance"
 }
 ```
@@ -325,19 +325,19 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Search and SEO data. The same key also works for: Social media, Creators, Ads, E-commerce, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
+Part of DataXAPI's Web search and scraping data. The same key also works for: Social media, Creators, Ads, E-commerce, SEO and website traffic, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
-More Search and SEO data on other platforms: [Web search](https://dataxapi.com/apis/web/results/search/), [DuckDuckGo search results](https://dataxapi.com/apis/duckduckgo/results/search/), [Google search results](https://dataxapi.com/apis/google_search/results/search/), [URL to Markdown](https://dataxapi.com/apis/web/pages/get/), [Web page HTML](https://dataxapi.com/apis/web/html/get/), [Site crawl](https://dataxapi.com/apis/web/pages/list/), [Site URL discovery](https://dataxapi.com/apis/web/urls/list/), [Google search with page text](https://dataxapi.com/apis/google_search/sources/search/), [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related/), [Google Images search](https://dataxapi.com/apis/google_search/images/search/), [Google Scholar search](https://dataxapi.com/apis/google_search/scholar/search/), [Google Patents search](https://dataxapi.com/apis/google_search/patents/search/), [Baidu search results](https://dataxapi.com/apis/baidu/results/search/), [Google local results](https://dataxapi.com/apis/google_search/local_results/search/), [Google News search](https://dataxapi.com/apis/google_search/news/search/), [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history/), [Similarweb website traffic](https://dataxapi.com/apis/similarweb/sites/metrics/), [Domain rating and organic traffic](https://dataxapi.com/apis/seo/domains/metrics/), [Backlinks of a domain](https://dataxapi.com/apis/seo/domains/backlinks/list/), [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list/), [Keyword ideas and difficulty](https://dataxapi.com/apis/seo/keywords/related/), [Google SERP](https://dataxapi.com/apis/google_search/full/results/search/), [Bing SERP](https://dataxapi.com/apis/bing/full/results/search/), [Naver search results](https://dataxapi.com/apis/naver/results/search/), [Yahoo search results](https://dataxapi.com/apis/yahoo/results/search/), [Full-page screenshot](https://dataxapi.com/apis/web/screenshots/get/), [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list/), [AI search volume](https://dataxapi.com/apis/ai_search/keywords/volume/get/), [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get/), [Similarweb similar sites](https://dataxapi.com/apis/similarweb/sites/related/)
+More Web search and scraping data on other platforms: [Web search](https://dataxapi.com/apis/web/results/search/), [DuckDuckGo search results](https://dataxapi.com/apis/duckduckgo/results/search/), [Google search results](https://dataxapi.com/apis/google_search/results/search/), [Bing web results](https://dataxapi.com/apis/bing/results/search/), [Google Videos search](https://dataxapi.com/apis/google_search/videos/search/), [URL to Markdown](https://dataxapi.com/apis/web/pages/get/), [Web page HTML](https://dataxapi.com/apis/web/html/get/), [Site crawl](https://dataxapi.com/apis/web/pages/list/), [Site URL discovery](https://dataxapi.com/apis/web/urls/list/), [Google search with page text](https://dataxapi.com/apis/google_search/sources/search/), [Google Images search](https://dataxapi.com/apis/google_search/images/search/), [Google Scholar search](https://dataxapi.com/apis/google_search/scholar/search/), [Google Patents search](https://dataxapi.com/apis/google_search/patents/search/), [Baidu search results](https://dataxapi.com/apis/baidu/results/search/), [Google local results](https://dataxapi.com/apis/google_search/local_results/search/), [Google News search](https://dataxapi.com/apis/google_search/news/search/), [Google Flights search](https://dataxapi.com/apis/google_search/flights/search/), [Google Flights price calendar](https://dataxapi.com/apis/google_search/flights/calendar/list/), [Google Hotels search](https://dataxapi.com/apis/google_search/hotels/search/), [Google hotel details and offers](https://dataxapi.com/apis/google_search/hotels/get/), [Google SERP](https://dataxapi.com/apis/google_search/full/results/search/), [Bing SERP](https://dataxapi.com/apis/bing/full/results/search/), [Naver search results](https://dataxapi.com/apis/naver/results/search/), [Yahoo search results](https://dataxapi.com/apis/yahoo/results/search/), [Full-page screenshot](https://dataxapi.com/apis/web/screenshots/get/), [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list/), [Relevant passages from many pages](https://dataxapi.com/apis/web/pages/passages/list/), [Extract fields from a web page](https://dataxapi.com/apis/web/pages/records/list/), [Google Lens image search](https://dataxapi.com/apis/google_search/lens/search/)
 
 How-to guides and answers: [Bing Search API is retired: what to use instead](https://dataxapi.com/answers/bing-search-api-alternative/), [Web search API for AI agents: how to choose, and prices](https://dataxapi.com/answers/web-search-api-for-ai-agents/), [DuckDuckGo search API: what the official one returns](https://dataxapi.com/answers/duckduckgo-search-api/)
 
-Related: [Search and SEO data](https://dataxapi.com/categories/search-seo/), [The web search result object's fields](https://dataxapi.com/docs/objects/web_result/)
+Related: [Web search and scraping data](https://dataxapi.com/categories/web-search/), [The web search result object's fields](https://dataxapi.com/docs/objects/web_result/)
 
 ## Questions
 
 ### How much does the Brave search results API cost?
 
-$0.0009 per call. The most one call can cost is $0.0009.
+$0.0013 per call. The most one call can cost is $0.0013.
 
 ### When am I not charged?
 
@@ -349,4 +349,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/brave/results/search/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/brave/results/search/)

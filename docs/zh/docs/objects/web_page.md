@@ -1,6 +1,6 @@
 # Web page（网页）对象
 
-Web page（网页）对象有 6 个字段，由网页的 2 个接口返回。每次调用 $0.0015。它是预览结构，之后可能调整。
+Web page（网页）对象有 6 个字段，由网页的 2 个接口返回。每次调用 $0.0010 起。它是预览结构，之后可能调整。
 
 给机器读：[web_page schema](https://dataxapi.com/openapi.json#/components/schemas/web_page)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -23,7 +23,7 @@ Web page（网页）对象有 6 个字段，由网页的 2 个接口返回。每
 
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get.md) | `GET /v1/web/pages/get` | 网页 | $0.0015 / 次 |
+| [网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get.md) | `GET /v1/web/pages/get` | 网页 | $0.0010 / 次 |
 | [网页 HTML 抓取](https://dataxapi.com/zh/apis/web/html/get.md) | `GET /v1/web/html/get` | 网页 | $0.0015 / 次 |
 
 ## 示例
@@ -52,4 +52,4 @@ Web page（网页）对象有 6 个字段，由网页的 2 个接口返回。每
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/web_page/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/web_page/)

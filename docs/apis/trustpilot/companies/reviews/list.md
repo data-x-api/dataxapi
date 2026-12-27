@@ -1,6 +1,6 @@
 # Trustpilot reviews API
 
-Enter a company's website domain and get its 20 latest Trustpilot reviews: title, text, stars and date. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
+Enter a company's website domain and get its 20 latest Trustpilot reviews: title, text, stars and date. Star ratings and language can be chosen. Up to 20 items a call; $0.0020 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/trustpilot/companies/reviews/list`
 - ID: `trustpilot.companies.reviews.list`
@@ -28,6 +28,8 @@ Figures, prices and dates recorded 2026-12-17 23:39 UTC. Names and texts are wri
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `domain` | text | Yes | A website's domain, such as example.com. Example: `example.org`. |
+| `stars` | text |  | Only these star ratings, 1 to 5, several separated by commas, such as 1,2. Example: `1`. |
+| `lang` | text |  | Only reviews in this language: a two-letter lowercase code, such as en or de. Every language when left out. Example: `en`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -70,7 +72,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -333,9 +335,9 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Apps and reviews data. The same key also works for: Social media, Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Jobs and real estate, AI images and video.
+Part of DataXAPI's Apps and reviews data. The same key also works for: Social media, Creators, Ads, E-commerce, Web search and scraping, SEO and website traffic, AI search and GEO, Jobs and real estate, AI images and video.
 
-More Apps and reviews data on other platforms: [App Store reviews](https://dataxapi.com/apis/app_store/apps/reviews/list/), [Google Play reviews](https://dataxapi.com/apis/google_play/apps/reviews/list/), [Airbnb reviews](https://dataxapi.com/apis/airbnb/listings/reviews/list/), [Tripadvisor reviews](https://dataxapi.com/apis/tripadvisor/places/reviews/list/), [Yelp reviews](https://dataxapi.com/apis/yelp/places/reviews/list/), [App Store app details](https://dataxapi.com/apis/app_store/apps/get/), [App Store search](https://dataxapi.com/apis/app_store/apps/search/), [Google Play app details](https://dataxapi.com/apis/google_play/apps/get/), [Google Play search](https://dataxapi.com/apis/google_play/apps/search/)
+More Apps and reviews data on other platforms: [App Store reviews](https://dataxapi.com/apis/app_store/apps/reviews/list/), [Google Play reviews](https://dataxapi.com/apis/google_play/apps/reviews/list/), [Airbnb reviews](https://dataxapi.com/apis/airbnb/listings/reviews/list/), [Tripadvisor reviews](https://dataxapi.com/apis/tripadvisor/places/reviews/list/), [Yelp reviews](https://dataxapi.com/apis/yelp/places/reviews/list/), [App Store app details](https://dataxapi.com/apis/app_store/apps/get/), [App Store search](https://dataxapi.com/apis/app_store/apps/search/), [Google Play app details](https://dataxapi.com/apis/google_play/apps/get/), [Google Play search](https://dataxapi.com/apis/google_play/apps/search/), [G2 software reviews](https://dataxapi.com/apis/g2/products/reviews/list/), [G2 software alternatives](https://dataxapi.com/apis/g2/products/alternatives/list/)
 
 How-to guides and answers: [Trustpilot, Yelp, Tripadvisor and Airbnb reviews API](https://dataxapi.com/answers/trustpilot-yelp-tripadvisor-reviews-api/)
 
@@ -361,4 +363,4 @@ An absent target can also return an empty list.
 
 ---
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/trustpilot/companies/reviews/list/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/trustpilot/companies/reviews/list/)

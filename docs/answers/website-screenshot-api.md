@@ -7,7 +7,7 @@ Send a URL to DataXAPI's web.screenshots.get and get a PNG of the whole page, to
 | What you get | Endpoint | Price |
 |---|---|---|
 | Give a URL and get a PNG of the whole page from top to bottom, with its size | [`web.screenshots.get`](../apis/web/screenshots/get.md) | $0.00234 a call |
-| Give a URL and get the page back as Markdown with its title and description, ready for an AI to read | [`web.pages.get`](../apis/web/pages/get.md) | $0.0015 a call |
+| Give a URL and get the page back as Markdown with its title and description, ready for an AI to read | [`web.pages.get`](../apis/web/pages/get.md) | $0.001 a call |
 
 Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
@@ -24,11 +24,11 @@ For a few dozen a day of your own site, run it yourself. As the number grows, it
 
 ## A screenshot or the text?
 
-For people to look at, for evidence, for comparing layouts, a screenshot. For an AI to read, `web.pages.get` gives Markdown at $0.0015 a page: cheaper, with no text to read out of an image. Some jobs want both, such as watching a rival's pricing page: compare the text, and file the picture.
+For people to look at, for evidence, for comparing layouts, a screenshot. For an AI to read, `web.pages.get` gives Markdown at $0.001 a page: cheaper, with no text to read out of an image. Some jobs want both, such as watching a rival's pricing page: compare the text, and file the picture.
 
 ## What does a daily record of 50 pages cost?
 
-1,500 screenshots come to $3.51, and the text as well adds $2.25. Name each file by address and date, and keep `width` and `height` beside it: when the height jumps, the page has usually been redesigned, so look at those first.
+1,500 screenshots come to $3.51, and the text as well adds $1.50. Name each file by address and date, and keep `width` and `height` beside it: when the height jumps, the page has usually been redesigned, so look at those first.
 
 ## Run it
 
@@ -38,7 +38,7 @@ Sign in once with `npx dataxapi login` and agree in the browser; there is no key
 # Full-page screenshot, $0.00234 a call
 npx dataxapi call web.screenshots.get 'url=https://example.org/'
 
-# URL to Markdown, $0.0015 a call
+# URL to Markdown, $0.001 a call
 npx dataxapi call web.pages.get 'url=https://example.org/'
 ```
 
@@ -96,4 +96,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/website-screenshot-api/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/website-screenshot-api/

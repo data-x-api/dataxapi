@@ -1,14 +1,14 @@
 # GPT Image、Nano Banana、即梦生图 API 每张多少钱？
 
-DataXAPI 按张收费，用同一个 Key 就能换模型：GPT Image $0.00474 起，Nano Banana $0.0336 起，即梦 Seedream $0.035 起。价格随版本、尺寸和画质变，下面是每一档的单价。试用金 $0.1，按所选接口单价扣费，失败不收费。
+DataXAPI 按张收费，用同一个 Key 就能换模型：GPT Image $0.00474 起，Nano Banana $0.0336 起，即梦 Seedream $0.018 起。价格随版本、尺寸和画质变，下面是每一档的单价。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
 | 取什么 | 接口 | 价格 |
 |---|---|---|
-| 用 GPT Image 2.6、2.5 或 2 按提示词生成图片，可传参考图，画质分高中低三档，按任务号取原图下载链接 | [`gpt_image.images.generate`](../apis/gpt_image/images/generate.md) | $0.00474 到 $0.21072 / 张 |
-| 用 Nano Banana 3 按提示词生成或改图，可传参考图，尺寸从 1K 到 8K，按任务号取原图下载链接 | [`nano_banana.images.generate`](../apis/nano_banana/images/generate.md) | $0.0336 到 $0.3402 / 张 |
-| 用即梦 Seedream 5.5 或 5.0 Pro 按提示词生成 1K、2K 图片，按任务号取原图下载链接 | [`seedream.images.generate`](../apis/seedream/images/generate.md) | $0.035 到 $0.09 / 张 |
+| 用 GPT Image 2.6、2.5（含 Sunburst、Flare） 或 2 按提示词生成图片，可传参考图等 | [`gpt_image.images.generate`](../apis/gpt_image/images/generate.md) | $0.00474 到 $0.21072 / 张 |
+| 用 Nano Banana 3、2.1、Pro 按提示词生成或改图，可传参考图，尺寸从 1K 到 8K等 | [`nano_banana.images.generate`](../apis/nano_banana/images/generate.md) | $0.0336 到 $0.3402 / 张 |
+| 用即梦 Seedream 5.5（含竖图）、5.0 Flash 或 5.0 Pro 按提示词生成 1K、2K 图片等 | [`seedream.images.generate`](../apis/seedream/images/generate.md) | $0.018 到 $0.09 / 张 |
 
 出错、超时不收费。参数和返回字段点接口编号看。
 
@@ -47,7 +47,7 @@ npx dataxapi call gpt_image.images.generate 'version=2_6' 'prompt=A blue ceramic
 # Nano Banana 图片生成，$0.0336 到 $0.3402 / 张
 npx dataxapi call nano_banana.images.generate 'version=3' 'prompt=A blue ceramic cup on a plain white table in soft daylight.' 'size=1k'
 
-# 即梦 Seedream 图片生成，$0.035 到 $0.09 / 张
+# 即梦 Seedream 图片生成，$0.018 到 $0.09 / 张
 npx dataxapi call seedream.images.generate 'version=5_5' 'prompt=A blue ceramic cup on a plain white table in soft daylight.' 'size=2k'
 ```
 
@@ -102,4 +102,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/gpt-image-nano-banana-seedream-api-prices/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/gpt-image-nano-banana-seedream-api-prices/

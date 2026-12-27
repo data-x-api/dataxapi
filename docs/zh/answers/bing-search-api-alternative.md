@@ -1,6 +1,6 @@
 # 必应搜索 API 停了用什么替代？Google 搜索结果接口怎么选
 
-微软在 2025 年 8 月 11 日停用了 Bing Search APIs，旧 Key 全部失效，也不能再申请。只要一个返回标题、网址、摘要的搜索接口，把旧代码里那个请求函数换掉就行，下面有一段 20 行的替换代码：用 Google 或 Brave 的结果，每千次 $0.90；一定要必应自己的结果，每千次 $4.50。给大模型查资料也用这几个，拿到的是标题、网址、摘要的列表，怎么排、怎么用由你的程序决定。
+微软在 2025 年 8 月 11 日停用了 Bing Search APIs，旧 Key 全部失效，也不能再申请。只要一个返回标题、网址、摘要的搜索接口，把旧代码里那个请求函数换掉就行，下面有一段 20 行的替换代码：用 Google 的结果每千次 $0.90，Brave 的 $1.30；一定要必应自己的结果，每千次 $4.50。给大模型查资料也用这几个，拿到的是标题、网址、摘要的列表，怎么排、怎么用由你的程序决定。
 
 **打算改用 Google 官方接口的先停一下**：Google 的 Custom Search JSON API 已经不收新客户，老客户也只能用到 2027 年 1 月 1 日（[Google 文档](https://developers.google.com/custom-search/v1/overview)）。
 
@@ -11,7 +11,7 @@
 | 你原来的用途 | 换成 | 每千次 |
 |---|---|---:|
 | 给程序一个网页搜索，要结果列表 | [Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search/?ref=gh-answer-bing) | $0.90 |
-| 同上，但不想依赖 Google | [Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search/?ref=gh-answer-bing) | $0.90 |
+| 同上，但不想依赖 Google | [Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search/?ref=gh-answer-bing) | $1.30 |
 | 就是要看必应的排名、广告 | [必应结果整页](https://dataxapi.com/zh/apis/bing/full/results/search/?ref=gh-answer-bing) | $4.50 |
 | Google 整页：相关搜索、视频、商品 | [Google 结果整页](https://dataxapi.com/zh/apis/google_search/full/results/search/?ref=gh-answer-bing) | $1.38 |
 | 给大模型查资料，回答里带来源 | [Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search/?ref=gh-answer-bing)，标题、网址、摘要一起交给模型 | $0.90 |
@@ -81,7 +81,7 @@ curl -G "https://api.dataxapi.com/v1/google_search/results/search" \
 
 | 服务 | 免费 | 起步价 | 量大以后 |
 |---|---|---|---|
-| DataXAPI（Google、Brave） | 一次性 $0.10 | $0.90/千次，没有月费 | 单价不变 |
+| DataXAPI（Google、Brave） | 一次性 $0.10 | Google $0.90/千次，Brave $1.30/千次，没有月费 | 单价不变 |
 | [SerpApi](https://serpapi.com/pricing) | 每月 250 次 | $25/月，1,000 次 | $275/月，3 万次 |
 | [SearchApi](https://www.searchapi.io/pricing) | 见官网 | $40/月，1 万次 | $250/月，10 万次 |
 | [Scrapingdog](https://www.scrapingdog.com/pricing/) | 100 点 | $40/月，简版 Google 结果 4 万次 | $90/月，20 万次 |
@@ -94,7 +94,7 @@ DataXAPI 这几个接口的编号和单价：
 | 接口 | 做什么 | 一次 |
 |---|---|---|
 | [`google_search.results.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/google_search/results/search.md) | Google 搜索结果，标题、网址、摘要 | $0.0009 |
-| [`brave.results.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/brave/results/search.md) | Brave 搜索结果 | $0.0009 |
+| [`brave.results.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/brave/results/search.md) | Brave 搜索结果 | $0.0013 |
 | [`bing.full.results.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/bing/full/results/search.md) | 必应结果整页 | $0.0045 |
 | [`google_search.full.results.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/google_search/full/results/search.md) | Google 结果整页 | $0.00138 |
 | [`baidu.results.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/baidu/results/search.md) | 百度搜索结果 | $0.005 |

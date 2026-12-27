@@ -1,6 +1,6 @@
-# Search result with placement object
+# Search result with its position object
 
-The Search result with placement object has 5 fields and is returned by 1 endpoint on Baidu. A call costs $0.0050. It is a preview structure and may still change.
+The Search result with its position object has 4 fields and is returned by 1 endpoint on Baidu. A call costs $0.0050. It is a preview structure and may still change.
 
 For machines: [ranked_link schema](https://dataxapi.com/openapi.json#/components/schemas/ranked_link), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -12,27 +12,25 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 | --- | --- | --- | --- |
 | `url` | link | `compact` | Link |
 | `title` | text | `compact` | Title |
-| `kind` | text | `compact` | Organic or paid placement: `organic`, `paid` |
 | `position` | integer | `compact` | Absolute rank including omitted blocks |
 | `snippet` | text | `standard` | Snippet |
 
-## Endpoints that return Search result with placement
+## Endpoints that return Search result with its position
 
 ### Baidu
 
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
-| [Baidu search results](https://dataxapi.com/apis/baidu/results/search.md) | `POST /v1/baidu/results/search` | Search result with placement list | $0.0050 / call |
+| [Baidu search results](https://dataxapi.com/apis/baidu/results/search.md) | `GET /v1/baidu/results/search` | Search result with its position list | $0.0050 / call |
 
 ## Example
 
-One item from `baidu.results.search`, as recorded 2026-12-17 23:41 UTC. Names, text, IDs and links are examples; the figures are as recorded.
+One item from `baidu.results.search`, as recorded 2026-12-26 08:57 UTC. Names, text, IDs and links are examples; the figures are as recorded.
 
 ```jsonc
 {
   "url": "https://www.dataxapi.com/examples/1819531838984850",
   "title": "ceramic pour over入门指南：一篇讲清楚",
-  "kind": "paid",
   "position": 1,
   "snippet": "把ceramic pour over从头到尾讲清楚，看完少走弯路"
 }
@@ -50,4 +48,4 @@ One item from `baidu.results.search`, as recorded 2026-12-17 23:41 UTC. Names, t
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/ranked_link/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/ranked_link/)

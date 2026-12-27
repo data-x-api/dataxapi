@@ -1,6 +1,6 @@
 # Web image object
 
-The Web image object has 6 fields and is returned by 1 endpoint on Google Search. A call costs $0.0009. It is a preview structure and may still change.
+The Web image object has 6 fields and is returned by 2 endpoints on Google Search. A call costs from $0.0009. It is a preview structure and may still change.
 
 For machines: [web_image schema](https://dataxapi.com/openapi.json#/components/schemas/web_image), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -24,6 +24,7 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
 | [Google Images search](https://dataxapi.com/apis/google_search/images/search.md) | `GET /v1/google_search/images/search` | Web image list | $0.0009 / call |
+| [Google Lens image search](https://dataxapi.com/apis/google_search/lens/search.md) | `GET /v1/google_search/lens/search` | Web image list | $0.0015 / call |
 
 ## Example
 
@@ -52,4 +53,4 @@ One item from `google_search.images.search`, as recorded 2026-12-17 23:38 UTC. N
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/web_image/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/web_image/)

@@ -6,12 +6,12 @@ Yes. One DataXAPI key makes images with GPT Image, Nano Banana and Seedream, and
 
 | What you get | Endpoint | Price |
 |---|---|---|
-| Generate images from a prompt with GPT Image 2.6, 2.5 or 2, with reference images and three quality levels | [`gpt_image.images.generate`](../apis/gpt_image/images/generate.md) | $0.00474 to $0.21072 an image |
-| Generate or edit images from a prompt with Nano Banana 3, from 1K to 8K, with reference images, and fetch the original file by job ID | [`nano_banana.images.generate`](../apis/nano_banana/images/generate.md) | $0.0336 to $0.3402 an image |
-| Generate 1K or 2K images from a prompt with ByteDance's Seedream 5.5 or 5.0 Pro, and fetch the original file by job ID | [`seedream.images.generate`](../apis/seedream/images/generate.md) | $0.035 to $0.09 an image |
+| Generate images from a prompt with GPT Image 2.6, 2.5 (including Sunburst and Flare) or 2, with reference images and three quality levels | [`gpt_image.images.generate`](../apis/gpt_image/images/generate.md) | $0.00474 to $0.21072 an image |
+| Generate or edit images from a prompt with Nano Banana 3, 2.1, Pro, from 1K to 8K, with reference images | [`nano_banana.images.generate`](../apis/nano_banana/images/generate.md) | $0.0336 to $0.3402 an image |
+| Generate 1K or 2K images from a prompt with ByteDance's Seedream 5.5 (including portrait), 5.0 Flash or 5.0 Pro | [`seedream.images.generate`](../apis/seedream/images/generate.md) | $0.018 to $0.09 an image |
 | Generate video from a prompt or from first and last frames with ByteDance's Seedance 2.0 to 2.6, from 480p to 4K by version | [`seedance.videos.generate`](../apis/seedance/videos/generate.md) | $0.03402 to $1.01088 a second |
-| Generate video from a prompt or from first and last frames with Kling 4.5, 4.0 or 4.0 Flash, at 720p or 1080p by version | [`kling.videos.generate`](../apis/kling/videos/generate.md) | $0.094 to $0.246 a second |
-| Generate video from a prompt or from first and last frames with Alibaba's Wan 3.0, from 480p to 1080p by version, billed by the second | [`wan.videos.generate`](../apis/wan/videos/generate.md) | $0.05 to $0.28 a second |
+| Generate video from a prompt or from first and last frames with Kling 4.5, 4.0, 4.0 Flash or 3.0, at 720p or 1080p by version | [`kling.videos.generate`](../apis/kling/videos/generate.md) | $0.084 to $0.246 a second |
+| Generate video from a prompt or from first and last frames with Alibaba's Wan 3.0, 3.0 Prime, HappyWan or HappyWan Prime | [`wan.videos.generate`](../apis/wan/videos/generate.md) | $0.05 to $0.28 a second |
 | Generate 768p video from a prompt or from first and last frames with MiniMax's Hailuo H3, billed by the second | [`hailuo.videos.generate`](../apis/hailuo/videos/generate.md) | $0.08 a second |
 | Generate video from a prompt or from first and last frames with PixVerse V7, 480p to 2K, billed by the second | [`pixverse.videos.generate`](../apis/pixverse/videos/generate.md) | $0.035555555555555556 to $0.26666666666666666 a second |
 
@@ -25,9 +25,9 @@ The prompt is always `prompt`. What differs is the version, the size and whether
 | --- | --- | --- | --- | --- |
 | [`gpt_image.images.generate`](../apis/gpt_image/images/generate.md) | 2.6, 2.5, 2 | `size`, `quality` | Up to 9 for reference | $0.00474 an image |
 | [`nano_banana.images.generate`](../apis/nano_banana/images/generate.md) | 3 | `size`, 1K to 8K | Up to 9 for reference | $0.0336 an image |
-| [`seedream.images.generate`](../apis/seedream/images/generate.md) | 5.5, 5.0 Pro | `size`, 1K or 2K | Text only | $0.035 an image |
+| [`seedream.images.generate`](../apis/seedream/images/generate.md) | 5.5, 5.0 Pro | `size`, 1K or 2K | Text only | $0.018 an image |
 | [`seedance.videos.generate`](../apis/seedance/videos/generate.md) | 2.6, 2.5, 2.0 and faster ones | `resolution`, `seconds` | First, or first and last frame | $0.03402 a second |
-| [`kling.videos.generate`](../apis/kling/videos/generate.md) | 4.5, 4.0, 4.0 Flash | `resolution`, `seconds` | First, or first and last frame | $0.094 a second |
+| [`kling.videos.generate`](../apis/kling/videos/generate.md) | 4.5, 4.0, 4.0 Flash | `resolution`, `seconds` | First, or first and last frame | $0.084 a second |
 | [`wan.videos.generate`](../apis/wan/videos/generate.md) | 3.0 and others | `resolution`, `seconds` | First, or first and last frame, on 3.0 | $0.05 a second |
 | [`hailuo.videos.generate`](../apis/hailuo/videos/generate.md) | H3 | 768p, `seconds` | First, or first and last frame | $0.08 a second |
 | [`pixverse.videos.generate`](../apis/pixverse/videos/generate.md) | V7 | `resolution`, `seconds` | First, or first and last frame | $0.035556 a second |
@@ -58,7 +58,7 @@ npx dataxapi call gpt_image.images.generate 'version=2_6' 'prompt=A blue ceramic
 # Nano Banana API, $0.0336 to $0.3402 an image
 npx dataxapi call nano_banana.images.generate 'version=3' 'prompt=A blue ceramic cup on a plain white table in soft daylight.' 'size=1k'
 
-# Seedream API, $0.035 to $0.09 an image
+# Seedream API, $0.018 to $0.09 an image
 npx dataxapi call seedream.images.generate 'version=5_5' 'prompt=A blue ceramic cup on a plain white table in soft daylight.' 'size=2k'
 ```
 
@@ -115,4 +115,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/one-api-for-image-and-video-generation-models/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/one-api-for-image-and-video-generation-models/

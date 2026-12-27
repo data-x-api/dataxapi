@@ -10,7 +10,7 @@
 | 一次取 Google 美国搜索结果整页：自然结果和名次，加上大家还在问、相关搜索、视频和商品 | [`google_search.full.results.search`](../apis/google_search/full/results/search.md) | $0.00138 / 次 |
 | 查一个搜索词在 Google 上有没有出现 AI 概览，取回概览全文和它引用的网页 | [`google_search.ai_overviews.get`](../apis/google_search/ai_overviews/get.md) | $0.00192 / 次 |
 | 按关键词和城市取 Google 搜索给出的本地商户，一次 20 家，含地址、评分、评价数和经纬度 | [`google_search.local_results.search`](../apis/google_search/local_results/search.md) | $0.0003 / 次 |
-| 按关键词搜 Google 新闻，返回标题、媒体、发布时间、链接和摘要，一次 20 条 | [`google_search.news.search`](../apis/google_search/news/search.md) | $0.0003 / 次 |
+| 按关键词搜 Google 新闻，返回标题、媒体、发布时间和链接，有摘要的带摘要，一次最多 20 条 | [`google_search.news.search`](../apis/google_search/news/search.md) | $0.0007 / 次 |
 | 按关键词搜 Google 图片，返回原图链接、尺寸、缩略图和图片所在的网页，一次 20 张 | [`google_search.images.search`](../apis/google_search/images/search.md) | $0.0009 / 次 |
 
 出错、超时不收费。参数和返回字段点接口编号看。
@@ -33,7 +33,7 @@ Custom Search JSON API 已经不收新客户，老客户要在 2027 年 1 月 1 
 
 ## 除了网页结果，还要看什么？
 
-很多搜索最上面是 AI 概览。同一个 Key 可以把几种结果一起取：AI 概览每千次 $1.92，地图商户每千次 $0.3，新闻每千次 $0.3，图片每千次 $0.9。
+很多搜索最上面是 AI 概览。同一个 Key 可以把几种结果一起取：AI 概览每千次 $1.92，地图商户每千次 $0.3，新闻每千次 $0.7，图片每千次 $0.9。
 
 ## 直接跑
 
@@ -135,4 +135,4 @@ curl -G "https://api.dataxapi.com/v1/google_search/results/search" \
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/google-serp-apis/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/google-serp-apis/

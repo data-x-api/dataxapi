@@ -1,14 +1,14 @@
 # GPT Image, Nano Banana and Seedream API: price per image
 
-DataXAPI charges by the image, with one key for every model: GPT Image from $0.00474, Nano Banana from $0.0336, Seedream from $0.035. The price goes by version, size and quality; each one is in the table below. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
+DataXAPI charges by the image, with one key for every model: GPT Image from $0.00474, Nano Banana from $0.0336, Seedream from $0.018. The price goes by version, size and quality; each one is in the table below. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
 | What you get | Endpoint | Price |
 |---|---|---|
-| Generate images from a prompt with GPT Image 2.6, 2.5 or 2, with reference images and three quality levels | [`gpt_image.images.generate`](../apis/gpt_image/images/generate.md) | $0.00474 to $0.21072 an image |
-| Generate or edit images from a prompt with Nano Banana 3, from 1K to 8K, with reference images, and fetch the original file by job ID | [`nano_banana.images.generate`](../apis/nano_banana/images/generate.md) | $0.0336 to $0.3402 an image |
-| Generate 1K or 2K images from a prompt with ByteDance's Seedream 5.5 or 5.0 Pro, and fetch the original file by job ID | [`seedream.images.generate`](../apis/seedream/images/generate.md) | $0.035 to $0.09 an image |
+| Generate images from a prompt with GPT Image 2.6, 2.5 (including Sunburst and Flare) or 2, with reference images and three quality levels | [`gpt_image.images.generate`](../apis/gpt_image/images/generate.md) | $0.00474 to $0.21072 an image |
+| Generate or edit images from a prompt with Nano Banana 3, 2.1, Pro, from 1K to 8K, with reference images | [`nano_banana.images.generate`](../apis/nano_banana/images/generate.md) | $0.0336 to $0.3402 an image |
+| Generate 1K or 2K images from a prompt with ByteDance's Seedream 5.5 (including portrait), 5.0 Flash or 5.0 Pro | [`seedream.images.generate`](../apis/seedream/images/generate.md) | $0.018 to $0.09 an image |
 
 Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
@@ -47,7 +47,7 @@ npx dataxapi call gpt_image.images.generate 'version=2_6' 'prompt=A blue ceramic
 # Nano Banana API, $0.0336 to $0.3402 an image
 npx dataxapi call nano_banana.images.generate 'version=3' 'prompt=A blue ceramic cup on a plain white table in soft daylight.' 'size=1k'
 
-# Seedream API, $0.035 to $0.09 an image
+# Seedream API, $0.018 to $0.09 an image
 npx dataxapi call seedream.images.generate 'version=5_5' 'prompt=A blue ceramic cup on a plain white table in soft daylight.' 'size=2k'
 ```
 
@@ -102,4 +102,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/gpt-image-nano-banana-seedream-api-prices/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/gpt-image-nano-banana-seedream-api-prices/

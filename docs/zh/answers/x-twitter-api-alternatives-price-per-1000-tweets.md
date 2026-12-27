@@ -28,6 +28,12 @@ X 官方 API 读 1,000 条推文 $5（每条 $0.005）。用 DataXAPI，搜帖�
 | EnsembleData | 月度套餐，每天若干 units；取一个账号的推文一次 4 units | 没法折算：页面没写每次返回几条 | 每月 $100 起（每天 1,500 units）；免费档每天 50 units |
 | DataXAPI | 按次计费：搜帖子、取一个账号最新的帖子每次 $0.002，约 20 条 | 约 $0.1 | 注册送 $0.1；$10 起充，余额不过期 |
 
+## 真翻下一页，按不重复的帖子算，每百条多少钱？
+
+2026 年 12 月 24 日用 DataXAPI 的 `x.posts.search` 搜 `openai`，按热门排。第一页有 20 条。把返回的 `page.next_cursor` 原样填到下一次请求的 `cursor`，搜索词和排序都不变。第二页又有 20 条，按帖子 `id` 对照，20 条都是新的。
+
+两页按现价共 $0.004，除以 40 条不同的帖子再乘 100，折合每百条 $0.01。这是两页的折算价。自己跑时每翻一页只累计没见过的编号，费用用实际账单。没有下一页、没增加新编号或到了预算上限就停。
+
 ## 每千条的价格之外，还要看什么？
 
 **计费单位**：X 官方、SocialData 按返回的条数收；SociaVault、EnsembleData 和 DataXAPI 的这两个接口按请求次数收，每次几条由接口决定；Bright Data 按记录收；Data365 按积分收。比之前先折成同一件事：你要的 1,000 条帖子。
@@ -140,4 +146,4 @@ curl -G "https://api.dataxapi.com/v1/x/posts/search" \
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/x-twitter-api-alternatives-price-per-1000-tweets/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/x-twitter-api-alternatives-price-per-1000-tweets/

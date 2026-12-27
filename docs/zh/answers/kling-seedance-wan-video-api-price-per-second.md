@@ -1,14 +1,14 @@
 # 可灵、即梦、万相、海螺视频 API 每秒多少钱？
 
-DataXAPI 都按秒收费，同一个 Key 换着用：即梦 Seedance $0.03402 起，PixVerse $0.035556 起，万相 $0.05 起，海螺 $0.08，可灵 $0.094 起。5 秒 720p 的视频，便宜的一条约 $0.36，贵的约 $1.26。试用金 $0.1，按所选接口单价扣费，失败不收费。
+DataXAPI 都按秒收费，同一个 Key 换着用：即梦 Seedance $0.03402 起，PixVerse $0.035556 起，万相 $0.05 起，海螺 $0.08，可灵 $0.084 起。5 秒 720p 的视频，便宜的一条约 $0.36，贵的约 $1.26。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
 | 取什么 | 接口 | 价格 |
 |---|---|---|
-| 用可灵 4.5、4.0 或 4.0 Flash 按提示词或首尾帧生成视频，清晰度按版本为 720p 或 1080p等 | [`kling.videos.generate`](../apis/kling/videos/generate.md) | $0.094 到 $0.246 / 秒 |
+| 用可灵 4.5、4.0、4.0 Flash 或 3.0 按提示词或首尾帧生成视频等 | [`kling.videos.generate`](../apis/kling/videos/generate.md) | $0.084 到 $0.246 / 秒 |
 | 用即梦 Seedance 2.0 到 2.6 按提示词或首尾帧生成视频，清晰度按版本从 480p 到 4K，按秒计费等 | [`seedance.videos.generate`](../apis/seedance/videos/generate.md) | $0.03402 到 $1.01088 / 秒 |
-| 用通义万相 3.0 按提示词或首尾帧生成视频，清晰度按版本从 480p 到 1080p，按秒计费，按任务号取文件 | [`wan.videos.generate`](../apis/wan/videos/generate.md) | $0.05 到 $0.28 / 秒 |
+| 用通义万相 3.0、3.0 Prime、HappyWan、HappyWan Prime 按提示词或首尾帧生成视频等 | [`wan.videos.generate`](../apis/wan/videos/generate.md) | $0.05 到 $0.28 / 秒 |
 | 用 MiniMax 海螺 H3 按提示词或首尾帧生成 768p 视频，按秒计费，按任务号取文件 | [`hailuo.videos.generate`](../apis/hailuo/videos/generate.md) | $0.08 / 秒 |
 | 用 PixVerse V7 按提示词或首尾帧生成视频，480p 到 2K，按秒计费，按任务号取文件 | [`pixverse.videos.generate`](../apis/pixverse/videos/generate.md) | $0.035555555555555556 到 $0.26666666666666666 / 秒 |
 
@@ -45,7 +45,7 @@ DataXAPI 都按秒收费，同一个 Key 换着用：即梦 Seedance $0.03402 �
 先登录一次：`npx dataxapi login`，在浏览器里点同意，不用复制 Key。下面是示例参数，换成你自己的。
 
 ```bash
-# 可灵视频生成，$0.094 到 $0.246 / 秒
+# 可灵视频生成，$0.084 到 $0.246 / 秒
 npx dataxapi call kling.videos.generate 'version=4_0' 'prompt=A blue ceramic cup on a plain white table in soft daylight.' 'resolution=720p' 'seconds=3'
 
 # 即梦 Seedance 视频生成，$0.03402 到 $1.01088 / 秒
@@ -107,4 +107,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kling-seedance-wan-video-api-price-per-second/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kling-seedance-wan-video-api-price-per-second/

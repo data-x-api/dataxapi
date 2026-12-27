@@ -24,6 +24,18 @@
 | 0.4–4.24 | Hey everyone, today I am going through what I packed for weekend hiking. |
 | 2.08–6.56 | Short version: light, fits in one bag, hard to break. |
 
+## 三条视频做成字幕清单，怎样核对时间轴？
+
+把下表第一列的编号每行写一个，交给接好 DataXAPI 的助手，要求“逐行调 `youtube.videos.transcript.get`，视频编号填 `id`，保留返回的 `lang`，每个编号在本地写一个字幕文件和一行清单”。三次合计 $0.0060。下表是 2026 年 12 月 2 日的实测结果，第二条是 Shorts。
+
+| 视频编号 | 语言 | 段数 | 字幕起止（秒） |
+| --- | --- | --- | --- |
+| `dQw4w9WgXcQ` | en | 61 | 1.36 至 211.32 |
+| `hj4idBfrp2Y` | es | 20 | 0 至 44.24 |
+| `kfGYU_-SuaE` | en | 44 | 0 至 103.208 |
+
+按 `segments` 里每段的 `start`、`end`、`text` 写到“字幕/编号.语言.tsv”。一段占一行，段内换行替成空格。末段结束时间只表示字幕到这里。没有轨道的在清单标“缺字幕”，请求出错的单列重试，再跑时跳过已有非空文件的编号。
+
 ## 参数
 
 | 参数 | 类型 | 必填 | 说明 |
@@ -91,7 +103,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-27 06:22 UTC，按价目版本 184，2026-12-27 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -343,7 +355,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
+这是 DataXAPI 社交媒体数据的一部分。同一把 Key 还能用：达人、广告、电商、网页搜索与抓取、SEO 与网站流量、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
 同一件事的其他平台：[B站视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/bilibili/videos/transcript/get/)、[抖音视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/douyin/videos/transcript/get/)、[快手视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/kuaishou/videos/transcript/get/)、[Meta 广告视频字幕](https://dataxapi.com/zh/apis/meta/ads/transcript/get/)、[Instagram 视频字幕](https://dataxapi.com/zh/apis/instagram/posts/transcript/get/)、[TikTok 视频字幕](https://dataxapi.com/zh/apis/tiktok/videos/transcript/get/)、[微博视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/weibo/posts/transcript/get/)、[LinkedIn 视频字幕](https://dataxapi.com/zh/apis/linkedin/posts/transcript/get/)、[Reddit 视频字幕](https://dataxapi.com/zh/apis/reddit/posts/transcript/get/)、[X 视频字幕](https://dataxapi.com/zh/apis/x/posts/transcript/get/)、[小红书视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/xiaohongshu/videos/transcript/get/)、[视频号视频转文字（逐字稿）](https://dataxapi.com/zh/apis/wechat_channels/videos/transcript/get/)
 
@@ -377,4 +389,4 @@ YouTube 对机房 IP 的请求限制得很严，在云服务器上自己抓字�
 
 ---
 
-最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/youtube/videos/transcript/get/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/apis/youtube/videos/transcript/get/)

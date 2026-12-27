@@ -1,6 +1,6 @@
 # 商品、价格和评价接口：淘宝、京东、1688、抖音商城、亚马逊、eBay、Temu、TikTok Shop 等
 
-按词搜商品，取一件商品的价格、销量和评价：DataXAPI 有 35 个这样的接口，覆盖 16 个平台，一次 $0.0003 起。一把 Key 通用，不用登录各平台的账号，出错不收费；新账户免费试用，不用绑卡。常用来比价、选品、盯竞品价格、看买家怎么说。
+按词搜商品，取一件商品的价格、销量和评价：DataXAPI 有 36 个这样的接口，覆盖 17 个平台，一次 $0.0003 起。一把 Key 通用，不用登录各平台的账号，出错不收费；新账户免费试用，不用绑卡。常用来比价、选品、盯竞品价格、看买家怎么说。
 
 ## 全部接口和价格
 
@@ -41,6 +41,7 @@
 | 得物 | [得物商品价格](../apis/dewu/products/get.md) | `dewu.products.get` | $0.015 / 次 |
 | Shopee | [Shopee 虾皮商品搜索](../apis/shopee/products/search.md) | `shopee.products.search` | $0.015 / 次 |
 | 沃尔玛 | [沃尔玛商品搜索](../apis/walmart/products/search.md) | `walmart.products.search` | $0.003 / 次 |
+| Google 搜索 | [Google 购物搜索](../apis/google_search/products/search.md) | `google_search.products.search` | $0.001 / 次 |
 
 ## 每个接口给什么
 
@@ -79,6 +80,7 @@
 - **Temu 商品搜索**：按关键词搜 Temu 商品，一次最多 40 个，含价格、评价数、图片和商品号。
 - **沃尔玛商品搜索**：按关键词搜沃尔玛美国站商品，返回标题、现价和原价、评分和评价数、卖家、图片和商品号，一次约 40 个。
 - **闲鱼商品搜索**：按关键词搜闲鱼在卖的二手商品，一次 20 个，含标价、图片、商品号和链接。
+- **Google 购物搜索**：按关键词搜 Google 购物，返回各家店的商品标题、现价和原价、店铺、评分和评价数、图片和链接，可选 18 个国家，一次最多 10 个，适合比价。
 
 ## 直接跑
 
@@ -104,4 +106,4 @@ npx dataxapi call douyin.shop.products.reviews.list 'id=3846910479511454147' --p
 
 ---
 
-价格是 2026-12-25 的价目。全部接口：[dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-answers)
+价格是 2026-12-27 的价目。全部接口：[dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-answers)

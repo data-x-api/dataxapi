@@ -1,10 +1,10 @@
-# Wan video API API
+# Wan video API
 
-Generate video from a prompt or from first and last frames with Alibaba's Wan 3.0, from 480p to 1080p by version, billed by the second. One object a call; from $0.0500 per second, depending on settings. Errors and timeouts are not charged.
+Generate video from a prompt or from first and last frames with Alibaba's Wan 3.0, 3.0 Prime, HappyWan or HappyWan Prime, from 480p to 1080p by version, billed by the second. One object a call; from $0.0500 per second, depending on settings. Errors and timeouts are not charged.
 
 - Endpoint: `POST https://api.dataxapi.com/v1/wan/videos/generate`
 - ID: `wan.videos.generate`
-- Also known as: AI video generator, video generation, text to video, image to video
+- Also known as: happywan prime, AI video generator, video generation, text to video, image to video
 - Price: $0.0500 / second
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
 - Returns: 1 object, one generated file object
@@ -31,11 +31,11 @@ The first 8 rows of a response recorded 2026-12-19 18:21 UTC.
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `version` | text | Yes | Also accepts 3.0, wan-3.0, 3.0-prime, wan-3.0-prime, wan-happywan. Values: `3_0`, `3_0_prime`, `happywan`. Example: `3_0`. |
+| `version` | text | Yes | Also accepts 3.0, wan-3.0, 3.0-prime, wan-3.0-prime, wan-happywan, happywan-prime, wan-happywan-prime, happywan prime. Values: `3_0`, `3_0_prime`, `happywan`, `happywan_prime`. Example: `3_0`. |
 | `prompt` | text | Yes | Describe the result in up to 4000 characters. Example: `A blue ceramic cup on a plain white table in soft daylight.`. |
 | `resolution` | text |  | Video resolution. Values: `480p`, `720p` (default), `1080p`. Example: `720p`. |
-| `image_urls` | list of text |  | HTTPS URLs or uploaded refs for the first or first and last frames (3_0, happywan). Example: `["https://example.org/image.jpg"]`. |
-| `ratio` | text |  | Aspect ratio 3_0 (16:9), 3_0_prime (16:9, 9:16), happywan (16:9, 9:16). Example: `16:9`. |
+| `image_urls` | list of text |  | HTTPS URLs or uploaded refs for the first or first and last frames (3_0, happywan, happywan_prime). Example: `["https://example.org/image.jpg"]`. |
+| `ratio` | text |  | Aspect ratio 16:9, 9:16. Use auto to match a supported first-frame ratio. Omit for 16:9. Example: `16:9`. |
 | `seconds` | text |  | Whole seconds as an integer or string, default 5. Example: `5`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
@@ -44,7 +44,7 @@ POST the prompt and settings to order. Use repeat for 1 to 20 separately billed 
 
 Videos return a job ID immediately.
 
-GET /v1/jobs/{job_id} for progress. GET each delivered item's result path and download data.item.url.
+GET /v1/jobs/{job_id} for progress. GET each delivered item's result path and download data.item.url. The CLI waits up to 600 seconds by default. To resume with the original key, run dataxapi job --key "$KEY" --wait 600 or replace the order step with dx.jobs.by_key(key) in Python or dx.jobs.byKey(key) in TypeScript.
 
 Save a new Idempotency-Key for each order. If the response is lost, repeat the same request with that key or GET /v1/jobs?idempotency_key=YOUR_KEY. Without a key each request buys a new job. Check the console call log by time and endpoint before sending again.
 
@@ -56,11 +56,15 @@ Choose a local image in the console or POST file bytes to /v1/reference-images w
 
 curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DATAXAPI_API_KEY" -H "Content-Type: image/jpeg" --data-binary @photo.jpg
 
-3_0 · 480p/720p/1080p · 16:9 · 2–15 s · optional first or first and last frames · with frames 5–15 s · 32 min processing limit
+With CLI 1.3.2 or later, run dataxapi upload ./photo.jpg and put the printed reference in image_urls.
+
+3_0 · text only 480p/720p/1080p 2–15 s 16:9 · one first frame 480p/720p/1080p 2–30 s 9:16/16:9 · first and last frames 480p/720p/1080p 5–15 s 16:9 · auto matches the first frame, default 16:9 · 32 min processing limit
 
 3_0_prime · 480p/720p/1080p · 16:9/9:16 · 2–15 s · text only · 32 min processing limit
 
-happywan · 480p/720p/1080p · 16:9/9:16 · 4–45 s · optional first or first and last frames · 32 min processing limit
+happywan · 480p/720p/1080p · 16:9/9:16 · 4–45 s · optional first or first and last frames · auto matches the first frame, default 16:9 · 32 min processing limit
+
+happywan_prime · 480p/720p/1080p · 16:9/9:16 · 4–45 s · optional first or first and last frames · auto matches the first frame, default 16:9 · 32 min processing limit
 
 How long does it take? Usually 2 to 3 minutes.
 
@@ -106,9 +110,9 @@ One object per call: there is nothing to page.
 | A result with data | from $0.0500 per second, depending on settings |
 | Invalid parameters, a failure or a timeout | not charged |
 | Example settings version=3_0 resolution=480p seconds=5 | $0.25 |
-| The most one call can cost | $9 (highest price for one output across all settings) |
+| The most one call can cost | $12.6 (highest price for one output across all settings) |
 
-Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -139,7 +143,7 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 503 | `upstream_busy` | Busy just now; retry shortly | No | Yes |
 | 503 | `capability_paused` | This endpoint is paused | No | Yes |
 | 503 | `overloaded` | The service is busy; retry shortly | No | Yes |
-| 504 | `timeout` | The data did not arrive in time; retry with the same idempotency key | No | Yes |
+| 504 | `timeout` | The data did not arrive in time; retry with the same idempotency key | No | The same Idempotency-Key retrieves the original job. Use a new key only to start a new job after failure. |
 
 [All error codes](https://dataxapi.com/docs/errors/)
 
@@ -162,34 +166,53 @@ curl "https://api.dataxapi.com/v1/wan/videos/generate" \
 ### Python
 
 ```python
-# pip install dataxapi
+# pip install -U dataxapi  # 1.3.2+
+from uuid import uuid4
 from dataxapi import DataXAPI
-
 dx = DataXAPI()  # reads DATAXAPI_API_KEY
-# Quotes, submits and waits. It may take a few minutes.
-job = dx.jobs.run([{"capability": "wan.videos.generate", "params": {"version": "3_0", "prompt": "A blue ceramic cup on a plain white table in soft daylight.", "resolution": "480p", "seconds": "5"}}],
-                  options={"max_price": "0.25"})
-result = dx.calls.result(job["items"][0]["request_id"])
-print(result["data"]["item"])
+key = str(uuid4())
+print(key, flush=True)
+# To resume, replace generate with: job = dx.jobs.by_key("PASTE_PRINTED_KEY")
+job = dx.jobs.generate("wan.videos.generate", {"version":"3_0","prompt":"A blue ceramic cup on a plain white table in soft daylight.","resolution":"480p","seconds":"5"},
+    options={"idempotency_key": key, "max_price": "0.25"})
+print(job["job_id"], job["held"], job["max_charge"], flush=True)
+for item in dx.jobs.wait(job)["items"]:
+    if item["status"] == "delivered":
+        file = item.get("file") or dx.calls.result(item["request_id"])["data"]["item"]
+        print(file["url"])
+    else:
+        print(item["request_id"], item.get("next_step") or item.get("error"))
 ```
 
 ### TypeScript
 
 ```typescript
-// npm i @dataxapi/sdk
+// npm i @dataxapi/sdk@^1.3.2
 import { DataXAPI } from "@dataxapi/sdk";
-
 const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
-// Quotes, submits and waits. It may take a few minutes.
-const job = await dx.jobs.run([{ capability: "wan.videos.generate", params: { version: "3_0", prompt: "A blue ceramic cup on a plain white table in soft daylight.", resolution: "480p", seconds: "5" } }], { maxPrice: "0.25" });
-const result = await dx.calls.result(job.items[0].request_id);
-console.log(result.data);
+const key = crypto.randomUUID();
+console.log(key);
+// To resume, replace generate with: const job = await dx.jobs.byKey("PASTE_PRINTED_KEY");
+const job = await dx.jobs.generate("wan.videos.generate", {"version":"3_0","prompt":"A blue ceramic cup on a plain white table in soft daylight.","resolution":"480p","seconds":"5"},
+  { idempotencyKey: key, maxPrice: "0.25" });
+console.log(job.job_id, job.held, job.max_charge);
+for (const item of (await dx.jobs.wait(job)).items) {
+  if (item.status !== "delivered") {
+    console.error(item.request_id, "next_step" in item ? item.next_step : item.error);
+  } else if (item.file) {
+    console.log(item.file.url);
+  } else {
+    const { data } = await dx.calls.result(item.request_id);
+    if ("item" in data) console.log(data.item?.url);
+  }
+}
 ```
 
 ### CLI
 
 ```bash
-dataxapi call wan.videos.generate version=3_0 'prompt=A blue ceramic cup on a plain white table in soft daylight.' resolution=480p seconds=5 --max-price 0.25 --yes
+KEY=$(uuidgen) && echo "$KEY" &&
+dataxapi call wan.videos.generate version=3_0 'prompt=A blue ceramic cup on a plain white table in soft daylight.' resolution=480p seconds=5 --direct --idempotency-key "$KEY" --max-price 0.25
 ```
 
 ### MCP
@@ -300,7 +323,7 @@ An example written to the specification, not a recorded response.
   "retry_after_seconds": null,
   "param": null,
   "problems": [
-    "version: 3_0 / 3.0 / wan-3.0, 3_0_prime / 3.0-prime / wan-3.0-prime, happywan / wan-happywan"
+    "version: 3_0 / 3.0 / wan-3.0, 3_0_prime / 3.0-prime / wan-3.0-prime, happywan / wan-happywan, happywan_prime / happywan-prime / wan-happywan-prime / happywan prime"
   ],
   "docs_url": "https://dataxapi.com/docs/errors#invalid_params"
 }
@@ -363,9 +386,9 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's AI images and video data. The same key also works for: Social media, Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate.
+Part of DataXAPI's AI images and video data. The same key also works for: Social media, Creators, Ads, E-commerce, Web search and scraping, SEO and website traffic, AI search and GEO, Apps and reviews, Jobs and real estate.
 
-The same thing on other platforms: [Seedance API](https://dataxapi.com/apis/seedance/videos/generate/), [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate/), [PixVerse API](https://dataxapi.com/apis/pixverse/videos/generate/), [Kling API](https://dataxapi.com/apis/kling/videos/generate/)
+The same thing on other platforms: [Seedance API](https://dataxapi.com/apis/seedance/videos/generate/), [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate/), [MAGI-2 video API](https://dataxapi.com/apis/magi/videos/generate/), [PixVerse API](https://dataxapi.com/apis/pixverse/videos/generate/), [Kling API](https://dataxapi.com/apis/kling/videos/generate/)
 
 More AI images and video data on other platforms: [GPT Image API](https://dataxapi.com/apis/gpt_image/images/generate/), [Nano Banana API](https://dataxapi.com/apis/nano_banana/images/generate/), [Seedream API](https://dataxapi.com/apis/seedream/images/generate/)
 
@@ -375,7 +398,7 @@ Related: [AI images and video data](https://dataxapi.com/categories/ai-generatio
 
 ## Questions
 
-### How much does the Wan video API API cost?
+### How much does the Wan video API cost?
 
 from $0.0500 per second, depending on settings. One output with the example settings costs $0.25.
 
@@ -385,4 +408,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/wan/videos/generate/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/wan/videos/generate/)

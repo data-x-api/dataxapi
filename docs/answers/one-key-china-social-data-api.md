@@ -1,6 +1,6 @@
 # China social media data API: one key for Xiaohongshu, Douyin, WeChat
 
-Four things decide an aggregated API: whether it covers the platforms, whether its responses share one shape, how it charges, and whether an AI can use it. DataXAPI puts Xiaohongshu, Douyin, WeChat Official Accounts, Channels and Search, Bilibili, Kuaishou, Weibo, Zhihu and global platforms on one key, 400+ endpoints in one response shape, paid per call, usable from Claude, Cursor and ChatGPT. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
+Four things decide an aggregated API: whether it covers the platforms, whether its responses share one shape, how it charges, and whether an AI can use it. DataXAPI puts Xiaohongshu, Douyin, WeChat Official Accounts, Channels and Search, Bilibili, Kuaishou, Weibo, Zhihu and global platforms on one key, 500+ endpoints in one response shape, paid per call, usable from Claude, Cursor and ChatGPT. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -80,4 +80,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/one-key-china-social-data-api/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/one-key-china-social-data-api/

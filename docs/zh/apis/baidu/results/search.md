@@ -1,20 +1,20 @@
 # 百度搜索结果 API
 
-按关键词取百度网页搜索结果：名次、标题、链接、摘要，并标明每条是广告还是自然结果。每次约 10 条，最多 30 条；$0.0050 一次。出错和超时不收费。
+按关键词取百度网页搜索第一页的结果：名次、标题、链接和摘要，一般 4 到 8 秒返回。每次最多 10 条；$0.0050 一次。出错和超时不收费。
 
-- 地址：`POST https://api.dataxapi.com/v1/baidu/results/search`
+- 地址：`GET / POST https://api.dataxapi.com/v1/baidu/results/search`
 - 编号：`baidu.results.search`
 - 也叫：百度搜索、百度自然排名、百度搜索结果
 - 价格：$0.0050 / 次
 - 当前状态不写在这一页上（页面是快照），实时读：`GET https://api.dataxapi.com/v1/catalog/status`
-- 返回：每页最多 30 条, 一次给全，不翻页
-- 返回带类型的搜索结果，预览结构，以后可能调整
+- 返回：每页 10 条, 一次给全，不翻页
+- 返回带名次的搜索结果，预览结构，以后可能调整
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=baidu.results.search&params=%7B%22query%22%3A%22ceramic+pour+over%22%7D)
 - 英文名：[Baidu search results API](https://dataxapi.com/apis/baidu/results/search/)
 
 ## 能拿到什么
 
-数字、价格和日期录制于 2026-12-17 23:41 UTC，名称和文字为示意。
+数字、价格和日期录制于 2026-12-26 08:57 UTC，名称和文字为示意。
 
 | 字段 | 内容 |
 | --- | --- |
@@ -30,11 +30,9 @@
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
-这个接口只用 POST，参数放在 JSON 请求体里。
-
 ## 返回字段
 
-`data.items` 是带类型的搜索结果对象的列表。预览：结构可能调整，改之前会公告。
+`data.items` 是带名次的搜索结果对象的列表。预览：结构可能调整，改之前会公告。
 
 返回分三档：精简 `compact`（最常用的字段，长文本截短）、标准 `standard`（默认，全部标准字段）、完整 `full`（再加 `ext`，也就是这个平台特有的字段）。字段从表里写的那一档起出现，更大的档位也带。
 
@@ -42,7 +40,6 @@
 | --- | --- | --- | --- | --- |
 | `url` | 链接 | 链接。 | `compact` | 有 |
 | `title` | 文本 | 标题。 | `compact` | 有 |
-| `kind` | 文本 | 自然结果 organic 或广告 paid。取值：`organic`、`paid`。 | `compact` | 有 |
 | `position` | 整数 | 原页绝对位置，含未列出的板块。 | `compact` | 有 |
 | `snippet` | 文本 | 摘要。 | `standard` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
@@ -51,11 +48,11 @@
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 225 B、`standard` 495 B、`full` 495 B（按 2026-12-17 23:41 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 178 B、`standard` 678 B、`full` 678 B（按 2026-12-26 08:57 UTC 录下的那次返回量的）。
 
 ## 翻页
 
-每页约 10 条，最多 30 条。每页条数由平台决定，不收 `limit`。
+每页 10 条。每页条数由平台决定，不收 `limit`。
 
 一次给全，不发游标。
 
@@ -67,7 +64,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0050 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-27 06:22 UTC，按价目版本 184，2026-12-27 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -109,31 +106,8 @@
 ### cURL
 
 ```bash
-# Runs as it is in bash or zsh, with jq installed
-# 1. Quote it: free, answers with a quote_ref
-QUOTE_REF=$(curl -s "https://api.dataxapi.com/v1/jobs/quote" \
-  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"items":[{"capability":"baidu.results.search","params":{"query":"ceramic pour over"}}]}' | jq -r .data.quote_ref)
-
-# 2. Submit the quote_ref: answers with a job_id at once
-JOB_ID=$(curl -s "https://api.dataxapi.com/v1/baidu/results/search" \
-  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -H "Idempotency-Key: $(uuidgen)" \
-  -H "X-Max-Price: 0.005" \
-  -d "{\"quote_ref\":\"$QUOTE_REF\"}" | jq -r .data.job_id)
-
-# 3. Read the job every 5 seconds until it is done
-while :; do
-  JOB=$(curl -s "https://api.dataxapi.com/v1/jobs/$JOB_ID" \
-    -H "Authorization: Bearer $DATAXAPI_API_KEY")
-  case $(printf '%s' "$JOB" | jq -r .data.status) in queued|running) sleep 5 ;; *) break ;; esac
-done
-
-# 4. Read the result by the item's request_id: it is in data.items
-REQUEST_ID=$(printf '%s' "$JOB" | jq -r '.data.items[0].request_id')
-curl "https://api.dataxapi.com/v1/calls/$REQUEST_ID/result" \
+curl -G "https://api.dataxapi.com/v1/baidu/results/search" \
+  --data-urlencode "query=ceramic pour over" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY"
 ```
 
@@ -144,10 +118,7 @@ curl "https://api.dataxapi.com/v1/calls/$REQUEST_ID/result" \
 from dataxapi import DataXAPI
 
 dx = DataXAPI()  # reads DATAXAPI_API_KEY
-# Quotes, submits and waits. It may take a few minutes.
-job = dx.jobs.run([{"capability": "baidu.results.search", "params": {"query": "ceramic pour over"}}],
-                  options={"max_price": "0.005"})
-result = dx.calls.result(job["items"][0]["request_id"])
+result = dx.baidu.results.search(query="ceramic pour over")
 print(result["data"]["items"])
 ```
 
@@ -158,16 +129,14 @@ print(result["data"]["items"])
 import { DataXAPI } from "@dataxapi/sdk";
 
 const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
-// Quotes, submits and waits. It may take a few minutes.
-const job = await dx.jobs.run([{ capability: "baidu.results.search", params: { query: "ceramic pour over" } }], { maxPrice: "0.005" });
-const result = await dx.calls.result(job.items[0].request_id);
-console.log(result.data);
+const result = await dx.baidu.results.search({ query: "ceramic pour over" });
+console.log(result.data.items);
 ```
 
 ### 命令行
 
 ```bash
-dataxapi call baidu.results.search 'query=ceramic pour over' --max-price 0.005 --yes
+dataxapi call baidu.results.search 'query=ceramic pour over'
 ```
 
 ### MCP
@@ -192,9 +161,9 @@ dataxapi call baidu.results.search 'query=ceramic pour over' --max-price 0.005 -
 
 ### 200
 
-取自 2026-12-17 23:41 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
+取自 2026-12-26 08:57 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 6.2 KB（精简 3.0 KB，完整 6.2 KB）。
+返回大小：标准档 5.7 KB（精简 1.8 KB，完整 5.7 KB）。
 
 ```jsonc
 {
@@ -205,24 +174,23 @@ dataxapi call baidu.results.search 'query=ceramic pour over' --max-price 0.005 -
       {
         "url": "https://www.dataxapi.com/examples/1819531838984850",
         "title": "ceramic pour over入门指南：一篇讲清楚",
-        "kind": "paid",
         "position": 1,
         "snippet": "把ceramic pour over从头到尾讲清楚，看完少走弯路"
       },
-      // … 另有 11 条
+      // … 另有 7 条
     ]
   },
   "page": {
     "next_cursor": null,
     "cursor_expires_at": null,
     "has_more": false,
-    "returned": 12
+    "returned": 8
   },
   "warnings": [],
   "meta": {
     "capability": "baidu.results.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:41:08.000Z",
+    "fetched_at": "2026-12-26T08:57:14.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
@@ -237,7 +205,7 @@ dataxapi call baidu.results.search 'query=ceramic pour over' --max-price 0.005 -
 
 ### 空结果
 
-取自 2026-12-17 23:42 UTC 录下的真实返回。请求号和余额是示意。
+取自 2026-12-26 09:01 UTC 录下的真实返回。请求号和余额是示意。
 
 返回大小：标准档 403 B（精简 403 B，完整 403 B）。
 
@@ -256,11 +224,15 @@ dataxapi call baidu.results.search 'query=ceramic pour over' --max-price 0.005 -
   "meta": {
     "capability": "baidu.results.search",
     "result_status": "empty",
-    "fetched_at": "2026-12-17T23:42:20.685Z",
+    "fetched_at": "2026-12-26T09:01:36.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.005",
+      "currency": "USD",
+      "balance_after": "9.995"
+    }
   }
 }
 ```
@@ -341,15 +313,15 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 搜索与 SEO 数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
+这是 DataXAPI 网页搜索与抓取数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、SEO 与网站流量、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
-其他平台的搜索与 SEO 数据：[网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get/)、[网页 HTML 抓取](https://dataxapi.com/zh/apis/web/html/get/)、[整站网页正文抓取](https://dataxapi.com/zh/apis/web/pages/list/)、[网站链接发现](https://dataxapi.com/zh/apis/web/urls/list/)、[全网搜索](https://dataxapi.com/zh/apis/web/results/search/)、[DuckDuckGo 搜索结果](https://dataxapi.com/zh/apis/duckduckgo/results/search/)、[Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search/)、[Google 搜索并读取网页正文](https://dataxapi.com/zh/apis/google_search/sources/search/)、[Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search/)、[Google 搜索联想词](https://dataxapi.com/zh/apis/google_search/keywords/related/)、[Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search/)、[Google 学术搜索](https://dataxapi.com/zh/apis/google_search/scholar/search/)、[Google 专利搜索](https://dataxapi.com/zh/apis/google_search/patents/search/)、[Google 本地商户结果](https://dataxapi.com/zh/apis/google_search/local_results/search/)、[Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search/)、[Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history/)、[Similarweb 网站流量估算](https://dataxapi.com/zh/apis/similarweb/sites/metrics/)、[域名权重与自然流量](https://dataxapi.com/zh/apis/seo/domains/metrics/)、[域名外链列表](https://dataxapi.com/zh/apis/seo/domains/backlinks/list/)、[网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list/)、[关键词拓展与难度](https://dataxapi.com/zh/apis/seo/keywords/related/)、[Google 搜索结果整页（SERP）](https://dataxapi.com/zh/apis/google_search/full/results/search/)、[必应搜索结果整页（SERP）](https://dataxapi.com/zh/apis/bing/full/results/search/)、[Naver 搜索结果](https://dataxapi.com/zh/apis/naver/results/search/)、[雅虎搜索结果](https://dataxapi.com/zh/apis/yahoo/results/search/)、[网页整页长截图](https://dataxapi.com/zh/apis/web/screenshots/get/)、[Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list/)、[AI 提问量估算](https://dataxapi.com/zh/apis/ai_search/keywords/volume/get/)、[Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get/)
+其他平台的网页搜索与抓取数据：[网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get/)、[网页 HTML 抓取](https://dataxapi.com/zh/apis/web/html/get/)、[整站网页正文抓取](https://dataxapi.com/zh/apis/web/pages/list/)、[网站链接发现](https://dataxapi.com/zh/apis/web/urls/list/)、[全网搜索](https://dataxapi.com/zh/apis/web/results/search/)、[DuckDuckGo 搜索结果](https://dataxapi.com/zh/apis/duckduckgo/results/search/)、[Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search/)、[Google 搜索并读取网页正文](https://dataxapi.com/zh/apis/google_search/sources/search/)、[Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search/)、[Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search/)、[Google 学术搜索](https://dataxapi.com/zh/apis/google_search/scholar/search/)、[Google 专利搜索](https://dataxapi.com/zh/apis/google_search/patents/search/)、[Google 本地商户结果](https://dataxapi.com/zh/apis/google_search/local_results/search/)、[Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search/)、[Google 航班搜索](https://dataxapi.com/zh/apis/google_search/flights/search/)、[Google 航班价格日历](https://dataxapi.com/zh/apis/google_search/flights/calendar/list/)、[Google 酒店搜索](https://dataxapi.com/zh/apis/google_search/hotels/search/)、[Google 酒店详情与报价](https://dataxapi.com/zh/apis/google_search/hotels/get/)、[Google 搜索结果整页（SERP）](https://dataxapi.com/zh/apis/google_search/full/results/search/)、[必应搜索结果整页（SERP）](https://dataxapi.com/zh/apis/bing/full/results/search/)、[Naver 搜索结果](https://dataxapi.com/zh/apis/naver/results/search/)、[雅虎搜索结果](https://dataxapi.com/zh/apis/yahoo/results/search/)、[网页整页长截图](https://dataxapi.com/zh/apis/web/screenshots/get/)、[Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list/)、[批量读网页并只取相关段落](https://dataxapi.com/zh/apis/web/pages/passages/list/)、[按字段抽取网页数据](https://dataxapi.com/zh/apis/web/pages/records/list/)、[必应网页搜索结果](https://dataxapi.com/zh/apis/bing/results/search/)、[Google 视频搜索](https://dataxapi.com/zh/apis/google_search/videos/search/)
 
-百度的接口：[百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search/)、[百度 AI 搜索回答](https://dataxapi.com/zh/apis/baidu/answers/get/)
+百度的接口：[百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search/)、[百度指数（一个词一天）](https://dataxapi.com/zh/apis/baidu/keywords/index/get/)、[百度 AI 搜索回答](https://dataxapi.com/zh/apis/baidu/answers/get/)
 
 怎么做和常见问题：[百度搜索结果有没有 API？官方接口和取排名的区别](https://dataxapi.com/zh/answers/baidu-search-results-api/)
 
-相关：[百度的全部接口](https://dataxapi.com/zh/apis/baidu/)、[搜索与 SEO 数据](https://dataxapi.com/zh/categories/search-seo/)、[带类型的搜索结果对象的字段](https://dataxapi.com/zh/docs/objects/ranked_link/)
+相关：[百度的全部接口](https://dataxapi.com/zh/apis/baidu/)、[网页搜索与抓取数据](https://dataxapi.com/zh/categories/web-search/)、[带名次的搜索结果对象的字段](https://dataxapi.com/zh/docs/objects/ranked_link/)
 
 ## 常见问题
 
@@ -363,8 +335,8 @@ $0.0050 一次。单次最高扣费 $0.0050。
 
 ### 一次返回多少条？怎么翻页？
 
-每页约 10 条，最多 30 条。每页条数由平台决定，不收 limit。一次给全，不发游标。
+每页 10 条。每页条数由平台决定，不收 limit。一次给全，不发游标。
 
 ---
 
-最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/baidu/results/search/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/apis/baidu/results/search/)

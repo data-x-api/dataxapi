@@ -1,6 +1,6 @@
-# Search result with placement（带类型的搜索结果）对象
+# Search result with its position（带名次的搜索结果）对象
 
-Search result with placement（带类型的搜索结果）对象有 5 个字段，由百度的 1 个接口返回。每次调用 $0.0050。它是预览结构，之后可能调整。
+Search result with its position（带名次的搜索结果）对象有 4 个字段，由百度的 1 个接口返回。每次调用 $0.0050。它是预览结构，之后可能调整。
 
 给机器读：[ranked_link schema](https://dataxapi.com/openapi.json#/components/schemas/ranked_link)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -12,27 +12,25 @@ Search result with placement（带类型的搜索结果）对象有 5 个字段�
 | --- | --- | --- | --- |
 | `url` | 链接 | `compact` | 链接 |
 | `title` | 文本 | `compact` | 标题 |
-| `kind` | 文本 | `compact` | 自然结果 organic 或广告 paid：`organic`、`paid` |
 | `position` | 整数 | `compact` | 原页绝对位置，含未列出的板块 |
 | `snippet` | 文本 | `standard` | 摘要 |
 
-## 返回 Search result with placement（带类型的搜索结果）的接口
+## 返回 Search result with its position（带名次的搜索结果）的接口
 
 ### 百度
 
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search.md) | `POST /v1/baidu/results/search` | 带类型的搜索结果列表 | $0.0050 / 次 |
+| [百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search.md) | `GET /v1/baidu/results/search` | 带名次的搜索结果列表 | $0.0050 / 次 |
 
 ## 示例
 
-`baidu.results.search` 返回的一条，录制于 2026-12-17 23:41 UTC。名字、正文和编号是示例，链接也是；数字是原样。
+`baidu.results.search` 返回的一条，录制于 2026-12-26 08:57 UTC。名字、正文和编号是示例，链接也是；数字是原样。
 
 ```jsonc
 {
   "url": "https://www.dataxapi.com/examples/1819531838984850",
   "title": "ceramic pour over入门指南：一篇讲清楚",
-  "kind": "paid",
   "position": 1,
   "snippet": "把ceramic pour over从头到尾讲清楚，看完少走弯路"
 }
@@ -50,4 +48,4 @@ Search result with placement（带类型的搜索结果）对象有 5 个字段�
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/ranked_link/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/ranked_link/)

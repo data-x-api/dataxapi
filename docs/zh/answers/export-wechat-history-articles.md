@@ -54,6 +54,12 @@ python3 export.py 公众号名字 --all --max-spend 5 --yes
 
 装了 uv 的不用下载代码，把 `python3 export.py` 换成 `uvx wechat-article-export`，后面照写，Key 放在当前文件夹的 `.env` 里。
 
+## 目录有 39 行，为什么只看见 3 篇全文？
+
+先在 DataXAPI 的 `data-x-api/wechat-article-export` 项目里，按上面的命令查目录。导出中断后，打开 `index.csv`，把有目录、已有非空正文、还没取、原链打不开分开数。留在原目录，用原来的账号和参数续跑。缺正文的先点原链核实，单独记下打不开的，不要把它们算成已存。
+
+我们用 2026 年 11 月 27 日的接口返回核过一次。一个号取一页目录有 39 行，只选前 3 条链接取正文，按文章编号对上了 3 篇，另 36 篇没取。目录加三篇共 $0.08。三条链接在目录和详情里的写法都不同，直接比网址会错报 3 篇缺失。
+
 ## 导出 500 篇要花多少钱
 
 按每页约 10 篇算，取 500 篇的列表约 50 次，每次 $0.02，约 $1。500 篇全文每次 $0.02，$10；互动数每次 $0.02，再 $10。全要约 $21，只要标题和链接约 $1。一页常常不止 10 篇，列表这部分可能更少。
@@ -132,4 +138,4 @@ npx dataxapi call wechat.accounts.search 'query=36氪' --pages 5 --max-spend 0.1
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-wechat-history-articles/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-wechat-history-articles/

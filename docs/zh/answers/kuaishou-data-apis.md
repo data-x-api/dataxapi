@@ -28,6 +28,19 @@
 | 八爪鱼 | 通用网页采集器，配置规则或用模板 | 有免费版 | 导出表格；团队版列有接口 |
 | DataXAPI | 快手视频、评论、账号、热榜、热卖商品的原始数据 | 作品详情和评论一次 $0.002，视频搜索一页 $0.02 | 表格、数据库或 AI 助手 |
 
+## 用快手搜到两家户外店，能直接比较它们的表现吗？
+
+2026 年 12 月 25 日，用 DataXAPI 的 `kuaishou.videos.search` 搜“露营装备”，选近一周、最多点赞。一页 $0.02，取到 10 条。按作者编号分组、作品编号去重，下面两家各出现一次。表里是这页能看到的作品，只有一条时，中位数就等于这条的点赞数。
+
+要看两家近 30 天的表现，把各自的 `author.id` 交给 `kuaishou.users.videos.list`，按最新各取一页共 $0.04。按发布日期筛同一段时间，没到起始日就用游标继续取，每页 $0.02。遇到置顶旧作别提前停。缺页就注明只算了几页，别拿一条作品给店铺排名。
+
+多条作品怎么算？12 月 24 日实测“央视新闻”最新一页，20 条都在近 30 天内。把点赞数从小到大排，中间两条分别是 40,180 和 40,465 赞，取平均得 40,322.5 赞。[这一页最高的一条](https://www.kuaishou.com/short-video/3xm5spw5heaskck)有 396,566 赞，单看它会高估平时的表现。
+
+| 户外店 | 页内作品数 | 点赞中位数 | 最高赞作品 |
+| --- | --- | --- | --- |
+| 山鹰户外用品工厂店 | 1 | 2 | [烧烤点火](https://www.kuaishou.com/short-video/3xayvncm6dhtgka) |
+| 北山狼户外旗舰店 | 1 | 1 | [露营猛火炉](https://www.kuaishou.com/short-video/3x3vbzcsp42zu8c) |
+
 ## 快手有官方 API 吗？
 
 有。快手开放平台要先做资质认证，填公司、法人和管理员信息，审核通过才能建应用。视频接口（`/openapi/photo/list`、`/openapi/photo/info`）读的是授权用户自己的视频，一页最多 200 条；我们在它的文档里没有找到评论或搜索接口。
@@ -104,4 +117,4 @@ npx dataxapi call kuaishou.videos.search 'query=露营装备' --pages 5 --max-sp
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kuaishou-data-apis/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kuaishou-data-apis/

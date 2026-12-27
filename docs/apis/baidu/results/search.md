@@ -1,20 +1,20 @@
 # Baidu search results API
 
-Get Baidu's web results for a query: position, title, link and snippet, each marked as an ad or organic. About 10 items a call, 30 at most; $0.0050 per call. Errors and timeouts are not charged.
+Get the first page of Baidu's web results for a query: position, title, link and snippet, usually in 4 to 8 seconds. Up to 10 items a call; $0.0050 per call. Errors and timeouts are not charged.
 
-- Endpoint: `POST https://api.dataxapi.com/v1/baidu/results/search`
+- Endpoint: `GET / POST https://api.dataxapi.com/v1/baidu/results/search`
 - ID: `baidu.results.search`
 - Also known as: Baidu search, Baidu SERP
 - Price: $0.0050 / call
 - Live status is not on this page, which is a snapshot. Read it with `GET https://api.dataxapi.com/v1/catalog/status`
-- Returns: up to 30 a page, everything in one answer, no paging
-- Returns search result with placement, a preview structure that may still change
+- Returns: 10 a page, everything in one answer, no paging
+- Returns search result with its position, a preview structure that may still change
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=baidu.results.search&params=%7B%22query%22%3A%22ceramic+pour+over%22%7D)
 - In Chinese: [百度搜索结果 API](https://dataxapi.com/zh/apis/baidu/results/search/)
 
 ## What you get
 
-Figures, prices and dates recorded 2026-12-17 23:41 UTC. Names and texts are written for the example.
+Figures, prices and dates recorded 2026-12-26 08:57 UTC. Names and texts are written for the example.
 
 | Field | Content |
 | --- | --- |
@@ -30,11 +30,9 @@ Figures, prices and dates recorded 2026-12-17 23:41 UTC. Names and texts are wri
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
-Every request to this endpoint is a POST, with its parameters in the JSON body.
-
 ## Returned fields
 
-`data.items` is a list of search result with placement objects. Preview: the structure may change, announced beforehand.
+`data.items` is a list of search result with its position objects. Preview: the structure may change, announced beforehand.
 
 Three views: `compact` (the most used fields, long text cut short), `standard` (the default: every standard field) and `full` (adds `ext`, the platform's own fields). A field is in the view named and in every larger one.
 
@@ -42,7 +40,6 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | --- | --- | --- | --- | --- |
 | `url` | link | Link. | `compact` | Yes |
 | `title` | text | Title. | `compact` | Yes |
-| `kind` | text | Organic or paid placement. Values: `organic`, `paid`. | `compact` | Yes |
 | `position` | integer | Absolute rank including omitted blocks. | `compact` | Yes |
 | `snippet` | text | Snippet. | `standard` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
@@ -51,11 +48,11 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 225 B, `standard` 495 B, `full` 495 B (measured on the response recorded 2026-12-17 23:41 UTC).
+Typical size of one item: `compact` 178 B, `standard` 678 B, `full` 678 B (measured on the response recorded 2026-12-26 08:57 UTC).
 
 ## Paging
 
-About 10 items a page, 30 at most. The page size is the platform's; `limit` is not accepted.
+10 items a page. The page size is the platform's; `limit` is not accepted.
 
 Everything comes in one page; no cursor is issued.
 
@@ -67,7 +64,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0050 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -109,31 +106,8 @@ The key is read from the environment; no key is ever written into a page.
 ### cURL
 
 ```bash
-# Runs as it is in bash or zsh, with jq installed
-# 1. Quote it: free, answers with a quote_ref
-QUOTE_REF=$(curl -s "https://api.dataxapi.com/v1/jobs/quote" \
-  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"items":[{"capability":"baidu.results.search","params":{"query":"ceramic pour over"}}]}' | jq -r .data.quote_ref)
-
-# 2. Submit the quote_ref: answers with a job_id at once
-JOB_ID=$(curl -s "https://api.dataxapi.com/v1/baidu/results/search" \
-  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -H "Idempotency-Key: $(uuidgen)" \
-  -H "X-Max-Price: 0.005" \
-  -d "{\"quote_ref\":\"$QUOTE_REF\"}" | jq -r .data.job_id)
-
-# 3. Read the job every 5 seconds until it is done
-while :; do
-  JOB=$(curl -s "https://api.dataxapi.com/v1/jobs/$JOB_ID" \
-    -H "Authorization: Bearer $DATAXAPI_API_KEY")
-  case $(printf '%s' "$JOB" | jq -r .data.status) in queued|running) sleep 5 ;; *) break ;; esac
-done
-
-# 4. Read the result by the item's request_id: it is in data.items
-REQUEST_ID=$(printf '%s' "$JOB" | jq -r '.data.items[0].request_id')
-curl "https://api.dataxapi.com/v1/calls/$REQUEST_ID/result" \
+curl -G "https://api.dataxapi.com/v1/baidu/results/search" \
+  --data-urlencode "query=ceramic pour over" \
   -H "Authorization: Bearer $DATAXAPI_API_KEY"
 ```
 
@@ -144,10 +118,7 @@ curl "https://api.dataxapi.com/v1/calls/$REQUEST_ID/result" \
 from dataxapi import DataXAPI
 
 dx = DataXAPI()  # reads DATAXAPI_API_KEY
-# Quotes, submits and waits. It may take a few minutes.
-job = dx.jobs.run([{"capability": "baidu.results.search", "params": {"query": "ceramic pour over"}}],
-                  options={"max_price": "0.005"})
-result = dx.calls.result(job["items"][0]["request_id"])
+result = dx.baidu.results.search(query="ceramic pour over")
 print(result["data"]["items"])
 ```
 
@@ -158,16 +129,14 @@ print(result["data"]["items"])
 import { DataXAPI } from "@dataxapi/sdk";
 
 const dx = new DataXAPI(); // reads DATAXAPI_API_KEY
-// Quotes, submits and waits. It may take a few minutes.
-const job = await dx.jobs.run([{ capability: "baidu.results.search", params: { query: "ceramic pour over" } }], { maxPrice: "0.005" });
-const result = await dx.calls.result(job.items[0].request_id);
-console.log(result.data);
+const result = await dx.baidu.results.search({ query: "ceramic pour over" });
+console.log(result.data.items);
 ```
 
 ### CLI
 
 ```bash
-dataxapi call baidu.results.search 'query=ceramic pour over' --max-price 0.005 --yes
+dataxapi call baidu.results.search 'query=ceramic pour over'
 ```
 
 ### MCP
@@ -192,9 +161,9 @@ Add this to your MCP client, then ask your agent to call `baidu.results.search`.
 
 ### 200
 
-From a response recorded 2026-12-17 23:41 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
+From a response recorded 2026-12-26 08:57 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 6.2 KB in the standard view (3.0 KB compact, 6.2 KB full).
+Size as sent: 5.7 KB in the standard view (1.8 KB compact, 5.7 KB full).
 
 ```jsonc
 {
@@ -205,24 +174,23 @@ Size as sent: 6.2 KB in the standard view (3.0 KB compact, 6.2 KB full).
       {
         "url": "https://www.dataxapi.com/examples/1819531838984850",
         "title": "ceramic pour over入门指南：一篇讲清楚",
-        "kind": "paid",
         "position": 1,
         "snippet": "把ceramic pour over从头到尾讲清楚，看完少走弯路"
       },
-      // … 11 more
+      // … 7 more
     ]
   },
   "page": {
     "next_cursor": null,
     "cursor_expires_at": null,
     "has_more": false,
-    "returned": 12
+    "returned": 8
   },
   "warnings": [],
   "meta": {
     "capability": "baidu.results.search",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:41:08.000Z",
+    "fetched_at": "2026-12-26T08:57:14.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
@@ -237,7 +205,7 @@ Size as sent: 6.2 KB in the standard view (3.0 KB compact, 6.2 KB full).
 
 ### Empty
 
-From a response recorded 2026-12-17 23:42 UTC. The request ID and balance are made up.
+From a response recorded 2026-12-26 09:01 UTC. The request ID and balance are made up.
 
 Size as sent: 403 B in the standard view (403 B compact, 403 B full).
 
@@ -256,11 +224,15 @@ Size as sent: 403 B in the standard view (403 B compact, 403 B full).
   "meta": {
     "capability": "baidu.results.search",
     "result_status": "empty",
-    "fetched_at": "2026-12-17T23:42:20.685Z",
+    "fetched_at": "2026-12-26T09:01:36.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
-    "billing": { "amount": "0", "currency": "USD", "balance_after": "10" }
+    "billing": {
+      "amount": "0.005",
+      "currency": "USD",
+      "balance_after": "9.995"
+    }
   }
 }
 ```
@@ -341,15 +313,15 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Search and SEO data. The same key also works for: Social media, Creators, Ads, E-commerce, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
+Part of DataXAPI's Web search and scraping data. The same key also works for: Social media, Creators, Ads, E-commerce, SEO and website traffic, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
-More Search and SEO data on other platforms: [URL to Markdown](https://dataxapi.com/apis/web/pages/get/), [Web page HTML](https://dataxapi.com/apis/web/html/get/), [Site crawl](https://dataxapi.com/apis/web/pages/list/), [Site URL discovery](https://dataxapi.com/apis/web/urls/list/), [Web search](https://dataxapi.com/apis/web/results/search/), [DuckDuckGo search results](https://dataxapi.com/apis/duckduckgo/results/search/), [Brave search results](https://dataxapi.com/apis/brave/results/search/), [Google search with page text](https://dataxapi.com/apis/google_search/sources/search/), [Google search results](https://dataxapi.com/apis/google_search/results/search/), [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related/), [Google Images search](https://dataxapi.com/apis/google_search/images/search/), [Google Scholar search](https://dataxapi.com/apis/google_search/scholar/search/), [Google Patents search](https://dataxapi.com/apis/google_search/patents/search/), [Google local results](https://dataxapi.com/apis/google_search/local_results/search/), [Google News search](https://dataxapi.com/apis/google_search/news/search/), [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history/), [Similarweb website traffic](https://dataxapi.com/apis/similarweb/sites/metrics/), [Domain rating and organic traffic](https://dataxapi.com/apis/seo/domains/metrics/), [Backlinks of a domain](https://dataxapi.com/apis/seo/domains/backlinks/list/), [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list/), [Keyword ideas and difficulty](https://dataxapi.com/apis/seo/keywords/related/), [Google SERP](https://dataxapi.com/apis/google_search/full/results/search/), [Bing SERP](https://dataxapi.com/apis/bing/full/results/search/), [Naver search results](https://dataxapi.com/apis/naver/results/search/), [Yahoo search results](https://dataxapi.com/apis/yahoo/results/search/), [Full-page screenshot](https://dataxapi.com/apis/web/screenshots/get/), [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list/), [AI search volume](https://dataxapi.com/apis/ai_search/keywords/volume/get/), [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get/)
+More Web search and scraping data on other platforms: [URL to Markdown](https://dataxapi.com/apis/web/pages/get/), [Web page HTML](https://dataxapi.com/apis/web/html/get/), [Site crawl](https://dataxapi.com/apis/web/pages/list/), [Site URL discovery](https://dataxapi.com/apis/web/urls/list/), [Web search](https://dataxapi.com/apis/web/results/search/), [DuckDuckGo search results](https://dataxapi.com/apis/duckduckgo/results/search/), [Brave search results](https://dataxapi.com/apis/brave/results/search/), [Google search with page text](https://dataxapi.com/apis/google_search/sources/search/), [Google search results](https://dataxapi.com/apis/google_search/results/search/), [Google Images search](https://dataxapi.com/apis/google_search/images/search/), [Google Scholar search](https://dataxapi.com/apis/google_search/scholar/search/), [Google Patents search](https://dataxapi.com/apis/google_search/patents/search/), [Google local results](https://dataxapi.com/apis/google_search/local_results/search/), [Google News search](https://dataxapi.com/apis/google_search/news/search/), [Google Flights search](https://dataxapi.com/apis/google_search/flights/search/), [Google Flights price calendar](https://dataxapi.com/apis/google_search/flights/calendar/list/), [Google Hotels search](https://dataxapi.com/apis/google_search/hotels/search/), [Google hotel details and offers](https://dataxapi.com/apis/google_search/hotels/get/), [Google SERP](https://dataxapi.com/apis/google_search/full/results/search/), [Bing SERP](https://dataxapi.com/apis/bing/full/results/search/), [Naver search results](https://dataxapi.com/apis/naver/results/search/), [Yahoo search results](https://dataxapi.com/apis/yahoo/results/search/), [Full-page screenshot](https://dataxapi.com/apis/web/screenshots/get/), [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list/), [Relevant passages from many pages](https://dataxapi.com/apis/web/pages/passages/list/), [Extract fields from a web page](https://dataxapi.com/apis/web/pages/records/list/), [Bing web results](https://dataxapi.com/apis/bing/results/search/), [Google Videos search](https://dataxapi.com/apis/google_search/videos/search/)
 
-Baidu endpoints: [Baidu search results](https://dataxapi.com/apis/baidu/results/search/), [Baidu AI Search answers](https://dataxapi.com/apis/baidu/answers/get/)
+Baidu endpoints: [Baidu search results](https://dataxapi.com/apis/baidu/results/search/), [Baidu Index of a keyword for one day](https://dataxapi.com/apis/baidu/keywords/index/get/), [Baidu AI Search answers](https://dataxapi.com/apis/baidu/answers/get/)
 
 How-to guides and answers: [Baidu search results API: the official one and rankings](https://dataxapi.com/answers/baidu-search-results-api/)
 
-Related: [All Baidu endpoints](https://dataxapi.com/apis/baidu/), [Search and SEO data](https://dataxapi.com/categories/search-seo/), [The search result with placement object's fields](https://dataxapi.com/docs/objects/ranked_link/)
+Related: [All Baidu endpoints](https://dataxapi.com/apis/baidu/), [Web search and scraping data](https://dataxapi.com/categories/web-search/), [The search result with its position object's fields](https://dataxapi.com/docs/objects/ranked_link/)
 
 ## Questions
 
@@ -363,8 +335,8 @@ Errors and timeouts are not charged.
 
 ### How many items does one call return, and how do I get the next page?
 
-About 10 items a page, 30 at most. The page size is the platform's; limit is not accepted. Everything comes in one page; no cursor is issued.
+10 items a page. The page size is the platform's; limit is not accepted. Everything comes in one page; no cursor is issued.
 
 ---
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/baidu/results/search/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/baidu/results/search/)

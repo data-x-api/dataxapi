@@ -1,6 +1,6 @@
 # 网站排名关键词 API
 
-用域名查它在 Google（默认美国，可换国家和语言）有排名的关键词：名次、月搜索量、难度和落地页，一页最多 100 个。每次最多 100 条；$0.0650 一次。出错和超时不收费。
+用域名查它在 Google（默认美国，可换国家和语言）有排名的关键词：名次、月搜索量、难度、估算流量和落地页，带来流量最多的排在最前，一页最多 100 个。每次最多 100 条；$0.0650 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/seo/domains/ranked_keywords/list`
 - 编号：`seo.domains.ranked_keywords.list`
@@ -14,17 +14,17 @@
 
 ## 能拿到什么
 
-2026-12-17 23:39 UTC 录下的真实返回，这里是前 7 行。
+2026-12-26 14:40 UTC 录下的真实返回，这里是前 7 行。
 
 | 字段 | 值 |
 | --- | --- |
 | rank | 1 |
 | absolute_rank | 2 |
-| volume | 70 |
-| difficulty | 7 |
+| volume | 550,000 |
+| difficulty | 0 |
 | intent | informational |
-| traffic | 14.04 |
-| updated_at | 2026-09-25 10:20 UTC |
+| traffic | 301,515.91 |
+| updated_at | 2026-11-20 17:54 UTC |
 
 ## 参数
 
@@ -62,7 +62,7 @@
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
 
-每条数据的典型体积：`compact` 258 B、`standard` 258 B、`full` 258 B（按 2026-12-17 23:39 UTC 录下的那次返回量的）。
+每条数据的典型体积：`compact` 247 B、`standard` 247 B、`full` 247 B（按 2026-12-26 14:40 UTC 录下的那次返回量的）。
 
 ## 翻页
 
@@ -79,7 +79,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0650 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-26 06:23 UTC，按价目版本 169，2026-12-26 03:39 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-27 06:22 UTC，按价目版本 184，2026-12-27 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -184,9 +184,9 @@ dataxapi call seo.domains.ranked_keywords.list domain=example.org
 
 ### 200
 
-取自 2026-12-17 23:39 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
+取自 2026-12-26 14:40 UTC 录下的真实返回。名字、正文和编号是示例，链接也是，都不是录到的原文（页面不展示任何人的个人信息）；数字是原样。长列表做了截断。请求号、游标和余额是示意。
 
-返回大小：标准档 25.6 KB（精简 25.6 KB，完整 25.6 KB）。
+返回大小：标准档 24.6 KB（精简 24.6 KB，完整 24.6 KB）。
 
 ```jsonc
 {
@@ -199,19 +199,19 @@ dataxapi call seo.domains.ranked_keywords.list domain=example.org
         "url": "https://www.dataxapi.com/examples/1896195481040206",
         "rank": 1,
         "absolute_rank": 2,
-        "volume": 70,
-        "difficulty": 7,
+        "volume": 550000,
+        "difficulty": 0,
         "intent": "informational",
         "cpc": null,
-        "traffic": 14.037192344665527,
-        "updated_at": "2026-09-25T10:20:59.000Z"
+        "traffic": 301515.90625,
+        "updated_at": "2026-11-20T17:54:10.000Z"
       },
       // … 另有 99 条
     ]
   },
   "page": {
     "next_cursor": "c1.9yP_gjpCSE8UG2QYRHowDLCZgLpxegN3riqh2igy",
-    "cursor_expires_at": "2026-12-18T00:39:44.000Z",
+    "cursor_expires_at": "2026-12-26T15:40:45.000Z",
     "has_more": true,
     "returned": 100
   },
@@ -219,7 +219,7 @@ dataxapi call seo.domains.ranked_keywords.list domain=example.org
   "meta": {
     "capability": "seo.domains.ranked_keywords.list",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:39:44.000Z",
+    "fetched_at": "2026-12-26T14:40:45.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
@@ -234,7 +234,7 @@ dataxapi call seo.domains.ranked_keywords.list domain=example.org
 
 ### 空结果
 
-取自 2026-12-17 23:40 UTC 录下的真实返回。请求号和余额是示意。
+取自 2026-12-26 14:40 UTC 录下的真实返回。请求号和余额是示意。
 
 返回大小：标准档 415 B（精简 415 B，完整 415 B）。
 
@@ -253,7 +253,7 @@ dataxapi call seo.domains.ranked_keywords.list domain=example.org
   "meta": {
     "capability": "seo.domains.ranked_keywords.list",
     "result_status": "empty",
-    "fetched_at": "2026-12-17T23:40:41.000Z",
+    "fetched_at": "2026-12-26T14:40:45.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
@@ -342,15 +342,15 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ## 相关
 
-这是 DataXAPI 搜索与 SEO 数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
+这是 DataXAPI SEO 与网站流量数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、网页搜索与抓取、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
 
-其他平台的搜索与 SEO 数据：[网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get/)、[网页 HTML 抓取](https://dataxapi.com/zh/apis/web/html/get/)、[整站网页正文抓取](https://dataxapi.com/zh/apis/web/pages/list/)、[网站链接发现](https://dataxapi.com/zh/apis/web/urls/list/)、[全网搜索](https://dataxapi.com/zh/apis/web/results/search/)、[DuckDuckGo 搜索结果](https://dataxapi.com/zh/apis/duckduckgo/results/search/)、[Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search/)、[Google 搜索并读取网页正文](https://dataxapi.com/zh/apis/google_search/sources/search/)、[Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search/)、[Google 搜索联想词](https://dataxapi.com/zh/apis/google_search/keywords/related/)、[Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search/)、[Google 学术搜索](https://dataxapi.com/zh/apis/google_search/scholar/search/)、[Google 专利搜索](https://dataxapi.com/zh/apis/google_search/patents/search/)、[百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search/)、[Google 本地商户结果](https://dataxapi.com/zh/apis/google_search/local_results/search/)、[Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search/)、[Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history/)、[Similarweb 网站流量估算](https://dataxapi.com/zh/apis/similarweb/sites/metrics/)、[Google 搜索结果整页（SERP）](https://dataxapi.com/zh/apis/google_search/full/results/search/)、[必应搜索结果整页（SERP）](https://dataxapi.com/zh/apis/bing/full/results/search/)、[Naver 搜索结果](https://dataxapi.com/zh/apis/naver/results/search/)、[雅虎搜索结果](https://dataxapi.com/zh/apis/yahoo/results/search/)、[网页整页长截图](https://dataxapi.com/zh/apis/web/screenshots/get/)、[Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list/)、[AI 提问量估算](https://dataxapi.com/zh/apis/ai_search/keywords/volume/get/)、[Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get/)、[Similarweb 相似网站](https://dataxapi.com/zh/apis/similarweb/sites/related/)
+其他平台的 SEO 与网站流量数据：[Google 搜索联想词](https://dataxapi.com/zh/apis/google_search/keywords/related/)、[Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history/)、[Similarweb 网站流量估算](https://dataxapi.com/zh/apis/similarweb/sites/metrics/)、[Ahrefs 域名权重与自然流量](https://dataxapi.com/zh/apis/ahrefs/domains/metrics/)、[Ahrefs 域名外链列表](https://dataxapi.com/zh/apis/ahrefs/domains/backlinks/list/)、[Ahrefs 关键词拓展与难度档次](https://dataxapi.com/zh/apis/ahrefs/keywords/related/)、[网页 SEO 体检](https://dataxapi.com/zh/apis/web/pages/audit/get/)、[网页速度与 Lighthouse 体检](https://dataxapi.com/zh/apis/web/pages/speed/get/)、[百度指数（一个词一天）](https://dataxapi.com/zh/apis/baidu/keywords/index/get/)、[Google 搜索热度对比](https://dataxapi.com/zh/apis/google_search/keywords/comparison/list/)、[Google 搜索热度的地区分布](https://dataxapi.com/zh/apis/google_search/keywords/regions/list/)、[AI 提问量估算](https://dataxapi.com/zh/apis/ai_search/keywords/volume/get/)、[Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get/)、[Similarweb 相似网站](https://dataxapi.com/zh/apis/similarweb/sites/related/)、[Similarweb 网站访客画像](https://dataxapi.com/zh/apis/similarweb/sites/audience/get/)、[Ahrefs 关键词难度与搜索量](https://dataxapi.com/zh/apis/ahrefs/keywords/metrics/)、[Semrush 网站总览](https://dataxapi.com/zh/apis/semrush/domains/metrics/)、[Semrush 关键词数据](https://dataxapi.com/zh/apis/semrush/keywords/metrics/)
 
-SEO 数据的接口：[域名权重与自然流量](https://dataxapi.com/zh/apis/seo/domains/metrics/)、[域名外链列表](https://dataxapi.com/zh/apis/seo/domains/backlinks/list/)、[网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list/)、[关键词拓展与难度](https://dataxapi.com/zh/apis/seo/keywords/related/)
+SEO 数据的接口：[网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list/)、[批量关键词搜索量与难度](https://dataxapi.com/zh/apis/seo/keywords/metrics/list/)、[长尾关键词拓展](https://dataxapi.com/zh/apis/seo/keywords/suggestions/list/)、[网站有搜索流量的页面](https://dataxapi.com/zh/apis/seo/domains/pages/list/)、[网站或网址的外链明细](https://dataxapi.com/zh/apis/seo/backlinks/list/)、[网站的搜索竞争对手](https://dataxapi.com/zh/apis/seo/domains/competitors/list/)、[两个网站的关键词对比](https://dataxapi.com/zh/apis/seo/domains/keyword_gap/list/)、[网站的引用域名](https://dataxapi.com/zh/apis/seo/domains/referring_domains/list/)、[网站的外链锚文本](https://dataxapi.com/zh/apis/seo/domains/anchors/list/)
 
 怎么做和常见问题：[SEO 工具月费太贵：外链、排名、流量能不能按次查](https://dataxapi.com/zh/answers/seo-data-api-pay-per-call/)
 
-相关：[SEO 数据的全部接口](https://dataxapi.com/zh/apis/seo/)、[搜索与 SEO 数据](https://dataxapi.com/zh/categories/search-seo/)、[自然排名词对象的字段](https://dataxapi.com/zh/docs/objects/ranked_keyword/)
+相关：[SEO 数据的全部接口](https://dataxapi.com/zh/apis/seo/)、[SEO 与网站流量数据](https://dataxapi.com/zh/categories/seo/)、[自然排名词对象的字段](https://dataxapi.com/zh/docs/objects/ranked_keyword/)
 
 ## 常见问题
 
@@ -372,4 +372,4 @@ $0.0650 一次。单次最高扣费 $0.0650。
 
 ---
 
-最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list/)

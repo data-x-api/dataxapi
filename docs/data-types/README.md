@@ -11,5 +11,5 @@ The same data on every platform that has it, with its price, on one page.
 | [Social media search APIs: find posts by keyword on X, TikTok, YouTube, Reddit, Xiaohongshu, Douyin, WeChat and more](search.md) | 15 | 15 | $0.001 |
 | [Everything an account posted: account post list APIs for each platform](account-posts.md) | 19 | 17 | $0.002 |
 | [Ad library APIs: Meta (Facebook, Instagram), Google, TikTok and LinkedIn](ads.md) | 13 | 4 | $0.002 |
-| [Product, price and review APIs: Amazon, eBay, Walmart, Temu, TikTok Shop, Taobao, JD.com, 1688 and more](products.md) | 35 | 16 | $0.0003 |
+| [Product, price and review APIs: Amazon, eBay, Walmart, Temu, TikTok Shop, Taobao, JD.com, 1688 and more](products.md) | 36 | 17 | $0.0003 |
 | [AI answer APIs: answers and citations of ChatGPT, Gemini, Perplexity, DeepSeek, Doubao and others](ai-answers.md) | 52 | 29 | $0.00156 |

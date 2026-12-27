@@ -1,6 +1,6 @@
 # News result object
 
-The News result object has 6 fields and is returned by 1 endpoint on Google Search. A call costs $0.0003. It is a preview structure and may still change.
+The News result object has 6 fields and is returned by 1 endpoint on Google Search. A call costs $0.0007. It is a preview structure and may still change.
 
 For machines: [web_news schema](https://dataxapi.com/openapi.json#/components/schemas/web_news), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -23,18 +23,18 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
-| [Google News search](https://dataxapi.com/apis/google_search/news/search.md) | `GET /v1/google_search/news/search` | News result list | $0.0003 / call |
+| [Google News search](https://dataxapi.com/apis/google_search/news/search.md) | `GET /v1/google_search/news/search` | News result list | $0.0007 / call |
 
 ## Example
 
-One item from `google_search.news.search`, as recorded 2026-12-17 23:38 UTC. Names, text, IDs and links are examples; the figures are as recorded.
+One item from `google_search.news.search`, as recorded 2026-12-26 08:57 UTC. Names, text, IDs and links are examples; the figures are as recorded.
 
 ```jsonc
 {
   "url": "https://www.dataxapi.com/examples/1168987559984316",
   "title": "Everything I pack for ceramic pour over",
   "source": "Outdoor Weekly",
-  "published_at": "2026-12-17T16:52:46.000Z",
+  "published_at": "2026-12-24T19:00:00.000Z",
   "aggregator": false,
   "snippet": "Three things nobody tells you about ceramic pour over."
 }
@@ -52,4 +52,4 @@ One item from `google_search.news.search`, as recorded 2026-12-17 23:38 UTC. Nam
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/web_news/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/web_news/)

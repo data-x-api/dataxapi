@@ -1,12 +1,12 @@
 # 网页转 Markdown 用什么 API？给 AI 读网页
 
-把网址传给 DataXAPI 的 web.pages.get，返回标题和 Markdown 正文（网页写了描述的，也带描述），每页 $0.0015，1,000 页 $1.5。还没有网址、只有问题的，用 google_search.sources.search，搜索和转 Markdown 一次做完，每次最多五页。试用金 $0.1，按所选接口单价扣费，失败不收费。
+把网址传给 DataXAPI 的 web.pages.get，返回标题和 Markdown 正文（网页写了描述的，也带描述），每页 $0.001，1,000 页 $1.00。还没有网址、只有问题的，用 google_search.sources.search，搜索和转 Markdown 一次做完，每次最多五页。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱
 
 | 取什么 | 接口 | 价格 |
 |---|---|---|
-| 给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读 | [`web.pages.get`](../apis/web/pages/get.md) | $0.0015 / 次 |
+| 给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读 | [`web.pages.get`](../apis/web/pages/get.md) | $0.001 / 次 |
 | 按关键词搜 Google，并把最多五个结果网页的正文转成 Markdown 一起返回，适合给 AI 找资料 | [`google_search.sources.search`](../apis/google_search/sources/search.md) | $0.0075 / 次 |
 | 给一个网址，返回网页的 HTML、标题、描述和跳转后的最终地址 | [`web.html.get`](../apis/web/html/get.md) | $0.0015 / 次 |
 | 按文章链接取一篇公众号文章：标题、正文、发布时间、公众号的名称和编号，以及头条还是次条、内容形态、封面、摘要、署名作者等 | [`wechat_mp.articles.get`](../apis/wechat_mp/articles/get.md) | $0.02 / 次 |
@@ -35,7 +35,7 @@
 
 | 你手里有 | 接口 | 返回 | 每次 |
 | --- | --- | --- | --- |
-| 一个网址 | [`web.pages.get`](../apis/web/pages/get.md) | 这一页的 Markdown | $0.0015 |
+| 一个网址 | [`web.pages.get`](../apis/web/pages/get.md) | 这一页的 Markdown | $0.001 |
 | 一个问题 | [`google_search.sources.search`](../apis/google_search/sources/search.md) | 最多 5 个相关网页的 Markdown | $0.0075 |
 | 需要保留标签结构 | [`web.html.get`](../apis/web/html/get.md) | 网页 HTML | $0.0015 |
 | 公众号文章链接 | [`wechat_mp.articles.get`](../apis/wechat_mp/articles/get.md) | 文章正文、作者、发布时间 | $0.02 |
@@ -49,7 +49,7 @@
 先登录一次：`npx dataxapi login`，在浏览器里点同意，不用复制 Key。下面是示例参数，换成你自己的。
 
 ```bash
-# 网页转 Markdown，$0.0015 / 次
+# 网页转 Markdown，$0.001 / 次
 npx dataxapi call web.pages.get 'url=https://example.org/'
 
 # Google 搜索并读取网页正文，$0.0075 / 次
@@ -93,9 +93,9 @@ curl -G "https://api.dataxapi.com/v1/web/pages/get" \
     "replayed": false,
     "unavailable": { "html": "capability" },
     "billing": {
-      "amount": "0.0015",
+      "amount": "0.001",
       "currency": "USD",
-      "balance_after": "9.9985"
+      "balance_after": "9.999"
     }
   }
 }
@@ -117,4 +117,4 @@ curl -G "https://api.dataxapi.com/v1/web/pages/get" \
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/url-to-markdown-api/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/url-to-markdown-api/

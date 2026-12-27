@@ -1,6 +1,6 @@
 # Domain rating and traffic object
 
-The Domain rating and traffic object has 6 fields and is returned by 1 endpoint on SEO data. A call costs $0.0075. It is a preview structure and may still change.
+The Domain rating and traffic object has 6 fields and is returned by 1 endpoint on Ahrefs. A call costs $0.0075. It is a preview structure and may still change.
 
 For machines: [domain_metrics schema](https://dataxapi.com/openapi.json#/components/schemas/domain_metrics), [openapi.json](https://dataxapi.com/openapi.json), [Object table (JSON)](https://api.dataxapi.com/v1/catalog/objects), [llms.txt](https://dataxapi.com/llms.txt)
 
@@ -19,15 +19,15 @@ A field the platform cannot give is left out of the item and named in `meta.unav
 
 ## Endpoints that return Domain rating and traffic
 
-### SEO data
+### Ahrefs
 
 | Endpoint | Path | Returns | Price |
 | --- | --- | --- | --- |
-| [Domain rating and organic traffic](https://dataxapi.com/apis/seo/domains/metrics.md) | `GET /v1/seo/domains/metrics` | Domain rating and traffic | $0.0075 / call |
+| [Ahrefs domain rating and organic traffic](https://dataxapi.com/apis/ahrefs/domains/metrics.md) | `GET /v1/ahrefs/domains/metrics` | Domain rating and traffic | $0.0075 / call |
 
 ## Example
 
-One item from `seo.domains.metrics`, as recorded 2026-12-18 06:59 UTC. Names, text, IDs and links are examples; the figures are as recorded.
+One item from `ahrefs.domains.metrics`, as recorded 2026-12-18 06:59 UTC. Names, text, IDs and links are examples; the figures are as recorded.
 
 ```jsonc
 {
@@ -40,7 +40,7 @@ One item from `seo.domains.metrics`, as recorded 2026-12-18 06:59 UTC. Names, te
 }
 ```
 
-[The whole response is on the endpoint's page →](https://dataxapi.com/apis/seo/domains/metrics.md)
+[The whole response is on the endpoint's page →](https://dataxapi.com/apis/ahrefs/domains/metrics.md)
 
 ## Related
 
@@ -52,4 +52,4 @@ One item from `seo.domains.metrics`, as recorded 2026-12-18 06:59 UTC. Names, te
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/domain_metrics/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/domain_metrics/)

@@ -1,6 +1,6 @@
 # Website traffic API: total visits vs search traffic
 
-DataXAPI returns a site's total visits and channels for $0.002 a domain, $2.00 for 1,000, and its Google organic traffic and backlinks for $0.0075. They are two different numbers, similarweb.sites.metrics and seo.domains.metrics, and both are estimates. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
+DataXAPI returns a site's total visits and channels for $0.002 a domain, $2.00 for 1,000, and its Google organic traffic and backlinks for $0.0075. They are two different numbers, similarweb.sites.metrics and ahrefs.domains.metrics, and both are estimates. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -9,7 +9,7 @@ DataXAPI returns a site's total visits and channels for $0.002 a domain, $2.00 f
 | Look up a website's monthly visits, three-month trend, top countries, global rank, bounce rate and visit time by domain, with search | [`similarweb.sites.metrics`](../apis/similarweb/sites/metrics.md) | $0.002 a call |
 | Find the websites most like a given one by domain, up to 20 a call, most similar first: domain, similarity, category | [`similarweb.sites.related`](../apis/similarweb/sites/related.md) | $0.002 a call |
 | Look up who visits a website by domain: gender and age split, and the sites, topics and categories they like | [`similarweb.sites.audience.get`](../apis/similarweb/sites/audience/get.md) | $0.002 a call |
-| Look up a domain's rating (DR), monthly organic traffic, traffic value, backlinks and referring domains in one call | [`seo.domains.metrics`](../apis/seo/domains/metrics.md) | $0.0075 a call |
+| Look up a domain's Ahrefs data in one call: rating (DR), monthly organic traffic, traffic value, backlinks and referring domains | [`ahrefs.domains.metrics`](../apis/ahrefs/domains/metrics.md) | $0.0075 a call |
 
 Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
@@ -17,7 +17,7 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 Read on December 22, 2026. On the left, every visit, for November 2026; on the right, an estimate of the visits from Google's organic results alone.
 
-|  | All traffic `similarweb.sites.metrics` | Search traffic `seo.domains.metrics` |
+|  | All traffic `similarweb.sites.metrics` | Search traffic `ahrefs.domains.metrics` |
 | --- | --- | --- |
 | Visits a month | 533.6 million | 46.4 million |
 | Channels | Direct 32%, organic search 24%, paid search 20%, referrals 4% | — |
@@ -143,4 +143,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/website-traffic-api/
+Prices as of 2026-12-27. The same page on the site: https://dataxapi.com/answers/website-traffic-api/

@@ -1,6 +1,6 @@
 # Keyword idea（建议词）对象
 
-Keyword idea（建议词）对象有 5 个字段，由SEO 数据的 1 个接口返回。每次调用 $0.0055。它是预览结构，之后可能调整。
+Keyword idea（建议词）对象有 5 个字段，由Ahrefs的 1 个接口返回。每次调用 $0.0055。它是预览结构，之后可能调整。
 
 给机器读：[keyword_idea schema](https://dataxapi.com/openapi.json#/components/schemas/keyword_idea)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -18,15 +18,15 @@ Keyword idea（建议词）对象有 5 个字段，由SEO 数据的 1 个接口�
 
 ## 返回 Keyword idea（建议词）的接口
 
-### SEO 数据
+### Ahrefs
 
 | 接口 | 路径 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [关键词拓展与难度](https://dataxapi.com/zh/apis/seo/keywords/related.md) | `GET /v1/seo/keywords/related` | 建议词列表 | $0.0055 / 次 |
+| [Ahrefs 关键词拓展与难度档次](https://dataxapi.com/zh/apis/ahrefs/keywords/related.md) | `GET /v1/ahrefs/keywords/related` | 建议词列表 | $0.0055 / 次 |
 
 ## 示例
 
-`seo.keywords.related` 返回的一条，录制于 2026-12-17 23:39 UTC。名字、正文和编号是示例，链接也是；数字是原样。
+`ahrefs.keywords.related` 返回的一条，录制于 2026-12-17 23:39 UTC。名字、正文和编号是示例，链接也是；数字是原样。
 
 ```jsonc
 {
@@ -38,7 +38,7 @@ Keyword idea（建议词）对象有 5 个字段，由SEO 数据的 1 个接口�
 }
 ```
 
-[完整的返回在这个接口的页面上 →](https://dataxapi.com/zh/apis/seo/keywords/related.md)
+[完整的返回在这个接口的页面上 →](https://dataxapi.com/zh/apis/ahrefs/keywords/related.md)
 
 ## 相关
 
@@ -50,4 +50,4 @@ Keyword idea（建议词）对象有 5 个字段，由SEO 数据的 1 个接口�
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/keyword_idea/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/keyword_idea/)

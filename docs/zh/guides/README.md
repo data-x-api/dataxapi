@@ -46,7 +46,7 @@
 | 每周测一次豆包、元宝、ChatGPT 提没提到我的品牌 | [官网教程](https://dataxapi.com/zh/guides/check-brand-in-ai-answers-weekly/?ref=gh-dataxapi) | 30 道题问三家 $1.44 |
 | **搜索和网页** | | |
 | 给 AI Agent 加联网搜索 | [官网问答](https://dataxapi.com/zh/answers/web-search-api-for-ai-agents/?ref=gh-dataxapi) | 每千次 $0.90 起 |
-| 必应搜索 API 停了，换一个 | [20 行代码换掉旧接口](../answers/bing-search-api-alternative.md) | 每千次：Google 或 Brave 结果 $0.90，必应结果 $4.50 |
+| 必应搜索 API 停了，换一个 | [20 行代码换掉旧接口](../answers/bing-search-api-alternative.md) | 每千次：Google 结果 $0.90，Brave $1.30，必应结果 $4.50 |
 | 给一个网址，截整页长图 | [官网问答](https://dataxapi.com/zh/answers/website-screenshot-api/?ref=gh-dataxapi) | 一张 $0.00234 |
 | 比较最多 100 个竞品网站的月访问量估算和来自 AI 助手的流量占比 | [seo-research-skills](https://github.com/data-x-api/seo-research-skills) | 每站 $0.002，100 站 $0.20 |
 | **应用评价** | | |

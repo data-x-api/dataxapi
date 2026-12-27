@@ -47,6 +47,12 @@
 
 DataXAPI 适合要原始内容、要定期更新、要交给 AI 的人，不用你的小红书账号。只要一篇笔记的评论，用[小红书评论导出](https://dataxapi.com/zh/tools/xiaohongshu-comment-export/?ref=gh-answers)；想专门找小号爆款，看[小红书低粉爆文怎么找](xiaohongshu-low-fan-viral-notes.md)。
 
+## 手里已经有笔记链接，还要搜一遍吗？
+
+不用。把链接贴给接好 DataXAPI 的助手，说“用 `xiaohongshu.notes.get` 读这篇，按标题、互动、原链给我一行，读完就停”。只取详情一次，$0.02。
+
+2026 年 12 月 24 日，我们用一篇讲阳台种菜的笔记核过这三列。标题以“一平米阳台排四茬”开头，互动是 39 赞、74 收藏、10 评论，原链取返回的 `url`。标题空着就保留编号，别拿正文首句冒充。只核一篇到这里就够了。手里有一批链接，先按笔记编号去重，每个编号只取一次。
+
 ## 用数据接口采什么、多少钱？
 
 按 1,000 篇笔记算：搜 50 页 $1.00，再逐篇取全文 $20.00。失败不收费，每次返回都写明扣了多少。
@@ -122,4 +128,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-to-collect-xiaohongshu-data/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-to-collect-xiaohongshu-data/

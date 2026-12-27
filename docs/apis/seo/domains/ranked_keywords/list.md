@@ -1,6 +1,6 @@
 # Keywords a site ranks for API
 
-List the keywords a domain ranks for on Google, in the US or another country: position, monthly volume, difficulty and landing page, up to 100 a page. Up to 100 items a call; $0.0650 per call. Errors and timeouts are not charged.
+List the keywords a domain ranks for on Google, in the US or another country: position, monthly volume, difficulty, estimated traffic and landing page, those that bring it the most traffic first, up to 100 a page. Up to 100 items a call; $0.0650 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/seo/domains/ranked_keywords/list`
 - ID: `seo.domains.ranked_keywords.list`
@@ -14,17 +14,17 @@ List the keywords a domain ranks for on Google, in the US or another country: po
 
 ## What you get
 
-The first 7 rows of a response recorded 2026-12-17 23:39 UTC.
+The first 7 rows of a response recorded 2026-12-26 14:40 UTC.
 
 | Field | Value |
 | --- | --- |
 | rank | 1 |
 | absolute_rank | 2 |
-| volume | 70 |
-| difficulty | 7 |
+| volume | 550,000 |
+| difficulty | 0 |
 | intent | informational |
-| traffic | 14.04 |
-| updated_at | 2026-09-25 10:20 UTC |
+| traffic | 301,515.91 |
+| updated_at | 2026-11-20 17:54 UTC |
 
 ## Parameters
 
@@ -62,7 +62,7 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
 
-Typical size of one item: `compact` 258 B, `standard` 258 B, `full` 258 B (measured on the response recorded 2026-12-17 23:39 UTC).
+Typical size of one item: `compact` 247 B, `standard` 247 B, `full` 247 B (measured on the response recorded 2026-12-26 14:40 UTC).
 
 ## Paging
 
@@ -79,7 +79,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0650 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-26 06:23 UTC, under price book 169, in effect since 2026-12-26 03:39 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -184,9 +184,9 @@ Add this to your MCP client, then ask your agent to call `seo.domains.ranked_key
 
 ### 200
 
-From a response recorded 2026-12-17 23:39 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
+From a response recorded 2026-12-26 14:40 UTC. Names, text and IDs are examples, and so are the links: none is the recorded one (the page shows no one's personal data); the figures are as recorded. Long lists are cut. The request ID, cursor and balance are made up.
 
-Size as sent: 25.6 KB in the standard view (25.6 KB compact, 25.6 KB full).
+Size as sent: 24.6 KB in the standard view (24.6 KB compact, 24.6 KB full).
 
 ```jsonc
 {
@@ -199,19 +199,19 @@ Size as sent: 25.6 KB in the standard view (25.6 KB compact, 25.6 KB full).
         "url": "https://www.dataxapi.com/examples/1896195481040206",
         "rank": 1,
         "absolute_rank": 2,
-        "volume": 70,
-        "difficulty": 7,
+        "volume": 550000,
+        "difficulty": 0,
         "intent": "informational",
         "cpc": null,
-        "traffic": 14.037192344665527,
-        "updated_at": "2026-09-25T10:20:59.000Z"
+        "traffic": 301515.90625,
+        "updated_at": "2026-11-20T17:54:10.000Z"
       },
       // … 99 more
     ]
   },
   "page": {
     "next_cursor": "c1.9yP_gjpCSE8UG2QYRHowDLCZgLpxegN3riqh2igy",
-    "cursor_expires_at": "2026-12-18T00:39:44.000Z",
+    "cursor_expires_at": "2026-12-26T15:40:45.000Z",
     "has_more": true,
     "returned": 100
   },
@@ -219,7 +219,7 @@ Size as sent: 25.6 KB in the standard view (25.6 KB compact, 25.6 KB full).
   "meta": {
     "capability": "seo.domains.ranked_keywords.list",
     "result_status": "complete",
-    "fetched_at": "2026-12-17T23:39:44.000Z",
+    "fetched_at": "2026-12-26T14:40:45.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
@@ -234,7 +234,7 @@ Size as sent: 25.6 KB in the standard view (25.6 KB compact, 25.6 KB full).
 
 ### Empty
 
-From a response recorded 2026-12-17 23:40 UTC. The request ID and balance are made up.
+From a response recorded 2026-12-26 14:40 UTC. The request ID and balance are made up.
 
 Size as sent: 415 B in the standard view (415 B compact, 415 B full).
 
@@ -253,7 +253,7 @@ Size as sent: 415 B in the standard view (415 B compact, 415 B full).
   "meta": {
     "capability": "seo.domains.ranked_keywords.list",
     "result_status": "empty",
-    "fetched_at": "2026-12-17T23:40:41.000Z",
+    "fetched_at": "2026-12-26T14:40:45.000Z",
     "cached": false,
     "replayed": false,
     "unavailable": {},
@@ -342,15 +342,15 @@ Or paste this to any AI:
 
 ## Related
 
-Part of DataXAPI's Search and SEO data. The same key also works for: Social media, Creators, Ads, E-commerce, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
+Part of DataXAPI's SEO and website traffic data. The same key also works for: Social media, Creators, Ads, E-commerce, Web search and scraping, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
 
-More Search and SEO data on other platforms: [URL to Markdown](https://dataxapi.com/apis/web/pages/get/), [Web page HTML](https://dataxapi.com/apis/web/html/get/), [Site crawl](https://dataxapi.com/apis/web/pages/list/), [Site URL discovery](https://dataxapi.com/apis/web/urls/list/), [Web search](https://dataxapi.com/apis/web/results/search/), [DuckDuckGo search results](https://dataxapi.com/apis/duckduckgo/results/search/), [Brave search results](https://dataxapi.com/apis/brave/results/search/), [Google search with page text](https://dataxapi.com/apis/google_search/sources/search/), [Google search results](https://dataxapi.com/apis/google_search/results/search/), [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related/), [Google Images search](https://dataxapi.com/apis/google_search/images/search/), [Google Scholar search](https://dataxapi.com/apis/google_search/scholar/search/), [Google Patents search](https://dataxapi.com/apis/google_search/patents/search/), [Baidu search results](https://dataxapi.com/apis/baidu/results/search/), [Google local results](https://dataxapi.com/apis/google_search/local_results/search/), [Google News search](https://dataxapi.com/apis/google_search/news/search/), [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history/), [Similarweb website traffic](https://dataxapi.com/apis/similarweb/sites/metrics/), [Google SERP](https://dataxapi.com/apis/google_search/full/results/search/), [Bing SERP](https://dataxapi.com/apis/bing/full/results/search/), [Naver search results](https://dataxapi.com/apis/naver/results/search/), [Yahoo search results](https://dataxapi.com/apis/yahoo/results/search/), [Full-page screenshot](https://dataxapi.com/apis/web/screenshots/get/), [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list/), [AI search volume](https://dataxapi.com/apis/ai_search/keywords/volume/get/), [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get/), [Similarweb similar sites](https://dataxapi.com/apis/similarweb/sites/related/)
+More SEO and website traffic data on other platforms: [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related/), [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history/), [Similarweb website traffic](https://dataxapi.com/apis/similarweb/sites/metrics/), [Ahrefs domain rating and organic traffic](https://dataxapi.com/apis/ahrefs/domains/metrics/), [Ahrefs backlinks of a domain](https://dataxapi.com/apis/ahrefs/domains/backlinks/list/), [Ahrefs keyword ideas and difficulty bands](https://dataxapi.com/apis/ahrefs/keywords/related/), [Page SEO audit](https://dataxapi.com/apis/web/pages/audit/get/), [Page speed and Lighthouse audit](https://dataxapi.com/apis/web/pages/speed/get/), [Baidu Index of a keyword for one day](https://dataxapi.com/apis/baidu/keywords/index/get/), [Google Trends comparison](https://dataxapi.com/apis/google_search/keywords/comparison/list/), [Google search interest by region](https://dataxapi.com/apis/google_search/keywords/regions/list/), [AI search volume](https://dataxapi.com/apis/ai_search/keywords/volume/get/), [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get/), [Similarweb similar sites](https://dataxapi.com/apis/similarweb/sites/related/), [Similarweb website audience demographics](https://dataxapi.com/apis/similarweb/sites/audience/get/), [Ahrefs keyword difficulty and volume](https://dataxapi.com/apis/ahrefs/keywords/metrics/), [Semrush domain overview](https://dataxapi.com/apis/semrush/domains/metrics/), [Semrush keyword research](https://dataxapi.com/apis/semrush/keywords/metrics/)
 
-SEO data endpoints: [Domain rating and organic traffic](https://dataxapi.com/apis/seo/domains/metrics/), [Backlinks of a domain](https://dataxapi.com/apis/seo/domains/backlinks/list/), [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list/), [Keyword ideas and difficulty](https://dataxapi.com/apis/seo/keywords/related/)
+SEO data endpoints: [Keywords a site ranks for](https://dataxapi.com/apis/seo/domains/ranked_keywords/list/), [Bulk keyword volume and difficulty](https://dataxapi.com/apis/seo/keywords/metrics/list/), [Long-tail keyword suggestions](https://dataxapi.com/apis/seo/keywords/suggestions/list/), [Pages of a site with Google traffic](https://dataxapi.com/apis/seo/domains/pages/list/), [Backlinks of a site or page in detail](https://dataxapi.com/apis/seo/backlinks/list/), [Search competitors of a site](https://dataxapi.com/apis/seo/domains/competitors/list/), [Keyword gap between two sites](https://dataxapi.com/apis/seo/domains/keyword_gap/list/), [Referring domains of a site](https://dataxapi.com/apis/seo/domains/referring_domains/list/), [Anchor text of a site's backlinks](https://dataxapi.com/apis/seo/domains/anchors/list/)
 
 How-to guides and answers: [SEO data API by the call: backlinks, rankings, traffic](https://dataxapi.com/answers/seo-data-api-pay-per-call/)
 
-Related: [All SEO data endpoints](https://dataxapi.com/apis/seo/), [Search and SEO data](https://dataxapi.com/categories/search-seo/), [The ranked organic keyword object's fields](https://dataxapi.com/docs/objects/ranked_keyword/)
+Related: [All SEO data endpoints](https://dataxapi.com/apis/seo/), [SEO and website traffic data](https://dataxapi.com/categories/seo/), [The ranked organic keyword object's fields](https://dataxapi.com/docs/objects/ranked_keyword/)
 
 ## Questions
 
@@ -372,4 +372,4 @@ An absent target can also return an empty list.
 
 ---
 
-Last checked 2026-12-26 06:23 UTC. Catalog revision bcc5f20474afd972. [HTML version](https://dataxapi.com/apis/seo/domains/ranked_keywords/list/)
+Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/seo/domains/ranked_keywords/list/)

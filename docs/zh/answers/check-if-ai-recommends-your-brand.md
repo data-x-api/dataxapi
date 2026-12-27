@@ -13,7 +13,7 @@
 | 把问题发给豆包的手机 App 端，取回用户看到的回答全文、引用网页和搜索词 | [`doubao.app.answers.get`](../apis/doubao/app/answers/get.md) | $0.02292 / 次，带深度思考加 $0.02292，带截图加 $0.02292 |
 | 把问题发给腾讯元宝的手机 App 端，取回回答全文、引用的公众号文章和网页 | [`yuanbao.app.answers.get`](../apis/yuanbao/app/answers/get.md) | $0.02292 / 次，带深度思考加 $0.02292，带截图加 $0.02292 |
 | 把问题发给 DeepSeek 的手机 App 端，取回用户看到的回答全文和引用网页，和官方接口返回的不是同一份 | [`deepseek.app.answers.get`](../apis/deepseek/app/answers/get.md) | $0.02652 / 次，带深度思考加 $0.02292，带截图加 $0.02292 |
-| 给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读 | [`web.pages.get`](../apis/web/pages/get.md) | $0.0015 / 次 |
+| 给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读 | [`web.pages.get`](../apis/web/pages/get.md) | $0.001 / 次 |
 
 出错、超时不收费。参数和返回字段点接口编号看。
 
@@ -39,7 +39,7 @@
 
 引用了却没点名：AI 用了你的内容，但没说出你的名字，先检查那一页的第一段有没有写清“这是谁家的什么产品”。点名但没引用：去看它引用的那几页是怎么写你的。两样都没有：看对手被引用的是哪些页，对照自己缺哪一类。
 
-拿到引用网址后，用 `web.pages.get` 把那些页读成 Markdown（每页 $0.0015），让 AI 帮你归纳它们的共同写法。
+拿到引用网址后，用 `web.pages.get` 把那些页读成 Markdown（每页 $0.001），让 AI 帮你归纳它们的共同写法。
 
 ## 第四步：问几遍、多久问一次？
 
@@ -100,4 +100,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/check-if-ai-recommends-your-brand/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/check-if-ai-recommends-your-brand/

@@ -1,13 +1,13 @@
 # DataXAPI
 
-> 一个 HTTP 接口取市场数据，按次付费。所有接口的参数名、返回格式、报错结构都统一。89 个平台，495 个接口。$0.10 试用金按起价 $0.0003 最多可调 333 次。小红书笔记详情每次 $0.02，可调 5 次。公众号文章正文每次 $0.02，可调 5 次。不用绑卡。
+> 一个 HTTP 接口取市场数据，按次付费。所有接口的参数名、返回格式、报错结构都统一。93 个平台，525 个接口。$0.10 试用金按起价 $0.0003 最多可调 333 次。小红书笔记详情每次 $0.02，可调 5 次。公众号文章正文每次 $0.02，可调 5 次。不用绑卡。
 
-生成自 catalog revision bcc5f20474afd972, price book 169。英文版：https://dataxapi.com/llms.txt
+生成自 catalog revision 974cce55a7e1570e, price book 184。英文版：https://dataxapi.com/llms.txt
 
 ## 怎么调用
 
 - 基础地址 `https://api.dataxapi.com`。Key 放在 `Authorization: Bearer $DATAXAPI_API_KEY` 里，不要放进网址。
-- 接口编号就是把路径里的斜杠换成点：`douyin.videos.comments.list` 是 `GET /v1/douyin/videos/comments/list`。带 `urls`或`ids`或`keywords`或`brands`或`image_urls` 的请求用 JSON POST，其他查询用 GET。异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
+- 接口编号就是把路径里的斜杠换成点：`douyin.videos.comments.list` 是 `GET /v1/douyin/videos/comments/list`。带 `urls`或`extract`或`ids`或`keywords`或`brands`或`image_urls` 的请求用 JSON POST，其他查询用 GET。异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
 - 一次调用返回一页：`data.item` 或 `data.items`，`page.next_cursor`（下一页把它作为 `cursor` 传回，每页单独计费），`meta.billing.amount` 是这次扣的美元。
 - 每次调用都带 `Idempotency-Key`：结果保存的 24 小时内，同一个键加同一个请求再发一次算同一次调用，不会扣两次（不带键重发是一次新调用）。`X-Max-Price` 会拒绝可能超过这个价格的调用。
 - 报错里有 `code`、`charged`、`retry`（no、yes、once、after_fix、same_key）和 `retry_after_seconds`。`not_found` 是确定的结果，不要重试。`charged: null` 表示不确定是否扣费：到 `/v1/calls/{request_id}` 查这次调用。
@@ -78,7 +78,7 @@
 - [知乎](https://dataxapi.com/zh/apis/zhihu.md) `zhihu` (18): answers.comments.list, answers.get, articles.get, columns.articles.list, pins.get, posts.search, questions.answers.list, questions.get, trends.list, users.answers.list, users.articles.list, users.followers.list, users.get, users.pins.list, users.search, 另有 3 个
 - [Pinterest](https://dataxapi.com/zh/apis/pinterest.md) `pinterest` (2): pins.get, pins.search
 - [百度贴吧](https://dataxapi.com/zh/apis/tieba.md) `tieba` (1): posts.search
-- [更多平台，接口都在全量清单里](https://dataxapi.com/zh/llms-full.txt): Google 地图 (4), 今日头条 (7), 阿里巴巴国际站 (1), 1688 (4), 速卖通 (3), 亚马逊 (8), eBay (2), 得物 (1), 闲鱼 (4), Etsy (2), 京东 (4), Shopee (2), Shopify (1), 淘宝 (2), Temu (2), 沃尔玛 (1), 豆瓣 (2), 红果短剧 (1), 网页 (6), DuckDuckGo (1), Brave (1), Google 搜索 (16), 百度 (2), App Store (3), Google Play (3), Trustpilot (1), Airbnb (2), Tripadvisor (1), 企业数据 (2), Similarweb (3), SEO 数据 (4), Indeed (2), Glassdoor (1), Yelp (1), Zillow (2), ChatGPT (2), Gemini (1), Perplexity (2), DeepSeek (3), 千问 (3), 文心 (4), 豆包 (3), Copilot (1), Claude (2), 元宝 (2), Meta AI (2), 必应 (3), Naver (5), 智谱 (1), 秘塔 (1), 蚂蚁阿福 (1), 夸克 (2), Grok (1), Kimi (1), 讯飞星火 (1), 必应国内版 (1), 雅虎 (1), AI 提问量 (1), GPT Image (1), Nano Banana (1), Upwork (1), 即梦图片 (1), 即梦视频 (1), 万相 (1), 海螺 (1), PixVerse (1), 可灵 (1)
+- [更多平台，接口都在全量清单里](https://dataxapi.com/zh/llms-full.txt): Google 地图 (5), 今日头条 (7), 阿里巴巴国际站 (1), 1688 (4), 速卖通 (3), 亚马逊 (8), eBay (2), 得物 (1), 闲鱼 (4), Etsy (2), 京东 (4), Shopee (2), Shopify (1), 淘宝 (2), Temu (2), 沃尔玛 (1), 豆瓣 (2), 红果短剧 (1), 网页 (10), DuckDuckGo (1), Brave (1), Google 搜索 (25), 百度 (3), App Store (3), Google Play (3), Trustpilot (1), Airbnb (2), Tripadvisor (1), 企业数据 (2), Similarweb (3), Ahrefs (4), SEO 数据 (9), Indeed (2), Glassdoor (1), Yelp (1), Zillow (2), ChatGPT (2), Gemini (1), Perplexity (2), DeepSeek (3), 千问 (3), 文心 (4), 豆包 (3), Copilot (1), Claude (2), 元宝 (2), Meta AI (2), 必应 (4), Naver (5), 智谱 (1), 秘塔 (1), 蚂蚁阿福 (1), 夸克 (2), Grok (1), Kimi (1), 讯飞星火 (1), 必应国内版 (1), 雅虎 (1), AI 提问量 (1), GPT Image (1), Nano Banana (1), Upwork (1), 即梦图片 (1), 即梦视频 (1), 万相 (1), 海螺 (1), MAGI (1), PixVerse (1), 可灵 (1), Semrush (2), G2 (2)
 - 一条内容的文件（视频、音频、图片），8 个平台：平台编号后接 `videos.media.get`或`notes.media.get`或`posts.media.get`
 - 视频转文字，13 个平台：平台编号后接 `videos.transcript.get`或`ads.transcript.get`或`posts.transcript.get`
 - 评论下的回复，10 个平台：平台编号后接 `comments.replies.list`
@@ -91,6 +91,8 @@
 
 ## 按要办的事找问答
 
+- 让 AI 联网：搜网页、读正文、抽取字段：https://dataxapi.com/zh/categories/web-search.md
+- SEO：Ahrefs、Semrush、Similarweb 数据，关键词、外链、排名、网站流量：https://dataxapi.com/zh/categories/seo.md
 - 公众号历史文章、粉丝、主体：https://dataxapi.com/zh/answers/export-wechat-history-articles.md
 - 找达人用的蒲公英筛选取值：https://dataxapi.com/zh/answers/xiaohongshu-pgy-filter-values.md
 - 关键词热度和搜索人群：https://dataxapi.com/zh/answers/douyin-keyword-audience.md

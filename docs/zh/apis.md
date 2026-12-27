@@ -1,6 +1,6 @@
 # 数据 API 目录
 
-覆盖 89 个平台、495 个接口，提供社交媒体、电商、搜索与 SEO、AI 搜索与 GEO、广告、达人、AI 生图与视频等数据和 AI 服务。统一接入，按量计费，每次 $0.0003 起。每个接口都列出输入参数、返回数据和价格。
+覆盖 93 个平台、525 个接口，提供社交媒体、电商、网页搜索、SEO、AI 搜索与 GEO、广告、达人、AI 生图与视频等数据和 AI 服务。统一接入，按量计费，每次 $0.0003 起。每个接口都列出输入参数、返回数据和价格。
 
 ## [抖音 API](https://dataxapi.com/zh/apis/douyin.md)
 
@@ -1038,7 +1038,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## Google 地图 API
 
-4 个接口 · $0.0012 起
+5 个接口 · $0.0012 起
 
 ### 地点 (4)
 
@@ -1048,6 +1048,12 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | [Google 地图地点搜索](https://dataxapi.com/zh/apis/google_maps/places/search.md) | 关键词 + 所在地，照平台的原话写 · `GET /v1/google_maps/places/search` | 地点列表 | $0.0020/次 |
 | [Google 地图地点详情](https://dataxapi.com/zh/apis/google_maps/places/get.md) | 关键词 · `GET /v1/google_maps/places/get` | 地点 | $0.0020/次 |
 | [Google 地图地点评价](https://dataxapi.com/zh/apis/google_maps/places/reviews/list.md) | 编号 · `GET /v1/google_maps/places/reviews/list` | 地点评价列表 | $0.0012/次 |
+
+### 联系方式 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Google 地图商家联系方式](https://dataxapi.com/zh/apis/google_maps/contacts/search.md) | 关键词 + 所在地，照平台的原话写 · `GET /v1/google_maps/contacts/search` | 商家联系方式列表 | $0.0050/次 |
 
 ## [百度贴吧 API](https://dataxapi.com/zh/apis/tieba.md)
 
@@ -1309,16 +1315,20 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | --- | --- | --- | --- |
 | [红果短剧详情](https://dataxapi.com/zh/apis/hongguo/series/get.md) | 编号 · `GET /v1/hongguo/series/get` | 短剧 | $0.0035/次 |
 
-## 网页 API
+## [网页 API](https://dataxapi.com/zh/apis/web.md)
 
-6 个接口 · $0.0015 起
+10 个接口 · $0.0010 起
 
-### 主页 (2)
+### 网页正文 (6)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get.md) | 链接 · `GET /v1/web/pages/get` | 网页 | $0.0015/次 |
+| [网页 SEO 体检](https://dataxapi.com/zh/apis/web/pages/audit/get.md) | 链接 · `GET /v1/web/pages/audit/get` | 网页 SEO 体检 | $0.0010/次 |
+| [网页转 Markdown](https://dataxapi.com/zh/apis/web/pages/get.md) | 链接 · `GET /v1/web/pages/get` | 网页 | $0.0010/次 |
+| [网页速度与 Lighthouse 体检](https://dataxapi.com/zh/apis/web/pages/speed/get.md) | 链接 · `POST /v1/web/pages/speed/get` | 网页速度与 Lighthouse 体检 | $0.0100/次 |
 | [整站网页正文抓取](https://dataxapi.com/zh/apis/web/pages/list.md) | 链接 · `GET /v1/web/pages/list` | 站内页面列表 | $0.0015/次 |
+| [批量读网页并只取相关段落](https://dataxapi.com/zh/apis/web/pages/passages/list.md) | 多个网址 + 关键词 · `POST /v1/web/pages/passages/list` | 网页里的相关段落列表 | $0.0015/条 |
+| [按字段抽取网页数据](https://dataxapi.com/zh/apis/web/pages/records/list.md) | 链接 + 要抽取的字段名 · `POST /v1/web/pages/records/list` | 网页里的一条数据列表 | $0.0020/次 |
 
 ### 网页源码 (1)
 
@@ -1356,17 +1366,23 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## Brave API
 
-1 个接口 · $0.0009 起
+1 个接口 · $0.0013 起
 
 ### 搜索结果 (1)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search.md) | 关键词 · `GET /v1/brave/results/search` | 网页搜索结果列表 | $0.0009/次 |
+| [Brave 搜索结果](https://dataxapi.com/zh/apis/brave/results/search.md) | 关键词 · `GET /v1/brave/results/search` | 网页搜索结果列表 | $0.0013/次 |
 
 ## [Google 搜索 API](https://dataxapi.com/zh/apis/google_search.md)
 
-16 个接口 · $0.0003 起
+25 个接口 · $0.0003 起
+
+### 视频 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Google 视频搜索](https://dataxapi.com/zh/apis/google_search/videos/search.md) | 关键词 · `GET /v1/google_search/videos/search` | 网页搜索结果列表 | $0.0015/次 |
 
 ### 图片 (1)
 
@@ -1374,13 +1390,21 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | --- | --- | --- | --- |
 | [Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search.md) | 关键词 · `GET /v1/google_search/images/search` | 网页图片列表 | $0.0009/次 |
 
-### 关键词 (3)
+### 关键词 (5)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
+| [Google 搜索热度对比](https://dataxapi.com/zh/apis/google_search/keywords/comparison/list.md) | 一次查多个词 + 国家或地区代码 · `POST /v1/google_search/keywords/comparison/list` | 搜索热度序列列表 | $0.0040/次 |
 | [Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history.md) | 要查的关键词 + 国家或地区代码 · `GET /v1/google_search/keywords/history` | 搜索热度序列 | $0.0040/次 |
+| [Google 搜索热度的地区分布](https://dataxapi.com/zh/apis/google_search/keywords/regions/list.md) | 一次查多个词 · `POST /v1/google_search/keywords/regions/list` | 各地区的搜索热度列表 | $0.0040/次 |
 | [Google 搜索联想词](https://dataxapi.com/zh/apis/google_search/keywords/related.md) | 关键词 · `GET /v1/google_search/keywords/related` | 补全建议列表 | $0.0009/次 |
 | [Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get.md) | 一次查多个词 · `POST /v1/google_search/keywords/volume/get` | 关键词月度数据列表 | $0.162/次 |
+
+### 商品 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Google 购物搜索](https://dataxapi.com/zh/apis/google_search/products/search.md) | 关键词 · `GET /v1/google_search/products/search` | 商品列表 | $0.0010/次 |
 
 ### 搜索与阅读 (1)
 
@@ -1416,7 +1440,21 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search.md) | 关键词 · `GET /v1/google_search/news/search` | 新闻条目列表 | $0.0003/次 |
+| [Google 新闻搜索](https://dataxapi.com/zh/apis/google_search/news/search.md) | 关键词 · `GET /v1/google_search/news/search` | 新闻条目列表 | $0.0007/次 |
+
+### 航班 (2)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Google 航班搜索](https://dataxapi.com/zh/apis/google_search/flights/search.md) | 出发机场的三字码 + 到达机场的三字码 + 出发日期，写成 2027-03-10 · `GET /v1/google_search/flights/search` | 航班列表 | $0.0030/次 |
+| [Google 航班价格日历](https://dataxapi.com/zh/apis/google_search/flights/calendar/list.md) | 出发机场的三字码 + 到达机场的三字码 + 首个采样日 + 最后采样日 · `GET /v1/google_search/flights/calendar/list` | 每天的最低机票价列表 | $0.0030/次 |
+
+### 酒店 (2)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Google 酒店搜索](https://dataxapi.com/zh/apis/google_search/hotels/search.md) | 关键词 + 入住日期，写成 2027-03-10 + 退房日期，要晚于入住日期 · `GET /v1/google_search/hotels/search` | 酒店列表 | $0.0030/次 |
+| [Google 酒店详情与报价](https://dataxapi.com/zh/apis/google_search/hotels/get.md) | 编号 + 入住日期，写成 2027-03-10 + 退房日期，要晚于入住日期 · `GET /v1/google_search/hotels/get` | 酒店 | $0.0030/次 |
 
 ### 职位 (1)
 
@@ -1449,9 +1487,15 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | --- | --- | --- | --- |
 | [Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list.md) | 需要还原的链接 · `POST /v1/google_search/links/list` | 链接还原结果列表 | $0.00018/次 |
 
+### 以图搜图 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Google 以图搜图](https://dataxapi.com/zh/apis/google_search/lens/search.md) | 图片链接 · `GET /v1/google_search/lens/search` | 网页图片列表 | $0.0015/次 |
+
 ## [百度 API](https://dataxapi.com/zh/apis/baidu.md)
 
-2 个接口 · $0.0050 起
+3 个接口 · $0.0050 起
 
 ### 回答 (1)
 
@@ -1459,11 +1503,17 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | --- | --- | --- | --- |
 | [百度 AI 搜索回答](https://dataxapi.com/zh/apis/baidu/answers/get.md) | 问题 · `POST /v1/baidu/answers/get` | AI 回答与来源 | $0.0075/次 |
 
+### 关键词 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [百度指数（一个词一天）](https://dataxapi.com/zh/apis/baidu/keywords/index/get.md) | 要查的关键词 · `GET /v1/baidu/keywords/index/get` | 一天的搜索指数 | $0.0650/次 |
+
 ### 搜索结果 (1)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search.md) | 关键词 · `POST /v1/baidu/results/search` | 带类型的搜索结果列表 | $0.0050/次 |
+| [百度搜索结果](https://dataxapi.com/zh/apis/baidu/results/search.md) | 关键词 · `GET/POST /v1/baidu/results/search` | 带名次的搜索结果列表 | $0.0050/次 |
 
 ## [App Store API](https://dataxapi.com/zh/apis/app_store.md)
 
@@ -1531,7 +1581,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | [企业搜索](https://dataxapi.com/zh/apis/company/profiles/search.md) | 关键词 · `GET /v1/company/profiles/search` | 企业资料列表 | $0.0065/次 |
 | [企业信息查询](https://dataxapi.com/zh/apis/company/profiles/get.md) | 网站的域名，如 example.com · `GET /v1/company/profiles/get` | 企业资料 | $0.0250/次 |
 
-## Similarweb API
+## [Similarweb API](https://dataxapi.com/zh/apis/similarweb.md)
 
 3 个接口 · $0.0020 起
 
@@ -1543,23 +1593,51 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | [Similarweb 网站流量估算](https://dataxapi.com/zh/apis/similarweb/sites/metrics.md) | 网站的域名，如 example.com · `GET /v1/similarweb/sites/metrics` | 站点访问估算 | $0.0020/次 |
 | [Similarweb 相似网站](https://dataxapi.com/zh/apis/similarweb/sites/related.md) | 网站的域名，如 example.com · `GET /v1/similarweb/sites/related` | 同类网站列表 | $0.0020/次 |
 
-## [SEO 数据 API](https://dataxapi.com/zh/apis/seo.md)
+## [Ahrefs API](https://dataxapi.com/zh/apis/ahrefs.md)
 
 4 个接口 · $0.0055 起
 
-### 关键词 (1)
+### 关键词 (2)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [关键词拓展与难度](https://dataxapi.com/zh/apis/seo/keywords/related.md) | 要查的关键词 + 国家或地区代码 · `GET /v1/seo/keywords/related` | 建议词列表 | $0.0055/次 |
+| [Ahrefs 关键词难度与搜索量](https://dataxapi.com/zh/apis/ahrefs/keywords/metrics.md) | 要查的关键词 · `GET /v1/ahrefs/keywords/metrics` | 关键词数据 | $0.0080/次 |
+| [Ahrefs 关键词拓展与难度档次](https://dataxapi.com/zh/apis/ahrefs/keywords/related.md) | 要查的关键词 + 国家或地区代码 · `GET /v1/ahrefs/keywords/related` | 建议词列表 | $0.0055/次 |
 
-### 域名 (3)
+### 域名 (2)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [域名外链列表](https://dataxapi.com/zh/apis/seo/domains/backlinks/list.md) | 网站的域名，如 example.com · `GET /v1/seo/domains/backlinks/list` | 外链列表 | $0.0150/次 |
-| [域名权重与自然流量](https://dataxapi.com/zh/apis/seo/domains/metrics.md) | 网站的域名，如 example.com · `GET /v1/seo/domains/metrics` | 域名权重与流量 | $0.0075/次 |
+| [Ahrefs 域名外链列表](https://dataxapi.com/zh/apis/ahrefs/domains/backlinks/list.md) | 网站的域名，如 example.com · `GET /v1/ahrefs/domains/backlinks/list` | 外链列表 | $0.0150/次 |
+| [Ahrefs 域名权重与自然流量](https://dataxapi.com/zh/apis/ahrefs/domains/metrics.md) | 网站的域名，如 example.com · `GET /v1/ahrefs/domains/metrics` | 域名权重与流量 | $0.0075/次 |
+
+## [SEO 数据 API](https://dataxapi.com/zh/apis/seo.md)
+
+9 个接口 · $0.0300 起
+
+### 关键词 (2)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [批量关键词搜索量与难度](https://dataxapi.com/zh/apis/seo/keywords/metrics/list.md) | 一次查多个词 · `POST /v1/seo/keywords/metrics/list` | 关键词数据列表 | $0.0450/次 |
+| [长尾关键词拓展](https://dataxapi.com/zh/apis/seo/keywords/suggestions/list.md) | 要查的关键词 · `GET /v1/seo/keywords/suggestions/list` | 关键词数据列表 | $0.0450/次 |
+
+### 域名 (6)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [网站的外链锚文本](https://dataxapi.com/zh/apis/seo/domains/anchors/list.md) | 网站的域名，如 example.com · `GET /v1/seo/domains/anchors/list` | 外链锚文本列表 | $0.0400/次 |
+| [网站的搜索竞争对手](https://dataxapi.com/zh/apis/seo/domains/competitors/list.md) | 网站的域名，如 example.com · `GET /v1/seo/domains/competitors/list` | 搜索竞争对手列表 | $0.0300/次 |
+| [两个网站的关键词对比](https://dataxapi.com/zh/apis/seo/domains/keyword_gap/list.md) | 网站的域名，如 example.com + 对手网站的域名 · `GET /v1/seo/domains/keyword_gap/list` | 两站对比的关键词列表 | $0.0350/次 |
+| [网站有搜索流量的页面](https://dataxapi.com/zh/apis/seo/domains/pages/list.md) | 网站的域名，如 example.com · `GET /v1/seo/domains/pages/list` | 有搜索流量的网页列表 | $0.0450/次 |
 | [网站排名关键词](https://dataxapi.com/zh/apis/seo/domains/ranked_keywords/list.md) | 网站的域名，如 example.com · `GET /v1/seo/domains/ranked_keywords/list` | 自然排名词列表 | $0.0650/次 |
+| [网站的引用域名](https://dataxapi.com/zh/apis/seo/domains/referring_domains/list.md) | 网站的域名，如 example.com · `GET /v1/seo/domains/referring_domains/list` | 引用域名列表 | $0.0400/次 |
+
+### 外链 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [网站或网址的外链明细](https://dataxapi.com/zh/apis/seo/backlinks/list.md) | 链接 · `GET /v1/seo/backlinks/list` | 外链列表 | $0.0500/次 |
 
 ## [Indeed API](https://dataxapi.com/zh/apis/indeed.md)
 
@@ -1799,7 +1877,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## 必应 API
 
-3 个接口 · $0.00156 起
+4 个接口 · $0.0013 起
 
 ### 智能搜索 (1)
 
@@ -1813,6 +1891,12 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | --- | --- | --- | --- |
 | [必应搜索结果整页（SERP）](https://dataxapi.com/zh/apis/bing/full/results/search.md) | 关键词 · `GET /v1/bing/full/results/search` | 搜索结果页 | $0.0045/次 |
 | [必应 Copilot 搜索回答（完整档）](https://dataxapi.com/zh/apis/bing/full/copilot_search/get.md) | 问题 · `POST /v1/bing/full/copilot_search/get` | AI 回答与来源 | $0.00564/次 |
+
+### 搜索结果 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [必应网页搜索结果](https://dataxapi.com/zh/apis/bing/results/search.md) | 关键词 · `GET /v1/bing/results/search` | 网页搜索结果列表 | $0.0013/次 |
 
 ## Naver API
 
@@ -1981,13 +2065,13 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## 即梦图片 API
 
-1 个接口 · $0.0350 起
+1 个接口 · $0.0180 起
 
 ### 图片 (1)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate.md) | 模型版本 + 提示词 · `POST /v1/seedream/images/generate` | 生成的文件 | $0.0350/张起 |
+| [即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate.md) | 模型版本 + 提示词 · `POST /v1/seedream/images/generate` | 生成的文件 | $0.0180/张起 |
 
 ## 即梦视频 API
 
@@ -2019,6 +2103,16 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | --- | --- | --- | --- |
 | [海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate.md) | 提示词 · `POST /v1/hailuo/videos/generate` | 生成的文件 | $0.0800/秒起 |
 
+## MAGI API
+
+1 个接口 · $0.0800 起
+
+### 视频 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [MAGI-2 视频生成](https://dataxapi.com/zh/apis/magi/videos/generate.md) | 提示词 · `POST /v1/magi/videos/generate` | 生成的文件 | $0.0800/秒起 |
+
 ## PixVerse API
 
 1 个接口 · $0.035556 起
@@ -2031,16 +2125,43 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## 可灵 API
 
-1 个接口 · $0.0940 起
+1 个接口 · $0.0840 起
 
 ### 视频 (1)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
-| [可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate.md) | 模型版本 + 提示词 · `POST /v1/kling/videos/generate` | 生成的文件 | $0.0940/秒起 |
+| [可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate.md) | 模型版本 + 提示词 · `POST /v1/kling/videos/generate` | 生成的文件 | $0.0840/秒起 |
+
+## [Semrush API](https://dataxapi.com/zh/apis/semrush.md)
+
+2 个接口 · $0.0080 起
+
+### 关键词 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Semrush 关键词数据](https://dataxapi.com/zh/apis/semrush/keywords/metrics.md) | 要查的关键词 · `GET /v1/semrush/keywords/metrics` | 关键词数据 | $0.0080/次 |
+
+### 域名 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Semrush 网站总览](https://dataxapi.com/zh/apis/semrush/domains/metrics.md) | 网站的域名，如 example.com · `GET /v1/semrush/domains/metrics` | 网站 SEO 总览 | $0.0080/次 |
+
+## G2 API
+
+2 个接口 · $0.0020 起
+
+### 商品 (2)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [G2 同类替代软件](https://dataxapi.com/zh/apis/g2/products/alternatives/list.md) | 商品编号 或 链接 · `GET /v1/g2/products/alternatives/list` | 替代软件列表 | $0.0020/次 |
+| [G2 软件评价](https://dataxapi.com/zh/apis/g2/products/reviews/list.md) | 商品编号 或 链接 · `GET /v1/g2/products/reviews/list` | 软件评价列表 | $0.0030/次 |
 
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-26 06:23 UTC。目录修订号 bcc5f20474afd972。 [网页版](https://dataxapi.com/zh/apis/)
+最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/apis/)

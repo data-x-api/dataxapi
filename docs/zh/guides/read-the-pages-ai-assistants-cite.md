@@ -1,6 +1,6 @@
 # 怎么找出 AI 引用了哪些网页，再把原文读下来分析
 
-用 DataXAPI 问一次 ChatGPT，就能拿到它真正引用的网址，再把每个网页读成 Markdown 来拆。用 3 个接口：ChatGPT 网页版回答与引用 → 网页转 Markdown → 微信公众号文章详情。下面的示例一共 55 次调用，合计 $0.1816；失败的调用不收费。
+用 DataXAPI 问一次 ChatGPT，就能拿到它真正引用的网址，再把每个网页读成 Markdown 来拆。用 3 个接口：ChatGPT 网页版回答与引用 → 网页转 Markdown → 微信公众号文章详情。下面的示例一共 55 次调用，合计 $0.1616；失败的调用不收费。
 
 最后得到一份清单：AI 回答某个问题时用了哪几个网页，每个网页的正文是什么，它们有什么共同写法，你缺哪一类。
 
@@ -9,7 +9,7 @@
 | 取什么 | 接口 | 价格 |
 |---|---|---|
 | 把问题发给网页版 ChatGPT，取回用户看到的回答全文、引用的网页和它搜过的词 | [`chatgpt.answers.get`](../apis/chatgpt/answers/get.md) | $0.00216 / 次 |
-| 给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读 | [`web.pages.get`](../apis/web/pages/get.md) | $0.0015 / 次 |
+| 给一个网址，返回网页的标题、描述和 Markdown 正文，可以直接交给 AI 读 | [`web.pages.get`](../apis/web/pages/get.md) | $0.001 / 次 |
 | 按文章链接取一篇公众号文章：标题、正文、发布时间、公众号的名称和编号，以及头条还是次条、内容形态、封面、摘要、署名作者等 | [`wechat_mp.articles.get`](../apis/wechat_mp/articles/get.md) | $0.02 / 次 |
 
 出错、超时不收费。参数和返回字段点接口编号看。
@@ -34,7 +34,7 @@ print(result["data"]["item"])
 
 ### 第 2 步：网页转 Markdown
 
-把每个来源网址读成 Markdown。看第一段：它是不是直接给了答案、价格和数字？（[网页转 Markdown](../apis/web/pages/get.md)，$0.0015 / 一次）
+把每个来源网址读成 Markdown。看第一段：它是不是直接给了答案、价格和数字？（[网页转 Markdown](../apis/web/pages/get.md)，$0.001 / 一次）
 
 ```python
 # pip install dataxapi
@@ -65,9 +65,9 @@ print(result["data"]["item"])
 | 接口 | 调用次数 | 单价 | 小计 |
 | --- | --- | --- | --- |
 | [ChatGPT 网页版回答与引用](../apis/chatgpt/answers/get.md) | 10 | $0.00216 | $0.0216 |
-| [网页转 Markdown](../apis/web/pages/get.md) | 40 | $0.0015 | $0.06 |
+| [网页转 Markdown](../apis/web/pages/get.md) | 40 | $0.001 | $0.04 |
 | [微信公众号文章详情](../apis/wechat_mp/articles/get.md) | 5 | $0.02 | $0.1 |
-| 合计 | 55 |  | $0.1816 |
+| 合计 | 55 |  | $0.1616 |
 
 价格是生成本页时的现行价格。失败的调用不收费。
 
@@ -85,7 +85,7 @@ print(result["data"]["item"])
 # ChatGPT 网页版回答与引用，$0.00216 / 次
 npx dataxapi call chatgpt.answers.get 'prompt=Which running shoes are best for flat feet?'
 
-# 网页转 Markdown，$0.0015 / 次
+# 网页转 Markdown，$0.001 / 次
 npx dataxapi call web.pages.get 'url=https://example.org/'
 
 # 微信公众号文章详情，$0.02 / 次
@@ -125,4 +125,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/read-the-pages-ai-assistants-cite/
+价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/read-the-pages-ai-assistants-cite/
