@@ -64,7 +64,9 @@
 
 In English: [250 questions](https://github.com/data-x-api/dataxapi/tree/main/docs/answers) · [by type of data](https://github.com/data-x-api/dataxapi/tree/main/docs/data-types) (comments, transcripts, trends, ad libraries, products, AI answers) · [comparisons and prices](https://github.com/data-x-api/dataxapi/tree/main/docs/compare) · [guides by task](https://github.com/data-x-api/dataxapi/tree/main/docs/guides) · [set-up for Claude, Cursor, ChatGPT, n8n](https://github.com/data-x-api/dataxapi/tree/main/docs/integrations)
 
-第一次用：在[控制台](https://dataxapi.com/zh/console/keys/?ref=gh-dataxapi)建一把 Key，免费试用不用绑卡；正式用 $10 起充，余额不过期，用多少扣多少。
+**让 WorkBuddy、Claude Code、Codex、Cursor 直接用**：[先注册](https://dataxapi.com/zh/signin/?button=gh-dataxapi)，装好 Node.js 20 以上，把客户端打开过一次再退出，在终端运行 `npx -y dataxapi@latest connect`，浏览器里点同意就接好了，不用复制 Key。原来的配置会先备份，末尾加 `--undo` 可以撤销。
+
+自己写代码：在[控制台](https://dataxapi.com/zh/console/keys/?ref=gh-dataxapi)建一把 Key，免费试用不用绑卡；正式用 $10 起充，余额不过期，用多少扣多少。
 
 ## 分平台起价
 
@@ -173,9 +175,15 @@ Make a key in the [console](https://dataxapi.com/console/keys/?ref=gh-dataxapi).
 
 ## Connect an AI agent
 
-Keep the key in the client’s connection settings. For setup instructions, see [agents.md](https://dataxapi.com/agents.md?ref=gh-dataxapi).
+Claude Code, Codex, Cursor and WorkBuddy take one command. [Sign up](https://dataxapi.com/signin/?button=gh-dataxapi) (free trial, no card), install Node.js 20 or later, open the client once and quit it, then run:
 
-Add the MCP server: `https://api.dataxapi.com/mcp` (streamable HTTP), header `Authorization: Bearer <your key>`;
+```bash
+npx -y dataxapi@latest connect
+```
+
+Check the code in your browser and approve. There is no key to copy. It backs up your config and adds only the DataXAPI entry; `--undo` removes it.
+
+To set it up by hand, keep the key in the client’s connection settings; see [agents.md](https://dataxapi.com/agents.md?ref=gh-dataxapi). Add the MCP server: `https://api.dataxapi.com/mcp` (streamable HTTP), header `Authorization: Bearer <your key>`;
 ChatGPT and Claude connect by OAuth with the address alone. Five tools: `find` and `describe` (free, no key), `call`
 (charged), `read_more` and `account` (free). Guides for each client: [dataxapi.com/mcp](https://dataxapi.com/mcp/?ref=gh-dataxapi).
 
