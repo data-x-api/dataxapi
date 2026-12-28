@@ -81,4 +81,4 @@ Ahrefs 官方 MCP 包含在付费套餐里，从 Lite 起；每次最多拿多�
 
 ---
 
-按目录修订号 1c94505808e40aac、价目版本 190生成。 [网页版](https://dataxapi.com/zh/mcp/ahrefs/)
+按目录修订号 1de0c4eb5998179e、价目版本 192生成。 [网页版](https://dataxapi.com/zh/mcp/ahrefs/)

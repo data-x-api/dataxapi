@@ -93,4 +93,4 @@ One item from `douyin.index.keywords.related`, as recorded 2026-10-12 21:52 UTC.
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/keyword_related/)
+Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/docs/objects/keyword_related/)

@@ -4,6 +4,18 @@ Give Cursor public data from 93 platforms. Paste one prompt and it sets itself u
 
 Updated 2026-11-25
 
+## Connect Cursor with one command
+
+Install Node.js 20 or later, open Cursor once and quit it, then run this in a terminal (on Windows, press Win + R and type cmd):
+
+```bash
+npx -y dataxapi connect
+```
+
+Check the code in your browser and approve. There is no key to copy, and you can sign up at that step with a free trial. It backs up your config and adds only the DataXAPI entry. Open Cursor again and ask.
+
+To undo, run `npx -y dataxapi connect --undo`
+
 Paste this into Cursor:
 
 > Read https://dataxapi.com/agents.md and set up DataXAPI in this agent. My API key is dx_…; use it for every DataXAPI call.
@@ -96,4 +108,4 @@ A question, the calls it made, and what each one cost.
 
 ---
 
-Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/integrations/cursor/?ref=gh-answers)
+Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/integrations/cursor/?ref=gh-answers)

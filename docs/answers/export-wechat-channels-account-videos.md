@@ -23,6 +23,18 @@ The ID starts with `v2_` and ends with `@finder`. The ID starting with `sph` sho
 
 The list has no play counts. To refresh counts later without paging again, read one video's with `wechat_channels.videos.metrics`, at $0.015: 300 videos come to $4.50.
 
+## All of an account's videos: one command
+
+Without writing code, use our open-source [wechat-channels-videos-export](https://github.com/data-x-api/wechat-channels-videos-export): give the name, the account's ID or the share link of one video, and all of its public videos go into a CSV. `--transcripts 10` adds what is said in the first 10, `--media 5` saves 5 video files, `--new-only` takes only what is new each day, and a file of accounts makes one table.
+
+It quotes first and starts once you type y: 
+
+```bash
+uvx wechat-channels-videos-export https://weixin.qq.com/sph/AUca9DksoW
+```
+
+A real run for the Shanghai Museum's account, December 26, 2026: its page says 539 posts, and all 498 that are listed publicly came back, from September 2022 to that day, for $0.78, in about two and a half minutes. Stopped at 60 videos and run again, it charged nothing twice. The $0.10 of free trial credit is enough to start: tried the same day, it got the newest 45, and the same command goes on from there if you top up within the hour.
+
 ## Run it
 
 Sign in once with `npx dataxapi login` and agree in the browser; there is no key to copy. The parameters are examples: put in your own.
@@ -53,7 +65,9 @@ What `wechat_channels.users.videos.list` returned, recorded on 2026-10-17. The f
 
 ## Have your AI do it
 
-Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, Cursor, Codex, Dify, n8n and others](../integrations/README.md). Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
+Connect DataXAPI to your assistant once. Claude Code, Codex, Cursor and WorkBuddy take one command: [sign up free](https://dataxapi.com/signin/?button=gh-answers), install Node.js 20 or later, open the client once and quit it, run `npx -y dataxapi@latest connect` in a terminal and approve it in your browser. There is no key to copy. [What to fill in for ChatGPT, Claude on the web, Dify, n8n and others](../integrations/README.md).
+
+Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
 
 ## Read next
 
@@ -66,4 +80,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-wechat-channels-account-videos/
+Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/export-wechat-channels-account-videos/

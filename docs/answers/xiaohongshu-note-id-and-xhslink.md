@@ -63,7 +63,9 @@ What `xiaohongshu.notes.get` returned, recorded on 2026-10-10. The figures and d
 
 ## Have your AI do it
 
-Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, Cursor, Codex, Dify, n8n and others](../integrations/README.md). Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
+Connect DataXAPI to your assistant once. Claude Code, Codex, Cursor and WorkBuddy take one command: [sign up free](https://dataxapi.com/signin/?button=gh-answers), install Node.js 20 or later, open the client once and quit it, run `npx -y dataxapi@latest connect` in a terminal and approve it in your browser. There is no key to copy. [What to fill in for ChatGPT, Claude on the web, Dify, n8n and others](../integrations/README.md).
+
+Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
 
 ## Sources
 
@@ -83,4 +85,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/xiaohongshu-note-id-and-xhslink/
+Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/xiaohongshu-note-id-and-xhslink/

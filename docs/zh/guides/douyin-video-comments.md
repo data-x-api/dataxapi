@@ -70,6 +70,7 @@ print(result["data"]["items"])
 
 ## 要知道的
 
+- 已经有视频链接、只要表格的，用我们开源的命令行工具 [douyin-comments-export](https://github.com/data-x-api/douyin-comments-export)：装了 uv 的直接 `uvx douyin-comments-export 视频链接`，评论存成 CSV，加 `--replies` 连回复一起，先报价再取。
 - 评论和回复一页最多 20 条。`page.next_cursor` 一小时内有效，要接着翻就在这之内用。
 - 搜索结果里没有播放数（`metrics.views`），评论没有单独的链接（`url`），这些字段会写在 `meta.unavailable` 里。要评论者的 IP 属地，加 `view=full`，在 `ext.ip_location` 里。
 
@@ -103,7 +104,9 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ## 让 AI 替你做
 
-先把 DataXAPI 接进你的 AI，只接一次：[Claude、ChatGPT、Cursor、Codex、扣子、Dify 等各自怎么填](../integrations/README.md)。然后把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
+先把 DataXAPI 接进你的 AI，只接一次。WorkBuddy、Claude Code、Codex、Cursor 用一条命令：[免费注册](https://dataxapi.com/zh/signin/?button=gh-answers)，电脑装好 Node.js 20 以上，把客户端打开过一次再退出，在终端运行 `npx -y dataxapi@latest connect`，在浏览器里点同意，不用复制 Key。[ChatGPT、Claude 网页版、扣子、Dify 等各自怎么填](../integrations/README.md)。
+
+接好以后，把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
 
 可以这样说：
 
@@ -122,4 +125,4 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/douyin-video-comments/
+价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/douyin-video-comments/

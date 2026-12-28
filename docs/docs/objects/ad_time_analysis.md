@@ -68,4 +68,4 @@ One item from `tiktok.creative_center.ads.metrics`, as recorded 2026-12-03 16:57
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/ad_time_analysis/)
+Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/docs/objects/ad_time_analysis/)

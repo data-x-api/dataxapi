@@ -56,4 +56,4 @@ One item from `similarweb.sites.related`, as recorded 2026-12-24 15:42 UTC. Name
 
 ---
 
-Last checked 2026-12-24 22:54 UTC. Catalog revision 2ab257e9aaf88344. [HTML version](https://dataxapi.com/docs/objects/similar_site/)
+Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/docs/objects/similar_site/)

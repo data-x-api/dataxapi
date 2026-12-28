@@ -50,4 +50,4 @@ Search index of one day（一天的搜索指数）对象有 5 个字段，由百
 
 ---
 
-最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/search_index/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/docs/objects/search_index/)

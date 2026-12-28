@@ -68,4 +68,4 @@ One item from `douyin.xingtu.creators.rates.get`, as recorded 2026-10-10 14:02 U
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/creator_rates/)
+Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/docs/objects/creator_rates/)

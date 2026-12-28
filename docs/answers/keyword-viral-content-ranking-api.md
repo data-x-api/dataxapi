@@ -25,6 +25,18 @@ For a chart with reads, Xiaohongshu PGY's content square, `xiaohongshu.pgy.notes
 | `xiaohongshu.notes.search` | `popular` most liked, `most_comments`, `most_favorites` | `day`, `week`, `half_year`; `type` `video` or `image` only |
 | `wechat_channels.videos.search` | `popular` hottest, `latest` newest | `day`, `week`, `half_year` |
 
+## Only hits from small accounts: one command
+
+Ranked by likes, big accounts come first, and their hits are hard to repeat. For hits from small accounts use our open-source [viral-video-finder](https://github.com/data-x-api/viral-video-finder): give a keyword, it searches Xiaohongshu and Douyin, or TikTok and YouTube with `--en`, ranks by likes or views ÷ followers, puts what may be off topic in a list of its own at the end, and writes a CSV and a `.md` for your AI.
+
+It quotes first and starts once you type y: 
+
+```bash
+uvx viral-video-finder 露营
+```
+
+A real run for 露营 (camping), December 26, 2026: 93 posts looked at, 11 of them on topic, from authors with fewer than 10,000 followers and with at least as many likes as followers, for $0.162; a full run takes 13 seconds. The $0.10 of free trial credit is enough to start: tried the same day, it looked at 48 posts and listed 8 on topic, for $0.082. The first one's author has 1,765 followers; the video has 525,019 likes. Another 14, whose titles don't point to camping, are listed last. In English, `uvx viral-video-finder "standing desk" --en` looked at 157 TikTok and YouTube videos and listed 52, plus 4 that may be off topic, for $0.056.
+
 ## Run it
 
 Sign in once with `npx dataxapi login` and agree in the browser; there is no key to copy. The parameters are examples: put in your own.
@@ -55,7 +67,9 @@ What `douyin.videos.search` returned, recorded on 2026-10-12. The figures and da
 
 ## Have your AI do it
 
-Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, Cursor, Codex, Dify, n8n and others](../integrations/README.md). Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
+Connect DataXAPI to your assistant once. Claude Code, Codex, Cursor and WorkBuddy take one command: [sign up free](https://dataxapi.com/signin/?button=gh-answers), install Node.js 20 or later, open the client once and quit it, run `npx -y dataxapi@latest connect` in a terminal and approve it in your browser. There is no key to copy. [What to fill in for ChatGPT, Claude on the web, Dify, n8n and others](../integrations/README.md).
+
+Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
 
 For example:
 
@@ -72,4 +86,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/keyword-viral-content-ranking-api/
+Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/keyword-viral-content-ranking-api/

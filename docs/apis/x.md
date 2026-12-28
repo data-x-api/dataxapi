@@ -4,7 +4,7 @@
 
 > 21 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 1c94505808e40aac, price book 190.
+Generated from catalog revision 1de0c4eb5998179e, price book 192.
 
 ## Common starting points
 
@@ -209,3 +209,4 @@ Get what is said in the video of an X post by ID or link, as one text; videos up
 - [Example code](https://github.com/data-x-api/x-twitter-api)
 - [Export posts and comments by keyword](https://github.com/data-x-api/social-media-export)
 - [Daily report on competitors' posts](https://github.com/data-x-api/social-media-monitor)
+- [Find viral videos from small creators](https://github.com/data-x-api/viral-video-finder)

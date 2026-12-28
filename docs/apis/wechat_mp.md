@@ -4,7 +4,7 @@
 
 > 10 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 1c94505808e40aac, price book 190.
+Generated from catalog revision 1de0c4eb5998179e, price book 192.
 
 ## Common starting points
 
@@ -129,3 +129,4 @@ Read on 2026-10-29 in the platform's own documents:
 - [WeChat Official Accounts as RSS](https://github.com/data-x-api/wechat-rss)
 - [WeChat Official Accounts MCP server](https://github.com/data-x-api/wechat-mcp-no-login)
 - [Daily report on competitors' posts](https://github.com/data-x-api/social-media-monitor)
+- [Find viral videos from small creators](https://github.com/data-x-api/viral-video-finder)

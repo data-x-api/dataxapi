@@ -158,4 +158,4 @@ Yes, on the web and in the desktop apps: add a custom connector with the address
 
 ---
 
-Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/mcp/)
+Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/mcp/)

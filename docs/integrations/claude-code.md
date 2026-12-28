@@ -4,6 +4,18 @@ Give Claude Code public data from 93 platforms. Paste one prompt and it sets its
 
 Updated 2026-11-25
 
+## Connect Claude Code with one command
+
+Install Node.js 20 or later, open Claude Code once and quit it, then run this in a terminal (on Windows, press Win + R and type cmd):
+
+```bash
+npx -y dataxapi connect
+```
+
+Check the code in your browser and approve. There is no key to copy, and you can sign up at that step with a free trial. It backs up your config and adds only the DataXAPI entry. Open Claude Code again and ask.
+
+To undo, run `npx -y dataxapi connect --undo`
+
 Paste this into Claude Code:
 
 > Read https://dataxapi.com/agents.md and set up DataXAPI in this agent. My API key is dx_…; use it for every DataXAPI call.
@@ -97,4 +109,4 @@ A question, the calls it made, and what each one cost.
 
 ---
 
-Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/integrations/claude-code/?ref=gh-answers)
+Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/integrations/claude-code/?ref=gh-answers)

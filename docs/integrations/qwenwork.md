@@ -90,4 +90,4 @@ From QwenWork's own documentation, read on 2026-11-04. Menus move: if a step dif
 
 ---
 
-Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/integrations/qwenwork/?ref=gh-answers)
+Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/integrations/qwenwork/?ref=gh-answers)

@@ -1,6 +1,8 @@
 # Connect it to your AI assistant or workflow
 
-One address, `https://api.dataxapi.com/mcp`, and one key. Each page says where to click and what to fill in for that client, and what to ask first.
+The short way for Claude Code, Codex, Cursor and WorkBuddy: [sign up free](https://dataxapi.com/signin/?button=gh-answers), run `npx -y dataxapi@latest connect` in a terminal (Node.js 20 or later; open the client once and quit it first) and approve it in your browser. There is no key to copy.
+
+Other clients are filled in by hand: one address, `https://api.dataxapi.com/mcp`, and one key. Each page says where to click and what to fill in for that client, and what to ask first.
 
 - [Use DataXAPI in Antigravity](antigravity.md)
 - [Use DataXAPI in ChatGPT](chatgpt.md)

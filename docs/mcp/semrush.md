@@ -77,4 +77,4 @@ Have the AI go on to `seo.domains.ranked_keywords.list`: up to 100 keywords with
 
 ---
 
-Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/mcp/semrush/)
+Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/mcp/semrush/)

@@ -52,4 +52,4 @@ Search competitor（搜索竞争对手）对象有 6 个字段，由SEO 数据�
 
 ---
 
-最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/search_competitor/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/docs/objects/search_competitor/)

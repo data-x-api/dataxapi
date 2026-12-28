@@ -90,4 +90,4 @@ One item from `web.results.search`, as recorded 2026-12-24 21:45 UTC. Names, tex
 
 ---
 
-Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/web_result/)
+Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/docs/objects/web_result/)

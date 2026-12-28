@@ -42,4 +42,4 @@ Search suggestion（补全建议）对象有 3 个字段，由Google 搜索的 1
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/web_suggestion/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/docs/objects/web_suggestion/)

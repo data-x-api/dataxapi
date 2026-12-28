@@ -74,4 +74,4 @@ Place review（地点评价）对象有 13 个字段，由Google 地图的 1 个
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/place_review/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/docs/objects/place_review/)

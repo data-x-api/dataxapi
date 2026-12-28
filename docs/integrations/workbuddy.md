@@ -4,6 +4,18 @@ Give WorkBuddy public data from 93 platforms. Fill in 4 fields once: 5 tools, 52
 
 Updated 2026-11-25
 
+## Connect WorkBuddy with one command
+
+Install Node.js 20 or later, open WorkBuddy once and quit it, then run this in a terminal (on Windows, press Win + R and type cmd):
+
+```bash
+npx -y dataxapi connect
+```
+
+Check the code in your browser and approve. There is no key to copy, and you can sign up at that step with a free trial. It backs up your config and adds only the DataXAPI entry. Open WorkBuddy again and ask.
+
+To undo, run `npx -y dataxapi connect --undo`
+
 The address WorkBuddy connects to: `https://api.dataxapi.com/mcp`. One address and one header: your API key as a bearer token.
 
 ## Set it up
@@ -90,4 +102,4 @@ From WorkBuddy's own documentation, read on 2026-11-04. Menus move: if a step di
 
 ---
 
-Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/integrations/workbuddy/?ref=gh-answers)
+Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/integrations/workbuddy/?ref=gh-answers)

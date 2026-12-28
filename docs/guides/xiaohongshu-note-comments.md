@@ -56,6 +56,7 @@ Prices are the prices in force when this page was built. A failed call costs not
 
 ## Good to know
 
+- If you have the note's link and only need the tables, use our open-source command [xiaohongshu-search-comments](https://github.com/data-x-api/xiaohongshu-search-comments): with uv, `uvx xiaohongshu-search-comments --url NOTE_LINK` writes the note and its comments to CSV, and it quotes the price first.
 - Comments come about 10 a page, 20 at most, top-level only: replies come from the replies endpoint. A `page.next_cursor` is good for an hour.
 - A note ID is 24 hexadecimal characters. For an ID that matches no note, the comments endpoint answers not found and charges nothing.
 - Comments have no link of their own (`url`). The IP location is there only where the platform shows one: add `view=full` and read `ext.ip_location`.
@@ -139,7 +140,9 @@ What `xiaohongshu.notes.search` returned, recorded on 2026-10-12. The figures an
 
 ## Have your AI do it
 
-Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, Cursor, Codex, Dify, n8n and others](../integrations/README.md). Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
+Connect DataXAPI to your assistant once. Claude Code, Codex, Cursor and WorkBuddy take one command: [sign up free](https://dataxapi.com/signin/?button=gh-answers), install Node.js 20 or later, open the client once and quit it, run `npx -y dataxapi@latest connect` in a terminal and approve it in your browser. There is no key to copy. [What to fill in for ChatGPT, Claude on the web, Dify, n8n and others](../integrations/README.md).
+
+Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
 
 For example:
 
@@ -156,4 +159,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/xiaohongshu-note-comments/
+Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/guides/xiaohongshu-note-comments/

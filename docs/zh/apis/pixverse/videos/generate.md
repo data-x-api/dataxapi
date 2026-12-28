@@ -104,7 +104,7 @@ v7 · 480p/720p/1080p/2k · 16:9/9:16 · 4–60 秒 · 可传首帧或首尾帧 
 | 示例规格 version=v7 resolution=480p seconds=4 | $0.142223 |
 | 单次最高扣费 | $16 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-28 06:19 UTC，按价目版本 190，2026-12-28 04:57 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-28 15:23 UTC，按价目版本 192，2026-12-28 09:47 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -398,4 +398,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/pixverse/videos/generate/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/pixverse/videos/generate/)

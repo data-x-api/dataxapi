@@ -55,4 +55,4 @@ One item from `google_search.keywords.history`, as recorded 2026-12-17 23:39 UTC
 
 ---
 
-Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/docs/objects/search_interest/)
+Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/docs/objects/search_interest/)

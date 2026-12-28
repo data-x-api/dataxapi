@@ -16,6 +16,8 @@
 
 ## 怎么做
 
+装了 uv 的一行就行：`uvx bilibili-comments-export BV号 --pages 50` 直接存成 CSV，加 `--replies` 连回复一起，先报价再取。这是我们开源的 [bilibili-comments-export](https://github.com/data-x-api/bilibili-comments-export)。
+
 一条视频，200 条以内：`dataxapi run comments platform=bilibili id=BV号 pages=10 --out comments.csv`，写出一张表：评论编号、正文、评论者、点赞、回复数、时间，$0.02。一轮不超过 10 页。
 
 更多的话：`dataxapi call bilibili.videos.comments.list id=BV号 --pages 50 --max-spend 0.1 --out comments.json`，约 1,000 条、$0.1，结果是 JSON，几行代码或者你的 AI 就能转成 CSV 或 Excel。写代码就把 `page.next_cursor` 作为 `cursor` 传回去，直到 `page.has_more` 为 false，游标一小时内有效。
@@ -70,7 +72,9 @@ npx dataxapi call bilibili.videos.comments.list 'id=BV1ECeJ65EZS' --pages 5 --ma
 
 ## 让 AI 替你做
 
-先把 DataXAPI 接进你的 AI，只接一次：[Claude、ChatGPT、Cursor、Codex、扣子、Dify 等各自怎么填](../integrations/README.md)。然后把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
+先把 DataXAPI 接进你的 AI，只接一次。WorkBuddy、Claude Code、Codex、Cursor 用一条命令：[免费注册](https://dataxapi.com/zh/signin/?button=gh-answers)，电脑装好 Node.js 20 以上，把客户端打开过一次再退出，在终端运行 `npx -y dataxapi@latest connect`，在浏览器里点同意，不用复制 Key。[ChatGPT、Claude 网页版、扣子、Dify 等各自怎么填](../integrations/README.md)。
+
+接好以后，把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
 
 ## 接着看
 
@@ -84,4 +88,4 @@ npx dataxapi call bilibili.videos.comments.list 'id=BV1ECeJ65EZS' --pages 5 --ma
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-bilibili-comments/
+价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-bilibili-comments/

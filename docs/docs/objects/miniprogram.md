@@ -58,4 +58,4 @@ One item from `wechat.miniprograms.search`, as recorded 2026-10-29 09:50 UTC. Na
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/miniprogram/)
+Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/docs/objects/miniprogram/)

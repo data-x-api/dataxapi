@@ -42,4 +42,4 @@ Stock reading（库存读数）对象有 3 个字段，由亚马逊的 1 个接�
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/stock_reading/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/docs/objects/stock_reading/)

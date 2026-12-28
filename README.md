@@ -71,7 +71,7 @@ In English: [250 questions](https://github.com/data-x-api/dataxapi/tree/main/doc
 ## 分平台起价
 
 <!-- prices:start -->
-价格来自线上接口目录，2026-12-27 的价目，单位美元；起价是这个平台最便宜的一个接口调用一次的价格，Google 那行只算自然结果。全部接口和价格见[价格页](https://dataxapi.com/zh/pricing/?ref=gh-dataxapi)。
+价格来自线上接口目录，2026-12-28 的价目，单位美元；起价是这个平台最便宜的一个接口调用一次的价格，Google 那行只算自然结果。全部接口和价格见[价格页](https://dataxapi.com/zh/pricing/?ref=gh-dataxapi)。
 
 | 平台 | 起价（一次） | 常用的一次多少钱 |
 |---|---:|---|

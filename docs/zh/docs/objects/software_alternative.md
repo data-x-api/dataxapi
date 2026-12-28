@@ -70,4 +70,4 @@ Alternative software（替代软件）对象有 11 个字段，由G2的 1 个接
 
 ---
 
-最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/software_alternative/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/docs/objects/software_alternative/)

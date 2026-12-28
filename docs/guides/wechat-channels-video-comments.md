@@ -55,6 +55,7 @@ Prices are the prices in force when this page was built. A failed call costs not
 
 ## Good to know
 
+- To get a table with replies as well, use our open-source command [wechat-channels-video-comments](https://github.com/data-x-api/wechat-channels-video-comments): paste a video's share link and it writes the comments and replies to CSV, quoting the price first. To get the link, tap Share on the video in WeChat, then Copy Link.
 - About 24 comments a page, 30 at most; a cursor works for an hour.
 - Only top-level comments are returned, without their reply counts. A commenter has a name and an avatar but no handle: `author.id` is an anonymous ID the platform makes for the comment list and opens no account.
 - The video detail has no play count and no link. A count WeChat shows as “10万+” comes as 100002 and is marked a lower bound in `approximate`.
@@ -90,7 +91,9 @@ What `wechat_channels.videos.get` returned, recorded on 2026-10-12. The figures 
 
 ## Have your AI do it
 
-Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, Cursor, Codex, Dify, n8n and others](../integrations/README.md). Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
+Connect DataXAPI to your assistant once. Claude Code, Codex, Cursor and WorkBuddy take one command: [sign up free](https://dataxapi.com/signin/?button=gh-answers), install Node.js 20 or later, open the client once and quit it, run `npx -y dataxapi@latest connect` in a terminal and approve it in your browser. There is no key to copy. [What to fill in for ChatGPT, Claude on the web, Dify, n8n and others](../integrations/README.md).
+
+Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
 
 For example:
 
@@ -107,4 +110,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/wechat-channels-video-comments/
+Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/guides/wechat-channels-video-comments/

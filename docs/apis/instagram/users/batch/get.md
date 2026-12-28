@@ -78,7 +78,7 @@ Up to 20 objects come back in one call with `ids`; there is no next page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0230 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-28 06:19 UTC, under price book 190, in effect since 2026-12-28 04:57 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-28 15:23 UTC, under price book 192, in effect since 2026-12-28 09:47 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -358,4 +358,4 @@ With ids, each ID that was not found is listed in data.missing with the reason, 
 
 ---
 
-Last checked 2026-12-28 06:19 UTC. Catalog revision 1c94505808e40aac. [HTML version](https://dataxapi.com/apis/instagram/users/batch/get/)
+Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/apis/instagram/users/batch/get/)

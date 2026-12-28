@@ -56,4 +56,4 @@ Similar website（同类网站）对象有 8 个字段，由Similarweb的 1 个�
 
 ---
 
-最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/docs/objects/similar_site/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/docs/objects/similar_site/)

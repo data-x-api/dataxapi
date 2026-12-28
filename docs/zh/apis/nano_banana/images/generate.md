@@ -111,7 +111,7 @@ pro · 1k/2k/4k · 1:1/16:9/9:16/4:3/3:4 · 最多 9 张参考图 · 处理时�
 | 示例规格 version=3 size=1k | $0.0336 |
 | 单次最高扣费 | $0.3402 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-28 06:19 UTC，按价目版本 190，2026-12-28 04:57 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-28 15:23 UTC，按价目版本 192，2026-12-28 09:47 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -404,4 +404,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/nano_banana/images/generate/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/nano_banana/images/generate/)

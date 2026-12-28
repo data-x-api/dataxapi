@@ -23,6 +23,18 @@
 
 列表里没有播放数。之后想更新互动数又不想重翻列表，用 `wechat_channels.videos.metrics` 逐条取，每条 $0.015，300 条 $4.5。
 
+## 一个号的全部作品，一行命令存成表
+
+不想写代码，用我们开源的 [wechat-channels-videos-export](https://github.com/data-x-api/wechat-channels-videos-export)：给名字、账号编号或一条作品的分享链接，取回公开的全部作品，存成 CSV。`--transcripts 10` 给前 10 条补逐字稿，`--media 5` 存下前 5 条的视频，`--new-only` 每天只取新发的；几个号写进一个文件，出一张总表。
+
+先报价，输入 y 才开始：
+
+```bash
+uvx wechat-channels-videos-export https://weixin.qq.com/sph/AUca9DksoW
+```
+
+2026 年 12 月 26 日真跑上海博物馆的视频号：主页写着 539 条作品，公开列得出来的 498 条都取到了，从 2022 年 9 月到当天，一共 $0.78，两分半钟左右。取到 60 条时停掉再跑，没有多扣。只有注册送的 $0.1 也能跑：同一天试过，先拿到最新 45 条，1 小时内充值再跑同一条命令，接着取。
+
 ## 最近五条的典型表现，别直接取表头五行
 
 2026 年 12 月 6 日，DataXAPI 的 `wechat_channels.users.videos.list` 返回 15 条作品，排在最前面的三条都发在 11 月，下面却有 12 月的新作。手里已有账号编号，取这一页花 $0.02。
@@ -59,7 +71,9 @@ npx dataxapi call wechat_channels.users.videos.list 'id=v2_060000231003b20faec8c
 
 ## 让 AI 替你做
 
-先把 DataXAPI 接进你的 AI，只接一次：[Claude、ChatGPT、Cursor、Codex、扣子、Dify 等各自怎么填](../integrations/README.md)。然后把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
+先把 DataXAPI 接进你的 AI，只接一次。WorkBuddy、Claude Code、Codex、Cursor 用一条命令：[免费注册](https://dataxapi.com/zh/signin/?button=gh-answers)，电脑装好 Node.js 20 以上，把客户端打开过一次再退出，在终端运行 `npx -y dataxapi@latest connect`，在浏览器里点同意，不用复制 Key。[ChatGPT、Claude 网页版、扣子、Dify 等各自怎么填](../integrations/README.md)。
+
+接好以后，把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
 
 ## 接着看
 
@@ -73,4 +87,4 @@ npx dataxapi call wechat_channels.users.videos.list 'id=v2_060000231003b20faec8c
 
 ---
 
-价格是 2026-12-27 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-wechat-channels-account-videos/
+价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-wechat-channels-account-videos/

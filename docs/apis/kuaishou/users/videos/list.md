@@ -112,7 +112,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | With `sort=popular` | $0.0020 per call; at most $0.0020 a call |
 
-Prices as read 2026-12-28 06:19 UTC, under price book 190, in effect since 2026-12-28 04:57 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-28 15:23 UTC, under price book 192, in effect since 2026-12-28 09:47 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -442,4 +442,4 @@ A user that does not exist cannot be told from a user without videos: both retur
 
 ---
 
-Last checked 2026-12-28 06:19 UTC. Catalog revision 1c94505808e40aac. [HTML version](https://dataxapi.com/apis/kuaishou/users/videos/list/)
+Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/apis/kuaishou/users/videos/list/)

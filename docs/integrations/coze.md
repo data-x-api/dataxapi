@@ -93,4 +93,4 @@ From Coze (扣子)'s own documentation, read on 2026-12-25. Menus move: if a ste
 
 ---
 
-Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/integrations/coze/?ref=gh-answers)
+Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/integrations/coze/?ref=gh-answers)

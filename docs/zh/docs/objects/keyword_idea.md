@@ -50,4 +50,4 @@ Keyword idea（建议词）对象有 5 个字段，由Ahrefs的 1 个接口返�
 
 ---
 
-最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/docs/objects/keyword_idea/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/docs/objects/keyword_idea/)

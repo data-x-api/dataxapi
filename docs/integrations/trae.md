@@ -73,4 +73,4 @@ A question, the calls it made, and what each one cost.
 
 ---
 
-Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/integrations/trae/?ref=gh-answers)
+Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/integrations/trae/?ref=gh-answers)

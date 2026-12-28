@@ -55,6 +55,7 @@ print(result["data"]["items"])
 
 ## 要知道的
 
+- 要连回复一起导成表格，用我们开源的命令行工具 [wechat-channels-video-comments](https://github.com/data-x-api/wechat-channels-video-comments)：贴一条作品的分享链接就行，评论和回复存成 CSV，先报价再取。分享链接在微信里点视频的分享，选“复制链接”就有。
 - 每页约 24 条，最多 30 条；游标一小时内有效。
 - 只返回一级评论，也不带每条的回复数。评论者有昵称和头像，没有账号名；`author.id` 是平台给评论区生成的匿名编号，对应不到账号。
 - 作品详情里没有播放数，也没有链接。微信显示成“10万+”的数会返回 100002，并在 `approximate` 里标成下限。
@@ -90,7 +91,9 @@ npx dataxapi call wechat_channels.videos.comments.list 'id=14559898883113486609'
 
 ## 让 AI 替你做
 
-先把 DataXAPI 接进你的 AI，只接一次：[Claude、ChatGPT、Cursor、Codex、扣子、Dify 等各自怎么填](../integrations/README.md)。然后把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
+先把 DataXAPI 接进你的 AI，只接一次。WorkBuddy、Claude Code、Codex、Cursor 用一条命令：[免费注册](https://dataxapi.com/zh/signin/?button=gh-answers)，电脑装好 Node.js 20 以上，把客户端打开过一次再退出，在终端运行 `npx -y dataxapi@latest connect`，在浏览器里点同意，不用复制 Key。[ChatGPT、Claude 网页版、扣子、Dify 等各自怎么填](../integrations/README.md)。
+
+接好以后，把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
 
 可以这样说：
 
@@ -107,4 +110,4 @@ npx dataxapi call wechat_channels.videos.comments.list 'id=14559898883113486609'
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/wechat-channels-video-comments/
+价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/wechat-channels-video-comments/

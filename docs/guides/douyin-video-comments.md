@@ -83,6 +83,7 @@ Prices are the prices in force when this page was built. A failed call costs not
 
 ## Good to know
 
+- If you have the video links and only need the table, use our open-source command [douyin-comments-export](https://github.com/data-x-api/douyin-comments-export): with uv, `uvx douyin-comments-export VIDEO_LINK` writes the comments to a CSV, `--replies` adds the replies, and it quotes the price first.
 - Comments and replies come up to 20 a page. A `page.next_cursor` is good for an hour: use it within that time to go on.
 - Search results carry no view count (`metrics.views`) and comments have no link of their own (`url`); `meta.unavailable` lists them. For the commenter's IP location, add `view=full` and read `ext.ip_location`.
 
@@ -116,7 +117,9 @@ What `douyin.videos.search` returned, recorded on 2026-10-12. The figures and da
 
 ## Have your AI do it
 
-Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, Cursor, Codex, Dify, n8n and others](../integrations/README.md). Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
+Connect DataXAPI to your assistant once. Claude Code, Codex, Cursor and WorkBuddy take one command: [sign up free](https://dataxapi.com/signin/?button=gh-answers), install Node.js 20 or later, open the client once and quit it, run `npx -y dataxapi@latest connect` in a terminal and approve it in your browser. There is no key to copy. [What to fill in for ChatGPT, Claude on the web, Dify, n8n and others](../integrations/README.md).
+
+Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
 
 For example:
 
@@ -133,4 +136,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/guides/douyin-video-comments/
+Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/guides/douyin-video-comments/

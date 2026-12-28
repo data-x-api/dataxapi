@@ -16,6 +16,8 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 ## How to do it
 
+With uv, one line does it: `uvx bilibili-comments-export BV_NUMBER --pages 50` writes a CSV, `--replies` adds the replies, and it quotes the price first. It is our open-source tool [bilibili-comments-export](https://github.com/data-x-api/bilibili-comments-export).
+
 One video, up to 200 comments: `dataxapi run comments platform=bilibili id=BV_NUMBER pages=10 --out comments.csv` writes a table of comment ID, text, commenter, likes, replies and time, for $0.02. A run takes up to 10 pages.
 
 More than that: `dataxapi call bilibili.videos.comments.list id=BV_NUMBER --pages 50 --max-spend 0.1 --out comments.json` takes about 1,000 for $0.10, as JSON, which a few lines of code or your AI turn into a CSV or an Excel file. In code, pass `page.next_cursor` back as `cursor` until `page.has_more` is false, within the hour a cursor is good for.
@@ -70,7 +72,9 @@ What `bilibili.videos.comments.list` returned, recorded on 2026-10-12. The figur
 
 ## Have your AI do it
 
-Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, Cursor, Codex, Dify, n8n and others](../integrations/README.md). Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
+Connect DataXAPI to your assistant once. Claude Code, Codex, Cursor and WorkBuddy take one command: [sign up free](https://dataxapi.com/signin/?button=gh-answers), install Node.js 20 or later, open the client once and quit it, run `npx -y dataxapi@latest connect` in a terminal and approve it in your browser. There is no key to copy. [What to fill in for ChatGPT, Claude on the web, Dify, n8n and others](../integrations/README.md).
+
+Then send it the link of this page with what you want, and add “tell me the total price first, and call nothing until I agree”. Looking up endpoints and prices is free; only the data is charged.
 
 ## Read next
 
@@ -83,4 +87,4 @@ Connect DataXAPI to your assistant once: [what to fill in, for Claude, ChatGPT, 
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/export-bilibili-comments/
+Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/export-bilibili-comments/

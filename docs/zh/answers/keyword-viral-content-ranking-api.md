@@ -25,6 +25,18 @@
 | `xiaohongshu.notes.search` | `popular` 最多点赞，`most_comments` 最多评论，`most_favorites` 最多收藏 | `day`、`week`、`half_year`；`type` 可只要 `video` 或 `image` |
 | `wechat_channels.videos.search` | `popular` 最热，`latest` 最新 | `day`、`week`、`half_year` |
 
+## 只要粉丝少却火了的：一行命令出榜
+
+按点赞排，前面多半是大号，照着做也难火。想看小号做出来的，用我们开源的 [viral-video-finder](https://github.com/data-x-api/viral-video-finder)：给一个词，它去小红书、抖音找，按“赞是粉丝的几倍”排，看不出和这个词有关的单独放在最后，存成 CSV，另有一份能直接交给 AI 的 `.md`。
+
+先报价，输入 y 才开始：
+
+```bash
+uvx viral-video-finder 露营
+```
+
+2026 年 12 月 26 日真跑“露营”：看了 93 条，11 条切题的粉丝不到 1 万、点赞不少于粉丝数，花了 $0.162，从头跑完 13 秒。只有注册送的 $0.1 也能跑，会先取一部分：同一天试过，看了 48 条，切题的 8 条，花了 $0.082。排第一的作者 1,765 个粉丝，那条 525,019 个赞。小红书按笔记全文找词，另有 14 条标题里看不出和露营有关，单独放在最后；加 `--strict` 只留标题、文案或话题里写着这个词的。
+
 ## 在 AI 里怎么用？
 
 接上 DataXAPI 后直接说：“搜‘便携咖啡机’，抖音和小红书各取最近一周点赞最多的 20 条，合成一张表，按点赞排”。
@@ -59,7 +71,9 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ## 让 AI 替你做
 
-先把 DataXAPI 接进你的 AI，只接一次：[Claude、ChatGPT、Cursor、Codex、扣子、Dify 等各自怎么填](../integrations/README.md)。然后把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
+先把 DataXAPI 接进你的 AI，只接一次。WorkBuddy、Claude Code、Codex、Cursor 用一条命令：[免费注册](https://dataxapi.com/zh/signin/?button=gh-answers)，电脑装好 Node.js 20 以上，把客户端打开过一次再退出，在终端运行 `npx -y dataxapi@latest connect`，在浏览器里点同意，不用复制 Key。[ChatGPT、Claude 网页版、扣子、Dify 等各自怎么填](../integrations/README.md)。
+
+接好以后，把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
 
 ## 接着看
 
@@ -74,4 +88,4 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/keyword-viral-content-ranking-api/
+价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/keyword-viral-content-ranking-api/

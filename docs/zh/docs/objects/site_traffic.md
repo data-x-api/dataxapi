@@ -116,4 +116,4 @@ Estimated site visits（站点访问估算）对象有 29 个字段，由Similar
 
 ---
 
-最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/docs/objects/site_traffic/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/docs/objects/site_traffic/)

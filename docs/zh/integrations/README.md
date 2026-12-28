@@ -1,6 +1,8 @@
 # 接进你的 AI 或工作流
 
-一个地址 `https://api.dataxapi.com/mcp`，一把 Key。每篇写清在这个客户端里点哪里、填什么，和第一次怎么试。
+WorkBuddy、Claude Code、Codex、Cursor 最省事：[免费注册](https://dataxapi.com/zh/signin/?button=gh-answers)后在终端运行 `npx -y dataxapi@latest connect`（要 Node.js 20 以上，客户端先打开过一次再退出），在浏览器里点同意就接好，不用复制 Key。
+
+其他客户端自己填：一个地址 `https://api.dataxapi.com/mcp`，一把 Key。每篇写清在这个客户端里点哪里、填什么，和第一次怎么试。
 
 - [在 Antigravity 里用 DataXAPI](antigravity.md)
 - [在 ChatGPT 里用 DataXAPI](chatgpt.md)

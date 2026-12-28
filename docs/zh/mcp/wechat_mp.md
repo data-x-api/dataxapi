@@ -97,4 +97,4 @@
 
 ---
 
-按目录修订号 1c94505808e40aac、价目版本 190生成。 [网页版](https://dataxapi.com/zh/mcp/wechat_mp/)
+按目录修订号 1de0c4eb5998179e、价目版本 192生成。 [网页版](https://dataxapi.com/zh/mcp/wechat_mp/)

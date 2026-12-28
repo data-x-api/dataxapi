@@ -75,4 +75,4 @@ Website audience（网站访客画像）对象有 10 个字段，由Similarweb�
 
 ---
 
-最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/docs/objects/site_audience/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/docs/objects/site_audience/)

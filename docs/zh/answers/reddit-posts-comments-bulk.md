@@ -20,6 +20,8 @@
 
 **只要一个帖子的评论。** 打开 [Reddit 评论导出](https://dataxapi.com/tools/reddit-comment-export/)（页面是英文的），粘贴帖子链接，前 100 条免费，不用登录，下载成 CSV。
 
+**要看清谁回复谁。** 装了 uv 的，一行命令 `uvx reddit-thread-export 帖子链接`，原帖和评论存成 CSV，带回复层级，先报价再取。这是我们开源的 [reddit-thread-export](https://github.com/data-x-api/reddit-thread-export)。
+
 **要一批帖子。** 给 AI 助手[接上 DataXAPI](https://dataxapi.com/zh/mcp/?ref=gh-answers)，说一句：“取 r/Notion 近 30 天得分最高的一页帖子，再把得分前 3 的帖子按最新把评论翻完。出两张表，用帖子编号对上。然后告诉我大家抱怨最多的五件事，每件给两句原话和链接。最多花 $0.15。”
 
 **Reddit 站内搜索**不收费，按词列出帖子，一页页看。批量取多出来的是表格：能统计、能定期更新、能交给 AI 归类。
@@ -214,7 +216,9 @@ npx dataxapi call reddit.subreddits.posts.list 'id=nasa' --pages 5 --max-spend 0
 
 ## 让 AI 替你做
 
-先把 DataXAPI 接进你的 AI，只接一次：[Claude、ChatGPT、Cursor、Codex、扣子、Dify 等各自怎么填](../integrations/README.md)。然后把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
+先把 DataXAPI 接进你的 AI，只接一次。WorkBuddy、Claude Code、Codex、Cursor 用一条命令：[免费注册](https://dataxapi.com/zh/signin/?button=gh-answers)，电脑装好 Node.js 20 以上，把客户端打开过一次再退出，在终端运行 `npx -y dataxapi@latest connect`，在浏览器里点同意，不用复制 Key。[ChatGPT、Claude 网页版、扣子、Dify 等各自怎么填](../integrations/README.md)。
+
+接好以后，把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
 
 ## 出处
 
@@ -234,4 +238,4 @@ npx dataxapi call reddit.subreddits.posts.list 'id=nasa' --pages 5 --max-spend 0
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/reddit-posts-comments-bulk/
+价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/reddit-posts-comments-bulk/

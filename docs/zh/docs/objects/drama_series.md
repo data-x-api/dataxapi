@@ -60,4 +60,4 @@ Short drama（短剧）对象有 8 个字段，由红果短剧的 1 个接口返
 
 ---
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/docs/objects/drama_series/)
+最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/docs/objects/drama_series/)

@@ -43,6 +43,7 @@
 
 ## 要知道的
 
+- 已经有笔记链接、只要表格的，用我们开源的命令行工具 [xiaohongshu-search-comments](https://github.com/data-x-api/xiaohongshu-search-comments)：装了 uv 的直接 `uvx xiaohongshu-search-comments --url 笔记链接`，正文和评论各存一张 CSV，先报价再取。
 - 评论一页通常 10 条、最多 20 条，只有一级评论，回复要用回复接口取。`page.next_cursor` 一小时内有效。
 - 笔记编号是 24 位十六进制。编号对不上任何笔记时，评论接口返回“不存在”，不扣费。
 - 评论没有单独的链接（`url`）。IP 属地只在平台显示时才有，加 `view=full`，在 `ext.ip_location` 里。
@@ -126,7 +127,9 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ## 让 AI 替你做
 
-先把 DataXAPI 接进你的 AI，只接一次：[Claude、ChatGPT、Cursor、Codex、扣子、Dify 等各自怎么填](../integrations/README.md)。然后把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
+先把 DataXAPI 接进你的 AI，只接一次。WorkBuddy、Claude Code、Codex、Cursor 用一条命令：[免费注册](https://dataxapi.com/zh/signin/?button=gh-answers)，电脑装好 Node.js 20 以上，把客户端打开过一次再退出，在终端运行 `npx -y dataxapi@latest connect`，在浏览器里点同意，不用复制 Key。[ChatGPT、Claude 网页版、扣子、Dify 等各自怎么填](../integrations/README.md)。
+
+接好以后，把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
 
 可以这样说：
 
@@ -145,4 +148,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-25 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/xiaohongshu-note-comments/
+价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/xiaohongshu-note-comments/

@@ -2,7 +2,7 @@
 
 > 一个 HTTP 接口取市场数据，按次付费。所有接口的参数名、返回格式、报错结构都统一。93 个平台，525 个接口。$0.10 试用金按起价 $0.0003 最多可调 333 次。小红书笔记详情每次 $0.02，可调 5 次。公众号文章正文每次 $0.02，可调 5 次。不用绑卡。
 
-生成自 catalog revision 1c94505808e40aac, price book 190。英文版：https://dataxapi.com/llms.txt
+生成自 catalog revision 1de0c4eb5998179e, price book 192。英文版：https://dataxapi.com/llms.txt
 
 ## 怎么调用
 

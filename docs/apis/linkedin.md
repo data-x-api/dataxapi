@@ -4,7 +4,7 @@
 
 > 13 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 1c94505808e40aac, price book 190.
+Generated from catalog revision 1de0c4eb5998179e, price book 192.
 
 ## Common starting points
 
@@ -135,3 +135,4 @@ Look up one LinkedIn job by ID: company, location, full description, date posted
 ## Open-source tools on GitHub
 
 - [Example code for the ad libraries](https://github.com/data-x-api/ad-library-api)
+- [See a competitor's ads](https://github.com/data-x-api/competitor-ads-finder)

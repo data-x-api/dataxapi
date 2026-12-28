@@ -4,7 +4,7 @@
 
 > 39 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 1c94505808e40aac, price book 190.
+Generated from catalog revision 1de0c4eb5998179e, price book 192.
 
 ## Common starting points
 
@@ -372,3 +372,5 @@ Up to three hashtags per daily market and industry ranking. Ranks may have gaps.
 - [Export posts and comments by keyword](https://github.com/data-x-api/social-media-export)
 - [Daily report on competitors' posts](https://github.com/data-x-api/social-media-monitor)
 - [Bulk video transcripts](https://github.com/data-x-api/bulk-video-transcripts)
+- [Find viral videos from small creators](https://github.com/data-x-api/viral-video-finder)
+- [See a competitor's ads](https://github.com/data-x-api/competitor-ads-finder)

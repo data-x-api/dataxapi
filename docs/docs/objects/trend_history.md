@@ -56,4 +56,4 @@ One item from `douyin.trends.history.list`, as recorded 2026-12-19 11:19 UTC. Na
 
 ---
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/docs/objects/trend_history/)
+Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/docs/objects/trend_history/)

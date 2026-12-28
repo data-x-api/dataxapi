@@ -4,6 +4,18 @@
 
 更新于 2026-11-25
 
+## 一条命令接好 Cursor
+
+装好 Node.js 20 或更新版，把 Cursor 打开过一次再退出，然后在终端运行（Windows 按 Win + R 输入 cmd 打开）：
+
+```bash
+npx -y dataxapi connect
+```
+
+核对浏览器里的验证码，点同意就接好了，不用复制 Key；还没有账户的，在那一步注册，免费试用。旧配置先备份，只加 DataXAPI 这一项。重开 Cursor，直接提问。
+
+想撤销，运行 `npx -y dataxapi connect --undo`
+
 把这段话贴进 Cursor：
 
 > 读 https://dataxapi.com/agents.md，在这个 agent 里帮我接好 DataXAPI。我的 API Key 是 dx_…，之后所有 DataXAPI 的调用都用它。
@@ -96,4 +108,4 @@ DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参�
 
 ---
 
-按目录修订号 1c94505808e40aac、价目版本 190生成。 [网页版](https://dataxapi.com/zh/integrations/cursor/?ref=gh-answers)
+按目录修订号 1de0c4eb5998179e、价目版本 192生成。 [网页版](https://dataxapi.com/zh/integrations/cursor/?ref=gh-answers)
