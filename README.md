@@ -317,6 +317,8 @@ Small projects, one task each: one script or one file, no dependencies, with the
 | 把公众号变成 RSS 订阅 / WeChat Official Accounts as RSS feeds | [wechat-rss](https://github.com/data-x-api/wechat-rss) |
 | 不用登录的小红书 MCP / Xiaohongshu MCP with no login | [xiaohongshu-mcp-no-login](https://github.com/data-x-api/xiaohongshu-mcp-no-login) |
 | 小红书按关键词搜笔记，再取同一篇的详情和评论 / Xiaohongshu (RedNote) search, note details and comments to CSV | [xiaohongshu-search-comments](https://github.com/data-x-api/xiaohongshu-search-comments) · `uvx xiaohongshu-search-comments` |
+| 小红书、抖音达人报价批量查，按类目、粉丝数、报价找 / Find RedNote and Douyin influencers with their rates, to CSV | [xiaohongshu-douyin-influencer-rates](https://github.com/data-x-api/xiaohongshu-douyin-influencer-rates) |
+| 竞品广告：一个官网同时查 Meta、Google、TikTok、LinkedIn / A competitor's ads from four ad libraries in one CSV | [competitor-ads-finder](https://github.com/data-x-api/competitor-ads-finder) |
 | 找低粉爆款：一个关键词，找出粉丝不多却火了的内容 / Viral video finder: outliers on TikTok, YouTube, RedNote and Douyin | [viral-video-finder](https://github.com/data-x-api/viral-video-finder) · `uvx viral-video-finder` |
 | 导出一个视频号的全部作品，可补逐字稿、存视频 / Export every video of a WeChat Channels account to CSV | [wechat-channels-videos-export](https://github.com/data-x-api/wechat-channels-videos-export) · `uvx wechat-channels-videos-export` |
 | 查蒲公英达人的报价和数据 / Xiaohongshu PGY creator rates and data | [pugongying-api](https://github.com/data-x-api/pugongying-api) |
