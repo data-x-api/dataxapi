@@ -111,8 +111,16 @@ YouTube 的 10 个接口各取一份录制的真实返回，平台原始 JSON �
 
 调用失败不管什么原因都不扣费。被暂停的接口返回 `capability_paused`，同样不扣费；`GET /v1/catalog/status` 写着现在哪些能用。
 
+## 开源工具（GitHub）
+
+- [接口示例代码](https://github.com/data-x-api/youtube-api)
+- [youtube-transcript-api 被拦时的备用](https://github.com/data-x-api/youtube-transcript-fallback)
+- [按关键词批量导出帖子和评论](https://github.com/data-x-api/social-media-export)
+- [同行早报：每天盯账号和关键词](https://github.com/data-x-api/social-media-monitor)
+- [批量视频转文字](https://github.com/data-x-api/bulk-video-transcripts)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/youtube/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/youtube/)

@@ -291,8 +291,19 @@
 - [小红书报备的品牌合作笔记怎么识别？（2026）](https://dataxapi.com/zh/answers/xiaohongshu-sponsored-note-detection.md)
 - [蒲公英找博主的筛选条件，能用 API 调吗？（2026）](https://dataxapi.com/zh/answers/xiaohongshu-pgy-find-creator-filters-api.md)
 
+## 开源工具（GitHub）
+
+- [接口示例代码](https://github.com/data-x-api/xiaohongshu-api)
+- [小红书笔记和评论导出](https://github.com/data-x-api/xiaohongshu-search-comments)
+- [小红书蒲公英达人报价批量查](https://github.com/data-x-api/pugongying-api)
+- [小红书 MCP，不用登录](https://github.com/data-x-api/xiaohongshu-mcp-no-login)
+- [按关键词批量导出帖子和评论](https://github.com/data-x-api/social-media-export)
+- [同行早报：每天盯账号和关键词](https://github.com/data-x-api/social-media-monitor)
+- [批量视频转文字](https://github.com/data-x-api/bulk-video-transcripts)
+- [自媒体数据技能合集](https://github.com/data-x-api/zimeiti-skills)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/)

@@ -122,4 +122,4 @@ Platforms it runs on: [Douyin API](../apis/douyin.md), [Instagram API](../apis/i
 
 ---
 
-Generated from catalog revision 974cce55a7e1570e, price book 184. [Page](https://dataxapi.com/skills/creators/?ref=gh-answers)
+Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/skills/creators/?ref=gh-answers)

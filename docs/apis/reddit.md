@@ -4,7 +4,7 @@
 
 > 13 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 
@@ -131,3 +131,9 @@ Get a page of the comments a Reddit user has made, by username, newest or top sc
 - Request: `GET /v1/reddit/users/comments/list`
 - Parameters: `username` (required), `sort`, `cursor`, `limit`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/reddit/users/comments/list.md
+
+## Open-source tools on GitHub
+
+- [Example code](https://github.com/data-x-api/reddit-api)
+- [Export a Reddit thread with its replies](https://github.com/data-x-api/reddit-thread-export)
+- [Export posts and comments by keyword](https://github.com/data-x-api/social-media-export)

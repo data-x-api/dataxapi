@@ -4,7 +4,7 @@
 
 > 17 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 
@@ -167,3 +167,9 @@ Give a WeChat Channels video's share link, ID or a search result's export/ ID an
 - Request: `GET /v1/wechat_channels/videos/transcript/get`
 - Parameters: `id`, `url`, `export_id`, `speakers`, `job`, `view`, `fields`; give exactly one of id, url, export_id, job
 - Whole contract: https://dataxapi.com/apis/wechat_channels/videos/transcript/get.md
+
+## Open-source tools on GitHub
+
+- [Example code](https://github.com/data-x-api/wechat-channels-api)
+- [Daily report on competitors' posts](https://github.com/data-x-api/social-media-monitor)
+- [Bulk video transcripts](https://github.com/data-x-api/bulk-video-transcripts)

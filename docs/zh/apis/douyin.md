@@ -186,8 +186,20 @@
 - [巨量算数关键词指数是什么、能拿到什么？](https://dataxapi.com/zh/answers/what-is-douyin-keyword-index-ocean-engine.md)
 - [抖音星图是什么？通过 API 能拿到哪些达人数据？](https://dataxapi.com/zh/answers/what-is-douyin-xingtu.md)
 
+## 开源工具（GitHub）
+
+- [接口示例代码](https://github.com/data-x-api/douyin-api)
+- [抖音评论批量导出](https://github.com/data-x-api/douyin-comments-export)
+- [抖音博主全部作品和文案导出](https://github.com/data-x-api/douyin-user-videos-export)
+- [抖音指数（巨量算数）关键词查询](https://github.com/data-x-api/douyin-index-api)
+- [按关键词批量导出帖子和评论](https://github.com/data-x-api/social-media-export)
+- [同行早报：每天盯账号和关键词](https://github.com/data-x-api/social-media-monitor)
+- [批量视频转文字](https://github.com/data-x-api/bulk-video-transcripts)
+- [微博、抖音、知乎热搜历史存档](https://github.com/data-x-api/hot-search-archive)
+- [自媒体数据技能合集](https://github.com/data-x-api/zimeiti-skills)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/douyin/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/douyin/)

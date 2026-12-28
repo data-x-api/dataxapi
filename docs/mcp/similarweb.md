@@ -80,4 +80,4 @@ They are Similarweb's estimates: right for seeing which site is larger and which
 
 ---
 
-Generated from catalog revision 974cce55a7e1570e, price book 184. [Page](https://dataxapi.com/mcp/similarweb/)
+Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/mcp/similarweb/)

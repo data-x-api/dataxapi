@@ -1,6 +1,6 @@
 # Social media data APIs for X, TikTok, Instagram, YouTube and Reddit: price per 1,000 posts across services
 
-1,000 posts or videos from each of the five platforms come to $0.05 (a YouTube search) up to $0.168 (an Instagram account's posts) with DataXAPI, on one key, paid by the call with no subscription. The most-used Apify programs charge $1.15 to $4.00 per 1,000 on its free plan, Bright Data $1.50. The platforms' own APIs: X charges $5 per 1,000; YouTube is free within a daily quota; TikTok's, Instagram's and Reddit's take a review or are closed to commercial use (each read on its own pages on 2026-12-03). The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
+1,000 posts or videos from each of the five platforms come to $0.05 (a YouTube search) up to $0.168 (an Instagram account's posts) with DataXAPI, on one key, paid by the call with no subscription. Four examples on Apify’s free plan cost $1.15 to $4.00 per 1,000, Bright Data $1.50. The platforms' own APIs: X charges $5 per 1,000; YouTube is free within a daily quota; TikTok's, Instagram's and Reddit's take a review or are closed to commercial use (each read on its own pages on 2026-12-27). The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -16,31 +16,57 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 ## What 1,000 posts or videos cost, platform by platform
 
-Each figure is from the service's own pricing page or documents, read on 2026-12-03 and linked at the end. For Apify, the platform's most-used program, on the free plan and on Business ($999 a month); EnsembleData is a monthly plan, given at its lowest ($100 a month) and highest ($1,400) tiers, each with every day's units used. It is not a ranking.
+Each figure is from the service's own pricing page or documents, read on 2026-12-27 and linked at the end. Apify figures use the listed programs’ base rates on Free and Business ($999 a month), excluding paid filters and downloads; EnsembleData is a monthly plan, given at its lowest ($100 a month) and highest ($1,400) tiers, assuming 30 days of full daily usage. It is not a ranking.
 
 | Platform | Its own API | DataXAPI | Apify (free / Business) | Bright Data | EnsembleData |
 | --- | --- | --- | --- | --- | --- |
-| X | $5.00 ($0.005 a post, pay-per-use) | About $0.10 (search, 20 a call) | From $0.40, a paid plan needed for the API | $1.50 | Cannot be worked out: tweets a call not given |
+| X | $5.00 ($0.005 a post, pay-per-use) | About $0.10 (search, 20 a call) | From $0.40, free demo limited to 5 runs a month, 10 posts each | $1.50 | Cannot be worked out: tweets a call not given |
 | TikTok | Research API: non-commercial researchers only | About $0.068 (search, 30 a call) | $3.70 / $1.70 | $1.50 | $0.11 / $0.05 (keyword search) |
 | Instagram | Professional accounts only, 30 hashtags a rolling week, after App Review; no price given | An account's posts about $0.168 (12 a call); a hashtag's about $0.134 (about 15 a call) | $2.70 / $1.50 | $1.50 | $2.22 / $0.93 (an account's posts) |
 | YouTube | Free within a quota: 100 searches a day, 10,000 units a day for the rest | About $0.05 (search, about 20 a call) | $4.00 / $2.40 | $1.50 | $0.11 / $0.05 (search) |
-| Reddit | Commercial use takes a separate agreement with Reddit; no public price | About $0.08 (a community's posts, 25 a call) | $1.15 / $0.60 | $1.50 | $0.15 / $0.06 (a community's posts, counted as its pricing page says) |
+| Reddit | Commercial use takes a separate agreement with Reddit; no public price | About $0.08 (a community's posts, 25 a call) | $1.15 / $0.60 plus $0.003 per run | $1.50 | $0.15 / $0.06 (a community's posts, counted as its pricing page says) |
+
+## What was the cost per 1,000 after deduplication in a three-query sample?
+
+On Dec 26, 2026, DataXAPI searched five platforms for `espresso machine`, `running shoes` and `portable projector`, up to two pages per term. **27 pages cost $0.048 for 607 results, or 596 after deduplication within each platform and query.** [Download all 15 groups (CSV)](https://dataxapi.com/samples/social-search-2026-12-26.csv)
+
+Divide each platform’s bill by the sum of distinct IDs per term, then multiply by 1,000. For `portable projector` on TikTok, two pages cost $0.004 and returned 60 rows with 54 distinct IDs. The cost per 1,000 rose 11.1% from $0.0667 per 1,000 rows to $0.0741 per 1,000 distinct IDs.
+
+Instagram Reels returned just 10 results per term and no next page. These small-sample rates do not guarantee 1,000 results. They cover keyword searches only, excluding account feeds, details, comments, downloads and analysis. Results and [prices](https://dataxapi.com/prices.json) can change.
+
+We used default ordering with no time or region filters, retried rate-limited requests and counted each completed page once. We kept overlaps across terms and platforms and did no manual relevance screening.
+
+| Search | Per page | Pages | Rows → distinct | Charged | Per 1,000 |
+| --- | --- | --- | --- | --- | --- |
+| X posts | $0.002 | 6 | 119 → 119 | $0.012 | $0.1008 |
+| YouTube videos | $0.001 | 6 | 118 → 118 | $0.006 | $0.0508 |
+| Instagram Reels | $0.002 | 3 | 30 → 30 | $0.006 | $0.20 |
+| Reddit posts | $0.002 | 6 | 161 → 161 | $0.012 | $0.0745 |
+| TikTok videos | $0.002 | 6 | 179 → 168 | $0.012 | $0.0714 |
+
+Check the TikTok price per page with Node.js: 
+
+```bash
+npx --yes dataxapi show tiktok.videos.search
+```
+
+The command above only checks pricing. With `DATAXAPI_API_KEY` set, fetch up to two pages for at most $0.004 with `npx --yes dataxapi call tiktok.videos.search 'query=portable projector' --pages 2 --max-price 0.002 --max-spend 0.004 --json`.
 
 ## And per 1,000 comments?
 
-Where comments are priced by the item, they cost as much as posts; by the call, it comes to how many a call gives. EnsembleData's documents and pricing page differ on YouTube comments, so they are left out.
+Per-item rates can differ for comments and posts. Per-call costs depend on how many comments come back. EnsembleData lists different unit counts in its docs and pricing table for Instagram and YouTube comments, so we omit both estimates.
 
 | Platform | DataXAPI | Apify (free / Business) | Bright Data | EnsembleData |
 | --- | --- | --- | --- | --- |
 | TikTok | $0.04 (50 a call) | $1.25 / $0.50 | $1.50 | $0.07 / $0.03 |
-| Instagram | About $0.134 (about 15 a call) | $2.60 / $1.90 | $1.50 | $0.53 / $0.22 (at most 50 a post) |
+| Instagram | About $0.134 (about 15 a call) | $2.60 / $1.90 | $1.50 | Left out |
 | YouTube | $0.10 (about 20 a call) | $2.00 / $0.90 | $1.50 | Left out |
 
 ## Which comes out cheaper for you?
 
 **Small or uneven volumes**: paying by the call, with no monthly fee, comes out cheaper. A monthly plan's per-1,000 figure holds when its allowance is used in full; EnsembleData's units come by the day and lapse at midnight UTC, so unused days make each item dearer, and the month is paid either way.
 
-**Apify's plan tiers**: the “from” price on its store pages is the Business plan's ($999 a month); the free plan includes $5 of use a month at a higher price per result.
+**Apify's plan tiers**: the free plan includes $5 of use a month. Budget for the $999 monthly commitment when using Business rates.
 
 **Several platforms**: marketing abroad usually watches a few at once. One key for all of them means no account and no balance per platform; DataXAPI's key also reads Douyin, Xiaohongshu and WeChat Official Accounts.
 
@@ -103,7 +129,7 @@ For example:
 
 ## Sources
 
-What this page says of other services is from their own pages and documents, read on 2026-12-03.
+What this page says of other services is from their own pages and documents, read on 2026-12-27.
 
 - [X: X API pay-per-usage pricing and credits](https://docs.x.com/x-api/getting-started/pricing)
 - [TikTok: Research API FAQ](https://developers.tiktok.com/doc/research-api-faq)
@@ -137,4 +163,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/social-media-data-api-price-per-1000-posts/
+Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/social-media-data-api-price-per-1000-posts/

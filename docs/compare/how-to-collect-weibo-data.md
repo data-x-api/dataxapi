@@ -34,6 +34,20 @@ Side by side on what each gets, the account it needs, cost, upkeep and risk. Pri
 
 For an app that Weibo users sign in to: the open platform. A company with very large needs that will go through an application: ask about the business data API. A few dozen posts now and then: by hand on the site. Keyword searches on a schedule, comments for monitoring, or data fed to a spreadsheet, BI or an AI: a data API, callable the same day on one key, with no accounts or cookies to keep.
 
+## What can you learn from Weibo data?
+
+Start with Weibo’s own Data Center for your account. To compare posts about the same phone in Excel, here are three posts from one brand account via `weibo.users.posts.list`. Times are in Beijing time and links are masked.
+
+The launch post led with 63 reposts. Of the 20 comments on the first page, 8 came between 8 and 11 pm on launch night, 5 mentioned price and 3 mentioned screen privacy. Totals alone can’t tell you when sharing peaked or who drove it.
+
+Pass the post `id` to `weibo.posts.reposts.list` and `weibo.posts.comments.list`. Build a pivot table of reposts by hour, then check which accounts shared the post in the busiest hour. Remove names from comments and ask AI to count each theme and list comment IDs so you can check its work.
+
+| Post | Published (2026) | Likes | Comments | Reposts | Original |
+| --- | --- | --- | --- | --- | --- |
+| Launch | Sep 23 20:01 | 452 | 235 | 63 | weibo.com/…/Rjt… |
+| Battery | Oct 11 14:00 | 111 | 5 | 3 | weibo.com/…/Rma… |
+| Haptics | Oct 12 14:05 | 118 | 22 | 1 | weibo.com/…/Rmj… |
+
 ## What does an API get, at what price?
 
 10 brand terms searched 5 pages deep every day are 1,500 calls a month, $3.00; a page of comments under 200 of the posts adds $0.40. The hot list read every hour for a month is $1.44.
@@ -139,4 +153,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-25. The same page on the site: https://dataxapi.com/compare/how-to-collect-weibo-data/
+Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/compare/how-to-collect-weibo-data/

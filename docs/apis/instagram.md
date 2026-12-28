@@ -4,7 +4,7 @@
 
 > 21 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 
@@ -203,3 +203,9 @@ Look up up to 20 profiles with an outcome per input. Pay per distinct profile de
 - Request: `POST /v1/instagram/users/batch/get`
 - Parameters: `ids` (required), `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/instagram/users/batch/get.md
+
+## Open-source tools on GitHub
+
+- [Example code](https://github.com/data-x-api/instagram-api)
+- [Export posts and comments by keyword](https://github.com/data-x-api/social-media-export)
+- [Daily report on competitors' posts](https://github.com/data-x-api/social-media-monitor)

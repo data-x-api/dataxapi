@@ -179,8 +179,14 @@
 - [给 AI 和 agent 用的知乎数据接口：返回省 token、Claude 和 Cursor 直接调（2026）](https://dataxapi.com/zh/answers/zhihu-api-for-ai-agents.md)
 - [怎么批量查账号和评论的 IP 属地？8 个平台 28 个接口逐项对照（2026）](https://dataxapi.com/zh/answers/ip-location-by-platform.md)
 
+## 开源工具（GitHub）
+
+- [接口示例代码](https://github.com/data-x-api/zhihu-api)
+- [按关键词批量导出帖子和评论](https://github.com/data-x-api/social-media-export)
+- [微博、抖音、知乎热搜历史存档](https://github.com/data-x-api/hot-search-archive)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/zhihu/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/zhihu/)

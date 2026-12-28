@@ -91,4 +91,4 @@ From Antigravity's own documentation, read on 2026-12-10. Menus move: if a step 
 
 ---
 
-Generated from catalog revision 974cce55a7e1570e, price book 184. [Page](https://dataxapi.com/integrations/antigravity/?ref=gh-answers)
+Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/integrations/antigravity/?ref=gh-answers)

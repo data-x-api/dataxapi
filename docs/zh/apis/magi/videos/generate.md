@@ -104,7 +104,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 | 示例规格 version=2 resolution=1080p seconds=4 | $0.32 |
 | 单次最高扣费 | $2.4 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-27 06:22 UTC，按价目版本 184，2026-12-27 06:20 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-28 06:19 UTC，按价目版本 190，2026-12-28 04:57 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -396,4 +396,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-27 06:22 UTC。目录修订号 974cce55a7e1570e。 [网页版](https://dataxapi.com/zh/apis/magi/videos/generate/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/magi/videos/generate/)

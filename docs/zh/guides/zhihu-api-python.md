@@ -88,6 +88,21 @@ with open("zhihu-answers.csv", "w", newline="", encoding="utf-8") as file:
 print(f"calls: {calls}, items: {fetched}, charged: ${charged}")
 ```
 
+## 把知乎文章存成 Markdown
+
+装好 Python 包 `dataxapi`，设置环境变量 `DATAXAPI_API_KEY`。把示例编号换成文章网址中 `/p/` 后的数字，运行后在当前目录打开同名的 .md 文件。`zhihu.articles.get` 的 `text` 是纯文本。下面把换行分成段落，不含原文图片和排版。
+
+```python
+from pathlib import Path
+from dataxapi import DataXAPI
+
+article_id = "521711978"
+article = DataXAPI().call("zhihu.articles.get", {"id": article_id})["data"]["item"]
+parts = [f"# {article['title']}", article["author"]["name"],
+         article["published_at"], f"<{article['url']}>", *article["text"].splitlines()]
+Path(f"{article_id}.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+```
+
 ## 不写代码，用命令行
 
 先登录一次：`npx dataxapi login`，在浏览器里点同意，不用复制 Key。下面是示例参数，换成你自己的。
@@ -132,4 +147,4 @@ npx dataxapi call zhihu.posts.search 'query=咖啡机推荐' 'type=answer' 'sort
 
 ---
 
-价格是 2026-12-26 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/zhihu-api-python/
+价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/zhihu-api-python/

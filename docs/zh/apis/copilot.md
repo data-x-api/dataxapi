@@ -75,8 +75,12 @@ DataXAPI 把你的问题发给网页版微软 Copilot，取回用户看到的回
 - [换个国家问 ChatGPT，推荐的品牌会变吗？四国实测](https://dataxapi.com/zh/answers/does-chatgpt-recommend-different-brands-by-country.md)
 - [批量拿 ChatGPT 网页版回答和引用，每千条多少钱](https://dataxapi.com/zh/compare/chatgpt-answers-and-citations-apis.md)
 
+## 开源工具（GitHub）
+
+- [查品牌有没有被 AI 推荐](https://github.com/data-x-api/ai-answers-api)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/copilot/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/copilot/)

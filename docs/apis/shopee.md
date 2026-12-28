@@ -73,8 +73,12 @@ Per call, no subscription. From $0.0015 a call; each endpoint's page shows its o
 - [One API for Amazon, Walmart, eBay and Etsy product data](https://dataxapi.com/answers/one-api-for-amazon-walmart-ebay-temu-shopee.md)
 - [Ecommerce product data APIs: 9 services compared (2026)](https://dataxapi.com/compare/ecommerce-product-data-apis.md)
 
+## Open-source tools on GitHub
+
+- [Compare product prices across shops](https://github.com/data-x-api/ecommerce-data-api)
+
 ---
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/shopee/)
+Last checked 2026-12-28 06:19 UTC. Catalog revision 1c94505808e40aac. [HTML version](https://dataxapi.com/apis/shopee/)

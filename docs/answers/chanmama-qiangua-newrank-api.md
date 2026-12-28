@@ -25,6 +25,25 @@ Read on the date below, from what each one publishes.
 | Newrank (新榜) | Its home page lists custom APIs among its added services. `open.newrank.cn` sent us to a login by WeCom scan, so we could not read its documents | Not found |
 | Qiangua (千瓜) | No API entry on its home page or menus, and no public documents found. The site points to a business adviser | Not found |
 
+## What did one search for 瑞幸咖啡 (Luckin Coffee) on each platform return?
+
+On Dec 26, 2026, we used DataXAPI to fetch one page per platform for the preceding week, newest first. After deduplicating by platform and post ID, **26 results cost $0.04**. Each example shows the post with the most likes and comments combined on its page.
+
+The script combines platform, publication time, likes, comments and original URL. Neither search supplies sales revenue, orders or creator rates. One page cannot measure total brand mentions.
+
+| Platform | Distinct | Charged | Example time (UTC) | Likes / comments |
+| --- | --- | --- | --- | --- |
+| Douyin | 6 videos | $0.02 | Dec 25, 08:22 | 532 / 53 |
+| Xiaohongshu | 20 posts | $0.02 | Dec 26, 01:52 | 9 / 8 |
+
+Preview the budget for free with Git and Python 3.9+: 
+
+```bash
+git clone --depth 1 https://github.com/data-x-api/douyin-api.git && python3 douyin-api/examples/brand_week.py "瑞幸咖啡"
+```
+
+Set `DATAXAPI_API_KEY` and append `--yes` to the Python command to run both searches for up to $0.04. Results vary by query and date.
+
 ## Which you want
 
 For the content and numbers themselves, in your own code or AI, on your own schedule, DataXAPI reads notes, videos, comments and creators on one key. 20 Xiaohongshu accounts checked once a week come to 20 × 4 = 80 calls at $0.02, $1.60 a month. You work out the rankings yourself.
@@ -82,4 +101,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/answers/chanmama-qiangua-newrank-api/
+Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/chanmama-qiangua-newrank-api/

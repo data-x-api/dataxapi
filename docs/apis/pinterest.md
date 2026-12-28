@@ -4,7 +4,7 @@
 
 > 2 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 

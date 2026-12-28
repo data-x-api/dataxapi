@@ -95,7 +95,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.1 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-28 06:19 UTC, under price book 190, in effect since 2026-12-28 04:57 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -417,4 +417,4 @@ A keyword the WeChat Index does not cover returns an empty result, never a not-f
 
 ---
 
-Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/wechat/index/keywords/history/)
+Last checked 2026-12-28 06:19 UTC. Catalog revision 1c94505808e40aac. [HTML version](https://dataxapi.com/apis/wechat/index/keywords/history/)

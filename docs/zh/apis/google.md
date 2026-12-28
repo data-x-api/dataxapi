@@ -87,8 +87,12 @@
 
 - [Google 广告透明度中心 API：查一个广告主的广告、文案和投放地区（2026）](https://dataxapi.com/zh/answers/google-ads-transparency-center-api.md)
 
+## 开源工具（GitHub）
+
+- [广告库接口示例代码](https://github.com/data-x-api/ad-library-api)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/google/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/google/)

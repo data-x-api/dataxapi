@@ -90,4 +90,4 @@ From WorkBuddy's own documentation, read on 2026-11-04. Menus move: if a step di
 
 ---
 
-Generated from catalog revision 974cce55a7e1570e, price book 184. [Page](https://dataxapi.com/integrations/workbuddy/?ref=gh-answers)
+Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/integrations/workbuddy/?ref=gh-answers)

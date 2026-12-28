@@ -30,6 +30,26 @@
 - 把这五个 YouTube 链接转成文字，每条用两行总结。
 - 取这几条视频的逐字稿，把提到的产品都列出来。
 
+## 把一批视频变成笔记
+
+[bulk-video-transcripts](https://github.com/data-x-api/bulk-video-transcripts)
+
+下载并解压这个开源工具，在目录里新建 .env，写入 DATAXAPI_API_KEY=你的密钥。再建一个 links.txt，每行贴一条完整链接，B站的 BV 视频链接和抖音链接可以混放。先看报价，确认后再跑第二行。
+
+```bash
+python3 transcripts.py --plan --file links.txt --out notes
+python3 transcripts.py --file links.txt --out notes
+```
+
+打开 notes/all.md 就能读合并好的 Markdown 笔记。每条视频也有单独的 .md，段首的时间码方便回看。总表 index.csv 里能查到文件名和稿子来源。B站和抖音识别语音，YouTube 取平台字幕。识别到没人说话时，表里标“没有”，原因栏写“没人说话（只有音乐或环境声）”。
+
+两条真实视频的输出。只需要同一平台的全文表格，可以用下方的 dataxapi run。
+
+| 平台 | 时长 | 字数 | 首段时间码 | 稿子来源 |
+| --- | --- | --- | --- | --- |
+| B站 | 2:23 | 620 | [0:01] | 识别语音 |
+| 抖音 | 0:18 | 36 | [0:00] | 识别语音 |
+
 ## 它会做什么
 
 一共四步。只有第二步调接口，所以只有第二步花钱。
@@ -95,4 +115,4 @@ dataxapi run transcripts platform=tiktok links=https://www.tiktok.com/@nasa/vide
 
 ---
 
-按目录修订号 974cce55a7e1570e、价目版本 184生成。 [网页版](https://dataxapi.com/zh/skills/transcripts/?ref=gh-answers)
+按目录修订号 1c94505808e40aac、价目版本 190生成。 [网页版](https://dataxapi.com/zh/skills/transcripts/?ref=gh-answers)

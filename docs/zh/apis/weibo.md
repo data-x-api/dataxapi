@@ -159,8 +159,15 @@
 - [给 AI 和 agent 用的微博数据接口：返回省 token、Claude 和 Cursor 直接调（2026）](https://dataxapi.com/zh/answers/weibo-api-for-ai-agents.md)
 - [微博视频的播放量怎么用 API 取？（2026）](https://dataxapi.com/zh/answers/weibo-video-play-count.md)
 
+## 开源工具（GitHub）
+
+- [接口示例代码](https://github.com/data-x-api/weibo-api)
+- [按关键词批量导出帖子和评论](https://github.com/data-x-api/social-media-export)
+- [同行早报：每天盯账号和关键词](https://github.com/data-x-api/social-media-monitor)
+- [微博、抖音、知乎热搜历史存档](https://github.com/data-x-api/hot-search-archive)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/weibo/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/weibo/)

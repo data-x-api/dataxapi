@@ -175,8 +175,12 @@
 - [公众号主页的“视频”“贴图”栏怎么批量取？（2026）](https://dataxapi.com/zh/answers/wechat-official-account-videos-images.md)
 - [微信搜一搜怎么只搜公众号文章，不要视频号？（2026）](https://dataxapi.com/zh/answers/wechat-search-articles-only.md)
 
+## 开源工具（GitHub）
+
+- [接口示例代码](https://github.com/data-x-api/wechat-api)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/wechat/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/wechat/)

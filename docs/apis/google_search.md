@@ -232,8 +232,12 @@ Per call, no subscription. From $0.00018 a call; each endpoint's page shows its 
 - [AI visibility tracking cost per 1,000 answers: tools vs API](https://dataxapi.com/compare/ai-visibility-tools-vs-api.md)
 - [AI answer data APIs compared: coverage, places, proof](https://dataxapi.com/compare/ai-answer-data-apis.md)
 
+## Open-source tools on GitHub
+
+- [Competitor teardown and bulk website traffic](https://github.com/data-x-api/seo-research-skills)
+
 ---
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/google_search/)
+Last checked 2026-12-28 06:19 UTC. Catalog revision 1c94505808e40aac. [HTML version](https://dataxapi.com/apis/google_search/)

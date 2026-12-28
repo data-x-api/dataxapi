@@ -100,6 +100,21 @@ with open("zhihu-answers.csv", "w", newline="", encoding="utf-8") as file:
 print(f"calls: {calls}, items: {fetched}, charged: ${charged}")
 ```
 
+## Save a Zhihu article as Markdown
+
+Install the `dataxapi` Python package and set `DATAXAPI_API_KEY`. Replace the example ID with the digits after `/p/` in the article URL. Open the resulting .md file in the current folder. The `text` field from `zhihu.articles.get` is plain text. The script turns line breaks into paragraphs and leaves out the original images and styling.
+
+```python
+from pathlib import Path
+from dataxapi import DataXAPI
+
+article_id = "521711978"
+article = DataXAPI().call("zhihu.articles.get", {"id": article_id})["data"]["item"]
+parts = [f"# {article['title']}", article["author"]["name"],
+         article["published_at"], f"<{article['url']}>", *article["text"].splitlines()]
+Path(f"{article_id}.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+```
+
 ## Without code, from the command line
 
 Sign in once with `npx dataxapi login` and agree in the browser; there is no key to copy. The parameters are examples: put in your own.
@@ -144,4 +159,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-26. The same page on the site: https://dataxapi.com/guides/zhihu-api-python/
+Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/guides/zhihu-api-python/

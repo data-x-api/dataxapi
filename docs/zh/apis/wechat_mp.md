@@ -87,8 +87,17 @@
 - [公众号原始 ID（gh_ 开头）是什么？](https://dataxapi.com/zh/answers/wechat-official-account-original-id.md)
 - [视频号的 …@finder 账号编号和 export 编号是什么？](https://dataxapi.com/zh/answers/wechat-channels-finder-id.md)
 
+## 开源工具（GitHub）
+
+- [接口示例代码](https://github.com/data-x-api/wechat-api)
+- [公众号历史文章批量导出](https://github.com/data-x-api/wechat-article-export)
+- [把公众号变成 RSS 订阅](https://github.com/data-x-api/wechat-rss)
+- [公众号 MCP，不用扫码](https://github.com/data-x-api/wechat-mcp-no-login)
+- [同行早报：每天盯账号和关键词](https://github.com/data-x-api/social-media-monitor)
+- [自媒体数据技能合集](https://github.com/data-x-api/zimeiti-skills)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/)

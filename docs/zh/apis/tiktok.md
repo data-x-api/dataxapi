@@ -204,8 +204,15 @@ TikTok 的 18 个接口各取一份录制的真实返回，平台原始 JSON 合
 - [TikTok 账号的粉丝来自哪些国家？粉丝国家和语言分布怎么查（2026）](https://dataxapi.com/zh/answers/tiktok-follower-countries.md)
 - [不要卖家授权，怎么用 API 取 TikTok Shop 的商品数据？（2026）](https://dataxapi.com/zh/answers/tiktok-shop-product-data-api.md)
 
+## 开源工具（GitHub）
+
+- [接口示例代码](https://github.com/data-x-api/tiktok-api)
+- [按关键词批量导出帖子和评论](https://github.com/data-x-api/social-media-export)
+- [同行早报：每天盯账号和关键词](https://github.com/data-x-api/social-media-monitor)
+- [批量视频转文字](https://github.com/data-x-api/bulk-video-transcripts)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/tiktok/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/tiktok/)

@@ -98,8 +98,12 @@ Per call, no subscription. All 2 endpoints cost $0.0080 a call. You are charged 
 
 - [SEO data API by the call: backlinks, rankings, traffic](https://dataxapi.com/answers/seo-data-api-pay-per-call.md)
 
+## Open-source tools on GitHub
+
+- [Competitor teardown and bulk website traffic](https://github.com/data-x-api/seo-research-skills)
+
 ---
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/semrush/)
+Last checked 2026-12-28 06:19 UTC. Catalog revision 1c94505808e40aac. [HTML version](https://dataxapi.com/apis/semrush/)

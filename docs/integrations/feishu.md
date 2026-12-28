@@ -89,4 +89,4 @@ From Feishu (Lark)'s own documentation, read on 2026-10-29. Menus move: if a ste
 
 ---
 
-Generated from catalog revision 974cce55a7e1570e, price book 184. [Page](https://dataxapi.com/integrations/feishu/?ref=gh-answers)
+Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/integrations/feishu/?ref=gh-answers)

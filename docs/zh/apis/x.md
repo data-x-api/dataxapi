@@ -151,8 +151,14 @@ X 的 21 个接口各取一份录制的真实返回，平台原始 JSON 合计 2
 - [给 AI 和 agent 用的X（推特）数据接口：返回省 token、Claude 和 Cursor 直接调（2026）](https://dataxapi.com/zh/answers/x-twitter-api-for-ai-agents.md)
 - [怎么只取一个 X（推特）账号自己发的帖子，不要转推？（2026）](https://dataxapi.com/zh/answers/x-own-posts-without-retweets.md)
 
+## 开源工具（GitHub）
+
+- [接口示例代码](https://github.com/data-x-api/x-twitter-api)
+- [按关键词批量导出帖子和评论](https://github.com/data-x-api/social-media-export)
+- [同行早报：每天盯账号和关键词](https://github.com/data-x-api/social-media-monitor)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/x/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/x/)

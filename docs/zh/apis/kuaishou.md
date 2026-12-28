@@ -131,8 +131,16 @@
 - [怎么批量查账号和评论的 IP 属地？8 个平台 28 个接口逐项对照（2026）](https://dataxapi.com/zh/answers/ip-location-by-platform.md)
 - [快手达人怎么找？按粉丝数排、只看认证或正在直播的账号、按性别筛（2026）](https://dataxapi.com/zh/answers/kuaishou-find-creators.md)
 
+## 开源工具（GitHub）
+
+- [接口示例代码](https://github.com/data-x-api/kuaishou-api)
+- [按关键词批量导出帖子和评论](https://github.com/data-x-api/social-media-export)
+- [同行早报：每天盯账号和关键词](https://github.com/data-x-api/social-media-monitor)
+- [批量视频转文字](https://github.com/data-x-api/bulk-video-transcripts)
+- [微博、抖音、知乎热搜历史存档](https://github.com/data-x-api/hot-search-archive)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/kuaishou/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/kuaishou/)

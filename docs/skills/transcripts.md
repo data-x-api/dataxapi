@@ -30,6 +30,26 @@ Tell your AI:
 - Turn these five YouTube links into text and summarise each one in two lines.
 - Get the transcripts of these videos and list every product they mention.
 
+## Turn a batch of videos into notes
+
+[bulk-video-transcripts](https://github.com/data-x-api/bulk-video-transcripts)
+
+Unzip the tool and set DATAXAPI_API_KEY in a .env file in that folder. Create links.txt there, one URL per line. Mix Bilibili links (bilibili.com/video/BV…) with Douyin links (douyin.com/video/…). Check the estimate before running the second command.
+
+```bash
+python3 transcripts.py --en --plan --file links.txt --out notes
+python3 transcripts.py --en --file links.txt --out notes
+```
+
+Open notes/all.md for the combined Markdown notebook. Each video also gets a .md file with timestamps at the start of paragraphs. Look up filenames and sources in index.csv. Bilibili and Douyin use speech recognition. YouTube uses platform captions. When no speech is detected the table shows “no” and explains “nobody speaks (music or background sound only)”.
+
+Results for two real videos. For a CSV of full transcripts from one platform, use dataxapi run below.
+
+| Platform | Length | Word count | First timestamp | Source |
+| --- | --- | --- | --- | --- |
+| Bilibili | 2:23 | 620 | [0:01] | Speech recognition |
+| Douyin | 0:18 | 36 | [0:00] | Speech recognition |
+
 ## What it does
 
 Four steps. Only the second calls endpoints, so only the second costs money.
@@ -95,4 +115,4 @@ Platforms it runs on: [Bilibili API](../apis/bilibili.md), [Douyin API](../apis/
 
 ---
 
-Generated from catalog revision 974cce55a7e1570e, price book 184. [Page](https://dataxapi.com/skills/transcripts/?ref=gh-answers)
+Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/skills/transcripts/?ref=gh-answers)

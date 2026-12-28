@@ -117,8 +117,12 @@ LinkedIn 的 7 个接口各取一份录制的真实返回，平台原始 JSON �
 
 - [LinkedIn 广告库 API：按关键词或公司名查广告（2026）](https://dataxapi.com/zh/answers/linkedin-ad-library-api.md)
 
+## 开源工具（GitHub）
+
+- [广告库接口示例代码](https://github.com/data-x-api/ad-library-api)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 20:41 UTC。目录修订号 a5521a27adf54a12。 [网页版](https://dataxapi.com/zh/apis/linkedin/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/linkedin/)

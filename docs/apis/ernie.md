@@ -106,8 +106,12 @@ Per call, no subscription. From $0.00252 a call; each endpoint's page shows its 
 - [Which AI assistants can you query by API? Full list](https://dataxapi.com/answers/which-ai-assistants-have-an-answers-api.md)
 - [Screenshots of AI answers by API: proof for your reports](https://dataxapi.com/answers/ai-answer-screenshot-api.md)
 
+## Open-source tools on GitHub
+
+- [See whether AI recommends your brand](https://github.com/data-x-api/ai-answers-api)
+
 ---
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/ernie/)
+Last checked 2026-12-28 06:19 UTC. Catalog revision 1c94505808e40aac. [HTML version](https://dataxapi.com/apis/ernie/)

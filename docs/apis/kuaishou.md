@@ -4,7 +4,7 @@
 
 > 11 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 
@@ -125,3 +125,11 @@ Read on 2026-10-29 in the platform's own documents:
 - [Kuaishou Open Platform: getting started](https://open.kuaishou.com/platformDocs/newGuide/entry)
 - [Kuaishou Open Platform: the user's videos](https://open.kuaishou.com/platformDocs/openAbility/contentManagement/searchForVideos)
 - [Kuaishou Open Platform: user information](https://open.kuaishou.com/platformDocs/openAbility/userInformation/publicInformation)
+
+## Open-source tools on GitHub
+
+- [Example code](https://github.com/data-x-api/kuaishou-api)
+- [Export posts and comments by keyword](https://github.com/data-x-api/social-media-export)
+- [Daily report on competitors' posts](https://github.com/data-x-api/social-media-monitor)
+- [Bulk video transcripts](https://github.com/data-x-api/bulk-video-transcripts)
+- [Archive of China's hot search lists](https://github.com/data-x-api/hot-search-archive)

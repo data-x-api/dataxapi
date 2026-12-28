@@ -4,7 +4,7 @@
 
 > 54 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 
@@ -517,3 +517,14 @@ Read on 2026-10-29 in the platform's own documents:
 - [Douyin Open Platform: fan list](https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/account-management/user-data/get-fans-list)
 - [Douyin Open Platform: keyword search ability](https://developer.open-douyin.com/docs/resource/zh-CN/dop/ability/search-management/item-search)
 - [Douyin Open Platform: video search](https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/douyin-search-capability/aweme-dy-video-search)
+
+## Open-source tools on GitHub
+
+- [Example code](https://github.com/data-x-api/douyin-api)
+- [Export Douyin comments](https://github.com/data-x-api/douyin-comments-export)
+- [Export a Douyin creator's videos and transcripts](https://github.com/data-x-api/douyin-user-videos-export)
+- [Douyin keyword trends](https://github.com/data-x-api/douyin-index-api)
+- [Export posts and comments by keyword](https://github.com/data-x-api/social-media-export)
+- [Daily report on competitors' posts](https://github.com/data-x-api/social-media-monitor)
+- [Bulk video transcripts](https://github.com/data-x-api/bulk-video-transcripts)
+- [Archive of China's hot search lists](https://github.com/data-x-api/hot-search-archive)

@@ -75,8 +75,12 @@ Per call, no subscription. The endpoint costs $0.00498 a call. You are charged w
 - [Does ChatGPT recommend different brands by country?](https://dataxapi.com/answers/does-chatgpt-recommend-different-brands-by-country.md)
 - [What 1,000 ChatGPT answers with citations cost by API](https://dataxapi.com/compare/chatgpt-answers-and-citations-apis.md)
 
+## Open-source tools on GitHub
+
+- [See whether AI recommends your brand](https://github.com/data-x-api/ai-answers-api)
+
 ---
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/copilot/)
+Last checked 2026-12-28 06:19 UTC. Catalog revision 1c94505808e40aac. [HTML version](https://dataxapi.com/apis/copilot/)

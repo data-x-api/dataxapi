@@ -2,7 +2,7 @@
 
 > 525 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision 974cce55a7e1570e, price book 184。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision 1c94505808e40aac, price book 190。英文版：https://dataxapi.com/llms-full.txt
 
 异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
 

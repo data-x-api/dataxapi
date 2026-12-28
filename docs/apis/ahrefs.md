@@ -107,8 +107,12 @@ Per call, no subscription. From $0.0055 a call; each endpoint's page shows its o
 - [Google search volume vs AI prompt volume for one keyword](https://dataxapi.com/answers/google-search-volume-vs-ai-prompt-volume.md)
 - [Website traffic API: total visits vs search traffic](https://dataxapi.com/answers/website-traffic-api.md)
 
+## Open-source tools on GitHub
+
+- [Competitor teardown and bulk website traffic](https://github.com/data-x-api/seo-research-skills)
+
 ---
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/ahrefs/)
+Last checked 2026-12-28 06:19 UTC. Catalog revision 1c94505808e40aac. [HTML version](https://dataxapi.com/apis/ahrefs/)

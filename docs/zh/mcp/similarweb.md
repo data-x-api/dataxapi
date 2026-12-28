@@ -80,4 +80,4 @@ Similarweb 官方 MCP 要有带 API 的订阅（API-only、Business 或 Enterpri
 
 ---
 
-按目录修订号 974cce55a7e1570e、价目版本 184生成。 [网页版](https://dataxapi.com/zh/mcp/similarweb/)
+按目录修订号 1c94505808e40aac、价目版本 190生成。 [网页版](https://dataxapi.com/zh/mcp/similarweb/)

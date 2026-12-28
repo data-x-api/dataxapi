@@ -81,4 +81,4 @@ It looks up public data by domain or keyword, so any site works, your own includ
 
 ---
 
-Generated from catalog revision 974cce55a7e1570e, price book 184. [Page](https://dataxapi.com/mcp/ahrefs/)
+Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/mcp/ahrefs/)

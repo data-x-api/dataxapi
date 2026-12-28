@@ -95,8 +95,12 @@ Per call, no subscription. All 2 endpoints cost $0.02292 a call. You are charged
 - [AI visibility tracking cost per 1,000 answers: tools vs API](https://dataxapi.com/compare/ai-visibility-tools-vs-api.md)
 - [AI answer data APIs compared: coverage, places, proof](https://dataxapi.com/compare/ai-answer-data-apis.md)
 
+## Open-source tools on GitHub
+
+- [See whether AI recommends your brand](https://github.com/data-x-api/ai-answers-api)
+
 ---
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-24 01:00 UTC. Catalog revision 77ee6af28bb1a495. [HTML version](https://dataxapi.com/apis/yuanbao/)
+Last checked 2026-12-28 06:19 UTC. Catalog revision 1c94505808e40aac. [HTML version](https://dataxapi.com/apis/yuanbao/)

@@ -4,7 +4,7 @@
 
 > 7 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 
@@ -77,3 +77,7 @@ Get WeChat AI Search answers with sources and follow-ups. Allow about 43 minutes
 - Request: `POST /v1/wechat/ai_search/get`
 - Parameters: `prompt` (required), `screenshot`, `screenshot_if_mentioned`, `brands`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat/ai_search/get.md
+
+## Open-source tools on GitHub
+
+- [Example code](https://github.com/data-x-api/wechat-api)

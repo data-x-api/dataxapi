@@ -124,4 +124,4 @@ Platforms it runs on: [Bilibili API](../apis/bilibili.md), [Douyin API](../apis/
 
 ---
 
-Generated from catalog revision 974cce55a7e1570e, price book 184. [Page](https://dataxapi.com/skills/comments/?ref=gh-answers)
+Generated from catalog revision 1c94505808e40aac, price book 190. [Page](https://dataxapi.com/skills/comments/?ref=gh-answers)

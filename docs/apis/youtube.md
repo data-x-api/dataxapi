@@ -4,7 +4,7 @@
 
 > 12 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 
@@ -122,3 +122,11 @@ Get the file of every video and audio quality of a YouTube video by ID: address,
 - Request: `GET /v1/youtube/videos/media/get`
 - Parameters: `id` (required), `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/youtube/videos/media/get.md
+
+## Open-source tools on GitHub
+
+- [Example code](https://github.com/data-x-api/youtube-api)
+- [A fallback for youtube-transcript-api](https://github.com/data-x-api/youtube-transcript-fallback)
+- [Export posts and comments by keyword](https://github.com/data-x-api/social-media-export)
+- [Daily report on competitors' posts](https://github.com/data-x-api/social-media-monitor)
+- [Bulk video transcripts](https://github.com/data-x-api/bulk-video-transcripts)

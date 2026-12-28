@@ -4,7 +4,7 @@
 
 > 37 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 
@@ -360,3 +360,13 @@ Read on 2026-10-29 in the platform's own documents:
 
 - [Xiaohongshu Open Platform: document list](https://open.xiaohongshu.com/api/doc/listNew)
 - [Xiaohongshu commercial open platform](https://ad-market.xiaohongshu.com/)
+
+## Open-source tools on GitHub
+
+- [Example code](https://github.com/data-x-api/xiaohongshu-api)
+- [Export Xiaohongshu notes and comments](https://github.com/data-x-api/xiaohongshu-search-comments)
+- [Xiaohongshu creators' rates in bulk](https://github.com/data-x-api/pugongying-api)
+- [Xiaohongshu MCP server, no login](https://github.com/data-x-api/xiaohongshu-mcp-no-login)
+- [Export posts and comments by keyword](https://github.com/data-x-api/social-media-export)
+- [Daily report on competitors' posts](https://github.com/data-x-api/social-media-monitor)
+- [Bulk video transcripts](https://github.com/data-x-api/bulk-video-transcripts)

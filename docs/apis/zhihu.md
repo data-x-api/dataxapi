@@ -4,7 +4,7 @@
 
 > 19 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 
@@ -185,3 +185,9 @@ Read a Zhihu Zhida answer with its sources, quoted passages and suggested follow
 - Request: `POST /v1/zhihu/zhida/get`
 - Parameters: `prompt` (required), `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/zhihu/zhida/get.md
+
+## Open-source tools on GitHub
+
+- [Example code](https://github.com/data-x-api/zhihu-api)
+- [Export posts and comments by keyword](https://github.com/data-x-api/social-media-export)
+- [Archive of China's hot search lists](https://github.com/data-x-api/hot-search-archive)

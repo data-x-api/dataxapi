@@ -4,7 +4,7 @@
 
 > 5 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 
@@ -59,3 +59,7 @@ Find advertisers in the Google Ads Transparency Center by name: ID, name, the co
 - Request: `GET /v1/google/advertisers/search`
 - Parameters: `query` (required), `region`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/google/advertisers/search.md
+
+## Open-source tools on GitHub
+
+- [Example code for the ad libraries](https://github.com/data-x-api/ad-library-api)

@@ -101,7 +101,7 @@ One object per call: there is nothing to page.
 | The most one call can cost | $0.04584 (send `X-Max-Price` to refuse anything above your own limit) |
 | With `screenshot=true`, a full screenshot | $0.02292 more, only when it is delivered |
 
-Prices as read 2026-12-27 06:22 UTC, under price book 184, in effect since 2026-12-27 06:20 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-28 06:19 UTC, under price book 190, in effect since 2026-12-28 04:57 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -429,4 +429,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-27 06:22 UTC. Catalog revision 974cce55a7e1570e. [HTML version](https://dataxapi.com/apis/weibo/ai_search/get/)
+Last checked 2026-12-28 06:19 UTC. Catalog revision 1c94505808e40aac. [HTML version](https://dataxapi.com/apis/weibo/ai_search/get/)

@@ -4,7 +4,7 @@
 
 > 17 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 
@@ -180,3 +180,10 @@ Read on 2026-10-29 in the platform's own documents:
 - [Weibo Open Platform: comments/show](https://open.weibo.com/wiki/2/comments/show)
 - [Weibo Open Platform: search/topics](https://open.weibo.com/wiki/2/search/topics)
 - [Weibo Open Platform: call limits](https://open.weibo.com/wiki/%E6%8E%A5%E5%8F%A3%E8%AE%BF%E9%97%AE%E9%A2%91%E6%AC%A1%E6%9D%83%E9%99%90)
+
+## Open-source tools on GitHub
+
+- [Example code](https://github.com/data-x-api/weibo-api)
+- [Export posts and comments by keyword](https://github.com/data-x-api/social-media-export)
+- [Daily report on competitors' posts](https://github.com/data-x-api/social-media-monitor)
+- [Archive of China's hot search lists](https://github.com/data-x-api/hot-search-archive)

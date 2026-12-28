@@ -141,8 +141,17 @@ B站的 9 个接口各取一份录制的真实返回，平台原始 JSON 合计 
 - [B 站视频评论怎么按最新时间取？（2026）](https://dataxapi.com/zh/answers/bilibili-comments-newest-first.md)
 - [怎么批量查账号和评论的 IP 属地？8 个平台 28 个接口逐项对照（2026）](https://dataxapi.com/zh/answers/ip-location-by-platform.md)
 
+## 开源工具（GitHub）
+
+- [接口示例代码](https://github.com/data-x-api/bilibili-api)
+- [B 站评论导出](https://github.com/data-x-api/bilibili-comments-export)
+- [按关键词批量导出帖子和评论](https://github.com/data-x-api/social-media-export)
+- [同行早报：每天盯账号和关键词](https://github.com/data-x-api/social-media-monitor)
+- [批量视频转文字](https://github.com/data-x-api/bulk-video-transcripts)
+- [微博、抖音、知乎热搜历史存档](https://github.com/data-x-api/hot-search-archive)
+
 ---
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-24 01:00 UTC。目录修订号 77ee6af28bb1a495。 [网页版](https://dataxapi.com/zh/apis/bilibili/)
+最后核对于 2026-12-28 06:19 UTC。目录修订号 1c94505808e40aac。 [网页版](https://dataxapi.com/zh/apis/bilibili/)

@@ -4,7 +4,7 @@
 
 > 10 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 974cce55a7e1570e, price book 184.
+Generated from catalog revision 1c94505808e40aac, price book 190.
 
 ## Common starting points
 
@@ -121,3 +121,11 @@ Read on 2026-10-29 in the platform's own documents:
 - [WeChat developer documents: listing comments](https://developers.weixin.qq.com/doc/subscription/api/leaving/api_listcomment.md)
 - [WeChat developer documents: server API directory](https://developers.weixin.qq.com/doc/subscription/api/README.md)
 - [WeChat developer documents: call limits](https://developers.weixin.qq.com/doc/subscription/guide/dev/api/limit.html)
+
+## Open-source tools on GitHub
+
+- [Example code](https://github.com/data-x-api/wechat-api)
+- [Export WeChat Official Account articles](https://github.com/data-x-api/wechat-article-export)
+- [WeChat Official Accounts as RSS](https://github.com/data-x-api/wechat-rss)
+- [WeChat Official Accounts MCP server](https://github.com/data-x-api/wechat-mcp-no-login)
+- [Daily report on competitors' posts](https://github.com/data-x-api/social-media-monitor)

@@ -159,4 +159,4 @@ ChatGPT 和 Claude 网页版连接器不用安装命令行工具。Claude Code�
 
 ---
 
-按目录修订号 974cce55a7e1570e、价目版本 184生成。 [网页版](https://dataxapi.com/zh/mcp/)
+按目录修订号 1c94505808e40aac、价目版本 190生成。 [网页版](https://dataxapi.com/zh/mcp/)
