@@ -12,6 +12,90 @@ Generate video from a prompt or from first and last frames with ByteDance's Seed
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=seedance.videos.generate&params=%7B%22version%22%3A%222_6%22%2C%22prompt%22%3A%22A+blue+ceramic+cup+on+a+plain+white+table+in+soft+daylight.%22%2C%22resolution%22%3A%22720p%22%2C%22seconds%22%3A%224%22%7D)
 - In Chinese: [即梦 Seedance 视频生成 API](https://dataxapi.com/zh/apis/seedance/videos/generate/)
 
+## Animate a portrait photo for 5 seconds · Seedance 2.6 Flash · 720p · 9:16
+
+$0.5076 per clip ($0.10152/s) · This sample took about 2 min 44 s
+
+Start with one 9:16 photo. Skip the image order if you already have one. Omit `image_mode` to use it as the first frame. Appearance references do not set the opening frame.
+
+Run `python3 -m pip install -U "dataxapi>=1.3.3"` and set `DATAXAPI_API_KEY`. Save the code as `clip.py` and replace the lamp in the prompt with your product. Run `python3 clip.py` and enter a local JPG, PNG or WebP path (up to 4 MiB). The quote is free. Type BUY only after checking the order total.
+
+Keep `clip.order`. Rerun in the same directory and account to resume by job ID or, if the first reply was lost, by the saved key. If missing, check the call log before ordering again. Use a fresh directory for a new order. Files save as each is ready. Keep signed links private. Downloads do not extend the 7-day file lifetime.
+
+```python
+from pathlib import Path
+from uuid import uuid4
+from urllib.request import urlopen
+from hashlib import sha256
+from dataxapi import DataXAPI
+
+dx = DataXAPI()
+order = Path("clip.order")
+if order.exists():
+    key, *ids = order.read_text().split()
+    job_id = ids[0] if ids else dx.jobs.by_key(key)["job_id"]
+else:
+    photo = Path(input("Image path > ")).expanduser()
+    params = {
+        "version": "2_6_flash", "ratio": "9:16",
+        "resolution": "720p", "seconds": 5,
+        "image_urls": [photo],
+        "prompt": "Slowly dolly closer to this table lamp. The lamp stays in place as a curtain moves softly in the background. Keep the design of the lamp and vertical composition. No people, speech, music or text."
+    }
+    quote = dx.jobs.quote([{
+        "capability": "seedance.videos.generate", "params": params
+    }])
+    total = quote["total_max_charge"]
+    print("Seedance 2.6 Flash · Order total up to $" + total)
+    if input("Type BUY to order > ") != "BUY":
+        raise SystemExit
+    key = str(uuid4())
+    with order.open("x") as out:
+        print(key, file=out)
+    job = dx.jobs.submit(quote, idempotency_key=key, max_price=total)
+    job_id = job["job_id"]
+    with order.open("a") as out:
+        print(job_id, file=out)
+
+def save(item):
+    f = item["file"]
+    with urlopen(f["url"], timeout=90) as response:
+        data = response.read()
+    if sha256(data).hexdigest() != f["sha256"]:
+        raise ValueError("Incomplete file. Resume this order.")
+    path = Path(f["id"] + "." + f["mime_type"].split("/")[-1])
+    path.write_bytes(data)
+    print("Saved", path, flush=True)
+
+print("Job", job_id, flush=True)
+job = dx.jobs.wait(job_id, on_file=save)
+for item in job["items"]:
+    if not item.get("file"):
+        print(item["request_id"], item.get("file_error") or item["status"])
+```
+
+For MCP, replace the placeholder with the reference from `dataxapi upload ./photo.jpg` on the same account or a direct HTTPS image URL. Get a free quote with `describe`. After approval, save the returned `idempotency_key` and run the quoted `call` once. Resume with `read_more` using the job ID as `result_id` or the original `idempotency_key`.
+
+```json
+{
+  "items": [
+    {
+      "capability": "seedance.videos.generate",
+      "params": {
+        "version": "2_6_flash",
+        "ratio": "9:16",
+        "resolution": "720p",
+        "seconds": 5,
+        "prompt": "Slowly dolly closer to this table lamp. The lamp stays in place as a curtain moves softly in the background. Keep the design of the lamp and vertical composition. No people, speech, music or text.",
+        "image_urls": [
+          "<image_ref>"
+        ]
+      }
+    }
+  ]
+}
+```
+
 ## What you get
 
 The first 8 rows of a response recorded 2026-12-19 18:16 UTC.
@@ -149,7 +233,7 @@ One object per call: there is nothing to page.
 | Example settings version=2_6 resolution=720p seconds=4 | $1.01088 |
 | The most one call can cost | $30.3264 (highest price for one output across all settings) |
 
-Prices as read 2026-12-28 15:23 UTC, under price book 192, in effect since 2026-12-28 09:47 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-29 06:21 UTC, under price book 192, in effect since 2026-12-28 09:47 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -270,7 +354,7 @@ dataxapi call seedance.videos.generate version=2_6 'prompt=A blue ceramic cup on
 
 Add this to your MCP client, then ask your agent to call `seedance.videos.generate`. Send prompt, settings and a fresh idempotency_key with call. max_price caps the total. Use read_more with the job ID for links, or describe with items to check prices before ordering.
 
-### Check the price before ordering
+### Quote and order the form settings automatically (new order on every run)
 
 ```bash
 # Runs as it is in bash or zsh, with jq installed
@@ -445,4 +529,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/apis/seedance/videos/generate/)
+Last checked 2026-12-29 06:21 UTC. Catalog revision 567d45f03acc203c. [HTML version](https://dataxapi.com/apis/seedance/videos/generate/)

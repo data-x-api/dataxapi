@@ -12,6 +12,89 @@
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=nano_banana.images.generate&params=%7B%22version%22%3A%223%22%2C%22prompt%22%3A%22%E7%AA%97%E8%BE%B9%E7%9A%84%E6%B5%85%E8%89%B2%E6%9C%A8%E6%A1%8C%E4%B8%8A%E6%94%BE%E7%9D%80%E8%96%84%E8%8D%B7%E7%BB%BF%E8%98%91%E8%8F%87%E5%8F%B0%E7%81%AF%EF%BC%8C%E9%BB%84%E9%93%9C%E6%97%8B%E9%92%AE%EF%BC%8C%E6%9F%94%E5%92%8C%E6%99%A8%E5%85%89%EF%BC%8C%E5%95%86%E5%93%81%E6%91%84%E5%BD%B1%EF%BC%8C%E6%97%A0%E6%96%87%E5%AD%97%E3%80%82%22%2C%22size%22%3A%221k%22%7D)
 - 英文名：[Nano Banana API](https://dataxapi.com/apis/nano_banana/images/generate/)
 
+## 把商品图改成竖图 · Nano Banana 3 · 1K · 9:16
+
+一张 $0.0336 · 本例实测约 53 秒
+
+上传一张商品图，保留商品细节，改成 9:16 竖图。可单独购买。
+
+运行 `python3 -m pip install -U "dataxapi>=1.3.3"`，设置环境变量 `DATAXAPI_API_KEY`。把代码存成 `portrait.py`，将提示词里的台灯换成你的商品。运行 `python3 portrait.py`，输入本地 JPG、PNG 或 WebP 路径（最多 4 MiB）。先免费询价，核对整单总价后输入 BUY 才会下单。
+
+保留 `portrait.order`。断线后在原目录用同一账户重跑，按任务号续查，没收到任务号就用原键找回。查不到先核对调用记录，别换键重买。新订单用新目录。文件做好一份就存一份，签名链接请保密，原件保留 7 天，重复领取不延长有效期。
+
+```python
+from pathlib import Path
+from uuid import uuid4
+from urllib.request import urlopen
+from hashlib import sha256
+from dataxapi import DataXAPI
+
+dx = DataXAPI()
+order = Path("portrait.order")
+if order.exists():
+    key, *ids = order.read_text().split()
+    job_id = ids[0] if ids else dx.jobs.by_key(key)["job_id"]
+else:
+    photo = Path(input("图片路径 > ")).expanduser()
+    params = {
+        "version": "3", "ratio": "9:16",
+        "size": "1k",
+        "image_urls": [photo],
+        "prompt": "Reframe this same mint ceramic lamp with its brass knob as a vertical 9:16 product photograph on a light oak nightstand by a window, soft blue hour lighting, minimal, entire lamp visible, no lettering."
+    }
+    quote = dx.jobs.quote([{
+        "capability": "nano_banana.images.generate", "params": params
+    }])
+    total = quote["total_max_charge"]
+    print("Nano Banana 3 · 整单上限 $" + total)
+    if input("确认下单请输入 BUY > ") != "BUY":
+        raise SystemExit
+    key = str(uuid4())
+    with order.open("x") as out:
+        print(key, file=out)
+    job = dx.jobs.submit(quote, idempotency_key=key, max_price=total)
+    job_id = job["job_id"]
+    with order.open("a") as out:
+        print(job_id, file=out)
+
+def save(item):
+    f = item["file"]
+    with urlopen(f["url"], timeout=90) as response:
+        data = response.read()
+    if sha256(data).hexdigest() != f["sha256"]:
+        raise ValueError("文件不完整，请按原单重试")
+    path = Path(f["id"] + "." + f["mime_type"].split("/")[-1])
+    path.write_bytes(data)
+    print("已保存", path, flush=True)
+
+print("任务号", job_id, flush=True)
+job = dx.jobs.wait(job_id, on_file=save)
+for item in job["items"]:
+    if not item.get("file"):
+        print(item["request_id"], item.get("file_error") or item["status"])
+```
+
+用 MCP 时，先把占位符换成同一账户运行 `dataxapi upload ./photo.jpg` 得到的引用或 HTTPS 图片直链，用 `describe` 免费询价。确认总价后保存返回的 `idempotency_key`，只执行一次报价给出的 `call`。用 `read_more` 传 `result_id`（任务号）或原键 `idempotency_key` 续取。
+
+```json
+{
+  "items": [
+    {
+      "capability": "nano_banana.images.generate",
+      "params": {
+        "version": "3",
+        "ratio": "9:16",
+        "size": "1k",
+        "prompt": "Reframe this same mint ceramic lamp with its brass knob as a vertical 9:16 product photograph on a light oak nightstand by a window, soft blue hour lighting, minimal, entire lamp visible, no lettering.",
+        "image_urls": [
+          "<image_ref>"
+        ]
+      }
+    }
+  ]
+}
+```
+
 ## 能拿到什么
 
 2026-12-19 09:20 UTC 录下的真实返回，这里是前 8 行。
@@ -111,7 +194,7 @@ pro · 1k/2k/4k · 1:1/16:9/9:16/4:3/3:4 · 最多 9 张参考图 · 处理时�
 | 示例规格 version=3 size=1k | $0.0336 |
 | 单次最高扣费 | $0.3402 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-28 15:23 UTC，按价目版本 192，2026-12-28 09:47 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-29 06:21 UTC，按价目版本 192，2026-12-28 09:47 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -232,7 +315,7 @@ dataxapi call nano_banana.images.generate version=3 'prompt=窗边的浅色木�
 
 把这段加进你的 MCP 客户端，然后让你的 AI 调用 `nano_banana.images.generate`。 用 call 传 prompt、规格和新的 idempotency_key，max_price 可限制总价。用 read_more 加任务号取下载链接。想先看价可用 describe 的 items。
 
-### 先看价再买
+### 按表单询价后自动下单（每次运行都是新订单）
 
 ```bash
 # Runs as it is in bash or zsh, with jq installed
@@ -404,4 +487,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/nano_banana/images/generate/)
+最后核对于 2026-12-29 06:21 UTC。目录修订号 567d45f03acc203c。 [网页版](https://dataxapi.com/zh/apis/nano_banana/images/generate/)

@@ -12,6 +12,90 @@
 - [在 Playground 里跑一次](https://dataxapi.com/zh/console/playground/?capability=seedance.videos.generate&params=%7B%22version%22%3A%222_6%22%2C%22prompt%22%3A%22%E9%95%9C%E5%A4%B4%E7%BC%93%E6%85%A2%E9%9D%A0%E8%BF%91%E7%AA%97%E8%BE%B9%E7%9A%84%E8%96%84%E8%8D%B7%E7%BB%BF%E8%89%B2%E5%8F%B0%E7%81%AF%EF%BC%8C%E7%AA%97%E5%B8%98%E8%BD%BB%E8%BD%BB%E9%A3%98%E5%8A%A8%EF%BC%8C%E5%8F%B0%E7%81%AF%E4%BA%AE%E8%B5%B7%E6%9A%96%E5%85%89%E3%80%82%22%2C%22resolution%22%3A%22720p%22%2C%22seconds%22%3A%224%22%7D)
 - 英文名：[Seedance API](https://dataxapi.com/apis/seedance/videos/generate/)
 
+## 用竖图做 5 秒短片 · Seedance 2.6 Flash · 720p · 9:16
+
+整条 $0.5076（每秒 $0.10152） · 本例实测约 2 分钟 44 秒
+
+已有 9:16 竖图就可以直接做短片。只传这一张图作首帧，省略 `image_mode`。参考外观不会指定第一帧。
+
+运行 `python3 -m pip install -U "dataxapi>=1.3.3"`，设置环境变量 `DATAXAPI_API_KEY`。把代码存成 `clip.py`，将提示词里的台灯换成你的商品。运行 `python3 clip.py`，输入本地 JPG、PNG 或 WebP 路径（最多 4 MiB）。先免费询价，核对整单总价后输入 BUY 才会下单。
+
+保留 `clip.order`。断线后在原目录用同一账户重跑，按任务号续查，没收到任务号就用原键找回。查不到先核对调用记录，别换键重买。新订单用新目录。文件做好一份就存一份，签名链接请保密，原件保留 7 天，重复领取不延长有效期。
+
+```python
+from pathlib import Path
+from uuid import uuid4
+from urllib.request import urlopen
+from hashlib import sha256
+from dataxapi import DataXAPI
+
+dx = DataXAPI()
+order = Path("clip.order")
+if order.exists():
+    key, *ids = order.read_text().split()
+    job_id = ids[0] if ids else dx.jobs.by_key(key)["job_id"]
+else:
+    photo = Path(input("图片路径 > ")).expanduser()
+    params = {
+        "version": "2_6_flash", "ratio": "9:16",
+        "resolution": "720p", "seconds": 5,
+        "image_urls": [photo],
+        "prompt": "Slowly dolly closer to this table lamp. The lamp stays in place as a curtain moves softly in the background. Keep the design of the lamp and vertical composition. No people, speech, music or text."
+    }
+    quote = dx.jobs.quote([{
+        "capability": "seedance.videos.generate", "params": params
+    }])
+    total = quote["total_max_charge"]
+    print("Seedance 2.6 Flash · 整单上限 $" + total)
+    if input("确认下单请输入 BUY > ") != "BUY":
+        raise SystemExit
+    key = str(uuid4())
+    with order.open("x") as out:
+        print(key, file=out)
+    job = dx.jobs.submit(quote, idempotency_key=key, max_price=total)
+    job_id = job["job_id"]
+    with order.open("a") as out:
+        print(job_id, file=out)
+
+def save(item):
+    f = item["file"]
+    with urlopen(f["url"], timeout=90) as response:
+        data = response.read()
+    if sha256(data).hexdigest() != f["sha256"]:
+        raise ValueError("文件不完整，请按原单重试")
+    path = Path(f["id"] + "." + f["mime_type"].split("/")[-1])
+    path.write_bytes(data)
+    print("已保存", path, flush=True)
+
+print("任务号", job_id, flush=True)
+job = dx.jobs.wait(job_id, on_file=save)
+for item in job["items"]:
+    if not item.get("file"):
+        print(item["request_id"], item.get("file_error") or item["status"])
+```
+
+用 MCP 时，先把占位符换成同一账户运行 `dataxapi upload ./photo.jpg` 得到的引用或 HTTPS 图片直链，用 `describe` 免费询价。确认总价后保存返回的 `idempotency_key`，只执行一次报价给出的 `call`。用 `read_more` 传 `result_id`（任务号）或原键 `idempotency_key` 续取。
+
+```json
+{
+  "items": [
+    {
+      "capability": "seedance.videos.generate",
+      "params": {
+        "version": "2_6_flash",
+        "ratio": "9:16",
+        "resolution": "720p",
+        "seconds": 5,
+        "prompt": "Slowly dolly closer to this table lamp. The lamp stays in place as a curtain moves softly in the background. Keep the design of the lamp and vertical composition. No people, speech, music or text.",
+        "image_urls": [
+          "<image_ref>"
+        ]
+      }
+    }
+  ]
+}
+```
+
 ## 能拿到什么
 
 2026-12-19 18:16 UTC 录下的真实返回，这里是前 8 行。
@@ -149,7 +233,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 | 示例规格 version=2_6 resolution=720p seconds=4 | $1.01088 |
 | 单次最高扣费 | $30.3264 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-28 15:23 UTC，按价目版本 192，2026-12-28 09:47 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-29 06:21 UTC，按价目版本 192，2026-12-28 09:47 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -270,7 +354,7 @@ dataxapi call seedance.videos.generate version=2_6 'prompt=镜头缓慢靠近窗
 
 把这段加进你的 MCP 客户端，然后让你的 AI 调用 `seedance.videos.generate`。 用 call 传 prompt、规格和新的 idempotency_key，max_price 可限制总价。用 read_more 加任务号取下载链接。想先看价可用 describe 的 items。
 
-### 先看价再买
+### 按表单询价后自动下单（每次运行都是新订单）
 
 ```bash
 # Runs as it is in bash or zsh, with jq installed
@@ -445,4 +529,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/seedance/videos/generate/)
+最后核对于 2026-12-29 06:21 UTC。目录修订号 567d45f03acc203c。 [网页版](https://dataxapi.com/zh/apis/seedance/videos/generate/)
