@@ -1,10 +1,10 @@
 # YouTube API
 
-12 endpoints read YouTube: videos, posts, channels, comments. From $0.0010 a call. No YouTube login and no cookie; a failed call is free.
+13 endpoints read YouTube: videos, posts, channels, comments. From $0.0010 a call. No YouTube login and no cookie; a failed call is free.
 
-> 12 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 13 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192.
+Generated from catalog revision 25282316053e765a, price book 196.
 
 ## Common starting points
 
@@ -122,6 +122,15 @@ Get the file of every video and audio quality of a YouTube video by ID: address,
 - Request: `GET /v1/youtube/videos/media/get`
 - Parameters: `id` (required), `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/youtube/videos/media/get.md
+
+## youtube.videos.replays.list
+
+Get about 100 replay intervals with relative intensity, start and duration in milliseconds, from $0.0030 per call with no charge for failures.
+
+- Name: YouTube most replayed segments API
+- Request: `GET /v1/youtube/videos/replays/list`
+- Parameters: `id` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/youtube/videos/replays/list.md
 
 ## Open-source tools on GitHub
 

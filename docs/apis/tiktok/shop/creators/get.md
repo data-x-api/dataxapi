@@ -60,15 +60,14 @@ One object per call: there is nothing to page.
 | Case | Charged |
 | --- | --- |
 | A result with data | $0.0015, once per call |
-| The object does not exist (404) | not charged |
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0015 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-28 15:23 UTC, under price book 192, in effect since 2026-12-28 09:47 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
-The answer is 404 `not_found` and nothing is charged. `reason` says which: `not_found` (it does not exist) or `private_or_deleted`.
+A failed shop data lookup (HTTP 502, `code=upstream_failed`) does not mean the creator's account is missing. Check `username` first. If `next_step` says collection has just started, wait 15 to 30 minutes before trying again.
 
 ## Errors
 
@@ -86,7 +85,6 @@ Every error has the same structure: `code`, `message`, `charged`, `retry`, `retr
 | 403 | `account_suspended` | The account is suspended | No | No |
 | 403 | `forbidden` | This credential may not use that option | No | No |
 | 403 | `key_scope_denied` | This key may not call this endpoint | No | No |
-| 404 | `not_found` | The object does not exist, is private or was deleted | No | No |
 | 404 | `run_not_found` | No run under this run ID | No | No |
 | 409 | `call_in_progress` | The call under this idempotency key is still running; ask again with the same key shortly | No | With the same idempotency key |
 | 409 | `idempotency_conflict` | This idempotency key was used for a different request | No | After a fix |
@@ -242,25 +240,6 @@ An example written to the specification, not a recorded response.
 }
 ```
 
-### 404
-
-An example written to the specification, not a recorded response.
-
-```json
-{
-  "code": "not_found",
-  "request_id": "c81d4f88-7f40-4ac8-8133-db84bbd53247",
-  "message": "The object does not exist, is private or was deleted",
-  "message_zh": "对象不存在、私密或已删除",
-  "charged": false,
-  "retry": "no",
-  "retry_after_seconds": null,
-  "param": null,
-  "reason": "not_found",
-  "docs_url": "https://dataxapi.com/docs/errors#not_found"
-}
-```
-
 ### 502
 
 An example written to the specification, not a recorded response.
@@ -319,8 +298,8 @@ Errors, timeouts and objects that do not exist are not charged.
 
 ### What happens if the object does not exist?
 
-The answer is 404 not_found and nothing is charged. reason says which: not_found (it does not exist) or private_or_deleted.
+A failed shop data lookup (HTTP 502, code=upstream_failed) does not mean the creator's account is missing. Check username first. If next_step says collection has just started, wait 15 to 30 minutes before trying again.
 
 ---
 
-Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/apis/tiktok/shop/creators/get/)
+Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/tiktok/shop/creators/get/)

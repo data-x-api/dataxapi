@@ -77,7 +77,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-28 15:23 UTC，按价目版本 192，2026-12-28 09:47 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-30 06:16 UTC，按价目版本 196，2026-12-29 21:33 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -350,7 +350,9 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 同一件事的其他平台：[TikTok Shop 商品搜索](https://dataxapi.com/zh/apis/tiktok/shop/products/search/)、[小红书商品搜索](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/search/)、[1688 货源搜索](https://dataxapi.com/zh/apis/alibaba_1688/products/search/)、[速卖通商品搜索](https://dataxapi.com/zh/apis/aliexpress/products/search/)、[亚马逊商品搜索](https://dataxapi.com/zh/apis/amazon/products/search/)、[eBay 在售商品搜索](https://dataxapi.com/zh/apis/ebay/products/search/)、[Etsy 商品搜索](https://dataxapi.com/zh/apis/etsy/products/search/)、[京东商品搜索](https://dataxapi.com/zh/apis/jd/products/search/)、[Shopee 虾皮商品搜索](https://dataxapi.com/zh/apis/shopee/products/search/)、[淘宝商品搜索](https://dataxapi.com/zh/apis/taobao/products/search/)、[Temu 商品搜索](https://dataxapi.com/zh/apis/temu/products/search/)、[沃尔玛商品搜索](https://dataxapi.com/zh/apis/walmart/products/search/)、[闲鱼商品搜索](https://dataxapi.com/zh/apis/xianyu/products/search/)、[Google 购物搜索](https://dataxapi.com/zh/apis/google_search/products/search/)
 
-其他平台的电商数据：[TikTok Shop 商品详情](https://dataxapi.com/zh/apis/tiktok/shop/products/get/)、[TikTok Shop 店铺商品](https://dataxapi.com/zh/apis/tiktok/shop/sellers/products/list/)、[小红书商品详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/get/)、[抖音商品搜索](https://dataxapi.com/zh/apis/douyin/shop/products/search/)、[抖音商品详情](https://dataxapi.com/zh/apis/douyin/shop/products/get/)、[1688 商品详情](https://dataxapi.com/zh/apis/alibaba_1688/products/get/)、[1688 以图搜货](https://dataxapi.com/zh/apis/alibaba_1688/products/image/search/)、[速卖通商品详情](https://dataxapi.com/zh/apis/aliexpress/products/get/)、[亚马逊商品详情](https://dataxapi.com/zh/apis/amazon/products/get/)、[亚马逊热销榜（Best Sellers）](https://dataxapi.com/zh/apis/amazon/products/trending/)、[eBay 已售商品记录](https://dataxapi.com/zh/apis/ebay/sold/list/)、[得物商品价格](https://dataxapi.com/zh/apis/dewu/products/get/)、[闲鱼商品详情](https://dataxapi.com/zh/apis/xianyu/products/get/)、[Etsy 商品详情](https://dataxapi.com/zh/apis/etsy/products/get/)、[京东商品详情](https://dataxapi.com/zh/apis/jd/products/get/)、[快手小店热销榜](https://dataxapi.com/zh/apis/kuaishou/shop/products/trending/)
+其他平台的电商数据：[TikTok Shop 商品详情](https://dataxapi.com/zh/apis/tiktok/shop/products/get/)、[TikTok Shop 店铺商品](https://dataxapi.com/zh/apis/tiktok/shop/sellers/products/list/)、[小红书商品详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/get/)、[抖音商品搜索](https://dataxapi.com/zh/apis/douyin/shop/products/search/)、[抖音商品详情](https://dataxapi.com/zh/apis/douyin/shop/products/get/)、[1688 商品详情](https://dataxapi.com/zh/apis/alibaba_1688/products/get/)、[1688 以图搜货](https://dataxapi.com/zh/apis/alibaba_1688/products/image/search/)、[速卖通商品详情](https://dataxapi.com/zh/apis/aliexpress/products/get/)、[亚马逊商品详情](https://dataxapi.com/zh/apis/amazon/products/get/)、[亚马逊热销榜（Best Sellers）](https://dataxapi.com/zh/apis/amazon/products/trending/)、[eBay 已售商品记录](https://dataxapi.com/zh/apis/ebay/sold/list/)、[得物商品价格](https://dataxapi.com/zh/apis/dewu/products/get/)、[闲鱼商品详情](https://dataxapi.com/zh/apis/xianyu/products/get/)、[Etsy 商品详情](https://dataxapi.com/zh/apis/etsy/products/get/)、[京东商品详情](https://dataxapi.com/zh/apis/jd/products/get/)
+
+阿里巴巴国际站的接口：[阿里巴巴国际站商品搜索](https://dataxapi.com/zh/apis/alibaba/products/search/)、[阿里巴巴国际站商品详情](https://dataxapi.com/zh/apis/alibaba/products/get/)
 
 相关：[电商数据](https://dataxapi.com/zh/categories/commerce/)、[这件事在 2 个平台上的对照](https://dataxapi.com/zh/roles/products-search/)、[商品对象的字段](https://dataxapi.com/zh/docs/objects/product/)
 
@@ -370,4 +372,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/alibaba/products/search/)
+最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/alibaba/products/search/)

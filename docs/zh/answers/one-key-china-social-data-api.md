@@ -27,7 +27,7 @@
 
 | 看什么 | 为什么要紧 | DataXAPI |
 | --- | --- | --- |
-| 国内平台全不全 | 公众号、视频号、搜一搜、蒲公英、星图最难找 | 都有：公众号 10 、视频号十几、小红书 30 多、抖音 50 多个接口 |
+| 国内平台全不全 | 公众号、视频号、搜一搜、蒲公英、星图最难找 | 都有：公众号十几、视频号十几、小红书 40 多、抖音 50 多个接口 |
 | 返回格式 | 格式统一，代码和 AI 都少出错 | 所有接口同一种外层和对象 |
 | 计费 | 失败扣不扣钱、有没有月费 | 按次付费，没有订阅，失败不收费；试用金 $0.1，次数按接口单价算 |
 | 能不能接 AI | 让 AI 自己找接口、自己调 | 远程 MCP，Claude、Cursor、ChatGPT 都能用；也有 Skills 和命令行 |
@@ -104,4 +104,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/one-key-china-social-data-api/
+价格是 2026-12-30 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/one-key-china-social-data-api/

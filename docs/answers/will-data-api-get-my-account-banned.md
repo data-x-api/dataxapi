@@ -1,6 +1,6 @@
 # Will using a data API get my Xiaohongshu or Douyin account banned?
 
-A call to DataXAPI goes out on our key and does not touch your platform account or cookie, so the call involves no account of yours. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+A call to DataXAPI goes out on our key and does not touch your platform account or cookie, so the call involves no account of yours. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -71,4 +71,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/will-data-api-get-my-account-banned/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/will-data-api-get-my-account-banned/

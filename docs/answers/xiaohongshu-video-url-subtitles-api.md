@@ -1,6 +1,6 @@
 # Xiaohongshu video API: the video file and its subtitles
 
-Call Xiaohongshu's video note endpoint, xiaohongshu.videos.get, with the note's ID or link, at $0.02 a call: it returns the video file's address (an H.264 MP4), its length, its cover, and the Chinese subtitles the platform made for it (an SRT file with timings). DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+Call Xiaohongshu's video note endpoint, xiaohongshu.videos.get, with the note's ID or link, at $0.02 a call: it returns the video file's address (an H.264 MP4), its length, its cover, and the Chinese subtitles the platform made for it (an SRT file with timings). DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -172,4 +172,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/xiaohongshu-video-url-subtitles-api/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/xiaohongshu-video-url-subtitles-api/

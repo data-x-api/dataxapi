@@ -1,6 +1,6 @@
 # 公众号文章链接里的 __biz 是什么？
 
-__biz 是公众号文章长链接里代表公众号的那一段，是一串 Base64 文本。DataXAPI 的文章接口收整条长链接；__biz 不是公众号接口要的 gh_ 原始编号。DataXAPI 有 10 个微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+__biz 是公众号文章长链接里代表公众号的那一段，是一串 Base64 文本。DataXAPI 的文章接口收整条长链接；__biz 不是公众号接口要的 gh_ 原始编号。DataXAPI 有十几个微信公众号接口，一次 $0.012 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -79,4 +79,4 @@ npx dataxapi call wechat_mp.articles.comments.list 'url=https://mp.weixin.qq.com
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-biz/
+价格是 2026-12-30 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-biz/

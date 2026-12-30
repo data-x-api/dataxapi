@@ -1,6 +1,6 @@
 # How do I add a Xiaohongshu or Douyin Skill to my AI?
 
-Tell your agent to install it from its address: dataxapi-xiaohongshu and dataxapi-douyin each list that platform's endpoints and prices and how to call them. The Skill itself is free; you pay per call, from $0.002 on Douyin and $0.02 on Xiaohongshu, with a key, and no account or cookie of yours. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+Tell your agent to install it from its address: dataxapi-xiaohongshu and dataxapi-douyin each list that platform's endpoints and prices and how to call them. The Skill itself is free; you pay per call, from $0.002 on Douyin and $0.02 on Xiaohongshu, with a key, and no account or cookie of yours. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -79,4 +79,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/xiaohongshu-douyin-skill/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/xiaohongshu-douyin-skill/

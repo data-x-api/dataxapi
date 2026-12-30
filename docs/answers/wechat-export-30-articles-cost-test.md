@@ -1,6 +1,6 @@
 # Exporting an Official Account's latest 30 articles with reads: what it cost and how long it took
 
-Measured on 2026-12-02: exporting the latest 30 articles of the Official Account "36氪" (36Kr) with titles, links, reads, likes and shares took 32 calls and was charged $0.64, one call at a time, in 3 min 15 s. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+Measured on 2026-12-02: exporting the latest 30 articles of the Official Account "36氪" (36Kr) with titles, links, reads, likes and shares took 32 calls and was charged $0.64, one call at a time, in 3 min 15 s. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -145,4 +145,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/wechat-export-30-articles-cost-test/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/wechat-export-30-articles-cost-test/

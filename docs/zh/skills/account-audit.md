@@ -97,4 +97,4 @@ dataxapi run account-audit platform=tiktok account=nasa --yes --max-spend 0.004 
 
 ---
 
-按目录修订号 1de0c4eb5998179e、价目版本 192生成。 [网页版](https://dataxapi.com/zh/skills/account-audit/?ref=gh-answers)
+按目录修订号 25282316053e765a、价目版本 196生成。 [网页版](https://dataxapi.com/zh/skills/account-audit/?ref=gh-answers)

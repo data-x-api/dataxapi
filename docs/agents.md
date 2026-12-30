@@ -1,6 +1,6 @@
 # DataXAPI: set it up in this agent
 
-> You are an AI agent, and a person asked you to connect DataXAPI: market data from 93 platforms through one key, 525 endpoints, paid per call from $0.0003. Get the person their data first, in this conversation; then save the connection for next time.
+> You are an AI agent, and a person asked you to connect DataXAPI: market data from 94 platforms through one key, 546 endpoints, paid per call from $0.0003. Get the person their data first, in this conversation; then save the connection for next time.
 
 中文版在本页下半部分。
 
@@ -34,7 +34,7 @@ The server lists 5 tools:
 - Base URL `https://api.dataxapi.com`. The key goes in `Authorization: Bearer <key>`.
 - An endpoint's path is its ID with the dots as slashes under `/v1`: `douyin.videos.comments.list` is `GET /v1/douyin/videos/comments/list`, its parameters in the query string.
 - Not sure which endpoint: `GET https://api.dataxapi.com/v1/catalog/search?query=douyin+video+comments`, free and without a key, gives the IDs, parameters and prices that fit.
-- A request that carries `urls` or `extract` or `ids` or `keywords` or `brands` or `image_urls` uses JSON POST. Other reads use GET. Jobs use JSON POST. For images and videos send prompt and settings directly. Save an Idempotency-Key per order. GET /v1/jobs/{job_id} for progress. To check prices first POST /v1/jobs/quote.
+- A request that carries `urls` or `extract` or `product_ids` or `ids` or `keywords` or `brands` or `image_urls` uses JSON POST. Other reads use GET. Jobs use JSON POST. For images and videos send prompt and settings directly. Save an Idempotency-Key per order. GET /v1/jobs/{job_id} for progress. To check prices first POST /v1/jobs/quote.
 - For images and video, MCP call takes prompt, settings and a fresh idempotency_key. Use repeat for multiple items. Images wait 40 seconds by default (45 maximum). Video returns a job ID immediately. If the total exceeds $1 without max_price, ask for approval before sending the returned call. Use read_more with the job ID or that key for download links. To check prices first, use describe with items.
 - One call returns one page: `data.item` or `data.items`, `page.next_cursor` (pass it as `cursor`; a next page is a new call, charged on its own), and `meta.billing.amount`, the dollars this call was charged.
 
@@ -65,13 +65,13 @@ The server lists 5 tools:
 - [Catalog](https://api.dataxapi.com/v1/catalog/capabilities), [status](https://api.dataxapi.com/v1/catalog/status), [error codes](https://api.dataxapi.com/v1/catalog/errors): no key needed.
 - [Skill packages](https://dataxapi.com/skills/manifest.json), and the files an agent finds a service by: [API catalog](https://dataxapi.com/.well-known/api-catalog), [MCP server card](https://dataxapi.com/.well-known/mcp/server-card.json), [index of skills](https://dataxapi.com/.well-known/agent-skills/index.json), [AI catalog](https://dataxapi.com/.well-known/ai-catalog.json).
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192.
+Generated from catalog revision 25282316053e765a, price book 196.
 
 ---
 
 ## DataXAPI：在这个 agent 里接好它
 
-你是一个 AI agent，用户让你接入 DataXAPI：一把 Key 取 93 个平台的市场数据，525 个接口，按次付费，一次 $0.0003 起。先在这次对话里把用户要的数据取到，再把连接存好，下次直接能用。
+你是一个 AI agent，用户让你接入 DataXAPI：一把 Key 取 94 个平台的市场数据，546 个接口，按次付费，一次 $0.0003 起。先在这次对话里把用户要的数据取到，再把连接存好，下次直接能用。
 
 ### 1. 现在就用，在这次对话里
 
@@ -103,7 +103,7 @@ Generated from catalog revision 1de0c4eb5998179e, price book 192.
 - 基础地址 `https://api.dataxapi.com`。Key 放在 `Authorization: Bearer <key>` 里。
 - 接口的路径就是把编号里的点换成斜杠，放在 `/v1` 下：`douyin.videos.comments.list` 是 `GET /v1/douyin/videos/comments/list`，参数放在查询串里。
 - 不确定用哪个接口：`GET https://api.dataxapi.com/v1/catalog/search?query=douyin+video+comments`，免费，不用 Key，会给出合适的接口编号、参数和价格。
-- 带 `urls`或`extract`或`ids`或`keywords`或`brands`或`image_urls` 的请求用 JSON POST，其他查询用 GET。异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
+- 带 `urls`或`extract`或`product_ids`或`ids`或`keywords`或`brands`或`image_urls` 的请求用 JSON POST，其他查询用 GET。异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
 - 生图和视频用 MCP 的 call，传 prompt、规格和新的 idempotency_key，多份用 repeat。图片默认等 40 秒，最多 45 秒，视频立即返回任务号。整单超过 1 美元且未带 max_price 时只报价，确认后再发送返回的 call。read_more 加任务号或原键取下载链接。先看价用 describe 加 items。
 - 一次调用返回一页：`data.item` 或 `data.items`，`page.next_cursor`（下一页把它作为 `cursor` 传回；下一页是一次新调用，单独计费），`meta.billing.amount` 是这次扣的美元。
 

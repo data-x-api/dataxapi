@@ -1,6 +1,6 @@
 # WeChat MCP server: Official Accounts and Channels in Claude and Cursor
 
-DataXAPI's MCP server has 10 Official Account, 10+ Channels and 7 WeChat Search endpoints: articles in full with their reads and comments, Channels videos and comments, and WeChat Search results. In Claude, Cursor or ChatGPT you ask in a sentence, with no WeChat account of yours, from $0.02 a call. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
+DataXAPI's MCP server has 10+ Official Account, 10+ Channels and 7 WeChat Search endpoints: articles in full with their reads and comments, Channels videos and comments, and WeChat Search results. In Claude, Cursor or ChatGPT you ask in a sentence, with no WeChat account of yours, from $0.02 a call. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -77,4 +77,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/wechat-mcp/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/wechat-mcp/

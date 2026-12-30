@@ -1,10 +1,10 @@
 # WeChat Official Accounts API
 
-10 endpoints read WeChat Official Accounts: articles, accounts, comments. From $0.0200 a call. No WeChat Official Accounts login and no cookie; a failed call is free.
+11 endpoints read WeChat Official Accounts: articles, accounts, comments. From $0.0120 a call. No WeChat Official Accounts login and no cookie; a failed call is free.
 
-> 10 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 11 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192.
+Generated from catalog revision 25282316053e765a, price book 196.
 
 ## Common starting points
 
@@ -104,6 +104,15 @@ Get who a WeChat Official Account is registered to, by its original ID: the owne
 - Request: `GET /v1/wechat_mp/accounts/owner/get`
 - Parameters: `id` (required), `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/wechat_mp/accounts/owner/get.md
+
+## wechat_mp.articles.top_reads.list
+
+Get up to 50 articles with 100,000+ reads for a category and day with summaries and engagement, from $0.0120 per call with no charge for failures.
+
+- Name: WeChat Official Account 100k+ article ranking API
+- Request: `GET /v1/wechat_mp/articles/top_reads/list`
+- Parameters: `date` (required), `category` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/wechat_mp/articles/top_reads/list.md
 
 ## How this differs from WeChat's official Official Account platform
 

@@ -1,6 +1,6 @@
 # Xiaohongshu PGY API (蒲公英)
 
-15 endpoints read Xiaohongshu PGY (蒲公英): creator search, rate cards, audience profiles, performance, keyword search index. From $0.0350 a call. No Xiaohongshu login and no cookie; a failed call is free.
+17 endpoints read Xiaohongshu PGY (蒲公英): creator search, rate cards, audience profiles, performance, keyword search index. From $0.0350 a call. No Xiaohongshu login and no cookie; a failed call is free.
 
 Also known as: 小红书蒲公英, 小红书博主, 小红书博主合作平台
 
@@ -20,13 +20,14 @@ The creator endpoints also read what a creator's PGY page shows beyond that: the
 
 Updates: Live, read from PGY at the moment of the call
 
-## The 15 endpoints
+## The 17 endpoints
 
-### Keywords (2)
+### Keywords (3)
 
 | Endpoint | Request | Returns | Price |
 | --- | --- | --- | --- |
 | [Xiaohongshu PGY keyword search index](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/history.md) | `GET /v1/xiaohongshu/pgy/keywords/history` | Keyword index history | $0.0400 / call |
+| [Xiaohongshu PGY keyword overview](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/metrics.md) | `GET /v1/xiaohongshu/pgy/keywords/metrics` | PGY keyword overview | $0.0450 / call |
 | [Xiaohongshu PGY related keywords](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/related.md) | `GET /v1/xiaohongshu/pgy/keywords/related` | Related keyword list | $0.0400 / call |
 
 ### Creators (10)
@@ -43,6 +44,12 @@ Updates: Live, read from PGY at the moment of the call
 | [Xiaohongshu PGY creator metrics](https://dataxapi.com/apis/xiaohongshu/pgy/creators/metrics.md) | `GET /v1/xiaohongshu/pgy/creators/metrics` | PGY creator metrics | $0.0400 / call |
 | [Xiaohongshu PGY creator notes](https://dataxapi.com/apis/xiaohongshu/pgy/creators/notes/list.md) | `GET /v1/xiaohongshu/pgy/creators/notes/list` | PGY creator note list | $0.0400 / call |
 | [Xiaohongshu PGY similar creators](https://dataxapi.com/apis/xiaohongshu/pgy/creators/related.md) | `GET /v1/xiaohongshu/pgy/creators/related` | Creator list | $0.0400 / call |
+
+### Live creators (1)
+
+| Endpoint | Request | Returns | Price |
+| --- | --- | --- | --- |
+| [Xiaohongshu livestream buyer search](https://dataxapi.com/apis/xiaohongshu/pgy/live_creators/search.md) | `GET /v1/xiaohongshu/pgy/live_creators/search` | Livestream buyer list | $0.0450 / call |
 
 ### Notes (2)
 
@@ -114,4 +121,4 @@ No. You hold one DataXAPI key: no Xiaohongshu login, no cookie, no advertiser ac
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/)
+Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/)

@@ -1,6 +1,6 @@
 # DataXAPI：在这个 agent 里接好它
 
-你是一个 AI agent，用户让你接入 DataXAPI：一把 Key 取 93 个平台的市场数据，525 个接口，按次付费，一次 $0.0003 起。先在这次对话里把用户要的数据取到，再把连接存好，下次直接能用。
+你是一个 AI agent，用户让你接入 DataXAPI：一把 Key 取 94 个平台的市场数据，546 个接口，按次付费，一次 $0.0003 起。先在这次对话里把用户要的数据取到，再把连接存好，下次直接能用。
 
 ## 1. 现在就用，在这次对话里
 
@@ -32,7 +32,7 @@
 - 基础地址 `https://api.dataxapi.com`。Key 放在 `Authorization: Bearer <key>` 里。
 - 接口的路径就是把编号里的点换成斜杠，放在 `/v1` 下：`douyin.videos.comments.list` 是 `GET /v1/douyin/videos/comments/list`，参数放在查询串里。
 - 不确定用哪个接口：`GET https://api.dataxapi.com/v1/catalog/search?query=douyin+video+comments`，免费，不用 Key，会给出合适的接口编号、参数和价格。
-- 带 `urls`或`extract`或`ids`或`keywords`或`brands`或`image_urls` 的请求用 JSON POST，其他查询用 GET。异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
+- 带 `urls`或`extract`或`product_ids`或`ids`或`keywords`或`brands`或`image_urls` 的请求用 JSON POST，其他查询用 GET。异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
 - 生图和视频用 MCP 的 call，传 prompt、规格和新的 idempotency_key，多份用 repeat。图片默认等 40 秒，最多 45 秒，视频立即返回任务号。整单超过 1 美元且未带 max_price 时只报价，确认后再发送返回的 call。read_more 加任务号或原键取下载链接。先看价用 describe 加 items。
 - 一次调用返回一页：`data.item` 或 `data.items`，`page.next_cursor`（下一页把它作为 `cursor` 传回；下一页是一次新调用，单独计费），`meta.billing.amount` 是这次扣的美元。
 
@@ -63,4 +63,4 @@
 - [目录](https://api.dataxapi.com/v1/catalog/capabilities)、[状态](https://api.dataxapi.com/v1/catalog/status)、[错误码](https://api.dataxapi.com/v1/catalog/errors)：都不用 Key。
 - [技能包](https://dataxapi.com/skills/manifest.json)，以及 agent 用来发现服务的几个文件：[API 目录](https://dataxapi.com/.well-known/api-catalog)、[MCP 服务卡片](https://dataxapi.com/.well-known/mcp/server-card.json)、[技能索引](https://dataxapi.com/.well-known/agent-skills/index.json)、[AI 目录](https://dataxapi.com/.well-known/ai-catalog.json)。
 
-按目录修订号 1de0c4eb5998179e、价目版本 192生成。English: https://dataxapi.com/agents.md
+按目录修订号 25282316053e765a、价目版本 196生成。English: https://dataxapi.com/agents.md

@@ -1,6 +1,6 @@
 # 微博 API
 
-17 个接口读微博：帖子、用户、评论、热榜。一次 $0.0020 起。不用登录微博，不用 Cookie；失败不收费。
+19 个接口读微博：帖子、用户、评论、热榜。一次 $0.0020 起。不用登录微博，不用 Cookie；失败不收费。
 
 ## 常用起步
 
@@ -13,7 +13,7 @@
 
 也叫：Weibo、新浪微博
 
-## 微博的 17 个接口，各取什么
+## 微博的 19 个接口，各取什么
 
 - [微博评论回复](https://dataxapi.com/zh/apis/weibo/comments/replies/list.md)：按评论编号取一页回复：正文、回复者、点赞数、回复的是哪一条、发布时间、IP 属地。
 - [微博评论](https://dataxapi.com/zh/apis/weibo/posts/comments/list.md)：按微博编号取一页评论：正文、评论者、点赞数、回复数、发布时间、IP 属地。
@@ -31,6 +31,8 @@
 - [微博按时间搜索](https://dataxapi.com/zh/apis/weibo/posts/timerange/search.md)：按关键词和起止时间搜微博，可以查 2018 年以来的某段时间：正文（长微博给全文）、作者、发布时间、点赞、评论、转发数、图片、话题。可以按时间或热度排。
 - [微博视频和图片下载地址](https://dataxapi.com/zh/apis/weibo/posts/media/get.md)：给一条微博的编号、链接或分享文字，返回视频的各档清晰度（到 4K 的有几档给几档，带宽高、码率、大小、是否带水印和过期时间）、封面，或者每张图片的最大尺寸地址；只对视频微博和图片微博，纯文字的按没有文件返回。地址不用带请求头，过期了再调一次即可。
 - [微博智搜回答与视频](https://dataxapi.com/zh/apis/weibo/ai_search/get.md)：取微博智搜的回答、引用来源和相关视频，查看推荐了哪些内容。可选整屏截图或仅提到品牌时截图。
+- [微博热搜历史快照](https://dataxapi.com/zh/apis/weibo/trends/snapshot/list.md)：查近 30 天指定时间前最近一榜，约每 2 分钟记录一次，返回实际快照时间、榜位、热度和标签，一次最多 50 条。
+- [微博每日热搜明细](https://dataxapi.com/zh/apis/weibo/trends/daily/list.md)：按日取热搜词、峰值、最高名次、首末上榜时间和累计在榜分钟，每页 50 条，最多 10 页。
 - [微博热搜榜（备用版）](https://dataxapi.com/zh/apis/weibo/backup/trends/list.md)：微博热搜榜的备用版，原接口取不到时改调：参数和返回相同，价格更高。
 
 ## 接口
@@ -69,11 +71,13 @@
 | --- | --- | --- | --- |
 | [微博评论回复](https://dataxapi.com/zh/apis/weibo/comments/replies/list.md) | 评论编号 · `GET /v1/weibo/comments/replies/list` | 评论列表 | $0.0020/次 |
 
-### 热榜 (1)
+### 热榜 (3)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
+| [微博每日热搜明细](https://dataxapi.com/zh/apis/weibo/trends/daily/list.md) | 哪一天，写成 2026-12-24 · `GET /v1/weibo/trends/daily/list` | 热搜日榜条目列表 | $0.0040/次 |
 | [微博热搜榜](https://dataxapi.com/zh/apis/weibo/trends/list.md) | 无需参数 · `GET /v1/weibo/trends/list` | 热点列表 | $0.0020/次 |
+| [微博热搜历史快照](https://dataxapi.com/zh/apis/weibo/trends/snapshot/list.md) | 含时区的指定时刻 · `GET /v1/weibo/trends/snapshot/list` | 热搜快照列表 | $0.0030/次 |
 
 ### 智能搜索 (1)
 
@@ -89,8 +93,8 @@
 
 ## 调用前要知道的
 
-- **每页条数**：列表每页 10 到 100 条，各接口不同。12 个列表里有 9 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
-- **给不了的字段**：17 个接口里有 17 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
+- **每页条数**：列表每页 10 到 100 条，各接口不同。14 个列表里有 10 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
+- **给不了的字段**：19 个接口里有 17 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
 - **快照**：微博热搜榜、微博热搜榜（备用版）：榜单是每 10 分钟刷新一次的快照，`meta.fetched_at` 写明是什么时候取的。
 
 ## 调用结果不对时先看这里
@@ -109,7 +113,7 @@
 
 ### 通过 API 能拿到微博的哪些数据？
 
-17 个接口：帖子、用户、评论、热榜。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
+19 个接口：帖子、用户、评论、热榜。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
 
 ### 怎么调用微博 API？
 
@@ -170,4 +174,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/weibo/)
+最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/weibo/)

@@ -1,6 +1,6 @@
 # An Official Account's history is read: how do I then fetch only new articles each day?
 
-1 call a day per account is usually enough: the article list comes newest first, so read the first page and stop at the first article you already have. At $0.02 a call, 10 accounts cost $0.20 a day, plus $0.02 for the full text of each new article you want. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+1 call a day per account is usually enough: the article list comes newest first, so read the first page and stop at the first article you already have. At $0.02 a call, 10 accounts cost $0.20 a day, plus $0.02 for the full text of each new article you want. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -78,4 +78,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/wechat-backfill-then-new-articles/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/wechat-backfill-then-new-articles/

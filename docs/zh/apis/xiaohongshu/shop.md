@@ -1,6 +1,6 @@
 # 小红书商城 API（小红书商品）
 
-3 个接口读小红书商城：商品搜索、商品详情、买家评价。一次 $0.0200。不用登录小红书，不用 Cookie；失败不收费。
+5 个接口读小红书商城：商品搜索、商品详情、买家评价。一次 $0.0200 起。不用登录小红书，不用 Cookie；失败不收费。
 
 也叫：Xiaohongshu Shop、小红书电商
 
@@ -15,13 +15,15 @@
 - **搜索卡片和商品页**：搜索结果给的是卡片上的标题和一张图。商品详情给商品页上的标题、全部图片、文字说明、评分和评价数。
 - **评价时间按显示的写**：评价的时间只有 App 上显示的写法，在 `ext.date_shown`：一个日期、不带年份的月日，或者“几小时前”。没有 `published_at`。
 
-## 这 3 个接口
+## 这 5 个接口
 
 | 接口 | 请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [小红书商品搜索](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/search.md) | `GET /v1/xiaohongshu/shop/products/search` | 商品列表 | $0.0200 / 次 |
 | [小红书商品详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/get.md) | `GET /v1/xiaohongshu/shop/products/get` | 商品 | $0.0200 / 次 |
 | [小红书商品评价](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/reviews/list.md) | `GET /v1/xiaohongshu/shop/products/reviews/list` | 评价列表 | $0.0200 / 次 |
+| [小红书店铺详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/get.md) | `GET /v1/xiaohongshu/shop/sellers/get` | 店铺概况 | $0.0450 / 次 |
+| [小红书店铺在售商品](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/products/list.md) | `GET /v1/xiaohongshu/shop/sellers/products/list` | 店铺商品规格列表 | $0.0450 / 次 |
 
 ## 一个典型用法，和它的账单
 
@@ -42,7 +44,7 @@
 
 ### 多少钱？
 
-按次收费，没有订阅。3 个接口都是一次 $0.0200。拿到数据才扣费，失败不收。
+按次收费，没有订阅。一次 $0.0200 起，每个接口的页面写明自己的价格。拿到数据才扣费，失败不收。
 
 ### 能读多少条评价？
 
@@ -76,4 +78,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/shop/)
+最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/shop/)

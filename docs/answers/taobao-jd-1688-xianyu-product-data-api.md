@@ -175,9 +175,10 @@ What this page says of other services is from their own pages and documents, rea
 ## Read next
 
 - [Competitor price monitoring API: what a month costs](competitor-price-monitoring-api.md)
+- [How do I match a 1688 factory profile to its live product catalog?](1688-factory-profile-catalog-match.md)
 - Guide: [Taobao, 1688 and JD.com price API without a seller account, in English](../guides/taobao-1688-jd-prices-without-a-seller-account.md)
 - Every platform in one table: [Product, price and review APIs: Amazon, eBay, Walmart, Temu, TikTok Shop, Taobao, JD.com, 1688 and more](../data-types/products.md)
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/taobao-jd-1688-xianyu-product-data-api/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/taobao-jd-1688-xianyu-product-data-api/

@@ -1,11 +1,11 @@
 # WeChat Official Accounts data in your AI
 
-Ask your AI about WeChat Official Accounts and it answers with live data: 10 endpoints through 5 MCP tools or one skill package, from $0.0200 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about WeChat Official Accounts and it answers with live data: 11 endpoints through 5 MCP tools or one skill package, from $0.0120 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-11-28
+Updated 2026-12-29
 
-- Endpoints: 10 (on WeChat Official Accounts, one response shape)
-- Price: from $0.0200 (each endpoint at its own price; a failed call is free)
+- Endpoints: 11 (on WeChat Official Accounts, one response shape)
+- Price: from $0.0120 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-wechat-mp](https://dataxapi.com/skills/dataxapi-wechat-mp.zip)
 
@@ -46,11 +46,11 @@ What happens when you ask about WeChat Official Accounts: your AI looks the endp
 
 ## The WeChat Official Accounts skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 10 WeChat Official Accounts endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 11 WeChat Official Accounts endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-wechat-mp from https://dataxapi.com/skills/dataxapi-wechat-mp.zip.
 
-## All 10 WeChat Official Accounts endpoints your AI can call
+## All 11 WeChat Official Accounts endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -66,6 +66,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [WeChat Official Account comment replies](https://dataxapi.com/apis/wechat_mp/comments/replies/list/) | `wechat_mp.comments.replies.list` | $0.0200 |
 | [WeChat Official Account name search](https://dataxapi.com/apis/wechat_mp/accounts/search/) | `wechat_mp.accounts.search` | $0.05635 per item, at least $0.0600 a call |
 | [WeChat Official Account owner](https://dataxapi.com/apis/wechat_mp/accounts/owner/get/) | `wechat_mp.accounts.owner.get` | $0.1 |
+| [WeChat Official Account 100k+ article ranking](https://dataxapi.com/apis/wechat_mp/articles/top_reads/list/) | `wechat_mp.articles.top_reads.list` | $0.0120 |
 
 [Every WeChat Official Accounts price, and what is charged →](https://dataxapi.com/pricing/wechat_mp/) · [WeChat Official Accounts API](https://dataxapi.com/apis/wechat_mp/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -73,7 +74,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 
 ### What does it cost to ask about WeChat Official Accounts?
 
-Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0200, each WeChat Official Accounts endpoint at its own price. A call that fails is never charged.
+Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0120, each WeChat Official Accounts endpoint at its own price. A call that fails is never charged.
 
 ### Do I need a WeChat Official Accounts account?
 
@@ -93,8 +94,8 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ## The same in your AI for other platforms
 
-[Douyin](https://dataxapi.com/mcp/douyin/) · [Bilibili](https://dataxapi.com/mcp/bilibili/) · [Kuaishou](https://dataxapi.com/mcp/kuaishou/) · [Telegram](https://dataxapi.com/mcp/telegram/) · [X (Twitter)](https://dataxapi.com/mcp/x/) · [Facebook](https://dataxapi.com/mcp/facebook/) · [Google Ads](https://dataxapi.com/mcp/google/) · [LinkedIn](https://dataxapi.com/mcp/linkedin/) · [Meta Ad Library](https://dataxapi.com/mcp/meta/) · [Threads](https://dataxapi.com/mcp/threads/) · [Instagram](https://dataxapi.com/mcp/instagram/) · [TikTok](https://dataxapi.com/mcp/tiktok/) · [Weibo](https://dataxapi.com/mcp/weibo/) · [Xiaohongshu (RedNote)](https://dataxapi.com/mcp/xiaohongshu/) · [YouTube](https://dataxapi.com/mcp/youtube/) · [WeChat Channels](https://dataxapi.com/mcp/wechat_channels/) · [WeChat Search](https://dataxapi.com/mcp/wechat/) · [Reddit](https://dataxapi.com/mcp/reddit/) · [Zhihu](https://dataxapi.com/mcp/zhihu/) · [Pinterest](https://dataxapi.com/mcp/pinterest/)
+[Douyin](https://dataxapi.com/mcp/douyin/) · [Bilibili](https://dataxapi.com/mcp/bilibili/) · [Kuaishou](https://dataxapi.com/mcp/kuaishou/) · [Telegram](https://dataxapi.com/mcp/telegram/) · [X (Twitter)](https://dataxapi.com/mcp/x/) · [Facebook](https://dataxapi.com/mcp/facebook/) · [Google Ads](https://dataxapi.com/mcp/google/) · [LinkedIn](https://dataxapi.com/mcp/linkedin/) · [Meta Ad Library](https://dataxapi.com/mcp/meta/) · [Threads](https://dataxapi.com/mcp/threads/) · [Instagram](https://dataxapi.com/mcp/instagram/) · [TikTok](https://dataxapi.com/mcp/tiktok/) · [Weibo](https://dataxapi.com/mcp/weibo/) · [Xiaohongshu (RedNote)](https://dataxapi.com/mcp/xiaohongshu/) · [YouTube](https://dataxapi.com/mcp/youtube/) · [WeChat Channels](https://dataxapi.com/mcp/wechat_channels/) · [WeChat Search](https://dataxapi.com/mcp/wechat/) · [Reddit](https://dataxapi.com/mcp/reddit/) · [Zhihu](https://dataxapi.com/mcp/zhihu/) · [Pinterest](https://dataxapi.com/mcp/pinterest/) · [Pinduoduo](https://dataxapi.com/mcp/pinduoduo/)
 
 ---
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/mcp/wechat_mp/)
+Generated from catalog revision 25282316053e765a, price book 196. [Page](https://dataxapi.com/mcp/wechat_mp/)

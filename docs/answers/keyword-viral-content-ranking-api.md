@@ -1,6 +1,6 @@
 # How do I rank the hottest content for a keyword? Douyin and Xiaohongshu by likes, WeChat Channels by hottest (API)
 
-1 search a page: Douyin's douyin.videos.search with sort=popular ranks by likes ($0.02), Xiaohongshu's xiaohongshu.notes.search by most liked, commented or saved ($0.02), WeChat Channels' wechat_channels.videos.search by hottest ($0.02), each narrowed to a day, a week or half a year. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+1 search a page: Douyin's douyin.videos.search with sort=popular ranks by likes ($0.02), Xiaohongshu's xiaohongshu.notes.search by most liked, commented or saved ($0.02), WeChat Channels' wechat_channels.videos.search by hottest ($0.02), each narrowed to a day, a week or half a year. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -86,4 +86,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/keyword-viral-content-ranking-api/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/keyword-viral-content-ranking-api/

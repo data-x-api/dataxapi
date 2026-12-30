@@ -1,11 +1,11 @@
 # 在 AI 里用微信公众号数据
 
-问 AI 微信公众号上的事，它用实时数据回答：10 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0200 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI 微信公众号上的事，它用实时数据回答：11 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0120 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-11-28
+更新于 2026-12-29
 
-- 接口：10 (微信公众号，同一种返回格式)
-- 价格：$0.0200 起 (按接口各自的标价；失败不收费)
+- 接口：11 (微信公众号，同一种返回格式)
+- 价格：$0.0120 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-wechat-mp](https://dataxapi.com/skills/dataxapi-wechat-mp.zip)
 
@@ -46,11 +46,11 @@
 
 ## 微信公众号技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出微信公众号的 10 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出微信公众号的 11 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-wechat-mp.zip 装上 DataXAPI 技能 dataxapi-wechat-mp。
 
-## AI 能调的微信公众号接口，全部 10 个
+## AI 能调的微信公众号接口，全部 11 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -66,6 +66,7 @@
 | [微信公众号评论回复](https://dataxapi.com/zh/apis/wechat_mp/comments/replies/list/) | `wechat_mp.comments.replies.list` | $0.0200 |
 | [微信公众号账号搜索](https://dataxapi.com/zh/apis/wechat_mp/accounts/search/) | `wechat_mp.accounts.search` | 每条 $0.05635，每次至少 $0.0600 |
 | [微信公众号主体信息](https://dataxapi.com/zh/apis/wechat_mp/accounts/owner/get/) | `wechat_mp.accounts.owner.get` | $0.1 |
+| [微信公众号十万加爆款文章榜](https://dataxapi.com/zh/apis/wechat_mp/articles/top_reads/list/) | `wechat_mp.articles.top_reads.list` | $0.0120 |
 
 [微信公众号的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/wechat_mp/) · [微信公众号 API](https://dataxapi.com/zh/apis/wechat_mp/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
 
@@ -73,7 +74,7 @@
 
 ### 在 AI 里问微信公众号要花多少钱？
 
-找接口、看参数、接着读已有结果都免费。一次调用 $0.0200 起，微信公众号的每个接口各有标价。失败的调用不收费。
+找接口、看参数、接着读已有结果都免费。一次调用 $0.0120 起，微信公众号的每个接口各有标价。失败的调用不收费。
 
 ### 需要微信公众号账号吗？
 
@@ -93,8 +94,8 @@
 
 ## 其他平台也能这样接进 AI
 
-[抖音](https://dataxapi.com/zh/mcp/douyin/) · [B站](https://dataxapi.com/zh/mcp/bilibili/) · [快手](https://dataxapi.com/zh/mcp/kuaishou/) · [Telegram](https://dataxapi.com/zh/mcp/telegram/) · [X（推特）](https://dataxapi.com/zh/mcp/x/) · [Facebook](https://dataxapi.com/zh/mcp/facebook/) · [Google 广告](https://dataxapi.com/zh/mcp/google/) · [LinkedIn](https://dataxapi.com/zh/mcp/linkedin/) · [Meta 广告库](https://dataxapi.com/zh/mcp/meta/) · [Threads](https://dataxapi.com/zh/mcp/threads/) · [Instagram](https://dataxapi.com/zh/mcp/instagram/) · [TikTok](https://dataxapi.com/zh/mcp/tiktok/) · [微博](https://dataxapi.com/zh/mcp/weibo/) · [小红书](https://dataxapi.com/zh/mcp/xiaohongshu/) · [YouTube](https://dataxapi.com/zh/mcp/youtube/) · [微信视频号](https://dataxapi.com/zh/mcp/wechat_channels/) · [微信搜一搜](https://dataxapi.com/zh/mcp/wechat/) · [Reddit](https://dataxapi.com/zh/mcp/reddit/) · [知乎](https://dataxapi.com/zh/mcp/zhihu/) · [Pinterest](https://dataxapi.com/zh/mcp/pinterest/)
+[抖音](https://dataxapi.com/zh/mcp/douyin/) · [B站](https://dataxapi.com/zh/mcp/bilibili/) · [快手](https://dataxapi.com/zh/mcp/kuaishou/) · [Telegram](https://dataxapi.com/zh/mcp/telegram/) · [X（推特）](https://dataxapi.com/zh/mcp/x/) · [Facebook](https://dataxapi.com/zh/mcp/facebook/) · [Google 广告](https://dataxapi.com/zh/mcp/google/) · [LinkedIn](https://dataxapi.com/zh/mcp/linkedin/) · [Meta 广告库](https://dataxapi.com/zh/mcp/meta/) · [Threads](https://dataxapi.com/zh/mcp/threads/) · [Instagram](https://dataxapi.com/zh/mcp/instagram/) · [TikTok](https://dataxapi.com/zh/mcp/tiktok/) · [微博](https://dataxapi.com/zh/mcp/weibo/) · [小红书](https://dataxapi.com/zh/mcp/xiaohongshu/) · [YouTube](https://dataxapi.com/zh/mcp/youtube/) · [微信视频号](https://dataxapi.com/zh/mcp/wechat_channels/) · [微信搜一搜](https://dataxapi.com/zh/mcp/wechat/) · [Reddit](https://dataxapi.com/zh/mcp/reddit/) · [知乎](https://dataxapi.com/zh/mcp/zhihu/) · [Pinterest](https://dataxapi.com/zh/mcp/pinterest/) · [拼多多](https://dataxapi.com/zh/mcp/pinduoduo/)
 
 ---
 
-按目录修订号 1de0c4eb5998179e、价目版本 192生成。 [网页版](https://dataxapi.com/zh/mcp/wechat_mp/)
+按目录修订号 25282316053e765a、价目版本 196生成。 [网页版](https://dataxapi.com/zh/mcp/wechat_mp/)

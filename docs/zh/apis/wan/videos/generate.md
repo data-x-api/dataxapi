@@ -112,7 +112,7 @@ happywan_prime · 480p/720p/1080p · 16:9/9:16 · 4–45 秒 · 可传首帧或�
 | 示例规格 version=3_0 resolution=480p seconds=5 | $0.25 |
 | 单次最高扣费 | $12.6 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-28 15:23 UTC，按价目版本 192，2026-12-28 09:47 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-30 06:16 UTC，按价目版本 196，2026-12-29 21:33 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -388,7 +388,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 这是 DataXAPI AI 生图与视频数据的一部分。同一把 Key 还能用：社交媒体、达人、广告、电商、网页搜索与抓取、SEO 与网站流量、AI 搜索与 GEO、应用与点评、招聘与房产。
 
-同一件事的其他平台：[即梦 Seedance 视频生成](https://dataxapi.com/zh/apis/seedance/videos/generate/)、[海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate/)、[MAGI-2 视频生成](https://dataxapi.com/zh/apis/magi/videos/generate/)、[PixVerse 视频生成](https://dataxapi.com/zh/apis/pixverse/videos/generate/)、[可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate/)
+同一件事的其他平台：[即梦 Seedance 视频生成](https://dataxapi.com/zh/apis/seedance/videos/generate/)、[海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate/)、[MAGI-2 视频生成](https://dataxapi.com/zh/apis/magi/videos/generate/)、[Grok Video 1.5 Lite 视频生成](https://dataxapi.com/zh/apis/grok/videos/generate/)、[PixVerse 视频生成](https://dataxapi.com/zh/apis/pixverse/videos/generate/)、[可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate/)
 
 其他平台的 AI 生图与视频数据：[GPT Image 图片生成](https://dataxapi.com/zh/apis/gpt_image/images/generate/)、[Nano Banana 图片生成](https://dataxapi.com/zh/apis/nano_banana/images/generate/)、[即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate/)
 
@@ -408,4 +408,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/wan/videos/generate/)
+最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/wan/videos/generate/)

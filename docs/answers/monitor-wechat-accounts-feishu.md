@@ -1,6 +1,6 @@
 # How do I watch dozens of WeChat Official Accounts and push updates to Feishu?
 
-On a schedule, read one page of each account's article list, keep the ones you have not seen, and post them to a Feishu group's custom bot. 50 accounts checked twice a day come to $14 a week at $0.02 a call; once a day, $7. No WeChat account or scan to log in. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+On a schedule, read one page of each account's article list, keep the ones you have not seen, and post them to a Feishu group's custom bot. 50 accounts checked twice a day come to $14 a week at $0.02 a call; once a day, $7. No WeChat account or scan to log in. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -110,4 +110,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/monitor-wechat-accounts-feishu/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/monitor-wechat-accounts-feishu/

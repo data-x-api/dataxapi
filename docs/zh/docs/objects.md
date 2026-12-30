@@ -1,7 +1,9 @@
 # 对象
 
-DataXAPI 的返回由 41 种对象组成：每页有它的字段、每个字段在各平台取的是哪个数，以及返回它的接口。DataXAPI 的接口一次 $0.0003 起，失败不收费。
+DataXAPI 的返回由 43 种对象组成：每页有它的字段、每个字段在各平台取的是哪个数，以及返回它的接口。DataXAPI 的接口一次 $0.0003 起，失败不收费。
 
+- [Group-buy offer（拼单商品）对象](https://dataxapi.com/zh/docs/objects/group_offer.md)
+- [Subsidy status（百亿补贴标记）对象](https://dataxapi.com/zh/docs/objects/subsidy_status.md)
 - [Post（内容）对象](https://dataxapi.com/zh/docs/objects/post.md)
 - [Comment（评论）对象](https://dataxapi.com/zh/docs/objects/comment.md)
 - [Account（账号）对象](https://dataxapi.com/zh/docs/objects/account.md)
@@ -46,4 +48,4 @@ DataXAPI 的返回由 41 种对象组成：每页有它的字段、每个字段�
 
 ---
 
-目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/docs/objects/)
+目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/docs/objects/)

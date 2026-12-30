@@ -1,12 +1,12 @@
 # Data API catalog
 
-Browse 525 endpoints on 93 platforms for social media, e-commerce, web search, SEO, AI search and GEO, ads, creators, AI images and video and more. Use one key and pay as you go, from $0.0003 a call. Each endpoint lists its inputs, results and price.
+Browse 546 endpoints on 94 platforms for social media, e-commerce, web search, SEO, AI search and GEO, ads, creators, AI images and video and more. Use one key and pay as you go, from $0.0003 a call. Each endpoint lists its inputs, results and price.
 
 ## [Douyin API](https://dataxapi.com/apis/douyin.md)
 
-54 endpoints · from $0.0015
+56 endpoints · from $0.0015
 
-### Videos (9)
+### Videos (11)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
@@ -15,7 +15,9 @@ Browse 525 endpoints on 93 platforms for social media, e-commerce, web search, S
 | [Douyin video detail](https://dataxapi.com/apis/douyin/videos/get.md) | Video ID or URL · `GET /v1/douyin/videos/get` | Post | $0.0020/call |
 | [Douyin video downloader, no watermark](https://dataxapi.com/apis/douyin/videos/media/get.md) | Video ID or URL · `GET /v1/douyin/videos/media/get` | Media files | $0.0020/call |
 | [Douyin video transcript (video to text)](https://dataxapi.com/apis/douyin/videos/transcript/get.md) | Video ID or URL · `GET /v1/douyin/videos/transcript/get` | Transcript | $0.0020 / call + $0.0038 / minute recognised |
+| [Douyin hot video comment keywords](https://dataxapi.com/apis/douyin/videos/comment_keywords/list.md) | Video ID · `GET /v1/douyin/videos/comment_keywords/list` | Comment keyword list | $0.0025/call |
 | [Douyin video comments](https://dataxapi.com/apis/douyin/videos/comments/list.md) | Video ID or URL · `GET /v1/douyin/videos/comments/list` | Comment list | $0.0020/call |
+| [Douyin hot video likes by province](https://dataxapi.com/apis/douyin/videos/like_provinces/list.md) | Video ID · `GET /v1/douyin/videos/like_provinces/list` | Province of likers list | $0.0030/call |
 | [Douyin video play count](https://dataxapi.com/apis/douyin/videos/metrics.md) | Video ID or URL · `GET /v1/douyin/videos/metrics` | Post | $0.0020/call |
 | [Douyin related videos](https://dataxapi.com/apis/douyin/videos/related.md) | Video ID · `GET /v1/douyin/videos/related` | Post list | $0.0020/call |
 | [Douyin trending videos](https://dataxapi.com/apis/douyin/videos/trending.md) | No input · `GET /v1/douyin/videos/trending` | Post list | $0.0020/call |
@@ -584,7 +586,7 @@ Public product data of TikTok Shop: product search, product details, buyer revie
 
 ## [Weibo API](https://dataxapi.com/apis/weibo.md)
 
-17 endpoints · from $0.0020
+19 endpoints · from $0.0020
 
 ### Posts (8)
 
@@ -620,11 +622,13 @@ Public product data of TikTok Shop: product search, product details, buyer revie
 | --- | --- | --- | --- |
 | [Weibo comment replies](https://dataxapi.com/apis/weibo/comments/replies/list.md) | Comment ID · `GET /v1/weibo/comments/replies/list` | Comment list | $0.0020/call |
 
-### Trends (1)
+### Trends (3)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
+| [Weibo daily hot search history](https://dataxapi.com/apis/weibo/trends/daily/list.md) | The day, such as 2026-12-24 · `GET /v1/weibo/trends/daily/list` | Daily trend list | $0.0040/call |
 | [Weibo hot search board](https://dataxapi.com/apis/weibo/trends/list.md) | No input · `GET /v1/weibo/trends/list` | Trend list | $0.0020/call |
+| [Weibo historical hot search snapshot](https://dataxapi.com/apis/weibo/trends/snapshot/list.md) | Instant including time zone · `GET /v1/weibo/trends/snapshot/list` | Trend snapshot list | $0.0030/call |
 
 ### AI search (1)
 
@@ -640,7 +644,7 @@ Public product data of TikTok Shop: product search, product details, buyer revie
 
 ## [Xiaohongshu (RedNote) API](https://dataxapi.com/apis/xiaohongshu.md)
 
-37 endpoints · from $0.0200
+42 endpoints · from $0.0150
 
 ### Videos (3)
 
@@ -650,13 +654,14 @@ Public product data of TikTok Shop: product search, product details, buyer revie
 | [RedNote (Xiaohongshu) video downloader](https://dataxapi.com/apis/xiaohongshu/videos/media/get.md) | Video ID or URL · `GET /v1/xiaohongshu/videos/media/get` | Media files | $0.0200/call |
 | [Xiaohongshu video transcript (video to text)](https://dataxapi.com/apis/xiaohongshu/videos/transcript/get.md) | Video ID or URL · `GET /v1/xiaohongshu/videos/transcript/get` | Transcript | $0.0200 / call + $0.0038 / minute recognised |
 
-### Notes (4)
+### Notes (5)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
 | [Xiaohongshu note search](https://dataxapi.com/apis/xiaohongshu/notes/search.md) | Keyword · `GET /v1/xiaohongshu/notes/search` | Post list | $0.0200/call |
 | [Xiaohongshu note detail](https://dataxapi.com/apis/xiaohongshu/notes/get.md) | Note ID or URL · `GET /v1/xiaohongshu/notes/get` | Post | $0.0200/call |
 | [RedNote (Xiaohongshu) image downloader, originals and live photos](https://dataxapi.com/apis/xiaohongshu/notes/media/get.md) | Note ID or URL · `GET /v1/xiaohongshu/notes/media/get` | Media files | $0.0200/call |
+| [Xiaohongshu breakout notes by small creators](https://dataxapi.com/apis/xiaohongshu/notes/breakout/list.md) | The day, such as 2026-12-24 + Content category · `GET /v1/xiaohongshu/notes/breakout/list` | Breakout note list | $0.0150/call |
 | [Xiaohongshu note comments](https://dataxapi.com/apis/xiaohongshu/notes/comments/list.md) | Note ID or URL · `GET /v1/xiaohongshu/notes/comments/list` | Comment list | $0.0200/call |
 
 ### Images (1)
@@ -711,13 +716,14 @@ Public product data of TikTok Shop: product search, product details, buyer revie
 | --- | --- | --- | --- |
 | [Xiaohongshu Diandian web answers with screenshots](https://dataxapi.com/apis/xiaohongshu/web/diandian/get.md) | Question · `POST /v1/xiaohongshu/web/diandian/get` | AI answer and sources | $0.25356/call |
 
-### [PGY](https://dataxapi.com/apis/xiaohongshu/pgy.md) (15)
+### [PGY](https://dataxapi.com/apis/xiaohongshu/pgy.md) (17)
 
 Xiaohongshu's official creator marketplace (蒲公英, PGY): creator search, rate cards, audience profiles and performance figures, plus keyword search indexes.
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
 | [Xiaohongshu PGY creator search](https://dataxapi.com/apis/xiaohongshu/pgy/creators/search.md) | No input · `GET /v1/xiaohongshu/pgy/creators/search` | Creator list | $0.0400/call |
+| [Xiaohongshu livestream buyer search](https://dataxapi.com/apis/xiaohongshu/pgy/live_creators/search.md) | No input · `GET /v1/xiaohongshu/pgy/live_creators/search` | Livestream buyer list | $0.0450/call |
 | [Xiaohongshu PGY content search](https://dataxapi.com/apis/xiaohongshu/pgy/posts/search.md) | Keyword · `GET /v1/xiaohongshu/pgy/posts/search` | PGY creator note list | $0.0350/call |
 | [Xiaohongshu PGY creator audience profile](https://dataxapi.com/apis/xiaohongshu/pgy/creators/audience/get.md) | ID · `GET /v1/xiaohongshu/pgy/creators/audience/get` | Audience | $0.0400/call |
 | [Xiaohongshu PGY creator detail](https://dataxapi.com/apis/xiaohongshu/pgy/creators/get.md) | ID · `GET /v1/xiaohongshu/pgy/creators/get` | Creator | $0.0400/call |
@@ -730,10 +736,11 @@ Xiaohongshu's official creator marketplace (蒲公英, PGY): creator search, rat
 | [Xiaohongshu PGY creator notes](https://dataxapi.com/apis/xiaohongshu/pgy/creators/notes/list.md) | ID · `GET /v1/xiaohongshu/pgy/creators/notes/list` | PGY creator note list | $0.0400/call |
 | [Xiaohongshu PGY similar creators](https://dataxapi.com/apis/xiaohongshu/pgy/creators/related.md) | ID · `GET /v1/xiaohongshu/pgy/creators/related` | Creator list | $0.0400/call |
 | [Xiaohongshu PGY keyword search index](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/history.md) | The keyword asked about · `GET /v1/xiaohongshu/pgy/keywords/history` | Keyword index history | $0.0400/call |
+| [Xiaohongshu PGY keyword overview](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/metrics.md) | The keyword asked about · `GET /v1/xiaohongshu/pgy/keywords/metrics` | PGY keyword overview | $0.0450/call |
 | [Xiaohongshu PGY related keywords](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/related.md) | The keyword asked about · `GET /v1/xiaohongshu/pgy/keywords/related` | Related keyword list | $0.0400/call |
 | [Xiaohongshu PGY trending notes](https://dataxapi.com/apis/xiaohongshu/pgy/notes/trending.md) | No input · `GET /v1/xiaohongshu/pgy/notes/trending` | Post list | $0.0400/call |
 
-### [Xiaohongshu Shop](https://dataxapi.com/apis/xiaohongshu/shop.md) (3)
+### [Xiaohongshu Shop](https://dataxapi.com/apis/xiaohongshu/shop.md) (5)
 
 Public product data of Xiaohongshu's shop: product search, product details and buyer reviews.
 
@@ -741,13 +748,15 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | --- | --- | --- | --- |
 | [Xiaohongshu product search](https://dataxapi.com/apis/xiaohongshu/shop/products/search.md) | Keyword · `GET /v1/xiaohongshu/shop/products/search` | Product list | $0.0200/call |
 | [Xiaohongshu product detail](https://dataxapi.com/apis/xiaohongshu/shop/products/get.md) | Product ID · `GET /v1/xiaohongshu/shop/products/get` | Product | $0.0200/call |
+| [Xiaohongshu storefront profile](https://dataxapi.com/apis/xiaohongshu/shop/sellers/get.md) | Shop ID · `GET /v1/xiaohongshu/shop/sellers/get` | Shop overview | $0.0450/call |
 | [Xiaohongshu product reviews](https://dataxapi.com/apis/xiaohongshu/shop/products/reviews/list.md) | Product ID · `GET /v1/xiaohongshu/shop/products/reviews/list` | Review list | $0.0200/call |
+| [Xiaohongshu shop inventory](https://dataxapi.com/apis/xiaohongshu/shop/sellers/products/list.md) | Shop ID · `GET /v1/xiaohongshu/shop/sellers/products/list` | Shop listing list | $0.0450/call |
 
 ## [YouTube API](https://dataxapi.com/apis/youtube.md)
 
-12 endpoints · from $0.0010
+13 endpoints · from $0.0010
 
-### Videos (5)
+### Videos (6)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
@@ -756,6 +765,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | [YouTube video and audio files](https://dataxapi.com/apis/youtube/videos/media/get.md) | Video ID · `GET /v1/youtube/videos/media/get` | Media files | $0.0015/call |
 | [YouTube video transcript](https://dataxapi.com/apis/youtube/videos/transcript/get.md) | Video ID or URL · `GET /v1/youtube/videos/transcript/get` | Transcript | $0.0020/call |
 | [YouTube video comments](https://dataxapi.com/apis/youtube/videos/comments/list.md) | Video ID or URL · `GET /v1/youtube/videos/comments/list` | Comment list | $0.0020/call |
+| [YouTube most replayed segments](https://dataxapi.com/apis/youtube/videos/replays/list.md) | Video ID · `GET /v1/youtube/videos/replays/list` | Replay interval list | $0.0030/call |
 
 ### Posts (1)
 
@@ -878,9 +888,9 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 ## [WeChat Official Accounts API](https://dataxapi.com/apis/wechat_mp.md)
 
-10 endpoints · from $0.0200
+11 endpoints · from $0.0120
 
-### Articles (5)
+### Articles (6)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
@@ -888,6 +898,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | [WeChat Official Account article detail](https://dataxapi.com/apis/wechat_mp/articles/get.md) | URL · `GET /v1/wechat_mp/articles/get` | Post | $0.0200/call |
 | [WeChat Official Account article comments](https://dataxapi.com/apis/wechat_mp/articles/comments/list.md) | URL · `GET /v1/wechat_mp/articles/comments/list` | Comment list | $0.0200/call |
 | [WeChat Official Account article stats](https://dataxapi.com/apis/wechat_mp/articles/metrics.md) | URL · `GET /v1/wechat_mp/articles/metrics` | Post | $0.0200/call |
+| [WeChat Official Account 100k+ article ranking](https://dataxapi.com/apis/wechat_mp/articles/top_reads/list.md) | The day, such as 2026-12-24 + Content category · `GET /v1/wechat_mp/articles/top_reads/list` | 100k+ article list | $0.0120/call |
 | [WeChat Official Account low-follower viral articles](https://dataxapi.com/apis/wechat_mp/articles/trending.md) | Published at or before · `GET /v1/wechat_mp/articles/trending` | Post list | $0.0600/call |
 
 ### Accounts (4)
@@ -1098,17 +1109,18 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 ## Alibaba.com API
 
-1 endpoint · from $0.0020
+2 endpoints · from $0.0020
 
-### Products (1)
+### Products (2)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
 | [Alibaba.com product search](https://dataxapi.com/apis/alibaba/products/search.md) | Keyword · `GET /v1/alibaba/products/search` | Product list | $0.0020/call |
+| [Alibaba.com product details](https://dataxapi.com/apis/alibaba/products/get.md) | Product ID or URL · `GET /v1/alibaba/products/get` | Alibaba.com offer | $0.0020/call |
 
 ## [1688 API](https://dataxapi.com/apis/alibaba_1688.md)
 
-4 endpoints · from $0.0020
+7 endpoints · from $0.0020
 
 ### Products (4)
 
@@ -1118,6 +1130,14 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | [1688 product search](https://dataxapi.com/apis/alibaba_1688/products/search.md) | Keyword · `GET /v1/alibaba_1688/products/search` | Product list | $0.0020/call |
 | [1688 product details](https://dataxapi.com/apis/alibaba_1688/products/get.md) | Product ID or URL · `GET /v1/alibaba_1688/products/get` | Product | $0.0050/call |
 | [1688 product reviews](https://dataxapi.com/apis/alibaba_1688/products/reviews/list.md) | Product ID or URL · `GET /v1/alibaba_1688/products/reviews/list` | Review list | $0.0150/call |
+
+### Factories (3)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [1688 source factory search](https://dataxapi.com/apis/alibaba_1688/factories/search.md) | Keyword · `GET /v1/alibaba_1688/factories/search` | Factory listing list | $0.0200/call |
+| [1688 factory profile](https://dataxapi.com/apis/alibaba_1688/factories/get.md) | ID · `GET /v1/alibaba_1688/factories/get` | Factory profile | $0.0030/call |
+| [1688 factory product list](https://dataxapi.com/apis/alibaba_1688/factories/products/list.md) | Product ID · `GET /v1/alibaba_1688/factories/products/list` | Factory offer list | $0.0150/call |
 
 ## [AliExpress API](https://dataxapi.com/apis/aliexpress.md)
 
@@ -1376,7 +1396,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 ## [Google Search API](https://dataxapi.com/apis/google_search.md)
 
-25 endpoints · from $0.0003
+27 endpoints · from $0.0003
 
 ### Videos (1)
 
@@ -1390,7 +1410,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | --- | --- | --- | --- |
 | [Google Images search](https://dataxapi.com/apis/google_search/images/search.md) | Keyword · `GET /v1/google_search/images/search` | Web image list | $0.0009/call |
 
-### Keywords (5)
+### Keywords (7)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
@@ -1398,6 +1418,8 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history.md) | The keyword asked about + Country or region code · `GET /v1/google_search/keywords/history` | Search interest series | $0.0040/call |
 | [Google search interest by region](https://dataxapi.com/apis/google_search/keywords/regions/list.md) | Several terms in one request · `POST /v1/google_search/keywords/regions/list` | Search interest by region list | $0.0040/call |
 | [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related.md) | Keyword · `GET /v1/google_search/keywords/related` | Search suggestion list | $0.0009/call |
+| [Google Trends top and rising queries](https://dataxapi.com/apis/google_search/keywords/rising/list.md) | The keyword asked about + Country or region code · `GET /v1/google_search/keywords/rising/list` | Related search list | $0.0040/call |
+| [Google Trending Now searches](https://dataxapi.com/apis/google_search/keywords/trending/list.md) | Country or region code · `GET /v1/google_search/keywords/trending/list` | Trending search list | $0.0040/call |
 | [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get.md) | Several terms in one request · `POST /v1/google_search/keywords/volume/get` | Monthly keyword metrics list | $0.162/call |
 
 ### Products (1)
@@ -1747,7 +1769,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 ## [Qwen API](https://dataxapi.com/apis/qwen.md)
 
-3 endpoints · from $0.0075
+4 endpoints · from $0.0075
 
 ### Answers (1)
 
@@ -1766,6 +1788,12 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
 | [Qwen web answers with optional screenshots](https://dataxapi.com/apis/qwen/web/answers/get.md) | Question · `POST /v1/qwen/web/answers/get` | AI answer and sources | $0.02292/call |
+
+### Shopping (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Qwen shopping answers with product cards](https://dataxapi.com/apis/qwen/shopping/get.md) | Question · `POST /v1/qwen/shopping/get` | Shopping answer | $0.0600/call |
 
 ## [ERNIE API](https://dataxapi.com/apis/ernie.md)
 
@@ -1975,7 +2003,13 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 ## Grok API
 
-1 endpoint · from $0.00522
+2 endpoints · from $0.00522
+
+### Videos (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Grok Video 1.5 Lite API](https://dataxapi.com/apis/grok/videos/generate.md) | Prompt + Reference image URLs + Aspect ratio · `POST /v1/grok/videos/generate` | Generated file | From $0.0300/second |
 
 ### Answers (1)
 
@@ -2062,6 +2096,17 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
 | [Upwork freelance project search](https://dataxapi.com/apis/upwork/jobs/search.md) | Keyword · `GET /v1/upwork/jobs/search` | Freelance project list | $0.0030/call |
+
+## [Pinduoduo API](https://dataxapi.com/apis/pinduoduo.md)
+
+2 endpoints · from $0.0120
+
+### Products (2)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Pinduoduo product search](https://dataxapi.com/apis/pinduoduo/products/search.md) | Keyword · `GET /v1/pinduoduo/products/search` | Group-buy offer list | $0.0120/call |
+| [Pinduoduo subsidy batch check](https://dataxapi.com/apis/pinduoduo/products/subsidy/list.md) | Product IDs · `POST /v1/pinduoduo/products/subsidy/list` | Subsidy status list | $0.0120/call |
 
 ## Seedream API
 
@@ -2164,4 +2209,4 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/apis/)
+Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/)

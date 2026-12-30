@@ -1,8 +1,8 @@
 # Use DataXAPI in ChatGPT
 
-Yes: add one MCP address to ChatGPT and it reads public Xiaohongshu, Douyin, WeChat and TikTok data itself, in three steps. Sign in to DataXAPI and approve; no key to copy: 5 tools, 525 endpoints on 93 platforms, from $0.0003 a call, and a failed call is never charged.
+Yes: add one MCP address to ChatGPT and it reads public Xiaohongshu, Douyin, WeChat and TikTok data itself, in three steps. Sign in to DataXAPI and approve; no key to copy: 5 tools, 546 endpoints on 94 platforms, from $0.0003 a call, and a failed call is never charged.
 
-Updated 2026-11-25
+Updated 2026-12-29
 
 The address ChatGPT connects to: `https://api.dataxapi.com/mcp`. One address. You sign in to DataXAPI and approve; no key is copied anywhere.
 
@@ -28,7 +28,7 @@ Listing tools and checking prices with find are free. To verify authorization, u
 
 > List the DataXAPI tools.
 
-DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 525 endpoints on 93 platforms.
+DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 546 endpoints on 94 platforms.
 
 ## A first conversation
 
@@ -91,4 +91,4 @@ From ChatGPT's own documentation, read on 2026-10-29. Menus move: if a step diff
 
 ---
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/integrations/chatgpt/?ref=gh-answers)
+Generated from catalog revision 25282316053e765a, price book 196. [Page](https://dataxapi.com/integrations/chatgpt/?ref=gh-answers)

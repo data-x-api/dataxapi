@@ -7,18 +7,21 @@ DataXAPI 用关键词搜 1688 货源，或用货号、链接查一件商品的�
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [1688 以图搜货](https://dataxapi.com/zh/apis/alibaba_1688/products/image/search.md) | 图片链接 · `POST /v1/alibaba_1688/products/image/search` | 商品列表 | $0.0150/次 |
+| [1688 源头工厂搜索](https://dataxapi.com/zh/apis/alibaba_1688/factories/search.md) | 关键词 · `GET /v1/alibaba_1688/factories/search` | 源头工厂列表 | $0.0200/次 |
+| [1688 工厂资质档案](https://dataxapi.com/zh/apis/alibaba_1688/factories/get.md) | 编号 · `GET /v1/alibaba_1688/factories/get` | 工厂资质 | $0.0030/次 |
 | [1688 商品评价](https://dataxapi.com/zh/apis/alibaba_1688/products/reviews/list.md) | 商品编号 或 链接 · `GET /v1/alibaba_1688/products/reviews/list` | 评价列表 | $0.0150/次 |
-| [1688 货源搜索](https://dataxapi.com/zh/apis/alibaba_1688/products/search.md) | 关键词 · `GET /v1/alibaba_1688/products/search` | 商品列表 | $0.0020/次 |
-| [1688 商品详情](https://dataxapi.com/zh/apis/alibaba_1688/products/get.md) | 商品编号 或 链接 · `GET /v1/alibaba_1688/products/get` | 商品 | $0.0050/次 |
 
 也叫：阿里巴巴1688、阿里巴巴中国站、阿里巴巴批发
 
-## 1688 的 4 个接口，各取什么
+## 1688 的 7 个接口，各取什么
 
 - [1688 商品详情](https://dataxapi.com/zh/apis/alibaba_1688/products/get.md)：用 1688 货号或链接查价格、图片、店铺和已售件数，加 view=full 带起订量、每个规格的单价和库存、发货地和运费。
 - [1688 以图搜货](https://dataxapi.com/zh/apis/alibaba_1688/products/image/search.md)：用一张商品图的链接在 1688 找相似货源，返回最相近的 5 个：价格、店铺和货号，有起订量时加 view=full 查看。
 - [1688 商品评价](https://dataxapi.com/zh/apis/alibaba_1688/products/reviews/list.md)：用 1688 货号或链接取买家评价：正文、星级、购买的规格和发表时间。
 - [1688 货源搜索](https://dataxapi.com/zh/apis/alibaba_1688/products/search.md)：按关键词搜 1688 货源，一页最多 60 个，含人民币价格、店铺和货号，同一货号只出现一次，加 view=full 带起订量。
+- [1688 源头工厂搜索](https://dataxapi.com/zh/apis/alibaba_1688/factories/search.md)：按产品关键词找源头工厂，返回店名、工厂会员号、所在地、主营和推广标记，每次一页约 20 家，保留原始顺序。
+- [1688 工厂资质档案](https://dataxapi.com/zh/apis/alibaba_1688/factories/get.md)：用会员编号核对一家店的工厂标记、成立日、诚信通年限、员工、面积、产线设备、加工方式、年交易额档位和起订量。
+- [1688 工厂在售商品](https://dataxapi.com/zh/apis/alibaba_1688/factories/products/list.md)：按工厂会员号取一页在售商品，约 20 件，带起订量、单位、阶梯价和图片，用 id 直接查 1688 商品详情。
 
 ## 接口
 
@@ -30,6 +33,14 @@ DataXAPI 用关键词搜 1688 货源，或用货号、链接查一件商品的�
 | [1688 货源搜索](https://dataxapi.com/zh/apis/alibaba_1688/products/search.md) | 关键词 · `GET /v1/alibaba_1688/products/search` | 商品列表 | $0.0020/次 |
 | [1688 商品详情](https://dataxapi.com/zh/apis/alibaba_1688/products/get.md) | 商品编号 或 链接 · `GET /v1/alibaba_1688/products/get` | 商品 | $0.0050/次 |
 | [1688 商品评价](https://dataxapi.com/zh/apis/alibaba_1688/products/reviews/list.md) | 商品编号 或 链接 · `GET /v1/alibaba_1688/products/reviews/list` | 评价列表 | $0.0150/次 |
+
+### Factories (3)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [1688 源头工厂搜索](https://dataxapi.com/zh/apis/alibaba_1688/factories/search.md) | 关键词 · `GET /v1/alibaba_1688/factories/search` | 源头工厂列表 | $0.0200/次 |
+| [1688 工厂资质档案](https://dataxapi.com/zh/apis/alibaba_1688/factories/get.md) | 编号 · `GET /v1/alibaba_1688/factories/get` | 工厂资质 | $0.0030/次 |
+| [1688 工厂在售商品](https://dataxapi.com/zh/apis/alibaba_1688/factories/products/list.md) | 商品编号 · `GET /v1/alibaba_1688/factories/products/list` | 工厂在售商品列表 | $0.0150/次 |
 
 ## 用 DataXAPI 实查：标价 ¥0.55 的数据线，2 米纯铜的要 ¥2.05
 
@@ -75,8 +86,8 @@ DataXAPI 用关键词搜 1688 货源，或用货号、链接查一件商品的�
 
 ## 调用前要知道的
 
-- **每页条数**：列表每页 5 到 60 条，各接口不同。3 个列表里有 1 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
-- **给不了的字段**：4 个接口里有 4 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
+- **每页条数**：列表每页 5 到 60 条，各接口不同。5 个列表里有 3 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
+- **给不了的字段**：7 个接口里有 4 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
 
 ## 常见问题
 
@@ -90,7 +101,7 @@ DataXAPI 用关键词搜 1688 货源，或用货号、链接查一件商品的�
 
 ### 通过 API 能拿到 1688 的哪些数据？
 
-4 个接口：商品。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
+7 个接口：商品、factories。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
 
 ### 怎么调用 1688 API？
 
@@ -115,4 +126,4 @@ DataXAPI 用关键词搜 1688 货源，或用货号、链接查一件商品的�
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/alibaba_1688/)
+最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/alibaba_1688/)

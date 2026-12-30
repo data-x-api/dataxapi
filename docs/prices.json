@@ -1,9 +1,9 @@
 {
- "revision": "1de0c4eb5998179e",
- "generated_from": "catalog revision 1de0c4eb5998179e, price book 192",
+ "revision": "25282316053e765a",
+ "generated_from": "catalog revision 25282316053e765a, price book 196",
  "prices": {
-  "version": "192",
-  "effective_at": "2026-12-28T09:47:27.164Z",
+  "version": "196",
+  "effective_at": "2026-12-29T21:33:33.150Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -3193,7 +3193,7 @@
    "unit": "call",
    "price": "0.002",
    "max_charge": "0.002",
-   "charge_when_empty": "0",
+   "charge_when_empty": "0.002",
    "docs": "https://dataxapi.com/apis/kuaishou/shop/products/trending/"
   },
   {
@@ -4706,6 +4706,187 @@
    "docs": "https://dataxapi.com/apis/upwork/jobs/search/"
   },
   {
+   "id": "xiaohongshu.shop.sellers.get",
+   "path": "/v1/xiaohongshu/shop/sellers/get",
+   "unit": "call",
+   "price": "0.045",
+   "max_charge": "0.045",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/xiaohongshu/shop/sellers/get/"
+  },
+  {
+   "id": "xiaohongshu.shop.sellers.products.list",
+   "path": "/v1/xiaohongshu/shop/sellers/products/list",
+   "unit": "call",
+   "price": "0.045",
+   "max_charge": "0.045",
+   "charge_when_empty": "0.045",
+   "docs": "https://dataxapi.com/apis/xiaohongshu/shop/sellers/products/list/"
+  },
+  {
+   "id": "xiaohongshu.pgy.keywords.metrics",
+   "path": "/v1/xiaohongshu/pgy/keywords/metrics",
+   "unit": "call",
+   "price": "0.045",
+   "max_charge": "0.045",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.045",
+   "docs": "https://dataxapi.com/apis/xiaohongshu/pgy/keywords/metrics/"
+  },
+  {
+   "id": "xiaohongshu.pgy.live_creators.search",
+   "path": "/v1/xiaohongshu/pgy/live_creators/search",
+   "unit": "call",
+   "price": "0.045",
+   "max_charge": "0.045",
+   "charge_when_empty": "0.045",
+   "docs": "https://dataxapi.com/apis/xiaohongshu/pgy/live_creators/search/"
+  },
+  {
+   "id": "xiaohongshu.notes.breakout.list",
+   "path": "/v1/xiaohongshu/notes/breakout/list",
+   "unit": "call",
+   "price": "0.015",
+   "max_charge": "0.015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/xiaohongshu/notes/breakout/list/"
+  },
+  {
+   "id": "wechat_mp.articles.top_reads.list",
+   "path": "/v1/wechat_mp/articles/top_reads/list",
+   "unit": "call",
+   "price": "0.012",
+   "max_charge": "0.012",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/wechat_mp/articles/top_reads/list/"
+  },
+  {
+   "id": "qwen.shopping.get",
+   "path": "/v1/qwen/shopping/get",
+   "unit": "call",
+   "price": "0.06",
+   "max_charge": "0.06",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/qwen/shopping/get/"
+  },
+  {
+   "id": "douyin.videos.comment_keywords.list",
+   "path": "/v1/douyin/videos/comment_keywords/list",
+   "unit": "call",
+   "price": "0.0025",
+   "max_charge": "0.0025",
+   "charge_when_empty": "0.0025",
+   "docs": "https://dataxapi.com/apis/douyin/videos/comment_keywords/list/"
+  },
+  {
+   "id": "douyin.videos.like_provinces.list",
+   "path": "/v1/douyin/videos/like_provinces/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0.003",
+   "docs": "https://dataxapi.com/apis/douyin/videos/like_provinces/list/"
+  },
+  {
+   "id": "alibaba_1688.factories.search",
+   "path": "/v1/alibaba_1688/factories/search",
+   "unit": "call",
+   "price": "0.02",
+   "max_charge": "0.02",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/alibaba_1688/factories/search/"
+  },
+  {
+   "id": "alibaba_1688.factories.get",
+   "path": "/v1/alibaba_1688/factories/get",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/alibaba_1688/factories/get/"
+  },
+  {
+   "id": "alibaba_1688.factories.products.list",
+   "path": "/v1/alibaba_1688/factories/products/list",
+   "unit": "call",
+   "price": "0.015",
+   "max_charge": "0.015",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/alibaba_1688/factories/products/list/"
+  },
+  {
+   "id": "alibaba.products.get",
+   "path": "/v1/alibaba/products/get",
+   "unit": "call",
+   "price": "0.002",
+   "max_charge": "0.002",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/alibaba/products/get/"
+  },
+  {
+   "id": "pinduoduo.products.search",
+   "path": "/v1/pinduoduo/products/search",
+   "unit": "call",
+   "price": "0.012",
+   "max_charge": "0.012",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/pinduoduo/products/search/"
+  },
+  {
+   "id": "pinduoduo.products.subsidy.list",
+   "path": "/v1/pinduoduo/products/subsidy/list",
+   "unit": "call",
+   "price": "0.012",
+   "max_charge": "0.012",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/pinduoduo/products/subsidy/list/"
+  },
+  {
+   "id": "weibo.trends.snapshot.list",
+   "path": "/v1/weibo/trends/snapshot/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/weibo/trends/snapshot/list/"
+  },
+  {
+   "id": "weibo.trends.daily.list",
+   "path": "/v1/weibo/trends/daily/list",
+   "unit": "call",
+   "price": "0.004",
+   "max_charge": "0.004",
+   "charge_when_empty": "0",
+   "docs": "https://dataxapi.com/apis/weibo/trends/daily/list/"
+  },
+  {
+   "id": "youtube.videos.replays.list",
+   "path": "/v1/youtube/videos/replays/list",
+   "unit": "call",
+   "price": "0.003",
+   "max_charge": "0.003",
+   "charge_when_empty": "0.003",
+   "docs": "https://dataxapi.com/apis/youtube/videos/replays/list/"
+  },
+  {
+   "id": "google_search.keywords.trending.list",
+   "path": "/v1/google_search/keywords/trending/list",
+   "unit": "call",
+   "price": "0.004",
+   "max_charge": "0.004",
+   "charge_when_empty": "0.004",
+   "docs": "https://dataxapi.com/apis/google_search/keywords/trending/list/"
+  },
+  {
+   "id": "google_search.keywords.rising.list",
+   "path": "/v1/google_search/keywords/rising/list",
+   "unit": "call",
+   "price": "0.004",
+   "max_charge": "0.004",
+   "charge_when_empty": "0.004",
+   "docs": "https://dataxapi.com/apis/google_search/keywords/rising/list/"
+  },
+  {
    "id": "facebook.marketplace.products.get",
    "path": "/v1/facebook/marketplace/products/get",
    "unit": "call",
@@ -4856,6 +5037,23 @@
    "max_charge": "2.4",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/magi/videos/generate/"
+  },
+  {
+   "id": "grok.videos.generate",
+   "path": "/v1/grok/videos/generate",
+   "unit": "unit",
+   "price": "0.03",
+   "priced_by": [
+    "version",
+    "resolution"
+   ],
+   "tiers": {
+    "1_5_lite/720p": "0.03"
+   },
+   "max_charge": "0.15",
+   "charge_when_empty": "0",
+   "charge_when_not_found": "0.15",
+   "docs": "https://dataxapi.com/apis/grok/videos/generate/"
   },
   {
    "id": "pixverse.videos.generate",

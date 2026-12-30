@@ -1,6 +1,6 @@
 # 小红书蒲公英 API（小红书博主）
 
-15 个接口读小红书蒲公英：博主搜索、报价、粉丝画像、数据表现、关键词搜索指数。一次 $0.0350 起。不用登录小红书，不用 Cookie；失败不收费。
+17 个接口读小红书蒲公英：博主搜索、报价、粉丝画像、数据表现、关键词搜索指数。一次 $0.0350 起。不用登录小红书，不用 Cookie；失败不收费。
 
 也叫：PGY、小红书博主合作平台
 
@@ -20,13 +20,14 @@
 
 更新：当场取，调用那一刻去蒲公英读
 
-## 这 15 个接口
+## 这 17 个接口
 
-### 关键词 (2)
+### 关键词 (3)
 
 | 接口 | 请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [小红书蒲公英关键词逐日搜索指数](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/history.md) | `GET /v1/xiaohongshu/pgy/keywords/history` | 关键词指数历史 | $0.0400 / 次 |
+| [小红书蒲公英关键词大盘](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/metrics.md) | `GET /v1/xiaohongshu/pgy/keywords/metrics` | 蒲公英关键词大盘 | $0.0450 / 次 |
 | [小红书蒲公英关联词](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/related.md) | `GET /v1/xiaohongshu/pgy/keywords/related` | 关联词列表 | $0.0400 / 次 |
 
 ### 博主 (10)
@@ -43,6 +44,12 @@
 | [小红书蒲公英博主数据表现](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/metrics.md) | `GET /v1/xiaohongshu/pgy/creators/metrics` | 蒲公英博主数据表现 | $0.0400 / 次 |
 | [小红书蒲公英博主笔记](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/notes/list.md) | `GET /v1/xiaohongshu/pgy/creators/notes/list` | 蒲公英博主笔记列表 | $0.0400 / 次 |
 | [小红书蒲公英相似博主](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/related.md) | `GET /v1/xiaohongshu/pgy/creators/related` | 达人列表 | $0.0400 / 次 |
+
+### Live creators (1)
+
+| 接口 | 请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [小红书蒲公英直播买手搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/live_creators/search.md) | `GET /v1/xiaohongshu/pgy/live_creators/search` | 直播买手列表 | $0.0450 / 次 |
 
 ### 笔记 (2)
 
@@ -114,4 +121,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/pgy/)
+最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/pgy/)

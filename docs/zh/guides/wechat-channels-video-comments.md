@@ -55,7 +55,7 @@ print(result["data"]["items"])
 
 ## 要知道的
 
-- 要连回复一起导成表格，用我们开源的命令行工具 [wechat-channels-video-comments](https://github.com/data-x-api/wechat-channels-video-comments)：贴一条作品的分享链接就行，评论和回复存成 CSV，先报价再取。分享链接在微信里点视频的分享，选“复制链接”就有。
+- 要连回复一起导成表格，用我们开源的命令行工具 [wechat-channels-video-comments](https://github.com/data-x-api/wechat-channels-video-comments)：装了 uv 就能用，`uvx wechat-channels-video-comments 分享链接`，评论和回复存成 CSV，先报价再取。分享链接在微信里点视频的分享，选“复制链接”就有。
 - 每页约 24 条，最多 30 条；游标一小时内有效。
 - 只返回一级评论，也不带每条的回复数。评论者有昵称和头像，没有账号名；`author.id` 是平台给评论区生成的匿名编号，对应不到账号。
 - 作品详情里没有播放数，也没有链接。微信显示成“10万+”的数会返回 100002，并在 `approximate` 里标成下限。
@@ -110,4 +110,4 @@ npx dataxapi call wechat_channels.videos.comments.list 'id=14559898883113486609'
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/wechat-channels-video-comments/
+价格是 2026-12-30 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/wechat-channels-video-comments/

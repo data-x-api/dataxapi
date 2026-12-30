@@ -1,10 +1,10 @@
 # Weibo API
 
-17 endpoints read Weibo: posts, users, comments, trends. From $0.0020 a call. No Weibo login and no cookie; a failed call is free.
+19 endpoints read Weibo: posts, users, comments, trends. From $0.0020 a call. No Weibo login and no cookie; a failed call is free.
 
-> 17 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 19 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192.
+Generated from catalog revision 25282316053e765a, price book 196.
 
 ## Common starting points
 
@@ -158,6 +158,24 @@ See which videos Weibo AI Search recommends alongside the answer and its sources
 - Request: `POST /v1/weibo/ai_search/get`
 - Parameters: `prompt` (required), `screenshot`, `screenshot_if_mentioned`, `brands`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/weibo/ai_search/get.md
+
+## weibo.trends.snapshot.list
+
+Get a Weibo chart at or before a time in the past 30 days with ranks, heat and capture time, from $0.0030 per call with no charge for failures.
+
+- Name: Weibo historical hot search snapshot API
+- Request: `GET /v1/weibo/trends/snapshot/list`
+- Parameters: `time` (required), `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/weibo/trends/snapshot/list.md
+
+## weibo.trends.daily.list
+
+Read daily peak heat, best rank and time on the chart for up to ten 50-row pages, from $0.0040 per call with no charge for failures.
+
+- Name: Weibo daily hot search history API
+- Request: `GET /v1/weibo/trends/daily/list`
+- Parameters: `date` (required), `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/weibo/trends/daily/list.md
 
 ## weibo.backup.trends.list
 

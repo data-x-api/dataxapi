@@ -1,6 +1,6 @@
 # What is a Xiaohongshu note ID, and what is an xhslink link?
 
-A note ID is the 24 hexadecimal characters at the end of a note's link; a user ID has the same form. An xhslink.com link is the short link the app copies, which leads to a note's or a profile's full link once opened. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+A note ID is the 24 hexadecimal characters at the end of a note's link; a user ID has the same form. An xhslink.com link is the short link the app copies, which leads to a note's or a profile's full link once opened. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -85,4 +85,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/xiaohongshu-note-id-and-xhslink/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/xiaohongshu-note-id-and-xhslink/

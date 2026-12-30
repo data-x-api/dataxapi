@@ -1,10 +1,10 @@
 # YouTube data in your AI
 
-Ask your AI about YouTube and it answers with live data: 12 endpoints through 5 MCP tools or one skill package, from $0.0010 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about YouTube and it answers with live data: 13 endpoints through 5 MCP tools or one skill package, from $0.0010 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-12-17
+Updated 2026-12-29
 
-- Endpoints: 12 (on YouTube, one response shape)
+- Endpoints: 13 (on YouTube, one response shape)
 - Price: from $0.0010 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-youtube](https://dataxapi.com/skills/dataxapi-youtube.zip)
@@ -46,11 +46,11 @@ What happens when you ask about YouTube: your AI looks the endpoint up for free,
 
 ## The YouTube skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 12 YouTube endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 13 YouTube endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-youtube from https://dataxapi.com/skills/dataxapi-youtube.zip.
 
-## All 12 YouTube endpoints your AI can call
+## All 13 YouTube endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -68,6 +68,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [YouTube post detail](https://dataxapi.com/apis/youtube/posts/get/) | `youtube.posts.get` | $0.0020 |
 | [YouTube Shorts search](https://dataxapi.com/apis/youtube/shorts/search/) | `youtube.shorts.search` | $0.0020 |
 | [YouTube video and audio files](https://dataxapi.com/apis/youtube/videos/media/get/) | `youtube.videos.media.get` | $0.0015 |
+| [YouTube most replayed segments](https://dataxapi.com/apis/youtube/videos/replays/list/) | `youtube.videos.replays.list` | $0.0030 |
 
 [Every YouTube price, and what is charged →](https://dataxapi.com/pricing/youtube/) · [YouTube API](https://dataxapi.com/apis/youtube/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -95,8 +96,8 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ## The same in your AI for other platforms
 
-[Douyin](https://dataxapi.com/mcp/douyin/) · [Bilibili](https://dataxapi.com/mcp/bilibili/) · [Kuaishou](https://dataxapi.com/mcp/kuaishou/) · [Telegram](https://dataxapi.com/mcp/telegram/) · [X (Twitter)](https://dataxapi.com/mcp/x/) · [Facebook](https://dataxapi.com/mcp/facebook/) · [Google Ads](https://dataxapi.com/mcp/google/) · [LinkedIn](https://dataxapi.com/mcp/linkedin/) · [Meta Ad Library](https://dataxapi.com/mcp/meta/) · [Threads](https://dataxapi.com/mcp/threads/) · [Instagram](https://dataxapi.com/mcp/instagram/) · [TikTok](https://dataxapi.com/mcp/tiktok/) · [Weibo](https://dataxapi.com/mcp/weibo/) · [Xiaohongshu (RedNote)](https://dataxapi.com/mcp/xiaohongshu/) · [WeChat Channels](https://dataxapi.com/mcp/wechat_channels/) · [WeChat Search](https://dataxapi.com/mcp/wechat/) · [WeChat Official Accounts](https://dataxapi.com/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/mcp/reddit/) · [Zhihu](https://dataxapi.com/mcp/zhihu/) · [Pinterest](https://dataxapi.com/mcp/pinterest/)
+[Douyin](https://dataxapi.com/mcp/douyin/) · [Bilibili](https://dataxapi.com/mcp/bilibili/) · [Kuaishou](https://dataxapi.com/mcp/kuaishou/) · [Telegram](https://dataxapi.com/mcp/telegram/) · [X (Twitter)](https://dataxapi.com/mcp/x/) · [Facebook](https://dataxapi.com/mcp/facebook/) · [Google Ads](https://dataxapi.com/mcp/google/) · [LinkedIn](https://dataxapi.com/mcp/linkedin/) · [Meta Ad Library](https://dataxapi.com/mcp/meta/) · [Threads](https://dataxapi.com/mcp/threads/) · [Instagram](https://dataxapi.com/mcp/instagram/) · [TikTok](https://dataxapi.com/mcp/tiktok/) · [Weibo](https://dataxapi.com/mcp/weibo/) · [Xiaohongshu (RedNote)](https://dataxapi.com/mcp/xiaohongshu/) · [WeChat Channels](https://dataxapi.com/mcp/wechat_channels/) · [WeChat Search](https://dataxapi.com/mcp/wechat/) · [WeChat Official Accounts](https://dataxapi.com/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/mcp/reddit/) · [Zhihu](https://dataxapi.com/mcp/zhihu/) · [Pinterest](https://dataxapi.com/mcp/pinterest/) · [Pinduoduo](https://dataxapi.com/mcp/pinduoduo/)
 
 ---
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/mcp/youtube/)
+Generated from catalog revision 25282316053e765a, price book 196. [Page](https://dataxapi.com/mcp/youtube/)

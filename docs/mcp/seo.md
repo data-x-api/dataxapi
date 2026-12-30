@@ -1,6 +1,6 @@
 # SEO MCP: your AI looks up rivals and picks keywords
 
-DataXAPI's SEO MCP server puts Ahrefs, Semrush, Similarweb and Google data in Claude, ChatGPT and Cursor: 27 endpoints, from $0.0009 a call, with no subscription to any of them. Ask one question, and the AI decides whether to look at traffic, keywords or rankings, and in what order.
+DataXAPI's SEO MCP server puts Ahrefs, Semrush, Similarweb and Google data in Claude, ChatGPT and Cursor: 29 endpoints, from $0.0009 a call, with no subscription to any of them. Ask one question, and the AI decides whether to look at traffic, keywords or rankings, and in what order.
 
 Updated 2026-12-26
 
@@ -48,7 +48,7 @@ All three run their own MCP servers, and each needs a subscription and spends th
 
 Read on 2026-12-26 in the platform's own documents: [Ahrefs MCP](https://ahrefs.com/mcp) · [Semrush MCP](https://developer.semrush.com/api/v4/semrush-mcp/access/) · [Similarweb MCP](https://developers.similarweb.com/docs/similarweb-mcp)
 
-## The 27 endpoints it can call
+## The 29 endpoints it can call
 
 | Endpoint | Capability ID | Price |
 | --- | --- | --- |
@@ -74,6 +74,8 @@ Read on 2026-12-26 in the platform's own documents: [Ahrefs MCP](https://ahrefs.
 | [Google search interest by region](https://dataxapi.com/apis/google_search/keywords/regions/list/) | `google_search.keywords.regions.list` | $0.0040 |
 | [AI search volume](https://dataxapi.com/apis/ai_search/keywords/volume/get/) | `ai_search.keywords.volume.get` | $0.0180 + $0.00018/keyword |
 | [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get/) | `google_search.keywords.volume.get` | $0.162 |
+| [Google Trending Now searches](https://dataxapi.com/apis/google_search/keywords/trending/list/) | `google_search.keywords.trending.list` | $0.0040 |
+| [Google Trends top and rising queries](https://dataxapi.com/apis/google_search/keywords/rising/list/) | `google_search.keywords.rising.list` | $0.0040 |
 | [Similarweb similar sites](https://dataxapi.com/apis/similarweb/sites/related/) | `similarweb.sites.related` | $0.0020 |
 | [Similarweb website audience demographics](https://dataxapi.com/apis/similarweb/sites/audience/get/) | `similarweb.sites.audience.get` | $0.0020 |
 | [Ahrefs keyword difficulty and volume](https://dataxapi.com/apis/ahrefs/keywords/metrics/) | `ahrefs.keywords.metrics` | $0.0080 |
@@ -107,4 +109,4 @@ Yes. Set a daily or monthly limit on the key, and calls stop there. Say “no mo
 
 ---
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/mcp/seo/)
+Generated from catalog revision 25282316053e765a, price book 196. [Page](https://dataxapi.com/mcp/seo/)

@@ -55,7 +55,7 @@ Prices are the prices in force when this page was built. A failed call costs not
 
 ## Good to know
 
-- To get a table with replies as well, use our open-source command [wechat-channels-video-comments](https://github.com/data-x-api/wechat-channels-video-comments): paste a video's share link and it writes the comments and replies to CSV, quoting the price first. To get the link, tap Share on the video in WeChat, then Copy Link.
+- To get a table with replies as well, use our open-source command [wechat-channels-video-comments](https://github.com/data-x-api/wechat-channels-video-comments): with uv, run `uvx wechat-channels-video-comments` and a video's share link. It writes the comments and replies to CSV, quoting the price first. To get the link, tap Share on the video in WeChat, then Copy Link.
 - About 24 comments a page, 30 at most; a cursor works for an hour.
 - Only top-level comments are returned, without their reply counts. A commenter has a name and an avatar but no handle: `author.id` is an anonymous ID the platform makes for the comment list and opens no account.
 - The video detail has no play count and no link. A count WeChat shows as “10万+” comes as 100002 and is marked a lower bound in `approximate`.
@@ -110,4 +110,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/guides/wechat-channels-video-comments/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/guides/wechat-channels-video-comments/

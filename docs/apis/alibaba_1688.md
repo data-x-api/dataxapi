@@ -7,18 +7,21 @@ DataXAPI searches 1688 by keyword, or looks up an offer by ID or link for its pr
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
 | 1688 search by image | Image URL · `POST /v1/alibaba_1688/products/image/search` | Product list | $0.0150/call |
+| 1688 source factory search | Keyword · `GET /v1/alibaba_1688/factories/search` | Factory listing list | $0.0200/call |
+| 1688 factory profile | ID · `GET /v1/alibaba_1688/factories/get` | Factory profile | $0.0030/call |
 | 1688 product reviews | Product ID or URL · `GET /v1/alibaba_1688/products/reviews/list` | Review list | $0.0150/call |
-| 1688 product search | Keyword · `GET /v1/alibaba_1688/products/search` | Product list | $0.0020/call |
-| 1688 product details | Product ID or URL · `GET /v1/alibaba_1688/products/get` | Product | $0.0050/call |
 
 Also known as: 阿里巴巴1688, 阿里巴巴中国站, 阿里巴巴批发, 1688.com
 
-## The 4 endpoints for 1688, and what each returns
+## The 7 endpoints for 1688, and what each returns
 
 - [1688 product details](https://dataxapi.com/apis/alibaba_1688/products/get.md): Look up a 1688 offer by ID or link: price, images, seller and units sold, and with view=full the minimum order, each variant's price and stock, ship-from and shipping fee.
 - [1688 search by image](https://dataxapi.com/apis/alibaba_1688/products/image/search.md): Find similar offers on 1688 from the link of a product photo: the 5 closest, with price, seller and offer ID, and with view=full the minimum order when available.
 - [1688 product reviews](https://dataxapi.com/apis/alibaba_1688/products/reviews/list.md): Get buyer reviews of a 1688 offer by ID or link: text, rating, the variant bought and date.
 - [1688 product search](https://dataxapi.com/apis/alibaba_1688/products/search.md): Search 1688 wholesale offers by keyword: up to 60 a page with CNY price, seller and offer ID, each offer once, and with view=full the minimum order.
+- [1688 source factory search](https://dataxapi.com/apis/alibaba_1688/factories/search.md): Find about 20 factories per page with member IDs, locations, main products and ad flags.
+- [1688 factory profile](https://dataxapi.com/apis/alibaba_1688/factories/get.md): Check a 1688 factory’s status, staff, floor space, equipment, trade history and minimum order.
+- [1688 factory product list](https://dataxapi.com/apis/alibaba_1688/factories/products/list.md): List about 20 offers per factory page with MOQ, unit, volume prices and photos.
 
 ## Endpoints
 
@@ -30,6 +33,14 @@ Also known as: 阿里巴巴1688, 阿里巴巴中国站, 阿里巴巴批发, 1688
 | [1688 product search](https://dataxapi.com/apis/alibaba_1688/products/search.md) | Keyword · `GET /v1/alibaba_1688/products/search` | Product list | $0.0020/call |
 | [1688 product details](https://dataxapi.com/apis/alibaba_1688/products/get.md) | Product ID or URL · `GET /v1/alibaba_1688/products/get` | Product | $0.0050/call |
 | [1688 product reviews](https://dataxapi.com/apis/alibaba_1688/products/reviews/list.md) | Product ID or URL · `GET /v1/alibaba_1688/products/reviews/list` | Review list | $0.0150/call |
+
+### Factories (3)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [1688 source factory search](https://dataxapi.com/apis/alibaba_1688/factories/search.md) | Keyword · `GET /v1/alibaba_1688/factories/search` | Factory listing list | $0.0200/call |
+| [1688 factory profile](https://dataxapi.com/apis/alibaba_1688/factories/get.md) | ID · `GET /v1/alibaba_1688/factories/get` | Factory profile | $0.0030/call |
+| [1688 factory product list](https://dataxapi.com/apis/alibaba_1688/factories/products/list.md) | Product ID · `GET /v1/alibaba_1688/factories/products/list` | Factory offer list | $0.0150/call |
 
 ## One real DataXAPI call: a “¥0.55” cable costs ¥2.05 in the 2 m copper version
 
@@ -75,8 +86,8 @@ Read on 2026-12-22 in the platform's own documents: [1688 open platform: API aut
 
 ## Good to know before you call
 
-- **Page sizes**: A list returns 5 to 60 items a page, depending on the endpoint. 1 of the 3 lists go on to a next page: `page.next_cursor`, passed back as `cursor`, each page a call of its own. The others return one page only.
-- **Fields it cannot give**: 4 of the 4 endpoints cannot fill every field of the object they return. Each endpoint's page lists which, and every answer repeats them in `meta.unavailable`: a missing field is never a silent zero.
+- **Page sizes**: A list returns 5 to 60 items a page, depending on the endpoint. 3 of the 5 lists go on to a next page: `page.next_cursor`, passed back as `cursor`, each page a call of its own. The others return one page only.
+- **Fields it cannot give**: 4 of the 7 endpoints cannot fill every field of the object they return. Each endpoint's page lists which, and every answer repeats them in `meta.unavailable`: a missing field is never a silent zero.
 
 ## Questions
 
@@ -90,7 +101,7 @@ Yes. `alibaba_1688.products.get` and the reviews endpoint both take a detail.168
 
 ### What 1688 data can I get through the API?
 
-4 endpoints: products. Each endpoint's page gives its parameters and fields, with a recorded response.
+7 endpoints: products, factories. Each endpoint's page gives its parameters and fields, with a recorded response.
 
 ### How do I call the 1688 API?
 
@@ -115,4 +126,4 @@ Per call, no subscription. From $0.0020 a call; each endpoint's page shows its o
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/apis/alibaba_1688/)
+Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/alibaba_1688/)

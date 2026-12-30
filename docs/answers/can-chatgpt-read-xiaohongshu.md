@@ -1,6 +1,6 @@
 # Can ChatGPT read Xiaohongshu (RedNote)?
 
-Not on its own: ChatGPT has no interface of its own to Xiaohongshu's notes and comments. Add DataXAPI to ChatGPT as a connector, and it can call the Xiaohongshu endpoints when you ask, for notes, comments, creators and PGY data, each call paid as it is made. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+Not on its own: ChatGPT has no interface of its own to Xiaohongshu's notes and comments. Add DataXAPI to ChatGPT as a connector, and it can call the Xiaohongshu endpoints when you ask, for notes, comments, creators and PGY data, each call paid as it is made. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -74,4 +74,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/can-chatgpt-read-xiaohongshu/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/can-chatgpt-read-xiaohongshu/

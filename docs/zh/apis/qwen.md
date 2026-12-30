@@ -7,16 +7,18 @@ DataXAPI 把你的问题发给千问，取回回答全文和引用的网页。�
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [千问网页版回答与引用](https://dataxapi.com/zh/apis/qwen/answers/get.md) | 问题 · `POST /v1/qwen/answers/get` | AI 回答与来源 | $0.0075/次 |
+| [千问购物问答与商品卡](https://dataxapi.com/zh/apis/qwen/shopping/get.md) | 问题 · `POST /v1/qwen/shopping/get` | 导购回答 | $0.0600/次 |
 | [千问 App 回答与引用](https://dataxapi.com/zh/apis/qwen/app/answers/get.md) | 问题 · `POST /v1/qwen/app/answers/get` | AI 回答与来源 | $0.02292/次 |
 | [千问网页版回答与截图](https://dataxapi.com/zh/apis/qwen/web/answers/get.md) | 问题 · `POST /v1/qwen/web/answers/get` | AI 回答与来源 | $0.02292/次 |
 
 也叫：Qwen、通义千问
 
-## 千问的 3 个接口，各取什么
+## 千问的 4 个接口，各取什么
 
 - [千问网页版回答与引用](https://dataxapi.com/zh/apis/qwen/answers/get.md)：把问题发给网页版千问，取回回答全文、引用网页和搜索词。
 - [千问 App 回答与引用](https://dataxapi.com/zh/apis/qwen/app/answers/get.md)：把问题发给千问的手机 App 端，取回用户看到的回答全文和引用的网页。可选整屏截图或仅提到品牌时截图。用登录账号采集，回答可能受账号习惯影响。
 - [千问网页版回答与截图](https://dataxapi.com/zh/apis/qwen/web/answers/get.md)：查看指定省份的千问网页回答、检索词和引用来源。可选31 个省级地区、深度思考、整屏截图或仅提到品牌时截图。
+- [千问购物问答与商品卡](https://dataxapi.com/zh/apis/qwen/shopping/get.md)：按问题取千问完整导购回答和实际推荐的商品卡，含商品编号、店名、标价、销量展示值和原始顺位。
 
 ## 接口
 
@@ -37,6 +39,12 @@ DataXAPI 把你的问题发给千问，取回回答全文和引用的网页。�
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [千问网页版回答与截图](https://dataxapi.com/zh/apis/qwen/web/answers/get.md) | 问题 · `POST /v1/qwen/web/answers/get` | AI 回答与来源 | $0.02292/次 |
+
+### Shopping (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [千问购物问答与商品卡](https://dataxapi.com/zh/apis/qwen/shopping/get.md) | 问题 · `POST /v1/qwen/shopping/get` | 导购回答 | $0.0600/次 |
 
 ## DataXAPI 实测：千问每题都列来源，六成列到技术社区
 
@@ -66,7 +74,7 @@ DataXAPI 把你的问题发给千问，取回回答全文和引用的网页。�
 
 ## 调用前要知道的
 
-- **给不了的字段**：3 个接口里有 3 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
+- **给不了的字段**：4 个接口里有 3 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
 
 ## 常见问题
 
@@ -80,7 +88,7 @@ DataXAPI 把你的问题发给千问，取回回答全文和引用的网页。�
 
 ### 通过 API 能拿到千问的哪些数据？
 
-3 个接口：回答、app、web。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
+4 个接口：回答、app、web、shopping。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
 
 ### 怎么调用千问 API？
 
@@ -107,4 +115,4 @@ DataXAPI 把你的问题发给千问，取回回答全文和引用的网页。�
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/qwen/)
+最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/qwen/)

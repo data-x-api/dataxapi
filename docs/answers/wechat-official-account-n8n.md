@@ -1,6 +1,6 @@
 # How do I collect WeChat Official Account articles in n8n?
 
-Two ways. For a fixed schedule, an HTTP Request node calls DataXAPI's article list, at $0.02 an account each time. To let an AI decide what to read, an MCP Client Tool node connects to https://api.dataxapi.com/mcp. 10 accounts checked once a day come to $6 a month, with no WeChat account and no scan. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+Two ways. For a fixed schedule, an HTTP Request node calls DataXAPI's article list, at $0.02 an account each time. To let an AI decide what to read, an MCP Client Tool node connects to https://api.dataxapi.com/mcp. 10 accounts checked once a day come to $6 a month, with no WeChat account and no scan. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -89,4 +89,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/wechat-official-account-n8n/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/wechat-official-account-n8n/

@@ -1,8 +1,8 @@
 # 在 Claude 里用 DataXAPI
 
-可以：在 Claude 里加一个 MCP 地址，就能直接查小红书、抖音、公众号、TikTok 的公开数据，三步接好。登录 DataXAPI 点批准，不用复制 Key：5 个工具，93 个平台 525 个接口，一次 $0.0003 起，失败的调用不收费。
+可以：在 Claude 里加一个 MCP 地址，就能直接查小红书、抖音、公众号、TikTok 的公开数据，三步接好。登录 DataXAPI 点批准，不用复制 Key：5 个工具，94 个平台 546 个接口，一次 $0.0003 起，失败的调用不收费。
 
-更新于 2026-11-25
+更新于 2026-12-29
 
 Claude 要连的地址：`https://api.dataxapi.com/mcp`. 只要一个地址。登录 DataXAPI 点批准，哪里都不用复制 Key。
 
@@ -28,7 +28,7 @@ Claude 要连的地址：`https://api.dataxapi.com/mcp`. 只要一个地址。�
 
 > 列出 DataXAPI 的工具。
 
-DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参数和价格，`call` 调用（只有它扣费），`read_more` 在 24 小时内重读结果，`account` 看余额。目录里有 93 个平台的 525 个接口。
+DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参数和价格，`call` 调用（只有它扣费），`read_more` 在 24 小时内重读结果，`account` 看余额。目录里有 94 个平台的 546 个接口。
 
 ## 第一次对话
 
@@ -90,4 +90,4 @@ DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参�
 
 ---
 
-按目录修订号 1de0c4eb5998179e、价目版本 192生成。 [网页版](https://dataxapi.com/zh/integrations/claude/?ref=gh-answers)
+按目录修订号 25282316053e765a、价目版本 196生成。 [网页版](https://dataxapi.com/zh/integrations/claude/?ref=gh-answers)

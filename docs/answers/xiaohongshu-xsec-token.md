@@ -1,6 +1,6 @@
 # What is xsec_token on Xiaohongshu?
 
-xsec_token is an access token Xiaohongshu (RedNote) puts on note and profile links, usually beside xsec_source. With DataXAPI you do not handle it: the note endpoints take the bare note ID, and every search result's url already carries its token. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+xsec_token is an access token Xiaohongshu (RedNote) puts on note and profile links, usually beside xsec_source. With DataXAPI you do not handle it: the note endpoints take the bare note ID, and every search result's url already carries its token. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -78,4 +78,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/xiaohongshu-xsec-token/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/xiaohongshu-xsec-token/

@@ -1,10 +1,10 @@
 # 在 AI 里用抖音数据
 
-问 AI 抖音上的事，它用实时数据回答：54 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0015 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI 抖音上的事，它用实时数据回答：56 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0015 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-12-22
+更新于 2026-12-29
 
-- 接口：54 (抖音，同一种返回格式)
+- 接口：56 (抖音，同一种返回格式)
 - 价格：$0.0015 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-douyin](https://dataxapi.com/skills/dataxapi-douyin.zip)
@@ -48,11 +48,11 @@
 
 ## 抖音技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出抖音的 54 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出抖音的 56 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-douyin.zip 装上 DataXAPI 技能 dataxapi-douyin。
 
-## AI 能调的抖音接口，全部 54 个
+## AI 能调的抖音接口，全部 56 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -107,6 +107,8 @@
 | [抖音同款音乐作品](https://dataxapi.com/zh/apis/douyin/tracks/videos/list/) | `douyin.tracks.videos.list` | $0.0020 |
 | [抖音 AI 搜索回答](https://dataxapi.com/zh/apis/douyin/ai_search/get/) | `douyin.ai_search.get` | $0.03036 起 |
 | [抖音热词上榜历史](https://dataxapi.com/zh/apis/douyin/trends/history/list/) | `douyin.trends.history.list` | $0.0020 |
+| [抖音热门视频评论关键词](https://dataxapi.com/zh/apis/douyin/videos/comment_keywords/list/) | `douyin.videos.comment_keywords.list` | $0.0025 |
+| [抖音热门视频点赞者省份分布](https://dataxapi.com/zh/apis/douyin/videos/like_provinces/list/) | `douyin.videos.like_provinces.list` | $0.0030 |
 | [抖音批量作品详情](https://dataxapi.com/zh/apis/douyin/videos/batch/get/) | `douyin.videos.batch.get` | 每条 $0.00115，每次至少 $0.0015 |
 | [抖音批量作者资料](https://dataxapi.com/zh/apis/douyin/users/batch/get/) | `douyin.users.batch.get` | 每条 $0.00115，每次至少 $0.0015 |
 | [抖音用户视频（备用版）](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list/) | `douyin.backup.users.videos.list` | $0.0300 |
@@ -139,8 +141,8 @@
 
 ## 其他平台也能这样接进 AI
 
-[B站](https://dataxapi.com/zh/mcp/bilibili/) · [快手](https://dataxapi.com/zh/mcp/kuaishou/) · [Telegram](https://dataxapi.com/zh/mcp/telegram/) · [X（推特）](https://dataxapi.com/zh/mcp/x/) · [Facebook](https://dataxapi.com/zh/mcp/facebook/) · [Google 广告](https://dataxapi.com/zh/mcp/google/) · [LinkedIn](https://dataxapi.com/zh/mcp/linkedin/) · [Meta 广告库](https://dataxapi.com/zh/mcp/meta/) · [Threads](https://dataxapi.com/zh/mcp/threads/) · [Instagram](https://dataxapi.com/zh/mcp/instagram/) · [TikTok](https://dataxapi.com/zh/mcp/tiktok/) · [微博](https://dataxapi.com/zh/mcp/weibo/) · [小红书](https://dataxapi.com/zh/mcp/xiaohongshu/) · [YouTube](https://dataxapi.com/zh/mcp/youtube/) · [微信视频号](https://dataxapi.com/zh/mcp/wechat_channels/) · [微信搜一搜](https://dataxapi.com/zh/mcp/wechat/) · [微信公众号](https://dataxapi.com/zh/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/zh/mcp/reddit/) · [知乎](https://dataxapi.com/zh/mcp/zhihu/) · [Pinterest](https://dataxapi.com/zh/mcp/pinterest/)
+[B站](https://dataxapi.com/zh/mcp/bilibili/) · [快手](https://dataxapi.com/zh/mcp/kuaishou/) · [Telegram](https://dataxapi.com/zh/mcp/telegram/) · [X（推特）](https://dataxapi.com/zh/mcp/x/) · [Facebook](https://dataxapi.com/zh/mcp/facebook/) · [Google 广告](https://dataxapi.com/zh/mcp/google/) · [LinkedIn](https://dataxapi.com/zh/mcp/linkedin/) · [Meta 广告库](https://dataxapi.com/zh/mcp/meta/) · [Threads](https://dataxapi.com/zh/mcp/threads/) · [Instagram](https://dataxapi.com/zh/mcp/instagram/) · [TikTok](https://dataxapi.com/zh/mcp/tiktok/) · [微博](https://dataxapi.com/zh/mcp/weibo/) · [小红书](https://dataxapi.com/zh/mcp/xiaohongshu/) · [YouTube](https://dataxapi.com/zh/mcp/youtube/) · [微信视频号](https://dataxapi.com/zh/mcp/wechat_channels/) · [微信搜一搜](https://dataxapi.com/zh/mcp/wechat/) · [微信公众号](https://dataxapi.com/zh/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/zh/mcp/reddit/) · [知乎](https://dataxapi.com/zh/mcp/zhihu/) · [Pinterest](https://dataxapi.com/zh/mcp/pinterest/) · [拼多多](https://dataxapi.com/zh/mcp/pinduoduo/)
 
 ---
 
-按目录修订号 1de0c4eb5998179e、价目版本 192生成。 [网页版](https://dataxapi.com/zh/mcp/douyin/)
+按目录修订号 25282316053e765a、价目版本 196生成。 [网页版](https://dataxapi.com/zh/mcp/douyin/)

@@ -1,8 +1,8 @@
 # Use DataXAPI in Claude Code
 
-Give Claude Code public data from 93 platforms. Paste one prompt and it sets itself up: 5 tools, 525 endpoints, from $0.0003 a call, and a failed call is never charged. Can Claude Code read Xiaohongshu and Douyin? Yes: once connected it reads their public data itself, in three steps.
+Give Claude Code public data from 94 platforms. Paste one prompt and it sets itself up: 5 tools, 546 endpoints, from $0.0003 a call, and a failed call is never charged. Can Claude Code read Xiaohongshu and Douyin? Yes: once connected it reads their public data itself, in three steps.
 
-Updated 2026-11-25
+Updated 2026-12-29
 
 ## Connect Claude Code with one command
 
@@ -62,7 +62,7 @@ Listing tools and checking prices with find are free. To verify authorization, u
 
 > List the DataXAPI tools.
 
-DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 525 endpoints on 93 platforms.
+DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 546 endpoints on 94 platforms.
 
 ## A first conversation
 
@@ -109,4 +109,4 @@ A question, the calls it made, and what each one cost.
 
 ---
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/integrations/claude-code/?ref=gh-answers)
+Generated from catalog revision 25282316053e765a, price book 196. [Page](https://dataxapi.com/integrations/claude-code/?ref=gh-answers)

@@ -1,6 +1,6 @@
 # Xiaohongshu creator CPM day by day: PGY's core figures trend
 
-Call xiaohongshu.pgy.creators.costs.history with the creator's PGY ID, at $0.04 a call: it returns the CPM, CPE, CPV, cost per shop visitor and median impressions, reads and interactions of a note for each of the last 30 or 90 days, with the whole period's, of everyday or sponsored notes. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+Call xiaohongshu.pgy.creators.costs.history with the creator's PGY ID, at $0.04 a call: it returns the CPM, CPE, CPV, cost per shop visitor and median impressions, reads and interactions of a note for each of the last 30 or 90 days, with the whole period's, of everyday or sponsored notes. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -56,4 +56,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/xiaohongshu-creator-cpm-trend/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/xiaohongshu-creator-cpm-trend/

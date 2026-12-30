@@ -1,6 +1,6 @@
 # SEO MCP：让 AI 自己查竞品、挑关键词
 
-DataXAPI 的 SEO MCP 把 Ahrefs、Semrush、Similarweb 和 Google 的数据接进 Claude、ChatGPT、Cursor，共 27 个接口，每次 $0.0009 起，按次付，不用分别订阅。你问一个问题，AI 自己决定先查流量、再查关键词，还是直接看排名。
+DataXAPI 的 SEO MCP 把 Ahrefs、Semrush、Similarweb 和 Google 的数据接进 Claude、ChatGPT、Cursor，共 29 个接口，每次 $0.0009 起，按次付，不用分别订阅。你问一个问题，AI 自己决定先查流量、再查关键词，还是直接看排名。
 
 更新于 2026-12-26
 
@@ -48,7 +48,7 @@ DataXAPI 的 SEO MCP 把 Ahrefs、Semrush、Similarweb 和 Google 的数据接�
 
 读取于 2026-12-26，来自平台自己的文档：[Ahrefs MCP](https://ahrefs.com/mcp) · [Semrush MCP](https://developer.semrush.com/api/v4/semrush-mcp/access/) · [Similarweb MCP](https://developers.similarweb.com/docs/similarweb-mcp)
 
-## 能调的 27 个接口
+## 能调的 29 个接口
 
 | 接口 | 接口编号 | 价格 |
 | --- | --- | --- |
@@ -74,6 +74,8 @@ DataXAPI 的 SEO MCP 把 Ahrefs、Semrush、Similarweb 和 Google 的数据接�
 | [Google 搜索热度的地区分布](https://dataxapi.com/zh/apis/google_search/keywords/regions/list/) | `google_search.keywords.regions.list` | $0.0040 |
 | [AI 提问量估算](https://dataxapi.com/zh/apis/ai_search/keywords/volume/get/) | `ai_search.keywords.volume.get` | $0.0180 + $0.00018/词 |
 | [Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get/) | `google_search.keywords.volume.get` | $0.162 |
+| [Google 实时突发热词](https://dataxapi.com/zh/apis/google_search/keywords/trending/list/) | `google_search.keywords.trending.list` | $0.0040 |
+| [Google 趋势飙升关联词](https://dataxapi.com/zh/apis/google_search/keywords/rising/list/) | `google_search.keywords.rising.list` | $0.0040 |
 | [Similarweb 相似网站](https://dataxapi.com/zh/apis/similarweb/sites/related/) | `similarweb.sites.related` | $0.0020 |
 | [Similarweb 网站访客画像](https://dataxapi.com/zh/apis/similarweb/sites/audience/get/) | `similarweb.sites.audience.get` | $0.0020 |
 | [Ahrefs 关键词难度与搜索量](https://dataxapi.com/zh/apis/ahrefs/keywords/metrics/) | `ahrefs.keywords.metrics` | $0.0080 |
@@ -107,4 +109,4 @@ DataXAPI 的 SEO MCP 把 Ahrefs、Semrush、Similarweb 和 Google 的数据接�
 
 ---
 
-按目录修订号 1de0c4eb5998179e、价目版本 192生成。 [网页版](https://dataxapi.com/zh/mcp/seo/)
+按目录修订号 25282316053e765a、价目版本 196生成。 [网页版](https://dataxapi.com/zh/mcp/seo/)

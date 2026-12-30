@@ -1,10 +1,10 @@
 # Xiaohongshu (RedNote) API
 
-37 endpoints read Xiaohongshu (RedNote): videos, notes, images, topics, users, comments, trends, keywords, PGY, Xiaohongshu Shop. From $0.0200 a call. No Xiaohongshu login and no cookie; a failed call is free.
+42 endpoints read Xiaohongshu (RedNote): videos, notes, images, topics, users, comments, trends, keywords, PGY, Xiaohongshu Shop. From $0.0150 a call. No Xiaohongshu login and no cookie; a failed call is free.
 
-> 37 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 42 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192.
+Generated from catalog revision 25282316053e765a, price book 196.
 
 ## Common starting points
 
@@ -347,6 +347,51 @@ Get Diandian’s web answer on Xiaohongshu with the titles and snippets of its s
 - Request: `POST /v1/xiaohongshu/web/diandian/get`
 - Parameters: `prompt` (required), `screenshot`, `screenshot_if_mentioned`, `brands`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/xiaohongshu/web/diandian/get.md
+
+## xiaohongshu.shop.sellers.get
+
+Get the shop name, lifetime units sold, followers and rating using shop.id, from $0.0450 per call with no charge for failures.
+
+- Name: Xiaohongshu (RedNote) storefront profile API
+- Request: `GET /v1/xiaohongshu/shop/sellers/get`
+- Parameters: `id` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/xiaohongshu/shop/sellers/get.md
+
+## xiaohongshu.shop.sellers.products.list
+
+List a shop’s SPUs, SKUs, sales and prices before and after coupons in default order, from $0.0450 per call with no charge for failures.
+
+- Name: Xiaohongshu (RedNote) shop inventory API
+- Request: `GET /v1/xiaohongshu/shop/sellers/products/list`
+- Parameters: `id` (required), `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/xiaohongshu/shop/sellers/products/list.md
+
+## xiaohongshu.pgy.keywords.metrics
+
+Read search interest, searchers, note counts, impressions, reads and 30-day changes for one term, from $0.0450 per call with no charge for failures.
+
+- Name: Xiaohongshu (RedNote) PGY keyword overview API
+- Request: `GET /v1/xiaohongshu/pgy/keywords/metrics`
+- Parameters: `keyword` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/xiaohongshu/pgy/keywords/metrics.md
+
+## xiaohongshu.pgy.live_creators.search
+
+Find up to 20 live shopping hosts per page with schedules, bookings, product slots and commissions, from $0.0450 per call with no charge for failures.
+
+- Name: Xiaohongshu (RedNote) livestream buyer search API
+- Request: `GET /v1/xiaohongshu/pgy/live_creators/search`
+- Parameters: `query`, `cursor`, `limit`, `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/xiaohongshu/pgy/live_creators/search.md
+
+## xiaohongshu.notes.breakout.list
+
+Get up to 50 breakout notes by smaller creators with follower counts, engagement, likes and saves, from $0.0150 per call with no charge for failures.
+
+- Name: Xiaohongshu (RedNote) breakout notes by small creators API
+- Request: `GET /v1/xiaohongshu/notes/breakout/list`
+- Parameters: `date` (required), `category` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/xiaohongshu/notes/breakout/list.md
 
 ## How this differs from Xiaohongshu's official open platform
 

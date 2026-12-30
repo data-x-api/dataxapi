@@ -116,6 +116,7 @@ Then send it the link of this page with what you want, and add “tell me the to
 ## Read next
 
 - [Taobao, JD.com, 1688, Xianyu data API for non-sellers](taobao-jd-1688-xianyu-product-data-api.md)
+- [How do I match a 1688 factory profile to its live product catalog?](1688-factory-profile-catalog-match.md)
 - [How to have AI compare prices across marketplaces](compare-prices-across-marketplaces-with-ai.md)
 - [One API for Amazon, Walmart, eBay and Etsy product data](one-api-for-amazon-walmart-ebay-temu-shopee.md)
 - Guide: [How to track prices on Amazon, eBay, Walmart and Temu with one API](../guides/track-prices-amazon-ebay-walmart-temu.md)
@@ -124,4 +125,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/competitor-price-monitoring-api/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/competitor-price-monitoring-api/

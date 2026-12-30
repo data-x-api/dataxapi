@@ -1,6 +1,6 @@
 # 小红书博主全部笔记怎么导出 Excel
 
-用博主的主页链接一页页调 xiaohongshu.users.notes.list，再转成表格。每页约 20 篇、$0.02，500 篇约 $0.5。这样拿到的正文是前 100 个字，500 篇都要全文再加 $10。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+用博主的主页链接一页页调 xiaohongshu.users.notes.list，再转成表格。每页约 20 篇、$0.02，500 篇约 $0.5。这样拿到的正文是前 100 个字，500 篇都要全文再加 $10。DataXAPI 有 40 多个小红书接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -99,4 +99,4 @@ npx dataxapi call xiaohongshu.users.notes.list 'id=63bed214000000002702b862' --p
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-xiaohongshu-creator-notes-excel/
+价格是 2026-12-30 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/export-xiaohongshu-creator-notes-excel/

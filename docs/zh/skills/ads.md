@@ -96,4 +96,4 @@ dataxapi run ads platforms=meta,tiktok 'query=running shoes' pages=1 --yes --max
 
 ---
 
-按目录修订号 1de0c4eb5998179e、价目版本 192生成。 [网页版](https://dataxapi.com/zh/skills/ads/?ref=gh-answers)
+按目录修订号 25282316053e765a、价目版本 196生成。 [网页版](https://dataxapi.com/zh/skills/ads/?ref=gh-answers)

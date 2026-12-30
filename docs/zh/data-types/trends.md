@@ -1,6 +1,6 @@
 # 热榜和关键词指数接口：抖音、微博、知乎、B 站、小红书、快手、X 的热搜，加巨量算数和微信指数
 
-取平台此刻的热榜，或一个词每天的热度：DataXAPI 有 25 个这样的接口，覆盖 10 个平台，一次 $0.002 起。一把 Key 通用，不用登录各平台的账号，出错不收费；新账户免费试用，不用绑卡。常用来做跨平台热点表、选题、看一个词是涨是跌。
+取平台此刻的热榜，或一个词每天的热度：DataXAPI 有 26 个这样的接口，覆盖 10 个平台，一次 $0.002 起。一把 Key 通用，不用登录各平台的账号，出错不收费；新账户免费试用，不用绑卡。常用来做跨平台热点表、选题、看一个词是涨是跌。
 
 ## 全部接口和价格
 
@@ -21,6 +21,7 @@
 | 小红书 | [小红书蒲公英关键词逐日搜索指数](../apis/xiaohongshu/pgy/keywords/history.md) | `xiaohongshu.pgy.keywords.history` | $0.04 / 次 |
 | 小红书 | [小红书蒲公英关联词](../apis/xiaohongshu/pgy/keywords/related.md) | `xiaohongshu.pgy.keywords.related` | $0.04 / 次 |
 | 小红书 | [小红书热点](../apis/xiaohongshu/trends/list.md) | `xiaohongshu.trends.list` | $0.02 / 次 |
+| 小红书 | [小红书蒲公英关键词大盘](../apis/xiaohongshu/pgy/keywords/metrics.md) | `xiaohongshu.pgy.keywords.metrics` | $0.045 / 次 |
 | B站 | [B站热搜榜](../apis/bilibili/trends/list.md) | `bilibili.trends.list` | $0.002 / 次 |
 | B站 | [B站综合热门](../apis/bilibili/videos/trending.md) | `bilibili.videos.trending` | $0.002 / 次 |
 | Reddit | [Reddit 热门帖子](../apis/reddit/posts/trending.md) | `reddit.posts.trending` | $0.002 / 次 |
@@ -59,6 +60,7 @@
 - **Reddit 热门帖子**：取一页 Reddit 全站热门帖子（Popular）：标题、正文、作者、所在社区、得分、评论数。
 - **Reddit 趋势搜索词**：取 Reddit 当天的趋势搜索词，按平台给出的先后排名次。
 - **知乎热榜**：取知乎热榜：上榜的问题、名次、热度（约数）、回答数、关注数、提问时间、摘要和配图。
+- **小红书蒲公英关键词大盘**：查一个词的搜索指数、搜索人数、笔记数、总曝光与阅读，30 天环比直接读百分数，标签描述合作博主的内容类目和人设。
 
 ## 直接跑
 
@@ -68,8 +70,8 @@
 # 抖音巨量算数关键词热度趋势，$0.006 / 次
 npx dataxapi call douyin.index.keywords.history 'since=2026-09-01T00:00:00Z' 'until=2026-09-30T00:00:00Z' 'keywords=咖啡,CityWalk'
 
-# 小红书蒲公英关联词，$0.04 / 次
-npx dataxapi call xiaohongshu.pgy.keywords.related 'keyword=面膜'
+# 小红书蒲公英关键词大盘，$0.045 / 次
+npx dataxapi call xiaohongshu.pgy.keywords.metrics 'keyword=防晒霜'
 
 # B站综合热门，$0.002 / 次
 npx dataxapi call bilibili.videos.trending
@@ -96,4 +98,4 @@ npx dataxapi call bilibili.videos.trending --pages 5 --max-spend 0.01 --out 结�
 
 ---
 
-价格是 2026-12-28 的价目。全部接口：[dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-answers)
+价格是 2026-12-30 的价目。全部接口：[dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-answers)

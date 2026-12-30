@@ -1,6 +1,6 @@
 # How do I connect WeChat Official Account data to Coze (扣子)?
 
-On coze.cn's developer platform, make a plugin of the type MCP with the address https://api.dataxapi.com/mcp and your key in a header, publish it, and add it to an agent or a workflow. Finding an account, listing its articles and reading 3 of them comes to $0.10 at $0.02 a call, and the model is paid for apart. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+On coze.cn's developer platform, make a plugin of the type MCP with the address https://api.dataxapi.com/mcp and your key in a header, publish it, and add it to an agent or a workflow. Finding an account, listing its articles and reading 3 of them comes to $0.10 at $0.02 a call, and the model is paid for apart. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -85,4 +85,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/wechat-official-account-coze/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/wechat-official-account-coze/

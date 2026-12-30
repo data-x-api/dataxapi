@@ -1,6 +1,6 @@
 # How to get a Xiaohongshu note's top comments, by likes, with IP locations
 
-1 call a page: xiaohongshu.notes.comments.list with the note's ID or link and sort=popular puts the most liked comments first, at $0.02 a page, each with text, commenter, likes, replies and time; the full view adds the commenter's IP location. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+1 call a page: xiaohongshu.notes.comments.list with the note's ID or link and sort=popular puts the most liked comments first, at $0.02 a page, each with text, commenter, likes, replies and time; the full view adds the commenter's IP location. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -71,4 +71,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/xiaohongshu-top-comments/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/xiaohongshu-top-comments/

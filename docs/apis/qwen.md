@@ -7,16 +7,18 @@ DataXAPI puts your question to Alibaba's Qwen and returns the full answer with t
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
 | Qwen web answers | Question · `POST /v1/qwen/answers/get` | AI answer and sources | $0.0075/call |
+| Qwen shopping answers with product cards | Question · `POST /v1/qwen/shopping/get` | Shopping answer | $0.0600/call |
 | Qwen app answers | Question · `POST /v1/qwen/app/answers/get` | AI answer and sources | $0.02292/call |
 | Qwen web answers with optional screenshots | Question · `POST /v1/qwen/web/answers/get` | AI answer and sources | $0.02292/call |
 
 Also known as: 千问, 通义千问
 
-## The 3 endpoints for Qwen, and what each returns
+## The 4 endpoints for Qwen, and what each returns
 
 - [Qwen web answers](https://dataxapi.com/apis/qwen/answers/get.md): Send a question to Alibaba's Qwen on the web and get the full answer, the pages it cites and its searches.
 - [Qwen app answers](https://dataxapi.com/apis/qwen/app/answers/get.md): Send a question to Alibaba's Qwen app and get the answer users see and the pages it cites. Options include full or mention-only screenshots. Collected while signed in. Account history may affect the answer.
 - [Qwen web answers with optional screenshots](https://dataxapi.com/apis/qwen/web/answers/get.md): See how Qwen answers on the web in a given province, including searches and sources. Options include province, thinking mode, full or mention-only screenshots.
+- [Qwen shopping answers with product cards](https://dataxapi.com/apis/qwen/shopping/get.md): Get a Qwen shopping answer with any product cards, including stores, prices and positions.
 
 ## Endpoints
 
@@ -37,6 +39,12 @@ Also known as: 千问, 通义千问
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
 | [Qwen web answers with optional screenshots](https://dataxapi.com/apis/qwen/web/answers/get.md) | Question · `POST /v1/qwen/web/answers/get` | AI answer and sources | $0.02292/call |
+
+### Shopping (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [Qwen shopping answers with product cards](https://dataxapi.com/apis/qwen/shopping/get.md) | Question · `POST /v1/qwen/shopping/get` | Shopping answer | $0.0600/call |
 
 ## DataXAPI tested: Qwen always lists sources, and six in ten include a developer community
 
@@ -66,7 +74,7 @@ Read on 2026-12-22 in the platform's own documents: [Alibaba Cloud Model Studio:
 
 ## Good to know before you call
 
-- **Fields it cannot give**: 3 of the 3 endpoints cannot fill every field of the object they return. Each endpoint's page lists which, and every answer repeats them in `meta.unavailable`: a missing field is never a silent zero.
+- **Fields it cannot give**: 3 of the 4 endpoints cannot fill every field of the object they return. Each endpoint's page lists which, and every answer repeats them in `meta.unavailable`: a missing field is never a silent zero.
 
 ## Questions
 
@@ -80,7 +88,7 @@ You quote it (free) and submit it, a job ID comes back at once, and the answer i
 
 ### What Qwen data can I get through the API?
 
-3 endpoints: answers, app, web. Each endpoint's page gives its parameters and fields, with a recorded response.
+4 endpoints: answers, app, web, shopping. Each endpoint's page gives its parameters and fields, with a recorded response.
 
 ### How do I call the Qwen API?
 
@@ -107,4 +115,4 @@ Per call, no subscription. From $0.0075 a call; each endpoint's page shows its o
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/apis/qwen/)
+Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/qwen/)

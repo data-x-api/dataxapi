@@ -1,6 +1,6 @@
 # Is DataXAPI the same as Alibaba's DataX?
 
-No. DataX is Alibaba's open-source tool for syncing data between your own databases. DataXAPI is an API that reads public data from WeChat, Xiaohongshu, Douyin and other platforms, paid per call. They only share part of a name. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+No. DataX is Alibaba's open-source tool for syncing data between your own databases. DataXAPI is an API that reads public data from WeChat, Xiaohongshu, Douyin and other platforms, paid per call. They only share part of a name. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -63,4 +63,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/dataxapi-is-not-datax/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/dataxapi-is-not-datax/

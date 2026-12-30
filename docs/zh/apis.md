@@ -1,12 +1,12 @@
 # 数据 API 目录
 
-覆盖 93 个平台、525 个接口，提供社交媒体、电商、网页搜索、SEO、AI 搜索与 GEO、广告、达人、AI 生图与视频等数据和 AI 服务。统一接入，按量计费，每次 $0.0003 起。每个接口都列出输入参数、返回数据和价格。
+覆盖 94 个平台、546 个接口，提供社交媒体、电商、网页搜索、SEO、AI 搜索与 GEO、广告、达人、AI 生图与视频等数据和 AI 服务。统一接入，按量计费，每次 $0.0003 起。每个接口都列出输入参数、返回数据和价格。
 
 ## [抖音 API](https://dataxapi.com/zh/apis/douyin.md)
 
-54 个接口 · $0.0015 起
+56 个接口 · $0.0015 起
 
-### 视频 (9)
+### 视频 (11)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
@@ -15,7 +15,9 @@
 | [抖音视频详情](https://dataxapi.com/zh/apis/douyin/videos/get.md) | 视频编号 或 链接 · `GET /v1/douyin/videos/get` | 内容 | $0.0020/次 |
 | [抖音无水印视频和图片下载地址](https://dataxapi.com/zh/apis/douyin/videos/media/get.md) | 视频编号 或 链接 · `GET /v1/douyin/videos/media/get` | 视频和图片文件 | $0.0020/次 |
 | [抖音视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/douyin/videos/transcript/get.md) | 视频编号 或 链接 · `GET /v1/douyin/videos/transcript/get` | 逐字稿 | $0.0020 / 次 + 识别 $0.0038 / 分钟 |
+| [抖音热门视频评论关键词](https://dataxapi.com/zh/apis/douyin/videos/comment_keywords/list.md) | 视频编号 · `GET /v1/douyin/videos/comment_keywords/list` | 评论关键词列表 | $0.0025/次 |
 | [抖音视频评论](https://dataxapi.com/zh/apis/douyin/videos/comments/list.md) | 视频编号 或 链接 · `GET /v1/douyin/videos/comments/list` | 评论列表 | $0.0020/次 |
+| [抖音热门视频点赞者省份分布](https://dataxapi.com/zh/apis/douyin/videos/like_provinces/list.md) | 视频编号 · `GET /v1/douyin/videos/like_provinces/list` | 点赞者省份列表 | $0.0030/次 |
 | [抖音视频播放量](https://dataxapi.com/zh/apis/douyin/videos/metrics.md) | 视频编号 或 链接 · `GET /v1/douyin/videos/metrics` | 内容 | $0.0020/次 |
 | [抖音相关视频](https://dataxapi.com/zh/apis/douyin/videos/related.md) | 视频编号 · `GET /v1/douyin/videos/related` | 内容列表 | $0.0020/次 |
 | [抖音视频榜](https://dataxapi.com/zh/apis/douyin/videos/trending.md) | 无需参数 · `GET /v1/douyin/videos/trending` | 内容列表 | $0.0020/次 |
@@ -131,7 +133,7 @@
 
 ## [小红书 API](https://dataxapi.com/zh/apis/xiaohongshu.md)
 
-37 个接口 · $0.0200 起
+42 个接口 · $0.0150 起
 
 ### 视频 (3)
 
@@ -141,13 +143,14 @@
 | [小红书无水印视频下载地址（各档清晰度和字幕）](https://dataxapi.com/zh/apis/xiaohongshu/videos/media/get.md) | 视频编号 或 链接 · `GET /v1/xiaohongshu/videos/media/get` | 视频和图片文件 | $0.0200/次 |
 | [小红书视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/xiaohongshu/videos/transcript/get.md) | 视频编号 或 链接 · `GET /v1/xiaohongshu/videos/transcript/get` | 逐字稿 | $0.0200 / 次 + 识别 $0.0038 / 分钟 |
 
-### 笔记 (4)
+### 笔记 (5)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [小红书笔记搜索](https://dataxapi.com/zh/apis/xiaohongshu/notes/search.md) | 关键词 · `GET /v1/xiaohongshu/notes/search` | 内容列表 | $0.0200/次 |
 | [小红书笔记详情](https://dataxapi.com/zh/apis/xiaohongshu/notes/get.md) | 笔记编号 或 链接 · `GET /v1/xiaohongshu/notes/get` | 内容 | $0.0200/次 |
 | [小红书无水印原图和实况图下载地址](https://dataxapi.com/zh/apis/xiaohongshu/notes/media/get.md) | 笔记编号 或 链接 · `GET /v1/xiaohongshu/notes/media/get` | 视频和图片文件 | $0.0200/次 |
+| [小红书低粉黑马爆文榜](https://dataxapi.com/zh/apis/xiaohongshu/notes/breakout/list.md) | 哪一天，写成 2026-12-24 + 只要这个内容类目的，类目照平台的原话写 · `GET /v1/xiaohongshu/notes/breakout/list` | 低粉爆文列表 | $0.0150/次 |
 | [小红书笔记评论](https://dataxapi.com/zh/apis/xiaohongshu/notes/comments/list.md) | 笔记编号 或 链接 · `GET /v1/xiaohongshu/notes/comments/list` | 评论列表 | $0.0200/次 |
 
 ### 图片 (1)
@@ -202,13 +205,14 @@
 | --- | --- | --- | --- |
 | [小红书点点网页版回答与截图](https://dataxapi.com/zh/apis/xiaohongshu/web/diandian/get.md) | 问题 · `POST /v1/xiaohongshu/web/diandian/get` | AI 回答与来源 | $0.25356/次 |
 
-### [蒲公英](https://dataxapi.com/zh/apis/xiaohongshu/pgy.md) (15)
+### [蒲公英](https://dataxapi.com/zh/apis/xiaohongshu/pgy.md) (17)
 
 小红书官方的博主合作平台：博主搜索、报价、粉丝画像和数据表现，以及关键词搜索指数。
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [小红书蒲公英博主搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/search.md) | 无需参数 · `GET /v1/xiaohongshu/pgy/creators/search` | 达人列表 | $0.0400/次 |
+| [小红书蒲公英直播买手搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/live_creators/search.md) | 无需参数 · `GET /v1/xiaohongshu/pgy/live_creators/search` | 直播买手列表 | $0.0450/次 |
 | [小红书蒲公英内容广场搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/posts/search.md) | 关键词 · `GET /v1/xiaohongshu/pgy/posts/search` | 蒲公英博主笔记列表 | $0.0350/次 |
 | [小红书蒲公英博主粉丝画像](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/audience/get.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/audience/get` | 粉丝画像 | $0.0400/次 |
 | [小红书蒲公英博主详情](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/get.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/get` | 达人 | $0.0400/次 |
@@ -221,10 +225,11 @@
 | [小红书蒲公英博主笔记](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/notes/list.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/notes/list` | 蒲公英博主笔记列表 | $0.0400/次 |
 | [小红书蒲公英相似博主](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/related.md) | 编号 · `GET /v1/xiaohongshu/pgy/creators/related` | 达人列表 | $0.0400/次 |
 | [小红书蒲公英关键词逐日搜索指数](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/history.md) | 要查的关键词 · `GET /v1/xiaohongshu/pgy/keywords/history` | 关键词指数历史 | $0.0400/次 |
+| [小红书蒲公英关键词大盘](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/metrics.md) | 要查的关键词 · `GET /v1/xiaohongshu/pgy/keywords/metrics` | 蒲公英关键词大盘 | $0.0450/次 |
 | [小红书蒲公英关联词](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/related.md) | 要查的关键词 · `GET /v1/xiaohongshu/pgy/keywords/related` | 关联词列表 | $0.0400/次 |
 | [小红书蒲公英内容广场热门笔记](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/trending.md) | 无需参数 · `GET /v1/xiaohongshu/pgy/notes/trending` | 内容列表 | $0.0400/次 |
 
-### [小红书商城](https://dataxapi.com/zh/apis/xiaohongshu/shop.md) (3)
+### [小红书商城](https://dataxapi.com/zh/apis/xiaohongshu/shop.md) (5)
 
 小红书商城的公开商品数据：商品搜索、商品详情和买家评价。
 
@@ -232,13 +237,15 @@
 | --- | --- | --- | --- |
 | [小红书商品搜索](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/search.md) | 关键词 · `GET /v1/xiaohongshu/shop/products/search` | 商品列表 | $0.0200/次 |
 | [小红书商品详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/get.md) | 商品编号 · `GET /v1/xiaohongshu/shop/products/get` | 商品 | $0.0200/次 |
+| [小红书店铺详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/get.md) | 店铺编号 · `GET /v1/xiaohongshu/shop/sellers/get` | 店铺概况 | $0.0450/次 |
 | [小红书商品评价](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/reviews/list.md) | 商品编号 · `GET /v1/xiaohongshu/shop/products/reviews/list` | 评价列表 | $0.0200/次 |
+| [小红书店铺在售商品](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/products/list.md) | 店铺编号 · `GET /v1/xiaohongshu/shop/sellers/products/list` | 店铺商品规格列表 | $0.0450/次 |
 
 ## [微信公众号 API](https://dataxapi.com/zh/apis/wechat_mp.md)
 
-10 个接口 · $0.0200 起
+11 个接口 · $0.0120 起
 
-### 文章 (5)
+### 文章 (6)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
@@ -246,6 +253,7 @@
 | [微信公众号文章详情](https://dataxapi.com/zh/apis/wechat_mp/articles/get.md) | 链接 · `GET /v1/wechat_mp/articles/get` | 内容 | $0.0200/次 |
 | [微信公众号文章评论](https://dataxapi.com/zh/apis/wechat_mp/articles/comments/list.md) | 链接 · `GET /v1/wechat_mp/articles/comments/list` | 评论列表 | $0.0200/次 |
 | [微信公众号文章互动数据](https://dataxapi.com/zh/apis/wechat_mp/articles/metrics.md) | 链接 · `GET /v1/wechat_mp/articles/metrics` | 内容 | $0.0200/次 |
+| [微信公众号十万加爆款文章榜](https://dataxapi.com/zh/apis/wechat_mp/articles/top_reads/list.md) | 哪一天，写成 2026-12-24 + 只要这个内容类目的，类目照平台的原话写 · `GET /v1/wechat_mp/articles/top_reads/list` | 十万加文章列表 | $0.0120/次 |
 | [微信公众号低粉爆文榜](https://dataxapi.com/zh/apis/wechat_mp/articles/trending.md) | 发布时间不晚于 · `GET /v1/wechat_mp/articles/trending` | 内容列表 | $0.0600/次 |
 
 ### 公众号 (4)
@@ -718,7 +726,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## [微博 API](https://dataxapi.com/zh/apis/weibo.md)
 
-17 个接口 · $0.0020 起
+19 个接口 · $0.0020 起
 
 ### 帖子 (8)
 
@@ -754,11 +762,13 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | --- | --- | --- | --- |
 | [微博评论回复](https://dataxapi.com/zh/apis/weibo/comments/replies/list.md) | 评论编号 · `GET /v1/weibo/comments/replies/list` | 评论列表 | $0.0020/次 |
 
-### 热榜 (1)
+### 热榜 (3)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
+| [微博每日热搜明细](https://dataxapi.com/zh/apis/weibo/trends/daily/list.md) | 哪一天，写成 2026-12-24 · `GET /v1/weibo/trends/daily/list` | 热搜日榜条目列表 | $0.0040/次 |
 | [微博热搜榜](https://dataxapi.com/zh/apis/weibo/trends/list.md) | 无需参数 · `GET /v1/weibo/trends/list` | 热点列表 | $0.0020/次 |
+| [微博热搜历史快照](https://dataxapi.com/zh/apis/weibo/trends/snapshot/list.md) | 含时区的指定时刻 · `GET /v1/weibo/trends/snapshot/list` | 热搜快照列表 | $0.0030/次 |
 
 ### 智能搜索 (1)
 
@@ -774,9 +784,9 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## [YouTube API](https://dataxapi.com/zh/apis/youtube.md)
 
-12 个接口 · $0.0010 起
+13 个接口 · $0.0010 起
 
-### 视频 (5)
+### 视频 (6)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
@@ -785,6 +795,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | [YouTube 视频音频文件地址](https://dataxapi.com/zh/apis/youtube/videos/media/get.md) | 视频编号 · `GET /v1/youtube/videos/media/get` | 视频和图片文件 | $0.0015/次 |
 | [YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get.md) | 视频编号 或 链接 · `GET /v1/youtube/videos/transcript/get` | 逐字稿 | $0.0020/次 |
 | [YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list.md) | 视频编号 或 链接 · `GET /v1/youtube/videos/comments/list` | 评论列表 | $0.0020/次 |
+| [YouTube 视频回看热度曲线](https://dataxapi.com/zh/apis/youtube/videos/replays/list.md) | 视频编号 · `GET /v1/youtube/videos/replays/list` | 回看区间列表 | $0.0030/次 |
 
 ### 帖子 (1)
 
@@ -1098,17 +1109,18 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## 阿里巴巴国际站 API
 
-1 个接口 · $0.0020 起
+2 个接口 · $0.0020 起
 
-### 商品 (1)
+### 商品 (2)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [阿里巴巴国际站商品搜索](https://dataxapi.com/zh/apis/alibaba/products/search.md) | 关键词 · `GET /v1/alibaba/products/search` | 商品列表 | $0.0020/次 |
+| [阿里巴巴国际站商品详情](https://dataxapi.com/zh/apis/alibaba/products/get.md) | 商品编号 或 链接 · `GET /v1/alibaba/products/get` | 国际站货品报价 | $0.0020/次 |
 
 ## [1688 API](https://dataxapi.com/zh/apis/alibaba_1688.md)
 
-4 个接口 · $0.0020 起
+7 个接口 · $0.0020 起
 
 ### 商品 (4)
 
@@ -1118,6 +1130,14 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | [1688 货源搜索](https://dataxapi.com/zh/apis/alibaba_1688/products/search.md) | 关键词 · `GET /v1/alibaba_1688/products/search` | 商品列表 | $0.0020/次 |
 | [1688 商品详情](https://dataxapi.com/zh/apis/alibaba_1688/products/get.md) | 商品编号 或 链接 · `GET /v1/alibaba_1688/products/get` | 商品 | $0.0050/次 |
 | [1688 商品评价](https://dataxapi.com/zh/apis/alibaba_1688/products/reviews/list.md) | 商品编号 或 链接 · `GET /v1/alibaba_1688/products/reviews/list` | 评价列表 | $0.0150/次 |
+
+### Factories (3)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [1688 源头工厂搜索](https://dataxapi.com/zh/apis/alibaba_1688/factories/search.md) | 关键词 · `GET /v1/alibaba_1688/factories/search` | 源头工厂列表 | $0.0200/次 |
+| [1688 工厂资质档案](https://dataxapi.com/zh/apis/alibaba_1688/factories/get.md) | 编号 · `GET /v1/alibaba_1688/factories/get` | 工厂资质 | $0.0030/次 |
+| [1688 工厂在售商品](https://dataxapi.com/zh/apis/alibaba_1688/factories/products/list.md) | 商品编号 · `GET /v1/alibaba_1688/factories/products/list` | 工厂在售商品列表 | $0.0150/次 |
 
 ## [速卖通 API](https://dataxapi.com/zh/apis/aliexpress.md)
 
@@ -1376,7 +1396,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## [Google 搜索 API](https://dataxapi.com/zh/apis/google_search.md)
 
-25 个接口 · $0.0003 起
+27 个接口 · $0.0003 起
 
 ### 视频 (1)
 
@@ -1390,7 +1410,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | --- | --- | --- | --- |
 | [Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search.md) | 关键词 · `GET /v1/google_search/images/search` | 网页图片列表 | $0.0009/次 |
 
-### 关键词 (5)
+### 关键词 (7)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
@@ -1398,6 +1418,8 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | [Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history.md) | 要查的关键词 + 国家或地区代码 · `GET /v1/google_search/keywords/history` | 搜索热度序列 | $0.0040/次 |
 | [Google 搜索热度的地区分布](https://dataxapi.com/zh/apis/google_search/keywords/regions/list.md) | 一次查多个词 · `POST /v1/google_search/keywords/regions/list` | 各地区的搜索热度列表 | $0.0040/次 |
 | [Google 搜索联想词](https://dataxapi.com/zh/apis/google_search/keywords/related.md) | 关键词 · `GET /v1/google_search/keywords/related` | 补全建议列表 | $0.0009/次 |
+| [Google 趋势飙升关联词](https://dataxapi.com/zh/apis/google_search/keywords/rising/list.md) | 要查的关键词 + 国家或地区代码 · `GET /v1/google_search/keywords/rising/list` | 关联搜索列表 | $0.0040/次 |
+| [Google 实时突发热词](https://dataxapi.com/zh/apis/google_search/keywords/trending/list.md) | 国家或地区代码 · `GET /v1/google_search/keywords/trending/list` | 实时热词列表 | $0.0040/次 |
 | [Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get.md) | 一次查多个词 · `POST /v1/google_search/keywords/volume/get` | 关键词月度数据列表 | $0.162/次 |
 
 ### 商品 (1)
@@ -1747,7 +1769,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## [千问 API](https://dataxapi.com/zh/apis/qwen.md)
 
-3 个接口 · $0.0075 起
+4 个接口 · $0.0075 起
 
 ### 回答 (1)
 
@@ -1766,6 +1788,12 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [千问网页版回答与截图](https://dataxapi.com/zh/apis/qwen/web/answers/get.md) | 问题 · `POST /v1/qwen/web/answers/get` | AI 回答与来源 | $0.02292/次 |
+
+### Shopping (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [千问购物问答与商品卡](https://dataxapi.com/zh/apis/qwen/shopping/get.md) | 问题 · `POST /v1/qwen/shopping/get` | 导购回答 | $0.0600/次 |
 
 ## [文心 API](https://dataxapi.com/zh/apis/ernie.md)
 
@@ -1975,7 +2003,13 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 ## Grok API
 
-1 个接口 · $0.00522 起
+2 个接口 · $0.00522 起
+
+### 视频 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [Grok Video 1.5 Lite 视频生成](https://dataxapi.com/zh/apis/grok/videos/generate.md) | 提示词 + 参考图链接 + 宽高比 · `POST /v1/grok/videos/generate` | 生成的文件 | $0.0300/秒起 |
 
 ### 回答 (1)
 
@@ -2062,6 +2096,17 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [Upwork 外包项目搜索](https://dataxapi.com/zh/apis/upwork/jobs/search.md) | 关键词 · `GET /v1/upwork/jobs/search` | 外包项目列表 | $0.0030/次 |
+
+## [拼多多 API](https://dataxapi.com/zh/apis/pinduoduo.md)
+
+2 个接口 · $0.0120 起
+
+### 商品 (2)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [拼多多商品搜索](https://dataxapi.com/zh/apis/pinduoduo/products/search.md) | 关键词 · `GET /v1/pinduoduo/products/search` | 拼单商品列表 | $0.0120/次 |
+| [拼多多百亿补贴批量查询](https://dataxapi.com/zh/apis/pinduoduo/products/subsidy/list.md) | 商品编号列表 · `POST /v1/pinduoduo/products/subsidy/list` | 百亿补贴标记列表 | $0.0120/次 |
 
 ## 即梦图片 API
 
@@ -2164,4 +2209,4 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/)
+最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/)

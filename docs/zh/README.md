@@ -40,7 +40,7 @@
 <!-- answers:start -->
 ## 按问题、数据类型和客户端找
 
-- [常见问题](answers/README.md)：252 篇，小红书、抖音、公众号、视频号等平台能取什么、怎么取、多少钱
+- [常见问题](answers/README.md)：255 篇，小红书、抖音、公众号、视频号等平台能取什么、怎么取、多少钱
 - [数据类型](data-types/README.md)：[评论接口](data-types/comments.md)、[达人报价和数据接口](data-types/creators.md)、[热榜和关键词指数接口](data-types/trends.md)、[视频转文字接口](data-types/transcripts.md)、[按关键词搜内容的接口](data-types/search.md)、[一个账号发过什么](data-types/account-posts.md)、[竞品广告查询接口](data-types/ads.md)、[商品、价格和评价接口](data-types/products.md)、[AI 回答接口](data-types/ai-answers.md)
 - [对比和选型](compare/README.md)：20 篇，官方接口、爬虫、订阅工具和按次接口怎么选
 - [技能](skills/README.md)：[账号体检](skills/account-audit.md)、[广告素材拆解](skills/ads.md)、[评论与口碑](skills/comments.md)、[竞品账号监测](skills/competitors.md)、[博主视频转文字](skills/creator-transcripts.md)、[找号与达人筛选](skills/creators.md)、[关键词搜索与提及](skills/mentions.md)、[商品与评价](skills/products.md)、[视频转文字](skills/transcripts.md)、[热点与选题](skills/trends.md)、[爆款拆解](skills/viral.md)
@@ -51,26 +51,27 @@
 
 | 平台 | 接口数 | 平台页 |
 |---|---:|---|
-| [微信公众号 API](#微信公众号-api) | 10 | [`apis/wechat_mp.md`](apis/wechat_mp.md) |
+| [微信公众号 API](#微信公众号-api) | 11 | [`apis/wechat_mp.md`](apis/wechat_mp.md) |
 | [微信视频号 API](#微信视频号-api) | 17 | [`apis/wechat_channels.md`](apis/wechat_channels.md) |
 | [微信搜一搜 API](#微信搜一搜-api) | 7 | [`apis/wechat.md`](apis/wechat.md) |
-| [小红书 API](#小红书-api) | 37 | [`apis/xiaohongshu.md`](apis/xiaohongshu.md) |
-| [抖音 API](#抖音-api) | 54 | [`apis/douyin.md`](apis/douyin.md) |
+| [小红书 API](#小红书-api) | 42 | [`apis/xiaohongshu.md`](apis/xiaohongshu.md) |
+| [抖音 API](#抖音-api) | 56 | [`apis/douyin.md`](apis/douyin.md) |
 | [TikTok API](#tiktok-api) | 39 | [`apis/tiktok.md`](apis/tiktok.md) |
-| [Google 搜索 API](#google-搜索-api) | 25 | [`apis/google_search.md`](apis/google_search.md) |
+| [Google 搜索 API](#google-搜索-api) | 27 | [`apis/google_search.md`](apis/google_search.md) |
 | [Instagram API](#instagram-api) | 21 | [`apis/instagram.md`](apis/instagram.md) |
 | [X（推特）API](#x推特api) | 21 | [`apis/x.md`](apis/x.md) |
+| [微博 API](#微博-api) | 19 | [`apis/weibo.md`](apis/weibo.md) |
 | [知乎 API](#知乎-api) | 19 | [`apis/zhihu.md`](apis/zhihu.md) |
-| [微博 API](#微博-api) | 17 | [`apis/weibo.md`](apis/weibo.md) |
 | [B站 API](#b站-api) | 14 | [`apis/bilibili.md`](apis/bilibili.md) |
 | [LinkedIn API](#linkedin-api) | 13 | [`apis/linkedin.md`](apis/linkedin.md) |
 | [Reddit API](#reddit-api) | 13 | [`apis/reddit.md`](apis/reddit.md) |
+| [YouTube API](#youtube-api) | 13 | [`apis/youtube.md`](apis/youtube.md) |
 | [Facebook API](#facebook-api) | 12 | [`apis/facebook.md`](apis/facebook.md) |
-| [YouTube API](#youtube-api) | 12 | [`apis/youtube.md`](apis/youtube.md) |
 | [快手 API](#快手-api) | 11 | [`apis/kuaishou.md`](apis/kuaishou.md) |
 | [网页抓取 API](#网页抓取-api) | 10 | [`apis/web.md`](apis/web.md) |
 | [SEO 数据 API](#seo-数据-api) | 9 | [`apis/seo.md`](apis/seo.md) |
 | [亚马逊 API](#亚马逊-api) | 8 | [`apis/amazon.md`](apis/amazon.md) |
+| [1688 API](#1688-api) | 7 | [`apis/alibaba_1688.md`](apis/alibaba_1688.md) |
 | [Meta 广告库 API](#meta-广告库-api) | 7 | [`apis/meta.md`](apis/meta.md) |
 | [今日头条](#今日头条) | 7 | — |
 | [Google 广告 API](#google-广告-api) | 5 | [`apis/google.md`](apis/google.md) |
@@ -78,10 +79,10 @@
 | [Naver](#naver) | 5 | — |
 | [Threads API](#threads-api) | 5 | [`apis/threads.md`](apis/threads.md) |
 | [Ahrefs API](#ahrefs-api) | 4 | [`apis/ahrefs.md`](apis/ahrefs.md) |
-| [1688 API](#1688-api) | 4 | [`apis/alibaba_1688.md`](apis/alibaba_1688.md) |
 | [必应](#必应) | 4 | — |
 | [文心回答 API](#文心回答-api) | 4 | [`apis/ernie.md`](apis/ernie.md) |
 | [京东 API](#京东-api) | 4 | [`apis/jd.md`](apis/jd.md) |
+| [千问回答 API](#千问回答-api) | 4 | [`apis/qwen.md`](apis/qwen.md) |
 | [闲鱼 API](#闲鱼-api) | 4 | [`apis/xianyu.md`](apis/xianyu.md) |
 | [速卖通 API](#速卖通-api) | 3 | [`apis/aliexpress.md`](apis/aliexpress.md) |
 | [App Store API](#app-store-api) | 3 | [`apis/app_store.md`](apis/app_store.md) |
@@ -89,10 +90,10 @@
 | [DeepSeek 回答 API](#deepseek-回答-api) | 3 | [`apis/deepseek.md`](apis/deepseek.md) |
 | [豆包回答 API](#豆包回答-api) | 3 | [`apis/doubao.md`](apis/doubao.md) |
 | [Google Play API](#google-play-api) | 3 | [`apis/google_play.md`](apis/google_play.md) |
-| [千问回答 API](#千问回答-api) | 3 | [`apis/qwen.md`](apis/qwen.md) |
 | [Similarweb API](#similarweb-api) | 3 | [`apis/similarweb.md`](apis/similarweb.md) |
 | [Telegram API](#telegram-api) | 3 | [`apis/telegram.md`](apis/telegram.md) |
 | [Airbnb API](#airbnb-api) | 2 | [`apis/airbnb.md`](apis/airbnb.md) |
+| [阿里巴巴国际站](#阿里巴巴国际站) | 2 | — |
 | [ChatGPT 网页版回答 API](#chatgpt-网页版回答-api) | 2 | [`apis/chatgpt.md`](apis/chatgpt.md) |
 | [Claude](#claude) | 2 | — |
 | [企业数据](#企业数据) | 2 | — |
@@ -100,9 +101,11 @@
 | [eBay API](#ebay-api) | 2 | [`apis/ebay.md`](apis/ebay.md) |
 | [Etsy API](#etsy-api) | 2 | [`apis/etsy.md`](apis/etsy.md) |
 | [G2](#g2) | 2 | — |
+| [Grok](#grok) | 2 | — |
 | [Indeed API](#indeed-api) | 2 | [`apis/indeed.md`](apis/indeed.md) |
 | [Meta AI](#meta-ai) | 2 | — |
 | [Perplexity 回答 API](#perplexity-回答-api) | 2 | [`apis/perplexity.md`](apis/perplexity.md) |
+| [拼多多 API](#拼多多-api) | 2 | [`apis/pinduoduo.md`](apis/pinduoduo.md) |
 | [Pinterest API](#pinterest-api) | 2 | [`apis/pinterest.md`](apis/pinterest.md) |
 | [夸克](#夸克) | 2 | — |
 | [Semrush API](#semrush-api) | 2 | [`apis/semrush.md`](apis/semrush.md) |
@@ -113,7 +116,6 @@
 | [Zillow API](#zillow-api) | 2 | [`apis/zillow.md`](apis/zillow.md) |
 | [蚂蚁阿福](#蚂蚁阿福) | 1 | — |
 | [AI 提问量](#ai-提问量) | 1 | — |
-| [阿里巴巴国际站](#阿里巴巴国际站) | 1 | — |
 | [必应国内版](#必应国内版) | 1 | — |
 | [Brave](#brave) | 1 | — |
 | [Copilot 回答 API](#copilot-回答-api) | 1 | [`apis/copilot.md`](apis/copilot.md) |
@@ -122,7 +124,6 @@
 | [Gemini 回答 API](#gemini-回答-api) | 1 | [`apis/gemini.md`](apis/gemini.md) |
 | [Glassdoor](#glassdoor) | 1 | — |
 | [GPT Image](#gpt-image) | 1 | — |
-| [Grok](#grok) | 1 | — |
 | [海螺](#海螺) | 1 | — |
 | [红果短剧](#红果短剧) | 1 | — |
 | [Kimi](#kimi) | 1 | — |
@@ -157,6 +158,7 @@
 | [微信公众号文章详情和互动数据 API](apis/wechat_mp/articles/full/get.md) | `wechat_mp.articles.full.get` | $0.0400 / 次 |
 | [微信公众号文章详情 API](apis/wechat_mp/articles/get.md) | `wechat_mp.articles.get` | $0.0200 / 次 |
 | [微信公众号文章互动数据 API](apis/wechat_mp/articles/metrics.md) | `wechat_mp.articles.metrics` | $0.0200 / 次 |
+| [微信公众号十万加爆款文章榜 API](apis/wechat_mp/articles/top_reads/list.md) | `wechat_mp.articles.top_reads.list` | $0.0120 / 次 |
 | [微信公众号低粉爆文榜 API](apis/wechat_mp/articles/trending.md) | `wechat_mp.articles.trending` | $0.0600 / 次 |
 | [微信公众号评论回复 API](apis/wechat_mp/comments/replies/list.md) | `wechat_mp.comments.replies.list` | $0.0200 / 次 |
 
@@ -203,6 +205,7 @@
 | [小红书点点网页版回答 API](apis/xiaohongshu/diandian/get.md) | `xiaohongshu.diandian.get` | $0.12684 / 次 |
 | [小红书图片搜索 API](apis/xiaohongshu/images/search.md) | `xiaohongshu.images.search` | $0.0200 / 次 |
 | [小红书搜索框联想词 API](apis/xiaohongshu/keywords/related.md) | `xiaohongshu.keywords.related` | $0.0200 / 次 |
+| [小红书低粉黑马爆文榜 API](apis/xiaohongshu/notes/breakout/list.md) | `xiaohongshu.notes.breakout.list` | $0.0150 / 次 |
 | [小红书笔记评论 API](apis/xiaohongshu/notes/comments/list.md) | `xiaohongshu.notes.comments.list` | $0.0200 / 次 |
 | [小红书笔记详情 API](apis/xiaohongshu/notes/get.md) | `xiaohongshu.notes.get` | $0.0200 / 次 |
 | [小红书无水印原图和实况图下载地址 API](apis/xiaohongshu/notes/media/get.md) | `xiaohongshu.notes.media.get` | $0.0200 / 次 |
@@ -218,13 +221,17 @@
 | [小红书蒲公英相似博主 API](apis/xiaohongshu/pgy/creators/related.md) | `xiaohongshu.pgy.creators.related` | $0.0400 / 次 |
 | [小红书蒲公英博主搜索 API](apis/xiaohongshu/pgy/creators/search.md) | `xiaohongshu.pgy.creators.search` | $0.0400 / 次 |
 | [小红书蒲公英关键词逐日搜索指数 API](apis/xiaohongshu/pgy/keywords/history.md) | `xiaohongshu.pgy.keywords.history` | $0.0400 / 次 |
+| [小红书蒲公英关键词大盘 API](apis/xiaohongshu/pgy/keywords/metrics.md) | `xiaohongshu.pgy.keywords.metrics` | $0.0450 / 次 |
 | [小红书蒲公英关联词 API](apis/xiaohongshu/pgy/keywords/related.md) | `xiaohongshu.pgy.keywords.related` | $0.0400 / 次 |
+| [小红书蒲公英直播买手搜索 API](apis/xiaohongshu/pgy/live_creators/search.md) | `xiaohongshu.pgy.live_creators.search` | $0.0450 / 次 |
 | [小红书蒲公英笔记数据 API](apis/xiaohongshu/pgy/notes/get.md) | `xiaohongshu.pgy.notes.get` | $0.0400 / 次 |
 | [小红书蒲公英内容广场热门笔记 API](apis/xiaohongshu/pgy/notes/trending.md) | `xiaohongshu.pgy.notes.trending` | $0.0400 / 次 |
 | [小红书蒲公英内容广场搜索 API](apis/xiaohongshu/pgy/posts/search.md) | `xiaohongshu.pgy.posts.search` | $0.0350 / 次 |
 | [小红书商品详情 API](apis/xiaohongshu/shop/products/get.md) | `xiaohongshu.shop.products.get` | $0.0200 / 次 |
 | [小红书商品评价 API](apis/xiaohongshu/shop/products/reviews/list.md) | `xiaohongshu.shop.products.reviews.list` | $0.0200 / 次 |
 | [小红书商品搜索 API](apis/xiaohongshu/shop/products/search.md) | `xiaohongshu.shop.products.search` | $0.0200 / 次 |
+| [小红书店铺详情 API](apis/xiaohongshu/shop/sellers/get.md) | `xiaohongshu.shop.sellers.get` | $0.0450 / 次 |
+| [小红书店铺在售商品 API](apis/xiaohongshu/shop/sellers/products/list.md) | `xiaohongshu.shop.sellers.products.list` | $0.0450 / 次 |
 | [小红书话题详情 API](apis/xiaohongshu/topics/get.md) | `xiaohongshu.topics.get` | $0.0200 / 次 |
 | [小红书话题笔记 API](apis/xiaohongshu/topics/notes/list.md) | `xiaohongshu.topics.notes.list` | $0.0200 / 次 |
 | [小红书热点 API](apis/xiaohongshu/trends/list.md) | `xiaohongshu.trends.list` | $0.0200 / 次 |
@@ -273,8 +280,10 @@
 | [抖音用户搜索 API](apis/douyin/users/search.md) | `douyin.users.search` | $0.0020 / 次 |
 | [抖音用户视频 API](apis/douyin/users/videos/list.md) | `douyin.users.videos.list` | $0.0020 / 次 |
 | [抖音批量作品详情 API](apis/douyin/videos/batch/get.md) | `douyin.videos.batch.get` | $0.00115 / 条 |
+| [抖音热门视频评论关键词 API](apis/douyin/videos/comment_keywords/list.md) | `douyin.videos.comment_keywords.list` | $0.0025 / 次 |
 | [抖音视频评论 API](apis/douyin/videos/comments/list.md) | `douyin.videos.comments.list` | $0.0020 / 次 |
 | [抖音视频详情 API](apis/douyin/videos/get.md) | `douyin.videos.get` | $0.0020 / 次 |
+| [抖音热门视频点赞者省份分布 API](apis/douyin/videos/like_provinces/list.md) | `douyin.videos.like_provinces.list` | $0.0030 / 次 |
 | [抖音无水印视频和图片下载地址 API](apis/douyin/videos/media/get.md) | `douyin.videos.media.get` | $0.0020 / 次 |
 | [抖音视频播放量 API](apis/douyin/videos/metrics.md) | `douyin.videos.metrics` | $0.0020 / 次 |
 | [抖音相关视频 API](apis/douyin/videos/related.md) | `douyin.videos.related` | $0.0020 / 次 |
@@ -357,6 +366,8 @@
 | [Google 搜索热度趋势 API](apis/google_search/keywords/history.md) | `google_search.keywords.history` | $0.0040 / 次 |
 | [Google 搜索热度的地区分布 API](apis/google_search/keywords/regions/list.md) | `google_search.keywords.regions.list` | $0.0040 / 次 |
 | [Google 搜索联想词 API](apis/google_search/keywords/related.md) | `google_search.keywords.related` | $0.0009 / 次 |
+| [Google 趋势飙升关联词 API](apis/google_search/keywords/rising/list.md) | `google_search.keywords.rising.list` | $0.0040 / 次 |
+| [Google 实时突发热词 API](apis/google_search/keywords/trending/list.md) | `google_search.keywords.trending.list` | $0.0040 / 次 |
 | [Google 关键词月搜索量 API](apis/google_search/keywords/volume/get.md) | `google_search.keywords.volume.get` | $0.162 / 次 |
 | [Google 以图搜图 API](apis/google_search/lens/search.md) | `google_search.lens.search` | $0.0015 / 次 |
 | [Google 跳转链接还原 API](apis/google_search/links/list.md) | `google_search.links.list` | $0.00018 / 次 |
@@ -421,6 +432,30 @@
 | [X（推特）用户帖子列表 API](apis/x/users/posts/list.md) | `x.users.posts.list` | $0.0020 / 次 |
 | [X（推特）用户搜索 API](apis/x/users/search.md) | `x.users.search` | $0.0004 / 条 |
 
+## 微博 API
+
+| 接口 | 编号 | 价格 |
+|---|---|---|
+| [微博智搜回答与视频 API](apis/weibo/ai_search/get.md) | `weibo.ai_search.get` | $0.02292 / 次 |
+| [微博热搜榜（备用版）API](apis/weibo/backup/trends/list.md) | `weibo.backup.trends.list` | $0.0300 / 次 |
+| [微博评论回复 API](apis/weibo/comments/replies/list.md) | `weibo.comments.replies.list` | $0.0020 / 次 |
+| [微博评论 API](apis/weibo/posts/comments/list.md) | `weibo.posts.comments.list` | $0.0020 / 次 |
+| [微博详情 API](apis/weibo/posts/get.md) | `weibo.posts.get` | $0.0020 / 次 |
+| [微博点赞用户 API](apis/weibo/posts/likers/list.md) | `weibo.posts.likers.list` | $0.0020 / 次 |
+| [微博视频和图片下载地址 API](apis/weibo/posts/media/get.md) | `weibo.posts.media.get` | $0.0020 / 次 |
+| [微博转发列表 API](apis/weibo/posts/reposts/list.md) | `weibo.posts.reposts.list` | $0.0020 / 次 |
+| [微博实时搜索 API](apis/weibo/posts/search.md) | `weibo.posts.search` | $0.0020 / 次 |
+| [微博按时间搜索 API](apis/weibo/posts/timerange/search.md) | `weibo.posts.timerange.search` | $0.0300 / 次 |
+| [微博视频转文字（文案提取、逐字稿）API](apis/weibo/posts/transcript/get.md) | `weibo.posts.transcript.get` | $0.0020 / 次，识别另按分钟 |
+| [微博话题搜索 API](apis/weibo/topics/search.md) | `weibo.topics.search` | $0.0020 / 次 |
+| [微博每日热搜明细 API](apis/weibo/trends/daily/list.md) | `weibo.trends.daily.list` | $0.0040 / 次 |
+| [微博热搜榜 API](apis/weibo/trends/list.md) | `weibo.trends.list` | $0.0020 / 次 |
+| [微博热搜历史快照 API](apis/weibo/trends/snapshot/list.md) | `weibo.trends.snapshot.list` | $0.0030 / 次 |
+| [微博用户粉丝列表 API](apis/weibo/users/followers/list.md) | `weibo.users.followers.list` | $0.0020 / 次 |
+| [微博用户资料 API](apis/weibo/users/get.md) | `weibo.users.get` | $0.0020 / 次 |
+| [微博用户微博 API](apis/weibo/users/posts/list.md) | `weibo.users.posts.list` | $0.0020 / 次 |
+| [微博用户搜索 API](apis/weibo/users/search.md) | `weibo.users.search` | $0.0020 / 次 |
+
 ## 知乎 API
 
 | 接口 | 编号 | 价格 |
@@ -444,28 +479,6 @@
 | [知乎用户想法 API](apis/zhihu/users/pins/list.md) | `zhihu.users.pins.list` | $0.0020 / 次 |
 | [知乎用户搜索 API](apis/zhihu/users/search.md) | `zhihu.users.search` | $0.0020 / 次 |
 | [知乎直答回答与引文 API](apis/zhihu/zhida/get.md) | `zhihu.zhida.get` | $0.00918 / 次 |
-
-## 微博 API
-
-| 接口 | 编号 | 价格 |
-|---|---|---|
-| [微博智搜回答与视频 API](apis/weibo/ai_search/get.md) | `weibo.ai_search.get` | $0.02292 / 次 |
-| [微博热搜榜（备用版）API](apis/weibo/backup/trends/list.md) | `weibo.backup.trends.list` | $0.0300 / 次 |
-| [微博评论回复 API](apis/weibo/comments/replies/list.md) | `weibo.comments.replies.list` | $0.0020 / 次 |
-| [微博评论 API](apis/weibo/posts/comments/list.md) | `weibo.posts.comments.list` | $0.0020 / 次 |
-| [微博详情 API](apis/weibo/posts/get.md) | `weibo.posts.get` | $0.0020 / 次 |
-| [微博点赞用户 API](apis/weibo/posts/likers/list.md) | `weibo.posts.likers.list` | $0.0020 / 次 |
-| [微博视频和图片下载地址 API](apis/weibo/posts/media/get.md) | `weibo.posts.media.get` | $0.0020 / 次 |
-| [微博转发列表 API](apis/weibo/posts/reposts/list.md) | `weibo.posts.reposts.list` | $0.0020 / 次 |
-| [微博实时搜索 API](apis/weibo/posts/search.md) | `weibo.posts.search` | $0.0020 / 次 |
-| [微博按时间搜索 API](apis/weibo/posts/timerange/search.md) | `weibo.posts.timerange.search` | $0.0300 / 次 |
-| [微博视频转文字（文案提取、逐字稿）API](apis/weibo/posts/transcript/get.md) | `weibo.posts.transcript.get` | $0.0020 / 次，识别另按分钟 |
-| [微博话题搜索 API](apis/weibo/topics/search.md) | `weibo.topics.search` | $0.0020 / 次 |
-| [微博热搜榜 API](apis/weibo/trends/list.md) | `weibo.trends.list` | $0.0020 / 次 |
-| [微博用户粉丝列表 API](apis/weibo/users/followers/list.md) | `weibo.users.followers.list` | $0.0020 / 次 |
-| [微博用户资料 API](apis/weibo/users/get.md) | `weibo.users.get` | $0.0020 / 次 |
-| [微博用户微博 API](apis/weibo/users/posts/list.md) | `weibo.users.posts.list` | $0.0020 / 次 |
-| [微博用户搜索 API](apis/weibo/users/search.md) | `weibo.users.search` | $0.0020 / 次 |
 
 ## B站 API
 
@@ -522,6 +535,24 @@
 | [Reddit 用户帖子 API](apis/reddit/users/posts/list.md) | `reddit.users.posts.list` | $0.0020 / 次 |
 | [Reddit 用户活跃社区 API](apis/reddit/users/subreddits/list.md) | `reddit.users.subreddits.list` | $0.0020 / 次 |
 
+## YouTube API
+
+| 接口 | 编号 | 价格 |
+|---|---|---|
+| [YouTube 频道资料 API](apis/youtube/channels/get.md) | `youtube.channels.get` | $0.0010 / 次 |
+| [YouTube 频道帖子 API](apis/youtube/channels/posts/list.md) | `youtube.channels.posts.list` | $0.0020 / 次 |
+| [YouTube 频道搜索 API](apis/youtube/channels/search.md) | `youtube.channels.search` | $0.0020 / 次 |
+| [YouTube 频道视频 API](apis/youtube/channels/videos/list.md) | `youtube.channels.videos.list` | $0.0020 / 次 |
+| [YouTube 评论回复 API](apis/youtube/comments/replies/list.md) | `youtube.comments.replies.list` | $0.0020 / 次 |
+| [YouTube 帖子详情 API](apis/youtube/posts/get.md) | `youtube.posts.get` | $0.0020 / 次 |
+| [YouTube Shorts 搜索 API](apis/youtube/shorts/search.md) | `youtube.shorts.search` | $0.0020 / 次 |
+| [YouTube 视频评论 API](apis/youtube/videos/comments/list.md) | `youtube.videos.comments.list` | $0.0020 / 次 |
+| [YouTube 视频详情 API](apis/youtube/videos/get.md) | `youtube.videos.get` | $0.0010 / 次 |
+| [YouTube 视频音频文件地址 API](apis/youtube/videos/media/get.md) | `youtube.videos.media.get` | $0.0015 / 次 |
+| [YouTube 视频回看热度曲线 API](apis/youtube/videos/replays/list.md) | `youtube.videos.replays.list` | $0.0030 / 次 |
+| [YouTube 视频搜索 API](apis/youtube/videos/search.md) | `youtube.videos.search` | $0.0010 / 次 |
+| [YouTube 视频字幕 API](apis/youtube/videos/transcript/get.md) | `youtube.videos.transcript.get` | $0.0020 / 次 |
+
 ## Facebook API
 
 | 接口 | 编号 | 价格 |
@@ -538,23 +569,6 @@
 | [Facebook 帖子详情 API](apis/facebook/posts/get.md) | `facebook.posts.get` | $0.0020 / 次 |
 | [Facebook 帖子搜索 API](apis/facebook/posts/search.md) | `facebook.posts.search` | $0.0250 / 次 |
 | [Facebook 视频字幕 API](apis/facebook/posts/transcript/get.md) | `facebook.posts.transcript.get` | $0.0020 / 次 |
-
-## YouTube API
-
-| 接口 | 编号 | 价格 |
-|---|---|---|
-| [YouTube 频道资料 API](apis/youtube/channels/get.md) | `youtube.channels.get` | $0.0010 / 次 |
-| [YouTube 频道帖子 API](apis/youtube/channels/posts/list.md) | `youtube.channels.posts.list` | $0.0020 / 次 |
-| [YouTube 频道搜索 API](apis/youtube/channels/search.md) | `youtube.channels.search` | $0.0020 / 次 |
-| [YouTube 频道视频 API](apis/youtube/channels/videos/list.md) | `youtube.channels.videos.list` | $0.0020 / 次 |
-| [YouTube 评论回复 API](apis/youtube/comments/replies/list.md) | `youtube.comments.replies.list` | $0.0020 / 次 |
-| [YouTube 帖子详情 API](apis/youtube/posts/get.md) | `youtube.posts.get` | $0.0020 / 次 |
-| [YouTube Shorts 搜索 API](apis/youtube/shorts/search.md) | `youtube.shorts.search` | $0.0020 / 次 |
-| [YouTube 视频评论 API](apis/youtube/videos/comments/list.md) | `youtube.videos.comments.list` | $0.0020 / 次 |
-| [YouTube 视频详情 API](apis/youtube/videos/get.md) | `youtube.videos.get` | $0.0010 / 次 |
-| [YouTube 视频音频文件地址 API](apis/youtube/videos/media/get.md) | `youtube.videos.media.get` | $0.0015 / 次 |
-| [YouTube 视频搜索 API](apis/youtube/videos/search.md) | `youtube.videos.search` | $0.0010 / 次 |
-| [YouTube 视频字幕 API](apis/youtube/videos/transcript/get.md) | `youtube.videos.transcript.get` | $0.0020 / 次 |
 
 ## 快手 API
 
@@ -613,6 +627,18 @@
 | [亚马逊商品搜索 API](apis/amazon/products/search.md) | `amazon.products.search` | $0.0003 / 次 |
 | [亚马逊库存查询 API](apis/amazon/products/stock/get.md) | `amazon.products.stock.get` | $0.0150 / 次 |
 | [亚马逊热销榜（Best Sellers）API](apis/amazon/products/trending.md) | `amazon.products.trending` | $0.0030 / 次 |
+
+## 1688 API
+
+| 接口 | 编号 | 价格 |
+|---|---|---|
+| [1688 工厂资质档案 API](apis/alibaba_1688/factories/get.md) | `alibaba_1688.factories.get` | $0.0030 / 次 |
+| [1688 工厂在售商品 API](apis/alibaba_1688/factories/products/list.md) | `alibaba_1688.factories.products.list` | $0.0150 / 次 |
+| [1688 源头工厂搜索 API](apis/alibaba_1688/factories/search.md) | `alibaba_1688.factories.search` | $0.0200 / 次 |
+| [1688 商品详情 API](apis/alibaba_1688/products/get.md) | `alibaba_1688.products.get` | $0.0050 / 次 |
+| [1688 以图搜货 API](apis/alibaba_1688/products/image/search.md) | `alibaba_1688.products.image.search` | $0.0150 / 次 |
+| [1688 商品评价 API](apis/alibaba_1688/products/reviews/list.md) | `alibaba_1688.products.reviews.list` | $0.0150 / 次 |
+| [1688 货源搜索 API](apis/alibaba_1688/products/search.md) | `alibaba_1688.products.search` | $0.0020 / 次 |
 
 ## Meta 广告库 API
 
@@ -687,15 +713,6 @@
 | [Ahrefs 关键词难度与搜索量 API](apis/ahrefs/keywords/metrics.md) | `ahrefs.keywords.metrics` | $0.0080 / 次 |
 | [Ahrefs 关键词拓展与难度档次 API](apis/ahrefs/keywords/related.md) | `ahrefs.keywords.related` | $0.0055 / 次 |
 
-## 1688 API
-
-| 接口 | 编号 | 价格 |
-|---|---|---|
-| [1688 商品详情 API](apis/alibaba_1688/products/get.md) | `alibaba_1688.products.get` | $0.0050 / 次 |
-| [1688 以图搜货 API](apis/alibaba_1688/products/image/search.md) | `alibaba_1688.products.image.search` | $0.0150 / 次 |
-| [1688 商品评价 API](apis/alibaba_1688/products/reviews/list.md) | `alibaba_1688.products.reviews.list` | $0.0150 / 次 |
-| [1688 货源搜索 API](apis/alibaba_1688/products/search.md) | `alibaba_1688.products.search` | $0.0020 / 次 |
-
 ## 必应
 
 | 接口 | 编号 | 价格 |
@@ -722,6 +739,15 @@
 | [京东商品评价 API](apis/jd/products/reviews/list.md) | `jd.products.reviews.list` | $0.0200 / 次 |
 | [京东商品搜索 API](apis/jd/products/search.md) | `jd.products.search` | $0.0200 / 次 |
 | [京东商品规格价格与库存 API](apis/jd/products/skus/list.md) | `jd.products.skus.list` | $0.0250 / 次 |
+
+## 千问回答 API
+
+| 接口 | 编号 | 价格 |
+|---|---|---|
+| [千问网页版回答与引用 API](apis/qwen/answers/get.md) | `qwen.answers.get` | $0.0075 / 次 |
+| [千问 App 回答与引用 API](apis/qwen/app/answers/get.md) | `qwen.app.answers.get` | $0.02292 / 次 |
+| [千问购物问答与商品卡 API](apis/qwen/shopping/get.md) | `qwen.shopping.get` | $0.0600 / 次 |
+| [千问网页版回答与截图 API](apis/qwen/web/answers/get.md) | `qwen.web.answers.get` | $0.02292 / 次 |
 
 ## 闲鱼 API
 
@@ -780,14 +806,6 @@
 | [Google Play 应用评价 API](apis/google_play/apps/reviews/list.md) | `google_play.apps.reviews.list` | $0.0030 / 次 |
 | [Google Play 应用搜索 API](apis/google_play/apps/search.md) | `google_play.apps.search` | $0.0009 / 次 |
 
-## 千问回答 API
-
-| 接口 | 编号 | 价格 |
-|---|---|---|
-| [千问网页版回答与引用 API](apis/qwen/answers/get.md) | `qwen.answers.get` | $0.0075 / 次 |
-| [千问 App 回答与引用 API](apis/qwen/app/answers/get.md) | `qwen.app.answers.get` | $0.02292 / 次 |
-| [千问网页版回答与截图 API](apis/qwen/web/answers/get.md) | `qwen.web.answers.get` | $0.02292 / 次 |
-
 ## Similarweb API
 
 | 接口 | 编号 | 价格 |
@@ -810,6 +828,13 @@
 |---|---|---|
 | [Airbnb 房源评价 API](apis/airbnb/listings/reviews/list.md) | `airbnb.listings.reviews.list` | $0.0030 / 次 |
 | [Airbnb 房源搜索 API](apis/airbnb/listings/search.md) | `airbnb.listings.search` | $0.0030 / 次 |
+
+## 阿里巴巴国际站
+
+| 接口 | 编号 | 价格 |
+|---|---|---|
+| [阿里巴巴国际站商品详情 API](apis/alibaba/products/get.md) | `alibaba.products.get` | $0.0020 / 次 |
+| [阿里巴巴国际站商品搜索 API](apis/alibaba/products/search.md) | `alibaba.products.search` | $0.0020 / 次 |
 
 ## ChatGPT 网页版回答 API
 
@@ -860,6 +885,13 @@
 | [G2 同类替代软件 API](apis/g2/products/alternatives/list.md) | `g2.products.alternatives.list` | $0.0020 / 次 |
 | [G2 软件评价 API](apis/g2/products/reviews/list.md) | `g2.products.reviews.list` | $0.0030 / 次 |
 
+## Grok
+
+| 接口 | 编号 | 价格 |
+|---|---|---|
+| [Grok 网页版回答与来源 API](apis/grok/answers/get.md) | `grok.answers.get` | $0.00522 / 次 |
+| [Grok Video 1.5 Lite 视频生成 API](apis/grok/videos/generate.md) | `grok.videos.generate` | $0.0300 / 秒 |
+
 ## Indeed API
 
 | 接口 | 编号 | 价格 |
@@ -880,6 +912,13 @@
 |---|---|---|
 | [Perplexity 网页版回答与引用 API](apis/perplexity/answers/get.md) | `perplexity.answers.get` | $0.00384 / 次 |
 | [Perplexity Sonar 接口回答 API](apis/perplexity/api/answers/get.md) | `perplexity.api.answers.get` | $0.01104 / 次 |
+
+## 拼多多 API
+
+| 接口 | 编号 | 价格 |
+|---|---|---|
+| [拼多多商品搜索 API](apis/pinduoduo/products/search.md) | `pinduoduo.products.search` | $0.0120 / 次 |
+| [拼多多百亿补贴批量查询 API](apis/pinduoduo/products/subsidy/list.md) | `pinduoduo.products.subsidy.list` | $0.0120 / 次 |
 
 ## Pinterest API
 
@@ -949,12 +988,6 @@
 |---|---|---|
 | [AI 提问量估算 API](apis/ai_search/keywords/volume/get.md) | `ai_search.keywords.volume.get` | $0.0180 / 次 + $0.00018/词 |
 
-## 阿里巴巴国际站
-
-| 接口 | 编号 | 价格 |
-|---|---|---|
-| [阿里巴巴国际站商品搜索 API](apis/alibaba/products/search.md) | `alibaba.products.search` | $0.0020 / 次 |
-
 ## 必应国内版
 
 | 接口 | 编号 | 价格 |
@@ -1002,12 +1035,6 @@
 | 接口 | 编号 | 价格 |
 |---|---|---|
 | [GPT Image 图片生成 API](apis/gpt_image/images/generate.md) | `gpt_image.images.generate` | $0.00474 / 张 |
-
-## Grok
-
-| 接口 | 编号 | 价格 |
-|---|---|---|
-| [Grok 网页版回答与来源 API](apis/grok/answers/get.md) | `grok.answers.get` | $0.00522 / 次 |
 
 ## 海螺
 

@@ -1,11 +1,11 @@
 # 在 AI 里用小红书数据
 
-问 AI 小红书上的事，它用实时数据回答：37 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0200 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI 小红书上的事，它用实时数据回答：42 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0150 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-12-22
+更新于 2026-12-29
 
-- 接口：37 (小红书，同一种返回格式)
-- 价格：$0.0200 起 (按接口各自的标价；失败不收费)
+- 接口：42 (小红书，同一种返回格式)
+- 价格：$0.0150 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-xiaohongshu](https://dataxapi.com/skills/dataxapi-xiaohongshu.zip)
 
@@ -46,11 +46,11 @@
 
 ## 小红书技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出小红书的 37 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出小红书的 42 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-xiaohongshu.zip 装上 DataXAPI 技能 dataxapi-xiaohongshu。
 
-## AI 能调的小红书接口，全部 37 个
+## AI 能调的小红书接口，全部 42 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -93,6 +93,11 @@
 | [小红书点点网页版回答](https://dataxapi.com/zh/apis/xiaohongshu/diandian/get/) | `xiaohongshu.diandian.get` | $0.12684 |
 | [小红书点点 App 回答](https://dataxapi.com/zh/apis/xiaohongshu/app/diandian/get/) | `xiaohongshu.app.diandian.get` | $0.25356 起 |
 | [小红书点点网页版回答与截图](https://dataxapi.com/zh/apis/xiaohongshu/web/diandian/get/) | `xiaohongshu.web.diandian.get` | $0.25356 起 |
+| [小红书店铺详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/get/) | `xiaohongshu.shop.sellers.get` | $0.0450 |
+| [小红书店铺在售商品](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/products/list/) | `xiaohongshu.shop.sellers.products.list` | $0.0450 |
+| [小红书蒲公英关键词大盘](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/metrics/) | `xiaohongshu.pgy.keywords.metrics` | $0.0450 |
+| [小红书蒲公英直播买手搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/live_creators/search/) | `xiaohongshu.pgy.live_creators.search` | $0.0450 |
+| [小红书低粉黑马爆文榜](https://dataxapi.com/zh/apis/xiaohongshu/notes/breakout/list/) | `xiaohongshu.notes.breakout.list` | $0.0150 |
 
 [小红书的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/xiaohongshu/) · [小红书 API](https://dataxapi.com/zh/apis/xiaohongshu/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
 
@@ -100,7 +105,7 @@
 
 ### 在 AI 里问小红书要花多少钱？
 
-找接口、看参数、接着读已有结果都免费。一次调用 $0.0200 起，小红书的每个接口各有标价。失败的调用不收费。
+找接口、看参数、接着读已有结果都免费。一次调用 $0.0150 起，小红书的每个接口各有标价。失败的调用不收费。
 
 ### 需要小红书账号吗？
 
@@ -120,8 +125,8 @@
 
 ## 其他平台也能这样接进 AI
 
-[抖音](https://dataxapi.com/zh/mcp/douyin/) · [B站](https://dataxapi.com/zh/mcp/bilibili/) · [快手](https://dataxapi.com/zh/mcp/kuaishou/) · [Telegram](https://dataxapi.com/zh/mcp/telegram/) · [X（推特）](https://dataxapi.com/zh/mcp/x/) · [Facebook](https://dataxapi.com/zh/mcp/facebook/) · [Google 广告](https://dataxapi.com/zh/mcp/google/) · [LinkedIn](https://dataxapi.com/zh/mcp/linkedin/) · [Meta 广告库](https://dataxapi.com/zh/mcp/meta/) · [Threads](https://dataxapi.com/zh/mcp/threads/) · [Instagram](https://dataxapi.com/zh/mcp/instagram/) · [TikTok](https://dataxapi.com/zh/mcp/tiktok/) · [微博](https://dataxapi.com/zh/mcp/weibo/) · [YouTube](https://dataxapi.com/zh/mcp/youtube/) · [微信视频号](https://dataxapi.com/zh/mcp/wechat_channels/) · [微信搜一搜](https://dataxapi.com/zh/mcp/wechat/) · [微信公众号](https://dataxapi.com/zh/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/zh/mcp/reddit/) · [知乎](https://dataxapi.com/zh/mcp/zhihu/) · [Pinterest](https://dataxapi.com/zh/mcp/pinterest/)
+[抖音](https://dataxapi.com/zh/mcp/douyin/) · [B站](https://dataxapi.com/zh/mcp/bilibili/) · [快手](https://dataxapi.com/zh/mcp/kuaishou/) · [Telegram](https://dataxapi.com/zh/mcp/telegram/) · [X（推特）](https://dataxapi.com/zh/mcp/x/) · [Facebook](https://dataxapi.com/zh/mcp/facebook/) · [Google 广告](https://dataxapi.com/zh/mcp/google/) · [LinkedIn](https://dataxapi.com/zh/mcp/linkedin/) · [Meta 广告库](https://dataxapi.com/zh/mcp/meta/) · [Threads](https://dataxapi.com/zh/mcp/threads/) · [Instagram](https://dataxapi.com/zh/mcp/instagram/) · [TikTok](https://dataxapi.com/zh/mcp/tiktok/) · [微博](https://dataxapi.com/zh/mcp/weibo/) · [YouTube](https://dataxapi.com/zh/mcp/youtube/) · [微信视频号](https://dataxapi.com/zh/mcp/wechat_channels/) · [微信搜一搜](https://dataxapi.com/zh/mcp/wechat/) · [微信公众号](https://dataxapi.com/zh/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/zh/mcp/reddit/) · [知乎](https://dataxapi.com/zh/mcp/zhihu/) · [Pinterest](https://dataxapi.com/zh/mcp/pinterest/) · [拼多多](https://dataxapi.com/zh/mcp/pinduoduo/)
 
 ---
 
-按目录修订号 1de0c4eb5998179e、价目版本 192生成。 [网页版](https://dataxapi.com/zh/mcp/xiaohongshu/)
+按目录修订号 25282316053e765a、价目版本 196生成。 [网页版](https://dataxapi.com/zh/mcp/xiaohongshu/)

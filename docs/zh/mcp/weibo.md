@@ -1,10 +1,10 @@
 # 在 AI 里用微博数据
 
-问 AI 微博上的事，它用实时数据回答：17 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
+问 AI 微博上的事，它用实时数据回答：19 个接口，通过 5 个 MCP 工具或一个技能包（Skill），一次 $0.0020 起。贴一段带 Key 的提示词就接好，失败的调用不收费。
 
-更新于 2026-12-22
+更新于 2026-12-29
 
-- 接口：17 (微博，同一种返回格式)
+- 接口：19 (微博，同一种返回格式)
 - 价格：$0.0020 起 (按接口各自的标价；失败不收费)
 - MCP 工具：`find`, `describe`, `call`, `read_more`, `account` (其中 4 个免费，不用 Key)
 - 技能包：[dataxapi-weibo](https://dataxapi.com/skills/dataxapi-weibo.zip)
@@ -46,11 +46,11 @@
 
 ## 微博技能包
 
-给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出微博的 17 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
+给会读技能的 agent（Claude Code、Codex、Cursor）：一个 SKILL.md，列出微博的 19 个接口和价格，怎么用 MCP、命令行或 REST 调用，怎么翻页，以及哪个接口回答哪类问题。
 
 对你的 AI 说：帮我从 https://dataxapi.com/skills/dataxapi-weibo.zip 装上 DataXAPI 技能 dataxapi-weibo。
 
-## AI 能调的微博接口，全部 17 个
+## AI 能调的微博接口，全部 19 个
 
 每一个都是 AI 传给 `call` 的接口编号。点名字进接口页：参数、字段和一份录好的返回。
 
@@ -72,6 +72,8 @@
 | [微博按时间搜索](https://dataxapi.com/zh/apis/weibo/posts/timerange/search/) | `weibo.posts.timerange.search` | $0.0300 |
 | [微博视频和图片下载地址](https://dataxapi.com/zh/apis/weibo/posts/media/get/) | `weibo.posts.media.get` | $0.0020 |
 | [微博智搜回答与视频](https://dataxapi.com/zh/apis/weibo/ai_search/get/) | `weibo.ai_search.get` | $0.02292 起 |
+| [微博热搜历史快照](https://dataxapi.com/zh/apis/weibo/trends/snapshot/list/) | `weibo.trends.snapshot.list` | $0.0030 |
+| [微博每日热搜明细](https://dataxapi.com/zh/apis/weibo/trends/daily/list/) | `weibo.trends.daily.list` | $0.0040 |
 | [微博热搜榜（备用版）](https://dataxapi.com/zh/apis/weibo/backup/trends/list/) | `weibo.backup.trends.list` | $0.0300 |
 
 [微博的全部价格和扣费规则 →](https://dataxapi.com/zh/pricing/weibo/) · [微博 API](https://dataxapi.com/zh/apis/weibo/) · [MCP 服务](https://dataxapi.com/zh/mcp/)
@@ -100,8 +102,8 @@
 
 ## 其他平台也能这样接进 AI
 
-[抖音](https://dataxapi.com/zh/mcp/douyin/) · [B站](https://dataxapi.com/zh/mcp/bilibili/) · [快手](https://dataxapi.com/zh/mcp/kuaishou/) · [Telegram](https://dataxapi.com/zh/mcp/telegram/) · [X（推特）](https://dataxapi.com/zh/mcp/x/) · [Facebook](https://dataxapi.com/zh/mcp/facebook/) · [Google 广告](https://dataxapi.com/zh/mcp/google/) · [LinkedIn](https://dataxapi.com/zh/mcp/linkedin/) · [Meta 广告库](https://dataxapi.com/zh/mcp/meta/) · [Threads](https://dataxapi.com/zh/mcp/threads/) · [Instagram](https://dataxapi.com/zh/mcp/instagram/) · [TikTok](https://dataxapi.com/zh/mcp/tiktok/) · [小红书](https://dataxapi.com/zh/mcp/xiaohongshu/) · [YouTube](https://dataxapi.com/zh/mcp/youtube/) · [微信视频号](https://dataxapi.com/zh/mcp/wechat_channels/) · [微信搜一搜](https://dataxapi.com/zh/mcp/wechat/) · [微信公众号](https://dataxapi.com/zh/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/zh/mcp/reddit/) · [知乎](https://dataxapi.com/zh/mcp/zhihu/) · [Pinterest](https://dataxapi.com/zh/mcp/pinterest/)
+[抖音](https://dataxapi.com/zh/mcp/douyin/) · [B站](https://dataxapi.com/zh/mcp/bilibili/) · [快手](https://dataxapi.com/zh/mcp/kuaishou/) · [Telegram](https://dataxapi.com/zh/mcp/telegram/) · [X（推特）](https://dataxapi.com/zh/mcp/x/) · [Facebook](https://dataxapi.com/zh/mcp/facebook/) · [Google 广告](https://dataxapi.com/zh/mcp/google/) · [LinkedIn](https://dataxapi.com/zh/mcp/linkedin/) · [Meta 广告库](https://dataxapi.com/zh/mcp/meta/) · [Threads](https://dataxapi.com/zh/mcp/threads/) · [Instagram](https://dataxapi.com/zh/mcp/instagram/) · [TikTok](https://dataxapi.com/zh/mcp/tiktok/) · [小红书](https://dataxapi.com/zh/mcp/xiaohongshu/) · [YouTube](https://dataxapi.com/zh/mcp/youtube/) · [微信视频号](https://dataxapi.com/zh/mcp/wechat_channels/) · [微信搜一搜](https://dataxapi.com/zh/mcp/wechat/) · [微信公众号](https://dataxapi.com/zh/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/zh/mcp/reddit/) · [知乎](https://dataxapi.com/zh/mcp/zhihu/) · [Pinterest](https://dataxapi.com/zh/mcp/pinterest/) · [拼多多](https://dataxapi.com/zh/mcp/pinduoduo/)
 
 ---
 
-按目录修订号 1de0c4eb5998179e、价目版本 192生成。 [网页版](https://dataxapi.com/zh/mcp/weibo/)
+按目录修订号 25282316053e765a、价目版本 196生成。 [网页版](https://dataxapi.com/zh/mcp/weibo/)

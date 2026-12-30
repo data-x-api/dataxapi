@@ -27,7 +27,7 @@ Where DataXAPI stands on each, to set against any other service.
 
 | Check | Why it matters | DataXAPI |
 | --- | --- | --- |
-| Chinese platforms covered | Official Accounts, Channels, WeChat Search, PGY and Xingtu are the hardest to find | All of them: 10 Official Account, 10+ Channels, 30+ Xiaohongshu and 50+ Douyin endpoints |
+| Chinese platforms covered | Official Accounts, Channels, WeChat Search, PGY and Xingtu are the hardest to find | All of them: 10+ Official Account, 10+ Channels, 40+ Xiaohongshu and 50+ Douyin endpoints |
 | Response shape | One shape means fewer mistakes for code and AI | One envelope and one set of objects everywhere |
 | Charging | Whether failures cost money, and whether there is a subscription | Per call, no subscription, a failed call is not charged; $0.10 in trial credit at the listed prices |
 | AI access | So the AI finds and calls endpoints itself | A remote MCP server for Claude, Cursor and ChatGPT; Skills and a command line too |
@@ -82,4 +82,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/one-key-china-social-data-api/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/one-key-china-social-data-api/

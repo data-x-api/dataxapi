@@ -75,7 +75,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0150 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-28 15:23 UTC, under price book 192, in effect since 2026-12-28 09:47 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -347,7 +347,7 @@ More E-commerce data on other platforms: [TikTok Shop product detail](https://da
 
 Taobao endpoints: [Taobao product search](https://dataxapi.com/apis/taobao/products/search/), [Taobao shop products](https://dataxapi.com/apis/taobao/sellers/products/list/)
 
-How-to guides and answers: [Taobao, JD.com, 1688, Xianyu data API for non-sellers](https://dataxapi.com/answers/taobao-jd-1688-xianyu-product-data-api/)
+How-to guides and answers: [Taobao, JD.com, 1688, Xianyu data API for non-sellers](https://dataxapi.com/answers/taobao-jd-1688-xianyu-product-data-api/), [How do I match a 1688 factory profile to its live product catalog?](https://dataxapi.com/answers/1688-factory-profile-catalog-match/)
 
 Related: [All Taobao endpoints](https://dataxapi.com/apis/taobao/), [E-commerce data](https://dataxapi.com/categories/commerce/), [The product object's fields](https://dataxapi.com/docs/objects/product/)
 
@@ -371,4 +371,4 @@ A missing target may also return an empty list.
 
 ---
 
-Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/apis/taobao/sellers/products/list/)
+Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/taobao/sellers/products/list/)

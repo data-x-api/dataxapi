@@ -1,9 +1,10 @@
-# 250 questions about getting public data, by platform
+# 252 questions about getting public data, by platform
 
 Each page says first whether it can be done and what it costs, then gives the endpoints, commands that run and, where one is recorded, a real response. For a whole job with a script see the [guides by task](../guides/README.md); for one kind of data on every platform see [data types](../data-types/README.md).
 
 ## YouTube
 
+- [How do I match YouTube Most Replayed peaks to transcript lines?](youtube-most-replayed-timestamps-with-transcript.md)
 - [youtube-transcript-api raises RequestBlocked or IpBlocked on a server: three ways to fix it](youtube-transcript-api-requestblocked.md)
 
 ## TikTok
@@ -306,6 +307,10 @@ Each page says first whether it can be done and what it costs, then gives the en
 
 - [URL to Markdown API: web pages as text an AI can read](url-to-markdown-api.md)
 - [Website screenshot API: a full page from a URL](website-screenshot-api.md)
+
+## 1688
+
+- [How do I match a 1688 factory profile to its live product catalog?](1688-factory-profile-catalog-match.md)
 
 ## Baidu
 

@@ -1,7 +1,9 @@
 # Objects
 
-41 objects make up every DataXAPI response: each page has its fields, what each field is on every platform, and the endpoints that return it. DataXAPI's endpoints are from $0.0003 a call, and a failed call is not charged.
+43 objects make up every DataXAPI response: each page has its fields, what each field is on every platform, and the endpoints that return it. DataXAPI's endpoints are from $0.0003 a call, and a failed call is not charged.
 
+- [Group-buy offer object](https://dataxapi.com/docs/objects/group_offer.md)
+- [Subsidy status object](https://dataxapi.com/docs/objects/subsidy_status.md)
 - [Post object](https://dataxapi.com/docs/objects/post.md)
 - [Comment object](https://dataxapi.com/docs/objects/comment.md)
 - [Account object](https://dataxapi.com/docs/objects/account.md)
@@ -46,4 +48,4 @@
 
 ---
 
-Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/docs/objects/)
+Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/docs/objects/)

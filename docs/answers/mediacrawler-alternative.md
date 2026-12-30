@@ -1,6 +1,6 @@
 # MediaCrawler gets blocked on Xiaohongshu with status 461: what do I switch to?
 
-461 is what Xiaohongshu returns when it stops a request; MediaCrawler's author says it generally means you were blocked, so a newer version may not fix it. To run on a schedule or inside a product, switch to a data API: no account, cookie or proxy, at $0.02 a page of search. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+461 is what Xiaohongshu returns when it stops a request; MediaCrawler's author says it generally means you were blocked, so a newer version may not fix it. To run on a schedule or inside a product, switch to a data API: no account, cookie or proxy, at $0.02 a page of search. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -101,4 +101,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/mediacrawler-alternative/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/mediacrawler-alternative/

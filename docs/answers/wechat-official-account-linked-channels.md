@@ -1,6 +1,6 @@
 # Which WeChat Channels account is linked to an Official Account? Watching both together
 
-1 call: wechat_mp.accounts.get with the account's original ID, at $0.02; in the full view, ext.channels_id is the linked Channels account, which the Channels profile and videos endpoints take as it is, so one brand's articles and videos can be read side by side. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+1 call: wechat_mp.accounts.get with the account's original ID, at $0.02; in the full view, ext.channels_id is the linked Channels account, which the Channels profile and videos endpoints take as it is, so one brand's articles and videos can be read side by side. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -73,4 +73,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/wechat-official-account-linked-channels/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/wechat-official-account-linked-channels/

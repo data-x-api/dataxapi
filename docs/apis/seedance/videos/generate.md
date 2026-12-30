@@ -233,7 +233,7 @@ One object per call: there is nothing to page.
 | Example settings version=2_6 resolution=720p seconds=4 | $1.01088 |
 | The most one call can cost | $30.3264 (highest price for one output across all settings) |
 
-Prices as read 2026-12-29 06:21 UTC, under price book 192, in effect since 2026-12-28 09:47 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -509,7 +509,7 @@ Or paste this to any AI:
 
 Part of DataXAPI's AI images and video data. The same key also works for: Social media, Creators, Ads, E-commerce, Web search and scraping, SEO and website traffic, AI search and GEO, Apps and reviews, Jobs and real estate.
 
-The same thing on other platforms: [Wan video API](https://dataxapi.com/apis/wan/videos/generate/), [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate/), [MAGI-2 video API](https://dataxapi.com/apis/magi/videos/generate/), [PixVerse API](https://dataxapi.com/apis/pixverse/videos/generate/), [Kling API](https://dataxapi.com/apis/kling/videos/generate/)
+The same thing on other platforms: [Wan video API](https://dataxapi.com/apis/wan/videos/generate/), [Hailuo video API](https://dataxapi.com/apis/hailuo/videos/generate/), [MAGI-2 video API](https://dataxapi.com/apis/magi/videos/generate/), [Grok Video 1.5 Lite API](https://dataxapi.com/apis/grok/videos/generate/), [PixVerse API](https://dataxapi.com/apis/pixverse/videos/generate/), [Kling API](https://dataxapi.com/apis/kling/videos/generate/)
 
 More AI images and video data on other platforms: [GPT Image API](https://dataxapi.com/apis/gpt_image/images/generate/), [Nano Banana API](https://dataxapi.com/apis/nano_banana/images/generate/), [Seedream API](https://dataxapi.com/apis/seedream/images/generate/)
 
@@ -529,4 +529,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-29 06:21 UTC. Catalog revision 567d45f03acc203c. [HTML version](https://dataxapi.com/apis/seedance/videos/generate/)
+Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/seedance/videos/generate/)

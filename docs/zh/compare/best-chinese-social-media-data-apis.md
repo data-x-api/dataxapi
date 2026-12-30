@@ -24,7 +24,7 @@
 
 **抖音，要星图和[巨量算数接口](../apis/douyin/index/keywords/history.md)（[在线查询](https://dataxapi.com/zh/tools/douyin-index/?ref=gh-answers)）**：DataXAPI，50 多个抖音接口，其中星图十几个、巨量算数 10 个。Qovia、红狐、SocQ、SocialCrawl、Scavio 都没列巨量算数。
 
-**小红书，要蒲公英博主数据**：DataXAPI，30 多个小红书接口，其中蒲公英十几个，比另外 7 家列出的都多。
+**小红书，要蒲公英博主数据**：DataXAPI，40 多个小红书接口，其中蒲公英十几个，比另外 7 家列出的都多。
 
 **在 ChatGPT 或 Claude 里用**：DataXAPI 一个远程 MCP 地址接所有平台，ChatGPT 和 Claude 用 OAuth 登录就能连，不用填 Key。
 
@@ -62,7 +62,7 @@
 
 ## 公众号、视频号、搜一搜，哪家都能取？
 
-这 8 家里只有 DataXAPI 三样都列了：公众号 10 个接口、视频号十几个、搜一搜 7 个。Qovia、红狐列了公众号和视频号；7 家都没列出搜一搜（2026-11-20）。
+这 8 家里只有 DataXAPI 三样都列了：公众号十几个接口、视频号十几个、搜一搜 7 个。Qovia、红狐列了公众号和视频号；7 家都没列出搜一搜（2026-11-20）。
 
 文章的阅读、点赞、转发用 wechat_mp.articles.metrics 取，是调用当下的数（一篇 $0.02）；全文用 wechat_mp.articles.get；一个号的文章列表用 wechat_mp.accounts.articles.list（一页 $0.02）。红狐的公开接口标 T+1，它优质库的公众号作品列表发布时间最早到 2026-04-01（对方页面，2026-11-20）。
 
@@ -72,7 +72,7 @@ DataXAPI 两样都有：星图十几个接口（找达人、报价、粉丝画�
 
 ## 小红书：哪家有蒲公英博主数据？
 
-DataXAPI 小红书 30 多个接口里有十几个蒲公英：找博主、博主资料、粉丝画像、粉丝走势、报价和投放成本、博主笔记、热门笔记、关键词指数。Qovia 列得更少；红狐的蒲公英标着下线；SocQ、SocialCrawl、Scavio 没列（2026-11-20）。
+DataXAPI 小红书 40 多个接口里有十几个蒲公英：找博主、博主资料、粉丝画像、粉丝走势、报价和投放成本、博主笔记、热门笔记、关键词指数。Qovia 列得更少；红狐的蒲公英标着下线；SocQ、SocialCrawl、Scavio 没列（2026-11-20）。
 
 ## 数据是调用时现取，还是隔天的（T+1）？
 
@@ -175,4 +175,4 @@ npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/best-chinese-social-media-data-apis/
+价格是 2026-12-30 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/best-chinese-social-media-data-apis/

@@ -1,8 +1,8 @@
 # DataXAPI：全部接口
 
-> 525 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
+> 546 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision 1de0c4eb5998179e, price book 192。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision 25282316053e765a, price book 196。英文版：https://dataxapi.com/llms-full.txt
 
 异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
 
@@ -57,6 +57,8 @@
 - [抖音同款音乐作品](https://dataxapi.com/zh/apis/douyin/tracks/videos/list.md) `GET /v1/douyin/tracks/videos/list` $0.002 一次。用音乐编号列出用了这段音乐的抖音视频和图文：文案、作者、点赞、评论、收藏和分享数。
 - [抖音 AI 搜索回答](https://dataxapi.com/zh/apis/douyin/ai_search/get.md) `POST /v1/douyin/ai_search/get` $0.03036 一次，要整屏截图另加 $0.02292，深度思考另加 $0.02292，拿到才加。把问题交给抖音的 AI 搜索，取回回答全文，回答里列出的抖音视频一并给出来源链接。可选31 个省级地区、深度思考、整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。
 - [抖音热词上榜历史](https://dataxapi.com/zh/apis/douyin/trends/history/list.md) `GET /v1/douyin/trends/history/list` $0.002 一次。回看最近 1 至 168 小时的热词，默认 24 小时。每次最多 300 个词，给出首末上榜时间、采样次数和峰值，长时段可能不全。空结果不收费。
+- [抖音热门视频评论关键词](https://dataxapi.com/zh/apis/douyin/videos/comment_keywords/list.md) `GET /v1/douyin/videos/comment_keywords/list` $0.0025 一次。查一条热门视频的评论分词与权重，用权重比较话题热度，不把它当作评论条数。
+- [抖音热门视频点赞者省份分布](https://dataxapi.com/zh/apis/douyin/videos/like_provinces/list.md) `GET /v1/douyin/videos/like_provinces/list` $0.003 一次。查一条热门视频的点赞者省份分布，按 0 到 1 的比率返回，0.099876 约为 9.99%。
 - [抖音批量作品详情](https://dataxapi.com/zh/apis/douyin/videos/batch/get.md) `POST /v1/douyin/videos/batch/get` 按返回条数 $0.00115 一条，每次最少 $0.0015、最多 $0.023。一次查最多 20 条视频或图文的作者和互动数据，逐个标明结果。只按成功的不同作品收费，有单次最低价。
 - [抖音批量作者资料](https://dataxapi.com/zh/apis/douyin/users/batch/get.md) `POST /v1/douyin/users/batch/get` 按返回条数 $0.00115 一条，每次最少 $0.0015、最多 $0.023。一次查最多 20 位作者的资料和粉丝数，逐个标明结果。只按成功的不同作者收费，有单次最低价。
 - [抖音用户视频（备用版）](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list.md) `GET /v1/douyin/backup/users/videos/list` $0.03 一次。抖音用户视频的备用版，原接口取不到时改调：参数和返回相同，价格更高。
@@ -265,6 +267,8 @@
 - [微博按时间搜索](https://dataxapi.com/zh/apis/weibo/posts/timerange/search.md) `GET /v1/weibo/posts/timerange/search` $0.03 一次。按关键词和起止时间搜微博，可以查 2018 年以来的某段时间：正文（长微博给全文）、作者、发布时间、点赞、评论、转发数、图片、话题。可以按时间或热度排。
 - [微博视频和图片下载地址](https://dataxapi.com/zh/apis/weibo/posts/media/get.md) `GET /v1/weibo/posts/media/get` $0.002 一次。给一条微博的编号、链接或分享文字，返回视频的各档清晰度（到 4K 的有几档给几档，带宽高、码率、大小、是否带水印和过期时间）、封面，或者每张图片的最大尺寸地址；只对视频微博和图片微博，纯文字的按没有文件返回。地址不用带请求头，过期了再调一次即可。
 - [微博智搜回答与视频](https://dataxapi.com/zh/apis/weibo/ai_search/get.md) `POST /v1/weibo/ai_search/get` $0.02292 一次，要整屏截图另加 $0.02292，拿到才加。取微博智搜的回答、引用来源和相关视频，查看推荐了哪些内容。可选整屏截图或仅提到品牌时截图。
+- [微博热搜历史快照](https://dataxapi.com/zh/apis/weibo/trends/snapshot/list.md) `GET /v1/weibo/trends/snapshot/list` $0.003 一次。查近 30 天指定时间前最近一榜，约每 2 分钟记录一次，返回实际快照时间、榜位、热度和标签，一次最多 50 条。
+- [微博每日热搜明细](https://dataxapi.com/zh/apis/weibo/trends/daily/list.md) `GET /v1/weibo/trends/daily/list` $0.004 一次。按日取热搜词、峰值、最高名次、首末上榜时间和累计在榜分钟，每页 50 条，最多 10 页。
 - [微博热搜榜（备用版）](https://dataxapi.com/zh/apis/weibo/backup/trends/list.md) `GET /v1/weibo/backup/trends/list` $0.03 一次。微博热搜榜的备用版，原接口取不到时改调：参数和返回相同，价格更高。
 
 ## 小红书
@@ -306,6 +310,11 @@
 - [小红书点点网页版回答](https://dataxapi.com/zh/apis/xiaohongshu/diandian/get.md) `POST /v1/xiaohongshu/diandian/get` $0.12684 一次。把问题发给网页版小红书点点，取回回答全文和它引用的小红书笔记。官方分享链接拿到才给。
 - [小红书点点 App 回答](https://dataxapi.com/zh/apis/xiaohongshu/app/diandian/get.md) `POST /v1/xiaohongshu/app/diandian/get` $0.25356 一次，要整屏截图另加 $0.02292，拿到才加。把问题发给小红书点点的手机 App 端，取回回答全文和它引用的小红书笔记。可选整屏截图或仅提到品牌时截图。用登录账号采集，回答可能受账号习惯影响。
 - [小红书点点网页版回答与截图](https://dataxapi.com/zh/apis/xiaohongshu/web/diandian/get.md) `POST /v1/xiaohongshu/web/diandian/get` $0.25356 一次，要整屏截图另加 $0.02292，拿到才加。取网页版小红书点点的回答和来源，查看引用笔记的标题和摘要。可选整屏截图或仅提到品牌时截图。
+- [小红书店铺详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/get.md) `GET /v1/xiaohongshu/shop/sellers/get` $0.045 一次。用商城商品搜索或详情里的 shop.id 查店名、累计售出件数、粉丝和评分，按店计费。
+- [小红书店铺在售商品](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/products/list.md) `GET /v1/xiaohongshu/shop/sellers/products/list` $0.045 一次。按店铺编号取一页商品，分开给商品组和规格号、原展示价、券后展示价及销量，按综合排序，续页沿用同一店号和游标。
+- [小红书蒲公英关键词大盘](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/metrics.md) `GET /v1/xiaohongshu/pgy/keywords/metrics` $0.045 一次。查一个词的搜索指数、搜索人数、笔记数、总曝光与阅读，30 天环比直接读百分数，标签描述合作博主的内容类目和人设。
+- [小红书蒲公英直播买手搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/live_creators/search.md) `GET /v1/xiaohongshu/pgy/live_creators/search` $0.045 一次。按昵称找直播买手，返回达人编号、品类、开播计划、预约与选品进度、佣金要求和销售档位，每页最多 20 人，游标最多续至第 250 页。
+- [小红书低粉黑马爆文榜](https://dataxapi.com/zh/apis/xiaohongshu/notes/breakout/list.md) `GET /v1/xiaohongshu/notes/breakout/list` $0.015 一次。按类目和榜日取最多 50 篇低粉高互动笔记，带作者粉丝数、总互动、点赞和收藏展示值，可查昨天及历史榜。
 
 ## YouTube
 
@@ -321,6 +330,7 @@
 - [YouTube 帖子详情](https://dataxapi.com/zh/apis/youtube/posts/get.md) `GET /v1/youtube/posts/get` $0.002 一次。按帖子编号或链接取一条 YouTube 频道帖子（原“社区”帖）：正文、频道、图片、点赞数、附带的视频。
 - [YouTube Shorts 搜索](https://dataxapi.com/zh/apis/youtube/shorts/search.md) `GET /v1/youtube/shorts/search` $0.002 一次。按关键词只搜 YouTube Shorts 短视频：标题、播放量和链接，一次最多 50 条，可翻页。
 - [YouTube 视频音频文件地址](https://dataxapi.com/zh/apis/youtube/videos/media/get.md) `GET /v1/youtube/videos/media/get` $0.0015 一次。用视频编号取 YouTube 视频每一档画质和音频的文件地址、分辨率、码率、大小和过期时间。
+- [YouTube 视频回看热度曲线](https://dataxapi.com/zh/apis/youtube/videos/replays/list.md) `GET /v1/youtube/videos/replays/list` $0.003 一次。按视频编号取约 100 段回看曲线，给每段起点、时长（毫秒）与相对强度，可对齐字幕定位高能片段，强度不代表人数。
 
 ## 微信视频号
 
@@ -364,6 +374,7 @@
 - [微信公众号评论回复](https://dataxapi.com/zh/apis/wechat_mp/comments/replies/list.md) `GET /v1/wechat_mp/comments/replies/list` $0.02 一次。按评论编号和文章链接取公众号文章一条评论下面的回复：正文、回复者、点赞数、发布时间、IP 属地、回复的是哪一条。只给前面的一批，不翻页。
 - [微信公众号账号搜索](https://dataxapi.com/zh/apis/wechat_mp/accounts/search.md) `GET /v1/wechat_mp/accounts/search` 按返回条数 $0.05635 一条，每次最少 $0.06、最多 $0.84525。按名字或关键词找公众号，最像的排前面：原始编号、微信号、名称、头像、主体名称，和第三方数据库的预估活跃粉丝、头条平均阅读和点赞、每周发文数（估计值，非官方，可能滞后数月）。按条计费，limit 定条数（默认 5，最多 15）。只要编号不要估计值，用按次计费的 wechat.accounts.search 更省。
 - [微信公众号主体信息](https://dataxapi.com/zh/apis/wechat_mp/accounts/owner/get.md) `GET /v1/wechat_mp/accounts/owner/get` $0.1 一次。按公众号原始编号取它的主体（背后的公司、机构或个人）：名称、类型、登记证照号码、国家或地区、认证状态、种类和日期，以及公众号的注册日期、授权过的第三方服务商。
+- [微信公众号十万加爆款文章榜](https://dataxapi.com/zh/apis/wechat_mp/articles/top_reads/list.md) `GET /v1/wechat_mp/articles/top_reads/list` $0.012 一次。取一个类目一天的十万加文章，最多 50 篇，含摘要、账号、点赞、在看、转发和原文入口，10w+ 表示阅读下限。
 
 ## Reddit
 
@@ -433,6 +444,7 @@
 ## 阿里巴巴国际站
 
 - [阿里巴巴国际站商品搜索](https://dataxapi.com/zh/apis/alibaba/products/search.md) `GET /v1/alibaba/products/search` $0.002 一次。按关键词搜阿里巴巴国际站（Alibaba.com）货源，看报价、厂家和图片，一次最多 25 个，加 view=full 带起订量。
+- [阿里巴巴国际站商品详情](https://dataxapi.com/zh/apis/alibaba/products/get.md) `GET /v1/alibaba/products/get` $0.002 一次。传国际站搜索返回的商品编号或链接，查阶梯价或规格选项、起订量、单位、币种、发货地、备货天数和图视频，报价不含目的地运费。
 
 ## 1688
 
@@ -440,6 +452,9 @@
 - [1688 以图搜货](https://dataxapi.com/zh/apis/alibaba_1688/products/image/search.md) `POST /v1/alibaba_1688/products/image/search` $0.015 一次。用一张商品图的链接在 1688 找相似货源，返回最相近的 5 个：价格、店铺和货号，有起订量时加 view=full 查看。
 - [1688 商品评价](https://dataxapi.com/zh/apis/alibaba_1688/products/reviews/list.md) `GET /v1/alibaba_1688/products/reviews/list` $0.015 一次。用 1688 货号或链接取买家评价：正文、星级、购买的规格和发表时间。
 - [1688 货源搜索](https://dataxapi.com/zh/apis/alibaba_1688/products/search.md) `GET /v1/alibaba_1688/products/search` $0.002 一次。按关键词搜 1688 货源，一页最多 60 个，含人民币价格、店铺和货号，同一货号只出现一次，加 view=full 带起订量。
+- [1688 源头工厂搜索](https://dataxapi.com/zh/apis/alibaba_1688/factories/search.md) `GET /v1/alibaba_1688/factories/search` $0.02 一次。按产品关键词找源头工厂，返回店名、工厂会员号、所在地、主营和推广标记，每次一页约 20 家，保留原始顺序。
+- [1688 工厂资质档案](https://dataxapi.com/zh/apis/alibaba_1688/factories/get.md) `GET /v1/alibaba_1688/factories/get` $0.003 一次。用会员编号核对一家店的工厂标记、成立日、诚信通年限、员工、面积、产线设备、加工方式、年交易额档位和起订量。
+- [1688 工厂在售商品](https://dataxapi.com/zh/apis/alibaba_1688/factories/products/list.md) `GET /v1/alibaba_1688/factories/products/list` $0.015 一次。按工厂会员号取一页在售商品，约 20 件，带起订量、单位、阶梯价和图片，用 id 直接查 1688 商品详情。
 
 ## 速卖通
 
@@ -563,6 +578,8 @@
 - [Google 搜索结果整页（SERP）](https://dataxapi.com/zh/apis/google_search/full/results/search.md) `GET /v1/google_search/full/results/search` $0.00138 一次。一次取 Google 美国搜索结果整页：自然结果和名次，加上大家还在问、相关搜索、视频和商品。
 - [Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list.md) `POST /v1/google_search/links/list` $0.00018 一次。把最多 20 个 Google 跳转链接一次还原成真正的网址。
 - [Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get.md) `POST /v1/google_search/keywords/volume/get` $0.162 一次。一次查最多 1,000 个词在美国 Google 的月搜索量，附逐月数据。
+- [Google 实时突发热词](https://dataxapi.com/zh/apis/google_search/keywords/trending/list.md) `GET /v1/google_search/keywords/trending/list` $0.004 一次。按国家和时间窗口查 Google 突发热词、搜索量、增长百分比、开始时间、活跃状态和相关搜索，按地区和窗口计一次。
+- [Google 趋势飙升关联词](https://dataxapi.com/zh/apis/google_search/keywords/rising/list.md) `GET /v1/google_search/keywords/rising/list` $0.004 一次。按关键词、国家和窗口取热门与飙升关联词，各最多 25 条，top 给相对分，最高 100，rising 给增长百分比。
 - [Google 购物搜索](https://dataxapi.com/zh/apis/google_search/products/search.md) `GET /v1/google_search/products/search` $0.001 一次。按关键词搜 Google 购物，返回各家店的商品标题、现价和原价、店铺、评分和评价数、图片和链接，可选 18 个国家，一次最多 10 个，适合比价。
 - [Google 视频搜索](https://dataxapi.com/zh/apis/google_search/videos/search.md) `GET /v1/google_search/videos/search` $0.0015 一次。按关键词搜 Google 视频，返回 YouTube、Facebook 和新闻网站等各处视频的标题、链接、名次和简介，可只看最近一天、一周或一年，一次 10 条。
 - [Google 以图搜图](https://dataxapi.com/zh/apis/google_search/lens/search.md) `GET /v1/google_search/lens/search` $0.0015 一次。给一张图片的网址，用 Google Lens 找到网上相同和相似的图片，以及它们出现在哪些网页，一次最多 60 条。适合查盗图、找图片出处和同款。
@@ -671,6 +688,7 @@
 - [千问网页版回答与引用](https://dataxapi.com/zh/apis/qwen/answers/get.md) `POST /v1/qwen/answers/get` $0.0075 一次。把问题发给网页版千问，取回回答全文、引用网页和搜索词。
 - [千问 App 回答与引用](https://dataxapi.com/zh/apis/qwen/app/answers/get.md) `POST /v1/qwen/app/answers/get` $0.02292 一次，要整屏截图另加 $0.02292，拿到才加。把问题发给千问的手机 App 端，取回用户看到的回答全文和引用的网页。可选整屏截图或仅提到品牌时截图。用登录账号采集，回答可能受账号习惯影响。
 - [千问网页版回答与截图](https://dataxapi.com/zh/apis/qwen/web/answers/get.md) `POST /v1/qwen/web/answers/get` $0.02292 一次，要整屏截图另加 $0.02292，深度思考另加 $0.02292，拿到才加。查看指定省份的千问网页回答、检索词和引用来源。可选31 个省级地区、深度思考、整屏截图或仅提到品牌时截图。
+- [千问购物问答与商品卡](https://dataxapi.com/zh/apis/qwen/shopping/get.md) `POST /v1/qwen/shopping/get` $0.06 一次。按问题取千问完整导购回答和实际推荐的商品卡，含商品编号、店名、标价、销量展示值和原始顺位。
 
 ## 文心
 
@@ -739,6 +757,7 @@
 ## Grok
 
 - [Grok 网页版回答与来源](https://dataxapi.com/zh/apis/grok/answers/get.md) `POST /v1/grok/answers/get` $0.00522 一次，要整屏截图另加 $0.0006，拿到才加。查看 Grok 用了哪些检索词、列了哪些来源，连同回答全文和推荐追问一起取回。可选国家、整屏截图。
+- [Grok Video 1.5 Lite 视频生成](https://dataxapi.com/zh/apis/grok/videos/generate.md) `POST /v1/grok/videos/generate` $0.0300/秒起。示例规格 version=1_5_lite resolution=720p seconds=5 (X-Max-Price: 0.15)。上传一张 720×1280 PNG 作首帧，生成 5 秒 720p 竖片。声音由模型决定。
 
 ## Kimi
 
@@ -771,6 +790,11 @@
 ## Upwork
 
 - [Upwork 外包项目搜索](https://dataxapi.com/zh/apis/upwork/jobs/search.md) `GET /v1/upwork/jobs/search` $0.003 一次。按关键词和合同类型查外包项目，返回发布时间及可用的预算或时薪。每页最多 20 个，按整页交付和计费，空页免费。跨页不保证按时间排序。
+
+## 拼多多
+
+- [拼多多商品搜索](https://dataxapi.com/zh/apis/pinduoduo/products/search.md) `GET /v1/pinduoduo/products/search` $0.012 一次。按关键词搜一页约 20 件商品，分开返回拼单价、券后展示价、销量原文、展示销量与估算标记，可用商品号批查百亿补贴。
+- [拼多多百亿补贴批量查询](https://dataxapi.com/zh/apis/pinduoduo/products/subsidy/list.md) `POST /v1/pinduoduo/products/subsidy/list` $0.012 一次。每批查 1 至 50 个商品号是否在当前百亿补贴池，按首次出现顺序去重，每个不同编号返回一项，整批计费，不存在的商品号也标为 false。
 
 ## 即梦图片
 

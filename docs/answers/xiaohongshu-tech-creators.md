@@ -1,6 +1,6 @@
 # How to shortlist Xiaohongshu tech and gadget creators in bulk
 
-1 search, 20 creators a page: xiaohongshu.pgy.creators.search with category=科技数码 (or 移动数码, 玩机攻略), industry=electronics and ranges of followers and rate, at $0.04 a page. 数码 alone is not one of PGY's categories and is refused with a 400. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+1 search, 20 creators a page: xiaohongshu.pgy.creators.search with category=科技数码 (or 移动数码, 玩机攻略), industry=electronics and ranges of followers and rate, at $0.04 a page. 数码 alone is not one of PGY's categories and is refused with a 400. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -59,4 +59,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/xiaohongshu-tech-creators/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/xiaohongshu-tech-creators/

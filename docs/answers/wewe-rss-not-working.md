@@ -1,6 +1,6 @@
 # wewe-rss has stopped working: what now?
 
-First look at the account's state in wewe-rss: 失效 means the WeRead login lapsed and needs a new scan. But its repository was archived on 2026-05-11, so no fix is coming from it. To stop tending it, read the same accounts with a data API: no WeRead account and no scan, at $0.02 an account each time you check. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+First look at the account's state in wewe-rss: 失效 means the WeRead login lapsed and needs a new scan. But its repository was archived on 2026-05-11, so no fix is coming from it. To stop tending it, read the same accounts with a data API: no WeRead account and no scan, at $0.02 an account each time you check. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -81,4 +81,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/wewe-rss-not-working/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/wewe-rss-not-working/

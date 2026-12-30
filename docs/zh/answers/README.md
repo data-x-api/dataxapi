@@ -1,4 +1,4 @@
-# 常见问题：252 个，按平台找
+# 常见问题：255 个，按平台找
 
 每篇先回答能不能做、多少钱，再给接口和能直接跑的命令；录过返回的，附上返回样例。要带脚本的完整做法看[按任务找教程](../guides/README.md)，要按数据类型找看[数据类型](../data-types/README.md)。
 
@@ -125,6 +125,7 @@
 - [小红书爬虫总被封，自己维护和按次调用各要花多少](xiaohongshu-scraper-blocked-cost.md)
 - [小红书怎么搜最近一周评论最多、收藏最多的笔记？只看视频或图文](xiaohongshu-search-most-comments-favorites.md)
 - [小红书笔记搜索排名怎么批量查](xiaohongshu-search-rank-tracking.md)
+- [小红书怎么从一个商品查到同店货盘，比较规格和券后价？](xiaohongshu-shop-inventory-sku-prices.md)
 - [小红书“外溢进店单价”是什么，怎么查？](xiaohongshu-spillover-store-visit-cost.md)
 - [小红书合作笔记的结案数据（曝光、阅读、涨粉）怎么用 API 取？](xiaohongshu-sponsored-note-campaign-report.md)
 - [小红书报备的品牌合作笔记怎么识别？](xiaohongshu-sponsored-note-detection.md)
@@ -151,6 +152,7 @@
 - [怎么每天自动看抖音同行发了什么：新视频、涨得快的那条，推到飞书](douyin-competitor-monitor-daily.md)
 - [怎么把一个抖音博主所有视频的口播文案批量提取出来：四种做法和 50 条的总价](douyin-creator-videos-transcripts-bulk.md)
 - [抖音热点数据怎么用程序拉](douyin-hot-topics-by-program.md)
+- [抖音热门视频的评论热词和点赞者省份怎么一起查？](douyin-hot-video-comment-words-liker-provinces.md)
 - [抖音上搜某个词的都是什么人？关键词人群画像（年龄、性别、地域、兴趣、TGI）怎么查](douyin-keyword-audience.md)
 - [抖音低粉爆款怎么找？能批量拉吗](douyin-low-fan-viral-videos.md)
 - [抖音 MCP：在 Claude、Cursor 里查抖音视频和评论](douyin-mcp.md)
@@ -340,6 +342,10 @@
 ## Meta 广告库
 
 - [Meta 广告库 API：按关键词搜广告、查一个 Facebook 主页投的全部广告](meta-ad-library-api.md)
+
+## 拼多多
+
+- [怎么批量核对拼多多百亿补贴，区分拼单价和券后价？](pinduoduo-group-price-subsidy-batch.md)
 
 ## 淘宝
 

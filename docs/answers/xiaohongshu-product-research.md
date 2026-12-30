@@ -1,6 +1,6 @@
 # How do I research products to sell on Xiaohongshu: what sells and what buyers say?
 
-1 category word comes to about $0.14: xiaohongshu.shop.products.search gives products with price and units sold, xiaohongshu.shop.products.reviews.list gives what buyers said of the first 5, and xiaohongshu.notes.search shows the notes around that word. All at $0.02 a call. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+1 category word comes to about $0.14: xiaohongshu.shop.products.search gives products with price and units sold, xiaohongshu.shop.products.reviews.list gives what buyers said of the first 5, and xiaohongshu.notes.search shows the notes around that word. All at $0.02 a call. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -83,4 +83,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/xiaohongshu-product-research/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/xiaohongshu-product-research/

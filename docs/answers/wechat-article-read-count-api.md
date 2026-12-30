@@ -1,6 +1,6 @@
 # Is there an API for a WeChat article's read count? Reads, likes, recommends and shares by its link
 
-1 call an article: wechat_mp.articles.metrics takes the article's long link and gives its reads, likes, recommends, shares, saves and comments as they are now, at $0.02 an article; it works on anyone's account, with no login. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+1 call an article: wechat_mp.articles.metrics takes the article's long link and gives its reads, likes, recommends, shares, saves and comments as they are now, at $0.02 an article; it works on anyone's account, with no login. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -101,4 +101,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/wechat-article-read-count-api/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/wechat-article-read-count-api/

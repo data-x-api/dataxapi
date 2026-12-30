@@ -1,6 +1,6 @@
 # Xiaohongshu Shop API (小红书商城)
 
-3 endpoints read Xiaohongshu Shop (小红书商城): product search, product details, buyer reviews. $0.0200 a call. No Xiaohongshu login and no cookie; a failed call is free.
+5 endpoints read Xiaohongshu Shop (小红书商城): product search, product details, buyer reviews. From $0.0200 a call. No Xiaohongshu login and no cookie; a failed call is free.
 
 Also known as: 小红书商品, 小红书电商, xhs shop, rednote shop
 
@@ -15,13 +15,15 @@ The answers are the same Product and Review objects as TikTok Shop's. A product'
 - **Search card or product page**: A search result has the title as its card words it and one picture. The detail has the page's title, every picture, the description, the rating and the number of reviews.
 - **Review time as shown**: A review's time comes only as the app shows it, in `ext.date_shown`: a date, a month and a day without the year, or how long ago. There is no `published_at`.
 
-## The 3 endpoints
+## The 5 endpoints
 
 | Endpoint | Request | Returns | Price |
 | --- | --- | --- | --- |
 | [Xiaohongshu product search](https://dataxapi.com/apis/xiaohongshu/shop/products/search.md) | `GET /v1/xiaohongshu/shop/products/search` | Product list | $0.0200 / call |
 | [Xiaohongshu product detail](https://dataxapi.com/apis/xiaohongshu/shop/products/get.md) | `GET /v1/xiaohongshu/shop/products/get` | Product | $0.0200 / call |
 | [Xiaohongshu product reviews](https://dataxapi.com/apis/xiaohongshu/shop/products/reviews/list.md) | `GET /v1/xiaohongshu/shop/products/reviews/list` | Review list | $0.0200 / call |
+| [Xiaohongshu storefront profile](https://dataxapi.com/apis/xiaohongshu/shop/sellers/get.md) | `GET /v1/xiaohongshu/shop/sellers/get` | Shop overview | $0.0450 / call |
+| [Xiaohongshu shop inventory](https://dataxapi.com/apis/xiaohongshu/shop/sellers/products/list.md) | `GET /v1/xiaohongshu/shop/sellers/products/list` | Shop listing list | $0.0450 / call |
 
 ## A typical use, with its bill
 
@@ -42,7 +44,7 @@ The answers are the same Product and Review objects as TikTok Shop's. A product'
 
 ### How much does it cost?
 
-Per call, no subscription. All 3 endpoints cost $0.0200 a call. You are charged when data comes back; a failed call costs nothing.
+Per call, no subscription. From $0.0200 a call; each endpoint's page shows its own price. You are charged when data comes back; a failed call costs nothing.
 
 ### How many reviews can I read?
 
@@ -76,4 +78,4 @@ No. You hold one DataXAPI key: no Xiaohongshu login, no cookie, no advertiser ac
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/apis/xiaohongshu/shop/)
+Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/xiaohongshu/shop/)

@@ -1,6 +1,6 @@
 # Do Chanmama, Qiangua and Newrank have APIs? What if I want the raw data?
 
-Each differs. Chanmama has an API key gateway, with data rights tied to your membership. Newrank lists custom APIs among its added services. On Qiangua's site we found no public API documents. All three mainly give worked-out rankings and analysis. To read the platforms' own content from code on a schedule, use a per-call data API, such as Xiaohongshu search at $0.02 a page. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+Each differs. Chanmama has an API key gateway, with data rights tied to your membership. Newrank lists custom APIs among its added services. On Qiangua's site we found no public API documents. All three mainly give worked-out rankings and analysis. To read the platforms' own content from code on a schedule, use a per-call data API, such as Xiaohongshu search at $0.02 a page. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -103,4 +103,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/chanmama-qiangua-newrank-api/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/chanmama-qiangua-newrank-api/

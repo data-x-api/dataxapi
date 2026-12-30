@@ -1,10 +1,10 @@
 # Douyin API
 
-54 endpoints read Douyin: videos, hashtags, users, comments, trends, keywords, trend-index, Xingtu. From $0.0015 a call. No Douyin login and no cookie; a failed call is free.
+56 endpoints read Douyin: videos, hashtags, users, comments, trends, keywords, trend-index, Xingtu. From $0.0015 a call. No Douyin login and no cookie; a failed call is free.
 
-> 54 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 56 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192.
+Generated from catalog revision 25282316053e765a, price book 196.
 
 ## Common starting points
 
@@ -455,6 +455,24 @@ Look back 1 to 168 hours (default 24) for first and last sightings, sample count
 - Request: `GET /v1/douyin/trends/history/list`
 - Parameters: `board`, `hours`, `view`, `fields`
 - Whole contract: https://dataxapi.com/apis/douyin/trends/history/list.md
+
+## douyin.videos.comment_keywords.list
+
+Rank comment keywords on a hot video by relative weight, from $0.0025 per call with no charge for failures.
+
+- Name: Douyin hot video comment keywords API
+- Request: `GET /v1/douyin/videos/comment_keywords/list`
+- Parameters: `id` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/douyin/videos/comment_keywords/list.md
+
+## douyin.videos.like_provinces.list
+
+Get provincial shares of likes on one hot video, from $0.0030 per call with no charge for failures.
+
+- Name: Douyin hot video likes by province API
+- Request: `GET /v1/douyin/videos/like_provinces/list`
+- Parameters: `id` (required), `view`, `fields`
+- Whole contract: https://dataxapi.com/apis/douyin/videos/like_provinces/list.md
 
 ## douyin.videos.batch.get
 

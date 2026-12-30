@@ -1,6 +1,6 @@
 # Creator rate and audience APIs: Douyin Xingtu and Xiaohongshu PGY
 
-Find creators by conditions and read their rates, audience, recent work and cost per view: DataXAPI has 27 such endpoints on 2 platforms, from $0.002 a call. One key for all of them, no login to any platform, errors are not charged, and a new account has a free trial with no card. People use them to shortlist creators in bulk, compare rates and check the quality of their followers.
+Find creators by conditions and read their rates, audience, recent work and cost per view: DataXAPI has 29 such endpoints on 2 platforms, from $0.002 a call. One key for all of them, no login to any platform, errors are not charged, and a new account has a free trial with no card. People use them to shortlist creators in bulk, compare rates and check the quality of their followers.
 
 ## All endpoints and prices
 
@@ -21,6 +21,8 @@ Find creators by conditions and read their rates, audience, recent work and cost
 | Xiaohongshu (RedNote) | [Xiaohongshu PGY creator core figures history](../apis/xiaohongshu/pgy/creators/costs/history.md) | `xiaohongshu.pgy.creators.costs.history` | $0.04 a call |
 | Xiaohongshu (RedNote) | [Xiaohongshu PGY note metrics](../apis/xiaohongshu/pgy/notes/get.md) | `xiaohongshu.pgy.notes.get` | $0.04 a call |
 | Xiaohongshu (RedNote) | [Xiaohongshu PGY content search](../apis/xiaohongshu/pgy/posts/search.md) | `xiaohongshu.pgy.posts.search` | $0.035 a call |
+| Xiaohongshu (RedNote) | [Xiaohongshu PGY keyword overview](../apis/xiaohongshu/pgy/keywords/metrics.md) | `xiaohongshu.pgy.keywords.metrics` | $0.045 a call |
+| Xiaohongshu (RedNote) | [Xiaohongshu livestream buyer search](../apis/xiaohongshu/pgy/live_creators/search.md) | `xiaohongshu.pgy.live_creators.search` | $0.045 a call |
 | Douyin | [Douyin Xingtu creator rate card](../apis/douyin/xingtu/creators/rates/get.md) | `douyin.xingtu.creators.rates.get` | $0.04 a call |
 | Douyin | [Douyin Xingtu creator search](../apis/douyin/xingtu/creators/search.md) | `douyin.xingtu.creators.search` | $0.004 a call |
 | Douyin | [Douyin Xingtu creator profile](../apis/douyin/xingtu/creators/get.md) | `douyin.xingtu.creators.get` | $0.004 a call |
@@ -63,17 +65,22 @@ Find creators by conditions and read their rates, audience, recent work and cost
 - **Xiaohongshu PGY creator core figures history**: Get a Xiaohongshu creator's core figures for each of the last 30 or 90 days, by PGY creator ID: CPM, CPE (cost per interaction), CPV (cost per read), cost per shop visitor, and the median impressions, reads, interactions and shop visitors of a note, with the same figures for the whole period.
 - **Xiaohongshu PGY note metrics**: Get the figures PGY shows a brand for one Xiaohongshu note, by note ID: impressions, reads, likes, saves, comments, shares and the follows it brought, the brand it was reported for, the click-through band of the brand's components (comment area, text, bottom), and its title, text, pictures, time published and creator ID.
 - **Xiaohongshu PGY content search**: Search the notes in Xiaohongshu's PGY (蒲公英) content square: title, type, date, reads and saves.
+- **Xiaohongshu PGY keyword overview**: Read search interest, searchers, note counts, impressions, reads and 30-day changes for one term.
+- **Xiaohongshu livestream buyer search**: Find up to 20 live shopping hosts per page with schedules, bookings, product slots and commissions.
 
 ## Run it
 
 Sign in once with `npx dataxapi login` and agree in the browser; there is no key to copy. The parameters are examples: put in your own.
 
 ```bash
-# Xiaohongshu PGY note metrics, $0.04 a call
-npx dataxapi call xiaohongshu.pgy.notes.get 'id=6a20edfa0000000021020951'
+# Xiaohongshu livestream buyer search, $0.045 a call
+npx dataxapi call xiaohongshu.pgy.live_creators.search
 
 # Douyin Xingtu creator rate card, $0.04 a call
 npx dataxapi call douyin.xingtu.creators.rates.get 'id=6629656444889202692'
+
+# Xiaohongshu livestream buyer search: five pages, stopping at the most they can cost, saved to a file
+npx dataxapi call xiaohongshu.pgy.live_creators.search --pages 5 --max-spend 0.225 --out result.json
 ```
 
 ## Have your AI do it
@@ -84,4 +91,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. All endpoints: [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-answers)
+Prices as of 2026-12-30. All endpoints: [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-answers)

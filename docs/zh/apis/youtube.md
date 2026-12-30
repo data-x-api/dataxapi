@@ -1,6 +1,6 @@
 # YouTube API
 
-12 个接口读 YouTube：视频、帖子、频道、评论。一次 $0.0010 起。不用登录 YouTube，不用 Cookie；失败不收费。
+13 个接口读 YouTube：视频、帖子、频道、评论。一次 $0.0010 起。不用登录 YouTube，不用 Cookie；失败不收费。
 
 ## 常用起步
 
@@ -13,7 +13,7 @@
 
 也叫：油管
 
-## YouTube 的 12 个接口，各取什么
+## YouTube 的 13 个接口，各取什么
 
 - [YouTube 频道资料](https://dataxapi.com/zh/apis/youtube/channels/get.md)：按频道编号或账号名取 YouTube 频道资料：名称、简介、订阅数、视频数、总播放数，以及“关于”里列的链接（官网、其他社交账号）。
 - [YouTube 频道搜索](https://dataxapi.com/zh/apis/youtube/channels/search.md)：按搜索词找 YouTube 频道：名称、账号名、简介、订阅数、是否认证。
@@ -27,10 +27,11 @@
 - [YouTube 帖子详情](https://dataxapi.com/zh/apis/youtube/posts/get.md)：按帖子编号或链接取一条 YouTube 频道帖子（原“社区”帖）：正文、频道、图片、点赞数、附带的视频。
 - [YouTube Shorts 搜索](https://dataxapi.com/zh/apis/youtube/shorts/search.md)：按关键词只搜 YouTube Shorts 短视频：标题、播放量和链接，一次最多 50 条，可翻页。
 - [YouTube 视频音频文件地址](https://dataxapi.com/zh/apis/youtube/videos/media/get.md)：用视频编号取 YouTube 视频每一档画质和音频的文件地址、分辨率、码率、大小和过期时间。
+- [YouTube 视频回看热度曲线](https://dataxapi.com/zh/apis/youtube/videos/replays/list.md)：按视频编号取约 100 段回看曲线，给每段起点、时长（毫秒）与相对强度，可对齐字幕定位高能片段，强度不代表人数。
 
 ## 接口
 
-### 视频 (5)
+### 视频 (6)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
@@ -39,6 +40,7 @@
 | [YouTube 视频音频文件地址](https://dataxapi.com/zh/apis/youtube/videos/media/get.md) | 视频编号 · `GET /v1/youtube/videos/media/get` | 视频和图片文件 | $0.0015/次 |
 | [YouTube 视频字幕](https://dataxapi.com/zh/apis/youtube/videos/transcript/get.md) | 视频编号 或 链接 · `GET /v1/youtube/videos/transcript/get` | 逐字稿 | $0.0020/次 |
 | [YouTube 视频评论](https://dataxapi.com/zh/apis/youtube/videos/comments/list.md) | 视频编号 或 链接 · `GET /v1/youtube/videos/comments/list` | 评论列表 | $0.0020/次 |
+| [YouTube 视频回看热度曲线](https://dataxapi.com/zh/apis/youtube/videos/replays/list.md) | 视频编号 · `GET /v1/youtube/videos/replays/list` | 回看区间列表 | $0.0030/次 |
 
 ### 帖子 (1)
 
@@ -69,8 +71,8 @@
 
 ## 调用前要知道的
 
-- **每页条数**：列表每页 10 到 100 条，各接口不同。每个列表都能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。
-- **给不了的字段**：12 个接口里有 12 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
+- **每页条数**：列表每页 10 到 500 条，各接口不同。8 个列表里有 7 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
+- **给不了的字段**：13 个接口里有 12 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
 - **对象不存在时读起来像空结果**：YouTube 频道视频、YouTube 评论回复、YouTube 频道帖子：对象不存在和对象下面没有东西分不出来，所以返回空结果而不是 404。
 
 ## 调用结果不对时先看这里
@@ -85,7 +87,7 @@
 
 ### 通过 API 能拿到 YouTube 的哪些数据？
 
-12 个接口：视频、帖子、频道、评论。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
+13 个接口：视频、帖子、频道、评论。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
 
 ### 怎么调用 YouTube API？
 
@@ -124,4 +126,4 @@ YouTube 的 10 个接口各取一份录制的真实返回，平台原始 JSON �
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/youtube/)
+最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/youtube/)

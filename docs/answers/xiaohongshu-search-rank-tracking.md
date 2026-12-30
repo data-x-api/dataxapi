@@ -1,6 +1,6 @@
 # How do I check Xiaohongshu note search rankings in bulk?
 
-Call xiaohongshu.notes.search for each keyword and find your note's ID in the results: its place in the list is its place for that search. A page is about 20 notes at $0.02, so 30 keywords checked once a day come to $4.20 a week for the top 20. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+Call xiaohongshu.notes.search for each keyword and find your note's ID in the results: its place in the list is its place for that search. A page is about 20 notes at $0.02, so 30 keywords checked once a day come to $4.20 a week for the top 20. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -67,4 +67,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/xiaohongshu-search-rank-tracking/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/xiaohongshu-search-rank-tracking/

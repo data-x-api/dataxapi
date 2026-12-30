@@ -1,10 +1,10 @@
 # Douyin data in your AI
 
-Ask your AI about Douyin and it answers with live data: 54 endpoints through 5 MCP tools or one skill package, from $0.0015 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about Douyin and it answers with live data: 56 endpoints through 5 MCP tools or one skill package, from $0.0015 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-12-22
+Updated 2026-12-29
 
-- Endpoints: 54 (on Douyin, one response shape)
+- Endpoints: 56 (on Douyin, one response shape)
 - Price: from $0.0015 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-douyin](https://dataxapi.com/skills/dataxapi-douyin.zip)
@@ -48,11 +48,11 @@ What happens when you ask about Douyin: your AI looks the endpoint up for free, 
 
 ## The Douyin skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 54 Douyin endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 56 Douyin endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-douyin from https://dataxapi.com/skills/dataxapi-douyin.zip.
 
-## All 54 Douyin endpoints your AI can call
+## All 56 Douyin endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -107,6 +107,8 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [Douyin videos using a sound](https://dataxapi.com/apis/douyin/tracks/videos/list/) | `douyin.tracks.videos.list` | $0.0020 |
 | [Douyin AI Search answers](https://dataxapi.com/apis/douyin/ai_search/get/) | `douyin.ai_search.get` | from $0.03036 |
 | [Douyin trending keyword history](https://dataxapi.com/apis/douyin/trends/history/list/) | `douyin.trends.history.list` | $0.0020 |
+| [Douyin hot video comment keywords](https://dataxapi.com/apis/douyin/videos/comment_keywords/list/) | `douyin.videos.comment_keywords.list` | $0.0025 |
+| [Douyin hot video likes by province](https://dataxapi.com/apis/douyin/videos/like_provinces/list/) | `douyin.videos.like_provinces.list` | $0.0030 |
 | [Douyin posts in bulk](https://dataxapi.com/apis/douyin/videos/batch/get/) | `douyin.videos.batch.get` | $0.00115 per item, at least $0.0015 a call |
 | [Douyin creator profiles in bulk](https://dataxapi.com/apis/douyin/users/batch/get/) | `douyin.users.batch.get` | $0.00115 per item, at least $0.0015 a call |
 | [Douyin user videos (backup)](https://dataxapi.com/apis/douyin/backup/users/videos/list/) | `douyin.backup.users.videos.list` | $0.0300 |
@@ -139,8 +141,8 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ## The same in your AI for other platforms
 
-[Bilibili](https://dataxapi.com/mcp/bilibili/) · [Kuaishou](https://dataxapi.com/mcp/kuaishou/) · [Telegram](https://dataxapi.com/mcp/telegram/) · [X (Twitter)](https://dataxapi.com/mcp/x/) · [Facebook](https://dataxapi.com/mcp/facebook/) · [Google Ads](https://dataxapi.com/mcp/google/) · [LinkedIn](https://dataxapi.com/mcp/linkedin/) · [Meta Ad Library](https://dataxapi.com/mcp/meta/) · [Threads](https://dataxapi.com/mcp/threads/) · [Instagram](https://dataxapi.com/mcp/instagram/) · [TikTok](https://dataxapi.com/mcp/tiktok/) · [Weibo](https://dataxapi.com/mcp/weibo/) · [Xiaohongshu (RedNote)](https://dataxapi.com/mcp/xiaohongshu/) · [YouTube](https://dataxapi.com/mcp/youtube/) · [WeChat Channels](https://dataxapi.com/mcp/wechat_channels/) · [WeChat Search](https://dataxapi.com/mcp/wechat/) · [WeChat Official Accounts](https://dataxapi.com/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/mcp/reddit/) · [Zhihu](https://dataxapi.com/mcp/zhihu/) · [Pinterest](https://dataxapi.com/mcp/pinterest/)
+[Bilibili](https://dataxapi.com/mcp/bilibili/) · [Kuaishou](https://dataxapi.com/mcp/kuaishou/) · [Telegram](https://dataxapi.com/mcp/telegram/) · [X (Twitter)](https://dataxapi.com/mcp/x/) · [Facebook](https://dataxapi.com/mcp/facebook/) · [Google Ads](https://dataxapi.com/mcp/google/) · [LinkedIn](https://dataxapi.com/mcp/linkedin/) · [Meta Ad Library](https://dataxapi.com/mcp/meta/) · [Threads](https://dataxapi.com/mcp/threads/) · [Instagram](https://dataxapi.com/mcp/instagram/) · [TikTok](https://dataxapi.com/mcp/tiktok/) · [Weibo](https://dataxapi.com/mcp/weibo/) · [Xiaohongshu (RedNote)](https://dataxapi.com/mcp/xiaohongshu/) · [YouTube](https://dataxapi.com/mcp/youtube/) · [WeChat Channels](https://dataxapi.com/mcp/wechat_channels/) · [WeChat Search](https://dataxapi.com/mcp/wechat/) · [WeChat Official Accounts](https://dataxapi.com/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/mcp/reddit/) · [Zhihu](https://dataxapi.com/mcp/zhihu/) · [Pinterest](https://dataxapi.com/mcp/pinterest/) · [Pinduoduo](https://dataxapi.com/mcp/pinduoduo/)
 
 ---
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/mcp/douyin/)
+Generated from catalog revision 25282316053e765a, price book 196. [Page](https://dataxapi.com/mcp/douyin/)

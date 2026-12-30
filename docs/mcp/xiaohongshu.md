@@ -1,11 +1,11 @@
 # Xiaohongshu (RedNote) data in your AI
 
-Ask your AI about Xiaohongshu (RedNote) and it answers with live data: 37 endpoints through 5 MCP tools or one skill package, from $0.0200 a call. Paste one prompt with your key to connect; a failed call is never charged.
+Ask your AI about Xiaohongshu (RedNote) and it answers with live data: 42 endpoints through 5 MCP tools or one skill package, from $0.0150 a call. Paste one prompt with your key to connect; a failed call is never charged.
 
-Updated 2026-12-22
+Updated 2026-12-29
 
-- Endpoints: 37 (on Xiaohongshu (RedNote), one response shape)
-- Price: from $0.0200 (each endpoint at its own price; a failed call is free)
+- Endpoints: 42 (on Xiaohongshu (RedNote), one response shape)
+- Price: from $0.0150 (each endpoint at its own price; a failed call is free)
 - MCP tools: `find`, `describe`, `call`, `read_more`, `account` (4 of them free, without a key)
 - Skill package: [dataxapi-xiaohongshu](https://dataxapi.com/skills/dataxapi-xiaohongshu.zip)
 
@@ -46,11 +46,11 @@ What happens when you ask about Xiaohongshu (RedNote): your AI looks the endpoin
 
 ## The Xiaohongshu (RedNote) skill package
 
-For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 37 Xiaohongshu (RedNote) endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
+For agents that read skills (Claude Code, Codex, Cursor): one SKILL.md that lists the 42 Xiaohongshu (RedNote) endpoints with their prices, how to call them by MCP, command line or REST, how paging works and which endpoint answers which question.
 
 Tell your AI: Install the DataXAPI skill dataxapi-xiaohongshu from https://dataxapi.com/skills/dataxapi-xiaohongshu.zip.
 
-## All 37 Xiaohongshu (RedNote) endpoints your AI can call
+## All 42 Xiaohongshu (RedNote) endpoints your AI can call
 
 Each one is a capability ID your AI passes to `call`. The name leads to the endpoint's page: its parameters, fields and a recorded response.
 
@@ -93,6 +93,11 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 | [Xiaohongshu Diandian answers](https://dataxapi.com/apis/xiaohongshu/diandian/get/) | `xiaohongshu.diandian.get` | $0.12684 |
 | [Xiaohongshu Diandian app answers](https://dataxapi.com/apis/xiaohongshu/app/diandian/get/) | `xiaohongshu.app.diandian.get` | from $0.25356 |
 | [Xiaohongshu Diandian web answers with screenshots](https://dataxapi.com/apis/xiaohongshu/web/diandian/get/) | `xiaohongshu.web.diandian.get` | from $0.25356 |
+| [Xiaohongshu storefront profile](https://dataxapi.com/apis/xiaohongshu/shop/sellers/get/) | `xiaohongshu.shop.sellers.get` | $0.0450 |
+| [Xiaohongshu shop inventory](https://dataxapi.com/apis/xiaohongshu/shop/sellers/products/list/) | `xiaohongshu.shop.sellers.products.list` | $0.0450 |
+| [Xiaohongshu PGY keyword overview](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/metrics/) | `xiaohongshu.pgy.keywords.metrics` | $0.0450 |
+| [Xiaohongshu livestream buyer search](https://dataxapi.com/apis/xiaohongshu/pgy/live_creators/search/) | `xiaohongshu.pgy.live_creators.search` | $0.0450 |
+| [Xiaohongshu breakout notes by small creators](https://dataxapi.com/apis/xiaohongshu/notes/breakout/list/) | `xiaohongshu.notes.breakout.list` | $0.0150 |
 
 [Every Xiaohongshu (RedNote) price, and what is charged →](https://dataxapi.com/pricing/xiaohongshu/) · [Xiaohongshu (RedNote) API](https://dataxapi.com/apis/xiaohongshu/) · [MCP](https://dataxapi.com/mcp/)
 
@@ -100,7 +105,7 @@ Each one is a capability ID your AI passes to `call`. The name leads to the endp
 
 ### What does it cost to ask about Xiaohongshu (RedNote)?
 
-Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0200, each Xiaohongshu (RedNote) endpoint at its own price. A call that fails is never charged.
+Finding endpoints, reading their parameters and reading on in a result are free. A call costs from $0.0150, each Xiaohongshu (RedNote) endpoint at its own price. A call that fails is never charged.
 
 ### Do I need a Xiaohongshu (RedNote) account?
 
@@ -120,8 +125,8 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ## The same in your AI for other platforms
 
-[Douyin](https://dataxapi.com/mcp/douyin/) · [Bilibili](https://dataxapi.com/mcp/bilibili/) · [Kuaishou](https://dataxapi.com/mcp/kuaishou/) · [Telegram](https://dataxapi.com/mcp/telegram/) · [X (Twitter)](https://dataxapi.com/mcp/x/) · [Facebook](https://dataxapi.com/mcp/facebook/) · [Google Ads](https://dataxapi.com/mcp/google/) · [LinkedIn](https://dataxapi.com/mcp/linkedin/) · [Meta Ad Library](https://dataxapi.com/mcp/meta/) · [Threads](https://dataxapi.com/mcp/threads/) · [Instagram](https://dataxapi.com/mcp/instagram/) · [TikTok](https://dataxapi.com/mcp/tiktok/) · [Weibo](https://dataxapi.com/mcp/weibo/) · [YouTube](https://dataxapi.com/mcp/youtube/) · [WeChat Channels](https://dataxapi.com/mcp/wechat_channels/) · [WeChat Search](https://dataxapi.com/mcp/wechat/) · [WeChat Official Accounts](https://dataxapi.com/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/mcp/reddit/) · [Zhihu](https://dataxapi.com/mcp/zhihu/) · [Pinterest](https://dataxapi.com/mcp/pinterest/)
+[Douyin](https://dataxapi.com/mcp/douyin/) · [Bilibili](https://dataxapi.com/mcp/bilibili/) · [Kuaishou](https://dataxapi.com/mcp/kuaishou/) · [Telegram](https://dataxapi.com/mcp/telegram/) · [X (Twitter)](https://dataxapi.com/mcp/x/) · [Facebook](https://dataxapi.com/mcp/facebook/) · [Google Ads](https://dataxapi.com/mcp/google/) · [LinkedIn](https://dataxapi.com/mcp/linkedin/) · [Meta Ad Library](https://dataxapi.com/mcp/meta/) · [Threads](https://dataxapi.com/mcp/threads/) · [Instagram](https://dataxapi.com/mcp/instagram/) · [TikTok](https://dataxapi.com/mcp/tiktok/) · [Weibo](https://dataxapi.com/mcp/weibo/) · [YouTube](https://dataxapi.com/mcp/youtube/) · [WeChat Channels](https://dataxapi.com/mcp/wechat_channels/) · [WeChat Search](https://dataxapi.com/mcp/wechat/) · [WeChat Official Accounts](https://dataxapi.com/mcp/wechat_mp/) · [Reddit](https://dataxapi.com/mcp/reddit/) · [Zhihu](https://dataxapi.com/mcp/zhihu/) · [Pinterest](https://dataxapi.com/mcp/pinterest/) · [Pinduoduo](https://dataxapi.com/mcp/pinduoduo/)
 
 ---
 
-Generated from catalog revision 1de0c4eb5998179e, price book 192. [Page](https://dataxapi.com/mcp/xiaohongshu/)
+Generated from catalog revision 25282316053e765a, price book 196. [Page](https://dataxapi.com/mcp/xiaohongshu/)

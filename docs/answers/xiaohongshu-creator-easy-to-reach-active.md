@@ -1,6 +1,6 @@
 # Is a Xiaohongshu creator easy to reach and active? How to check
 
-1 call ($0.04) to xiaohongshu.pgy.creators.costs.metrics gives the 48-hour reply rate to invitations, the active days of the last 7 and PGY's marks for both. The marks are “easy to reach” and “active”; the same answer gives the notes published in the last 30 days. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+1 call ($0.04) to xiaohongshu.pgy.creators.costs.metrics gives the 48-hour reply rate to invitations, the active days of the last 7 and PGY's marks for both. The marks are “easy to reach” and “active”; the same answer gives the notes published in the last 30 days. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -67,4 +67,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/xiaohongshu-creator-easy-to-reach-active/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/xiaohongshu-creator-easy-to-reach-active/

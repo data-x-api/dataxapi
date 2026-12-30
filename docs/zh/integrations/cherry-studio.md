@@ -1,8 +1,8 @@
 # 在 Cherry Studio 里用 DataXAPI
 
-让 Cherry Studio 读到 93 个平台的公开数据。填一次 4 项配置：5 个工具，525 个接口，一次 $0.0003 起，失败的调用不收费。能不能让 Cherry Studio 查小红书、抖音？可以：接上以后它直接读公开数据，三步接好。
+让 Cherry Studio 读到 94 个平台的公开数据。填一次 4 项配置：5 个工具，546 个接口，一次 $0.0003 起，失败的调用不收费。能不能让 Cherry Studio 查小红书、抖音？可以：接上以后它直接读公开数据，三步接好。
 
-更新于 2026-11-25
+更新于 2026-12-29
 
 Cherry Studio 要连的地址：`https://api.dataxapi.com/mcp`. 一个地址，一个请求头：把你的 API Key 作为 Bearer Token。
 
@@ -29,7 +29,7 @@ Cherry Studio 要连的地址：`https://api.dataxapi.com/mcp`. 一个地址，�
 
 > 列出 DataXAPI 的工具。
 
-DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参数和价格，`call` 调用（只有它扣费），`read_more` 在 24 小时内重读结果，`account` 看余额。目录里有 93 个平台的 525 个接口。
+DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参数和价格，`call` 调用（只有它扣费），`read_more` 在 24 小时内重读结果，`account` 看余额。目录里有 94 个平台的 546 个接口。
 
 ## 第一次对话
 
@@ -76,4 +76,4 @@ DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参�
 
 ---
 
-按目录修订号 1de0c4eb5998179e、价目版本 192生成。 [网页版](https://dataxapi.com/zh/integrations/cherry-studio/?ref=gh-answers)
+按目录修订号 25282316053e765a、价目版本 196生成。 [网页版](https://dataxapi.com/zh/integrations/cherry-studio/?ref=gh-answers)

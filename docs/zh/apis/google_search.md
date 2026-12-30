@@ -13,7 +13,7 @@ DataXAPI 取 Google 搜索结果每次 $0.0009（1,000 次 $0.90），取 AI 概
 
 也叫：Google Search、谷歌搜索
 
-## Google 搜索的 25 个接口，各取什么
+## Google 搜索的 27 个接口，各取什么
 
 - [Google 搜索并读取网页正文](https://dataxapi.com/zh/apis/google_search/sources/search.md)：按关键词搜 Google，并把最多五个结果网页的正文转成 Markdown 一起返回，适合给 AI 找资料。
 - [Google 搜索结果](https://dataxapi.com/zh/apis/google_search/results/search.md)：按关键词取 Google 自然搜索结果：名次、标题、链接和摘要，可指定国家、语言和城市，最多翻两页。
@@ -37,6 +37,8 @@ DataXAPI 取 Google 搜索结果每次 $0.0009（1,000 次 $0.90），取 AI 概
 - [Google 搜索结果整页（SERP）](https://dataxapi.com/zh/apis/google_search/full/results/search.md)：一次取 Google 美国搜索结果整页：自然结果和名次，加上大家还在问、相关搜索、视频和商品。
 - [Google 跳转链接还原](https://dataxapi.com/zh/apis/google_search/links/list.md)：把最多 20 个 Google 跳转链接一次还原成真正的网址。
 - [Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get.md)：一次查最多 1,000 个词在美国 Google 的月搜索量，附逐月数据。
+- [Google 实时突发热词](https://dataxapi.com/zh/apis/google_search/keywords/trending/list.md)：按国家和时间窗口查 Google 突发热词、搜索量、增长百分比、开始时间、活跃状态和相关搜索，按地区和窗口计一次。
+- [Google 趋势飙升关联词](https://dataxapi.com/zh/apis/google_search/keywords/rising/list.md)：按关键词、国家和窗口取热门与飙升关联词，各最多 25 条，top 给相对分，最高 100，rising 给增长百分比。
 - [Google 购物搜索](https://dataxapi.com/zh/apis/google_search/products/search.md)：按关键词搜 Google 购物，返回各家店的商品标题、现价和原价、店铺、评分和评价数、图片和链接，可选 18 个国家，一次最多 10 个，适合比价。
 - [Google 视频搜索](https://dataxapi.com/zh/apis/google_search/videos/search.md)：按关键词搜 Google 视频，返回 YouTube、Facebook 和新闻网站等各处视频的标题、链接、名次和简介，可只看最近一天、一周或一年，一次 10 条。
 - [Google 以图搜图](https://dataxapi.com/zh/apis/google_search/lens/search.md)：给一张图片的网址，用 Google Lens 找到网上相同和相似的图片，以及它们出现在哪些网页，一次最多 60 条。适合查盗图、找图片出处和同款。
@@ -55,7 +57,7 @@ DataXAPI 取 Google 搜索结果每次 $0.0009（1,000 次 $0.90），取 AI 概
 | --- | --- | --- | --- |
 | [Google 图片搜索](https://dataxapi.com/zh/apis/google_search/images/search.md) | 关键词 · `GET /v1/google_search/images/search` | 网页图片列表 | $0.0009/次 |
 
-### 关键词 (5)
+### 关键词 (7)
 
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
@@ -63,6 +65,8 @@ DataXAPI 取 Google 搜索结果每次 $0.0009（1,000 次 $0.90），取 AI 概
 | [Google 搜索热度趋势](https://dataxapi.com/zh/apis/google_search/keywords/history.md) | 要查的关键词 + 国家或地区代码 · `GET /v1/google_search/keywords/history` | 搜索热度序列 | $0.0040/次 |
 | [Google 搜索热度的地区分布](https://dataxapi.com/zh/apis/google_search/keywords/regions/list.md) | 一次查多个词 · `POST /v1/google_search/keywords/regions/list` | 各地区的搜索热度列表 | $0.0040/次 |
 | [Google 搜索联想词](https://dataxapi.com/zh/apis/google_search/keywords/related.md) | 关键词 · `GET /v1/google_search/keywords/related` | 补全建议列表 | $0.0009/次 |
+| [Google 趋势飙升关联词](https://dataxapi.com/zh/apis/google_search/keywords/rising/list.md) | 要查的关键词 + 国家或地区代码 · `GET /v1/google_search/keywords/rising/list` | 关联搜索列表 | $0.0040/次 |
+| [Google 实时突发热词](https://dataxapi.com/zh/apis/google_search/keywords/trending/list.md) | 国家或地区代码 · `GET /v1/google_search/keywords/trending/list` | 实时热词列表 | $0.0040/次 |
 | [Google 关键词月搜索量](https://dataxapi.com/zh/apis/google_search/keywords/volume/get.md) | 一次查多个词 · `POST /v1/google_search/keywords/volume/get` | 关键词月度数据列表 | $0.162/次 |
 
 ### 商品 (1)
@@ -186,8 +190,8 @@ DataXAPI 取 Google 搜索结果每次 $0.0009（1,000 次 $0.90），取 AI 概
 
 ## 调用前要知道的
 
-- **每页条数**：列表每页 5 到 1000 条，各接口不同。19 个列表里有 2 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
-- **给不了的字段**：25 个接口里有 10 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
+- **每页条数**：列表每页 5 到 2000 条，各接口不同。21 个列表里有 2 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
+- **给不了的字段**：27 个接口里有 10 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
 
 ## 常见问题
 
@@ -201,7 +205,7 @@ DataXAPI 取 Google 搜索结果每次 $0.0009（1,000 次 $0.90），取 AI 概
 
 ### 通过 API 能拿到 Google 搜索的哪些数据？
 
-25 个接口：视频、图片、关键词、商品、sources、flights、hotels、full。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
+27 个接口：视频、图片、关键词、商品、sources、flights、hotels、full。每个接口的页面写明参数、返回字段，并附一份录制的真实返回。
 
 ### 怎么调用 Google 搜索 API？
 
@@ -240,4 +244,4 @@ DataXAPI 取 Google 搜索结果每次 $0.0009（1,000 次 $0.90），取 AI 概
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/google_search/)
+最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/google_search/)

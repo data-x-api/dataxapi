@@ -13,7 +13,7 @@ DataXAPI returns Google's organic results for $0.0009 a search ($0.90 for 1,000)
 
 Also known as: Google 搜索, 谷歌搜索
 
-## The 25 endpoints for Google Search, and what each returns
+## The 27 endpoints for Google Search, and what each returns
 
 - [Google search with page text](https://dataxapi.com/apis/google_search/sources/search.md): Search Google and get the text of up to five result pages as Markdown in the same call, ready for an AI to read.
 - [Google search results](https://dataxapi.com/apis/google_search/results/search.md): Get Google's organic results for a query: position, title, link and snippet, by country, language and city, up to two pages.
@@ -37,6 +37,8 @@ Also known as: Google 搜索, 谷歌搜索
 - [Google SERP](https://dataxapi.com/apis/google_search/full/results/search.md): Get a whole Google US results page in one call: ranked organic results plus People Also Ask, related searches, videos and products.
 - [Google redirect link resolver](https://dataxapi.com/apis/google_search/links/list.md): Turn up to 20 Google redirect links into the addresses they point to, in one call.
 - [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get.md): Get the US monthly search volume of up to 1,000 keywords in one call, with month-by-month figures.
+- [Google Trending Now searches](https://dataxapi.com/apis/google_search/keywords/trending/list.md): Track Google breakouts, volumes, growth, start time and activity by country and time window.
+- [Google Trends top and rising queries](https://dataxapi.com/apis/google_search/keywords/rising/list.md): Get up to 25 top queries by relative score and 25 rising queries by growth percentage.
 - [Google Shopping search](https://dataxapi.com/apis/google_search/products/search.md): Search Google Shopping by keyword: product title, current and original price, seller, rating, review count, image and link across stores, in 18 countries, up to 10 a call. Made for comparing prices.
 - [Google Videos search](https://dataxapi.com/apis/google_search/videos/search.md): Search Google Videos by keyword: title, link, position and description of videos on YouTube, Facebook, news sites and elsewhere, from the last day, week or year if you wish, 10 a call.
 - [Google Lens image search](https://dataxapi.com/apis/google_search/lens/search.md): Give the URL of a picture and Google Lens finds the same and similar pictures online and the pages they are on, up to 60 a call. For tracing a picture's source, copies and look-alike products.
@@ -55,7 +57,7 @@ Also known as: Google 搜索, 谷歌搜索
 | --- | --- | --- | --- |
 | [Google Images search](https://dataxapi.com/apis/google_search/images/search.md) | Keyword · `GET /v1/google_search/images/search` | Web image list | $0.0009/call |
 
-### Keywords (5)
+### Keywords (7)
 
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
@@ -63,6 +65,8 @@ Also known as: Google 搜索, 谷歌搜索
 | [Google search interest over time](https://dataxapi.com/apis/google_search/keywords/history.md) | The keyword asked about + Country or region code · `GET /v1/google_search/keywords/history` | Search interest series | $0.0040/call |
 | [Google search interest by region](https://dataxapi.com/apis/google_search/keywords/regions/list.md) | Several terms in one request · `POST /v1/google_search/keywords/regions/list` | Search interest by region list | $0.0040/call |
 | [Google autocomplete](https://dataxapi.com/apis/google_search/keywords/related.md) | Keyword · `GET /v1/google_search/keywords/related` | Search suggestion list | $0.0009/call |
+| [Google Trends top and rising queries](https://dataxapi.com/apis/google_search/keywords/rising/list.md) | The keyword asked about + Country or region code · `GET /v1/google_search/keywords/rising/list` | Related search list | $0.0040/call |
+| [Google Trending Now searches](https://dataxapi.com/apis/google_search/keywords/trending/list.md) | Country or region code · `GET /v1/google_search/keywords/trending/list` | Trending search list | $0.0040/call |
 | [Google keyword search volume](https://dataxapi.com/apis/google_search/keywords/volume/get.md) | Several terms in one request · `POST /v1/google_search/keywords/volume/get` | Monthly keyword metrics list | $0.162/call |
 
 ### Products (1)
@@ -186,8 +190,8 @@ Read on 2026-12-22 in the platform's own documents: [Google: Custom Search JSON 
 
 ## Good to know before you call
 
-- **Page sizes**: A list returns 5 to 1000 items a page, depending on the endpoint. 2 of the 19 lists go on to a next page: `page.next_cursor`, passed back as `cursor`, each page a call of its own. The others return one page only.
-- **Fields it cannot give**: 10 of the 25 endpoints cannot fill every field of the object they return. Each endpoint's page lists which, and every answer repeats them in `meta.unavailable`: a missing field is never a silent zero.
+- **Page sizes**: A list returns 5 to 2000 items a page, depending on the endpoint. 2 of the 21 lists go on to a next page: `page.next_cursor`, passed back as `cursor`, each page a call of its own. The others return one page only.
+- **Fields it cannot give**: 10 of the 27 endpoints cannot fill every field of the object they return. Each endpoint's page lists which, and every answer repeats them in `meta.unavailable`: a missing field is never a silent zero.
 
 ## Questions
 
@@ -201,7 +205,7 @@ Organic results come to $9.00; the whole page, with People Also Ask, related sea
 
 ### What Google Search data can I get through the API?
 
-25 endpoints: videos, images, keywords, products, sources, flights, hotels, full. Each endpoint's page gives its parameters and fields, with a recorded response.
+27 endpoints: videos, images, keywords, products, sources, flights, hotels, full. Each endpoint's page gives its parameters and fields, with a recorded response.
 
 ### How do I call the Google Search API?
 
@@ -240,4 +244,4 @@ Per call, no subscription. From $0.00018 a call; each endpoint's page shows its 
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-28 15:23 UTC. Catalog revision 1de0c4eb5998179e. [HTML version](https://dataxapi.com/apis/google_search/)
+Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/google_search/)

@@ -60,15 +60,14 @@
 | 情况 | 收费 |
 | --- | --- |
 | 返回了数据 | $0.0015，每次调用收一次 |
-| 对象不存在（404） | 不收费 |
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0015 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-28 15:23 UTC，按价目版本 192，2026-12-28 09:47 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-30 06:16 UTC，按价目版本 196，2026-12-29 21:33 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
-返回 404 `not_found`，不收费。`reason` 写明是哪一种：`not_found`（不存在）或 `private_or_deleted`（私密或已删除）。
+读取带货数据失败（HTTP 502，`code=upstream_failed`）不能说明达人账号不存在。请先核对 `username`。如果报错里的 `next_step_zh` 提示刚开始采集，请等 15 到 30 分钟再查。
 
 ## 常见报错
 
@@ -86,7 +85,6 @@
 | 403 | `account_suspended` | 账户已停用 | 未扣费 | 不能 |
 | 403 | `forbidden` | 这个凭证不能带这个选项 | 未扣费 | 不能 |
 | 403 | `key_scope_denied` | 这把 Key 不能调用这个接口 | 未扣费 | 不能 |
-| 404 | `not_found` | 对象不存在、私密或已删除 | 未扣费 | 不能 |
 | 404 | `run_not_found` | 没有这个运行编号 | 未扣费 | 不能 |
 | 409 | `call_in_progress` | 这个幂等键的调用还在执行，稍后用同一个键再取 | 未扣费 | 只能用同一个幂等键 |
 | 409 | `idempotency_conflict` | 这个幂等键已用于另一个请求 | 未扣费 | 改了再试 |
@@ -242,25 +240,6 @@ dataxapi call tiktok.shop.creators.get username=dealswithty
 }
 ```
 
-### 404
-
-按规范写的示例，不是录下的返回。
-
-```json
-{
-  "code": "not_found",
-  "request_id": "c81d4f88-7f40-4ac8-8133-db84bbd53247",
-  "message": "The object does not exist, is private or was deleted",
-  "message_zh": "对象不存在、私密或已删除",
-  "charged": false,
-  "retry": "no",
-  "retry_after_seconds": null,
-  "param": null,
-  "reason": "not_found",
-  "docs_url": "https://dataxapi.com/docs/errors#not_found"
-}
-```
-
 ### 502
 
 按规范写的示例，不是录下的返回。
@@ -319,8 +298,8 @@ $0.0015 一次。单次最高扣费 $0.0015。
 
 ### 对象不存在会怎样？
 
-返回 404 not_found，不收费。reason 写明是哪一种：not_found（不存在）或 private_or_deleted（私密或已删除）。
+读取带货数据失败（HTTP 502，code=upstream_failed）不能说明达人账号不存在。请先核对 username。如果报错里的 next_step_zh 提示刚开始采集，请等 15 到 30 分钟再查。
 
 ---
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/tiktok/shop/creators/get/)
+最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/tiktok/shop/creators/get/)

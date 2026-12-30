@@ -1,6 +1,6 @@
 # How do I collect the numbers of many Xiaohongshu notes after a campaign?
 
-200 notes come to $4: put their links in a list and read each one with xiaohongshu.notes.get for likes, saves, comments and shares, at $0.02 a note. For creators on PGY, xiaohongshu.pgy.creators.notes.list gives reads, at $0.04 for 8 notes. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+200 notes come to $4: put their links in a list and read each one with xiaohongshu.notes.get for likes, saves, comments and shares, at $0.02 a note. For creators on PGY, xiaohongshu.pgy.creators.notes.list gives reads, at $0.04 for 8 notes. DataXAPI reads Xiaohongshu (RedNote) with 40+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -90,4 +90,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/collect-xiaohongshu-note-metrics-after-campaign/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/collect-xiaohongshu-note-metrics-after-campaign/

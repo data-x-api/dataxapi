@@ -1,6 +1,6 @@
 # Trending topics and keyword index APIs: hot lists of Weibo, Douyin, Zhihu, Bilibili, X and more
 
-Read a platform's hot list as it is now, or a keyword's heat day by day: DataXAPI has 25 such endpoints on 10 platforms, from $0.002 a call. One key for all of them, no login to any platform, errors are not charged, and a new account has a free trial with no card. People use them to build a hot-topic table over several platforms, pick topics, and see whether a keyword is rising.
+Read a platform's hot list as it is now, or a keyword's heat day by day: DataXAPI has 26 such endpoints on 10 platforms, from $0.002 a call. One key for all of them, no login to any platform, errors are not charged, and a new account has a free trial with no card. People use them to build a hot-topic table over several platforms, pick topics, and see whether a keyword is rising.
 
 ## All endpoints and prices
 
@@ -21,6 +21,7 @@ Read a platform's hot list as it is now, or a keyword's heat day by day: DataXAP
 | Xiaohongshu (RedNote) | [Xiaohongshu PGY keyword search index](../apis/xiaohongshu/pgy/keywords/history.md) | `xiaohongshu.pgy.keywords.history` | $0.04 a call |
 | Xiaohongshu (RedNote) | [Xiaohongshu PGY related keywords](../apis/xiaohongshu/pgy/keywords/related.md) | `xiaohongshu.pgy.keywords.related` | $0.04 a call |
 | Xiaohongshu (RedNote) | [Xiaohongshu trends](../apis/xiaohongshu/trends/list.md) | `xiaohongshu.trends.list` | $0.02 a call |
+| Xiaohongshu (RedNote) | [Xiaohongshu PGY keyword overview](../apis/xiaohongshu/pgy/keywords/metrics.md) | `xiaohongshu.pgy.keywords.metrics` | $0.045 a call |
 | Bilibili | [Bilibili hot searches](../apis/bilibili/trends/list.md) | `bilibili.trends.list` | $0.002 a call |
 | Bilibili | [Bilibili popular videos](../apis/bilibili/videos/trending.md) | `bilibili.videos.trending` | $0.002 a call |
 | Reddit | [Reddit popular posts](../apis/reddit/posts/trending.md) | `reddit.posts.trending` | $0.002 a call |
@@ -59,6 +60,7 @@ Read a platform's hot list as it is now, or a keyword's heat day by day: DataXAP
 - **Reddit popular posts**: Get a page of the posts on Reddit's Popular feed: title, text, author, community, score, comment count.
 - **Reddit trending searches**: Get the searches trending on Reddit today, ranked in the order the platform lists them.
 - **Zhihu hot list**: Get Zhihu's hot list: the questions on it, their rank, heat (approximate), answer and follower counts, when each was asked, its summary and picture.
+- **Xiaohongshu PGY keyword overview**: Read search interest, searchers, note counts, impressions, reads and 30-day changes for one term.
 
 ## Run it
 
@@ -71,8 +73,8 @@ npx dataxapi call x.trends.list
 # Reddit trending searches, $0.002 a call
 npx dataxapi call reddit.trends.list
 
-# Xiaohongshu PGY related keywords, $0.04 a call
-npx dataxapi call xiaohongshu.pgy.keywords.related 'keyword=面膜'
+# Xiaohongshu PGY keyword overview, $0.045 a call
+npx dataxapi call xiaohongshu.pgy.keywords.metrics 'keyword=防晒霜'
 ```
 
 ## Have your AI do it
@@ -83,4 +85,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. All endpoints: [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-answers)
+Prices as of 2026-12-30. All endpoints: [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-answers)

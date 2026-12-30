@@ -1,6 +1,6 @@
 # 达人报价和数据接口：抖音星图、小红书蒲公英一次查一批
 
-按条件找达人，查报价、粉丝画像、近期作品和性价比：DataXAPI 有 27 个这样的接口，覆盖 2 个平台，一次 $0.002 起。一把 Key 通用，不用登录各平台的账号，出错不收费；新账户免费试用，不用绑卡。常用来投放前批量选号、比报价、查粉丝质量。
+按条件找达人，查报价、粉丝画像、近期作品和性价比：DataXAPI 有 29 个这样的接口，覆盖 2 个平台，一次 $0.002 起。一把 Key 通用，不用登录各平台的账号，出错不收费；新账户免费试用，不用绑卡。常用来投放前批量选号、比报价、查粉丝质量。
 
 ## 全部接口和价格
 
@@ -21,6 +21,8 @@
 | 小红书 | [小红书蒲公英博主核心数据趋势](../apis/xiaohongshu/pgy/creators/costs/history.md) | `xiaohongshu.pgy.creators.costs.history` | $0.04 / 次 |
 | 小红书 | [小红书蒲公英笔记数据](../apis/xiaohongshu/pgy/notes/get.md) | `xiaohongshu.pgy.notes.get` | $0.04 / 次 |
 | 小红书 | [小红书蒲公英内容广场搜索](../apis/xiaohongshu/pgy/posts/search.md) | `xiaohongshu.pgy.posts.search` | $0.035 / 次 |
+| 小红书 | [小红书蒲公英关键词大盘](../apis/xiaohongshu/pgy/keywords/metrics.md) | `xiaohongshu.pgy.keywords.metrics` | $0.045 / 次 |
+| 小红书 | [小红书蒲公英直播买手搜索](../apis/xiaohongshu/pgy/live_creators/search.md) | `xiaohongshu.pgy.live_creators.search` | $0.045 / 次 |
 | 抖音 | [抖音星图达人商业报价](../apis/douyin/xingtu/creators/rates/get.md) | `douyin.xingtu.creators.rates.get` | $0.04 / 次 |
 | 抖音 | [抖音星图达人搜索](../apis/douyin/xingtu/creators/search.md) | `douyin.xingtu.creators.search` | $0.004 / 次 |
 | 抖音 | [抖音星图达人资料](../apis/douyin/xingtu/creators/get.md) | `douyin.xingtu.creators.get` | $0.004 / 次 |
@@ -63,6 +65,8 @@
 - **小红书蒲公英博主核心数据趋势**：按蒲公英博主编号取这位小红书博主最近 30 天或 90 天每天的核心数据：CPM、CPE（互动单价）、CPV（阅读单价）、外溢进店单价，和单篇笔记曝光、阅读、互动、外溢进店人数的中位数，以及整段的汇总。
 - **小红书蒲公英笔记数据**：按笔记编号取蒲公英给品牌看的这篇小红书笔记的数据：曝光、阅读、点赞、收藏、评论、分享、带来的涨粉，报备的合作品牌，品牌组件（评论区、正文、底部）的点击率档位，以及标题、正文、图片、发布时间和博主编号。
 - **小红书蒲公英内容广场搜索**：按关键词搜蒲公英内容广场的笔记：标题、类型、发布日期、阅读量和收藏量，看什么内容正在跑量。
+- **小红书蒲公英关键词大盘**：查一个词的搜索指数、搜索人数、笔记数、总曝光与阅读，30 天环比直接读百分数，标签描述合作博主的内容类目和人设。
+- **小红书蒲公英直播买手搜索**：按昵称找直播买手，返回达人编号、品类、开播计划、预约与选品进度、佣金要求和销售档位，每页最多 20 人，游标最多续至第 250 页。
 
 ## 直接跑
 
@@ -72,8 +76,11 @@
 # 抖音星图达人商业报价，$0.04 / 次
 npx dataxapi call douyin.xingtu.creators.rates.get 'id=6629656444889202692'
 
-# 小红书蒲公英笔记数据，$0.04 / 次
-npx dataxapi call xiaohongshu.pgy.notes.get 'id=6a20edfa0000000021020951'
+# 小红书蒲公英直播买手搜索，$0.045 / 次
+npx dataxapi call xiaohongshu.pgy.live_creators.search
+
+# 小红书蒲公英直播买手搜索连取 5 页，花到上限就停，存成文件
+npx dataxapi call xiaohongshu.pgy.live_creators.search --pages 5 --max-spend 0.225 --out 结果.json
 ```
 
 ## 让 AI 替你做
@@ -84,4 +91,4 @@ npx dataxapi call xiaohongshu.pgy.notes.get 'id=6a20edfa0000000021020951'
 
 ---
 
-价格是 2026-12-28 的价目。全部接口：[dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-answers)
+价格是 2026-12-30 的价目。全部接口：[dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-answers)

@@ -1,6 +1,6 @@
 # How do I find an industry's hit articles on WeChat Official Accounts?
 
-10 industry keywords come to about $1.20: search with wechat.posts.search sorted by heat, read each article's numbers with wechat_mp.articles.metrics, and sort by reads. Each call is $0.02. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+10 industry keywords come to about $1.20: search with wechat.posts.search sorted by heat, read each article's numbers with wechat_mp.articles.metrics, and sort by reads. Each call is $0.02. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -89,4 +89,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/wechat-official-account-hit-articles-by-industry/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/wechat-official-account-hit-articles-by-industry/

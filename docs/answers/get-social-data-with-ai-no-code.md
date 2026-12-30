@@ -1,6 +1,6 @@
 # I don't write code: how do I get my AI to fetch Official Account, Xiaohongshu and Douyin data?
 
-It depends on 1 thing: whether your AI can add a tool. If it can (Claude Code, Cursor, Codex and the like), paste one sentence and it connects itself. If it only chats, have it write a short script you run. A call starts at $0.002, and a failed call is not charged. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+It depends on 1 thing: whether your AI can add a tool. If it can (Claude Code, Cursor, Codex and the like), paste one sentence and it connects itself. If it only chats, have it write a short script you run. A call starts at $0.002, and a failed call is not charged. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -78,4 +78,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/get-social-data-with-ai-no-code/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/get-social-data-with-ai-no-code/

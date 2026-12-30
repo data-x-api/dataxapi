@@ -22,7 +22,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 <!-- answers:start -->
 ## By question, type of data and client
 
-- [Questions](answers/README.md): 250 pages on what each platform gives, how to get it and what it costs
+- [Questions](answers/README.md): 252 pages on what each platform gives, how to get it and what it costs
 - [Data types](data-types/README.md): [Comments APIs](data-types/comments.md), [Creator rate and audience APIs](data-types/creators.md), [Trending topics and keyword index APIs](data-types/trends.md), [Video transcript APIs](data-types/transcripts.md), [Social media search APIs](data-types/search.md), [Everything an account posted](data-types/account-posts.md), [Ad library APIs](data-types/ads.md), [Product, price and review APIs](data-types/products.md), [AI answer APIs](data-types/ai-answers.md)
 - [Comparisons](compare/README.md): 18 pages on official APIs, scrapers, subscription tools and pay-per-call APIs
 - [Skills](skills/README.md): [Account check-up](skills/account-audit.md), [Ad creatives](skills/ads.md), [Comments and word of mouth](skills/comments.md), [Competitor account monitoring](skills/competitors.md), [A creator's videos to text](skills/creator-transcripts.md), [Finding accounts and creators](skills/creators.md), [Keyword search and mentions](skills/mentions.md), [Products and reviews](skills/products.md), [Videos to text](skills/transcripts.md), [Trends and topics](skills/trends.md), [Breaking down a hit](skills/viral.md)
@@ -33,26 +33,27 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 
 | Platform | Endpoints | Platform page |
 |---|---:|---|
-| [WeChat Official Accounts API](#wechat-official-accounts-api) | 10 | [`apis/wechat_mp.md`](apis/wechat_mp.md) |
+| [WeChat Official Accounts API](#wechat-official-accounts-api) | 11 | [`apis/wechat_mp.md`](apis/wechat_mp.md) |
 | [WeChat Channels API](#wechat-channels-api) | 17 | [`apis/wechat_channels.md`](apis/wechat_channels.md) |
 | [WeChat Search API](#wechat-search-api) | 7 | [`apis/wechat.md`](apis/wechat.md) |
-| [Xiaohongshu (RedNote) API](#xiaohongshu-rednote-api) | 37 | [`apis/xiaohongshu.md`](apis/xiaohongshu.md) |
-| [Douyin API](#douyin-api) | 54 | [`apis/douyin.md`](apis/douyin.md) |
+| [Xiaohongshu (RedNote) API](#xiaohongshu-rednote-api) | 42 | [`apis/xiaohongshu.md`](apis/xiaohongshu.md) |
+| [Douyin API](#douyin-api) | 56 | [`apis/douyin.md`](apis/douyin.md) |
 | [TikTok API](#tiktok-api) | 39 | [`apis/tiktok.md`](apis/tiktok.md) |
-| [Google Search API](#google-search-api) | 25 | [`apis/google_search.md`](apis/google_search.md) |
+| [Google Search API](#google-search-api) | 27 | [`apis/google_search.md`](apis/google_search.md) |
 | [Instagram API](#instagram-api) | 21 | [`apis/instagram.md`](apis/instagram.md) |
 | [X (Twitter) API](#x-twitter-api) | 21 | [`apis/x.md`](apis/x.md) |
+| [Weibo API](#weibo-api) | 19 | [`apis/weibo.md`](apis/weibo.md) |
 | [Zhihu API](#zhihu-api) | 19 | [`apis/zhihu.md`](apis/zhihu.md) |
-| [Weibo API](#weibo-api) | 17 | [`apis/weibo.md`](apis/weibo.md) |
 | [Bilibili API](#bilibili-api) | 14 | [`apis/bilibili.md`](apis/bilibili.md) |
 | [LinkedIn API](#linkedin-api) | 13 | [`apis/linkedin.md`](apis/linkedin.md) |
 | [Reddit API](#reddit-api) | 13 | [`apis/reddit.md`](apis/reddit.md) |
+| [YouTube API](#youtube-api) | 13 | [`apis/youtube.md`](apis/youtube.md) |
 | [Facebook API](#facebook-api) | 12 | [`apis/facebook.md`](apis/facebook.md) |
-| [YouTube API](#youtube-api) | 12 | [`apis/youtube.md`](apis/youtube.md) |
 | [Kuaishou API](#kuaishou-api) | 11 | [`apis/kuaishou.md`](apis/kuaishou.md) |
 | [Web scraping API](#web-scraping-api) | 10 | [`apis/web.md`](apis/web.md) |
 | [SEO data API](#seo-data-api) | 9 | [`apis/seo.md`](apis/seo.md) |
 | [Amazon API](#amazon-api) | 8 | [`apis/amazon.md`](apis/amazon.md) |
+| [1688 API](#1688-api) | 7 | [`apis/alibaba_1688.md`](apis/alibaba_1688.md) |
 | [Meta Ad Library API](#meta-ad-library-api) | 7 | [`apis/meta.md`](apis/meta.md) |
 | [Toutiao](#toutiao) | 7 | — |
 | [Google Ads API](#google-ads-api) | 5 | [`apis/google.md`](apis/google.md) |
@@ -60,10 +61,10 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Naver](#naver) | 5 | — |
 | [Threads API](#threads-api) | 5 | [`apis/threads.md`](apis/threads.md) |
 | [Ahrefs API](#ahrefs-api) | 4 | [`apis/ahrefs.md`](apis/ahrefs.md) |
-| [1688 API](#1688-api) | 4 | [`apis/alibaba_1688.md`](apis/alibaba_1688.md) |
 | [Bing](#bing) | 4 | — |
 | [ERNIE answers API](#ernie-answers-api) | 4 | [`apis/ernie.md`](apis/ernie.md) |
 | [JD.com API](#jdcom-api) | 4 | [`apis/jd.md`](apis/jd.md) |
+| [Qwen answers API](#qwen-answers-api) | 4 | [`apis/qwen.md`](apis/qwen.md) |
 | [Xianyu API](#xianyu-api) | 4 | [`apis/xianyu.md`](apis/xianyu.md) |
 | [AliExpress API](#aliexpress-api) | 3 | [`apis/aliexpress.md`](apis/aliexpress.md) |
 | [App Store API](#app-store-api) | 3 | [`apis/app_store.md`](apis/app_store.md) |
@@ -71,10 +72,10 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [DeepSeek answers API](#deepseek-answers-api) | 3 | [`apis/deepseek.md`](apis/deepseek.md) |
 | [Doubao answers API](#doubao-answers-api) | 3 | [`apis/doubao.md`](apis/doubao.md) |
 | [Google Play API](#google-play-api) | 3 | [`apis/google_play.md`](apis/google_play.md) |
-| [Qwen answers API](#qwen-answers-api) | 3 | [`apis/qwen.md`](apis/qwen.md) |
 | [Similarweb API](#similarweb-api) | 3 | [`apis/similarweb.md`](apis/similarweb.md) |
 | [Telegram API](#telegram-api) | 3 | [`apis/telegram.md`](apis/telegram.md) |
 | [Airbnb API](#airbnb-api) | 2 | [`apis/airbnb.md`](apis/airbnb.md) |
+| [Alibaba.com](#alibabacom) | 2 | — |
 | [ChatGPT answers API](#chatgpt-answers-api) | 2 | [`apis/chatgpt.md`](apis/chatgpt.md) |
 | [Claude](#claude) | 2 | — |
 | [Company data](#company-data) | 2 | — |
@@ -82,9 +83,11 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [eBay API](#ebay-api) | 2 | [`apis/ebay.md`](apis/ebay.md) |
 | [Etsy API](#etsy-api) | 2 | [`apis/etsy.md`](apis/etsy.md) |
 | [G2](#g2) | 2 | — |
+| [Grok](#grok) | 2 | — |
 | [Indeed API](#indeed-api) | 2 | [`apis/indeed.md`](apis/indeed.md) |
 | [Meta AI](#meta-ai) | 2 | — |
 | [Perplexity answers API](#perplexity-answers-api) | 2 | [`apis/perplexity.md`](apis/perplexity.md) |
+| [Pinduoduo API](#pinduoduo-api) | 2 | [`apis/pinduoduo.md`](apis/pinduoduo.md) |
 | [Pinterest API](#pinterest-api) | 2 | [`apis/pinterest.md`](apis/pinterest.md) |
 | [Quark](#quark) | 2 | — |
 | [Semrush API](#semrush-api) | 2 | [`apis/semrush.md`](apis/semrush.md) |
@@ -95,7 +98,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Zillow API](#zillow-api) | 2 | [`apis/zillow.md`](apis/zillow.md) |
 | [Ant Afu](#ant-afu) | 1 | — |
 | [AI prompt volume](#ai-prompt-volume) | 1 | — |
-| [Alibaba.com](#alibabacom) | 1 | — |
 | [Bing China](#bing-china) | 1 | — |
 | [Brave](#brave) | 1 | — |
 | [Copilot answers API](#copilot-answers-api) | 1 | [`apis/copilot.md`](apis/copilot.md) |
@@ -104,7 +106,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Gemini answers API](#gemini-answers-api) | 1 | [`apis/gemini.md`](apis/gemini.md) |
 | [Glassdoor](#glassdoor) | 1 | — |
 | [GPT Image](#gpt-image) | 1 | — |
-| [Grok](#grok) | 1 | — |
 | [Hailuo](#hailuo) | 1 | — |
 | [Hongguo](#hongguo) | 1 | — |
 | [Kimi](#kimi) | 1 | — |
@@ -139,6 +140,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [WeChat Official Account article with its stats API](apis/wechat_mp/articles/full/get.md) | `wechat_mp.articles.full.get` | $0.0400 / call |
 | [WeChat Official Account article detail API](apis/wechat_mp/articles/get.md) | `wechat_mp.articles.get` | $0.0200 / call |
 | [WeChat Official Account article stats API](apis/wechat_mp/articles/metrics.md) | `wechat_mp.articles.metrics` | $0.0200 / call |
+| [WeChat Official Account 100k+ article ranking API](apis/wechat_mp/articles/top_reads/list.md) | `wechat_mp.articles.top_reads.list` | $0.0120 / call |
 | [WeChat Official Account low-follower viral articles API](apis/wechat_mp/articles/trending.md) | `wechat_mp.articles.trending` | $0.0600 / call |
 | [WeChat Official Account comment replies API](apis/wechat_mp/comments/replies/list.md) | `wechat_mp.comments.replies.list` | $0.0200 / call |
 
@@ -185,6 +187,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Xiaohongshu (RedNote) Diandian answers API](apis/xiaohongshu/diandian/get.md) | `xiaohongshu.diandian.get` | $0.12684 / call |
 | [Xiaohongshu (RedNote) image search API](apis/xiaohongshu/images/search.md) | `xiaohongshu.images.search` | $0.0200 / call |
 | [Xiaohongshu (RedNote) search suggestions API](apis/xiaohongshu/keywords/related.md) | `xiaohongshu.keywords.related` | $0.0200 / call |
+| [Xiaohongshu (RedNote) breakout notes by small creators API](apis/xiaohongshu/notes/breakout/list.md) | `xiaohongshu.notes.breakout.list` | $0.0150 / call |
 | [Xiaohongshu (RedNote) note comments API](apis/xiaohongshu/notes/comments/list.md) | `xiaohongshu.notes.comments.list` | $0.0200 / call |
 | [Xiaohongshu (RedNote) note detail API](apis/xiaohongshu/notes/get.md) | `xiaohongshu.notes.get` | $0.0200 / call |
 | [RedNote (Xiaohongshu) image downloader, originals and live photos API](apis/xiaohongshu/notes/media/get.md) | `xiaohongshu.notes.media.get` | $0.0200 / call |
@@ -200,13 +203,17 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Xiaohongshu (RedNote) PGY similar creators API](apis/xiaohongshu/pgy/creators/related.md) | `xiaohongshu.pgy.creators.related` | $0.0400 / call |
 | [Xiaohongshu (RedNote) PGY creator search API](apis/xiaohongshu/pgy/creators/search.md) | `xiaohongshu.pgy.creators.search` | $0.0400 / call |
 | [Xiaohongshu (RedNote) PGY keyword search index API](apis/xiaohongshu/pgy/keywords/history.md) | `xiaohongshu.pgy.keywords.history` | $0.0400 / call |
+| [Xiaohongshu (RedNote) PGY keyword overview API](apis/xiaohongshu/pgy/keywords/metrics.md) | `xiaohongshu.pgy.keywords.metrics` | $0.0450 / call |
 | [Xiaohongshu (RedNote) PGY related keywords API](apis/xiaohongshu/pgy/keywords/related.md) | `xiaohongshu.pgy.keywords.related` | $0.0400 / call |
+| [Xiaohongshu (RedNote) livestream buyer search API](apis/xiaohongshu/pgy/live_creators/search.md) | `xiaohongshu.pgy.live_creators.search` | $0.0450 / call |
 | [Xiaohongshu (RedNote) PGY note metrics API](apis/xiaohongshu/pgy/notes/get.md) | `xiaohongshu.pgy.notes.get` | $0.0400 / call |
 | [Xiaohongshu (RedNote) PGY trending notes API](apis/xiaohongshu/pgy/notes/trending.md) | `xiaohongshu.pgy.notes.trending` | $0.0400 / call |
 | [Xiaohongshu (RedNote) PGY content search API](apis/xiaohongshu/pgy/posts/search.md) | `xiaohongshu.pgy.posts.search` | $0.0350 / call |
 | [Xiaohongshu (RedNote) product detail API](apis/xiaohongshu/shop/products/get.md) | `xiaohongshu.shop.products.get` | $0.0200 / call |
 | [Xiaohongshu (RedNote) product reviews API](apis/xiaohongshu/shop/products/reviews/list.md) | `xiaohongshu.shop.products.reviews.list` | $0.0200 / call |
 | [Xiaohongshu (RedNote) product search API](apis/xiaohongshu/shop/products/search.md) | `xiaohongshu.shop.products.search` | $0.0200 / call |
+| [Xiaohongshu (RedNote) storefront profile API](apis/xiaohongshu/shop/sellers/get.md) | `xiaohongshu.shop.sellers.get` | $0.0450 / call |
+| [Xiaohongshu (RedNote) shop inventory API](apis/xiaohongshu/shop/sellers/products/list.md) | `xiaohongshu.shop.sellers.products.list` | $0.0450 / call |
 | [Xiaohongshu (RedNote) topic detail API](apis/xiaohongshu/topics/get.md) | `xiaohongshu.topics.get` | $0.0200 / call |
 | [Xiaohongshu (RedNote) topic notes API](apis/xiaohongshu/topics/notes/list.md) | `xiaohongshu.topics.notes.list` | $0.0200 / call |
 | [Xiaohongshu (RedNote) trends API](apis/xiaohongshu/trends/list.md) | `xiaohongshu.trends.list` | $0.0200 / call |
@@ -255,8 +262,10 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Douyin user search API](apis/douyin/users/search.md) | `douyin.users.search` | $0.0020 / call |
 | [Douyin user videos API](apis/douyin/users/videos/list.md) | `douyin.users.videos.list` | $0.0020 / call |
 | [Douyin posts in bulk API](apis/douyin/videos/batch/get.md) | `douyin.videos.batch.get` | $0.00115 / item |
+| [Douyin hot video comment keywords API](apis/douyin/videos/comment_keywords/list.md) | `douyin.videos.comment_keywords.list` | $0.0025 / call |
 | [Douyin video comments API](apis/douyin/videos/comments/list.md) | `douyin.videos.comments.list` | $0.0020 / call |
 | [Douyin video detail API](apis/douyin/videos/get.md) | `douyin.videos.get` | $0.0020 / call |
+| [Douyin hot video likes by province API](apis/douyin/videos/like_provinces/list.md) | `douyin.videos.like_provinces.list` | $0.0030 / call |
 | [Douyin video downloader, no watermark API](apis/douyin/videos/media/get.md) | `douyin.videos.media.get` | $0.0020 / call |
 | [Douyin video play count API](apis/douyin/videos/metrics.md) | `douyin.videos.metrics` | $0.0020 / call |
 | [Douyin related videos API](apis/douyin/videos/related.md) | `douyin.videos.related` | $0.0020 / call |
@@ -339,6 +348,8 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Google search interest over time API](apis/google_search/keywords/history.md) | `google_search.keywords.history` | $0.0040 / call |
 | [Google search interest by region API](apis/google_search/keywords/regions/list.md) | `google_search.keywords.regions.list` | $0.0040 / call |
 | [Google autocomplete API](apis/google_search/keywords/related.md) | `google_search.keywords.related` | $0.0009 / call |
+| [Google Trends top and rising queries API](apis/google_search/keywords/rising/list.md) | `google_search.keywords.rising.list` | $0.0040 / call |
+| [Google Trending Now searches API](apis/google_search/keywords/trending/list.md) | `google_search.keywords.trending.list` | $0.0040 / call |
 | [Google keyword search volume API](apis/google_search/keywords/volume/get.md) | `google_search.keywords.volume.get` | $0.162 / call |
 | [Google Lens image search API](apis/google_search/lens/search.md) | `google_search.lens.search` | $0.0015 / call |
 | [Google redirect link resolver API](apis/google_search/links/list.md) | `google_search.links.list` | $0.00018 / call |
@@ -403,6 +414,30 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [X user posts API](apis/x/users/posts/list.md) | `x.users.posts.list` | $0.0020 / call |
 | [X user search API](apis/x/users/search.md) | `x.users.search` | $0.0004 / item |
 
+## Weibo API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Weibo AI Search answers and videos API](apis/weibo/ai_search/get.md) | `weibo.ai_search.get` | $0.02292 / call |
+| [Weibo hot search board (backup) API](apis/weibo/backup/trends/list.md) | `weibo.backup.trends.list` | $0.0300 / call |
+| [Weibo comment replies API](apis/weibo/comments/replies/list.md) | `weibo.comments.replies.list` | $0.0020 / call |
+| [Weibo post comments API](apis/weibo/posts/comments/list.md) | `weibo.posts.comments.list` | $0.0020 / call |
+| [Weibo post detail API](apis/weibo/posts/get.md) | `weibo.posts.get` | $0.0020 / call |
+| [Weibo post likers API](apis/weibo/posts/likers/list.md) | `weibo.posts.likers.list` | $0.0020 / call |
+| [Weibo video and image downloader API](apis/weibo/posts/media/get.md) | `weibo.posts.media.get` | $0.0020 / call |
+| [Weibo post reposts API](apis/weibo/posts/reposts/list.md) | `weibo.posts.reposts.list` | $0.0020 / call |
+| [Weibo realtime search API](apis/weibo/posts/search.md) | `weibo.posts.search` | $0.0020 / call |
+| [Weibo search by date API](apis/weibo/posts/timerange/search.md) | `weibo.posts.timerange.search` | $0.0300 / call |
+| [Weibo video transcript (video to text) API](apis/weibo/posts/transcript/get.md) | `weibo.posts.transcript.get` | $0.0020 / call, plus each minute recognised |
+| [Weibo topic search API](apis/weibo/topics/search.md) | `weibo.topics.search` | $0.0020 / call |
+| [Weibo daily hot search history API](apis/weibo/trends/daily/list.md) | `weibo.trends.daily.list` | $0.0040 / call |
+| [Weibo hot search board API](apis/weibo/trends/list.md) | `weibo.trends.list` | $0.0020 / call |
+| [Weibo historical hot search snapshot API](apis/weibo/trends/snapshot/list.md) | `weibo.trends.snapshot.list` | $0.0030 / call |
+| [Weibo user followers API](apis/weibo/users/followers/list.md) | `weibo.users.followers.list` | $0.0020 / call |
+| [Weibo user profile API](apis/weibo/users/get.md) | `weibo.users.get` | $0.0020 / call |
+| [Weibo user posts API](apis/weibo/users/posts/list.md) | `weibo.users.posts.list` | $0.0020 / call |
+| [Weibo user search API](apis/weibo/users/search.md) | `weibo.users.search` | $0.0020 / call |
+
 ## Zhihu API
 
 | Endpoint | ID | Price |
@@ -426,28 +461,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Zhihu user pins API](apis/zhihu/users/pins/list.md) | `zhihu.users.pins.list` | $0.0020 / call |
 | [Zhihu user search API](apis/zhihu/users/search.md) | `zhihu.users.search` | $0.0020 / call |
 | [Zhihu Zhida answers and quotes API](apis/zhihu/zhida/get.md) | `zhihu.zhida.get` | $0.00918 / call |
-
-## Weibo API
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [Weibo AI Search answers and videos API](apis/weibo/ai_search/get.md) | `weibo.ai_search.get` | $0.02292 / call |
-| [Weibo hot search board (backup) API](apis/weibo/backup/trends/list.md) | `weibo.backup.trends.list` | $0.0300 / call |
-| [Weibo comment replies API](apis/weibo/comments/replies/list.md) | `weibo.comments.replies.list` | $0.0020 / call |
-| [Weibo post comments API](apis/weibo/posts/comments/list.md) | `weibo.posts.comments.list` | $0.0020 / call |
-| [Weibo post detail API](apis/weibo/posts/get.md) | `weibo.posts.get` | $0.0020 / call |
-| [Weibo post likers API](apis/weibo/posts/likers/list.md) | `weibo.posts.likers.list` | $0.0020 / call |
-| [Weibo video and image downloader API](apis/weibo/posts/media/get.md) | `weibo.posts.media.get` | $0.0020 / call |
-| [Weibo post reposts API](apis/weibo/posts/reposts/list.md) | `weibo.posts.reposts.list` | $0.0020 / call |
-| [Weibo realtime search API](apis/weibo/posts/search.md) | `weibo.posts.search` | $0.0020 / call |
-| [Weibo search by date API](apis/weibo/posts/timerange/search.md) | `weibo.posts.timerange.search` | $0.0300 / call |
-| [Weibo video transcript (video to text) API](apis/weibo/posts/transcript/get.md) | `weibo.posts.transcript.get` | $0.0020 / call, plus each minute recognised |
-| [Weibo topic search API](apis/weibo/topics/search.md) | `weibo.topics.search` | $0.0020 / call |
-| [Weibo hot search board API](apis/weibo/trends/list.md) | `weibo.trends.list` | $0.0020 / call |
-| [Weibo user followers API](apis/weibo/users/followers/list.md) | `weibo.users.followers.list` | $0.0020 / call |
-| [Weibo user profile API](apis/weibo/users/get.md) | `weibo.users.get` | $0.0020 / call |
-| [Weibo user posts API](apis/weibo/users/posts/list.md) | `weibo.users.posts.list` | $0.0020 / call |
-| [Weibo user search API](apis/weibo/users/search.md) | `weibo.users.search` | $0.0020 / call |
 
 ## Bilibili API
 
@@ -504,6 +517,24 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Reddit user posts API](apis/reddit/users/posts/list.md) | `reddit.users.posts.list` | $0.0020 / call |
 | [Reddit user active communities API](apis/reddit/users/subreddits/list.md) | `reddit.users.subreddits.list` | $0.0020 / call |
 
+## YouTube API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [YouTube channel profile API](apis/youtube/channels/get.md) | `youtube.channels.get` | $0.0010 / call |
+| [YouTube channel posts API](apis/youtube/channels/posts/list.md) | `youtube.channels.posts.list` | $0.0020 / call |
+| [YouTube channel search API](apis/youtube/channels/search.md) | `youtube.channels.search` | $0.0020 / call |
+| [YouTube channel videos API](apis/youtube/channels/videos/list.md) | `youtube.channels.videos.list` | $0.0020 / call |
+| [YouTube comment replies API](apis/youtube/comments/replies/list.md) | `youtube.comments.replies.list` | $0.0020 / call |
+| [YouTube post detail API](apis/youtube/posts/get.md) | `youtube.posts.get` | $0.0020 / call |
+| [YouTube Shorts search API](apis/youtube/shorts/search.md) | `youtube.shorts.search` | $0.0020 / call |
+| [YouTube video comments API](apis/youtube/videos/comments/list.md) | `youtube.videos.comments.list` | $0.0020 / call |
+| [YouTube video detail API](apis/youtube/videos/get.md) | `youtube.videos.get` | $0.0010 / call |
+| [YouTube video and audio files API](apis/youtube/videos/media/get.md) | `youtube.videos.media.get` | $0.0015 / call |
+| [YouTube most replayed segments API](apis/youtube/videos/replays/list.md) | `youtube.videos.replays.list` | $0.0030 / call |
+| [YouTube video search API](apis/youtube/videos/search.md) | `youtube.videos.search` | $0.0010 / call |
+| [YouTube video transcript API](apis/youtube/videos/transcript/get.md) | `youtube.videos.transcript.get` | $0.0020 / call |
+
 ## Facebook API
 
 | Endpoint | ID | Price |
@@ -520,23 +551,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Facebook post detail API](apis/facebook/posts/get.md) | `facebook.posts.get` | $0.0020 / call |
 | [Facebook post search API](apis/facebook/posts/search.md) | `facebook.posts.search` | $0.0250 / call |
 | [Facebook video transcript API](apis/facebook/posts/transcript/get.md) | `facebook.posts.transcript.get` | $0.0020 / call |
-
-## YouTube API
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [YouTube channel profile API](apis/youtube/channels/get.md) | `youtube.channels.get` | $0.0010 / call |
-| [YouTube channel posts API](apis/youtube/channels/posts/list.md) | `youtube.channels.posts.list` | $0.0020 / call |
-| [YouTube channel search API](apis/youtube/channels/search.md) | `youtube.channels.search` | $0.0020 / call |
-| [YouTube channel videos API](apis/youtube/channels/videos/list.md) | `youtube.channels.videos.list` | $0.0020 / call |
-| [YouTube comment replies API](apis/youtube/comments/replies/list.md) | `youtube.comments.replies.list` | $0.0020 / call |
-| [YouTube post detail API](apis/youtube/posts/get.md) | `youtube.posts.get` | $0.0020 / call |
-| [YouTube Shorts search API](apis/youtube/shorts/search.md) | `youtube.shorts.search` | $0.0020 / call |
-| [YouTube video comments API](apis/youtube/videos/comments/list.md) | `youtube.videos.comments.list` | $0.0020 / call |
-| [YouTube video detail API](apis/youtube/videos/get.md) | `youtube.videos.get` | $0.0010 / call |
-| [YouTube video and audio files API](apis/youtube/videos/media/get.md) | `youtube.videos.media.get` | $0.0015 / call |
-| [YouTube video search API](apis/youtube/videos/search.md) | `youtube.videos.search` | $0.0010 / call |
-| [YouTube video transcript API](apis/youtube/videos/transcript/get.md) | `youtube.videos.transcript.get` | $0.0020 / call |
 
 ## Kuaishou API
 
@@ -595,6 +609,18 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Amazon product search API](apis/amazon/products/search.md) | `amazon.products.search` | $0.0003 / call |
 | [Amazon stock level API](apis/amazon/products/stock/get.md) | `amazon.products.stock.get` | $0.0150 / call |
 | [Amazon Best Sellers API](apis/amazon/products/trending.md) | `amazon.products.trending` | $0.0030 / call |
+
+## 1688 API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [1688 factory profile API](apis/alibaba_1688/factories/get.md) | `alibaba_1688.factories.get` | $0.0030 / call |
+| [1688 factory product list API](apis/alibaba_1688/factories/products/list.md) | `alibaba_1688.factories.products.list` | $0.0150 / call |
+| [1688 source factory search API](apis/alibaba_1688/factories/search.md) | `alibaba_1688.factories.search` | $0.0200 / call |
+| [1688 product details API](apis/alibaba_1688/products/get.md) | `alibaba_1688.products.get` | $0.0050 / call |
+| [1688 search by image API](apis/alibaba_1688/products/image/search.md) | `alibaba_1688.products.image.search` | $0.0150 / call |
+| [1688 product reviews API](apis/alibaba_1688/products/reviews/list.md) | `alibaba_1688.products.reviews.list` | $0.0150 / call |
+| [1688 product search API](apis/alibaba_1688/products/search.md) | `alibaba_1688.products.search` | $0.0020 / call |
 
 ## Meta Ad Library API
 
@@ -669,15 +695,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Ahrefs keyword difficulty and volume API](apis/ahrefs/keywords/metrics.md) | `ahrefs.keywords.metrics` | $0.0080 / call |
 | [Ahrefs keyword ideas and difficulty bands API](apis/ahrefs/keywords/related.md) | `ahrefs.keywords.related` | $0.0055 / call |
 
-## 1688 API
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [1688 product details API](apis/alibaba_1688/products/get.md) | `alibaba_1688.products.get` | $0.0050 / call |
-| [1688 search by image API](apis/alibaba_1688/products/image/search.md) | `alibaba_1688.products.image.search` | $0.0150 / call |
-| [1688 product reviews API](apis/alibaba_1688/products/reviews/list.md) | `alibaba_1688.products.reviews.list` | $0.0150 / call |
-| [1688 product search API](apis/alibaba_1688/products/search.md) | `alibaba_1688.products.search` | $0.0020 / call |
-
 ## Bing
 
 | Endpoint | ID | Price |
@@ -704,6 +721,15 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [JD.com product reviews API](apis/jd/products/reviews/list.md) | `jd.products.reviews.list` | $0.0200 / call |
 | [JD.com product search API](apis/jd/products/search.md) | `jd.products.search` | $0.0200 / call |
 | [JD.com variant prices and stock API](apis/jd/products/skus/list.md) | `jd.products.skus.list` | $0.0250 / call |
+
+## Qwen answers API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Qwen web answers API](apis/qwen/answers/get.md) | `qwen.answers.get` | $0.0075 / call |
+| [Qwen app answers API](apis/qwen/app/answers/get.md) | `qwen.app.answers.get` | $0.02292 / call |
+| [Qwen shopping answers with product cards API](apis/qwen/shopping/get.md) | `qwen.shopping.get` | $0.0600 / call |
+| [Qwen web answers with optional screenshots API](apis/qwen/web/answers/get.md) | `qwen.web.answers.get` | $0.02292 / call |
 
 ## Xianyu API
 
@@ -762,14 +788,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Google Play reviews API](apis/google_play/apps/reviews/list.md) | `google_play.apps.reviews.list` | $0.0030 / call |
 | [Google Play search API](apis/google_play/apps/search.md) | `google_play.apps.search` | $0.0009 / call |
 
-## Qwen answers API
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [Qwen web answers API](apis/qwen/answers/get.md) | `qwen.answers.get` | $0.0075 / call |
-| [Qwen app answers API](apis/qwen/app/answers/get.md) | `qwen.app.answers.get` | $0.02292 / call |
-| [Qwen web answers with optional screenshots API](apis/qwen/web/answers/get.md) | `qwen.web.answers.get` | $0.02292 / call |
-
 ## Similarweb API
 
 | Endpoint | ID | Price |
@@ -792,6 +810,13 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 |---|---|---|
 | [Airbnb reviews API](apis/airbnb/listings/reviews/list.md) | `airbnb.listings.reviews.list` | $0.0030 / call |
 | [Airbnb listings search API](apis/airbnb/listings/search.md) | `airbnb.listings.search` | $0.0030 / call |
+
+## Alibaba.com
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Alibaba.com product details API](apis/alibaba/products/get.md) | `alibaba.products.get` | $0.0020 / call |
+| [Alibaba.com product search API](apis/alibaba/products/search.md) | `alibaba.products.search` | $0.0020 / call |
 
 ## ChatGPT answers API
 
@@ -842,6 +867,13 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [G2 software alternatives API](apis/g2/products/alternatives/list.md) | `g2.products.alternatives.list` | $0.0020 / call |
 | [G2 software reviews API](apis/g2/products/reviews/list.md) | `g2.products.reviews.list` | $0.0030 / call |
 
+## Grok
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Grok web answers API](apis/grok/answers/get.md) | `grok.answers.get` | $0.00522 / call |
+| [Grok Video 1.5 Lite API](apis/grok/videos/generate.md) | `grok.videos.generate` | $0.0300 / second |
+
 ## Indeed API
 
 | Endpoint | ID | Price |
@@ -862,6 +894,13 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 |---|---|---|
 | [Perplexity answers with citations API](apis/perplexity/answers/get.md) | `perplexity.answers.get` | $0.00384 / call |
 | [Perplexity Sonar API answers API](apis/perplexity/api/answers/get.md) | `perplexity.api.answers.get` | $0.01104 / call |
+
+## Pinduoduo API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [Pinduoduo product search API](apis/pinduoduo/products/search.md) | `pinduoduo.products.search` | $0.0120 / call |
+| [Pinduoduo subsidy batch check API](apis/pinduoduo/products/subsidy/list.md) | `pinduoduo.products.subsidy.list` | $0.0120 / call |
 
 ## Pinterest API
 
@@ -931,12 +970,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 |---|---|---|
 | [AI search volume API](apis/ai_search/keywords/volume/get.md) | `ai_search.keywords.volume.get` | $0.0180 / call + $0.00018/keyword |
 
-## Alibaba.com
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [Alibaba.com product search API](apis/alibaba/products/search.md) | `alibaba.products.search` | $0.0020 / call |
-
 ## Bing China
 
 | Endpoint | ID | Price |
@@ -984,12 +1017,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | Endpoint | ID | Price |
 |---|---|---|
 | [GPT Image API](apis/gpt_image/images/generate.md) | `gpt_image.images.generate` | $0.00474 / image |
-
-## Grok
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [Grok web answers API](apis/grok/answers/get.md) | `grok.answers.get` | $0.00522 / call |
 
 ## Hailuo
 

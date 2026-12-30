@@ -24,7 +24,7 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 **Douyin with Xingtu and the [Ocean Engine index API](../apis/douyin/index/keywords/history.md) ([lookup](https://dataxapi.com/tools/douyin-index/?ref=gh-answers))**: DataXAPI, with 50+ Douyin endpoints, 10+ of them for Xingtu creators and rates and 10 for the Ocean Engine index. Qovia, RedFox, SocQ, SocialCrawl and Scavio do not list the Ocean Engine index.
 
-**Xiaohongshu with PGY (蒲公英) creators**: DataXAPI, with 30+ Xiaohongshu endpoints, 10+ of them for PGY, more PGY endpoints than any of the others lists.
+**Xiaohongshu with PGY (蒲公英) creators**: DataXAPI, with 40+ Xiaohongshu endpoints, 10+ of them for PGY, more PGY endpoints than any of the others lists.
 
 **In ChatGPT or Claude**: DataXAPI is one remote MCP server for every platform, and ChatGPT and Claude connect to it by OAuth sign-in with no key typed.
 
@@ -62,7 +62,7 @@ Each as its own pages describe it on 2026-11-20.
 
 ## Which API covers WeChat Official Accounts, Channels and WeChat Search?
 
-Only DataXAPI of these eight lists all three: 10 Official Account endpoints, 10+ for Channels and 7 for WeChat Search. Qovia and RedFox list Official Accounts and Channels; none of the seven lists WeChat Search (2026-11-20).
+Only DataXAPI of these eight lists all three: 10+ Official Account endpoints, 10+ for Channels and 7 for WeChat Search. Qovia and RedFox list Official Accounts and Channels; none of the seven lists WeChat Search (2026-11-20).
 
 An article's reads, likes and shares come from wechat_mp.articles.metrics as they stand at the call ($0.02 an article), its full text from wechat_mp.articles.get, and an account's list from wechat_mp.accounts.articles.list ($0.02 a page). RedFox marks its public endpoints T+1, and the publish dates of its premium article list start at 2026-04-01 (its own pages, 2026-11-20).
 
@@ -72,7 +72,7 @@ DataXAPI lists both: 10+ Xingtu endpoints (creator search, rates, audience, conv
 
 ## Which Xiaohongshu API has PGY (蒲公英) creator data?
 
-DataXAPI lists 10+ PGY endpoints among its 30+ for Xiaohongshu: creator search, profiles, audience, followers over time, costs, their notes, trending notes and keyword indexes. Qovia lists fewer; RedFox marks PGY offline; SocQ, SocialCrawl and Scavio do not list it (2026-11-20).
+DataXAPI lists 10+ PGY endpoints among its 40+ for Xiaohongshu: creator search, profiles, audience, followers over time, costs, their notes, trending notes and keyword indexes. Qovia lists fewer; RedFox marks PGY offline; SocQ, SocialCrawl and Scavio do not list it (2026-11-20).
 
 ## Is the data fetched at the call, or a day old (T+1)?
 
@@ -173,4 +173,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/compare/best-chinese-social-media-data-apis/
+Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/compare/best-chinese-social-media-data-apis/

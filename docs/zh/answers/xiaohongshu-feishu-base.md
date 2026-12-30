@@ -1,6 +1,6 @@
 # 飞书多维表格怎么同步小红书笔记数据
 
-在多维表格的自动化里加一步“发送 HTTP 请求”，调 DataXAPI：表里新增一行笔记链接，就取回标题、点赞、评论、收藏写回这一行，每篇 $0.02。飞书说明这一步面向开发者；搜索结果在这里拆不成多行。DataXAPI 有 30 多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+在多维表格的自动化里加一步“发送 HTTP 请求”，调 DataXAPI：表里新增一行笔记链接，就取回标题、点赞、评论、收藏写回这一行，每篇 $0.02。飞书说明这一步面向开发者；搜索结果在这里拆不成多行。DataXAPI 有 40 多个小红书接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -95,4 +95,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-feishu-base/
+价格是 2026-12-30 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/xiaohongshu-feishu-base/
