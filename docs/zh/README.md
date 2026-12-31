@@ -40,7 +40,7 @@
 <!-- answers:start -->
 ## 按问题、数据类型和客户端找
 
-- [常见问题](answers/README.md)：255 篇，小红书、抖音、公众号、视频号等平台能取什么、怎么取、多少钱
+- [常见问题](answers/README.md)：257 篇，小红书、抖音、公众号、视频号等平台能取什么、怎么取、多少钱
 - [数据类型](data-types/README.md)：[评论接口](data-types/comments.md)、[达人报价和数据接口](data-types/creators.md)、[热榜和关键词指数接口](data-types/trends.md)、[视频转文字接口](data-types/transcripts.md)、[按关键词搜内容的接口](data-types/search.md)、[一个账号发过什么](data-types/account-posts.md)、[竞品广告查询接口](data-types/ads.md)、[商品、价格和评价接口](data-types/products.md)、[AI 回答接口](data-types/ai-answers.md)
 - [对比和选型](compare/README.md)：20 篇，官方接口、爬虫、订阅工具和按次接口怎么选
 - [技能](skills/README.md)：[账号体检](skills/account-audit.md)、[广告素材拆解](skills/ads.md)、[评论与口碑](skills/comments.md)、[竞品账号监测](skills/competitors.md)、[博主视频转文字](skills/creator-transcripts.md)、[找号与达人筛选](skills/creators.md)、[关键词搜索与提及](skills/mentions.md)、[商品与评价](skills/products.md)、[视频转文字](skills/transcripts.md)、[热点与选题](skills/trends.md)、[爆款拆解](skills/viral.md)

@@ -106,12 +106,12 @@ npx dataxapi call alibaba_1688.products.search 'query=数据线' --pages 5 --max
 
 - [竞品价格监控用什么接口？按次付费，一个月多少钱](../answers/competitor-price-monitoring-api.md)
 - [1688 以图搜货怎么用 API 做？一张图找到同款货源](../answers/1688-image-search-api.md)
+- [怎么用 1688 API 找源头工厂，核对资质档案和在售货盘？](../answers/1688-factory-profile-catalog-match.md)
 - [淘宝、京东、1688、闲鱼商品数据接口，不是商家能用吗？](../answers/taobao-jd-1688-xianyu-product-data-api.md)
 - [怎么让 AI 自动跨平台比价？一句话查六个电商平台](../answers/compare-prices-across-marketplaces-with-ai.md)
-- [有没有一个 API 能同时查亚马逊、沃尔玛、eBay、Temu、Shopee？](../answers/one-api-for-amazon-walmart-ebay-temu-shopee.md)
 - 教程：[怎么批量查淘宝、京东、1688、闲鱼的商品价格，每天盯竞品涨跌](../guides/price-monitoring-taobao-jd-1688-xianyu.md)
 - 各平台一张表：[商品、价格和评价接口：淘宝、京东、1688、抖音商城、亚马逊、eBay、Temu、TikTok Shop 等](../data-types/products.md)
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/source-on-1688-and-check-amazon-prices/
+价格是 2026-12-31 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/source-on-1688-and-check-amazon-prices/

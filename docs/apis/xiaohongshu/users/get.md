@@ -81,7 +81,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -347,6 +347,10 @@ Errors, timeouts and objects that do not exist are not charged.
 
 The answer is 404 not_found and nothing is charged. reason says which: not_found (it does not exist) or private_or_deleted.
 
+### How do I reproduce the likes and saves total on a RedNote profile?
+
+Send the profile link as url with view=full. On December 2, 2026 a media account had 2,726,272 likes (ext.likes) and 1,029,184 saves (ext.favorites), totaling 3,755,456. Store both counts and the lookup time so you can see which one grew. Keep the 997,237 followers in metrics.followers separate. A successful lookup by profile link costs $0.0200. With just a name, search one page of xiaohongshu.users.search, check the avatar and username, and pass the selected account’s id here. One search page plus one profile costs $0.0400.
+
 ---
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/xiaohongshu/users/get/)
+Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/xiaohongshu/users/get/)

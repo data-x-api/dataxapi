@@ -75,7 +75,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0600 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-30 06:16 UTC，按价目版本 196，2026-12-29 21:33 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -338,6 +338,8 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 千问的接口：[千问网页版回答与引用](https://dataxapi.com/zh/apis/qwen/answers/get/)、[千问 App 回答与引用](https://dataxapi.com/zh/apis/qwen/app/answers/get/)、[千问网页版回答与截图](https://dataxapi.com/zh/apis/qwen/web/answers/get/)、[千问购物问答与商品卡](https://dataxapi.com/zh/apis/qwen/shopping/get/)
 
+怎么做和常见问题：[怎么用 API 记录千问 AI 导购的完整回答和淘宝、天猫商品卡顺序？](https://dataxapi.com/zh/answers/qwen-shopping-product-cards-geo/)
+
 相关：[千问的全部接口](https://dataxapi.com/zh/apis/qwen/)、[AI 搜索与 GEO 数据](https://dataxapi.com/zh/categories/ai-search-geo/)、[导购回答对象的字段](https://dataxapi.com/zh/docs/objects/shopping_answer/)
 
 ## 常见问题
@@ -352,4 +354,4 @@ $0.0600 一次。单次最高扣费 $0.0600。
 
 ---
 
-最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/qwen/shopping/get/)
+最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/qwen/shopping/get/)

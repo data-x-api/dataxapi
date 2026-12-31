@@ -4,7 +4,7 @@
 
 > 11 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 25282316053e765a, price book 196.
+Generated from catalog revision d47997e3f68b38b0, price book 197.
 
 ## Common starting points
 
@@ -107,7 +107,7 @@ Get who a WeChat Official Account is registered to, by its original ID: the owne
 
 ## wechat_mp.articles.top_reads.list
 
-Get up to 50 articles with 100,000+ reads for a category and day with summaries and engagement, from $0.0120 per call with no charge for failures.
+Get up to 50 articles with 100,000+ reads for a category and day with summaries and engagement. Yesterday’s chart updates daily at 18:30 UTC+8, from $0.0120 per call with no charge for failures.
 
 - Name: WeChat Official Account 100k+ article ranking API
 - Request: `GET /v1/wechat_mp/articles/top_reads/list`

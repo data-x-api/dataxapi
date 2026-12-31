@@ -20,7 +20,7 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 By a video's ID, a string of digits: its description, author, time, and like, comment, forward and save counts, and its top-level comments with the commenter's name, likes, time and IP location. By an account's ID (`v2_…@finder`): its name, signature, avatar, IP location and number of videos, its videos newest first, 15 a page, and all its public collections. By a collection's ID: the videos in it, 20 a page. By search terms, through WeChat Search: videos with their description, the account's name, likes and saves, length and cover.
 
-A video found by search comes with the search result's encrypted ID and its account's name only: that ID is not one the video detail and comments take, and may differ in a later search.
+Send the search result’s `id` starting with `export/` to `wechat_channels.videos.get` as `export_id` before it expires. Use the numeric video `id` from the response to fetch comments.
 
 ## Where the IDs come from
 
@@ -76,4 +76,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/how-to-get-wechat-channels-data/
+Prices as of 2026-12-31. The same page on the site: https://dataxapi.com/answers/how-to-get-wechat-channels-data/

@@ -1,6 +1,6 @@
 # Xiaohongshu (RedNote) breakout notes by small creators API
 
-Get up to 50 breakout notes by smaller creators with follower counts, engagement, likes and saves, from $0.0150 per call with no charge for failures.
+Get up to 50 breakout notes by smaller creators with follower counts, engagement, likes and saves. Yesterday’s chart updates daily at 18:00 UTC+8. Covers the past 30 days, from $0.0150 per call with no charge for failures.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/xiaohongshu/notes/breakout/list`
 - ID: `xiaohongshu.notes.breakout.list`
@@ -36,7 +36,7 @@ The leading creator in the December 28 fashion chart had 1,910 followers. Likes 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `date` | text | Yes | An archived chart date through yesterday in China, YYYY-MM-DD. Example: `2026-12-28`. |
-| `category` | text | Yes | Chart category, for example 时尚穿搭. Example: `时尚穿搭`. |
+| `category` | text | Yes | Use one exact chart category: 综合全部、出行代步、医疗保健、休闲爱好、综合杂项、婚庆婚礼、居家装修、影视娱乐、星座情感、拍摄记录、学习教育、旅行度假、亲子育儿、日常生活、科学探索、数码科技、时尚穿搭、化妆美容、个人护理、美味佳肴、职业发展、宠物天地、新闻资讯、体育锻炼、潮流鞋包. Example: `时尚穿搭`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -87,7 +87,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0150 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -372,4 +372,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/xiaohongshu/notes/breakout/list/)
+Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/xiaohongshu/notes/breakout/list/)

@@ -104,7 +104,7 @@
 | 带 `screenshot=true`，要整屏截图 | 另加 $0.02292，拿到才收 |
 | 带 `thinking=true`，开深度思考 | 另加 $0.02292，拿到才收 |
 
-价格读取于 2026-12-30 06:16 UTC，按价目版本 196，2026-12-29 21:33 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -396,7 +396,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 千问的接口：[千问网页版回答与引用](https://dataxapi.com/zh/apis/qwen/answers/get/)、[千问 App 回答与引用](https://dataxapi.com/zh/apis/qwen/app/answers/get/)、[千问网页版回答与截图](https://dataxapi.com/zh/apis/qwen/web/answers/get/)、[千问购物问答与商品卡](https://dataxapi.com/zh/apis/qwen/shopping/get/)
 
-怎么做和常见问题：[从广东和四川问豆包，推荐的店一样吗？10 题实测](https://dataxapi.com/zh/answers/does-doubao-answer-differ-by-province/)
+怎么做和常见问题：[从广东和四川问豆包，推荐的店一样吗？10 题实测](https://dataxapi.com/zh/answers/does-doubao-answer-differ-by-province/)、[怎么用 API 记录千问 AI 导购的完整回答和淘宝、天猫商品卡顺序？](https://dataxapi.com/zh/answers/qwen-shopping-product-cards-geo/)
 
 相关：[千问的全部接口](https://dataxapi.com/zh/apis/qwen/)、[AI 搜索与 GEO 数据](https://dataxapi.com/zh/categories/ai-search-geo/)、[AI 回答与来源对象的字段](https://dataxapi.com/zh/docs/objects/ai_answer/)
 
@@ -412,4 +412,4 @@ $0.02292 一次。单次最高扣费 $0.06876。
 
 ---
 
-最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/qwen/web/answers/get/)
+最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/qwen/web/answers/get/)

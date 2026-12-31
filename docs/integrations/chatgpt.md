@@ -91,4 +91,4 @@ From ChatGPT's own documentation, read on 2026-10-29. Menus move: if a step diff
 
 ---
 
-Generated from catalog revision 25282316053e765a, price book 196. [Page](https://dataxapi.com/integrations/chatgpt/?ref=gh-answers)
+Generated from catalog revision d47997e3f68b38b0, price book 197. [Page](https://dataxapi.com/integrations/chatgpt/?ref=gh-answers)

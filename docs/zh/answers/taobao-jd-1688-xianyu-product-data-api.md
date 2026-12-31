@@ -177,9 +177,10 @@ curl -G "https://api.dataxapi.com/v1/taobao/products/search" \
 - [1688 以图搜货怎么用 API 做？一张图找到同款货源](1688-image-search-api.md)
 - [怎么批量核对拼多多百亿补贴，区分拼单价和券后价？](pinduoduo-group-price-subsidy-batch.md)
 - [竞品价格监控用什么接口？按次付费，一个月多少钱](competitor-price-monitoring-api.md)
+- [怎么用 1688 API 找源头工厂，核对资质档案和在售货盘？](1688-factory-profile-catalog-match.md)
 - 教程：[怎么批量查淘宝、京东、1688、闲鱼的商品价格，每天盯竞品涨跌](../guides/price-monitoring-taobao-jd-1688-xianyu.md)
 - 各平台一张表：[商品、价格和评价接口：淘宝、京东、1688、抖音商城、亚马逊、eBay、Temu、TikTok Shop 等](../data-types/products.md)
 
 ---
 
-价格是 2026-12-30 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/taobao-jd-1688-xianyu-product-data-api/
+价格是 2026-12-31 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/taobao-jd-1688-xianyu-product-data-api/

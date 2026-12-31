@@ -2,7 +2,7 @@
 
 > 546 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 25282316053e765a, price book 196.
+Generated from catalog revision d47997e3f68b38b0, price book 197.
 
 Jobs use JSON POST. For images and videos send prompt and settings directly. Save an Idempotency-Key per order. GET /v1/jobs/{job_id} for progress. To check prices first POST /v1/jobs/quote.
 
@@ -314,7 +314,7 @@ Jobs use JSON POST. For images and videos send prompt and settings directly. Sav
 - [Xiaohongshu shop inventory](https://dataxapi.com/apis/xiaohongshu/shop/sellers/products/list.md) `GET /v1/xiaohongshu/shop/sellers/products/list` $0.045 per call. List a shop’s SPUs, SKUs, sales and prices before and after coupons in default order.
 - [Xiaohongshu PGY keyword overview](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/metrics.md) `GET /v1/xiaohongshu/pgy/keywords/metrics` $0.045 per call. Read search interest, searchers, note counts, impressions, reads and 30-day changes for one term.
 - [Xiaohongshu livestream buyer search](https://dataxapi.com/apis/xiaohongshu/pgy/live_creators/search.md) `GET /v1/xiaohongshu/pgy/live_creators/search` $0.045 per call. Find up to 20 live shopping hosts per page with schedules, bookings, product slots and commissions.
-- [Xiaohongshu breakout notes by small creators](https://dataxapi.com/apis/xiaohongshu/notes/breakout/list.md) `GET /v1/xiaohongshu/notes/breakout/list` $0.015 per call. Get up to 50 breakout notes by smaller creators with follower counts, engagement, likes and saves.
+- [Xiaohongshu breakout notes by small creators](https://dataxapi.com/apis/xiaohongshu/notes/breakout/list.md) `GET /v1/xiaohongshu/notes/breakout/list` $0.015 per call. Get up to 50 breakout notes by smaller creators with follower counts, engagement, likes and saves. Yesterday’s chart updates daily at 18:00 UTC+8. Covers the past 30 days.
 
 ## YouTube
 
@@ -374,7 +374,7 @@ Jobs use JSON POST. For images and videos send prompt and settings directly. Sav
 - [WeChat Official Account comment replies](https://dataxapi.com/apis/wechat_mp/comments/replies/list.md) `GET /v1/wechat_mp/comments/replies/list` $0.02 per call. Get the replies under one comment on a WeChat Official Account article, by the comment's ID and the article's link: text, replier, likes, time posted, IP location, which reply each answers. The first batch only; no further pages.
 - [WeChat Official Account name search](https://dataxapi.com/apis/wechat_mp/accounts/search.md) `GET /v1/wechat_mp/accounts/search` $0.05635 per item returned, at least $0.06 and at most $0.84525 per call. Find WeChat Official Accounts by name or keyword, closest first: original ID, WeChat ID, name, avatar, owner, and a third-party database's estimates of active followers, lead-article reads and likes, and articles a week (not official, possibly months old). Charged per account; limit sets how many (5 by default, at most 15). Needing the ID and not the estimates, wechat.accounts.search, charged per call, costs less.
 - [WeChat Official Account owner](https://dataxapi.com/apis/wechat_mp/accounts/owner/get.md) `GET /v1/wechat_mp/accounts/owner/get` $0.1 per call. Get who a WeChat Official Account is registered to, by its original ID: the owner's name, type, registration number, country, verification status, kind and date, and the account's registration date and authorised third-party services.
-- [WeChat Official Account 100k+ article ranking](https://dataxapi.com/apis/wechat_mp/articles/top_reads/list.md) `GET /v1/wechat_mp/articles/top_reads/list` $0.012 per call. Get up to 50 articles with 100,000+ reads for a category and day with summaries and engagement.
+- [WeChat Official Account 100k+ article ranking](https://dataxapi.com/apis/wechat_mp/articles/top_reads/list.md) `GET /v1/wechat_mp/articles/top_reads/list` $0.012 per call. Get up to 50 articles with 100,000+ reads for a category and day with summaries and engagement. Yesterday’s chart updates daily at 18:30 UTC+8.
 
 ## Reddit
 

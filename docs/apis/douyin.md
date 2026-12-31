@@ -4,7 +4,7 @@
 
 > 56 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 25282316053e765a, price book 196.
+Generated from catalog revision d47997e3f68b38b0, price book 197.
 
 ## Common starting points
 
@@ -14,6 +14,10 @@ Generated from catalog revision 25282316053e765a, price book 196.
 | Douyin video comments | Video ID or URL · `GET /v1/douyin/videos/comments/list` | Comment list | $0.0020/call |
 | Douyin user videos | User ID or URL · `GET /v1/douyin/users/videos/list` | Post list | $0.0020/call |
 | Douyin video transcript (video to text) | Video ID or URL · `GET /v1/douyin/videos/transcript/get` | Transcript | $0.0020 / call + $0.0038 / minute recognised |
+
+### How do I go from a Douyin search result to its creator and a comment thread?
+
+Send a keyword as `query` to `douyin.videos.search`. Pass `author.id` to `douyin.users.get` for the profile and the video’s `id` to `douyin.videos.comments.list` for top-level comments. To expand one thread with `douyin.comments.replies.list`, use the comment ID as `id` and the original video ID as `post_id`. On December 11, 2026 one thread returned 20 replies and then 16, with 36 distinct reply IDs. Those two pages alone cost $0.0040. Budget $0.0280 for five successful calls covering one search page, one profile, one comment page and two reply pages.
 
 ## douyin.comments.replies.list
 

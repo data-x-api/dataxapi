@@ -1,6 +1,6 @@
 # What is a WeChat Channels account ID (…@finder), and what is an export ID?
 
-A WeChat Channels (视频号) account has an ID that starts with v2_ and ends in @finder, which DataXAPI's account endpoints take; it is not the sph… ID the app shows. An export ID (export/…) is the encrypted ID WeChat Search gives a video, and the video endpoints do not take it. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
+A WeChat Channels (视频号) account has an ID that starts with v2_ and ends in @finder, which DataXAPI's account endpoints take; it is not the sph… ID the app shows. An export ID (export/…) is the encrypted ID WeChat Search gives a video. Pass it as export_id to get video details before it expires. DataXAPI reads WeChat Channels with 10+ endpoints, from $0.015 a call; failed calls are free. Trial credit: $0.10, charged at each endpoint’s price.
 
 ## Endpoints and prices
 
@@ -28,7 +28,7 @@ As public open-source tools describe it, a WeChat Search result card names a Cha
 | Channels ID the app shows | `sph` and letters | Not taken |
 | Account ID | `v2_0123456789abcdef0123456789abcdef@finder` | `id` of `wechat_channels.users.get` and `wechat_channels.users.videos.list`; a video's `author.id` |
 | Video ID | Digits, up to 20, kept as text | `id` of `wechat_channels.videos.get` and `wechat_channels.videos.comments.list`; `id` in an account's video list |
-| Export ID | `export/` and letters | `id` of a video in `wechat_channels.videos.search`; not taken by the video endpoints |
+| Export ID | `export/` and letters | `id` in `wechat_channels.videos.search` → `export_id` in `wechat_channels.videos.get` |
 
 ## Run it
 
@@ -84,4 +84,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/wechat-channels-finder-id/
+Prices as of 2026-12-31. The same page on the site: https://dataxapi.com/answers/wechat-channels-finder-id/

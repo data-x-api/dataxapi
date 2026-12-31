@@ -101,4 +101,4 @@
 
 ---
 
-按目录修订号 25282316053e765a、价目版本 196生成。 [网页版](https://dataxapi.com/zh/mcp/bilibili/)
+按目录修订号 d47997e3f68b38b0、价目版本 197生成。 [网页版](https://dataxapi.com/zh/mcp/bilibili/)

@@ -117,6 +117,7 @@ curl -G "https://api.dataxapi.com/v1/amazon/products/get" \
 
 - [1688 以图搜货怎么用 API 做？一张图找到同款货源](1688-image-search-api.md)
 - [淘宝、京东、1688、闲鱼商品数据接口，不是商家能用吗？](taobao-jd-1688-xianyu-product-data-api.md)
+- [怎么用 1688 API 找源头工厂，核对资质档案和在售货盘？](1688-factory-profile-catalog-match.md)
 - [怎么让 AI 自动跨平台比价？一句话查六个电商平台](compare-prices-across-marketplaces-with-ai.md)
 - [有没有一个 API 能同时查亚马逊、沃尔玛、eBay、Temu、Shopee？](one-api-for-amazon-walmart-ebay-temu-shopee.md)
 - 教程：[批量导出亚马逊评论：能取多少条，怎么取](../guides/export-amazon-reviews.md)
@@ -125,4 +126,4 @@ curl -G "https://api.dataxapi.com/v1/amazon/products/get" \
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/competitor-price-monitoring-api/
+价格是 2026-12-31 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/competitor-price-monitoring-api/

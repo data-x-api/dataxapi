@@ -43,6 +43,8 @@ Substitute your own brand and rerun the command yourself next week. These one-pa
 
 Ask your AI “Use DataXAPI to search one page per platform for this brand on Douyin and RedNote over the past week. Deduplicate by platform and ID. Show the top two by likes plus comments on each with timestamps and links. Save no posts. Spend up to $0.04.”
 
+To avoid counting the same video twice, merge by `id` and keep the sort modes that found it. On December 17, 2026 we searched for 羽绒服 (down jackets). Three relevance pages returned 21 videos. One latest page and one page by likes for the week (`sort=popular`, `published_within=week`) added seven rows each. Those 35 rows represented 32 videos by 31 creators. Merging by `author.id` would lose a video. Five pages cost $0.10. Looking up just the first eight relevance results by video `id` with `douyin.videos.metrics` added $0.0160. Plays ranged from 7,751 to 4,255,689.
+
 For an English digest of Weibo and Douyin, use the [two searches and summary prompt](https://dataxapi.com/apis/weibo/posts/search/). The script above pairs Douyin with RedNote.
 
 ## Parameters
@@ -124,7 +126,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $0.2 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -449,4 +451,4 @@ About 8 items a page, 20 at most. The page size is the platform's; with limit on
 
 ---
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/douyin/videos/search/)
+Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/douyin/videos/search/)

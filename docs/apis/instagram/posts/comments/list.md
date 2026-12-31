@@ -82,11 +82,11 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 7 pages: $0.0140 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
-The answer is 404 `not_found` and nothing is charged. `reason` says which: `not_found` (it does not exist) or `private_or_deleted`.
+If the read fails, check the post link or the shortcode after `/p/` or `/reel/` first. A failed read alone does not mean the post is missing. An explicit 404 `not_found` means the post could not be found or is unavailable. Check `reason` for details.
 
 ## Errors
 
@@ -404,8 +404,8 @@ Errors, timeouts and objects that do not exist are not charged.
 
 ### What happens if the object does not exist?
 
-The answer is 404 not_found and nothing is charged. reason says which: not_found (it does not exist) or private_or_deleted.
+If the read fails, check the post link or the shortcode after /p/ or /reel/ first. A failed read alone does not mean the post is missing. An explicit 404 not_found means the post could not be found or is unavailable. Check reason for details.
 
 ---
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/instagram/posts/comments/list/)
+Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/instagram/posts/comments/list/)

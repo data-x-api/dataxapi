@@ -56,7 +56,7 @@
 - [小红书店铺在售商品](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/products/list.md)：按店铺编号取一页商品，分开给商品组和规格号、原展示价、券后展示价及销量，按综合排序，续页沿用同一店号和游标。
 - [小红书蒲公英关键词大盘](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/metrics.md)：查一个词的搜索指数、搜索人数、笔记数、总曝光与阅读，30 天环比直接读百分数，标签描述合作博主的内容类目和人设。
 - [小红书蒲公英直播买手搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/live_creators/search.md)：按昵称找直播买手，返回达人编号、品类、开播计划、预约与选品进度、佣金要求和销售档位，每页最多 20 人，游标最多续至第 250 页。
-- [小红书低粉黑马爆文榜](https://dataxapi.com/zh/apis/xiaohongshu/notes/breakout/list.md)：按类目和榜日取最多 50 篇低粉高互动笔记，带作者粉丝数、总互动、点赞和收藏展示值，可查昨天及历史榜。
+- [小红书低粉黑马爆文榜](https://dataxapi.com/zh/apis/xiaohongshu/notes/breakout/list.md)：按类目和榜日取最多 50 篇低粉高互动笔记，带作者粉丝数、总互动、点赞和收藏展示值，可查昨天及历史榜。每日 18:00 更新昨日榜单，支持近 30 天（北京时间）。
 
 ## 接口
 
@@ -176,7 +176,7 @@
 
 ## 调用结果不对时先看这里
 
-- **编号都是 24 位**：笔记、用户、话题、商品的编号都是 24 位十六进制。笔记链接最后一段就是编号（/explore/编号 或 /discovery/item/编号）；短链和分享口令不收。
+- **编号都是 24 位**：笔记、用户、话题、商品的编号都是 24 位十六进制。笔记链接最后一段就是编号（/explore/编号 或 /discovery/item/编号）；取笔记详情时，xhslink.com 短链或带链接的分享文字也能填到 `url`。
 - **搜索结果只是摘录**：搜索返回的是结果卡片，不是笔记本身：正文是摘录，标题里的表情被去掉了。用户笔记列表只给正文前 100 个字。要全文，用笔记详情。
 - **能打开的链接**：搜索结果里的链接带着网页要的访问令牌，能直接打开。用户笔记列表不给链接，拿笔记编号取一次详情就有了。
 - **没有浏览量**：笔记不带浏览量，平台本身不给。
@@ -215,6 +215,10 @@
 ### 小红书改版了怎么办？
 
 调用失败不管什么原因都不扣费。被暂停的接口返回 `capability_paused`，同样不扣费；`GET /v1/catalog/status` 写着现在哪些能用。
+
+### 查小红书公开笔记，手里有关键词、分享链接或作者编号，分别从哪开始？
+
+查公开内容用 DataXAPI Key，处理店铺订单和库存才涉及商家授权。只有关键词时，用 `xiaohongshu.notes.search`。2026-12-17 搜“羽绒服”，综合排序前三页有 48 个不同的笔记编号，含 44 篇图文、4 篇视频，三页合计 $0.0600。已有分享链接（含 xhslink.com 短链）就把它填到 `xiaohongshu.notes.get` 的 `url`，直接读那一篇。要跟踪作者，把搜索或详情返回的 `author.id` 填到 `xiaohongshu.users.notes.list` 的 `id`，每页 $0.0200，下一页沿用该编号并带上 `page.next_cursor` 作为 `cursor`。
 
 ## 怎么做和常见问题
 
@@ -318,4 +322,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/)
+最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/)

@@ -2,7 +2,7 @@
 
 > 546 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision 25282316053e765a, price book 196。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision d47997e3f68b38b0, price book 197。英文版：https://dataxapi.com/llms-full.txt
 
 异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
 
@@ -314,7 +314,7 @@
 - [小红书店铺在售商品](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/products/list.md) `GET /v1/xiaohongshu/shop/sellers/products/list` $0.045 一次。按店铺编号取一页商品，分开给商品组和规格号、原展示价、券后展示价及销量，按综合排序，续页沿用同一店号和游标。
 - [小红书蒲公英关键词大盘](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/metrics.md) `GET /v1/xiaohongshu/pgy/keywords/metrics` $0.045 一次。查一个词的搜索指数、搜索人数、笔记数、总曝光与阅读，30 天环比直接读百分数，标签描述合作博主的内容类目和人设。
 - [小红书蒲公英直播买手搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/live_creators/search.md) `GET /v1/xiaohongshu/pgy/live_creators/search` $0.045 一次。按昵称找直播买手，返回达人编号、品类、开播计划、预约与选品进度、佣金要求和销售档位，每页最多 20 人，游标最多续至第 250 页。
-- [小红书低粉黑马爆文榜](https://dataxapi.com/zh/apis/xiaohongshu/notes/breakout/list.md) `GET /v1/xiaohongshu/notes/breakout/list` $0.015 一次。按类目和榜日取最多 50 篇低粉高互动笔记，带作者粉丝数、总互动、点赞和收藏展示值，可查昨天及历史榜。
+- [小红书低粉黑马爆文榜](https://dataxapi.com/zh/apis/xiaohongshu/notes/breakout/list.md) `GET /v1/xiaohongshu/notes/breakout/list` $0.015 一次。按类目和榜日取最多 50 篇低粉高互动笔记，带作者粉丝数、总互动、点赞和收藏展示值，可查昨天及历史榜。每日 18:00 更新昨日榜单，支持近 30 天（北京时间）。
 
 ## YouTube
 
@@ -374,7 +374,7 @@
 - [微信公众号评论回复](https://dataxapi.com/zh/apis/wechat_mp/comments/replies/list.md) `GET /v1/wechat_mp/comments/replies/list` $0.02 一次。按评论编号和文章链接取公众号文章一条评论下面的回复：正文、回复者、点赞数、发布时间、IP 属地、回复的是哪一条。只给前面的一批，不翻页。
 - [微信公众号账号搜索](https://dataxapi.com/zh/apis/wechat_mp/accounts/search.md) `GET /v1/wechat_mp/accounts/search` 按返回条数 $0.05635 一条，每次最少 $0.06、最多 $0.84525。按名字或关键词找公众号，最像的排前面：原始编号、微信号、名称、头像、主体名称，和第三方数据库的预估活跃粉丝、头条平均阅读和点赞、每周发文数（估计值，非官方，可能滞后数月）。按条计费，limit 定条数（默认 5，最多 15）。只要编号不要估计值，用按次计费的 wechat.accounts.search 更省。
 - [微信公众号主体信息](https://dataxapi.com/zh/apis/wechat_mp/accounts/owner/get.md) `GET /v1/wechat_mp/accounts/owner/get` $0.1 一次。按公众号原始编号取它的主体（背后的公司、机构或个人）：名称、类型、登记证照号码、国家或地区、认证状态、种类和日期，以及公众号的注册日期、授权过的第三方服务商。
-- [微信公众号十万加爆款文章榜](https://dataxapi.com/zh/apis/wechat_mp/articles/top_reads/list.md) `GET /v1/wechat_mp/articles/top_reads/list` $0.012 一次。取一个类目一天的十万加文章，最多 50 篇，含摘要、账号、点赞、在看、转发和原文入口，10w+ 表示阅读下限。
+- [微信公众号十万加爆款文章榜](https://dataxapi.com/zh/apis/wechat_mp/articles/top_reads/list.md) `GET /v1/wechat_mp/articles/top_reads/list` $0.012 一次。取一个类目一天的十万加文章，最多 50 篇，含摘要、账号、点赞、在看、转发和原文入口，10w+ 表示阅读下限。每日 18:30 更新昨日榜单（北京时间）。
 
 ## Reddit
 

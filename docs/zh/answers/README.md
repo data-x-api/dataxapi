@@ -1,4 +1,4 @@
-# 常见问题：255 个，按平台找
+# 常见问题：257 个，按平台找
 
 每篇先回答能不能做、多少钱，再给接口和能直接跑的命令；录过返回的，附上返回样例。要带脚本的完整做法看[按任务找教程](../guides/README.md)，要按数据类型找看[数据类型](../data-types/README.md)。
 
@@ -290,6 +290,11 @@
 - [Reddit 的帖子和评论怎么批量抓取：不写代码的做法、脚本和价格](reddit-posts-comments-bulk.md)
 - [怎么用 API 取一个 Reddit 社区历来或今年最高分的帖子？](reddit-top-posts-all-time.md)
 
+## 1688
+
+- [怎么用 1688 API 找源头工厂，核对资质档案和在售货盘？](1688-factory-profile-catalog-match.md)
+- [1688 以图搜货怎么用 API 做？一张图找到同款货源](1688-image-search-api.md)
+
 ## GPT Image
 
 - [GPT Image、Nano Banana、即梦生图 API 每张多少钱？](gpt-image-nano-banana-seedream-api-prices.md)
@@ -314,10 +319,6 @@
 
 - [网页转 Markdown 用什么 API？给 AI 读网页](url-to-markdown-api.md)
 - [网页整页截图用什么 API？给一个网址就出图](website-screenshot-api.md)
-
-## 1688
-
-- [1688 以图搜货怎么用 API 做？一张图找到同款货源](1688-image-search-api.md)
 
 ## 百度
 
@@ -346,6 +347,10 @@
 ## 拼多多
 
 - [怎么批量核对拼多多百亿补贴，区分拼单价和券后价？](pinduoduo-group-price-subsidy-batch.md)
+
+## 千问
+
+- [怎么用 API 记录千问 AI 导购的完整回答和淘宝、天猫商品卡顺序？](qwen-shopping-product-cards-geo.md)
 
 ## 淘宝
 

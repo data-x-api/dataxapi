@@ -88,7 +88,7 @@
 
 - **账号编号**：视频号账号编号是 v2_ 开头、@finder 结尾的一长串，作品详情里的 `author.id` 就是它。
 - **账号作品的两种取法**：作品编号是一串数字，从作品列表里取。`wechat_channels.users.videos.list` 按从新到旧列出账号的作品；按合集取，就先取账号的合集，再取合集里的视频，按合集自己的顺序，最早的在前。
-- **搜索结果的编号不一样**：`wechat_channels.videos.search` 走的是微信搜一搜：作品带的是搜索结果的加密编号（export/ 开头），作品详情和评论接口不收，以后再搜也不保证不变；账号只给名称。
+- **搜索结果的编号不一样**：`wechat_channels.videos.search` 走的是微信搜一搜：作品带的是搜索结果的加密编号（export/ 开头），会过期。尽快把它填到 `wechat_channels.videos.get` 的 `export_id`，再用返回的数字 `id` 调 `wechat_channels.videos.comments.list`。
 - **没有粉丝数和播放量**：不给粉丝数：有些账号把数隐藏了，显示的是 0。作品也不带播放量。
 - **说不清，不算不存在**：编号不存在时，以及当天刚发的作品有时也一样，返回里没有数据，也不说原因。这种情况按 `upstream_failed` 返回，不扣费，可以再试一次。
 - **评论者是匿名编号**：评论者用的是平台为评论区编的匿名编号，对应不到账号。
@@ -122,6 +122,10 @@
 ### 微信视频号改版了怎么办？
 
 调用失败不管什么原因都不扣费。被暂停的接口返回 `capability_paused`，同样不扣费；`GET /v1/catalog/status` 写着现在哪些能用。
+
+### 只有一条视频号分享链接，怎么查同一账号的其他作品？
+
+把 `weixin.qq.com/sph/` 分享链接填到 `wechat_channels.videos.get` 的 `url`。如果从视频搜索结果开始，则把 `export/` 开头的编号填到 `export_id`。保存详情返回的两个编号，数字 `id` 用来查这条作品的评论，`author.id` 填到 `wechat_channels.users.videos.list` 的 `id` 取该账号作品。2026-12-26 核对一个博物馆账号，分享链接指向的作品在列表第 22 页，按点赞排在实取的 498 条里第一。已知链接查单条只需 $0.0200，要做这份排名则需另取 34 页列表，按成功页计共 $0.68。
 
 ## 怎么做和常见问题
 
@@ -202,4 +206,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-28 15:23 UTC。目录修订号 1de0c4eb5998179e。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/)
+最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/wechat_channels/)

@@ -60,7 +60,7 @@ One batch costs $0.0120 whether you submit one ID or 50.
 
 At 50 distinct IDs per batch, checking 1,000 IDs takes 20 calls and costs $0.2400.
 
-Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -295,4 +295,4 @@ Submit 1–50 product IDs per call. Each distinct ID gets one result in first-se
 
 ---
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/pinduoduo/products/subsidy/list/)
+Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/pinduoduo/products/subsidy/list/)

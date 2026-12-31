@@ -122,7 +122,7 @@ One object per call: there is nothing to page.
 | The most one call can cost | $0.04584 (send `X-Max-Price` to refuse anything above your own limit) |
 | With `screenshot=true`, a full screenshot | $0.02292 more, only when it is delivered |
 
-Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -450,4 +450,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/qwen/app/answers/get/)
+Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/qwen/app/answers/get/)

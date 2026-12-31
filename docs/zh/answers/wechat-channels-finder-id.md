@@ -1,6 +1,6 @@
 # 视频号的 …@finder 账号编号和 export 编号是什么？
 
-视频号账号有一个 v2_ 开头、@finder 结尾的编号，DataXAPI 的账号接口要的就是它，不是 App 里显示的 sph 开头的视频号 ID。export 编号（export/…）是微信搜一搜给视频的加密编号，作品接口不收它。DataXAPI 有十几个微信视频号接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+视频号账号有一个 v2_ 开头、@finder 结尾的编号，DataXAPI 的账号接口要的就是它，不是 App 里显示的 sph 开头的视频号 ID。export 编号（export/…）是微信搜一搜给视频的加密编号，过期前可用作作品详情的 export_id。DataXAPI 有十几个微信视频号接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -28,7 +28,7 @@
 | App 显示的视频号 ID | `sph` 加字母 | 不收 |
 | 账号编号 | `v2_0123456789abcdef0123456789abcdef@finder` | `wechat_channels.users.get`、`wechat_channels.users.videos.list` 的 `id`；作品的 `author.id` |
 | 作品编号 | 数字，至多 20 位，按文本处理 | `wechat_channels.videos.get`、`wechat_channels.videos.comments.list` 的 `id`；账号作品列表里的 `id` |
-| export 编号 | `export/` 加字母 | `wechat_channels.videos.search` 结果里视频的 `id`；作品接口不收 |
+| export 编号 | `export/` 加字母 | `wechat_channels.videos.search` 结果里的 `id`，填到 `wechat_channels.videos.get` 的 `export_id` |
 
 ## 直接跑
 
@@ -85,4 +85,4 @@ npx dataxapi call wechat_channels.users.videos.list 'id=v2_060000231003b20faec8c
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-channels-finder-id/
+价格是 2026-12-31 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-channels-finder-id/

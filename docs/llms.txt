@@ -2,7 +2,7 @@
 
 > Market data over one HTTP interface, paid per call. Every endpoint shares one set of parameter names, one envelope and one error structure. 546 endpoints on 94 platforms. $0.10 in trial credit covers up to 333 calls at the starting price of $0.0003, or 5 calls for Xiaohongshu note details at $0.02 each, or 5 calls for WeChat Official Account articles at $0.02 each. No card required.
 
-Generated from catalog revision 25282316053e765a, price book 196. In Chinese: https://dataxapi.com/zh/llms.txt
+Generated from catalog revision d47997e3f68b38b0, price book 197. In Chinese: https://dataxapi.com/zh/llms.txt
 
 ## Call it
 

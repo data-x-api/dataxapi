@@ -89,7 +89,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.00768 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-30 06:16 UTC，按价目版本 196，2026-12-29 21:33 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -394,7 +394,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 DeepSeek的接口：[DeepSeek 联网回答（官方接口）](https://dataxapi.com/zh/apis/deepseek/answers/get/)、[DeepSeek App 回答与引用](https://dataxapi.com/zh/apis/deepseek/app/answers/get/)、[DeepSeek 网页版回答与引用](https://dataxapi.com/zh/apis/deepseek/web/answers/get/)
 
-怎么做和常见问题：[同一个问题问 AI 两遍，答案一样吗？做 AI 监测该问几遍](https://dataxapi.com/zh/answers/how-much-ai-answers-change/)、[怎么监测品牌在豆包、元宝、DeepSeek、千问里的表现？](https://dataxapi.com/zh/answers/track-your-brand-in-chinese-ai-assistants/)、[哪些 AI 的回答能用 API 拿到？地区、截图、价格一表看全](https://dataxapi.com/zh/answers/which-ai-assistants-have-an-answers-api/)
+怎么做和常见问题：[同一个问题问 AI 两遍，答案一样吗？做 AI 监测该问几遍](https://dataxapi.com/zh/answers/how-much-ai-answers-change/)、[怎么监测品牌在豆包、元宝、DeepSeek、千问里的表现？](https://dataxapi.com/zh/answers/track-your-brand-in-chinese-ai-assistants/)、[哪些 AI 的回答能用 API 拿到？地区、截图、价格一表看全](https://dataxapi.com/zh/answers/which-ai-assistants-have-an-answers-api/)、[怎么用 API 记录千问 AI 导购的完整回答和淘宝、天猫商品卡顺序？](https://dataxapi.com/zh/answers/qwen-shopping-product-cards-geo/)
 
 相关：[DeepSeek的全部接口](https://dataxapi.com/zh/apis/deepseek/)、[AI 搜索与 GEO 数据](https://dataxapi.com/zh/categories/ai-search-geo/)、[AI 回答与来源对象的字段](https://dataxapi.com/zh/docs/objects/ai_answer/)
 
@@ -410,4 +410,4 @@ $0.00768 一次。单次最高扣费 $0.00768。
 
 ---
 
-最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/deepseek/answers/get/)
+最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/deepseek/answers/get/)

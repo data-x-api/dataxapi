@@ -15,11 +15,15 @@
 
 ## 从关键词出发：三步
 
-1. 搜。用行业词调 `wechat.posts.search`，带 `sort=popular` 和 `published_within=week`，想看长一点就用 `half_year`。搜一搜把文章和视频号视频混在一起，只留 `type` 是 `article` 的。这时只有标题、摘要、账号名称、时间和链接，还没有互动数。
+1. 搜。用行业词调 `wechat.posts.search`，带 `sort=popular` 和 `published_within=week`，想看长一点就用 `half_year`。搜一搜把文章和视频号视频混在一起，只留 `type` 是 `article` 的。这时能拿到标题、摘要、账号名称、时间和链接。加 `view=full`，还能从 `ext.reads_label` 看有没有显示阅读档位。
 
 2. 取数。把每篇的 `url` 传给 `wechat_mp.articles.metrics`：`metrics.views` 是阅读，`metrics.likes` 是点赞，`metrics.shares` 是分享，`metrics.favorites` 是收藏，`metrics.comments` 是评论。它要带 `__biz`、`mid`、`idx`、`sn` 的长链接，`/s/` 开头的短链接不行。
 
 3. 排序。阅读过 10 万，微信只显示“10万+”，这时返回 100001，并在 `approximate` 里标成下限。这些文章之间，用分享和点赞来比。
+
+2026-12-14 实测，用 `query=装修`、`type=article`、`sort=popular`、`published_within=half_year` 和 `view=full` 搜一页，36 篇都带阅读档位。把“7.1万”这样的值换成数字后降序排，只给前两篇补取互动数。按阅读排是 71,242 次、61,823 次，按分享排却是第二篇在前，1,503 次对 740 次。想找更容易被转发的选题，就保留这两列。
+
+这次只比较了两篇，搜 1 页加查 2 篇，三次成功调用按现价共 $0.06。合并多个词或多页时，先按文章 `id` 去重，把命中的词保留在同一行。同名文章可能来自不同公众号。要给整批排名，就给每个不同的 `id` 用原文长链接查一次，没显示档位的也算在内。失败不收费。
 
 ## 从账号出发：想看这个行业里常写的号
 
@@ -42,7 +46,7 @@
 | 做法 | 调用 | 合计 |
 | --- | --- | --- |
 | 10 个词各搜一页，挑 50 篇取互动数 | 10 × $0.02 + 50 × $0.02 | $1.2 |
-| 找 5 个号，各取一页文章，50 篇取互动数 | 5 × $0.05635 + 5 × $0.02 + 50 × $0.02 | 约 $1.38 |
+| 找 5 个号，各取一页文章，50 篇取互动数 | 5 × $0.05635 + 5 × $0.02 + 50 × $0.02 | $1.38175 |
 
 ## 直接跑
 
@@ -91,4 +95,4 @@ npx dataxapi call wechat.posts.search 'query=咖啡店开业' --pages 5 --max-sp
 
 ---
 
-价格是 2026-12-30 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-hit-articles-by-industry/
+价格是 2026-12-31 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-hit-articles-by-industry/

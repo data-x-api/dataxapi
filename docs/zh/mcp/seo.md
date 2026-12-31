@@ -109,4 +109,4 @@ DataXAPI 的 SEO MCP 把 Ahrefs、Semrush、Similarweb 和 Google 的数据接�
 
 ---
 
-按目录修订号 25282316053e765a、价目版本 196生成。 [网页版](https://dataxapi.com/zh/mcp/seo/)
+按目录修订号 d47997e3f68b38b0、价目版本 197生成。 [网页版](https://dataxapi.com/zh/mcp/seo/)

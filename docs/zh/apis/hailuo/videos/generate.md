@@ -36,7 +36,7 @@
 | `resolution` | 文本 |  | 视频分辨率。取值：`768p`（默认）。示例：`768p`。 |
 | `image_urls` | 文本列表 |  | 首帧或首尾帧的 HTTPS 直链或上传引用。示例：`["https://example.org/image.jpg"]`。 |
 | `ratio` | 文本 |  | 画幅 16:9, 9:16。带首帧可选 auto 匹配支持的画幅，省略仍为 16:9。示例：`16:9`。 |
-| `seconds` | 文本 |  | 整数或数字字符串，默认 5 秒。示例：`5`。 |
+| `seconds` | 文本 |  | 整数或数字字符串，默认 5 秒。H3 横版 16:9 可选 1–15 秒，竖版 9:16 可选 4–15 秒。选 auto 时按首帧画幅判断。示例：`5`。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
@@ -58,7 +58,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 
 命令行 1.3.2 及以上可运行 dataxapi upload ./photo.jpg，把输出的引用放进 image_urls。
 
-h3 · 768p · 16:9/9:16 · 1–15 秒 · 可传首帧或首尾帧 · auto 跟首帧，省略为 16:9 · 处理时限 32 分钟
+h3 · 可传首帧或首尾帧 768p 4–15 秒 16:9/9:16 · 可传首帧或首尾帧 768p 1–15 秒 16:9 · auto 跟首帧，省略为 16:9 · 处理时限 32 分钟
 
 一般要等多久？通常 3 到 5 分钟。
 
@@ -104,7 +104,7 @@ h3 · 768p · 16:9/9:16 · 1–15 秒 · 可传首帧或首尾帧 · auto 跟首
 | 示例规格 version=h3 resolution=768p seconds=1 | $0.0800 |
 | 单次最高扣费 | $1.2 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-30 06:16 UTC，按价目版本 196，2026-12-29 21:33 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -398,4 +398,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/hailuo/videos/generate/)
+最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/hailuo/videos/generate/)

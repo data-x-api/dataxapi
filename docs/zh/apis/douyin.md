@@ -175,6 +175,10 @@
 
 调用失败不管什么原因都不扣费。被暂停的接口返回 `capability_paused`，同样不扣费；`GET /v1/catalog/status` 写着现在哪些能用。
 
+### 搜到抖音视频后，怎么找到作者和评论里的对话？
+
+用关键词 `query` 调 `douyin.videos.search`。把结果里的 `author.id` 传给 `douyin.users.get` 查作者，把视频 `id` 传给 `douyin.videos.comments.list` 取一级评论。要展开其中一条，用 `douyin.comments.replies.list`，把评论编号填到 `id`，原视频编号填到 `post_id`。2026-12-11 实测一条评论，回复分两页返回 20 条和 16 条，按回复编号去重后共 36 条。只算这两页是 $0.0040。若从头搜一页、查一位作者、取一页评论和两页回复，五次成功调用合计 $0.0280。
+
 ## 怎么做和常见问题
 
 - [如何批量获取抖音关键词热度趋势](https://dataxapi.com/zh/guides/douyin-keyword-trends.md)
@@ -206,4 +210,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/douyin/)
+最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/douyin/)

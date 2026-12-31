@@ -15,11 +15,15 @@ Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
 ## From keywords: three steps
 
-1. Search. Call `wechat.posts.search` with an industry word, `sort=popular` and `published_within=week`, or `half_year` for a longer look. WeChat Search mixes articles and Channels videos, so keep the items whose `type` is `article`. They carry a title, a digest, the account's name, the time and a link, and no counts yet.
+1. Search. Call `wechat.posts.search` with an industry word, `sort=popular` and `published_within=week`, or `half_year` for a longer look. WeChat Search mixes articles and Channels videos, so keep the items whose `type` is `article`. They carry a title, a digest, the account's name, the time and a link. With `view=full`, check `ext.reads_label` for a displayed read count.
 
 2. Read the numbers. Pass each article's `url` to `wechat_mp.articles.metrics`: `metrics.views` is reads, `metrics.likes` likes, `metrics.shares` shares, `metrics.favorites` saves, `metrics.comments` comments. It takes the long link with `__biz`, `mid`, `idx` and `sn`; a short `/s/` link is not taken.
 
 3. Sort. Above 100,000 reads WeChat shows only “10万+”, so the count comes as 100001 and `approximate` marks it a lower bound. Among those, tell articles apart by shares and likes.
+
+On December 14, 2026 we searched for `query=装修` (home renovation) with `type=article`, `sort=popular`, `published_within=half_year` and `view=full`. All 36 articles on page one had a read label. We converted labels such as 7.1万 to numbers (about 71,000), sorted high to low and fetched metrics for just the top two. They had 71,242 and 61,823 reads. The second led on shares, 1,503 to 740. Keep both columns if you want topics people pass along.
+
+This comparison covers two articles. One search page and two metric lookups cost $0.06 at current rates for three successful calls. Across keywords or pages, keep one row per article `id` with all matching keywords. Different accounts can use the same headline. To rank the full set, look up the long URL for each distinct article, including those without a read label. Failed calls are free.
 
 ## From accounts: when you want the industry's regulars
 
@@ -42,7 +46,7 @@ The numbers are as they stand when read. Read an article again a week later to s
 | Way | Calls | Comes to |
 | --- | --- | --- |
 | 10 keywords, one page each, numbers for the 50 articles you pick | 10 × $0.02 + 50 × $0.02 | $1.20 |
-| 5 accounts, one page each, numbers for their 50 articles | 5 × $0.05635 + 5 × $0.02 + 50 × $0.02 | About $1.38 |
+| 5 accounts, one page each, numbers for their 50 articles | 5 × $0.05635 + 5 × $0.02 + 50 × $0.02 | $1.38175 |
 
 ## Run it
 
@@ -89,4 +93,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/wechat-official-account-hit-articles-by-industry/
+Prices as of 2026-12-31. The same page on the site: https://dataxapi.com/answers/wechat-official-account-hit-articles-by-industry/

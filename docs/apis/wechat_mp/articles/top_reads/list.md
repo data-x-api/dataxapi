@@ -1,6 +1,6 @@
 # WeChat Official Account 100k+ article ranking API
 
-Get up to 50 articles with 100,000+ reads for a category and day with summaries and engagement, from $0.0120 per call with no charge for failures.
+Get up to 50 articles with 100,000+ reads for a category and day with summaries and engagement. Yesterday’s chart updates daily at 18:30 UTC+8, from $0.0120 per call with no charge for failures.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/wechat_mp/articles/top_reads/list`
 - ID: `wechat_mp.articles.top_reads.list`
@@ -36,7 +36,7 @@ A 50-article chart had a first row showing 10w+ reads, 591 likes and 4,579 share
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `date` | text | Yes | An archived chart date through yesterday in China, YYYY-MM-DD. Example: `2026-12-28`. |
-| `category` | text | Yes | Chart category, for example 总排名. Example: `总排名`. |
+| `category` | text | Yes | Use one exact chart category: 总排名、人文资讯、知识百科、健康养生、时尚潮流、美食餐饮、乐活生活、旅游出行、搞笑幽默、情感心理、体育娱乐、美容美体、文摘精选、财富理财、科技数码、创投商业、汽车交通、房产楼市、职场发展、教育考试、学术研究、企业品牌. Example: `总排名`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -87,7 +87,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0120 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -370,4 +370,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/wechat_mp/articles/top_reads/list/)
+Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/wechat_mp/articles/top_reads/list/)

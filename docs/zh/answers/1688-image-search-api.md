@@ -120,6 +120,7 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 ## 接着看
 
 - [竞品价格监控用什么接口？按次付费，一个月多少钱](competitor-price-monitoring-api.md)
+- [怎么用 1688 API 找源头工厂，核对资质档案和在售货盘？](1688-factory-profile-catalog-match.md)
 - [淘宝、京东、1688、闲鱼商品数据接口，不是商家能用吗？](taobao-jd-1688-xianyu-product-data-api.md)
 - 教程：[批量导出亚马逊评论：能取多少条，怎么取](../guides/export-amazon-reviews.md)
 - 教程：[怎么批量查淘宝、京东、1688、闲鱼的商品价格，每天盯竞品涨跌](../guides/price-monitoring-taobao-jd-1688-xianyu.md)
@@ -127,4 +128,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/1688-image-search-api/
+价格是 2026-12-31 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/1688-image-search-api/

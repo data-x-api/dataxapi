@@ -20,7 +20,7 @@
 
 按作品编号（一串数字）：文案、作者、发布时间，点赞、评论、转发、收藏数，以及一级评论（评论者昵称、点赞数、时间、IP 属地）。按账号编号（`v2_` 开头、`@finder` 结尾）：名称、简介、头像、IP 属地、作品数，这个号的作品（从新到旧，每页 15 条），以及这个号公开的全部合集。按合集编号：合集里的视频，每页 20 条。按搜索词（走微信搜一搜）：视频的文案、发布账号名称、点赞和收藏数、时长、封面。
 
-搜出来的视频只带搜索结果的加密编号和发布账号的名称：这个编号作品详情和评论接口不收，以后再搜也不保证不变。
+搜到视频后，把 `export/` 开头的 `id` 填到 `wechat_channels.videos.get` 的 `export_id`，在过期前取详情。查评论用详情返回的数字作品编号 `id`。
 
 ## 编号从哪来
 
@@ -77,4 +77,4 @@ npx dataxapi call wechat_channels.videos.comments.list 'id=14559898883113486609'
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-to-get-wechat-channels-data/
+价格是 2026-12-31 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-to-get-wechat-channels-data/

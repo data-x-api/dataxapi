@@ -120,6 +120,8 @@ curl -sS -G 'https://api.dataxapi.com/v1/xiaohongshu/notes/search' \
 
 评论也用 `sort=popular`，只取首页前 3 条不同评论。没取到热评仍保留笔记行。只看新笔记时，搜索改用 `sort=latest`，取评论前排除上轮笔记编号。
 
+想找刚发布的笔记，先看排序。2026-12-17 搜“羽绒服”，按综合取 3 页，48 篇里只有 4 篇发布于此前 7 天。换成 `sort=latest` 只取 1 页，20 篇全在此前 7 天内，和前 48 篇没有重复。两次取样共 4 页，搜索费 $0.0800，未计评论。每天追新可从最新一页开始，按 `published_at` 筛时间，再按 `id` 排除已见笔记。
+
 翻页时保留原参数，把 `page.next_cursor` 作为 `cursor` 传回。没有下一页或达到上限就停。导入表格时把编号列设为文本。
 
 用 Python 3.9 或以上版本在本机运行，无需登录内容平台。无参数时使用示例输入。curl 只演示首个请求，单独运行另计。
@@ -201,7 +203,7 @@ curl -sS -G 'https://api.dataxapi.com/v1/xiaohongshu/notes/search' \
 | 一次调用（一页）最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.1；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-30 06:16 UTC，按价目版本 196，2026-12-29 21:33 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -529,4 +531,4 @@ $0.0200 一次。一次调用（一页）最高扣费 $0.0200。带 limit 一次
 
 ---
 
-最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/notes/search/)
+最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/notes/search/)

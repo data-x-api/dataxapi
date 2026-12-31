@@ -4,7 +4,7 @@
 
 > 42 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 25282316053e765a, price book 196.
+Generated from catalog revision d47997e3f68b38b0, price book 197.
 
 ## Common starting points
 
@@ -14,6 +14,10 @@ Generated from catalog revision 25282316053e765a, price book 196.
 | Xiaohongshu note comments | Note ID or URL · `GET /v1/xiaohongshu/notes/comments/list` | Comment list | $0.0200/call |
 | Xiaohongshu note detail | Note ID or URL · `GET /v1/xiaohongshu/notes/get` | Post | $0.0200/call |
 | Xiaohongshu user notes | User ID or URL · `GET /v1/xiaohongshu/users/notes/list` | Post list | $0.0200/call |
+
+### Which RedNote API should I use with a keyword, a shared note or a creator ID?
+
+Use a DataXAPI key for public Xiaohongshu posts. Store orders and inventory require merchant authorization. For a keyword, start with `xiaohongshu.notes.search`. On December 17, 2026 the first three relevance pages for 羽绒服 (down jackets) yielded 48 distinct notes, 44 image posts and 4 videos, for $0.0600. If you have a share link, including an xhslink.com short link, send it as `url` to `xiaohongshu.notes.get`. To follow a creator, pass `author.id` from search or note detail as `id` to `xiaohongshu.users.notes.list` at $0.0200 per page. Keep that ID and send `page.next_cursor` as `cursor` to continue.
 
 ## xiaohongshu.images.search
 
@@ -386,7 +390,7 @@ Find up to 20 live shopping hosts per page with schedules, bookings, product slo
 
 ## xiaohongshu.notes.breakout.list
 
-Get up to 50 breakout notes by smaller creators with follower counts, engagement, likes and saves, from $0.0150 per call with no charge for failures.
+Get up to 50 breakout notes by smaller creators with follower counts, engagement, likes and saves. Yesterday’s chart updates daily at 18:00 UTC+8. Covers the past 30 days, from $0.0150 per call with no charge for failures.
 
 - Name: Xiaohongshu (RedNote) breakout notes by small creators API
 - Request: `GET /v1/xiaohongshu/notes/breakout/list`

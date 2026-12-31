@@ -120,6 +120,8 @@ Use `sort=popular` for up to three pages by likes. Deduplicate by `id`, keeping 
 
 For comments, use `sort=popular` and keep the first three distinct comments on page one. Keep a blank row for notes without comments. For new notes only, switch search to `sort=latest` and exclude previous note IDs before fetching comments.
 
+For recent posts, check the sort order first. On December 17, 2026 just 4 of 48 notes across three relevance pages for 羽绒服 (down jackets) were from the preceding seven days. With `sort=latest`, all 20 notes on page one were that recent and none overlapped the 48. The four search pages cost $0.0800 before comments. For daily updates, start on the latest page, filter by `published_at` and skip previously seen note IDs.
+
 Keep the original parameters and pass `page.next_cursor` as `cursor`. Stop at the end or the cap. Import ID columns as text.
 
 Run locally with Python 3.9 or later. No platform login is needed. Without arguments the script uses the sample input. The separate curl example makes just the first request and is billed separately.
@@ -201,7 +203,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.1 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -529,4 +531,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/xiaohongshu/notes/search/)
+Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/xiaohongshu/notes/search/)

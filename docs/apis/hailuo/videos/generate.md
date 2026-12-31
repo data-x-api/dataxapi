@@ -36,7 +36,7 @@ The first 8 rows of a response recorded 2026-12-19 18:15 UTC.
 | `resolution` | text |  | Video resolution. Values: `768p` (default). Example: `768p`. |
 | `image_urls` | list of text |  | HTTPS URLs or uploaded refs for the first or first and last frames. Example: `["https://example.org/image.jpg"]`. |
 | `ratio` | text |  | Aspect ratio 16:9, 9:16. Use auto to match a supported first-frame ratio. Omit for 16:9. Example: `16:9`. |
-| `seconds` | text |  | Whole seconds as an integer or string, default 5. Example: `5`. |
+| `seconds` | text |  | Whole seconds as an integer or string, default 5. H3 supports 1–15 seconds in 16:9 and 4–15 seconds in 9:16. With auto, the first frame determines the range. Example: `5`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
@@ -58,7 +58,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 
 With CLI 1.3.2 or later, run dataxapi upload ./photo.jpg and put the printed reference in image_urls.
 
-h3 · 768p · 16:9/9:16 · 1–15 s · optional first or first and last frames · auto matches the first frame, default 16:9 · 32 min processing limit
+h3 · optional first or first and last frames 768p 4–15 s 16:9/9:16 · optional first or first and last frames 768p 1–15 s 16:9 · auto matches the first frame, default 16:9 · 32 min processing limit
 
 How long does it take? Usually 3 to 5 minutes.
 
@@ -104,7 +104,7 @@ One object per call: there is nothing to page.
 | Example settings version=h3 resolution=768p seconds=1 | $0.0800 |
 | The most one call can cost | $1.2 (highest price for one output across all settings) |
 
-Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -398,4 +398,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/hailuo/videos/generate/)
+Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/hailuo/videos/generate/)

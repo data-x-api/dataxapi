@@ -4,7 +4,7 @@
 
 > 17 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision 25282316053e765a, price book 196.
+Generated from catalog revision d47997e3f68b38b0, price book 197.
 
 ## Common starting points
 
@@ -14,6 +14,10 @@ Generated from catalog revision 25282316053e765a, price book 196.
 | WeChat Channels account search | Keyword · `GET /v1/wechat_channels/users/search` | Account list | $0.0600/call |
 | WeChat Channels video share link | Video ID · `GET /v1/wechat_channels/videos/share_link/get` | Channels share link | $0.0200/call |
 | WeChat Channels video download | Video ID or URL · `GET /v1/wechat_channels/videos/media/get` | Media files | $0.0200/call |
+
+### How can I list a WeChat Channels creator’s other videos from one shared link?
+
+Pass the `weixin.qq.com/sph/` share link as `url` to `wechat_channels.videos.get`. For a search result, send its expiring `export/` ID as `export_id` instead. Save the returned numeric `id` for comments on this video. Pass `author.id` as `id` to `wechat_channels.users.videos.list` for the creator’s posts. On December 26, 2026 a museum’s shared video appeared on page 22 and ranked first by likes among the 498 videos we retrieved. Looking up the shared video costs $0.0200. Reproducing the ranking takes a separate 34 successful list calls at $0.68 in total.
 
 ## wechat_channels.users.get
 

@@ -69,7 +69,7 @@ Prices are the prices in force when this page was built. A failed call costs not
 
 - Search returns up to 20 a page. The ads the platform mixes into results are not notes and are dropped, so a page may hold fewer than 20. A `page.next_cursor` is good for an hour.
 - Search results carry no author follower count and no hashtags, and neither endpoint has a view count (`metrics.views`); `meta.unavailable` lists such fields.
-- The note endpoint takes a note ID or a long web link; short links and share texts are not taken.
+- For note detail, pass the note ID as `id`. Use `url` for a full link, an xhslink.com short link or share text containing the link.
 - The command line is the quickest way to export: `dataxapi call` with `--pages` walks several pages (each charged on its own, with `--max-spend` as the cap), and `--out` writes the result to a JSON file.
 
 ## Without code, from the command line
@@ -118,4 +118,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/guides/xiaohongshu-search-export-notes/
+Prices as of 2026-12-31. The same page on the site: https://dataxapi.com/guides/xiaohongshu-search-export-notes/

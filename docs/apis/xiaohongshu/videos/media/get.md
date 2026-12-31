@@ -93,7 +93,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -420,6 +420,10 @@ List the account's posts with xiaohongshu.users.notes.list, a page at a time, th
 
 Connect DataXAPI in your client settings, then ask in plain words, pasting the link as it is. The agent calls xiaohongshu.videos.media.get and each call is charged $0.0200.
 
+### Which file should I download when one RedNote video returns six?
+
+Send the share text as url or the note ID as id. In a November 6, 2026 UTC recording, files contained three video encodes, one cover and two subtitle files. Filter on kind=video, then choose a quality and codec. At 720p the h264 file was 24,901,764 bytes and the h265 file was 10,195,443 bytes. If your player supports h265, choose the smaller size and download that entry’s url. For Chinese subtitles, find kind=subtitle and lang=zh-CN in the same response. All six entries cost one successful lookup at $0.0200. A successful refresh after the URLs expire costs another call.
+
 ---
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/xiaohongshu/videos/media/get/)
+Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/xiaohongshu/videos/media/get/)

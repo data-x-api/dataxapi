@@ -96,4 +96,4 @@ Platforms it runs on: [LinkedIn API](../apis/linkedin.md), [Meta Ad Library API]
 
 ---
 
-Generated from catalog revision 25282316053e765a, price book 196. [Page](https://dataxapi.com/skills/ads/?ref=gh-answers)
+Generated from catalog revision d47997e3f68b38b0, price book 197. [Page](https://dataxapi.com/skills/ads/?ref=gh-answers)

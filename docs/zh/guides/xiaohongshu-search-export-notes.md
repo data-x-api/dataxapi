@@ -57,7 +57,7 @@ print(result["data"]["item"])
 
 - 搜索一页最多 20 条。平台夹在结果里的广告不是笔记，会被去掉，所以一页可能不满 20 条。`page.next_cursor` 一小时内有效。
 - 搜索结果里没有作者粉丝数和话题标签；两个接口都没有浏览数（`metrics.views`），这类字段写在 `meta.unavailable` 里。
-- 笔记详情只收笔记编号或网页长链接，短链接和分享口令不收。
+- 取笔记详情时，编号填到 `id`。网页长链接、xhslink.com 短链或含链接的分享文字填到 `url`。
 - 用命令行导出最省事：`dataxapi call` 加 `--pages` 连翻几页（每页单独计费，`--max-spend` 限定总花费），加 `--out` 把结果写成 JSON 文件。
 
 ## 不写代码，用命令行
@@ -108,4 +108,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/xiaohongshu-search-export-notes/
+价格是 2026-12-31 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/xiaohongshu-search-export-notes/

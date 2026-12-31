@@ -85,7 +85,7 @@ One object per call: there is nothing to page.
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | Called with a video link | one lookup more: `douyin.videos.get`, $0.0020 now; with it, $0.0040 at most a call, which `X-Max-Price` has to cover |
 
-Prices as read 2026-12-30 06:16 UTC, under price book 196, in effect since 2026-12-29 21:33 UTC; the Playground reads the price in force before a run.
+Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -351,6 +351,10 @@ Errors, timeouts and objects that do not exist are not charged.
 
 The answer is 404 not_found and nothing is charged. reason says which: not_found (it does not exist) or private_or_deleted.
 
+### How do I match profile links and Douyin handles in one account list?
+
+Put a profile link or share text containing it in url. Merge duplicates by the returned id (the sec_uid starting with MS4w). Store the Douyin handle in username as text. Use view=full for the numeric ext.uid. To list this creator’s videos, pass id to douyin.users.videos.list. On December 1, 2026 we looked up a library by profile link and by sec_uid. Both returned the same account ID and handle. The library’s sec_uid was 55 characters long and another account’s was 76, so keep the full string. The two checks cost $0.0040 at current rates. Either input alone takes one successful call at $0.0020.
+
 ---
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/douyin/users/get/)
+Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/douyin/users/get/)
