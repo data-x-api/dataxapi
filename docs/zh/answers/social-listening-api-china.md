@@ -11,6 +11,10 @@ import csv, json, os
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+def cell(value):
+    """= + - @ 开头的文字，Excel 会当公式算，前面加个单引号。"""
+    return "'" + value if isinstance(value, str) and value.lstrip()[:1] in ("=", "+", "-", "@") else value
+
 def fetch(path, price, **params):
     url = "https://api.dataxapi.com/v1/" + path
     if params:
@@ -31,7 +35,7 @@ with open("mentions.csv", "w", encoding="utf-8-sig", newline="") as f:
             key = (platform, item["id"])
             if key not in seen:
                 seen.add(key)
-                out.writerow([*key, item["url"]])
+                out.writerow([cell(value) for value in (*key, item["url"])])
 ```
 
 ## 换成微博、抖音和 B 站，怎么算？
@@ -42,13 +46,13 @@ with open("mentions.csv", "w", encoding="utf-8-sig", newline="") as f:
 
 | 取什么 | 接口 | 价格 |
 |---|---|---|
-| 按搜索词取一页微博，新发的在前：正文（长微博在这里是截短的）、作者和粉丝数、点赞、评论、转发数、视频播放数、图片、话题 | [`weibo.posts.search`](../apis/weibo/posts/search.md) | $0.002 / 次 |
-| 按搜索词取一页抖音视频，可按最新或最多点赞排序、按发布时间筛选：文案、作者及粉丝数、互动数 | [`douyin.videos.search`](../apis/douyin/videos/search.md) | $0.02 / 次 |
-| 按搜索词取一页小红书笔记：标题、正文、作者、互动数、图片，链接带访问令牌可直接打开 | [`xiaohongshu.notes.search`](../apis/xiaohongshu/notes/search.md) | $0.02 / 次 |
-| 按搜索词取一页 B 站视频，可按相关度、最新或播放最多排：标题、UP 主、播放、点赞、收藏、评论数、时长 | [`bilibili.videos.search`](../apis/bilibili/videos/search.md) | $0.002 / 次 |
-| 按搜索词取一页知乎的回答和文章，可只要其中一种，可按相关、最新或最多赞同排 | [`zhihu.posts.search`](../apis/zhihu/posts/search.md) | $0.002 / 次 |
-| 按搜索词取一页快手作品，可按最新或最多点赞排序、按发布时间和视频时长筛选：文案、作者、播放数、互动数、发布时间等 | [`kuaishou.videos.search`](../apis/kuaishou/videos/search.md) | $0.02 / 次 |
-| 按搜索词在微信搜一搜里取一页结果，公众号文章和视频号视频混在一起，每条用 type 标明是文章还是视频 | [`wechat.posts.search`](../apis/wechat/posts/search.md) | $0.02 / 次 |
+| 按搜索词取一页微博，新发的在前：正文（长微博在这里是截短的）、作者和粉丝数、点赞、评论、转发数、视频播放数、图片、话题 | [`weibo.posts.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/weibo/posts/search.md) | $0.002 / 次 |
+| 按搜索词取一页抖音视频，可按最新或最多点赞排序、按发布时间筛选：文案、作者及粉丝数、互动数 | [`douyin.videos.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/douyin/videos/search.md) | $0.02 / 次 |
+| 按搜索词取一页小红书笔记：标题、正文、作者、互动数、图片，链接带访问令牌可直接打开 | [`xiaohongshu.notes.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/xiaohongshu/notes/search.md) | $0.02 / 次 |
+| 按搜索词取一页 B 站视频，可按相关度、最新或播放最多排：标题、UP 主、播放、点赞、收藏、评论数、时长 | [`bilibili.videos.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/bilibili/videos/search.md) | $0.002 / 次 |
+| 按搜索词取一页知乎的回答和文章，可只要其中一种，可按相关、最新或最多赞同排 | [`zhihu.posts.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/zhihu/posts/search.md) | $0.002 / 次 |
+| 按搜索词取一页快手作品，可按最新或最多点赞排序、按发布时间和视频时长筛选：文案、作者、播放数、互动数、发布时间等 | [`kuaishou.videos.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/kuaishou/videos/search.md) | $0.02 / 次 |
+| 按搜索词在微信搜一搜里取一页结果，公众号文章和视频号视频混在一起，每条用 type 标明是文章还是视频 | [`wechat.posts.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/wechat/posts/search.md) | $0.02 / 次 |
 
 出错、超时不收费。参数和返回字段点接口编号看。
 
@@ -56,7 +60,7 @@ with open("mentions.csv", "w", encoding="utf-8-sig", newline="") as f:
 
 两种做法。一是用现成的 Skill“关键词搜索与提及”，告诉它关键词和要查的平台，它按平台各调一次搜索，并写明这次最多花多少；二是自己按平台调搜索接口，比如 `weibo.posts.search`、`douyin.videos.search`、`xiaohongshu.notes.search`。两种做法返回的都是同一种内容对象，作者、正文、互动数、发布时间的字段名都一样。
 
-把结果交给同事选帖，可以直接看[抖音和小红书的同品牌新帖表](../apis/douyin/videos/search.md)，带原链和去重方法。
+把结果交给同事选帖，可以直接看[抖音和小红书的同品牌新帖表](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/douyin/videos/search.md)，带原链和去重方法。
 
 | 平台 | 搜索接口 | 一次 |
 | --- | --- | --- |
@@ -125,20 +129,20 @@ npx dataxapi call weibo.posts.search 'query=新能源汽车' --pages 5 --max-spe
 
 ## 让 AI 替你做
 
-先把 DataXAPI 接进你的 AI，只接一次。WorkBuddy、Claude Code、Codex、Cursor 用一条命令：[免费注册](https://dataxapi.com/zh/signin/?button=gh-answers)，电脑装好 Node.js 20 以上，把客户端打开过一次再退出，在终端运行 `npx -y dataxapi@latest connect`，在浏览器里点同意，不用复制 Key。[ChatGPT、Claude 网页版、扣子、Dify 等各自怎么填](../integrations/README.md)。
+先把 DataXAPI 接进你的 AI，只接一次。WorkBuddy、Claude Code、Codex、Cursor 用一条命令：[免费注册](https://dataxapi.com/zh/signin/?button=gh-answers)，电脑装好 Node.js 20 以上，把客户端打开过一次再退出，在终端运行 `npx -y dataxapi@latest connect`，在浏览器里点同意，不用复制 Key。[ChatGPT、Claude 网页版、扣子、Dify 等各自怎么填](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/integrations/README.md)。
 
 接好以后，把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
 
 ## 接着看
 
-- [一个 Key 调小红书、抖音、公众号：社媒数据 API 聚合怎么选](one-key-china-social-data-api.md)
-- [社媒数据接口给 AI 用要多少 token？每个接口逐个实测](social-media-api-token-benchmark.md)
-- [社媒接口返回太长，AI 上下文被塞满、token 烧得快怎么办？](api-response-too-many-tokens.md)
-- [怎么让 AI 读知乎、B 站、微博](ai-read-zhihu-bilibili-weibo.md)
-- [中文社媒品牌监测怎么做？微博、抖音、小红书一起查](chinese-social-media-brand-monitoring.md)
-- 教程：[给 AI 助手接数据：同一个任务，WorkBuddy、Claude Code、Cursor、DeepSeek Harness 里怎么说、花多少](../guides/data-for-ai-assistants.md)
-- 教程：[Dify、扣子、n8n 里怎么接小红书、抖音、公众号数据](../guides/social-data-in-dify-coze-n8n.md)
-- 各平台一张表：[按关键词搜内容的接口：小红书、抖音、公众号、微博、知乎、B 站、X、TikTok 等平台](../data-types/search.md)
+- [一个 Key 调小红书、抖音、公众号：社媒数据 API 聚合怎么选](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/one-key-china-social-data-api.md)
+- [社媒数据接口给 AI 用要多少 token？每个接口逐个实测](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/social-media-api-token-benchmark.md)
+- [社媒接口返回太长，AI 上下文被塞满、token 烧得快怎么办？](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/api-response-too-many-tokens.md)
+- [怎么让 AI 读知乎、B 站、微博](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/ai-read-zhihu-bilibili-weibo.md)
+- [中文社媒品牌监测怎么做？微博、抖音、小红书一起查](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/chinese-social-media-brand-monitoring.md)
+- 教程：[给 AI 助手接数据：同一个任务，WorkBuddy、Claude Code、Cursor、DeepSeek Harness 里怎么说、花多少](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/data-for-ai-assistants.md)
+- 教程：[Dify、扣子、n8n 里怎么接小红书、抖音、公众号数据](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/social-data-in-dify-coze-n8n.md)
+- 各平台一张表：[按关键词搜内容的接口：小红书、抖音、公众号、微博、知乎、B 站、X、TikTok 等平台](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/data-types/search.md)
 
 ---
 

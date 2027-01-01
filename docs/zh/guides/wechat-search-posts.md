@@ -4,7 +4,7 @@
 
 ## 分开导出账号和文章
 
-用 [`wechat.accounts.search`](../apis/wechat/accounts/search.md) 找号，用 [`wechat.posts.search`](../apis/wechat/posts/search.md) 加 `type=article` 找文章，每页各 $0.02。2027-01-01 通过 DataXAPI 的 MCP 工具各取了第一页。接好工具后，可以把这段话交给能写本地文件的助手。
+用 [`wechat.accounts.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/wechat/accounts/search.md) 找号，用 [`wechat.posts.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/wechat/posts/search.md) 加 `type=article` 找文章，每页各 $0.02。2027-01-01 通过 DataXAPI 的 MCP 工具各取了第一页。接好工具后，可以把这段话交给能写本地文件的助手。
 
 > 用 DataXAPI 调用 `wechat.accounts.search` 和 `wechat.posts.search`，两次都用 `query=上海博物馆`，第二次加 `type=article`。每路只取一页，总计最多 $0.04。把账号和文章分别写到 `accounts.jsonl` 和 `articles.jsonl`，每行只保存一个结果对象，保留原字段名，跳过说明和账单。某一路报错就停下，保留另一路的文件。
 
@@ -14,6 +14,10 @@
 import csv, json
 from pathlib import Path
 
+def cell(value):
+    """= + - @ 开头的文字，Excel 会当公式算，前面加个单引号。"""
+    return "'" + value if isinstance(value, str) and value.lstrip()[:1] in ("=", "+", "-", "@") else value
+
 for name, fields in [("accounts", ["name", "id"]), ("articles", ["title", "url"])]:
     lines = Path(name + ".jsonl").read_text(encoding="utf-8").splitlines()
     rows = [json.loads(line) for line in lines if line.strip()]
@@ -21,10 +25,10 @@ for name, fields in [("accounts", ["name", "id"]), ("articles", ["title", "url"]
         out = csv.writer(f)
         out.writerow(fields)
         for row in rows:
-            out.writerow([row[key] for key in fields])
+            out.writerow([cell(row[key]) for key in fields])
 ```
 
-用 REST 接口继续导出时，两路分别将上次响应的 `page.next_cursor` 传给同一路的 `cursor`，看到 `page.has_more` 为 false 就停。想查某一个号发过什么，用账号表里的原始编号查[这个号的文章列表](../apis/wechat_mp/accounts/articles/list.md)，不要拿关键词命中当作归属证明。
+用 REST 接口继续导出时，两路分别将上次响应的 `page.next_cursor` 传给同一路的 `cursor`，看到 `page.has_more` 为 false 就停。想查某一个号发过什么，用账号表里的原始编号查[这个号的文章列表](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/wechat_mp/accounts/articles/list.md)，不要拿关键词命中当作归属证明。
 
 ## 也要视频号作品时，怎么混合搜
 
@@ -36,7 +40,7 @@ for name, fields in [("accounts", ["name", "id"]), ("articles", ["title", "url"]
 
 | 取什么 | 接口 | 价格 |
 |---|---|---|
-| 按搜索词在微信搜一搜里取一页结果，公众号文章和视频号视频混在一起，每条用 type 标明是文章还是视频 | [`wechat.posts.search`](../apis/wechat/posts/search.md) | $0.02 / 次 |
+| 按搜索词在微信搜一搜里取一页结果，公众号文章和视频号视频混在一起，每条用 type 标明是文章还是视频 | [`wechat.posts.search`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/wechat/posts/search.md) | $0.02 / 次 |
 
 出错、超时不收费。参数和返回字段点接口编号看。
 
@@ -44,7 +48,7 @@ for name, fields in [("accounts", ["name", "id"]), ("articles", ["title", "url"]
 
 ### 第 1 步：微信搜一搜综合搜索
 
-按 `query` 搜。每条的 `type` 说明是文章还是视频。`sort` 可以按相关、最新或最热排，`published_within` 只要最近一段时间的。翻下一页时把 `page.next_cursor` 作为 `cursor` 传进去，直到 `page.has_more` 为 false。（[微信搜一搜综合搜索](../apis/wechat/posts/search.md)，$0.02 / 一次）
+按 `query` 搜。每条的 `type` 说明是文章还是视频。`sort` 可以按相关、最新或最热排，`published_within` 只要最近一段时间的。翻下一页时把 `page.next_cursor` 作为 `cursor` 传进去，直到 `page.has_more` 为 false。（[微信搜一搜综合搜索](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/wechat/posts/search.md)，$0.02 / 一次）
 
 ## 示例花多少钱
 
@@ -52,7 +56,7 @@ for name, fields in [("accounts", ["name", "id"]), ("articles", ["title", "url"]
 
 | 接口 | 调用次数 | 单价 | 小计 |
 | --- | --- | --- | --- |
-| [微信搜一搜综合搜索](../apis/wechat/posts/search.md) | 2 | $0.02 | $0.04 |
+| [微信搜一搜综合搜索](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/wechat/posts/search.md) | 2 | $0.02 | $0.04 |
 | 合计 | 2 |  | $0.04 |
 
 价格按示例所用接口逐页计算。失败的调用不收费。
@@ -83,7 +87,7 @@ def run(capability, params):
     charged += Decimal(str(result["meta"]["billing"]["amount"]))
     return result
 
-def safe(value):
+def cell(value):
     """Text a spreadsheet would run as a formula gets a ' in front and shows as text."""
     return "'" + value if isinstance(value, str) and value.lstrip()[:1] in ("=", "+", "-", "@") else value
 
@@ -102,7 +106,7 @@ for _ in range(PAGES):
 
 fetched = len(rows)
 with open("wechat-search.csv", "w", newline="", encoding="utf-8") as file:
-    csv.writer(file).writerows([["type", "published_at", "account", "title", "url"], *(map(safe, row) for row in rows)])
+    csv.writer(file).writerows([["type", "published_at", "account", "title", "url"], *(map(cell, row) for row in rows)])
 
 print(f"calls: {calls}, items: {fetched}, charged: ${charged}")
 ```
@@ -133,7 +137,7 @@ npx dataxapi call wechat.posts.search 'query=咖啡店开业' --pages 5 --max-sp
 
 ## 让 AI 替你做
 
-先把 DataXAPI 接进你的 AI，只接一次。WorkBuddy、Claude Code、Codex、Cursor 用一条命令：[免费注册](https://dataxapi.com/zh/signin/?button=gh-answers)，电脑装好 Node.js 20 以上，把客户端打开过一次再退出，在终端运行 `npx -y dataxapi@latest connect`，在浏览器里点同意，不用复制 Key。[ChatGPT、Claude 网页版、扣子、Dify 等各自怎么填](../integrations/README.md)。
+先把 DataXAPI 接进你的 AI，只接一次。WorkBuddy、Claude Code、Codex、Cursor 用一条命令：[免费注册](https://dataxapi.com/zh/signin/?button=gh-answers)，电脑装好 Node.js 20 以上，把客户端打开过一次再退出，在终端运行 `npx -y dataxapi@latest connect`，在浏览器里点同意，不用复制 Key。[ChatGPT、Claude 网页版、扣子、Dify 等各自怎么填](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/integrations/README.md)。
 
 接好以后，把这篇的链接和你的要求一起发给它，加一句“先报总价，我同意了再调用”。查接口和价格不花钱，只有取数收费。
 
@@ -143,13 +147,13 @@ npx dataxapi call wechat.posts.search 'query=咖啡店开业' --pages 5 --max-sp
 
 ## 接着看
 
-- [微信指数怎么查趋势，能批量取吗](../answers/wechat-index-keyword-trends.md)
-- [微信搜一搜怎么只搜公众号文章，不要视频号？](../answers/wechat-search-articles-only.md)
-- [怎么让 AI 每周从公众号里收集一类信息（优惠活动、招聘、招标）？](../answers/wechat-weekly-keyword-collection.md)
-- [如何查看某个行业的公众号爆款文章](../answers/wechat-official-account-hit-articles-by-industry.md)
-- [微信搜一搜联想词（下拉词）怎么批量取？](../answers/wechat-search-suggestions-api.md)
-- 教程：[每天盯同行的小红书、抖音、公众号：谁发了新的，哪条在涨，推到飞书、企业微信、钉钉](../guides/watch-competitors-on-xiaohongshu-douyin-wechat.md)
-- 各平台一张表：[按关键词搜内容的接口：小红书、抖音、公众号、微博、知乎、B 站、X、TikTok 等平台](../data-types/search.md)
+- [微信指数怎么查趋势，能批量取吗](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/wechat-index-keyword-trends.md)
+- [微信搜一搜怎么只搜公众号文章，不要视频号？](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/wechat-search-articles-only.md)
+- [怎么让 AI 每周从公众号里收集一类信息（优惠活动、招聘、招标）？](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/wechat-weekly-keyword-collection.md)
+- [如何查看某个行业的公众号爆款文章](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/wechat-official-account-hit-articles-by-industry.md)
+- [微信搜一搜联想词（下拉词）怎么批量取？](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/wechat-search-suggestions-api.md)
+- 教程：[每天盯同行的小红书、抖音、公众号：谁发了新的，哪条在涨，推到飞书、企业微信、钉钉](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/watch-competitors-on-xiaohongshu-douyin-wechat.md)
+- 各平台一张表：[按关键词搜内容的接口：小红书、抖音、公众号、微博、知乎、B 站、X、TikTok 等平台](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/data-types/search.md)
 
 ---
 

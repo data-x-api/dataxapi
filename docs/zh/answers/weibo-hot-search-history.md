@@ -43,6 +43,10 @@ import csv, json, os
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+def cell(value):
+    """= + - @ 开头的文字，Excel 会当公式算，前面加个单引号。"""
+    return "'" + value if isinstance(value, str) and value.lstrip()[:1] in ("=", "+", "-", "@") else value
+
 def fetch(path, price, **params):
     url = "https://api.dataxapi.com/v1/" + path
     if params:
@@ -60,7 +64,7 @@ with open(f"weibo-{stamp}-UTC.csv", "w", encoding="utf-8-sig", newline="") as f:
     out = csv.writer(f)
     out.writerow(["名次", "话题", "热度"])
     for row in rows:
-        out.writerow([row["rank"], row["name"], row.get("heat")])
+        out.writerow([cell(row["rank"]), cell(row["name"]), cell(row.get("heat"))])
 ```
 
 | 接口 | 做什么 | 一次 |
