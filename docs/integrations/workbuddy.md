@@ -18,6 +18,37 @@ To undo, run `npx -y dataxapi connect --undo`
 
 The address WorkBuddy connects to: `https://api.dataxapi.com/mcp`. One address and one header: your API key as a bearer token.
 
+## Call the REST API from Python without MCP
+
+Ask the assistant to save this as search.py. Set DATAXAPI_API_KEY locally and keep your key out of chat. To verify the script’s key for free, send GET /v1/account with the same Bearer token. Check only the HTTP status code (200 means success) and do not print the response body. Running python3 search.py uses the standard library to fetch one page each of WeChat articles, Douyin videos and Xiaohongshu notes in sequence. The three calls cost $0.0600.
+
+```python
+import json, os
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+paths = ["/v1/wechat/posts/search",
+         "/v1/douyin/videos/search",
+         "/v1/xiaohongshu/notes/search"]
+for path in paths:
+    params = {"query": "露营装备"}
+    if path == paths[0]:
+        params["type"] = "article"
+    url = "https://api.dataxapi.com" + path + "?" + urlencode(params)
+    try:
+        with urlopen(Request(url, headers={"Authorization": "Bearer " + key}), timeout=60) as response:
+            items = json.load(response)["data"]["items"]
+        print(path, [(p.get("title") or p.get("text"), p.get("url")) for p in items[:1]])
+    except HTTPError as error:
+        print(path, error.code)
+```
+
+Print the first title or caption and link per platform. An empty page prints [] and HTTP errors print a status code. Public content only, with no access to inboxes or private analytics. Extra pages and details are billed separately.
+
+[Check prices.json](https://dataxapi.com/prices.json)
+
 ## Set it up
 
 Three steps inside WorkBuddy. Written from the client's own documentation.
@@ -35,11 +66,19 @@ Three steps inside WorkBuddy. Written from the client's own documentation.
 
 3. Save, then ask it to list the tools: You should get the five below.
 
+- WorkBuddy reads ~/.workbuddy/mcp.json for the user and .workbuddy/mcp.json inside a project. Keep keyed entries in the private user file. Put type, url and headers side by side under mcpServers.dataxapi. Put Authorization inside headers.
+- A red indicator calls for checking the URL and header nesting. Verify the active project’s settings too. List tools, then verify access on that connection. For a 401 check the space between Bearer and the key.
+- Remove dataxapi from mcpServers in the active file. Leave other projects’ entries intact. Disable the dedicated key in the console if it is no longer needed.
+
+[WorkBuddy configuration locations (Chinese, checked 2026-12-31)](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/MCP-Guide)
+
 ## Check access
 
 Listing tools and checking prices with find are free. To verify authorization, use account with {"what":"balance"} on the same MCP connection. No paid call is needed.
 
 > List the DataXAPI tools.
+
+> List the DataXAPI tools and use account with {"what":"balance"} on the same MCP connection. Confirm access without showing the balance or making a paid call.
 
 DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 546 endpoints on 94 platforms.
 
@@ -102,4 +141,4 @@ From WorkBuddy's own documentation, read on 2026-11-04. Menus move: if a step di
 
 ---
 
-Generated from catalog revision d47997e3f68b38b0, price book 197. [Page](https://dataxapi.com/integrations/workbuddy/?ref=gh-answers)
+Generated from catalog revision 7dca118fb25c8e0c, price book 197. [Page](https://dataxapi.com/integrations/workbuddy/?ref=gh-answers)

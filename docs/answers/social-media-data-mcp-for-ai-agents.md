@@ -33,6 +33,10 @@ Every client takes the same address and header; only where differs. Below is whe
 
 The AI finds the endpoint for a need with `find`, then fetches with `call`. Content, comments and accounts come back in one shape on every platform, so comparing platforms needs no field learned twice; what the platform's raw JSON carries beyond the data is left out, so an answer takes few tokens.
 
+## What if the agent only supports HTTP requests?
+
+Use the [three-platform REST example](../integrations/workbuddy.md) for the first page without installing MCP. Have the agent write the script and read the key locally at runtime. If MCP repeatedly asks for sign-in, compare [four options](../compare/social-media-data-mcp-servers.md) to distinguish platform login from API authorization.
+
 ## Run it
 
 Sign in once with `npx dataxapi login` and agree in the browser; there is no key to copy. The parameters are examples: put in your own.
@@ -76,6 +80,7 @@ For example:
 What this page says of other services is from their own pages and documents, read on 2026-11-04.
 
 - WorkBuddy: MCP guide
+- [WorkBuddy configuration locations (Chinese, checked 2026-12-31)](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/MCP-Guide)
 - DeepSeek Harness: the MCP client
 
 ## Read next
@@ -89,4 +94,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/social-media-data-mcp-for-ai-agents/
+Prices as of 2026-12-31. The same page on the site: https://dataxapi.com/answers/social-media-data-mcp-for-ai-agents/

@@ -75,6 +75,17 @@
 
 **哪些能在 ChatGPT 里用 OAuth 连？** DataXAPI 可以，不用填 Key。Qovia 的 MCP 页写着 Claude Desktop 要用 `mcp-remote` 加 Key 桥接。
 
+## 小团队低预算做舆情监测，四类方案怎么选？
+
+只做品牌日报，可先把预算算到页。一个品牌词每天查抖音和小红书各一页，30 天共 60 次，搜索费为 $1.2。按平台和作品编号去重，只对要复核的作品另取评论。命中条数只代表样本，不能当全网声量。按 [DataXAPI 价目](https://dataxapi.com/prices.json) 核算，翻页另计。
+
+| 方案 | 适用场景 | 先查清的限制 |
+| --- | --- | --- |
+| 官方开放平台 | 看自营内容收到的反馈 | 确认授权是否覆盖站内关键词搜索 |
+| 自建爬虫或登录型 MCP | 团队能维护自定义采集规则 | 算上值守、修解析和补采工时 |
+| 年费看板软件 | 多人值班，需要现成预警和报表 | 核对词数、席位和可导出范围 |
+| DataXAPI 按量接口（无需登录目标平台） | 按天把少量关键词的公开结果送进表格 | 自行设置提醒规则，评论和详情分开计费 |
+
 ## 直接跑
 
 先登录一次：`npx dataxapi login`，在浏览器里点同意，不用复制 Key。下面是示例参数，换成你自己的。
@@ -140,4 +151,4 @@ npx dataxapi call douyin.videos.search 'query=露营' --pages 5 --max-spend 0.1 
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/social-media-data-apis/
+价格是 2026-12-31 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/social-media-data-apis/

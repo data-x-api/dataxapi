@@ -55,6 +55,22 @@ A post gets one more check after it leaves the newest three. Skip this sample if
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
+Recheck a batch of trending posts
+
+Use board=low_fan. Pass up to 20 distinct post IDs per batch in ids. Set delivered items per batch under results. Enter the final daily batch separately if smaller. Recheck interactions and comments by ID tomorrow. Liker locations do not describe followers.
+
+Rolling content discovery · https://github.com/data-x-api/viral-video-finder/blob/main/viral_video_finder.py
+
+Douyin trending videos (douyin.videos.trending) · Chart pages per day × Days · $0.002/page · empty result budget $0.002 · cap $0.002 per call
+
+Douyin posts in bulk (douyin.videos.batch.get) · Batches per day × Days · $0.00115/item, minimum $0.0015 per call · empty result budget $0 · cap $0.023 per call
+
+Douyin video comments (douyin.videos.comments.list) · Comment pages per day × Days · $0.002/page · empty result budget $0.002 · cap $0.002 per call
+
+Default estimate $0.0055. Upper bound $0.027. Fetch one page per call until the cursor ends. Only the listed empty and not-found outcomes replace regular charges. Check receipts for actual charges. Local estimate only, no requests or scheduling.
+
+For one day with 20 and 1 delivered items, add only the two detail batches. Count the chart page and comment page once each. $0.002 × 2 + $0.023 + $0.0015 = $0.0285
+
 Every request to this endpoint is a POST, with its parameters in the JSON body.
 
 ## Returned fields
@@ -122,7 +138,7 @@ Up to 20 objects come back in one call with `ids`; there is no next page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0230 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -438,4 +454,4 @@ With ids, each ID that was not found is listed in data.missing with the reason, 
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/douyin/videos/batch/get/)
+Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/douyin/videos/batch/get/)

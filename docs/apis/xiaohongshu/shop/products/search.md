@@ -33,6 +33,20 @@ Figures, prices and dates recorded 2026-10-12 21:55 UTC. Names and texts are wri
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
+Track variants in a shop
+
+Search query=防晒霜 and pass shop.id as id to both shop calls. Restart from page one tomorrow with fresh cursors. Match region, shop, spu_id, sku_id, currency and order terms. Leave missing coupon prices blank.
+
+Compare listings on other marketplaces · https://github.com/data-x-api/ecommerce-data-api/blob/main/examples/price_compare.py
+
+Xiaohongshu product search (xiaohongshu.shop.products.search) · Search pages per day × Days · $0.02/page · empty result budget $0.02 · cap $0.02 per call
+
+Xiaohongshu storefront profile (xiaohongshu.shop.sellers.get) · Shops per day × Days · $0.045/call · No not-found price listed. Reserve the cap and check the receipt. · cap $0.045 per call
+
+Xiaohongshu shop inventory (xiaohongshu.shop.sellers.products.list) · Shops per day × Pages per catalog × Days · $0.045/page · empty result budget $0.045 · cap $0.045 per call
+
+Default estimate $0.11. Upper bound $0.11. Fetch one page per call until the cursor ends. Only the listed empty and not-found outcomes replace regular charges. Check receipts for actual charges. Local estimate only, no requests or scheduling.
+
 ## Returned fields
 
 `data.items` is a list of product objects. Preview: the structure may change, announced beforehand.
@@ -80,7 +94,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.1 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -379,4 +393,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/xiaohongshu/shop/products/search/)
+Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/xiaohongshu/shop/products/search/)

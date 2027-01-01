@@ -1,6 +1,6 @@
 {
- "revision": "d47997e3f68b38b0",
- "generated_from": "catalog revision d47997e3f68b38b0, price book 197",
+ "revision": "7dca118fb25c8e0c",
+ "generated_from": "catalog revision 7dca118fb25c8e0c, price book 197",
  "prices": {
   "version": "197",
   "effective_at": "2026-12-30T21:50:55.189Z",
@@ -9,10 +9,11 @@
  "base_url": "https://api.dataxapi.com",
  "rules": {
   "failed_call": "not charged",
-  "object_not_found": "charged what `charge_when_not_found` says for the endpoint; not charged where it has none",
+  "object_not_found": "check `charged` and `amount` on the response. Absence of `charge_when_not_found` alone does not guarantee a free lookup",
   "next_page": "a new call, charged on its own",
   "name_lookup": "where an endpoint takes a name or a video link in place of an ID, the ID is looked up first by a call of the search endpoint its docs name, charged at that endpoint's price; `meta.lookups` says what each lookup cost. A lookup the same account made within the hour is used again, free",
-  "empty_result": "charged what `charge_when_empty` says for the endpoint",
+  "empty_result": "see `charge_when_empty` for the applicable rate and `meta.billing.amount` for the actual charge",
+  "addons": "optional charges on top of `price`. Requested extras count toward the hold and are charged only when delivered",
   "unit_minute": "`price` for each transcript delivered, plus `per_minute` for each minute of video whose speech is recognised (a part minute counts as one); nothing a minute when the platform's own captions are used. An answer that is still `processing`, and a transcript fetched again after it was paid for, are free. `max_charge` is the most for a video of up to 5 minutes; a longer one, up to 2 hours, is charged by its actual minutes",
   "unit_unit": "for each image, or each second of video, at the tier the request asks for: `tiers` has them all, keyed by the values of `priced_by`; `price` is the dearest"
  },
@@ -4037,6 +4038,9 @@
    "path": "/v1/gemini/answers/get",
    "unit": "call",
    "price": "0.0027",
+   "addons": {
+    "screenshot": "0.0006"
+   },
    "max_charge": "0.0033",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/gemini/answers/get/"
@@ -4046,6 +4050,9 @@
    "path": "/v1/perplexity/answers/get",
    "unit": "call",
    "price": "0.00384",
+   "addons": {
+    "screenshot": "0.0006"
+   },
    "max_charge": "0.00444",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/perplexity/answers/get/"
@@ -4109,6 +4116,9 @@
    "path": "/v1/google_search/ai_mode/get",
    "unit": "call",
    "price": "0.00372",
+   "addons": {
+    "screenshot": "0.0006"
+   },
    "max_charge": "0.00432",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/google_search/ai_mode/get/"
@@ -4136,6 +4146,10 @@
    "path": "/v1/yuanbao/answers/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "thinking": "0.02292",
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.06876",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/yuanbao/answers/get/"
@@ -4199,6 +4213,10 @@
    "path": "/v1/doubao/web/answers/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "thinking": "0.02292",
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.06876",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/doubao/web/answers/get/"
@@ -4226,6 +4244,10 @@
    "path": "/v1/afu/answers/get",
    "unit": "call",
    "price": "0.02652",
+   "addons": {
+    "thinking": "0.02292",
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.07236",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/afu/answers/get/"
@@ -4235,6 +4257,9 @@
    "path": "/v1/quark/search/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.04584",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/quark/search/get/"
@@ -4244,6 +4269,9 @@
    "path": "/v1/quark/chat/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.04584",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/quark/chat/get/"
@@ -4253,6 +4281,10 @@
    "path": "/v1/douyin/ai_search/get",
    "unit": "call",
    "price": "0.03036",
+   "addons": {
+    "thinking": "0.02292",
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.0762",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/douyin/ai_search/get/"
@@ -4271,6 +4303,10 @@
    "path": "/v1/doubao/app/answers/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "thinking": "0.02292",
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.06876",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/doubao/app/answers/get/"
@@ -4280,6 +4316,10 @@
    "path": "/v1/yuanbao/app/answers/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "thinking": "0.02292",
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.06876",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/yuanbao/app/answers/get/"
@@ -4289,6 +4329,9 @@
    "path": "/v1/qwen/app/answers/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.04584",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/qwen/app/answers/get/"
@@ -4298,6 +4341,10 @@
    "path": "/v1/deepseek/app/answers/get",
    "unit": "call",
    "price": "0.02652",
+   "addons": {
+    "thinking": "0.02292",
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.07236",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/deepseek/app/answers/get/"
@@ -4307,6 +4354,9 @@
    "path": "/v1/ernie/app/answers/get",
    "unit": "call",
    "price": "0.02652",
+   "addons": {
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.04944",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/ernie/app/answers/get/"
@@ -4316,6 +4366,9 @@
    "path": "/v1/xiaohongshu/app/diandian/get",
    "unit": "call",
    "price": "0.25356",
+   "addons": {
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.27648",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/xiaohongshu/app/diandian/get/"
@@ -4325,6 +4378,9 @@
    "path": "/v1/chatgpt/full/answers/get",
    "unit": "call",
    "price": "0.0027",
+   "addons": {
+    "screenshot": "0.0006"
+   },
    "max_charge": "0.0033",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/chatgpt/full/answers/get/"
@@ -4343,6 +4399,9 @@
    "path": "/v1/bing/full/copilot_search/get",
    "unit": "call",
    "price": "0.00564",
+   "addons": {
+    "screenshot": "0.0006"
+   },
    "max_charge": "0.00624",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/bing/full/copilot_search/get/"
@@ -4379,6 +4438,9 @@
    "path": "/v1/grok/answers/get",
    "unit": "call",
    "price": "0.00522",
+   "addons": {
+    "screenshot": "0.0006"
+   },
    "max_charge": "0.00582",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/grok/answers/get/"
@@ -4388,6 +4450,10 @@
    "path": "/v1/deepseek/web/answers/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "thinking": "0.02292",
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.06876",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/deepseek/web/answers/get/"
@@ -4397,6 +4463,10 @@
    "path": "/v1/qwen/web/answers/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "thinking": "0.02292",
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.06876",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/qwen/web/answers/get/"
@@ -4406,6 +4476,9 @@
    "path": "/v1/ernie/web/answers/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.04584",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/ernie/web/answers/get/"
@@ -4415,6 +4488,10 @@
    "path": "/v1/kimi/app/answers/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "thinking": "0.02292",
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.06876",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/kimi/app/answers/get/"
@@ -4433,6 +4510,9 @@
    "path": "/v1/bing_cn/ai_search/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.04584",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/bing_cn/ai_search/get/"
@@ -4442,6 +4522,9 @@
    "path": "/v1/weibo/ai_search/get",
    "unit": "call",
    "price": "0.02292",
+   "addons": {
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.04584",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/weibo/ai_search/get/"
@@ -4451,6 +4534,9 @@
    "path": "/v1/xiaohongshu/web/diandian/get",
    "unit": "call",
    "price": "0.25356",
+   "addons": {
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.27648",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/xiaohongshu/web/diandian/get/"
@@ -4469,6 +4555,9 @@
    "path": "/v1/wechat/ai_search/get",
    "unit": "call",
    "price": "0.25356",
+   "addons": {
+    "screenshot": "0.02292"
+   },
    "max_charge": "0.27648",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/wechat/ai_search/get/"
@@ -4487,6 +4576,9 @@
    "path": "/v1/meta_ai/full/answers/get",
    "unit": "call",
    "price": "0.0045",
+   "addons": {
+    "screenshot": "0.0006"
+   },
    "max_charge": "0.0051",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/meta_ai/full/answers/get/"

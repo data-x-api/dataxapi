@@ -29,6 +29,8 @@
 
 ## 参数
 
+### POST 下单参数（JSON 请求体）
+
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `version` | 文本 | 是 | 型号也可写 2.6、gpt-image-2.6、2.5、gpt-image-2.5、gpt-image-2、2.6-sunburst、gpt-image-2.6-sunburst、gpt image 2.6 sunburst、2.6-flare、gpt-image-2.6-flare、gpt image 2.6 flare、2.5-sunburst、gpt-image-2.5-sunburst、gpt image 2.5 sunburst、2.5-flare、gpt-image-2.5-flare、gpt image 2.5 flare。取值：`2_6`、`2_5`、`2`、`2_6_sunburst`、`2_6_flare`、`2_5_sunburst`、`2_5_flare`。示例：`2_6`。 |
@@ -36,8 +38,6 @@
 | `size` | 文本 |  | 图片尺寸。取值：`1024x1024`（默认）、`1536x1024`、`1024x1536`。示例：`1024x1024`。 |
 | `image_urls` | 文本列表 |  | 参考图的 HTTPS 直链或上传引用。默认出方图，竖图可选 size=1024x1536。示例：`["https://example.org/image.jpg"]`。 |
 | `quality` | 文本 |  | 图片质量。取值：`low`、`medium`（默认）、`high`。示例：`medium`。 |
-| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
-| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 直接 POST 提示词和规格就会下单。repeat 可一次生成 1 到 20 份，每份单独计费。可用 X-Max-Price 限制整单美元总额，超出不占用，不填按下单时的价格。held 是当前占用，max_charge 是最多扣款。
 
@@ -74,6 +74,17 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 一般要等多久？通常 1 分钟左右，忙时约 2 分钟。
 
 这个接口只用 POST，参数放在 JSON 请求体里。
+
+### GET 读取结果（查询参数）
+
+以下参数仅用于读取结果，请勿放入 POST 请求体。
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
+| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 ## 返回字段
 
@@ -115,7 +126,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 | 示例规格 version=2_6 size=1024x1024 quality=medium | $0.04347 |
 | 单次最高扣费 | $0.21072 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -410,4 +421,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/gpt_image/images/generate/)
+最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/gpt_image/images/generate/)

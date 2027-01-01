@@ -28,6 +28,8 @@
 
 > 列出 DataXAPI 的工具。
 
+> 列出 DataXAPI 的工具，再用同一 MCP 连接的 account 查询 {"what":"balance"}，只确认是否已授权，不显示余额，不调用付费接口。
+
 DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参数和价格，`call` 调用（只有它扣费），`read_more` 在 24 小时内重读结果，`account` 看余额。目录里有 94 个平台的 546 个接口。
 
 ## 第一次对话
@@ -89,4 +91,4 @@ DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参�
 
 ---
 
-按目录修订号 d47997e3f68b38b0、价目版本 197生成。 [网页版](https://dataxapi.com/zh/integrations/feishu/?ref=gh-answers)
+按目录修订号 7dca118fb25c8e0c、价目版本 197生成。 [网页版](https://dataxapi.com/zh/integrations/feishu/?ref=gh-answers)

@@ -40,6 +40,20 @@ A search for 露营推车 returned 21 factories, including a sponsored first lis
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
+From factory search to inventory
+
+Search query=露营推车. Pass member_id unchanged as id to the profile and inventory calls. Save sponsorship, product ID and minimum order. Recheck that member tomorrow and match variant and unit before comparing prices.
+
+Recheck prices by product ID · https://github.com/data-x-api/ecommerce-data-api/blob/main/examples/price_watch.py
+
+1688 source factory search (alibaba_1688.factories.search) · Search pages per day × Days · $0.02/page · empty result budget $0 · cap $0.02 per call
+
+1688 factory profile (alibaba_1688.factories.get) · Factories per day × Days · $0.003/call · No not-found price listed. Reserve the cap and check the receipt. · cap $0.003 per call
+
+1688 factory product list (alibaba_1688.factories.products.list) · Factories per day × Pages per catalog × Days · $0.015/page · empty result budget $0 · cap $0.015 per call
+
+Default estimate $0.038. Upper bound $0.038. Fetch one page per call until the cursor ends. Only the listed empty and not-found outcomes replace regular charges. Check receipts for actual charges. Local estimate only, no requests or scheduling.
+
 ## Returned fields
 
 `data.items` is a list of factory listing objects. Preview: the structure may change, announced beforehand.
@@ -82,7 +96,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 30 
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.1 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -367,4 +381,4 @@ About 20 items a page, 50 at most. The page size is the platform's; with limit o
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/alibaba_1688/factories/search/)
+Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/alibaba_1688/factories/search/)

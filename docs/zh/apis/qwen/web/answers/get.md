@@ -24,6 +24,8 @@
 
 ## 参数
 
+### POST 下单参数（JSON 请求体）
+
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `prompt` | 文本 | 是 | 问题，最多 2000 个字符。示例：`预算 2000 元左右的扫地机器人买哪款？`。 |
@@ -32,10 +34,19 @@
 | `screenshot` | 是否 |  | 整屏截图，拿到才加收费用，保存 7 天。示例：`true`。 |
 | `screenshot_if_mentioned` | 是否 |  | 与 screenshot=true 和 brands 同用，仅提到时截图。示例：`true`。 |
 | `brands` | 文本列表 |  | 条件截图使用的品牌名，1 至 20 个，每个最多 100 字符。示例：`["Notion"]`。 |
-| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
-| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 这个接口只用 POST，参数放在 JSON 请求体里。
+
+### GET 读取结果（查询参数）
+
+以下参数仅用于读取结果，请勿放入 POST 请求体。
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
+| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 ## 返回字段
 
@@ -104,7 +115,7 @@
 | 带 `screenshot=true`，要整屏截图 | 另加 $0.02292，拿到才收 |
 | 带 `thinking=true`，开深度思考 | 另加 $0.02292，拿到才收 |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -412,4 +423,4 @@ $0.02292 一次。单次最高扣费 $0.06876。
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/qwen/web/answers/get/)
+最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/qwen/web/answers/get/)

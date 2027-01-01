@@ -48,6 +48,33 @@ Finding the account is one `wechat.accounts.search` ($0.02), listing articles on
 
 Yes. Have it write a script that reads each account's newest posts, keeps each one once by its ID, and writes a page and a CSV file; run on a schedule, it keeps itself up to date. [This guide](../guides/social-media-workbench.md) has a Python script that runs as it is, words to send the AI, and what one refresh costs: $0.002 for a Douyin account, $0.02 for Xiaohongshu and $0.02 for an Official Account.
 
+## Four ways to research topics with WorkBuddy
+
+For a cross-platform shortlist with links to the originals, query public posts with DataXAPI. Ask through MCP or have WorkBuddy write a [Python REST script](../integrations/workbuddy.md). For private account analytics, check the account’s permissions first.
+
+| Approach | Use case | Check first |
+| --- | --- | --- |
+| Official platform API | Review your own accounts | Your grant does not cover another account’s private analytics. |
+| Self-hosted scraper or login-based MCP | Maintain existing authorized scripts | Plan for sign-ins and layout changes. |
+| Annual dashboard plan | Read ready-made industry charts | Check export rights before sending rows to an AI. |
+| DataXAPI pay per call (no platform login) | Classify public posts by keyword | Requires a DataXAPI key. No inbox, drafts or private follower lists. |
+
+## What does each platform return for the same query?
+
+Ask [WorkBuddy](../integrations/workbuddy.md) to request one page per platform in sequence to stay within the concurrency limit. Keep the title or caption and original link. Deduplicate by platform and `id`. Keep reads, likes and saves in separate columns. Leave missing values blank.
+
+For a successful REST search, read results from `data.items` and the charge from `meta.billing.amount`. The MCP `call` tool returns a summary followed by one item per line. Read the charge next to `Charged` in the summary.
+
+For a 401 check authorization. For a missing object check its ID and visibility. An empty page means no matches on that page. Technical failures are not charged. For REST errors such as a 404, check the top-level `charged` field and, if charged, `amount`. The HTTP status alone cannot tell you whether a call was free.
+
+Three pages cost $0.06. Each additional page is billed separately. Look up `unit`, `price` and `max_charge` by endpoint ID in [prices.json](https://dataxapi.com/prices.json).
+
+| Platform and endpoint | Input parameters | Fields to read per result |
+| --- | --- | --- |
+| WeChat `wechat.posts.search` | `{"query":"露营装备","type":"article"}` | `title`, `url`, `author.name`. Articles only, excluding Channels. Search omits account IDs. |
+| Douyin `douyin.videos.search` | `{"query":"露营装备"}` | Video caption, `url` and likes in `metrics.likes`. |
+| Xiaohongshu `xiaohongshu.notes.search` | `{"query":"露营装备"}` | Note `title`, `text`, `url` and `metrics.favorites` when present. |
+
 ## Run it
 
 Sign in once with `npx dataxapi login` and agree in the browser; there is no key to copy. The parameters are examples: put in your own.
@@ -87,6 +114,7 @@ Then send it the link of this page with what you want, and add “tell me the to
 What this page says of other services is from their own pages and documents, read on 2026-11-04.
 
 - WorkBuddy: MCP guide
+- [WorkBuddy configuration locations (Chinese, checked 2026-12-31)](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/MCP-Guide)
 
 ## Read next
 
@@ -99,4 +127,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/workbuddy-social-media-data/
+Prices as of 2026-12-31. The same page on the site: https://dataxapi.com/answers/workbuddy-social-media-data/

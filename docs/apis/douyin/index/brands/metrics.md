@@ -25,7 +25,7 @@ The first 2 rows of a response recorded 2026-10-12 21:56 UTC for 泡泡玛特.
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `brand` | text | Yes | The brand's name, spelled as the index lists it. Example: `泡泡玛特`. |
+| `brand` | text | Yes | Brand name. Index data is currently available for only some brands. Failed requests are free. Example: `泡泡玛特`. |
 | `since` | time |  | The first day counted: the China-time (UTC+8) calendar day this moment falls on; left out, the 30 days that end on until. Example: `2026-09-01T00:00:00Z`. |
 | `until` | time |  | The last day counted, read the same way; the platform publishes a day or two late; left out, yesterday. Example: `2026-09-30T00:00:00Z`. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
@@ -69,7 +69,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -325,4 +325,4 @@ If a read fails, check the brand name you sent first: a failed read does not mea
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/douyin/index/brands/metrics/)
+Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/douyin/index/brands/metrics/)

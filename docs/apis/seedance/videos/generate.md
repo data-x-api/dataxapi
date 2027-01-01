@@ -113,6 +113,8 @@ The first 8 rows of a response recorded 2026-12-19 18:16 UTC.
 
 ## Parameters
 
+### POST order parameters (JSON body)
+
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `version` | text | Yes | Also accepts 2.0, seedance-2.0, 2.0-fast, seedance-2.0-fast, 2.0-mini, seedance-2.0-mini, 2.5, seedance-2.5, 2.5-flash, seedance-2.5-flash, 2.6, seedance-2.6, 2.6-flash, seedance-2.6-flash. Values: `2_0`, `2_0_fast`, `2_0_mini`, `2_5`, `2_5_flash`, `2_6`, `2_6_flash`. Example: `2_0`. |
@@ -122,8 +124,6 @@ The first 8 rows of a response recorded 2026-12-19 18:16 UTC.
 | `image_mode` | text |  | Omit to set the first frame or both ends. Use reference to keep a product or person recognizable without fixing the opening shot. Versions and image counts: 2_0_fast (1–9), 2_5 (1–30). Values: `reference`. Example: `reference`. |
 | `ratio` | text |  | Aspect ratio 16:9, 9:16. Use auto to match a supported first-frame ratio. Omit for 16:9. Reference mode also accepts 1:1, 4:3, 3:4, 21:9, adaptive (automatic framing). Example: `16:9`. |
 | `seconds` | text |  | Whole seconds as an integer or string, default 5. Example: `5`. |
-| `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
-| `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
 POST the prompt and settings to order. Use repeat for 1 to 20 separately billed items. X-Max-Price caps the total in USD. Orders above the cap hold nothing. Omit it to accept current prices. held is the outstanding hold and max_charge is the most you can pay.
 
@@ -193,6 +193,17 @@ Every request to this endpoint is a POST, with its parameters in the JSON body.
 
 `version=2_6_flash` and `resolution=4k` cannot be given together.
 
+### GET result parameters (query string)
+
+Use these parameters only when reading the result. Omit them from the POST body.
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| Parameter | Type | required | Description |
+| --- | --- | --- | --- |
+| `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
+| `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
+
 ## Returned fields
 
 `data.item` is one generated file object. Preview: the structure may change, announced beforehand.
@@ -233,7 +244,7 @@ One object per call: there is nothing to page.
 | Example settings version=2_6 resolution=720p seconds=4 | $1.01088 |
 | The most one call can cost | $30.3264 (highest price for one output across all settings) |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -529,4 +540,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/seedance/videos/generate/)
+Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/seedance/videos/generate/)

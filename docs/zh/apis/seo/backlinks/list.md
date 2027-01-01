@@ -36,6 +36,24 @@
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
+同一组词，连续几天查排名要多少钱
+
+输入 query=coffee grinder、region=US、lang=en。设备固定为默认一组，不传 device。每天同一时区从首页开始，有游标再取第二页。保留页码和 position，按自然结果中目标域名首次出现的顺序比较，未见就记观察范围。搜索调用次数、关键词月搜索量和网站月访问量分开记。AI 概览用 prompt 和 country，no_answer 也是一次有效回答。可选项按整个期间另填，填 0 跳过。
+
+仅查网站流量 · https://github.com/data-x-api/seo-research-skills/blob/main/skills/bulk-website-traffic/scripts/site_traffic.py
+
+Google 搜索结果 (google_search.results.search) · 关键词数 × 地区数 × 设备组（固定 1） × 页深（1–2） × 天数 · $0.0009/页 · 空页预算 $0.0009 · 单次上限 $0.0009
+
+可选 · Google AI 概览（AI Overviews） (google_search.ai_overviews.get) · AI 概览次数 · $0.00192/次 · 单次上限 $0.00192
+
+可选 · 网站排名关键词 (seo.domains.ranked_keywords.list) · 域名关键词页数 · $0.065/页 · 空页预算 $0.065 · 单次上限 $0.065
+
+可选 · 网站或网址的外链明细 (seo.backlinks.list) · 外链查询次数 · $0.05/次 · 空页预算 $0.05 · 单次上限 $0.05
+
+可选 · Similarweb 网站流量估算 (similarweb.sites.metrics) · 网站流量查询次数 · $0.002/次 · 查无预算 $0.002 · 单次上限 $0.002
+
+按默认数量，整单估算 $0.0009，预算上限 $0.0009。列表每次只取一页，游标结束就停。空页和查无仅按各步列出的情形替换本次取数价，实扣看回执。只在本地估算，不发请求或安排定时任务。
+
 ## 返回字段
 
 `data.items` 是外链对象的列表。预览：结构可能调整，改之前会公告。
@@ -82,7 +100,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0500 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -376,4 +394,4 @@ $0.0500 一次。单次最高扣费 $0.0500。
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/seo/backlinks/list/)
+最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/seo/backlinks/list/)

@@ -29,6 +29,8 @@ Listing tools and checking prices with find are free. To verify authorization, u
 
 > List the DataXAPI tools.
 
+> List the DataXAPI tools and use account with {"what":"balance"} on the same MCP connection. Confirm access without showing the balance or making a paid call.
+
 DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 546 endpoints on 94 platforms.
 
 ## A first conversation
@@ -76,4 +78,4 @@ A question, the calls it made, and what each one cost.
 
 ---
 
-Generated from catalog revision d47997e3f68b38b0, price book 197. [Page](https://dataxapi.com/integrations/cherry-studio/?ref=gh-answers)
+Generated from catalog revision 7dca118fb25c8e0c, price book 197. [Page](https://dataxapi.com/integrations/cherry-studio/?ref=gh-answers)

@@ -24,16 +24,27 @@
 
 ## 参数
 
+### POST 下单参数（JSON 请求体）
+
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `prompt` | 文本 | 是 | 问题，最多 2000 个字符。示例：`Which running shoes are best for flat feet?`。 |
 | `country` | 文本 |  | 两位大写国家码，可查目录的 locations.country。示例：`US`。 |
 | `region` | 文本 |  | 美国州码如 TX，或目录 locations.region 中的城市全名。国家可省略，填写时须一致。示例：`AL`。 |
 | `screenshot` | 是否 |  | 整屏截图，拿到才加收费用，保存 7 天。示例：`true`。 |
-| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
-| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 这个接口只用 POST，参数放在 JSON 请求体里。
+
+### GET 读取结果（查询参数）
+
+以下参数仅用于读取结果，请勿放入 POST 请求体。
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
+| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 ## 返回字段
 
@@ -138,7 +149,7 @@
 | 单次最高扣费 | $0.00432 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `screenshot=true`，要整屏截图 | 另加 $0.0006，拿到才收 |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -496,4 +507,4 @@ $0.00372 一次。单次最高扣费 $0.00432。
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/google_search/ai_mode/get/)
+最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/google_search/ai_mode/get/)

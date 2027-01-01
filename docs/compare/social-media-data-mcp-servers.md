@@ -63,6 +63,17 @@ Coming from xiaohongshu-mcp, the reading part maps to these: note search is xiao
 
 **Can an MCP server get Douyin comments?** Only if the service has the endpoint. DataXAPI's douyin.videos.comments.list is $0.002 a page; the archived douyin-mcp-server parses links and transcribes, and its pages list no comments tool (2026-10-29).
 
+## Four options when a Xiaohongshu MCP login expires
+
+Identify the login first. If DataXAPI will not connect, check the MCP URL and authorization. List tools, then check access with `account` on that connection without displaying the balance. An API key cannot renew another tool’s Xiaohongshu QR session. For public notes, see [WorkBuddy setup](../integrations/workbuddy.md).
+
+| Approach | Use case | Check first |
+| --- | --- | --- |
+| Official platform API | Manage an account you own | Check approved scopes and expiry. |
+| Self-hosted scraper or login-based MCP | Maintain an authorized local workflow | Can someone sign in again during unattended runs? |
+| Annual dashboard plan | Browse ready-made topic rankings | Web access does not imply MCP access. |
+| DataXAPI pay per call (no platform login) | Look up public notes by keyword and read comments | Requires DataXAPI authorization. No access to private drafts. |
+
 ## Run it
 
 Sign in once with `npx dataxapi login` and agree in the browser; there is no key to copy. The parameters are examples: put in your own.
@@ -131,4 +142,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/compare/social-media-data-mcp-servers/
+Prices as of 2026-12-31. The same page on the site: https://dataxapi.com/compare/social-media-data-mcp-servers/

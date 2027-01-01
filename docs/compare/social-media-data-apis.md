@@ -75,6 +75,17 @@ For Official Account reads, text and comments, for Channels videos and WeChat Se
 
 **Which connect by OAuth in ChatGPT?** DataXAPI does, with no key to enter. Qovia's MCP page has Claude Desktop bridge a key through `mcp-remote`.
 
+## Four ways to monitor brand mentions on a small budget
+
+Start a daily digest with one brand term and one page each on Douyin and Xiaohongshu. Over 30 days that is 60 searches costing $1.20. Deduplicate by platform and post ID, then fetch comments only for posts worth reviewing. Hits are a sample. See [DataXAPI prices](https://dataxapi.com/prices.json) for additional pages.
+
+| Approach | Use case | Check first |
+| --- | --- | --- |
+| Official platform API | Review feedback on your posts | Check whether the grant covers platform search. |
+| Self-hosted scraper or login-based MCP | Maintain custom collection rules | Budget for monitoring, parser fixes and backfills. |
+| Annual dashboard plan | Share alerts and reports across shifts | Check term limits, seats and export rights. |
+| DataXAPI pay per call (no platform login) | Send a few public searches to a sheet daily | Define your own alerts. Comments and details cost extra. |
+
 ## Run it
 
 Sign in once with `npx dataxapi login` and agree in the browser; there is no key to copy. The parameters are examples: put in your own.
@@ -138,4 +149,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/compare/social-media-data-apis/
+Prices as of 2026-12-31. The same page on the site: https://dataxapi.com/compare/social-media-data-apis/

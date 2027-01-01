@@ -29,6 +29,8 @@
 
 ## 参数
 
+### POST 下单参数（JSON 请求体）
+
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `version` | 文本 |  | 型号也可写 magi-2，省略时使用 2。取值：`2`（默认）。示例：`2`。 |
@@ -37,8 +39,6 @@
 | `image_urls` | 文本列表 |  | 首帧或首尾帧的 HTTPS 直链或上传引用。示例：`["https://example.org/image.jpg"]`。 |
 | `ratio` | 文本 |  | 画幅 16:9, 9:16。带首帧可选 auto 匹配支持的画幅，省略仍为 16:9。示例：`16:9`。 |
 | `seconds` | 文本 |  | 整数或数字字符串，默认 4 秒。示例：`4`。 |
-| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
-| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 直接 POST 提示词和规格就会下单。repeat 可一次生成 1 到 20 份，每份单独计费。可用 X-Max-Price 限制整单美元总额，超出不占用，不填按下单时的价格。held 是当前占用，max_charge 是最多扣款。
 
@@ -63,6 +63,17 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 一般要等多久？实测约 1 分钟 32 秒。
 
 这个接口只用 POST，参数放在 JSON 请求体里。
+
+### GET 读取结果（查询参数）
+
+以下参数仅用于读取结果，请勿放入 POST 请求体。
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
+| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 ## 返回字段
 
@@ -104,7 +115,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 | 示例规格 version=2 resolution=1080p seconds=4 | $0.32 |
 | 单次最高扣费 | $2.4 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -396,4 +407,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/magi/videos/generate/)
+最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/magi/videos/generate/)

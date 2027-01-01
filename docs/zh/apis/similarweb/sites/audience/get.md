@@ -23,13 +23,24 @@
 
 ## 参数
 
+### POST 下单参数（JSON 请求体）
+
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `domain` | 文本 | 是 | 只填网站的域名，如 example.com，不带 https:// 和路径。数据是整个网站的估算，不能查单篇文章或单个网址。小网站可能没有性别和年龄。示例：`example.org`。 |
-| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
-| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 这个接口只用 POST，参数放在 JSON 请求体里。
+
+### GET 读取结果（查询参数）
+
+以下参数仅用于读取结果，请勿放入 POST 请求体。
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
+| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 ## 返回字段
 
@@ -71,7 +82,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -387,4 +398,4 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/similarweb/sites/audience/get/)
+最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/similarweb/sites/audience/get/)

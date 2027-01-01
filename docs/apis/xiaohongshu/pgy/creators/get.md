@@ -31,6 +31,18 @@ Figures, prices and dates recorded 2026-10-12 21:51 UTC. Names and texts are wri
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
+Check rates for a creator shortlist
+
+Search query=美食 and pass each id to Pugongying details with view=full. Tomorrow compare CNY rates by platform, creator ID and format. Leave missing rates blank and report platforms separately. The USD budget covers API calls only.
+
+Shortlist rates by platform · https://github.com/data-x-api/xiaohongshu-douyin-influencer-rates/blob/main/influencer_rates.py
+
+Xiaohongshu PGY creator search (xiaohongshu.pgy.creators.search) · Search pages per day × Days · $0.04/page · empty result budget $0.04 · cap $0.04 per call
+
+Xiaohongshu PGY creator detail (xiaohongshu.pgy.creators.get) · Creators per day × Days · $0.04/call · not-found budget $0.04 · cap $0.04 per call
+
+Default estimate $0.08. Upper bound $0.08. Fetch one page per call until the cursor ends. Only the listed empty and not-found outcomes replace regular charges. Check receipts for actual charges. Local estimate only, no requests or scheduling.
+
 ## Returned fields
 
 `data.item` is one creator object. Preview: the structure may change, announced beforehand.
@@ -86,7 +98,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0400 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -354,4 +366,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/creators/get/)
+Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/xiaohongshu/pgy/creators/get/)

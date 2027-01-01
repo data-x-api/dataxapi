@@ -50,11 +50,24 @@ To read accounts you do not run, to get the figures as they stand now, to have D
 
 **Can I get reads for an account I do not run?** Not from the official API: it takes only your own or an authorised account's credentials. DataXAPI can, by article link.
 
-**An article was deleted: does looking it up cost anything?** Not on DataXAPI: an article that does not exist is not charged.
+**An article was deleted: does looking it up cost anything?** Technical failures are not charged. If the article is not found, check its link and public visibility. Check the receipt to see whether you were charged.
 
 **Do I have to bind my own WeChat?** Only for packet capture. The official API wants the account's AppID and AppSecret; DataXAPI wants only its key.
 
 **And Channels, WeChat Search and other platforms?** DataXAPI has 10+ Channels endpoints and 7 for WeChat Search, on the same key as Douyin and Xiaohongshu; eight services across the platforms: [Best Chinese social media data APIs](best-chinese-social-media-data-apis.md).
+
+## Can you replace a dashboard just to track 10 Official Accounts?
+
+List what you actually use in Chanmama, Qiangua or Newrank. For an update log, save the 10 account IDs and call `wechat_mp.accounts.articles.list` once per account each workday. Over 22 workdays that is 10 × 22 = 220 calls at $0.02 each, or $4.40. Account lookup, extra pages, article text and read counts are separate.
+
+Deduplicate by article URL. If Monday’s first page does not reach a saved article, follow `page.next_cursor` until a known entry or the end. This replaces the update log alone. It does not reproduce rankings or estimates. See [DataXAPI prices](https://dataxapi.com/prices.json).
+
+| Approach | Use case | Check first |
+| --- | --- | --- |
+| Official platform API | Audit your own posts | Check each grant. It does not open a competitor’s admin panel. |
+| Self-hosted scraper or login-based MCP | Keep an existing internal export | Who fills weekend gaps if a session expires? |
+| Annual dashboard plan | Share historical rankings and analysis | Does the plan export individual article links? |
+| DataXAPI pay per call (no platform login) | Save public titles, dates and links in your sheet | Schedule it yourself. Lists omit read counts. |
 
 ## Run it
 
@@ -115,4 +128,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/compare/wechat-official-account-data-apis/
+Prices as of 2026-12-31. The same page on the site: https://dataxapi.com/compare/wechat-official-account-data-apis/

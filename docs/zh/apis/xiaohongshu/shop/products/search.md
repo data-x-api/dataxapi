@@ -33,6 +33,20 @@
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
+从商品查同店规格价
+
+输入 query=防晒霜，复制 shop.id 到店铺和货盘的 id。次日从首页重取，沿新游标翻页。按地区、店号、spu_id、sku_id 和币种核对同一购买条件，缺券后价留空。
+
+其他平台的搜索比价 · https://github.com/data-x-api/ecommerce-data-api/blob/main/examples/price_compare.py
+
+小红书商品搜索 (xiaohongshu.shop.products.search) · 每天搜索页数 × 天数 · $0.02/页 · 空页预算 $0.02 · 单次上限 $0.02
+
+小红书店铺详情 (xiaohongshu.shop.sellers.get) · 每天店铺数 × 天数 · $0.045/次 · 查无价未列明，按单次上限预留，实扣看回执 · 单次上限 $0.045
+
+小红书店铺在售商品 (xiaohongshu.shop.sellers.products.list) · 每天店铺数 × 每家货盘页数 × 天数 · $0.045/页 · 空页预算 $0.045 · 单次上限 $0.045
+
+按默认数量，整单估算 $0.11，预算上限 $0.11。列表每次只取一页，游标结束就停。空页和查无仅按各步列出的情形替换本次取数价，实扣看回执。只在本地估算，不发请求或安排定时任务。
+
 ## 返回字段
 
 `data.items` 是商品对象的列表。预览：结构可能调整，改之前会公告。
@@ -80,7 +94,7 @@
 | 一次调用（一页）最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.1；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -379,4 +393,4 @@ $0.0200 一次。一次调用（一页）最高扣费 $0.0200。带 limit 一次
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/search/)
+最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/search/)

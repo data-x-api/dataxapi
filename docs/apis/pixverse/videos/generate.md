@@ -29,6 +29,8 @@ The first 8 rows of a response recorded 2026-12-19 18:17 UTC.
 
 ## Parameters
 
+### POST order parameters (JSON body)
+
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `version` | text |  | Also accepts pixverse-v7. Omit to use v7. Values: `v7` (default). Example: `v7`. |
@@ -37,8 +39,6 @@ The first 8 rows of a response recorded 2026-12-19 18:17 UTC.
 | `image_urls` | list of text |  | HTTPS URLs or uploaded refs for the first or first and last frames. Example: `["https://example.org/image.jpg"]`. |
 | `ratio` | text |  | Aspect ratio 16:9, 9:16. Example: `16:9`. |
 | `seconds` | text |  | Whole seconds as an integer or string, default 5. Example: `5`. |
-| `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
-| `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
 POST the prompt and settings to order. Use repeat for 1 to 20 separately billed items. X-Max-Price caps the total in USD. Orders above the cap hold nothing. Omit it to accept current prices. held is the outstanding hold and max_charge is the most you can pay.
 
@@ -63,6 +63,17 @@ v7 · 480p/720p/1080p/2k · 16:9/9:16 · 4–60 s · optional first or first and
 How long does it take? Usually 3 to 5 minutes.
 
 Every request to this endpoint is a POST, with its parameters in the JSON body.
+
+### GET result parameters (query string)
+
+Use these parameters only when reading the result. Omit them from the POST body.
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| Parameter | Type | required | Description |
+| --- | --- | --- | --- |
+| `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
+| `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
 ## Returned fields
 
@@ -104,7 +115,7 @@ One object per call: there is nothing to page.
 | Example settings version=v7 resolution=480p seconds=4 | $0.142223 |
 | The most one call can cost | $16 (highest price for one output across all settings) |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -398,4 +409,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/pixverse/videos/generate/)
+Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/pixverse/videos/generate/)

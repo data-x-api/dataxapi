@@ -57,6 +57,10 @@ AI 先用 `find` 按一句话找到要用的接口，再用 `call` 取数据。�
 
 接上 DataXAPI 后直接说：“用 DataXAPI 搜小红书上‘露营’最多点赞的笔记，再看前 5 篇的评论在抱怨什么”。
 
+## 助手只能发 HTTP 请求，怎么做同一份选题表？
+
+用 [三平台 REST 示例](../integrations/workbuddy.md) 取第一页，不需要安装 MCP。只让助手写脚本，运行时从本机环境变量读取 Key。若已有 MCP 却反复要求登录，先按 [四类方案](../compare/social-media-data-mcp-servers.md) 区分平台登录和接口授权。
+
 ## 直接跑
 
 先登录一次：`npx dataxapi login`，在浏览器里点同意，不用复制 Key。下面是示例参数，换成你自己的。
@@ -96,6 +100,7 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 本页写到的别家的情况，都来自对方自己的页面和文档，读取于 2026-11-04。
 
 - WorkBuddy：MCP 使用指南
+- [WorkBuddy 配置文件位置（2026-12-31 核对）](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/MCP-Guide)
 - DeepSeek Harness：MCP 客户端
 - Apify：MCP 服务（2026-12-24 读）
 - Apify：价格页（2026-12-24 读）
@@ -114,4 +119,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/social-media-data-mcp-for-ai-agents/
+价格是 2026-12-31 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/social-media-data-mcp-for-ai-agents/

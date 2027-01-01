@@ -24,6 +24,18 @@ A five-ID batch yielded one match. An all-false batch is equally valid. Use each
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
+Search group prices and check subsidy batches
+
+Search query=露营推车. Deduplicate IDs as text and send product_ids in groups of 50, rounding up daily. Recheck the original list tomorrow. An all-false batch still incurs one batch charge. Keep group and coupon prices separate and match variant and currency first.
+
+Compare listings on other marketplaces · https://github.com/data-x-api/ecommerce-data-api/blob/main/examples/price_compare.py
+
+Pinduoduo product search (pinduoduo.products.search) · Search pages per day × Days · $0.012/page · empty result budget $0 · cap $0.012 per call
+
+Pinduoduo subsidy batch check (pinduoduo.products.subsidy.list) · ceil(Distinct IDs per day ÷ 50) × Days · $0.012/batch · cap $0.012 per call
+
+Default estimate $0.024. Upper bound $0.024. Fetch one page per call until the cursor ends. Only the listed empty and not-found outcomes replace regular charges. Check receipts for actual charges. Local estimate only, no requests or scheduling.
+
 Every request to this endpoint is a POST, with its parameters in the JSON body.
 
 ## Returned fields
@@ -60,7 +72,7 @@ One batch costs $0.0120 whether you submit one ID or 50.
 
 At 50 distinct IDs per batch, checking 1,000 IDs takes 20 calls and costs $0.2400.
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -295,4 +307,4 @@ Submit 1–50 product IDs per call. Each distinct ID gets one result in first-se
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/pinduoduo/products/subsidy/list/)
+Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/pinduoduo/products/subsidy/list/)

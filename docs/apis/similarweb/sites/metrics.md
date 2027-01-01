@@ -35,6 +35,24 @@ The first 8 rows of a response recorded 2026-12-17 23:39 UTC.
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
 | `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
+Budget a repeat ranking check
+
+Use query=coffee grinder, region=US, lang=en. Use one default device group and omit device. Restart daily in the same time zone and follow the cursor for page two if present. Keep page and position. Compare the first organic occurrence of the domain in retrieval order and record coverage if absent. Report search calls, monthly search volume and site visits separately. Use prompt and country for AI Overviews. A no_answer status counts as a result. Optional quantities cover the entire period. Enter 0 to skip.
+
+Site traffic only · https://github.com/data-x-api/seo-research-skills/blob/main/skills/bulk-website-traffic/scripts/site_traffic.py
+
+Google search results (google_search.results.search) · Keywords × Regions × Device groups (1 only) × Depth (1–2) × Days · $0.0009/page · empty result budget $0.0009 · cap $0.0009 per call
+
+Optional · Google AI Overviews (google_search.ai_overviews.get) · AI Overview calls · $0.00192/call · cap $0.00192 per call
+
+Optional · Keywords a site ranks for (seo.domains.ranked_keywords.list) · Ranked keyword pages · $0.065/page · empty result budget $0.065 · cap $0.065 per call
+
+Optional · Backlinks of a site or page in detail (seo.backlinks.list) · Backlink calls · $0.05/call · empty result budget $0.05 · cap $0.05 per call
+
+Optional · Similarweb website traffic (similarweb.sites.metrics) · Site traffic calls · $0.002/call · not-found budget $0.002 · cap $0.002 per call
+
+Default estimate $0.0009. Upper bound $0.0009. Fetch one page per call until the cursor ends. Only the listed empty and not-found outcomes replace regular charges. Check receipts for actual charges. Local estimate only, no requests or scheduling.
+
 ## Returned fields
 
 `data.item` is one estimated site visits object. Preview: the structure may change, announced beforehand.
@@ -95,7 +113,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -392,4 +410,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/similarweb/sites/metrics/)
+Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/similarweb/sites/metrics/)

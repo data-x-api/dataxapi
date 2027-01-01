@@ -25,7 +25,7 @@ The server lists 5 tools:
 
 - `find`: find the endpoint for a need said in words. No key, free.
 - `describe`: the whole contract of 1 to 5 endpoints: parameters, fields, price, the most one call can cost. No key, free.
-- `call`: fetch one page of data from one endpoint. Needs the key; charged per call, per item or per minute, as `describe` says.
+- `call`: run an endpoint with a key. Check `describe` for the billing unit, optional extras and maximum charge.
 - `read_more`: the rest of a result that was cut to fit, or the same result in another view. Needs the key that made the call; free.
 - `account`: the balance, a call's receipt, usage, and which endpoints are up. Free.
 
@@ -65,7 +65,7 @@ The server lists 5 tools:
 - [Catalog](https://api.dataxapi.com/v1/catalog/capabilities), [status](https://api.dataxapi.com/v1/catalog/status), [error codes](https://api.dataxapi.com/v1/catalog/errors): no key needed.
 - [Skill packages](https://dataxapi.com/skills/manifest.json), and the files an agent finds a service by: [API catalog](https://dataxapi.com/.well-known/api-catalog), [MCP server card](https://dataxapi.com/.well-known/mcp/server-card.json), [index of skills](https://dataxapi.com/.well-known/agent-skills/index.json), [AI catalog](https://dataxapi.com/.well-known/ai-catalog.json).
 
-Generated from catalog revision d47997e3f68b38b0, price book 197.
+Generated from catalog revision 7dca118fb25c8e0c, price book 197.
 
 ---
 
@@ -94,7 +94,7 @@ Generated from catalog revision d47997e3f68b38b0, price book 197.
 
 - `find`: 用一句话找接口。不用 Key，不收费。
 - `describe`: 1 到 5 个接口的完整约定：参数、字段、价格、单次最高扣费。不用 Key，不收费。
-- `call`: 从一个接口取一页数据。要 Key；按次、按条或按分钟收费，以 `describe` 说的为准。
+- `call`: 用 Key 调用接口。计费单位、附加项和最高费用见 `describe`。
 - `read_more`: 读一次结果里被截掉的部分，或换一种详略再读。要发起那次调用的 Key；不收费。
 - `account`: 余额、某次调用的扣费、用量、哪些接口现在可用。不收费。
 

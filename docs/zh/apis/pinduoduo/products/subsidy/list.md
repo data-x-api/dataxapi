@@ -24,6 +24,18 @@
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
+搜拼单价，再按批核补贴
+
+输入 query=露营推车。商品号按文本去重，每 50 个一批填 product_ids，末批向上取整。次日重查原名单，全为 false 也按一批计费。分开记拼单价和券后价，规格和币种未对齐时不可比。
+
+其他平台的搜索比价 · https://github.com/data-x-api/ecommerce-data-api/blob/main/examples/price_compare.py
+
+拼多多商品搜索 (pinduoduo.products.search) · 每天搜索页数 × 天数 · $0.012/页 · 空页预算 $0 · 单次上限 $0.012
+
+拼多多百亿补贴批量查询 (pinduoduo.products.subsidy.list) · 向上取整(每天不同商品号 ÷ 50) × 天数 · $0.012/批 · 单次上限 $0.012
+
+按默认数量，整单估算 $0.024，预算上限 $0.024。列表每次只取一页，游标结束就停。空页和查无仅按各步列出的情形替换本次取数价，实扣看回执。只在本地估算，不发请求或安排定时任务。
+
 这个接口只用 POST，参数放在 JSON 请求体里。
 
 ## 返回字段
@@ -60,7 +72,7 @@
 
 按每批 50 个不同商品号计算，查 1,000 个需 20 批，合计 $0.2400。
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -297,4 +309,4 @@ $0.0120 一次。单次最高扣费 $0.0120。
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/pinduoduo/products/subsidy/list/)
+最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/pinduoduo/products/subsidy/list/)

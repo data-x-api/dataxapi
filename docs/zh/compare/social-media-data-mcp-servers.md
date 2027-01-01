@@ -63,6 +63,17 @@ Claude Code、Cursor、Codex 用 `dataxapi setup` 写好配置；Cherry Studio�
 
 **MCP 能取抖音评论吗？** 要看服务有没有这个接口。DataXAPI 用 douyin.videos.comments.list 一页 $0.002；已归档的 douyin-mcp-server 只解析链接和提取文案，对方页面没有列出评论工具（2026-10-29）。
 
+## 小红书 MCP 登录老是失效，四类方案怎么选？
+
+先分清哪一层要登录。客户端连不上 DataXAPI，先核对 MCP 地址和授权。能列工具，再用同一连接的 `account` 核授权，不显示余额。若原工具要求扫码登录小红书，换一把 API Key 无法续上原会话。只查公开笔记可看 [WorkBuddy 接入步骤](../integrations/workbuddy.md)。
+
+| 方案 | 适用场景 | 先查清的限制 |
+| --- | --- | --- |
+| 官方开放平台 | 运营自己的账号 | 先核应用获批的权限和有效期 |
+| 自建爬虫或登录型 MCP | 已有获授权的本地流程，有人维护 | 无人值守时能否及时重新登录？ |
+| 年费看板软件 | 直接看选题排行 | 网页账号能看不代表有 MCP 调用权 |
+| DataXAPI 按量接口（无需登录目标平台） | 让助手按词查公开笔记和评论 | 仍需 DataXAPI 授权，读不到私人草稿 |
+
 ## 直接跑
 
 先登录一次：`npx dataxapi login`，在浏览器里点同意，不用复制 Key。下面是示例参数，换成你自己的。
@@ -133,4 +144,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/social-media-data-mcp-servers/
+价格是 2026-12-31 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/social-media-data-mcp-servers/

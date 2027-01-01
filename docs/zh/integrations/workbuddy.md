@@ -18,6 +18,37 @@ npx -y dataxapi connect
 
 WorkBuddy 要连的地址：`https://api.dataxapi.com/mcp`. 一个地址，一个请求头：把你的 API Key 作为 Bearer Token。
 
+## 不用 MCP，直接用 Python 调 REST API
+
+让助手把下方代码保存为 search.py。在本机设置环境变量 DATAXAPI_API_KEY，不要把 Key 发进对话。只想免费验证脚本的 Key，可用同一把 Key 作为 Bearer 凭证请求 GET /v1/account，只看 HTTP 状态码，200 表示验证通过，不输出响应正文。运行 python3 search.py 会用标准库依次搜索公众号文章、抖音视频和小红书笔记，各取一页，三次合计 $0.0600。
+
+```python
+import json, os
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+key = os.environ["DATAXAPI_API_KEY"]
+paths = ["/v1/wechat/posts/search",
+         "/v1/douyin/videos/search",
+         "/v1/xiaohongshu/notes/search"]
+for path in paths:
+    params = {"query": "露营装备"}
+    if path == paths[0]:
+        params["type"] = "article"
+    url = "https://api.dataxapi.com" + path + "?" + urlencode(params)
+    try:
+        with urlopen(Request(url, headers={"Authorization": "Bearer " + key}), timeout=60) as response:
+            items = json.load(response)["data"]["items"]
+        print(path, [(p.get("title") or p.get("text"), p.get("url")) for p in items[:1]])
+    except HTTPError as error:
+        print(path, error.code)
+```
+
+每个平台只打印第一条的标题或文案和链接。空页显示 []，HTTP 报错显示状态码。仅查公开内容，不能读取私信和账号后台。翻页和详情另计。
+
+[查看机器价目](https://dataxapi.com/prices.json)
+
 ## 接入步骤
 
 在 WorkBuddy 里三步。步骤照这个客户端自己的文档写的。
@@ -35,11 +66,19 @@ WorkBuddy 要连的地址：`https://api.dataxapi.com/mcp`. 一个地址，一�
 
 3. 保存，然后让它列出工具：应该是下面这五个。
 
+- 个人服务器写在 ~/.workbuddy/mcp.json，项目配置在项目内的 .workbuddy/mcp.json。把带密钥的配置留在个人目录。在 mcpServers.dataxapi 下并排写 type、url、headers。把 Authorization 放在 headers 里面。
+- 连接灯为红色时，先核对服务地址和 headers 所在层级，再检查是否误用了另一个项目的配置。列出工具后，在同一连接核授权。遇到 401，检查 Bearer 和 Key 之间的空格。
+- 从生效文件的 mcpServers 删除 dataxapi 这一项，其他项目要继续使用时保留它们各自的设置。若专用 Key 也不再使用，在控制台停用。
+
+[WorkBuddy 配置文件位置（2026-12-31 核对）](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/MCP-Guide)
+
 ## 确认账户已授权
 
 列工具和用 find 查价都免费。再用同一 MCP 连接的 account 查询 {"what":"balance"}，能查到余额才算授权成功。不用付费调用来验证。
 
 > 列出 DataXAPI 的工具。
+
+> 列出 DataXAPI 的工具，再用同一 MCP 连接的 account 查询 {"what":"balance"}，只确认是否已授权，不显示余额，不调用付费接口。
 
 DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参数和价格，`call` 调用（只有它扣费），`read_more` 在 24 小时内重读结果，`account` 看余额。目录里有 94 个平台的 546 个接口。
 
@@ -102,4 +141,4 @@ DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参�
 
 ---
 
-按目录修订号 d47997e3f68b38b0、价目版本 197生成。 [网页版](https://dataxapi.com/zh/integrations/workbuddy/?ref=gh-answers)
+按目录修订号 7dca118fb25c8e0c、价目版本 197生成。 [网页版](https://dataxapi.com/zh/integrations/workbuddy/?ref=gh-answers)

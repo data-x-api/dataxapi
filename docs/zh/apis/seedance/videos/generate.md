@@ -113,6 +113,8 @@ for item in job["items"]:
 
 ## 参数
 
+### POST 下单参数（JSON 请求体）
+
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `version` | 文本 | 是 | 型号也可写 2.0、seedance-2.0、2.0-fast、seedance-2.0-fast、2.0-mini、seedance-2.0-mini、2.5、seedance-2.5、2.5-flash、seedance-2.5-flash、2.6、seedance-2.6、2.6-flash、seedance-2.6-flash。取值：`2_0`、`2_0_fast`、`2_0_mini`、`2_5`、`2_5_flash`、`2_6`、`2_6_flash`。示例：`2_0`。 |
@@ -122,8 +124,6 @@ for item in job["items"]:
 | `image_mode` | 文本 |  | 不填时，一张图定开头，两张定首尾。选 reference 只参考商品或人物的样子，开头由提示词决定。可选版本和张数 2_0_fast (1–9), 2_5 (1–30)。取值：`reference`。示例：`reference`。 |
 | `ratio` | 文本 |  | 画幅 16:9, 9:16。带首帧可选 auto 匹配支持的画幅，省略仍为 16:9。参考图另支持 1:1, 4:3, 3:4, 21:9, adaptive（自动构图）。示例：`16:9`。 |
 | `seconds` | 文本 |  | 整数或数字字符串，默认 5 秒。示例：`5`。 |
-| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
-| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 直接 POST 提示词和规格就会下单。repeat 可一次生成 1 到 20 份，每份单独计费。可用 X-Max-Price 限制整单美元总额，超出不占用，不填按下单时的价格。held 是当前占用，max_charge 是最多扣款。
 
@@ -193,6 +193,17 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 
 `version=2_6_flash` 和 `resolution=4k` 不能一起带。
 
+### GET 读取结果（查询参数）
+
+以下参数仅用于读取结果，请勿放入 POST 请求体。
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
+| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
+
 ## 返回字段
 
 `data.item` 是一个生成的文件对象。预览：结构可能调整，改之前会公告。
@@ -233,7 +244,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 | 示例规格 version=2_6 resolution=720p seconds=4 | $1.01088 |
 | 单次最高扣费 | $30.3264 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -529,4 +540,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/seedance/videos/generate/)
+最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/seedance/videos/generate/)

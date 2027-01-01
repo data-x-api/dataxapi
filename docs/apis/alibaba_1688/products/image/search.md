@@ -24,13 +24,24 @@ Figures, prices and dates recorded 2026-12-23 08:31 UTC. Names and texts are wri
 
 ## Parameters
 
+### POST order parameters (JSON body)
+
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `image_url` | text | Yes | Public HTTPS URL of one image. Example: `https://cbu01.alicdn.com/O1CN01omgviU2NfvzOUp1cM_!!2212292019991-0-cib.jpg`. |
-| `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
-| `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
 Every request to this endpoint is a POST, with its parameters in the JSON body.
+
+### GET result parameters (query string)
+
+Use these parameters only when reading the result. Omit them from the POST body.
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| Parameter | Type | required | Description |
+| --- | --- | --- | --- |
+| `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
+| `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
 ## Returned fields
 
@@ -78,7 +89,7 @@ Everything comes in one page; no cursor is issued.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0150 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -394,4 +405,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/alibaba_1688/products/image/search/)
+Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/alibaba_1688/products/image/search/)

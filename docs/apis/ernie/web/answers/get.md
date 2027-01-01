@@ -25,6 +25,8 @@ Recorded 2026-12-22 11:57 UTC. Editing inputs does not change this sample. Names
 
 ## Parameters
 
+### POST order parameters (JSON body)
+
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `prompt` | text | Yes | Question, up to 2000 characters. Example: `预算 2000 元左右的扫地机器人买哪款？`. |
@@ -32,10 +34,19 @@ Recorded 2026-12-22 11:57 UTC. Editing inputs does not change this sample. Names
 | `screenshot` | yes/no |  | Full screenshot, retained for 7 days. Billed only when delivered. Example: `true`. |
 | `screenshot_if_mentioned` | yes/no |  | Requires screenshot=true and brands. Capture only on a mention. Example: `true`. |
 | `brands` | list of text |  | For conditional screenshots, 1–20 distinct names, up to 100 characters each. Example: `["Notion"]`. |
-| `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
-| `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
 Every request to this endpoint is a POST, with its parameters in the JSON body.
+
+### GET result parameters (query string)
+
+Use these parameters only when reading the result. Omit them from the POST body.
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| Parameter | Type | required | Description |
+| --- | --- | --- | --- |
+| `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
+| `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
 ## Returned fields
 
@@ -147,7 +158,7 @@ One object per call: there is nothing to page.
 | The most one call can cost | $0.04584 (send `X-Max-Price` to refuse anything above your own limit) |
 | With `screenshot=true`, a full screenshot | $0.02292 more, only when it is delivered |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -507,4 +518,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/ernie/web/answers/get/)
+Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/ernie/web/answers/get/)

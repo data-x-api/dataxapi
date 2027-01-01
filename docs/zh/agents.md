@@ -23,7 +23,7 @@
 
 - `find`: 用一句话找接口。不用 Key，不收费。
 - `describe`: 1 到 5 个接口的完整约定：参数、字段、价格、单次最高扣费。不用 Key，不收费。
-- `call`: 从一个接口取一页数据。要 Key；按次、按条或按分钟收费，以 `describe` 说的为准。
+- `call`: 用 Key 调用接口。计费单位、附加项和最高费用见 `describe`。
 - `read_more`: 读一次结果里被截掉的部分，或换一种详略再读。要发起那次调用的 Key；不收费。
 - `account`: 余额、某次调用的扣费、用量、哪些接口现在可用。不收费。
 
@@ -63,4 +63,4 @@
 - [目录](https://api.dataxapi.com/v1/catalog/capabilities)、[状态](https://api.dataxapi.com/v1/catalog/status)、[错误码](https://api.dataxapi.com/v1/catalog/errors)：都不用 Key。
 - [技能包](https://dataxapi.com/skills/manifest.json)，以及 agent 用来发现服务的几个文件：[API 目录](https://dataxapi.com/.well-known/api-catalog)、[MCP 服务卡片](https://dataxapi.com/.well-known/mcp/server-card.json)、[技能索引](https://dataxapi.com/.well-known/agent-skills/index.json)、[AI 目录](https://dataxapi.com/.well-known/ai-catalog.json)。
 
-按目录修订号 d47997e3f68b38b0、价目版本 197生成。English: https://dataxapi.com/agents.md
+按目录修订号 7dca118fb25c8e0c、价目版本 197生成。English: https://dataxapi.com/agents.md

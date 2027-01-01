@@ -112,6 +112,8 @@ for item in job["items"]:
 
 ## 参数
 
+### POST 下单参数（JSON 请求体）
+
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `version` | 文本 |  | 型号也可写 nano-banana-3、gemini-nano-banana-3、nano-banana-pro、gemini-3-pro-image、nano banana pro、2.1、nano-banana-2.1、nano banana 2.1、gemini-nano-banana-2.1，省略时使用 3。取值：`3`（默认）、`pro`、`2_1`。示例：`3`。 |
@@ -119,8 +121,6 @@ for item in job["items"]:
 | `size` | 文本 |  | 图片尺寸。取值：`1k`（默认）、`2k`、`4k`、`8k`。示例：`1k`。 |
 | `image_urls` | 文本列表 |  | 参考图的 HTTPS 直链或上传引用。默认出方图，竖图可选 ratio=9:16。示例：`["https://example.org/image.jpg"]`。 |
 | `ratio` | 文本 |  | 画幅 1:1, 16:9, 9:16, 4:3, 3:4。示例：`1:1`。 |
-| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
-| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 直接 POST 提示词和规格就会下单。repeat 可一次生成 1 到 20 份，每份单独计费。可用 X-Max-Price 限制整单美元总额，超出不占用，不填按下单时的价格。held 是当前占用，max_charge 是最多扣款。
 
@@ -153,6 +153,17 @@ pro · 1k/2k/4k · 1:1/16:9/9:16/4:3/3:4 · 最多 9 张参考图 · 处理时�
 `version=pro` 和 `size=8k` 不能一起带。
 
 `version=2_1` 和 `size=8k` 不能一起带。
+
+### GET 读取结果（查询参数）
+
+以下参数仅用于读取结果，请勿放入 POST 请求体。
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
+| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 ## 返回字段
 
@@ -194,7 +205,7 @@ pro · 1k/2k/4k · 1:1/16:9/9:16/4:3/3:4 · 最多 9 张参考图 · 处理时�
 | 示例规格 version=3 size=1k | $0.0336 |
 | 单次最高扣费 | $0.3402 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -487,4 +498,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/nano_banana/images/generate/)
+最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/nano_banana/images/generate/)

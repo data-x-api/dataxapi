@@ -29,6 +29,8 @@ The first 8 rows of a response recorded 2026-12-19 18:21 UTC.
 
 ## Parameters
 
+### POST order parameters (JSON body)
+
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
 | `version` | text | Yes | Also accepts 4.5, kling-4.5, 4.0, kling-4.0, 4.0-flash, kling-4.0-flash, 3.0, kling-3.0. Values: `4_5`, `4_0`, `4_0_flash`, `3_0`. Example: `4_0`. |
@@ -37,8 +39,6 @@ The first 8 rows of a response recorded 2026-12-19 18:21 UTC.
 | `image_urls` | list of text |  | HTTPS URLs or uploaded refs for the first or first and last frames. Example: `["https://example.org/image.jpg"]`. |
 | `ratio` | text |  | Aspect ratio 16:9, 9:16. Use auto to match a supported first-frame ratio. Omit for 16:9. Example: `16:9`. |
 | `seconds` | text |  | Whole seconds as an integer or string, default 5. Example: `5`. |
-| `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
-| `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
 POST the prompt and settings to order. Use repeat for 1 to 20 separately billed items. X-Max-Price caps the total in USD. Orders above the cap hold nothing. Omit it to accept current prices. held is the outstanding hold and max_charge is the most you can pay.
 
@@ -73,6 +73,17 @@ Every request to this endpoint is a POST, with its parameters in the JSON body.
 `version=4_5` and `resolution=720p` cannot be given together.
 
 `version=4_0_flash` and `resolution=1080p` cannot be given together.
+
+### GET result parameters (query string)
+
+Use these parameters only when reading the result. Omit them from the POST body.
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| Parameter | Type | required | Description |
+| --- | --- | --- | --- |
+| `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
+| `fields` | list of text |  | Return only these fields. Each by its path, such as `author.name`. |
 
 ## Returned fields
 
@@ -114,7 +125,7 @@ One object per call: there is nothing to page.
 | Example settings version=4_0 resolution=720p seconds=3 | $0.471 |
 | The most one call can cost | $3.525 (highest price for one output across all settings) |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -410,4 +421,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/kling/videos/generate/)
+Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/kling/videos/generate/)

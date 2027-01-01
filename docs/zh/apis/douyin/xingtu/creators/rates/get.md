@@ -29,6 +29,18 @@
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
 | `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
+从候选名单核对合作报价
+
+输入 query=美食，把候选 id 传给星图商业报价。次日按平台、达人编号和合作形式核对人民币报价，缺价留空，分平台列示。下方美元预算只算取数。
+
+分平台筛选报价 · https://github.com/data-x-api/xiaohongshu-douyin-influencer-rates/blob/main/influencer_rates.py
+
+抖音星图达人搜索 (douyin.xingtu.creators.search) · 每天搜索页数 × 天数 · $0.004/页 · 空页预算 $0.004 · 单次上限 $0.004
+
+抖音星图达人商业报价 (douyin.xingtu.creators.rates.get) · 每天核价人数 × 天数 · $0.04/次 · 查无价未列明，按单次上限预留，实扣看回执 · 单次上限 $0.04
+
+按默认数量，整单估算 $0.044，预算上限 $0.044。列表每次只取一页，游标结束就停。空页和查无仅按各步列出的情形替换本次取数价，实扣看回执。只在本地估算，不发请求或安排定时任务。
+
 ## 返回字段
 
 `data.item` 是一个达人报价对象。预览：结构可能调整，改之前会公告。
@@ -65,7 +77,7 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0400 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -338,4 +350,4 @@ $0.0400 一次。单次最高扣费 $0.0400。
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/douyin/xingtu/creators/rates/get/)
+最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/douyin/xingtu/creators/rates/get/)

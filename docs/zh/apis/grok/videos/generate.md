@@ -29,6 +29,8 @@
 
 ## 参数
 
+### POST 下单参数（JSON 请求体）
+
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `version` | 文本 |  | 型号也可写 1.5-lite、grok-1.5-lite，省略时使用 1_5_lite。取值：`1_5_lite`（默认）。示例：`1_5_lite`。 |
@@ -37,8 +39,6 @@
 | `image_urls` | 文本列表 | 是 | 一张 720×1280 PNG。先上传，再填本账户的图片引用。示例：`["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtAAAAUAAQMAAABUAPd+AAAABlBMVEVIkFcUKxi/g09WAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAq0lEQVR42u3MQREAAAQAMA30b6kBbxG4LcAiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAfspdSq9VqtVqtVqvVarVarVar1Wq1Wq1Wq9VqtVqtVqvVarVarVarAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALhgAKeSAWJ2WQWXAAAAAElFTkSuQmCC"]`。 |
 | `ratio` | 文本 | 是 | 画幅 9:16。示例：`9:16`。 |
 | `seconds` | 文本 |  | 整数或数字字符串，默认 5 秒。示例：`5`。 |
-| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
-| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 用一张你有权使用的 720×1280 PNG（最多 4 MiB）做首帧。在控制台选择本地文件，或运行 dataxapi upload ./photo.png，也可把图片原始字节发给 POST /v1/reference-images。
 
@@ -63,6 +63,17 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 1_5_lite · 单首帧 720p 5 秒 9:16 · 处理时限 32 分钟
 
 这个接口只用 POST，参数放在 JSON 请求体里。
+
+### GET 读取结果（查询参数）
+
+以下参数仅用于读取结果，请勿放入 POST 请求体。
+
+`GET /v1/calls/{request_id}/result?view=full`
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
+| `fields` | 文本列表 |  | 只要这些字段。按路径写，例如 `author.name`。 |
 
 ## 返回字段
 
@@ -104,7 +115,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 | 示例规格 version=1_5_lite resolution=720p seconds=5 | $0.15 |
 | 单次最高扣费 | $0.15 (所有规格中单份的最高价) |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -398,4 +409,4 @@ Grok的接口：[Grok 网页版回答与来源](https://dataxapi.com/zh/apis/gro
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/grok/videos/generate/)
+最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/grok/videos/generate/)
