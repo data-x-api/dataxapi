@@ -2,7 +2,7 @@
 
 Get a page of the articles, videos and micro posts a Toutiao account published, in its profile's order (a pinned post may come first), or of one kind: whole text, pictures, cover, reads, likes, comments, whether pinned; a video also gives where it plays from and its length. Up to 20 items a call; $0.0300 per call. Errors, timeouts and objects that do not exist are not charged.
 
-- Endpoint: `GET https://api.dataxapi.com/v1/toutiao/users/posts/list`
+- DataXAPI endpoint: `GET https://api.dataxapi.com/v1/toutiao/users/posts/list`
 - ID: `toutiao.users.posts.list`
 - Also known as: toutiao user posts, toutiao account articles, toutiao author posts
 - Price: $0.0300 / call

@@ -2,7 +2,7 @@
 
 Get one Toutiao article, video or micro post by its ID: whole text, pictures, cover, author, time posted, and reads, likes, comments, shares and saves; a video also gives where it plays from and its length. One object a call; $0.0300 per call. Errors and timeouts are not charged.
 
-- Endpoint: `GET https://api.dataxapi.com/v1/toutiao/posts/get`
+- DataXAPI endpoint: `GET https://api.dataxapi.com/v1/toutiao/posts/get`
 - ID: `toutiao.posts.get`
 - Also known as: toutiao article details, toutiao article content, toutiao video details, toutiao post
 - Price: $0.0300 / call

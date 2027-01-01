@@ -2,7 +2,7 @@
 
 按编号取一篇今日头条文章、视频或微头条：全文、图片、封面、作者、发布时间，阅读、点赞、评论、分享和收藏数；视频另给播放地址和时长。每次取一个对象；$0.0300 一次。出错和超时不收费。
 
-- 地址：`GET https://api.dataxapi.com/v1/toutiao/posts/get`
+- DataXAPI 接口地址：`GET https://api.dataxapi.com/v1/toutiao/posts/get`
 - 编号：`toutiao.posts.get`
 - 也叫：头条文章详情、今日头条文章详情、头条文章正文、头条视频详情、微头条详情、头条阅读数
 - 价格：$0.0300 / 次

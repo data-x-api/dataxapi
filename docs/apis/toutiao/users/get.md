@@ -2,7 +2,7 @@
 
 Get a Toutiao account's profile by its ID: name, bio, avatar, verification and what it says, IP location, follower, following and like counts. One object a call; $0.0300 per call. Errors, timeouts and objects that do not exist are not charged.
 
-- Endpoint: `GET https://api.dataxapi.com/v1/toutiao/users/get`
+- DataXAPI endpoint: `GET https://api.dataxapi.com/v1/toutiao/users/get`
 - ID: `toutiao.users.get`
 - Also known as: toutiao profile, toutiao account info, toutiao user profile
 - Price: $0.0300 / call

@@ -2,7 +2,7 @@
 
 按账号编号取今日头条账号资料：名字、简介、头像、是否认证和认证说明、IP 属地、粉丝数、关注数、获赞总数。每次取一个对象；$0.0300 一次。出错、超时、对象不存在都不收费。
 
-- 地址：`GET https://api.dataxapi.com/v1/toutiao/users/get`
+- DataXAPI 接口地址：`GET https://api.dataxapi.com/v1/toutiao/users/get`
 - 编号：`toutiao.users.get`
 - 也叫：头条号资料、头条账号信息、头条作者主页、头条粉丝数、今日头条用户资料
 - 价格：$0.0300 / 次

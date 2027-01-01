@@ -2,7 +2,7 @@
 
 按账号编号取一页这个账号发的文章、视频和微头条，按主页上的顺序（置顶的可能排在最前），可只看一种：全文、图片、封面、阅读、点赞、评论数、是否置顶；视频另给播放地址和时长。每次最多 20 条；$0.0300 一次。出错、超时、对象不存在都不收费。
 
-- 地址：`GET https://api.dataxapi.com/v1/toutiao/users/posts/list`
+- DataXAPI 接口地址：`GET https://api.dataxapi.com/v1/toutiao/users/posts/list`
 - 编号：`toutiao.users.posts.list`
 - 也叫：头条号作品列表、头条作者文章列表、头条账号文章、头条号发文、今日头条用户作品
 - 价格：$0.0300 / 次
