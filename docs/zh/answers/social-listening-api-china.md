@@ -1,5 +1,41 @@
 # 舆情监控 API 有哪些？一个关键词同时查微博、抖音、小红书等平台
 
+小团队做舆情监测，可以先用 DataXAPI 在微博和小红书搜一个品牌词，两边各取一页只花 $0.022。我们搜“瑞幸咖啡”，把 10 条微博和 19 篇笔记存进同一张 CSV，每一行都保留原文链接。按这个查法监测 5 个词，30 天每天查一次是 $3.30，早晚各查一次是 $6.60，翻页和取评论另计。
+
+## 把两个平台的结果放在一张表里
+
+用 Python 3，先把 DataXAPI 的 Key 放进环境变量 `DATAXAPI_API_KEY`。下面只取两个平台的第一页，按平台和作品编号去重。2027-01-01 实测的 29 行来自同一个词，换时间再搜，条数会变。
+
+```python
+import csv, json, os
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+def fetch(path, price, **params):
+    url = "https://api.dataxapi.com/v1/" + path
+    if params:
+        url += "?" + urlencode(params)
+    headers = {"Authorization": "Bearer " + os.environ["DATAXAPI_API_KEY"],
+               "X-Max-Price": price}
+    with urlopen(Request(url, headers=headers), timeout=90) as response:
+        return json.load(response)["data"]["items"]
+
+word = "瑞幸咖啡"
+seen = set()
+with open("mentions.csv", "w", encoding="utf-8-sig", newline="") as f:
+    out = csv.writer(f)
+    out.writerow(["平台", "作品编号", "原文链接"])
+    for platform, path, price in [("微博", "weibo/posts/search", "0.002"),
+                                   ("小红书", "xiaohongshu/notes/search", "0.02")]:
+        for item in fetch(path, price, query=word):
+            key = (platform, item["id"])
+            if key not in seen:
+                seen.add(key)
+                out.writerow([*key, item["url"]])
+```
+
+## 换成微博、抖音和 B 站，怎么算？
+
 用 DataXAPI 的“关键词搜索与提及”：给一个品牌或关键词，一次查微博、抖音、小红书、B站、快手、知乎、视频号等平台，返回同一种格式的内容，再交给 AI 判断正负面。查微博、抖音、B站三个平台一次是 3 次调用，最多 $0.024；也可以单独调各平台的搜索接口。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 ## 用哪个接口，多少钱

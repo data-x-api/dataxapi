@@ -1,8 +1,10 @@
 # 怎么查以前某一天的微博热搜？历史榜单免费下载，也能查一个话题哪天上过榜
 
-微博自己只给此刻的热搜，不给往日的。2026-10-17 以后的，可以在公开存档里按日期查：微博、抖音、知乎、B 站、快手五个榜，每天一份，免费下载 CSV，不用注册、不用 Key。装了 uv 的一条命令：`uvx hot-search-archive 微博 2026-12-24`。
+想查某一天上过微博热搜的话题，可以直接下载 DataXAPI 从 2026 年 10 月 17 日开始整理的公开存档，按月提供 CSV，免费免注册。打开 2026 年 12 月的文件，筛出 12 月 24 日，就有 235 个话题，还能看到每个话题当天的最高名次。同一话题一天上榜多次会合在一行，最高名次和最后一次上榜的名次可能不同。
 
-核对日期：2026-12-25。
+存档还包括抖音、知乎、B 站和快手。装了 uv 可以直接运行 `uvx hot-search-archive 微博 2026-12-24`。
+
+下面的历史查询核对于 2026-12-25。
 
 ## 三种查法
 
@@ -10,7 +12,7 @@
 |---|---|
 | 某一天的整张榜 | `uvx hot-search-archive 微博 2026-12-24` |
 | 一个话题哪几天上过榜、最高第几 | `uvx hot-search-archive 微博 --search 考研`；把“微博”换成“全部”，五个榜一起查 |
-| 一段时间存成 Excel 表 | `uvx hot-search-archive 全部 --from 2026-12-18 --csv 一周.csv` |
+| 一段时间存成 CSV 表 | `uvx hot-search-archive 全部 --from 2026-12-18 --csv 一周.csv` |
 
 不想装东西，直接下载一个月的文件：[微博 2026 年 12 月](https://raw.githubusercontent.com/data-x-api/hot-search-archive/main/data/weibo/2026-12.csv)。其他平台把网址里的 `weibo` 换成 `douyin`、`zhihu`、`bilibili`、`kuaishou`，月份换成要的。全部文件在 [hot-search-archive](https://github.com/data-x-api/hot-search-archive)。
 
@@ -33,6 +35,33 @@
 ## 要更密的记录，自己存
 
 用接口定时取现在的榜，想多密就多密。微博一次一整张约 50 条，$0.002；每小时一次，一个月约 $1.44。
+
+这是定时存榜的 Python 3 示例。把 Key 放进环境变量 `DATAXAPI_API_KEY`，每跑一次保存一张以 UTC 时间命名的 CSV。2027-01-01 实测一次取到 50 条，扣费 $0.002。
+
+```python
+import csv, json, os
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+def fetch(path, price, **params):
+    url = "https://api.dataxapi.com/v1/" + path
+    if params:
+        url += "?" + urlencode(params)
+    headers = {"Authorization": "Bearer " + os.environ["DATAXAPI_API_KEY"],
+               "X-Max-Price": price}
+    with urlopen(Request(url, headers=headers), timeout=90) as response:
+        return json.load(response)["data"]["items"]
+
+from datetime import datetime, timezone
+
+rows = fetch("weibo/trends/list", "0.002")
+stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+with open(f"weibo-{stamp}-UTC.csv", "w", encoding="utf-8-sig", newline="") as f:
+    out = csv.writer(f)
+    out.writerow(["名次", "话题", "热度"])
+    for row in rows:
+        out.writerow([row["rank"], row["name"], row.get("heat")])
+```
 
 | 接口 | 做什么 | 一次 |
 |---|---|---|

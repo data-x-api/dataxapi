@@ -1,6 +1,34 @@
 # 如何用接口查微信搜一搜的结果
 
-用 1 个接口：微信搜一搜综合搜索。下面的示例一共 2 次调用，合计 $0.04；失败的调用不收费。
+要把微信搜一搜的公众号和文章分别导出来，用 DataXAPI 搜两次，第一次找账号，第二次只搜文章。两边各取第一页，合计 $0.04，搜“上海博物馆”这次拿到 10 个候选账号和 15 篇文章。账号表用原始编号认号，文章表保留标题和原链，两路分别翻页存成 CSV，文章可能来自不同账号。
+
+## 分开导出账号和文章
+
+用 [`wechat.accounts.search`](../apis/wechat/accounts/search.md) 找号，用 [`wechat.posts.search`](../apis/wechat/posts/search.md) 加 `type=article` 找文章，每页各 $0.02。2027-01-01 通过 DataXAPI 的 MCP 工具各取了第一页。接好工具后，可以把这段话交给能写本地文件的助手。
+
+> 用 DataXAPI 调用 `wechat.accounts.search` 和 `wechat.posts.search`，两次都用 `query=上海博物馆`，第二次加 `type=article`。每路只取一页，总计最多 $0.04。把账号和文章分别写到 `accounts.jsonl` 和 `articles.jsonl`，每行只保存一个结果对象，保留原字段名，跳过说明和账单。某一路报错就停下，保留另一路的文件。
+
+接下来在文件所在的目录运行这段 Python 3。它只在本地转表，重复运行不会再调接口。
+
+```python
+import csv, json
+from pathlib import Path
+
+for name, fields in [("accounts", ["name", "id"]), ("articles", ["title", "url"])]:
+    lines = Path(name + ".jsonl").read_text(encoding="utf-8").splitlines()
+    rows = [json.loads(line) for line in lines if line.strip()]
+    with open(name + ".csv", "w", encoding="utf-8-sig", newline="") as f:
+        out = csv.writer(f)
+        out.writerow(fields)
+        for row in rows:
+            out.writerow([row[key] for key in fields])
+```
+
+用 REST 接口继续导出时，两路分别将上次响应的 `page.next_cursor` 传给同一路的 `cursor`，看到 `page.has_more` 为 false 就停。想查某一个号发过什么，用账号表里的原始编号查[这个号的文章列表](../apis/wechat_mp/accounts/articles/list.md)，不要拿关键词命中当作归属证明。
+
+## 也要视频号作品时，怎么混合搜
+
+去掉 `type=article`，只用微信搜一搜综合搜索。下面改用同一个接口连取两页，合计 $0.04，失败的调用不收费。
 
 拿到微信搜一搜里一个词的搜索结果，一页一页往下翻：公众号文章和视频号作品混在一起，每条有标题或文案、来源账号名称和发布时间；文章带链接，视频带点赞和收藏数。
 
@@ -27,7 +55,7 @@
 | [微信搜一搜综合搜索](../apis/wechat/posts/search.md) | 2 | $0.02 | $0.04 |
 | 合计 | 2 |  | $0.04 |
 
-价格是生成本页时的现行价格。失败的调用不收费。
+价格按示例所用接口逐页计算。失败的调用不收费。
 
 ## 要知道的
 
