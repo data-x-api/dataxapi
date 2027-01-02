@@ -43,6 +43,7 @@ First time here: create a key in the [console](https://dataxapi.com/console/keys
 - [How to search TikTok Shop products and read their reviews](tiktok-shop-product-reviews.md)
 - [How to get a TikTok video transcript](tiktok-video-transcript.md)
 - [How to track Amazon competitors: price, sellers and rank](track-amazon-competitor-prices.md)
+- [Turn a viral transcript into your own script and vertical video](viral-transcript-to-your-own-video.md)
 - [How to get WeChat Official Account article reads and likes](wechat-article-reads-and-likes.md)
 - [WeChat Channels API in Python: account videos and comments](wechat-channels-api-python.md)
 - [How to list a WeChat Channels account's videos](wechat-channels-user-videos.md)

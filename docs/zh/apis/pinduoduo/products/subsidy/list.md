@@ -72,7 +72,7 @@
 
 按每批 50 个不同商品号计算，查 1,000 个需 20 批，合计 $0.2400。
 
-价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-02 06:34 UTC，按价目版本 202，2027-01-01 17:10 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -309,4 +309,4 @@ $0.0120 一次。单次最高扣费 $0.0120。
 
 ---
 
-最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/pinduoduo/products/subsidy/list/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/apis/pinduoduo/products/subsidy/list/)

@@ -4,7 +4,7 @@
 
 > 42 endpoints. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision d47997e3f68b38b0, price book 197.
+Generated from catalog revision b69f90945cac4a0f, price book 202.
 
 ## Common starting points
 
@@ -102,7 +102,7 @@ Get one Xiaohongshu topic by its page ID: name, description, views, the discussi
 
 ## xiaohongshu.trends.list
 
-Get the hot topics Xiaohongshu suggests to creators: name and the platform's heat score. Up to 20 items a call; $0.0200 per call. Errors and timeouts are not charged.
+Get the hot topics Xiaohongshu suggests to creators: name and the platform's heat score. The hot_search list is suspended. Up to 20 items a call; $0.0200 per call. Errors and timeouts are not charged.
 
 - Name: Xiaohongshu (RedNote) trends API
 - Request: `GET /v1/xiaohongshu/trends/list`

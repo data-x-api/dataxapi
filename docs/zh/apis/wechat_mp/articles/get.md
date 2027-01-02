@@ -35,6 +35,10 @@
 
 这两篇的编号相同，账号表只记一次，原链都保留。只有名字相同不能合并。缺编号的保留原链，标为待核。把确认的 `author.id` 填到[公众号文章列表](https://dataxapi.com/zh/apis/wechat_mp/accounts/articles/list/)的 `id`，另按页计费。
 
+存全文时，别让两个同名字段互相覆盖。文章列表的 `text` 是摘要，可能为空。选中一行，把它的 `url` 原样传给详情，单独保存详情的 `text`。2026-10-29 另查的一篇文章，正文有 649 个字符（含空白）。
+
+复查这篇用 `dataxapi call wechat_mp.articles.get 'url=https://mp.weixin.qq.com/s?__biz=MjM5MjAxNDM4MA==&mid=2667038683&idx=1&sn=0422127e651acd7f6cf6ef7e1cff04bc' view=standard`。保留单引号，避免命令行在第一个 `&` 处截断链接。
+
 ## 两个公众号做一份行业周报，怎么只读选中的文章？
 
 2026-12-26 用 DataXAPI 从两个已知公众号原始编号开始，各取一页公开目录（`wechat_mp.accounts.articles.list`，2 × $0.02）。近七天列出 41 + 10 篇，编辑选两篇后才按原链取正文（`wechat_mp.articles.get`，2 × $0.02），各写一句摘要，导出带原链的 CSV。实扣 $0.08，每轮最多 $0.08，只看目录 $0.04。
@@ -129,7 +133,7 @@ AI 助手请直接调接口，跳过交互脚本。可以直接问 AI “用 Dat
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-02 06:34 UTC，按价目版本 202，2027-01-01 17:10 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -408,4 +412,4 @@ $0.0200 一次。单次最高扣费 $0.0200。
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/articles/get/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/apis/wechat_mp/articles/get/)

@@ -17,7 +17,7 @@
 | 把问题发给登录后的网页版豆包，取回回答全文、引用网页和搜索词 | [`doubao.web.answers.get`](../apis/doubao/web/answers/get.md) | $0.02292 / 次，带深度思考加 $0.02292，带截图加 $0.02292 |
 | 取没登录时网页版豆包给出的回答和引用网页，价格是登录版的三分之一左右，适合大批量看趋势 | [`doubao.answers.get`](../apis/doubao/answers/get.md) | $0.0075 / 次 |
 | 把问题发给网页版千问，取回回答全文、引用网页和搜索词 | [`qwen.answers.get`](../apis/qwen/answers/get.md) | $0.0075 / 次 |
-| 把问题发给网页版文心，取回回答全文和引用的网页 | [`ernie.answers.get`](../apis/ernie/answers/get.md) | $0.00252 / 次 |
+| 让 DeepSeek 联网回答一个问题，走官方接口，通常十秒内返回正文和来源，可按广州、成都检索 | [`deepseek.answers.get`](../apis/deepseek/answers/get.md) | $0.00768 / 次 |
 
 出错、超时不收费。这里列了 12 个，参数和返回字段点接口编号看。
 
@@ -79,7 +79,7 @@
 | 客户用手机问，看到的是什么 | 各家的 App 接口，固定问同一个 | 豆包 App 100 道题 $2.292 |
 | 外地客户问，会推荐谁 | 网页版接口加 `region` | 30 道题问 5 个省，豆包合计 $3.438 |
 | 海外客户问，会推荐谁 | ChatGPT、Gemini、AI 模式加 `country` | 30 道题问 4 个国家，ChatGPT 合计 $0.2592 |
-| 几千道题的大趋势 | 未登录的网页版：`doubao.answers.get`、`qwen.answers.get`、`ernie.answers.get` | 豆包 1,000 条 $7.5 |
+| 几千道题的大趋势 | 未登录的网页版：`doubao.answers.get`、`qwen.answers.get` | 豆包 1,000 条 $7.5 |
 | 模型自己怎么答，不经过 App | 官方接口：`deepseek.answers.get`、`perplexity.api.answers.get` | DeepSeek 每条 $0.00768 |
 
 ## 一次能问多少道题？要等多久？
@@ -132,4 +132,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/which-ai-assistants-have-an-answers-api/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/which-ai-assistants-have-an-answers-api/

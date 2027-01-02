@@ -12,6 +12,19 @@ This is the Douyin hot search board API with `board=topics`. Get a Douyin hot li
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=douyin.trends.list&params=%7B%22board%22%3A%22topics%22%7D)
 - In Chinese: [抖音话题热榜 API](https://dataxapi.com/zh/apis/douyin/trends/list/topics/)
 
+## Which topics attract video posts as well as views?
+
+The 24-hour Douyin topic list recorded on October 10, 2026 at 13:57:59 UTC included separate counts for plays and published videos. With `board=topics` and `view=full`, keep the topic `id` as text and read the platform's `rank` directly.
+
+| Search position for the same name | Topic rank | Heat | Plays (`ext.views`) | Posts (`ext.videos`) |
+| --- | --- | --- | --- | --- |
+| Absent from the first ten | 1 | 17,144,782 | 15,106,829,322 | 443,799 |
+| Row 4 | 7 | 7,523,738 | 805,414,077 | 32,937 |
+
+The first topic did not appear in the first ten search terms recorded at 13:58:01 UTC. The topic ranked seventh appeared by name in search row 4. That search row had only `name` and `heat`. It cannot tell you how many videos were published or supply a topic ID.
+
+For a free daily check, open the [topic board](https://dataxapi.com/tools/hot-search/douyin/topics/) and compare the displayed positions in the last readings for two adjacent archived dates. Check the names before matching. For a series of official ranks, save `id`, `rank` and `meta.fetched_at` from each API call. Subtract today's rank from yesterday's for the same ID. A missing topic has no measurable change.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -75,7 +88,7 @@ Answers come from a shared snapshot refreshed every 10 minutes; `meta.cached` sa
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 2 pages: $0.0040 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-02 06:34 UTC, under price book 202, in effect since 2027-01-01 17:10 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -174,7 +187,7 @@ Add this to your MCP client, then ask your agent to call `douyin.trends.list`.
 
 ## Responses
 
-No response has been recorded with `board=topics` yet. The endpoint's own page shows one recorded with `board=hot_search`; this option answers in the same shape.
+The table shows recorded rows for `board=topics`. The response excerpt on the parent page uses `board=hot_search`.
 
 ### 400
 
@@ -288,4 +301,4 @@ About 50 items a page, 51 at most. The page size is the platform's; with limit o
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/douyin/trends/list/topics/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/douyin/trends/list/topics/)

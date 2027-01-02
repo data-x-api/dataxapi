@@ -1,6 +1,6 @@
 # Data API catalog
 
-Browse 546 endpoints on 94 platforms for social media, e-commerce, web search, SEO, AI search and GEO, ads, creators, AI images and video and more. Use one key and pay as you go, from $0.0003 a call. Each endpoint lists its inputs, results and price.
+Browse 544 endpoints on 94 platforms for social media, e-commerce, web search, SEO, AI search and GEO, ads, creators, AI images and video and more. Use one key and pay as you go, from $0.0003 a call. Each endpoint lists its inputs, results and price.
 
 ## [Douyin API](https://dataxapi.com/apis/douyin.md)
 
@@ -1076,7 +1076,7 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | --- | --- | --- | --- |
 | [Baidu Tieba post search](https://dataxapi.com/apis/tieba/posts/search.md) | Keyword · `GET /v1/tieba/posts/search` | Post list | $0.0210/call |
 
-## Toutiao API
+## [Toutiao API](https://dataxapi.com/apis/toutiao.md)
 
 7 endpoints · from $0.0020
 
@@ -1795,34 +1795,6 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | --- | --- | --- | --- |
 | [Qwen shopping answers with product cards](https://dataxapi.com/apis/qwen/shopping/get.md) | Question · `POST /v1/qwen/shopping/get` | Shopping answer | $0.0600/call |
 
-## [ERNIE API](https://dataxapi.com/apis/ernie.md)
-
-4 endpoints · from $0.00252
-
-### Answers (1)
-
-| Endpoint | Input and request | Returns | Price |
-| --- | --- | --- | --- |
-| [ERNIE web answers](https://dataxapi.com/apis/ernie/answers/get.md) | Question · `POST /v1/ernie/answers/get` | AI answer and sources | $0.00252/call |
-
-### App (1)
-
-| Endpoint | Input and request | Returns | Price |
-| --- | --- | --- | --- |
-| [ERNIE app answers](https://dataxapi.com/apis/ernie/app/answers/get.md) | Question · `POST /v1/ernie/app/answers/get` | AI answer and sources | $0.02652/call |
-
-### Full results (1)
-
-| Endpoint | Input and request | Returns | Price |
-| --- | --- | --- | --- |
-| [ERNIE web answers (full)](https://dataxapi.com/apis/ernie/full/answers/get.md) | Question · `POST /v1/ernie/full/answers/get` | AI answer and sources | $0.0075/call |
-
-### Web (1)
-
-| Endpoint | Input and request | Returns | Price |
-| --- | --- | --- | --- |
-| [ERNIE web answers with optional screenshots](https://dataxapi.com/apis/ernie/web/answers/get.md) | Question · `POST /v1/ernie/web/answers/get` | AI answer and sources | $0.02292/call |
-
 ## [Doubao API](https://dataxapi.com/apis/doubao.md)
 
 3 endpoints · from $0.0075
@@ -2000,6 +1972,22 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 | Endpoint | Input and request | Returns | Price |
 | --- | --- | --- | --- |
 | [Quark chat answers](https://dataxapi.com/apis/quark/chat/get.md) | Question · `POST /v1/quark/chat/get` | AI answer and sources | $0.02292/call |
+
+## [ERNIE API](https://dataxapi.com/apis/ernie.md)
+
+2 endpoints · from $0.02292
+
+### App (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [ERNIE app answers](https://dataxapi.com/apis/ernie/app/answers/get.md) | Question · `POST /v1/ernie/app/answers/get` | AI answer and sources | $0.02652/call |
+
+### Web (1)
+
+| Endpoint | Input and request | Returns | Price |
+| --- | --- | --- | --- |
+| [ERNIE web answers with optional screenshots](https://dataxapi.com/apis/ernie/web/answers/get.md) | Question · `POST /v1/ernie/web/answers/get` | AI answer and sources | $0.02292/call |
 
 ## Grok API
 
@@ -2209,4 +2197,4 @@ Public product data of Xiaohongshu's shop: product search, product details and b
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/)

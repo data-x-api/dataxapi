@@ -114,6 +114,7 @@ DataXAPI 用关键词搜 1688 货源，或用货号、链接查一件商品的�
 ## 怎么做和常见问题
 
 - [怎么从 1688 找货，再算亚马逊上能不能卖](https://dataxapi.com/zh/guides/source-on-1688-and-check-amazon-prices.md)
+- [怎么把商品链接做成上架图和 9:16 展示短片](https://dataxapi.com/zh/guides/product-link-to-vertical-video.md)
 - [竞品价格监控用什么接口？按次付费，一个月多少钱](https://dataxapi.com/zh/answers/competitor-price-monitoring-api.md)
 - [1688 以图搜货怎么用 API 做？一张图找到同款货源](https://dataxapi.com/zh/answers/1688-image-search-api.md)
 - [淘宝、京东、1688、闲鱼商品数据接口，不是商家能用吗？](https://dataxapi.com/zh/answers/taobao-jd-1688-xianyu-product-data-api.md)
@@ -126,4 +127,4 @@ DataXAPI 用关键词搜 1688 货源，或用货号、链接查一件商品的�
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/alibaba_1688/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/apis/alibaba_1688/)

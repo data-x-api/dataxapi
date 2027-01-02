@@ -12,4 +12,4 @@
 | [一个账号发过什么：各平台账号作品列表接口](account-posts.md) | 19 | 17 | $0.002 |
 | [竞品广告查询接口：Meta（Facebook、Instagram）、Google、TikTok、LinkedIn 广告库](ads.md) | 13 | 4 | $0.002 |
 | [商品、价格和评价接口：淘宝、京东、1688、抖音商城、亚马逊、eBay、Temu、TikTok Shop 等](products.md) | 36 | 17 | $0.0003 |
-| [AI 回答接口：DeepSeek、豆包、元宝、千问、文心、ChatGPT、Gemini、Perplexity 的回答和引用](ai-answers.md) | 52 | 29 | $0.00156 |
+| [AI 回答接口：DeepSeek、豆包、元宝、千问、文心、ChatGPT、Gemini、Perplexity 的回答和引用](ai-answers.md) | 50 | 29 | $0.00156 |

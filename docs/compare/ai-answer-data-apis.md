@@ -100,8 +100,8 @@ What this page says of other services is from their own pages and documents, rea
 ## Read next
 
 - [How to check whether AI recommends your brand, with an API](../answers/check-if-ai-recommends-your-brand.md)
-- [Which websites do AI assistants cite? 554 answers tested](../answers/which-websites-ai-assistants-cite.md)
 - [Which AI assistants can you query by API? Full list](../answers/which-ai-assistants-have-an-answers-api.md)
+- [Which websites do AI assistants cite? 554 answers tested](../answers/which-websites-ai-assistants-cite.md)
 - [Ask an AI twice: does the answer change?](../answers/how-much-ai-answers-change.md)
 - [Screenshots of AI answers by API: proof for your reports](../answers/ai-answer-screenshot-api.md)
 - Guide: [Is my brand recommended by ChatGPT? Check ChatGPT, Perplexity and Gemini with one command](../guides/is-my-brand-recommended-by-chatgpt.md)
@@ -109,4 +109,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/compare/ai-answer-data-apis/
+Prices as of 2027-01-02. The same page on the site: https://dataxapi.com/compare/ai-answer-data-apis/

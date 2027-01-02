@@ -72,10 +72,10 @@ npx dataxapi call kuaishou.videos.comments.list 'id=3x5pf8ia4zc76tc' --pages 5 -
 - [快手 MCP：在 Claude、Cursor 里查快手数据](kuaishou-mcp.md)
 - [快手作品是视频还是图集，接口怎么区分？](kuaishou-photo-set-vs-video.md)
 - [快手数据接口有哪些？视频、用户、评论怎么取](kuaishou-data-apis.md)
-- [舆情监控 API 有哪些？一个关键词同时查微博、抖音、小红书等平台](social-listening-api-china.md)
 - [一个 Key 调小红书、抖音、公众号：社媒数据 API 聚合怎么选](one-key-china-social-data-api.md)
+- [社媒数据接口常见问题：按平台说清能取什么、不能取什么](social-media-data-api-faq.md)
 - 各平台一张表：[评论接口：抖音、小红书、B 站、微博、视频号、TikTok 等平台的评论和楼中楼回复](../data-types/comments.md)
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kuaishou-did-kww/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/kuaishou-did-kww/

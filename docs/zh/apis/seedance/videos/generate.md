@@ -244,7 +244,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 | 示例规格 version=2_6 resolution=720p seconds=4 | $1.01088 |
 | 单次最高扣费 | $30.3264 (所有规格中单份的最高价) |
 
-价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-02 06:34 UTC，按价目版本 202，2027-01-01 17:10 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -524,7 +524,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 其他平台的 AI 生图与视频数据：[GPT Image 图片生成](https://dataxapi.com/zh/apis/gpt_image/images/generate/)、[Nano Banana 图片生成](https://dataxapi.com/zh/apis/nano_banana/images/generate/)、[即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate/)
 
-怎么做和常见问题：[可灵、即梦、万相、海螺视频 API 每秒多少钱？](https://dataxapi.com/zh/answers/kling-seedance-wan-video-api-price-per-second/)、[有没有一个 API 能同时调多个生图和生视频模型？](https://dataxapi.com/zh/answers/one-api-for-image-and-video-generation-models/)
+怎么做和常见问题：[怎么把商品链接做成上架图和 9:16 展示短片](https://dataxapi.com/zh/guides/product-link-to-vertical-video/)、[怎么从爆款口播逐字稿写出原创脚本，再做成竖版视频](https://dataxapi.com/zh/guides/viral-transcript-to-your-own-video/)、[可灵、即梦、万相、海螺视频 API 每秒多少钱？](https://dataxapi.com/zh/answers/kling-seedance-wan-video-api-price-per-second/)、[有没有一个 API 能同时调多个生图和生视频模型？](https://dataxapi.com/zh/answers/one-api-for-image-and-video-generation-models/)
 
 相关：[AI 生图与视频数据](https://dataxapi.com/zh/categories/ai-generation/)、[生成的文件对象的字段](https://dataxapi.com/zh/docs/objects/generation/)
 
@@ -540,4 +540,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/seedance/videos/generate/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/apis/seedance/videos/generate/)

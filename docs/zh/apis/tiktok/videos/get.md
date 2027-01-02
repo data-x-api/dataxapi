@@ -102,11 +102,11 @@
 | 参数不合法、出错、超时 | 不收费 |
 | 单次最高扣费 | $0.0020 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-02 06:34 UTC，按价目版本 202，2027-01-01 17:10 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
-返回 404 `not_found`，不收费。`reason` 写明是哪一种：`not_found`（不存在）或 `private_or_deleted`（私密或已删除）。
+返回 404 时，先看 `reason`。回执中的 `charged` 表示是否扣费，`amount` 是扣费金额。如果是 `private_or_deleted`，请换一条仍能公开播放的视频。如果是 `not_found`，先打开视频页面核对输入。只填一项：把完整链接 `https://www.tiktok.com/@nasa/video/7665840565958872333` 填到 `url`，或只把 `/video/` 后、问号前的数字 `7665840565958872333` 填到 `id`。用文本保存长编号，避免表格四舍五入。不要填账号名、作者编号或主页链接。
 
 ## 常见报错
 
@@ -393,8 +393,8 @@ $0.0020 一次。单次最高扣费 $0.0020。
 
 ### 对象不存在会怎样？
 
-返回 404 not_found，不收费。reason 写明是哪一种：not_found（不存在）或 private_or_deleted（私密或已删除）。
+返回 404 时，先看 reason。回执中的 charged 表示是否扣费，amount 是扣费金额。如果是 private_or_deleted，请换一条仍能公开播放的视频。如果是 not_found，先打开视频页面核对输入。只填一项：把完整链接 https://www.tiktok.com/@nasa/video/7665840565958872333 填到 url，或只把 /video/ 后、问号前的数字 7665840565958872333 填到 id。用文本保存长编号，避免表格四舍五入。不要填账号名、作者编号或主页链接。
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/tiktok/videos/get/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/apis/tiktok/videos/get/)

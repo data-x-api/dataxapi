@@ -1,15 +1,11 @@
 # AI 回答接口：DeepSeek、豆包、元宝、千问、文心、ChatGPT、Gemini、Perplexity 的回答和引用
 
-把一个问题问给一家 AI，拿它的回答和引用的网页：DataXAPI 有 52 个这样的接口，覆盖 29 个平台，一次 $0.00156 起。一把 Key 通用，不用登录各平台的账号，出错不收费；新账户免费试用，不用绑卡。常用来查品牌有没有被 AI 推荐、AI 引用了谁。
+把一个问题问给一家 AI，拿它的回答和引用的网页：DataXAPI 有 50 个这样的接口，覆盖 29 个平台，一次 $0.00156 起。一把 Key 通用，不用登录各平台的账号，出错不收费；新账户免费试用，不用绑卡。常用来查品牌有没有被 AI 推荐、AI 引用了谁。
 
 ## 全部接口和价格
 
 | 平台 | 接口 | 编号 | 价格 |
 |---|---|---|---|
-| 文心 | [文心网页版回答与引用](../apis/ernie/answers/get.md) | `ernie.answers.get` | $0.00252 / 次 |
-| 文心 | [文心 App 回答与引用](../apis/ernie/app/answers/get.md) | `ernie.app.answers.get` | $0.02652 / 次，带截图加 $0.02292 |
-| 文心 | [文心网页版回答（完整档）](../apis/ernie/full/answers/get.md) | `ernie.full.answers.get` | $0.0075 / 次 |
-| 文心 | [文心网页版回答与截图](../apis/ernie/web/answers/get.md) | `ernie.web.answers.get` | $0.02292 / 次，带截图加 $0.02292 |
 | Naver | [Naver AI 简报](../apis/naver/ai_briefing/get.md) | `naver.ai_briefing.get` | $0.00252 / 次 |
 | Naver | [Naver AI Tab 回答](../apis/naver/ai_tab/get.md) | `naver.ai_tab.get` | $0.00252 / 次 |
 | Naver | [Naver AI 简报（完整档）](../apis/naver/full/ai_briefing/get.md) | `naver.full.ai_briefing.get` | $0.00564 / 次 |
@@ -43,6 +39,8 @@
 | 必应 | [必应 Copilot 搜索回答（完整档）](../apis/bing/full/copilot_search/get.md) | `bing.full.copilot_search.get` | $0.00564 / 次，带截图加 $0.0006 |
 | 夸克 | [夸克 AI 搜索回答](../apis/quark/search/get.md) | `quark.search.get` | $0.02292 / 次，带截图加 $0.02292 |
 | 夸克 | [夸克对话回答](../apis/quark/chat/get.md) | `quark.chat.get` | $0.02292 / 次，带截图加 $0.02292 |
+| 文心 | [文心 App 回答与引用](../apis/ernie/app/answers/get.md) | `ernie.app.answers.get` | $0.02652 / 次，带截图加 $0.02292 |
+| 文心 | [文心网页版回答与截图](../apis/ernie/web/answers/get.md) | `ernie.web.answers.get` | $0.02292 / 次，带截图加 $0.02292 |
 | Gemini | [Gemini 网页版回答与引用](../apis/gemini/answers/get.md) | `gemini.answers.get` | $0.0027 / 次，带截图加 $0.0006 |
 | 百度 | [百度 AI 搜索回答](../apis/baidu/answers/get.md) | `baidu.answers.get` | $0.0075 / 次 |
 | Copilot | [微软 Copilot 回答与引用](../apis/copilot/answers/get.md) | `copilot.answers.get` | $0.00498 / 次 |
@@ -67,7 +65,6 @@
 - **Google AI 概览（AI Overviews）**：查一个搜索词在 Google 上有没有出现 AI 概览，取回概览全文和它引用的网页。
 - **DeepSeek 联网回答（官方接口）**：让 DeepSeek 联网回答一个问题，走官方接口，通常十秒内返回正文和来源，可按广州、成都检索。
 - **千问网页版回答与引用**：把问题发给网页版千问，取回回答全文、引用网页和搜索词。
-- **文心网页版回答与引用**：把问题发给网页版文心，取回回答全文和引用的网页。
 - **豆包网页版回答（未登录）**：取没登录时网页版豆包给出的回答和引用网页，价格是登录版的三分之一左右，适合大批量看趋势。
 - **百度 AI 搜索回答**：把问题交给百度 AI 搜索，取回回答全文和引用的网页，看百度用户搜这个问题时先读到什么。
 - **Google AI 模式回答（AI Mode）**：把问题交给 Google 的 AI Mode，取回回答全文和它引用的网页。
@@ -99,8 +96,9 @@
 - **必应 Copilot 搜索回答（完整档）**：取必应 Copilot 搜索的完整回答和全部引用。
 - **Naver AI 简报（完整档）**：取韩国 Naver AI 简报展开后的全文和全部引用，问题最长 2,000 个字符。
 - **Naver AI Tab 回答（完整档）**：取韩国 Naver AI Tab 的完整回答和全部引用，问题最长 2,000 个字符。
-- **文心网页版回答（完整档）**：取网页版文心的完整回答和全部引用，问题最长 1,000 个字符。
 - **Grok 网页版回答与来源**：查看 Grok 用了哪些检索词、列了哪些来源，连同回答全文和推荐追问一起取回。
+- **DeepSeek 网页版回答与引用**：取回网页版 DeepSeek 的回答、引用网页和摘要，有推理过程时一并返回。
+- **千问网页版回答与截图**：查看指定省份的千问网页回答、检索词和引用来源。
 
 ## 直接跑
 
@@ -137,4 +135,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-28 的价目。全部接口：[dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-answers)
+价格是 2027-01-02 的价目。全部接口：[dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-answers)

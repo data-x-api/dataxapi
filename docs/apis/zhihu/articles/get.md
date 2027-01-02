@@ -24,6 +24,12 @@ Recorded 2026-10-12 18:54 UTC. Editing inputs does not change this sample. Names
 | Comments | 25 |
 | Posted (UTC) | 2022-05-30 04:00 |
 
+## Which number identifies a Zhihu article or answer?
+
+For a column article, copy the digits after `zhuanlan.zhihu.com/p/`. On October 12, 2026, `dataxapi call zhihu.articles.get id=521711978 view=full` returned 3,611 characters in `text` and one topic in `hashtags`. The `title` belongs to the article.
+
+For `/question/343521804/answer/2430879961`, pass the last number to `zhihu.answers.get` as `id`. In our recording, `title` was the question and `text` was the answer. Both `post_id` and `parent_id` held the question ID, `343521804`. Group answers by that ID and keep each answer’s own `id` to avoid merging different replies.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -92,7 +98,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-02 06:34 UTC, under price book 202, in effect since 2027-01-01 17:10 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -374,4 +380,4 @@ The answer is 404 not_found. charged and amount in the body say what this one co
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/zhihu/articles/get/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/zhihu/articles/get/)

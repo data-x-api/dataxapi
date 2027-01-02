@@ -1,6 +1,6 @@
 # One API for image and video generation models
 
-Yes. One DataXAPI key makes images with GPT Image, Nano Banana and Seedream, and video with Seedance, Kling, Wan, Hailuo and PixVerse. Quoting, submitting and fetching the file are the same for all; a new model means another endpoint and its own parameters. Images start at $0.00474 each and video at $0.03402 a second. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
+Yes. One DataXAPI key makes images with GPT Image, Nano Banana and Seedream, and video with Grok, MAGI, Seedance, Kling, Wan, Hailuo and PixVerse. Quoting, submitting and fetching the file are the same for all; a new model means another endpoint and its own parameters. Images start at $0.00474 each and videos at $0.03 per second. Grok 1.5 Lite makes a five-second 720p vertical video for $0.15. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -14,6 +14,8 @@ Yes. One DataXAPI key makes images with GPT Image, Nano Banana and Seedream, and
 | Generate video from a prompt or from first and last frames with Alibaba's Wan 3.0, 3.0 Prime, HappyWan or HappyWan Prime | [`wan.videos.generate`](../apis/wan/videos/generate.md) | $0.05 to $0.28 a second |
 | Generate 768p video from a prompt or from first and last frames with MiniMax's Hailuo H3, billed by the second | [`hailuo.videos.generate`](../apis/hailuo/videos/generate.md) | $0.08 a second |
 | Generate video from a prompt or from first and last frames with PixVerse V7, 480p to 2K, billed by the second | [`pixverse.videos.generate`](../apis/pixverse/videos/generate.md) | $0.035555555555555556 to $0.26666666666666666 a second |
+| Animate one 720×1280 PNG into a 5-second 720p portrait clip | [`grok.videos.generate`](../apis/grok/videos/generate.md) | $0.03 a second |
+| Generate 4–30 seconds of 1080p video with MAGI-2 from a prompt, optionally with a first frame or both end frames | [`magi.videos.generate`](../apis/magi/videos/generate.md) | $0.08 a second |
 
 Errors and timeouts are not charged. Each ID opens its parameters and fields.
 
@@ -24,10 +26,12 @@ The prompt is always `prompt`. What differs is the version, the size and whether
 | Endpoint | Versions | Size | Images | From |
 | --- | --- | --- | --- | --- |
 | [`gpt_image.images.generate`](../apis/gpt_image/images/generate.md) | 2.6, 2.5, 2 | `size`, `quality` | Up to 9 for reference | $0.00474 an image |
-| [`nano_banana.images.generate`](../apis/nano_banana/images/generate.md) | 3 | `size`, 1K to 8K | Up to 9 for reference | $0.0336 an image |
-| [`seedream.images.generate`](../apis/seedream/images/generate.md) | 5.5, 5.0 Pro | `size`, 1K or 2K | Text only | $0.018 an image |
-| [`seedance.videos.generate`](../apis/seedance/videos/generate.md) | 2.6, 2.5, 2.0 and faster ones | `resolution`, `seconds` | First, or first and last frame | $0.03402 a second |
-| [`kling.videos.generate`](../apis/kling/videos/generate.md) | 4.5, 4.0, 4.0 Flash | `resolution`, `seconds` | First, or first and last frame | $0.084 a second |
+| [`nano_banana.images.generate`](../apis/nano_banana/images/generate.md) | 3, Pro, 2.1 | `size`, `ratio`, up to 8K on 3 | Up to 9 for reference | $0.0336 an image |
+| [`seedream.images.generate`](../apis/seedream/images/generate.md) | 5.5, 5.0 Pro, 5.0 Flash | `size`, 1K, 2K or 1024×1536 | Text only | $0.018 an image |
+| [`grok.videos.generate`](../apis/grok/videos/generate.md) | 1.5 Lite | 9:16, 720p, 5 seconds | One uploaded first frame | $0.03 a second |
+| [`magi.videos.generate`](../apis/magi/videos/generate.md) | 2 | 1080p, `seconds` | First, or first and last frame | $0.08 a second |
+| [`seedance.videos.generate`](../apis/seedance/videos/generate.md) | 2.6, 2.5, 2.0, faster versions and 2.0 mini | `resolution`, `seconds` | First, or first and last frame | $0.03402 a second |
+| [`kling.videos.generate`](../apis/kling/videos/generate.md) | 4.5, 4.0, 4.0 Flash, 3.0 | `resolution`, `seconds` | First, or first and last frame | $0.084 a second |
 | [`wan.videos.generate`](../apis/wan/videos/generate.md) | 3.0 and others | `resolution`, `seconds` | First, or first and last frame, on 3.0 | $0.05 a second |
 | [`hailuo.videos.generate`](../apis/hailuo/videos/generate.md) | H3 | 768p, `seconds` | First, or first and last frame | $0.08 a second |
 | [`pixverse.videos.generate`](../apis/pixverse/videos/generate.md) | V7 | `resolution`, `seconds` | First, or first and last frame | $0.035556 a second |
@@ -117,4 +121,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/one-api-for-image-and-video-generation-models/
+Prices as of 2027-01-02. The same page on the site: https://dataxapi.com/answers/one-api-for-image-and-video-generation-models/

@@ -1,6 +1,6 @@
 # 小红书数据接口哪个好？官方开放平台、第三方接口、自己爬怎么选
 
-小红书开放平台目前只开放用户基本信息，读笔记的权限还写着规划中。所以要公开笔记和评论只有两条路：自己爬，或者用第三方接口。DataXAPI 有 30 个小红书接口，一把 Key 就能调，不用你的账号和 Cookie。试用金 $0.1，按所选接口单价扣费，失败不收费。
+要读别人的公开笔记和评论，得用第三方接口或者自己爬，小红书官方接口只给店铺订单、自己的投放数据和授权用户的基础资料。用 DataXAPI 搜笔记、取一级评论各 $0.02 一页，回复另按页取，一把 Key 就能调，不用小红书账号或 Cookie。DataXAPI 有 40 多个小红书接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 ## 用哪个接口，多少钱
 
@@ -13,41 +13,72 @@
 
 出错、超时不收费。参数和返回字段点接口编号看。
 
-## 三条路
+## 小红书有哪几套官方接口？和自己爬怎么比？
 
-官方部分按文末日期核对过它自己的文档。
+2027-01-02 核对。先分清授权范围。登录、店铺、投放是三套权限，拿到其中一套，都不能按关键词搜全站公开笔记和评论。
 
-| 办法 | 能拿什么 | 要准备什么 |
-| --- | --- | --- |
-| 官方开放平台 | 授权用户的昵称、头像等 | 应用、审核、用户授权 |
-| 自己爬 | 看你能维护到什么程度 | 账号、签名、代理，坏了要修 |
-| 第三方接口 | 笔记、评论、博主 | 一把 Key，按次付费 |
+| 方案 | 能拿到什么 | 要准备什么 | 怎么算钱 |
+| --- | --- | --- | --- |
+| **DataXAPI** | [笔记搜索](../apis/xiaohongshu/notes/search.md)、[一级评论](../apis/xiaohongshu/notes/comments/list.md)、[楼中楼回复](../apis/xiaohongshu/comments/replies/list.md) | 搜索用关键词，取评论用笔记编号，展开回复再给评论编号 | 各 $0.02 一页，翻页单独计费，$10 起充 |
+| 账号登录授权 | 授权用户的昵称、头像等，读取用户笔记仍在内测 | 应用审核通常 1 至 3 个工作日，用户同意授权，内测另批 | 文档没写按次价 |
+| 电商开放平台 | 店铺商品、订单、库存、物流，目录没列笔记搜索和评论 | 商家自研只限自有、正常经营的非个人、非个体工商户店铺 | 文档没写按次价 |
+| 聚光和蒲公英 | 聚光看广告消耗和投放报表，蒲公英看合作报价和投后数据 | 聚光须通过投放资质审核并首充，无日消耗门槛。创建蒲公英应用要求品牌账号近一年在蒲公英累计消耗达 500 万元 | 投放与合作另计，500 万元是历史消耗要求 |
+| 其他第三方接口 | 各家支持的搜索、评论和博主数据见下表 | 核对调用凭证、翻页方式和返回样例 | 分清按页、按条还是包月 |
+| 自己爬 / 开源爬虫 | 能访问的笔记和评论 | 自己准备账号或 Cookie，处理签名、代理和维护。触发限制，受影响的是自己的账号 | 算机器、存储和维护工时 |
+| 会员制数据平台 | 榜单、达人筛选、投放分析 | 核对导出权限。[千瓜](https://dataxapi.com/zh/answers/chanmama-qiangua-newrank-api/?ref=gh-answers)首页未见公开 API 入口 | 看期限和导出额度 |
 
-## 选第三方接口看什么
+## 哪几家能取评论和蒲公英博主数据？
 
-看四件事：除了搜索，够不够用（评论、博主、蒲公英）；怎么计费，付钱前能不能看到价格；要不要你的账号；能不能接进你的 AI。
+DataXAPI 是我们做的。下表只对照 2027-01-02 查到的公开目录。“没写”指该页未说明，不能据此认定不支持。
 
-DataXAPI 的小红书接口覆盖笔记搜索和详情、评论和回复、用户和他的笔记、蒲公英博主和关键词。价格全部公开，每次返回都写明扣了多少。
-
-## 第三方小红书接口里，哪几家能取评论和蒲公英？
-
-笔记搜索、评论、蒲公英三样，DataXAPI 都列了，其中蒲公英 14 个接口，是 2026-11-20 读过的 7 家里最多的。红狐的蒲公英标着下线，笔记搜索标 T+1；SocialCrawl、SocQ、极媒数据没列蒲公英。
-
-DataXAPI 是我们做的。抖音、小红书、微信 8 家的完整对照见[中国社媒数据 API 哪家好](../compare/best-chinese-social-media-data-apis.md)。
-
-| 服务 | 笔记搜索 | 评论 | 蒲公英博主 | 数据多新（对方的说法） |
+| 服务 | 笔记搜索 | 评论 | 蒲公英博主 | 时效说明 |
 | --- | --- | --- | --- | --- |
-| **DataXAPI** | 有 | 有，含回复 | 14 个接口 | 调用时去取；`meta.fetched_at` |
-| Qovia | 有 | 有，含回复 | 12 个接口 | 没写 |
-| SocQ | 有 | 有，含回复 | 没列出 | 没写 |
-| 红狐 RedFox | 有 | 一级评论，分两步取 | 标着下线 | 标 T+1 |
-| SocialCrawl | 有 | 有 | 没列出 | 共享缓存：搜索约 2 分钟 |
-| 极媒数据（Xmedi） | 有 | 有，含回复 | 没列出 | 每次返回带 `meta.observed_at` 和 `meta.basis`，写明是本次现取还是复用 |
-| Apify 商店 | 第三方 Actor | 第三方 Actor | 第三方 Actor | 看各个 Actor |
+| **DataXAPI** | 关键词搜索 | 一级评论和回复分别翻页 | 博主搜索、详情、粉丝画像和 [CPM 趋势](../apis/xiaohongshu/pgy/creators/costs/history.md) | 返回取数时间 `meta.fetched_at` |
+| SocQ | 有 | 一级评论和回复 | 没写 | 没写 |
+| 红狐 RedFox | 优质库 | 一级评论先交任务，再查结果 | 没写 | 搜索标 T+1，评论结果 24 小时后可见 |
+| SocialCrawl | 有 | 笔记评论，回复没写 | 没写 | 没写 |
+| 极媒数据（Xmedi） | 有 | 一级和二级评论 | 博主搜索、详情、粉丝画像等 | 没写 |
+| Apify 商店 | 有搜索工具 | 有评论工具 | 没写 | 看具体工具 |
 
-## 后来加的：笔记的文件
+## 接第三方接口前核对哪几件事？
 
-两个接口给笔记的无水印文件：`xiaohongshu.notes.media.get` 给图文笔记每张图的最大尺寸和实况图视频，`xiaohongshu.videos.media.get` 给视频笔记的各档清晰度和字幕文件。它们不在上面数的那些接口里。
+**稳定性和时效**　先看[公开状态页](https://dataxapi.com/zh/status/?ref=gh-answers)，再用同一批笔记分时段复测，按每次返回的 `meta.fetched_at` 核对取数时间。
+
+**商用**　按[用途条款](https://dataxapi.com/zh/acceptable-use/?ref=gh-answers)，有相应权利、用途合法时可做品牌分析或开发应用，取到内容不代表取得再分发权。
+
+**扣费**　失败不扣费，可用 [X-Max-Price](https://dataxapi.com/zh/docs/billing/?ref=gh-answers) 给单次调用封顶，超过上限会在执行前被拒。
+
+**账号**　接[小红书接口](../apis/xiaohongshu.md)只传 DataXAPI Key 和查询参数，无需提供小红书账号或 Cookie。
+
+**并发和限速**　[按账户限制每秒请求数](https://dataxapi.com/zh/docs/rate-limits/?ref=gh-answers)，试用每秒 1 次，首次充值后每秒 5 次，还可以申请提高。
+
+**发票和对公**　充值后可申请 PDF 收据或发票，对公付款和开票范围见[采购说明](https://dataxapi.com/zh/trust/?ref=gh-answers)。
+
+## 搜一个词能拿到什么？每 1,000 条多少钱？
+
+2027-01-01 搜“瑞幸咖啡”，限定最近一周、按最新发布排序，第一页 20 篇不同笔记，含编号、原链、标题、正文、作者、发布时间和互动数。另取一篇笔记，第一页有 15 条一级评论，含评论编号、所属笔记编号、内容、时间、点赞数和回复数。
+
+按[每页 $0.02](https://dataxapi.com/zh/pricing/?ref=gh-answers) 估算，搜 1,000 条笔记按每页 20 条算，50 页约 $1.00。取 1,000 条一级评论按每页 15 条算，向上取整到 67 页约 $1.34。没算去重和楼中楼，实际按页结算。
+
+[2026-11-27 至 12-23 的实跑记录](https://dataxapi.com/zh/answers/mediacrawler-alternative/?ref=gh-answers)里，搜了 1,100 多个不同的词，2,199 次搜索返回 37,551 条笔记，每页中位数 19 条。另取单篇笔记 650 次、评论 267 页。
+
+每天搜一页，选 5 篇各取一页评论，30 天共 180 页，花 $3.6。只搜一页再取一页评论，30 天是 $1.2。
+
+## 按你要办的事怎么选？
+
+**接小红书登录**　申请账号开放平台的基础资料权限，让用户授权。
+
+**管店铺订单**　接电商开放平台，用店铺授权查订单、库存和物流。
+
+**看自己的投放**　广告计划看聚光报表，达人合作看蒲公英投后数据。
+
+**把公开笔记和评论接进程序或 AI**　用 DataXAPI 笔记搜索返回的 `id` 取一级评论，按 `page.next_cursor` 翻页，用 `post_id` 对回笔记。
+
+同一把 Key 搜[抖音视频](../apis/douyin/videos/search.md)能拿文案和互动数，搜[公众号文章](../apis/wechat/posts/search.md)加 `type=article` 能拿标题和原链。和小红书笔记各搜一页，各 $0.02，共 $0.06。
+
+用 [Claude Code 接 MCP](https://dataxapi.com/zh/mcp/?ref=gh-answers) 时，先在 Node.js 20 或更高版本运行 `npm install -g dataxapi`，设置 `DATAXAPI_API_KEY`，再运行 `dataxapi setup --client claude-code` 并重启客户端。
+
+**只做一次性学习**　用搜索页的返回样例练解析和去重，MediaCrawler 已在 2026 年 12 月停更，仓库已归档，作者已删除代码。
 
 ## 直接跑
 
@@ -85,16 +116,21 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ## 出处
 
-本页写到的别家的情况，都来自对方自己的页面和文档，读取于 2026-11-04。
+本页写到的别家的情况，都来自对方自己的页面和文档，读取于 2027-01-02。
 
-- [小红书开放平台：授权范围](https://openaccount.xiaohongshu.com/docs/scope)
-- [小红书开放平台：API 参考](https://openaccount.xiaohongshu.com/docs/api-reference)
-- Qovia 接口定义（2026-11-20 读）
-- SocQ 的 llms.txt（2026-12-08 读）
-- 红狐小红书接口文档（2026-11-20 读）
-- SocialCrawl 小红书接口（2026-11-20 读）
-- 极媒数据小红书接口目录（2026-12-08 读）
-- Apify 商店搜索（2026-11-20 读）
+- [小红书开放平台 · 授权范围](https://openaccount.xiaohongshu.com/docs/scope)
+- [小红书开放平台 · 审核时间与调用频率](https://openaccount.xiaohongshu.com/docs/faq)
+- [小红书商业开放平台 · 聚光接入及蒲公英应用创建条件](https://ad-market.xiaohongshu.com/docs-center?bizType=943&articleId=4437)
+- [小红书商业开放平台 · 报表与投后数据](https://ad-market.xiaohongshu.com/)
+- [小红书电商开放平台 · 接口目录](https://open.xiaohongshu.com/document/api)
+- [小红书电商开放平台 · 开发者角色](https://open.xiaohongshu.com/document/developer/file/103)
+- MediaCrawler 原作者停更及删码公告
+- SocQ · Rednote 接口清单
+- 红狐 · 小红书接口目录
+- SocialCrawl · 小红书接口清单
+- 极媒数据 · 小红书目录
+- Apify 商店 · 小红书工具
+- 千瓜数据 · 公开首页
 
 ## 接着看
 
@@ -109,4 +145,4 @@ npx dataxapi call xiaohongshu.notes.search 'query=咖啡' --pages 5 --max-spend 
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/best-xiaohongshu-data-api/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/best-xiaohongshu-data-api/

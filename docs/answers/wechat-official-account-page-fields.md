@@ -66,6 +66,21 @@ The endpoint gives the featured comments shown under the article.
 
 An account's followers are shown only to its owner, and no endpoint gives them; for an estimate, see the answer on Official Account followers. Tips on an article and the comments the author has not featured cannot be had either.
 
+## One article, two calls and a read count with a lower bound
+
+On October 29, 2026, we passed the same long WeChat link to both endpoints. Keep `__biz`, `mid`, `idx` and `sn` intact and request `view=full`. Both responses returned the same article ID. Match on `id` before joining the two rows. The current cost is $0.02 + $0.02 = $0.04 per pair.
+
+For a later engagement check, reuse the long link and call only `wechat_mp.articles.metrics`. A not-found response may carry a charge. Check the published price and the response's `charged` and `amount` fields before retrying.
+
+| Endpoint (UTC) | Fields | What the same article returned |
+| --- | --- | --- |
+| `wechat_mp.articles.get` 09:45:30 | `title`, `text`, `published_at` | Full text, published October 10 at 09:13:21 UTC |
+| Article details | `author.name`, `author.id`, `ext.byline` | Account name and ID present, byline null. Keep the writer separate from the account. |
+| Article details | `ext.cover_url`, `ext.markdown` | Cover URL and two inline image references in Markdown. No separate `images` array. |
+| `wechat_mp.articles.metrics` 09:44:39 | `metrics.views`, `approximate` | 100001 marked `lower_bound`. Display 100k+ and avoid calculating exact growth above that threshold. |
+| Engagement | `metrics.likes`, `ext.recommends`, `metrics.shares` | 2,235 likes, 605 recommends (在看), 9,041 shares |
+| Engagement | `metrics.favorites`, `metrics.comments` | 97 saves and 6 comments. Saves may be missing. Leave an unavailable count blank, preserving a reported zero. |
+
 ## Run it
 
 Sign in once with `npx dataxapi login` and agree in the browser; there is no key to copy. The parameters are examples: put in your own.
@@ -118,4 +133,4 @@ For example:
 
 ---
 
-Prices as of 2026-12-30. The same page on the site: https://dataxapi.com/answers/wechat-official-account-page-fields/
+Prices as of 2027-01-02. The same page on the site: https://dataxapi.com/answers/wechat-official-account-page-fields/

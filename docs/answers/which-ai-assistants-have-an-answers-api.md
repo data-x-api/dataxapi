@@ -17,7 +17,7 @@ All the ones people use, in China and elsewhere. DataXAPI reaches over 40 AI ent
 | Send a question to Doubao on the web, signed in, and get the answer, the pages it cites and its searches | [`doubao.web.answers.get`](../apis/doubao/web/answers/get.md) | $0.02292 a call, $0.02292 more with deep thinking, $0.02292 more with a screenshot |
 | Get what Doubao's website answers without signing in, with the pages it cites, at about a third of the signed-in price | [`doubao.answers.get`](../apis/doubao/answers/get.md) | $0.0075 a call |
 | Send a question to Alibaba's Qwen on the web and get the full answer, the pages it cites and its searches | [`qwen.answers.get`](../apis/qwen/answers/get.md) | $0.0075 a call |
-| Send a question to Baidu's ERNIE on the web and get the full answer and the pages it cites | [`ernie.answers.get`](../apis/ernie/answers/get.md) | $0.00252 a call |
+| Have DeepSeek answer a question with web search over its official API: text and sources, usually within ten seconds | [`deepseek.answers.get`](../apis/deepseek/answers/get.md) | $0.00768 a call |
 
 Errors and timeouts are not charged. Twelve of them are listed here. Each ID opens its parameters and fields.
 
@@ -79,7 +79,7 @@ Start from the question you need to answer:
 | What customers see on their phones | The app endpoints, always the same one | 100 questions on Doubao's app: $2.292 |
 | Who is recommended in another province | A website endpoint with `region` | 30 questions from 5 provinces on Doubao: $3.438 |
 | Who is recommended abroad | ChatGPT, Gemini or AI Mode with `country` | 30 questions from 4 countries on ChatGPT: $0.2592 |
-| The trend over thousands of questions | The signed-out websites: `doubao.answers.get`, `qwen.answers.get`, `ernie.answers.get` | 1,000 from Doubao: $7.50 |
+| The trend over thousands of questions | The signed-out websites: `doubao.answers.get`, `qwen.answers.get` | 1,000 from Doubao: $7.50 |
 | How the model answers without the app | The official APIs: `deepseek.answers.get`, `perplexity.api.answers.get` | DeepSeek: $0.00768 an answer |
 
 ## How many questions at once, and how long does it take?
@@ -132,4 +132,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/which-ai-assistants-have-an-answers-api/
+Prices as of 2027-01-02. The same page on the site: https://dataxapi.com/answers/which-ai-assistants-have-an-answers-api/

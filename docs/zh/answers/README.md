@@ -9,6 +9,7 @@
 - [MediaCrawler 停更删库了，用什么代替？小红书、抖音、B 站、微博一条命令搜内容带评论](mediacrawler-discontinued-what-to-use.md)
 - [各平台官方 API 要多少钱？X、YouTube、Reddit、TikTok、Instagram、知乎、微博、公众号、小红书一张表](official-api-pricing.md)
 - [抖音、小红书、微信的官方开放平台各能拿到什么、拿不到什么、要什么资质](official-open-platforms.md)
+- [舆情监控 API 有哪些？一个关键词同时查微博、抖音、小红书等平台](social-listening-api-china.md)
 
 ## 微信公众号
 
@@ -187,20 +188,6 @@
 - [抖音星图是什么？通过 API 能拿到哪些达人数据？](what-is-douyin-xingtu.md)
 - [抖音接口怎么选：搜索、账号、评论各用哪个](which-douyin-api-to-use.md)
 
-## 微博
-
-- [热榜 API：抖音热搜、微博热搜、知乎热榜、B站热门怎么用程序取](china-trending-api.md)
-- [中文社媒品牌监测怎么做？微博、抖音、小红书一起查](chinese-social-media-brand-monitoring.md)
-- [舆情监控 API 有哪些？一个关键词同时查微博、抖音、小红书等平台](social-listening-api-china.md)
-- [写论文要采集微博评论、小红书笔记，不会写代码怎么办？](social-media-data-for-thesis-research.md)
-- [微博 432 错误是什么意思](weibo-432-client-error.md)
-- [微博数据接口哪里有？帖子、评论、热搜怎么取](weibo-data-apis.md)
-- [微博 MCP：在 Claude、Cursor 里查微博和热搜](weibo-mcp.md)
-- [微博 mid、uid、bid 是什么？怎么从链接里拿](weibo-mid-uid-bid.md)
-- [微博爬虫被封之后怎么办](weibo-scraper-blocked.md)
-- [微博视频的播放量怎么用 API 取？](weibo-video-play-count.md)
-- [怎么查以前某一天的微博热搜？历史榜单免费下载，也能查一个话题哪天上过榜](weibo-hot-search-history.md)
-
 ## TikTok
 
 - [ChatGPT 能读 TikTok 吗？](can-chatgpt-read-tiktok.md)
@@ -213,6 +200,19 @@
 - [怎么查一个 TikTok、Instagram 账号是哪国的、哪年注册的](tiktok-instagram-account-country-and-age.md)
 - [TikTok Shop 热销榜怎么用接口拿？官方接口和第三方有什么区别](tiktok-shop-best-sellers-api.md)
 - [不要卖家授权，怎么用 API 取 TikTok Shop 的商品数据？](tiktok-shop-product-data-api.md)
+
+## 微博
+
+- [热榜 API：抖音热搜、微博热搜、知乎热榜、B站热门怎么用程序取](china-trending-api.md)
+- [中文社媒品牌监测怎么做？微博、抖音、小红书一起查](chinese-social-media-brand-monitoring.md)
+- [写论文要采集微博评论、小红书笔记，不会写代码怎么办？](social-media-data-for-thesis-research.md)
+- [微博 432 错误是什么意思](weibo-432-client-error.md)
+- [微博数据接口哪里有？帖子、评论、热搜怎么取](weibo-data-apis.md)
+- [微博 MCP：在 Claude、Cursor 里查微博和热搜](weibo-mcp.md)
+- [微博 mid、uid、bid 是什么？怎么从链接里拿](weibo-mid-uid-bid.md)
+- [微博爬虫被封之后怎么办](weibo-scraper-blocked.md)
+- [微博视频的播放量怎么用 API 取？](weibo-video-play-count.md)
+- [怎么查以前某一天的微博热搜？历史榜单免费下载，也能查一个话题哪天上过榜](weibo-hot-search-history.md)
 
 ## 知乎
 

@@ -92,14 +92,14 @@ npx dataxapi call zhihu.posts.search 'query=咖啡机推荐' --pages 5 --max-spe
 ## 接着看
 
 - [知乎 MCP：在 Claude、Cursor 里查知乎问答](zhihu-mcp.md)
-- [舆情监控 API 有哪些？一个关键词同时查微博、抖音、小红书等平台](social-listening-api-china.md)
 - [知乎数据接口有哪些？问题、回答、评论怎么取](zhihu-data-apis.md)
 - [一个 Key 调小红书、抖音、公众号：社媒数据 API 聚合怎么选](one-key-china-social-data-api.md)
 - [知乎爬虫爬不了了怎么办](zhihu-scraper-not-working.md)
+- [微博视频的播放量怎么用 API 取？](weibo-video-play-count.md)
 - 教程：[导出 B 站视频弹幕：给 BV 号，存成 CSV](../guides/export-bilibili-danmaku.md)
 - 教程：[批量导出一条微博的评论：正文、点赞、时间、IP 属地存成 CSV](../guides/export-weibo-comments.md)
 - 各平台一张表：[评论接口：抖音、小红书、B 站、微博、视频号、TikTok 等平台的评论和楼中楼回复](../data-types/comments.md)
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/ai-read-zhihu-bilibili-weibo/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/ai-read-zhihu-bilibili-weibo/

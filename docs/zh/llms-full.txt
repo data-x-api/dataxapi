@@ -1,8 +1,8 @@
 # DataXAPI：全部接口
 
-> 546 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
+> 544 个接口，每个一行：名称（链到完整约定）、请求、价格、返回什么。基础地址 `https://api.dataxapi.com`。怎么调用、怎么付费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-生成自 catalog revision d47997e3f68b38b0, price book 197。英文版：https://dataxapi.com/llms-full.txt
+生成自 catalog revision b69f90945cac4a0f, price book 202。英文版：https://dataxapi.com/llms-full.txt
 
 异步任务用 JSON POST。生图和视频直接发 prompt 和规格，每单保存新的 Idempotency-Key。用 GET /v1/jobs/{job_id} 查进度。先看价可 POST /v1/jobs/quote。
 
@@ -282,7 +282,7 @@
 - [小红书蒲公英关联词](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/related.md) `GET /v1/xiaohongshu/pgy/keywords/related` $0.04 一次。按一个关键词取小红书用户搜它之前和之后还会搜的词（蒲公英），各带相关度名次、搜索指数、相关笔记数和阅读数，用来拓词选题。搜索指数是平台算出的指数，不是搜索次数；平台不给数的词，这几项为 null。
 - [小红书话题笔记](https://dataxapi.com/zh/apis/xiaohongshu/topics/notes/list.md) `GET /v1/xiaohongshu/topics/notes/list` $0.02 一次。按话题页编号取该话题下的热门笔记：标题、正文、作者、互动数、图片、话题标签。
 - [小红书话题详情](https://dataxapi.com/zh/apis/xiaohongshu/topics/get.md) `GET /v1/xiaohongshu/topics/get` $0.02 一次。按话题页编号取一个小红书话题：名称、简介、浏览数、讨论数、分享链接。
-- [小红书热点](https://dataxapi.com/zh/apis/xiaohongshu/trends/list.md) `GET /v1/xiaohongshu/trends/list` $0.02 一次。取小红书创作灵感里的热点话题：名称和平台给的热度值。
+- [小红书热点](https://dataxapi.com/zh/apis/xiaohongshu/trends/list.md) `GET /v1/xiaohongshu/trends/list` $0.02 一次。取小红书创作灵感里的热点话题：名称和平台给的热度值。搜索热榜 hot_search 暂停提供。
 - [小红书用户资料](https://dataxapi.com/zh/apis/xiaohongshu/users/get.md) `GET /v1/xiaohongshu/users/get` $0.02 一次。按用户编号或主页链接取小红书账号资料：昵称、小红书号、简介、粉丝数、关注数、笔记数、是否认证，以及主页显示的性别和自填地区。
 - [小红书用户笔记](https://dataxapi.com/zh/apis/xiaohongshu/users/notes/list.md) `GET /v1/xiaohongshu/users/notes/list` $0.02 一次。按用户编号或主页链接取一页该账号发布的小红书笔记：标题、正文、互动数、图片、是否置顶。
 - [小红书用户搜索](https://dataxapi.com/zh/apis/xiaohongshu/users/search.md) `GET /v1/xiaohongshu/users/search` $0.02 一次。按搜索词取一页小红书账号：用户编号、小红书号、昵称、头像、是否认证。
@@ -690,13 +690,6 @@
 - [千问网页版回答与截图](https://dataxapi.com/zh/apis/qwen/web/answers/get.md) `POST /v1/qwen/web/answers/get` $0.02292 一次，要整屏截图另加 $0.02292，深度思考另加 $0.02292，拿到才加。查看指定省份的千问网页回答、检索词和引用来源。可选31 个省级地区、深度思考、整屏截图或仅提到品牌时截图。
 - [千问购物问答与商品卡](https://dataxapi.com/zh/apis/qwen/shopping/get.md) `POST /v1/qwen/shopping/get` $0.06 一次。按问题取千问完整导购回答和实际推荐的商品卡，含商品编号、店名、标价、销量展示值和原始顺位。
 
-## 文心
-
-- [文心网页版回答与引用](https://dataxapi.com/zh/apis/ernie/answers/get.md) `POST /v1/ernie/answers/get` $0.00252 一次。把问题发给网页版文心，取回回答全文和引用的网页。
-- [文心 App 回答与引用](https://dataxapi.com/zh/apis/ernie/app/answers/get.md) `POST /v1/ernie/app/answers/get` $0.02652 一次，要整屏截图另加 $0.02292，拿到才加。把问题发给文心的手机 App 端，取回用户看到的回答全文和引用的网页。可选整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。用登录账号采集，回答可能受账号习惯影响。
-- [文心网页版回答（完整档）](https://dataxapi.com/zh/apis/ernie/full/answers/get.md) `POST /v1/ernie/full/answers/get` $0.0075 一次。取网页版文心的完整回答和全部引用，问题最长 1,000 个字符。
-- [文心网页版回答与截图](https://dataxapi.com/zh/apis/ernie/web/answers/get.md) `POST /v1/ernie/web/answers/get` $0.02292 一次，要整屏截图另加 $0.02292，拿到才加。查文心网页回答的来源和推荐追问，附带出现的商品、视频和咨询卡。可选31 个省级地区、整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。
-
 ## 豆包
 
 - [豆包网页版回答（未登录）](https://dataxapi.com/zh/apis/doubao/answers/get.md) `POST /v1/doubao/answers/get` $0.0075 一次。取没登录时网页版豆包给出的回答和引用网页，价格是登录版的三分之一左右，适合大批量看趋势。
@@ -753,6 +746,11 @@
 
 - [夸克 AI 搜索回答](https://dataxapi.com/zh/apis/quark/search/get.md) `POST /v1/quark/search/get` $0.02292 一次，要整屏截图另加 $0.02292，拿到才加。取夸克搜索里 AI 对一个问题的回答和引用的网页。可选31 个省级地区、整屏截图或仅提到品牌时截图。
 - [夸克对话回答](https://dataxapi.com/zh/apis/quark/chat/get.md) `POST /v1/quark/chat/get` $0.02292 一次，要整屏截图另加 $0.02292，拿到才加。把问题发给夸克的 AI 对话，取回回答全文和引用的网页。可选31 个省级地区、整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。
+
+## 文心
+
+- [文心 App 回答与引用](https://dataxapi.com/zh/apis/ernie/app/answers/get.md) `POST /v1/ernie/app/answers/get` $0.02652 一次，要整屏截图另加 $0.02292，拿到才加。把问题发给文心的手机 App 端，取回用户看到的回答全文和引用的网页。可选整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。用登录账号采集，回答可能受账号习惯影响。
+- [文心网页版回答与截图](https://dataxapi.com/zh/apis/ernie/web/answers/get.md) `POST /v1/ernie/web/answers/get` $0.02292 一次，要整屏截图另加 $0.02292，拿到才加。查文心网页回答的来源和推荐追问，附带出现的商品、视频和咨询卡。可选31 个省级地区、整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。
 
 ## Grok
 

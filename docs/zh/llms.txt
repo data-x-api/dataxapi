@@ -1,8 +1,8 @@
 # DataXAPI
 
-> 一个 HTTP 接口取市场数据，按次付费。所有接口的参数名、返回格式、报错结构都统一。94 个平台，546 个接口。$0.10 试用金按起价 $0.0003 最多可调 333 次。小红书笔记详情每次 $0.02，可调 5 次。公众号文章正文每次 $0.02，可调 5 次。不用绑卡。
+> 一个 HTTP 接口取市场数据，按次付费。所有接口的参数名、返回格式、报错结构都统一。94 个平台，544 个接口。$0.10 试用金按起价 $0.0003 最多可调 333 次。小红书笔记详情每次 $0.02，可调 5 次。公众号文章正文每次 $0.02，可调 5 次。不用绑卡。
 
-生成自 catalog revision d47997e3f68b38b0, price book 197。英文版：https://dataxapi.com/llms.txt
+生成自 catalog revision b69f90945cac4a0f, price book 202。英文版：https://dataxapi.com/llms.txt
 
 ## 怎么调用
 
@@ -38,12 +38,20 @@
 - `products`：什么在卖、买家怎么评？`commerce.products.search`, `commerce.products.reviews.list`，6 个平台，例如 4 次调用 ≤ $0.008
 - `creator-transcripts`：这个博主最近的视频都说了什么？`social.accounts.posts.list`, `social.transcripts.get`，12 个平台，例如 13 次调用 ≤ $0.216
 
+## 取数后生图和生视频
+
+社媒、电商取数和生成共用一把 Key。MCP 用 describe 传 items 先报价，确认后用 call 的 max_price 设上限。断线用 read_more 传 result_id=原 job_id 续取，不重复扣费。
+
+- [怎么把商品链接做成上架图和 9:16 展示短片](https://dataxapi.com/zh/guides/product-link-to-vertical-video.md)
+- [怎么从爆款口播逐字稿写出原创脚本，再做成竖版视频](https://dataxapi.com/zh/guides/viral-transcript-to-your-own-video.md)
+
 ## 查询（不用 Key）
 
 - [目录](https://api.dataxapi.com/v1/catalog/capabilities)：全部接口和现行价格。`/v1/catalog/capabilities/{id}` 是一个接口的完整约定，`/v1/catalog/status` 是现在通不通，`/v1/catalog/search?query=` 用一句话找接口。
 - [全量清单，每个接口一行（英文）](https://dataxapi.com/llms-full.txt)
 - [OpenAPI 接口说明文件](https://dataxapi.com/openapi.json)
 - [价格清单（JSON）：计费单位和价格](https://dataxapi.com/prices.json)
+- [采购尽调与数据安全](https://dataxapi.com/zh/trust.md)
 - [在 agent 里接好 DataXAPI 的步骤](https://dataxapi.com/zh/agents.md)
 - [错误码](https://api.dataxapi.com/v1/catalog/errors)
 - [热榜：24 个免费页面，每天的最终榜单都存档](https://dataxapi.com/zh/tools.md)
@@ -79,7 +87,7 @@
 - [Pinterest](https://dataxapi.com/zh/apis/pinterest.md) `pinterest` (2): pins.get, pins.search
 - [百度贴吧](https://dataxapi.com/zh/apis/tieba.md) `tieba` (1): posts.search
 - [拼多多](https://dataxapi.com/zh/apis/pinduoduo.md) `pinduoduo` (2): products.search, products.subsidy.list
-- [更多平台，接口都在全量清单里](https://dataxapi.com/zh/llms-full.txt): Google 地图 (5), 今日头条 (7), 阿里巴巴国际站 (2), 1688 (7), 速卖通 (3), 亚马逊 (8), eBay (2), 得物 (1), 闲鱼 (4), Etsy (2), 京东 (4), Shopee (2), Shopify (1), 淘宝 (2), Temu (2), 沃尔玛 (1), 豆瓣 (2), 红果短剧 (1), 网页 (10), DuckDuckGo (1), Brave (1), Google 搜索 (27), 百度 (3), App Store (3), Google Play (3), Trustpilot (1), Airbnb (2), Tripadvisor (1), 企业数据 (2), Similarweb (3), Ahrefs (4), SEO 数据 (9), Indeed (2), Glassdoor (1), Yelp (1), Zillow (2), ChatGPT (2), Gemini (1), Perplexity (2), DeepSeek (3), 千问 (4), 文心 (4), 豆包 (3), Copilot (1), Claude (2), 元宝 (2), Meta AI (2), 必应 (4), Naver (5), 智谱 (1), 秘塔 (1), 蚂蚁阿福 (1), 夸克 (2), Grok (2), Kimi (1), 讯飞星火 (1), 必应国内版 (1), 雅虎 (1), AI 提问量 (1), GPT Image (1), Nano Banana (1), Upwork (1), 即梦图片 (1), 即梦视频 (1), 万相 (1), 海螺 (1), MAGI (1), PixVerse (1), 可灵 (1), Semrush (2), G2 (2)
+- [更多平台，接口都在全量清单里](https://dataxapi.com/zh/llms-full.txt): Google 地图 (5), 今日头条 (7), 阿里巴巴国际站 (2), 1688 (7), 速卖通 (3), 亚马逊 (8), eBay (2), 得物 (1), 闲鱼 (4), Etsy (2), 京东 (4), Shopee (2), Shopify (1), 淘宝 (2), Temu (2), 沃尔玛 (1), 豆瓣 (2), 红果短剧 (1), 网页 (10), DuckDuckGo (1), Brave (1), Google 搜索 (27), 百度 (3), App Store (3), Google Play (3), Trustpilot (1), Airbnb (2), Tripadvisor (1), 企业数据 (2), Similarweb (3), Ahrefs (4), SEO 数据 (9), Indeed (2), Glassdoor (1), Yelp (1), Zillow (2), ChatGPT (2), Gemini (1), Perplexity (2), DeepSeek (3), 千问 (4), 豆包 (3), Copilot (1), Claude (2), 元宝 (2), Meta AI (2), 必应 (4), Naver (5), 智谱 (1), 秘塔 (1), 蚂蚁阿福 (1), 夸克 (2), 文心 (2), Grok (2), Kimi (1), 讯飞星火 (1), 必应国内版 (1), 雅虎 (1), AI 提问量 (1), GPT Image (1), Nano Banana (1), Upwork (1), 即梦图片 (1), 即梦视频 (1), 万相 (1), 海螺 (1), MAGI (1), PixVerse (1), 可灵 (1), Semrush (2), G2 (2)
 - 一条内容的文件（视频、音频、图片），8 个平台：平台编号后接 `videos.media.get`或`notes.media.get`或`posts.media.get`
 - 视频转文字，13 个平台：平台编号后接 `videos.transcript.get`或`ads.transcript.get`或`posts.transcript.get`
 - 评论下的回复，10 个平台：平台编号后接 `comments.replies.list`

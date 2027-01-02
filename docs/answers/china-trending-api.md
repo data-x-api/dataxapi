@@ -1,6 +1,6 @@
 # China trending API: Douyin, Weibo, Zhihu and Bilibili hot lists
 
-One endpoint a platform, each returning the whole list: Weibo's 50 hot searches, Zhihu's hot list, Bilibili's hot searches and popular list, Douyin's hot search list, Kuaishou's hot list and Xiaohongshu's trending topics. DataXAPI has them all on one key, $0.002 a call on Weibo, Zhihu, Bilibili, Douyin and Kuaishou; without code, the site's free hot list pages are updated every day. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
+One endpoint a platform, each returning the whole list: Weibo's 50 hot searches, Zhihu's hot list, Bilibili's hot searches and popular list, Douyin's hot search list, Kuaishou's hot list and Xiaohongshu's trending topics. Xiaohongshu offers creator inspiration only. Its search list (hot_search) is suspended because the content has not changed for an extended period. Calls cost $0.002 a call on Weibo, Zhihu, Bilibili, Douyin and Kuaishou; without code, the site's free hot list pages show the time of the last reading. The $0.10 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 ## Endpoints and prices
 
@@ -28,12 +28,12 @@ Most give rank and heat; Xiaohongshu trending topics have heat but no rank, and 
 | Bilibili hot searches, popular | `bilibili.trends.list`, `bilibili.videos.trending` | $0.002 |
 | Douyin hot searches; `board` switches to rising, topics or music | `douyin.trends.list` | $0.002 |
 | Kuaishou hot list | `kuaishou.trends.list` | $0.002 |
-| Xiaohongshu trending topics | `xiaohongshu.trends.list` | $0.02 |
+| Xiaohongshu creator inspiration | `xiaohongshu.trends.list` | $0.02 |
 | Toutiao hot list | `toutiao.trends.list` | $0.03 |
 
 ## What does one real run return?
 
-At 20:12 China time on 2026-12-23 we read six lists in one go: 51 rows from Douyin, 50 from Weibo, 30 from Zhihu, 50 from Bilibili, 51 from Kuaishou and 20 from Xiaohongshu, 252 rows for $0.03. A few rows of the run at 21:02:
+At 20:12 China time on 2026-12-23 we read six lists in one go: 51 rows from Douyin, 50 from Weibo, 30 from Zhihu, 50 from Bilibili, 51 from Kuaishou and 20 from Xiaohongshu, 252 rows for $0.03. We omitted the stale Xiaohongshu search results. A few rows of the run at 21:02:
 
 | Platform | Rank | Title | Heat |
 | --- | --- | --- | --- |
@@ -41,7 +41,6 @@ At 20:12 China time on 2026-12-23 we read six lists in one go: 51 rows from Douy
 | Weibo | 7 | 微博时尚盛典红毯 | 496,001 |
 | Bilibili | 1 | BLG全员当选年度最佳阵容 | 2,178,709 |
 | Kuaishou | 5 | 2026这一年的你辛苦了 | 11,698,547 |
-| Xiaohongshu | none | 用万能旅行拍照姿势美美出片 | 9,475,000 |
 
 ## What to watch when saving it?
 
@@ -51,7 +50,7 @@ Each call reads the list as it is now, so to compare over time, start storing it
 
 ## What does hourly cost?
 
-Calls are prepaid with no subscription. The [status page](https://dataxapi.com/status/?ref=gh-answers) is public. The [terms](https://dataxapi.com/terms/?ref=gh-answers) offer no SLA credits. Five lists (Weibo, Zhihu, Bilibili, Douyin, Kuaishou) once an hour are 3,600 calls a month at $0.002, $7.20. Twice a day is $0.60. With Xiaohongshu added, six lists three times a day are $2.70. A failed call is not charged.
+Calls are prepaid with no subscription. The [status page](https://dataxapi.com/status/?ref=gh-answers) is public. The [terms](https://dataxapi.com/terms/?ref=gh-answers) offer no SLA credits. Five lists (Weibo, Zhihu, Bilibili, Douyin, Kuaishou) once an hour are 3,600 calls a month at $0.002, $7.20. Twice a day is $0.60. A failed call is not charged.
 
 ## After the list?
 
@@ -107,4 +106,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/china-trending-api/
+Prices as of 2027-01-02. The same page on the site: https://dataxapi.com/answers/china-trending-api/

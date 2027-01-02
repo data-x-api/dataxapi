@@ -1,6 +1,6 @@
 # 数据 API 目录
 
-覆盖 94 个平台、546 个接口，提供社交媒体、电商、网页搜索、SEO、AI 搜索与 GEO、广告、达人、AI 生图与视频等数据和 AI 服务。统一接入，按量计费，每次 $0.0003 起。每个接口都列出输入参数、返回数据和价格。
+覆盖 94 个平台、544 个接口，提供社交媒体、电商、网页搜索、SEO、AI 搜索与 GEO、广告、达人、AI 生图与视频等数据和 AI 服务。统一接入，按量计费，每次 $0.0003 起。每个接口都列出输入参数、返回数据和价格。
 
 ## [抖音 API](https://dataxapi.com/zh/apis/douyin.md)
 
@@ -1076,7 +1076,7 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | --- | --- | --- | --- |
 | [百度贴吧帖子搜索](https://dataxapi.com/zh/apis/tieba/posts/search.md) | 关键词 · `GET /v1/tieba/posts/search` | 内容列表 | $0.0210/次 |
 
-## 今日头条 API
+## [今日头条 API](https://dataxapi.com/zh/apis/toutiao.md)
 
 7 个接口 · $0.0020 起
 
@@ -1795,34 +1795,6 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | --- | --- | --- | --- |
 | [千问购物问答与商品卡](https://dataxapi.com/zh/apis/qwen/shopping/get.md) | 问题 · `POST /v1/qwen/shopping/get` | 导购回答 | $0.0600/次 |
 
-## [文心 API](https://dataxapi.com/zh/apis/ernie.md)
-
-4 个接口 · $0.00252 起
-
-### 回答 (1)
-
-| 接口 | 输入与请求 | 返回 | 价格 |
-| --- | --- | --- | --- |
-| [文心网页版回答与引用](https://dataxapi.com/zh/apis/ernie/answers/get.md) | 问题 · `POST /v1/ernie/answers/get` | AI 回答与来源 | $0.00252/次 |
-
-### 应用端 (1)
-
-| 接口 | 输入与请求 | 返回 | 价格 |
-| --- | --- | --- | --- |
-| [文心 App 回答与引用](https://dataxapi.com/zh/apis/ernie/app/answers/get.md) | 问题 · `POST /v1/ernie/app/answers/get` | AI 回答与来源 | $0.02652/次 |
-
-### 完整结果 (1)
-
-| 接口 | 输入与请求 | 返回 | 价格 |
-| --- | --- | --- | --- |
-| [文心网页版回答（完整档）](https://dataxapi.com/zh/apis/ernie/full/answers/get.md) | 问题 · `POST /v1/ernie/full/answers/get` | AI 回答与来源 | $0.0075/次 |
-
-### 网页版 (1)
-
-| 接口 | 输入与请求 | 返回 | 价格 |
-| --- | --- | --- | --- |
-| [文心网页版回答与截图](https://dataxapi.com/zh/apis/ernie/web/answers/get.md) | 问题 · `POST /v1/ernie/web/answers/get` | AI 回答与来源 | $0.02292/次 |
-
 ## [豆包 API](https://dataxapi.com/zh/apis/doubao.md)
 
 3 个接口 · $0.0075 起
@@ -2000,6 +1972,22 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 | 接口 | 输入与请求 | 返回 | 价格 |
 | --- | --- | --- | --- |
 | [夸克对话回答](https://dataxapi.com/zh/apis/quark/chat/get.md) | 问题 · `POST /v1/quark/chat/get` | AI 回答与来源 | $0.02292/次 |
+
+## [文心 API](https://dataxapi.com/zh/apis/ernie.md)
+
+2 个接口 · $0.02292 起
+
+### 应用端 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [文心 App 回答与引用](https://dataxapi.com/zh/apis/ernie/app/answers/get.md) | 问题 · `POST /v1/ernie/app/answers/get` | AI 回答与来源 | $0.02652/次 |
+
+### 网页版 (1)
+
+| 接口 | 输入与请求 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [文心网页版回答与截图](https://dataxapi.com/zh/apis/ernie/web/answers/get.md) | 问题 · `POST /v1/ernie/web/answers/get` | AI 回答与来源 | $0.02292/次 |
 
 ## Grok API
 
@@ -2209,4 +2197,4 @@ TikTok Shop 的公开商品数据：商品搜索、商品详情、买家评价�
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/apis/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/apis/)

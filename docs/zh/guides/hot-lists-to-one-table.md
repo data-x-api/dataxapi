@@ -1,12 +1,12 @@
 # 一次拿到抖音、微博、知乎、B 站、小红书、快手的热榜，存成一张表
 
-能，一个脚本一次取 6 张榜，存成一张 CSV。每跑一次 $0.03：抖音、微博、知乎、B 站、快手各 $0.002，小红书 $0.02。每天跑 3 次，一个月 $2.70。只想看一眼，打开[免费热榜页](https://dataxapi.com/zh/tools/hot-search/?ref=gh-guide-hot-lists)就行，不用登录。开源的 DailyHotApi 软件免费，要自己部署，README 的列表里没有小红书。
+能，一个脚本一次取 6 张榜，存成一张 CSV。这是原版脚本的用法。**小红书搜索热榜（hot_search）因内容长期未更新暂停提供，恢复时间未定。** 现在的脚本取抖音、微博、知乎、B 站、快手 5 张榜，各 $0.002，合计 $0.01。每天跑 3 次，30 天 $0.90。只想看一眼，打开[免费热榜页](https://dataxapi.com/zh/tools/hot-search/?ref=gh-guide-hot-lists)就行，不用登录。开源的 DailyHotApi 软件免费，要自己部署，README 的列表里没有小红书。
 
 核对日期：2026-12-24。
 
 ## 三步跑起来
 
-1. 装好 Python 3.9 以上；在[控制台](https://dataxapi.com/zh/console/keys/?ref=gh-guide-hot-lists)建一把 Key。新账户免费试用最多 333 次、共 $0.10，不用绑卡，够跑 3 次。
+1. 装好 Python 3.9 以上；在[控制台](https://dataxapi.com/zh/console/keys/?ref=gh-guide-hot-lists)建一把 Key。新账户免费试用最多 333 次、共 $0.10，不用绑卡，够跑 10 次。
 2. 把下面这段存成 `hot.py`：
 
 ```python
@@ -21,7 +21,6 @@ BOARDS = [  # 平台、接口、一次的价格（美元）、参数
     ("知乎热榜", "zhihu/trends/list", 0.002, {}),
     ("B站热搜", "bilibili/trends/list", 0.002, {}),
     ("快手热榜", "kuaishou/trends/list", 0.002, {}),
-    ("小红书热搜", "xiaohongshu/trends/list", 0.02, {"board": "hot_search"}),
 ]
 SOURCE, BUDGET = "gh-guide-hot-lists", sum(board[2] for board in BOARDS)
 
@@ -111,7 +110,7 @@ export DATAXAPI_API_KEY=你的Key
 python3 hot.py
 ```
 
-2026-12-24 08:09 实际运行，六张都取到：抖音 51 条、微博 50 条、知乎 30 条、B 站 50 条、快手 51 条、小红书 20 条，一共 252 行，扣费 $0.0300。屏幕上会逐张打印取到多少条，最后一行是这次扣费。
+原版脚本在 2026-12-24 08:09 实际运行，六张都取到：抖音 51 条、微博 50 条、知乎 30 条、B 站 50 条、快手 51 条、小红书 20 条，一共 252 行，扣费 $0.0300。屏幕上会逐张打印取到多少条，最后一行是这次扣费。
 
 `hot.csv` 用 Excel、WPS、飞书表格都能直接打开，里面是这样（这一批里挑的几行）：
 
@@ -126,13 +125,11 @@ python3 hot.py
 | 2026-12-24 08:09 | B站热搜 | 4 | 4 | DDR5现货价格持续下跌 | 229942 |
 | 2026-12-24 08:09 | 快手热榜 | 5 | 4 | 41岁C罗首夺沙超杯冠军 | 13210415 |
 | 2026-12-24 08:09 | 快手热榜 | 8 | 7 | 回望2026年100个经典瞬间 | 12994595 |
-| 2026-12-24 08:09 | 小红书热搜 | 1 | | 用万能旅行拍照姿势美美出片 | 9475000 |
-| 2026-12-24 08:09 | 小红书热搜 | 4 | | 超日常美食教程速来get | 8860000 |
 
 再跑一次就往后追加一批，靠第一列的取数时间区分。几处要知道的：
 
-- **返回顺序**是接口给的先后，**平台标的名次**是平台自己写的。抖音、快手置顶的那条没有名次，小红书不标名次，那一格就空着。
-- 某个平台临时没取到，别的照常写进去，最后一行写明“缺 某某榜”，命令以状态 1 退出，定时任务能据此提醒你。六张都没取到就不写文件。
+- **返回顺序**是接口给的先后，**平台标的名次**是平台自己写的。抖音、快手置顶的那条没有名次，那一格就空着。
+- 某个平台临时没取到，别的照常写进去，最后一行写明“缺 某某榜”，命令以状态 1 退出，定时任务能据此提醒你。五张都没取到就不写文件。
 - 回答在半路丢了，脚本带同一个幂等键再问一次，不会扣第二次。没法确认扣没扣的，会打印“有几次没确认”，去控制台的调用记录里核对。
 
 ## 只取一张榜，一条命令
@@ -165,13 +162,11 @@ curl -G "https://api.dataxapi.com/v1/zhihu/trends/list" \
 
 ## 一个月多少钱
 
-| 频率 | 6 张榜都取 | 不要小红书（5 张） |
-|---|---:|---:|
-| 每天 1 次 | $0.90 | $0.30 |
-| 每天 3 次 | $2.70 | $0.90 |
-| 每小时 1 次 | $21.60 | $7.20 |
-
-小红书这一张占了大头，想省钱就让它单独每天取一次。
+| 频率 | 5 张榜合计（30 天） |
+|---|---:|
+| 每天 1 次 | $0.30 |
+| 每天 3 次 | $0.90 |
+| 每小时 1 次 | $7.20 |
 
 | 接口 | 榜 | 一次 |
 |---|---|---|
@@ -180,7 +175,7 @@ curl -G "https://api.dataxapi.com/v1/zhihu/trends/list" \
 | [`zhihu.trends.list`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/zhihu/trends/list.md) | 知乎热榜 | $0.002 |
 | [`bilibili.trends.list`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/bilibili/trends/list.md) | B 站热搜 | $0.002 |
 | [`kuaishou.trends.list`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/kuaishou/trends/list.md) | 快手热榜 | $0.002 |
-| [`xiaohongshu.trends.list`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/xiaohongshu/trends/list.md) | 小红书热点 | $0.02 |
+| [`xiaohongshu.trends.list`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/xiaohongshu/trends/list.md) | 小红书创作灵感榜（搜索热榜暂停，脚本不调用） | $0.02 |
 | [`toutiao.trends.list`](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/apis/toutiao/trends/list.md) | 今日头条热榜（脚本里没放，要的话在 `BOARDS` 里加一行） | $0.03 |
 
 各平台的热度是自己算的分，只能在同一个平台里比大小，不能拿微博的数和抖音的数比。
@@ -202,7 +197,7 @@ curl -G "https://api.dataxapi.com/v1/zhihu/trends/list" \
 | [免费热榜页](https://dataxapi.com/zh/tools/hot-search/?ref=gh-guide-hot-lists) | 免费 | 打开就能看，每天的榜单都存档；给人看，不进程序 | 不用准备 |
 | [DailyHotApi](https://github.com/imsyy/DailyHotApi) | 软件免费 | 微博、知乎、抖音、快手、B 站、头条等；README 的列表里没有小红书 | 自己的服务器，用 Docker 或 Node 部署 |
 | [TrendRadar](https://github.com/sansan0/TrendRadar) | 软件免费 | 按关键词筛热点，能推送到飞书等 | 自己部署、配置 |
-| 本篇的脚本 | 一次 $0.03 | 6 个平台一张表，同一种格式 | 一把 Key、Python |
+| 本篇的脚本 | 一次 $0.01 | 5 个平台一张表，同一种格式 | 一把 Key、Python |
 
 DataXAPI 适合要把几个平台的榜单定时存进表格、数据库，或交给 AI 接着处理的人。
 

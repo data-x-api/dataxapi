@@ -71,9 +71,9 @@ npx dataxapi call wechat_mp.articles.comments.list 'url=https://mp.weixin.qq.com
 - [we-mp-rss 容器里发现挖矿程序，公众号 RSS 现在怎么办](we-mp-rss-mining-alternative.md)
 - [有没有能查公众号文章阅读数的接口？按链接取阅读、点赞、在看、分享](wechat-article-read-count-api.md)
 - 教程：[把一个公众号的文章批量存成 Markdown，放进 ima、Obsidian 或知识库](../guides/save-wechat-articles-to-markdown.md)
-- 教程：[wewe-rss 失效了，公众号还能怎么订阅：转成 RSS，更新推到飞书](../guides/wechat-to-rss-and-feishu.md)
+- 教程：[如何用接口查微信搜一搜的结果](../guides/wechat-search-posts.md)
 - 各平台一张表：[评论接口：抖音、小红书、B 站、微博、视频号、TikTok 等平台的评论和楼中楼回复](../data-types/comments.md)
 
 ---
 
-价格是 2026-12-30 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-comments-api/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-comments-api/

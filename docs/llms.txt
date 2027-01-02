@@ -1,8 +1,8 @@
 # DataXAPI
 
-> Market data over one HTTP interface, paid per call. Every endpoint shares one set of parameter names, one envelope and one error structure. 546 endpoints on 94 platforms. $0.10 in trial credit covers up to 333 calls at the starting price of $0.0003, or 5 calls for Xiaohongshu note details at $0.02 each, or 5 calls for WeChat Official Account articles at $0.02 each. No card required.
+> Market data over one HTTP interface, paid per call. Every endpoint shares one set of parameter names, one envelope and one error structure. 544 endpoints on 94 platforms. $0.10 in trial credit covers up to 333 calls at the starting price of $0.0003, or 5 calls for Xiaohongshu note details at $0.02 each, or 5 calls for WeChat Official Account articles at $0.02 each. No card required.
 
-Generated from catalog revision d47997e3f68b38b0, price book 197. In Chinese: https://dataxapi.com/zh/llms.txt
+Generated from catalog revision b69f90945cac4a0f, price book 202. In Chinese: https://dataxapi.com/zh/llms.txt
 
 ## Call it
 
@@ -38,12 +38,20 @@ A task is a few calls under a spending cap. `dataxapi run <task> --plan` shows i
 - `products`: What is selling, and what do buyers say? `commerce.products.search`, `commerce.products.reviews.list`, 6 platforms, e.g. 4 calls ≤ $0.008
 - `creator-transcripts`: What has this creator said in their latest videos? `social.accounts.posts.list`, `social.transcripts.get`, 12 platforms, e.g. 13 calls ≤ $0.216
 
+## Generate images and video from data
+
+Use one key for social data, e-commerce, images and video. In MCP, quote items with describe, then set max_price on call. Resume with read_more using the job_id as result_id at no extra charge.
+
+- [Turn a product link into a listing image and a 9:16 video](https://dataxapi.com/guides/product-link-to-vertical-video.md)
+- [Turn a viral transcript into your own script and vertical video](https://dataxapi.com/guides/viral-transcript-to-your-own-video.md)
+
 ## Look things up (no key needed)
 
 - [Catalog](https://api.dataxapi.com/v1/catalog/capabilities): every endpoint with its price in force. `/v1/catalog/capabilities/{id}` is one endpoint's whole contract, `/v1/catalog/status` what is up right now, `/v1/catalog/search?query=` finds an endpoint from a need in words.
 - [Every endpoint, one line each](https://dataxapi.com/llms-full.txt)
 - [OpenAPI description](https://dataxapi.com/openapi.json)
 - [Price list (JSON): unit and price](https://dataxapi.com/prices.json)
+- [Trust and procurement](https://dataxapi.com/trust.md)
 - [Set DataXAPI up in an agent, step by step](https://dataxapi.com/agents.md)
 - [Error codes](https://api.dataxapi.com/v1/catalog/errors)
 - [Trend boards: 24 free pages, each day's final list archived](https://dataxapi.com/tools.md)
@@ -79,7 +87,7 @@ A skill package per platform, with its endpoints, prices and the questions each 
 - [Pinterest](https://dataxapi.com/apis/pinterest.md) `pinterest` (2): pins.get, pins.search
 - [Baidu Tieba](https://dataxapi.com/apis/tieba.md) `tieba` (1): posts.search
 - [Pinduoduo](https://dataxapi.com/apis/pinduoduo.md) `pinduoduo` (2): products.search, products.subsidy.list
-- [More platforms, each endpoint in the full list](https://dataxapi.com/llms-full.txt): Google Maps (5), Toutiao (7), Alibaba.com (2), 1688 (7), AliExpress (3), Amazon (8), eBay (2), Dewu (1), Xianyu (4), Etsy (2), JD.com (4), Shopee (2), Shopify (1), Taobao (2), Temu (2), Walmart (1), Douban (2), Hongguo (1), Web (10), DuckDuckGo (1), Brave (1), Google Search (27), Baidu (3), App Store (3), Google Play (3), Trustpilot (1), Airbnb (2), Tripadvisor (1), Company data (2), Similarweb (3), Ahrefs (4), SEO data (9), Indeed (2), Glassdoor (1), Yelp (1), Zillow (2), ChatGPT (2), Gemini (1), Perplexity (2), DeepSeek (3), Qwen (4), ERNIE (4), Doubao (3), Copilot (1), Claude (2), Yuanbao (2), Meta AI (2), Bing (4), Naver (5), Zhipu (1), Metaso (1), Ant Afu (1), Quark (2), Grok (2), Kimi (1), iFLYTEK Spark (1), Bing China (1), Yahoo (1), AI prompt volume (1), GPT Image (1), Nano Banana (1), Upwork (1), Seedream (1), Seedance (1), Wan (1), Hailuo (1), MAGI (1), PixVerse (1), Kling (1), Semrush (2), G2 (2)
+- [More platforms, each endpoint in the full list](https://dataxapi.com/llms-full.txt): Google Maps (5), Toutiao (7), Alibaba.com (2), 1688 (7), AliExpress (3), Amazon (8), eBay (2), Dewu (1), Xianyu (4), Etsy (2), JD.com (4), Shopee (2), Shopify (1), Taobao (2), Temu (2), Walmart (1), Douban (2), Hongguo (1), Web (10), DuckDuckGo (1), Brave (1), Google Search (27), Baidu (3), App Store (3), Google Play (3), Trustpilot (1), Airbnb (2), Tripadvisor (1), Company data (2), Similarweb (3), Ahrefs (4), SEO data (9), Indeed (2), Glassdoor (1), Yelp (1), Zillow (2), ChatGPT (2), Gemini (1), Perplexity (2), DeepSeek (3), Qwen (4), Doubao (3), Copilot (1), Claude (2), Yuanbao (2), Meta AI (2), Bing (4), Naver (5), Zhipu (1), Metaso (1), Ant Afu (1), Quark (2), ERNIE (2), Grok (2), Kimi (1), iFLYTEK Spark (1), Bing China (1), Yahoo (1), AI prompt volume (1), GPT Image (1), Nano Banana (1), Upwork (1), Seedream (1), Seedance (1), Wan (1), Hailuo (1), MAGI (1), PixVerse (1), Kling (1), Semrush (2), G2 (2)
 - Files of a post (video, audio, pictures), 8 platforms: `videos.media.get` or `notes.media.get` or `posts.media.get` after the platform's ID
 - What a video says, as text, 13 platforms: `videos.transcript.get` or `ads.transcript.get` or `posts.transcript.get` after the platform's ID
 - The replies under a comment, 10 platforms: `comments.replies.list` after the platform's ID

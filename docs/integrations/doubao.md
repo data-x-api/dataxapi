@@ -1,6 +1,6 @@
 # Use DataXAPI in Doubao
 
-Give Doubao public data from 94 platforms. Fill in 4 fields once: 5 tools, 546 endpoints, from $0.0003 a call, and a failed call is never charged. Can Doubao read Xiaohongshu and Douyin? Yes: once connected it reads their public data itself, in three steps.
+Give Doubao public data from 94 platforms. Fill in 4 fields once: 5 tools, 544 endpoints, from $0.0003 a call, and a failed call is never charged. Can Doubao read Xiaohongshu and Douyin? Yes: once connected it reads their public data itself, in three steps.
 
 Updated 2026-12-29
 
@@ -31,7 +31,7 @@ Listing tools and checking prices with find are free. To verify authorization, u
 
 > List the DataXAPI tools and use account with {"what":"balance"} on the same MCP connection. Confirm access without showing the balance or making a paid call.
 
-DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 546 endpoints on 94 platforms.
+DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 544 endpoints on 94 platforms.
 
 ## A first conversation
 
@@ -91,4 +91,4 @@ From Doubao's own documentation, read on 2026-11-04. Menus move: if a step diffe
 
 ---
 
-Generated from catalog revision 7dca118fb25c8e0c, price book 197. [Page](https://dataxapi.com/integrations/doubao/?ref=gh-answers)
+Generated from catalog revision b69f90945cac4a0f, price book 202. [Page](https://dataxapi.com/integrations/doubao/?ref=gh-answers)

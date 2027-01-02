@@ -12,6 +12,20 @@ This is the Douyin hot search board API with `board=searches`. Get a Douyin hot 
 - [Run it in the Playground](https://dataxapi.com/console/playground/?capability=douyin.trends.list&params=%7B%22board%22%3A%22searches%22%7D)
 - In Chinese: [抖音热门搜索词 API](https://dataxapi.com/zh/apis/douyin/trends/list/searches/)
 
+## How to track a search term when Douyin supplies no rank
+
+On October 10, 2026, the first ten search terms and first ten topics had just one exact name in common. We took the two 24-hour lists two seconds apart. The same words appeared fourth in search and seventh on the topic board.
+
+| Board and time (UTC) | Exact match in the other top ten | Position | Heat |
+| --- | --- | --- | --- |
+| Searches 13:58:01 | None | Row 1 | 228,104,614 |
+| Searches 13:58:01 | Topic rank 7 | Row 4 | 113,049,982 |
+| Topics 13:57:59 | Search row 4 | Rank 7 | 7,523,738 |
+
+Run `dataxapi call douyin.trends.list board=searches`. Keep `name`, `heat` and the row number you assign before sorting. This board gives no `id` or `rank`. Heat is a score, so the first row does not mean 228 million searches. Keep topic scores in a separate column.
+
+Open the [free search terms board](https://dataxapi.com/tools/hot-search/douyin/searches/) and choose two consecutive dates in its archive. Match the exact Chinese text in each day's final list. Subtract the second day's row number from the first to measure places gained. If a term appears only once, record which day it appeared and leave the change blank.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -75,7 +89,7 @@ Answers come from a shared snapshot refreshed every 10 minutes; `meta.cached` sa
 | The most one call (one page) can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 2 pages: $0.0040 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-02 06:34 UTC, under price book 202, in effect since 2027-01-01 17:10 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -174,7 +188,7 @@ Add this to your MCP client, then ask your agent to call `douyin.trends.list`.
 
 ## Responses
 
-No response has been recorded with `board=searches` yet. The endpoint's own page shows one recorded with `board=hot_search`; this option answers in the same shape.
+The table shows recorded rows for `board=searches`. The response excerpt on the parent page uses `board=hot_search`.
 
 ### 400
 
@@ -288,4 +302,4 @@ About 50 items a page, 51 at most. The page size is the platform's; with limit o
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/douyin/trends/list/searches/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/douyin/trends/list/searches/)

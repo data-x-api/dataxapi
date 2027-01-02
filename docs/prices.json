@@ -1,9 +1,9 @@
 {
- "revision": "7dca118fb25c8e0c",
- "generated_from": "catalog revision 7dca118fb25c8e0c, price book 197",
+ "revision": "b69f90945cac4a0f",
+ "generated_from": "catalog revision b69f90945cac4a0f, price book 202",
  "prices": {
-  "version": "197",
-  "effective_at": "2026-12-30T21:50:55.189Z",
+  "version": "202",
+  "effective_at": "2027-01-01T17:10:03.862Z",
   "currency": "USD"
  },
  "base_url": "https://api.dataxapi.com",
@@ -4085,15 +4085,6 @@
    "docs": "https://dataxapi.com/apis/qwen/answers/get/"
   },
   {
-   "id": "ernie.answers.get",
-   "path": "/v1/ernie/answers/get",
-   "unit": "call",
-   "price": "0.00252",
-   "max_charge": "0.00252",
-   "charge_when_empty": "0",
-   "docs": "https://dataxapi.com/apis/ernie/answers/get/"
-  },
-  {
    "id": "doubao.answers.get",
    "path": "/v1/doubao/answers/get",
    "unit": "call",
@@ -4423,15 +4414,6 @@
    "max_charge": "0.00564",
    "charge_when_empty": "0",
    "docs": "https://dataxapi.com/apis/naver/full/ai_tab/get/"
-  },
-  {
-   "id": "ernie.full.answers.get",
-   "path": "/v1/ernie/full/answers/get",
-   "unit": "call",
-   "price": "0.0075",
-   "max_charge": "0.0075",
-   "charge_when_empty": "0",
-   "docs": "https://dataxapi.com/apis/ernie/full/answers/get/"
   },
   {
    "id": "grok.answers.get",
@@ -5144,7 +5126,6 @@
    },
    "max_charge": "0.15",
    "charge_when_empty": "0",
-   "charge_when_not_found": "0.15",
    "docs": "https://dataxapi.com/apis/grok/videos/generate/"
   },
   {

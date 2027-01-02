@@ -1,6 +1,6 @@
 # 小红书热点 API
 
-取小红书创作灵感里的热点话题：名称和平台给的热度值。每次最多 20 条；$0.0200 一次。出错和超时不收费。
+取小红书创作灵感里的热点话题：名称和平台给的热度值。搜索热榜 hot_search 暂停提供。每次最多 20 条；$0.0200 一次。出错和超时不收费。
 
 - 地址：`GET https://api.dataxapi.com/v1/xiaohongshu/trends/list`
 - 编号：`xiaohongshu.trends.list`
@@ -25,7 +25,7 @@
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `board` | 文本 |  | 选哪个榜：inspiration 是创作灵感的热点；hot_search 是搜索热榜，就是小红书搜索框下面列的热搜，按榜上顺序一次给全。取值：`inspiration`（默认）、`hot_search`。示例：`inspiration`。 |
+| `board` | 文本 |  | inspiration 是创作灵感榜（默认）。平台内容长时间没有更新，搜索热榜 hot_search 暂停提供，恢复时间未定。请求此榜不收费，请勿重试。取值：`inspiration`（默认）、`hot_search`。示例：`inspiration`。 |
 | `cursor` | 文本 |  | 上一页返回的游标。把上一页的 `page.next_cursor` 原样带上。每翻一页按一次调用收费。 |
 | `limit` | 整数 |  | 要多少条，1 到 100。超过一页时服务端替你翻：按 limit ÷ 20 向上取整翻页，最多 5 页，每翻一页按一次调用收费。 |
 | `view` | 文本 |  | 返回档位。三档价格相同。取值：`compact`、`standard`（默认）、`full`。 |
@@ -41,13 +41,15 @@
 | --- | --- | --- | --- | --- |
 | `id` | 文本 | 平台给这个热点的编号。 | `compact` | 看请求形式 |
 | `name` | 文本 | 热点的名称。 | `compact` | 有 |
-| `rank` | 整数 | 榜上的名次，从 1 起；置顶条没有名次。 | `compact` | 这个接口不提供 |
+| `rank` | 整数 | 榜上的名次，从 1 起；置顶条没有名次。 | `compact` | 看请求形式 |
 | `heat` | 整数 | 平台给的热度值。 | `compact` | 有 |
 | `approximate` | 对象列表 | 这一条里哪些数是约数或下限；都是准确值时不出现。 | `compact` | 有 |
 | `approximate[].field` | 文本 | 字段的路径，如 metrics.views。 | `compact` | 有 |
 | `approximate[].kind` | 文本 | 约数，还是下限。取值：`approximate`、`lower_bound`。 | `compact` | 有 |
 
 某一条本来就没有这个值时，字段给 `null`。这个接口给不了的字段不出现，统一列在 `meta.unavailable`。
+
+带 `board=inspiration` 时：不返回 `rank`。
 
 带 `board=hot_search` 时：不返回 `id`。
 
@@ -73,7 +75,7 @@
 | 一次调用（一页）最高扣费 | $0.0200 (带 `X-Max-Price` 可以设自己的上限，超过就不执行) |
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.1；带 `X-Max-Price` 时只翻它够的页数 |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-02 06:34 UTC，按价目版本 202，2027-01-01 17:10 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -360,4 +362,4 @@ $0.0200 一次。一次调用（一页）最高扣费 $0.0200。带 limit 一次
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/trends/list/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/trends/list/)

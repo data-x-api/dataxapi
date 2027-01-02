@@ -116,15 +116,15 @@ curl -G "https://api.dataxapi.com/v1/douyin/videos/search" \
 
 ## 接着看
 
-- [舆情监控 API 有哪些？一个关键词同时查微博、抖音、小红书等平台](../answers/social-listening-api-china.md)
 - [一个 Key 调小红书、抖音、公众号：社媒数据 API 聚合怎么选](../answers/one-key-china-social-data-api.md)
 - [社媒数据接口给 AI 用要多少 token？每个接口逐个实测](../answers/social-media-api-token-benchmark.md)
 - [社媒接口返回太长，AI 上下文被塞满、token 烧得快怎么办？](../answers/api-response-too-many-tokens.md)
 - [DataXAPI 和阿里的 DataX 是一回事吗](../answers/dataxapi-is-not-datax.md)
+- [DeepSeek 能查抖音、小红书、公众号的数据吗？让它真的调接口的两种接法](../answers/deepseek-social-media-data.md)
 - 教程：[给 AI 助手接数据：同一个任务，WorkBuddy、Claude Code、Cursor、DeepSeek Harness 里怎么说、花多少](../guides/data-for-ai-assistants.md)
 - 教程：[Dify、扣子、n8n 里怎么接小红书、抖音、公众号数据](../guides/social-data-in-dify-coze-n8n.md)
 - 各平台一张表：[按关键词搜内容的接口：小红书、抖音、公众号、微博、知乎、B 站、X、TikTok 等平台](../data-types/search.md)
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/official-open-platform-vs-data-api/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/compare/official-open-platform-vs-data-api/

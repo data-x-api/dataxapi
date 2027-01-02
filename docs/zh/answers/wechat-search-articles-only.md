@@ -67,10 +67,10 @@ npx dataxapi call wechat.posts.search 'query=咖啡店开业' --pages 5 --max-sp
 - [公众号历史读完后，每天只取新文章怎么做：去重和算账](wechat-backfill-then-new-articles.md)
 - [飞书多维表格怎么同步公众号文章数据](wechat-official-account-feishu-base.md)
 - [怎么让 AI 每周从公众号里收集一类信息（优惠活动、招聘、招标）？](wechat-weekly-keyword-collection.md)
+- 教程：[如何用接口查微信搜一搜的结果](../guides/wechat-search-posts.md)
 - 教程：[wewe-rss 失效了，公众号还能怎么订阅：转成 RSS，更新推到飞书](../guides/wechat-to-rss-and-feishu.md)
-- 教程：[把一个公众号的文章批量存成 Markdown，放进 ima、Obsidian 或知识库](../guides/save-wechat-articles-to-markdown.md)
 - 各平台一张表：[按关键词搜内容的接口：小红书、抖音、公众号、微博、知乎、B 站、X、TikTok 等平台](../data-types/search.md)
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-search-articles-only/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-search-articles-only/

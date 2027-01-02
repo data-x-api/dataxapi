@@ -110,8 +110,8 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ## 接着看
 
-- [怎么用程序检查我的产品有没有被 AI 推荐？](check-if-ai-recommends-your-brand.md)
 - [哪些 AI 的回答能用 API 拿到？地区、截图、价格一表看全](which-ai-assistants-have-an-answers-api.md)
+- [怎么用程序检查我的产品有没有被 AI 推荐？](check-if-ai-recommends-your-brand.md)
 - [怎么监测品牌在豆包、元宝、DeepSeek、千问里的表现？](track-your-brand-in-chinese-ai-assistants.md)
 - [各家 AI 爱引用哪些网站？57 道题、554 条回答实测](which-websites-ai-assistants-cite.md)
 - [AI 回答能带截图吗？给客户看的证据怎么批量拿](ai-answer-screenshot-api.md)
@@ -120,4 +120,4 @@ AI 回答、生图、生视频这类接口，命令会先报价，你确认了�
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-much-ai-answers-change/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-much-ai-answers-change/

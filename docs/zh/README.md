@@ -14,6 +14,8 @@
 - [wewe-rss 失效了，公众号还能怎么订阅：转成 RSS，更新推到飞书](guides/wechat-to-rss-and-feishu.md)
 - [一次拿到抖音、微博、知乎、B 站、小红书、快手的热榜，存成一张表](guides/hot-lists-to-one-table.md)
 - [怎么查以前某一天的微博热搜？历史榜单免费下载，也能查一个话题哪天上过榜](answers/weibo-hot-search-history.md)
+- [舆情监控 API 有哪些？一个关键词同时查微博、抖音、小红书等平台](answers/social-listening-api-china.md)
+- [如何用接口查微信搜一搜的结果](guides/wechat-search-posts.md)
 - [导出一个 Instagram 账号的帖子，连评论一起](guides/export-instagram-posts-and-comments.md)
 - [抖音、小红书、微信的官方开放平台各能拿到什么、拿不到什么、要什么资质](answers/official-open-platforms.md)
 - [各平台官方 API 要多少钱？X、YouTube、Reddit、TikTok、Instagram、知乎、微博、公众号、小红书一张表](answers/official-api-pricing.md)
@@ -73,14 +75,13 @@
 | [亚马逊 API](#亚马逊-api) | 8 | [`apis/amazon.md`](apis/amazon.md) |
 | [1688 API](#1688-api) | 7 | [`apis/alibaba_1688.md`](apis/alibaba_1688.md) |
 | [Meta 广告库 API](#meta-广告库-api) | 7 | [`apis/meta.md`](apis/meta.md) |
-| [今日头条](#今日头条) | 7 | — |
+| [今日头条 API](#今日头条-api) | 7 | [`apis/toutiao.md`](apis/toutiao.md) |
 | [Google 广告 API](#google-广告-api) | 5 | [`apis/google.md`](apis/google.md) |
 | [Google 地图](#google-地图) | 5 | — |
 | [Naver](#naver) | 5 | — |
 | [Threads API](#threads-api) | 5 | [`apis/threads.md`](apis/threads.md) |
 | [Ahrefs API](#ahrefs-api) | 4 | [`apis/ahrefs.md`](apis/ahrefs.md) |
 | [必应](#必应) | 4 | — |
-| [文心回答 API](#文心回答-api) | 4 | [`apis/ernie.md`](apis/ernie.md) |
 | [京东 API](#京东-api) | 4 | [`apis/jd.md`](apis/jd.md) |
 | [千问回答 API](#千问回答-api) | 4 | [`apis/qwen.md`](apis/qwen.md) |
 | [闲鱼 API](#闲鱼-api) | 4 | [`apis/xianyu.md`](apis/xianyu.md) |
@@ -99,6 +100,7 @@
 | [企业数据](#企业数据) | 2 | — |
 | [豆瓣](#豆瓣) | 2 | — |
 | [eBay API](#ebay-api) | 2 | [`apis/ebay.md`](apis/ebay.md) |
+| [文心回答 API](#文心回答-api) | 2 | [`apis/ernie.md`](apis/ernie.md) |
 | [Etsy API](#etsy-api) | 2 | [`apis/etsy.md`](apis/etsy.md) |
 | [G2](#g2) | 2 | — |
 | [Grok](#grok) | 2 | — |
@@ -652,7 +654,7 @@
 | [Meta 广告主的广告 API](apis/meta/advertisers/ads/list.md) | `meta.advertisers.ads.list` | $0.0020 / 次 |
 | [Meta 广告主搜索 API](apis/meta/advertisers/search.md) | `meta.advertisers.search` | $0.0020 / 次 |
 
-## 今日头条
+## 今日头条 API
 
 | 接口 | 编号 | 价格 |
 |---|---|---|
@@ -721,15 +723,6 @@
 | [必应 Copilot 搜索回答（完整档）API](apis/bing/full/copilot_search/get.md) | `bing.full.copilot_search.get` | $0.00564 / 次 |
 | [必应搜索结果整页（SERP）API](apis/bing/full/results/search.md) | `bing.full.results.search` | $0.0045 / 次 |
 | [必应网页搜索结果 API](apis/bing/results/search.md) | `bing.results.search` | $0.0013 / 次 |
-
-## 文心回答 API
-
-| 接口 | 编号 | 价格 |
-|---|---|---|
-| [文心网页版回答与引用 API](apis/ernie/answers/get.md) | `ernie.answers.get` | $0.00252 / 次 |
-| [文心 App 回答与引用 API](apis/ernie/app/answers/get.md) | `ernie.app.answers.get` | $0.02652 / 次 |
-| [文心网页版回答（完整档）API](apis/ernie/full/answers/get.md) | `ernie.full.answers.get` | $0.0075 / 次 |
-| [文心网页版回答与截图 API](apis/ernie/web/answers/get.md) | `ernie.web.answers.get` | $0.02292 / 次 |
 
 ## 京东 API
 
@@ -870,6 +863,13 @@
 |---|---|---|
 | [eBay 在售商品搜索 API](apis/ebay/products/search.md) | `ebay.products.search` | $0.0003 / 次 |
 | [eBay 已售商品记录 API](apis/ebay/sold/list.md) | `ebay.sold.list` | $0.0060 / 次 |
+
+## 文心回答 API
+
+| 接口 | 编号 | 价格 |
+|---|---|---|
+| [文心 App 回答与引用 API](apis/ernie/app/answers/get.md) | `ernie.app.answers.get` | $0.02652 / 次 |
+| [文心网页版回答与截图 API](apis/ernie/web/answers/get.md) | `ernie.web.answers.get` | $0.02292 / 次 |
 
 ## Etsy API
 

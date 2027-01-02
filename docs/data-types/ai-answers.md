@@ -1,15 +1,11 @@
 # AI answer APIs: answers and citations of ChatGPT, Gemini, Perplexity, DeepSeek, Doubao and others
 
-Put a question to an AI assistant and get its answer with the pages it cites: DataXAPI has 52 such endpoints on 29 platforms, from $0.00156 a call. One key for all of them, no login to any platform, errors are not charged, and a new account has a free trial with no card. People use them to check whether AI recommends a brand and whom it cites.
+Put a question to an AI assistant and get its answer with the pages it cites: DataXAPI has 50 such endpoints on 29 platforms, from $0.00156 a call. One key for all of them, no login to any platform, errors are not charged, and a new account has a free trial with no card. People use them to check whether AI recommends a brand and whom it cites.
 
 ## All endpoints and prices
 
 | Platform | Endpoint | ID | Price |
 |---|---|---|---|
-| ERNIE | [ERNIE web answers](../apis/ernie/answers/get.md) | `ernie.answers.get` | $0.00252 a call |
-| ERNIE | [ERNIE app answers](../apis/ernie/app/answers/get.md) | `ernie.app.answers.get` | $0.02652 a call, $0.02292 more with a screenshot |
-| ERNIE | [ERNIE web answers (full)](../apis/ernie/full/answers/get.md) | `ernie.full.answers.get` | $0.0075 a call |
-| ERNIE | [ERNIE web answers with optional screenshots](../apis/ernie/web/answers/get.md) | `ernie.web.answers.get` | $0.02292 a call, $0.02292 more with a screenshot |
 | Naver | [Naver AI Briefing](../apis/naver/ai_briefing/get.md) | `naver.ai_briefing.get` | $0.00252 a call |
 | Naver | [Naver AI Tab answers](../apis/naver/ai_tab/get.md) | `naver.ai_tab.get` | $0.00252 a call |
 | Naver | [Naver AI Briefing (full)](../apis/naver/full/ai_briefing/get.md) | `naver.full.ai_briefing.get` | $0.00564 a call |
@@ -43,6 +39,8 @@ Put a question to an AI assistant and get its answer with the pages it cites: Da
 | Bing | [Bing Copilot Search answers (full)](../apis/bing/full/copilot_search/get.md) | `bing.full.copilot_search.get` | $0.00564 a call, $0.0006 more with a screenshot |
 | Quark | [Quark AI search answers](../apis/quark/search/get.md) | `quark.search.get` | $0.02292 a call, $0.02292 more with a screenshot |
 | Quark | [Quark chat answers](../apis/quark/chat/get.md) | `quark.chat.get` | $0.02292 a call, $0.02292 more with a screenshot |
+| ERNIE | [ERNIE app answers](../apis/ernie/app/answers/get.md) | `ernie.app.answers.get` | $0.02652 a call, $0.02292 more with a screenshot |
+| ERNIE | [ERNIE web answers with optional screenshots](../apis/ernie/web/answers/get.md) | `ernie.web.answers.get` | $0.02292 a call, $0.02292 more with a screenshot |
 | Gemini | [Gemini answers with citations](../apis/gemini/answers/get.md) | `gemini.answers.get` | $0.0027 a call, $0.0006 more with a screenshot |
 | Baidu | [Baidu AI Search answers](../apis/baidu/answers/get.md) | `baidu.answers.get` | $0.0075 a call |
 | Copilot | [Copilot answers with citations](../apis/copilot/answers/get.md) | `copilot.answers.get` | $0.00498 a call |
@@ -67,7 +65,6 @@ Put a question to an AI assistant and get its answer with the pages it cites: Da
 - **Google AI Overviews**: See the AI Overview Google shows for a search: its full text and the pages it cites.
 - **DeepSeek API answers with web search**: Have DeepSeek answer a question with web search over its official API: text and sources, usually within ten seconds, searching as from Guangzhou or Chengdu.
 - **Qwen web answers**: Send a question to Alibaba's Qwen on the web and get the full answer, the pages it cites and its searches.
-- **ERNIE web answers**: Send a question to Baidu's ERNIE on the web and get the full answer and the pages it cites.
 - **Doubao web answers, signed out**: Get what Doubao's website answers without signing in, with the pages it cites, at about a third of the signed-in price.
 - **Baidu AI Search answers**: Ask Baidu AI Search a question and get the full answer and the pages it cites: what Baidu users read first.
 - **Google AI Mode answers**: Ask Google's AI Mode a question and get the full answer and the pages it cites.
@@ -99,8 +96,9 @@ Put a question to an AI assistant and get its answer with the pages it cites: Da
 - **Bing Copilot Search answers (full)**: Get the complete Bing Copilot Search answer with all of its citations.
 - **Naver AI Briefing (full)**: Get the expanded Naver AI Briefing with all of its citations, for questions up to 2,000 characters.
 - **Naver AI Tab answers (full)**: Get the complete Naver AI Tab answer with all of its citations, for questions up to 2,000 characters.
-- **ERNIE web answers (full)**: Get the complete ERNIE web answer with all of its citations, for questions up to 1,000 characters.
 - **Grok web answers**: Get Grok’s web response along with its searches, sources and suggested follow-up questions.
+- **DeepSeek web answers**: Read DeepSeek’s web answer, cited pages and snippets, with reasoning when available.
+- **Qwen web answers with optional screenshots**: See how Qwen answers on the web in a given province, including searches and sources.
 
 ## Run it
 
@@ -138,4 +136,4 @@ Then send it the link of this page with what you want, and add “tell me the to
 
 ---
 
-Prices as of 2026-12-28. All endpoints: [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-answers)
+Prices as of 2027-01-02. All endpoints: [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-answers)

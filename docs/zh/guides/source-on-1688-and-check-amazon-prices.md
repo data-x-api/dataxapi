@@ -74,6 +74,14 @@ print(result["data"]["items"])
 - 差价不等于利润，还要扣头程运费、亚马逊佣金、配送和广告。
 - 品牌货、有专利外观的不要碰，先查清楚能不能卖。
 
+## 下一步，用主图生成上架图和 9:16 短片
+
+从选品表挑一个规格，对照标题核实主图。确认使用权后，直接把下面这句发给已连接 DataXAPI 的 AI。
+
+> 用刚才选定商品的主图和标题，先用 Nano Banana 3 做一张 1K 上架竖图，保留商品细节，等我核图后用它做一条 5 秒 720p 的 9:16 Seedance 2.0 mini 短片，两次生成分别先报价，经我同意再设上限提交，断线用原任务号续取。
+
+[怎么把商品链接做成上架图和 9:16 展示短片](product-link-to-vertical-video.md)
+
 ## 不写代码，用命令行
 
 先登录一次：`npx dataxapi login`，在浏览器里点同意，不用复制 Key。下面是示例参数，换成你自己的。
@@ -114,4 +122,4 @@ npx dataxapi call alibaba_1688.products.search 'query=数据线' --pages 5 --max
 
 ---
 
-价格是 2026-12-31 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/source-on-1688-and-check-amazon-prices/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/source-on-1688-and-check-amazon-prices/

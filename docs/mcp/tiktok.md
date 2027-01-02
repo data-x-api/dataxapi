@@ -128,4 +128,4 @@ Every key can carry a daily or monthly budget, and every call a `max_price`. Whe
 
 ---
 
-Generated from catalog revision d47997e3f68b38b0, price book 197. [Page](https://dataxapi.com/mcp/tiktok/)
+Generated from catalog revision b69f90945cac4a0f, price book 202. [Page](https://dataxapi.com/mcp/tiktok/)

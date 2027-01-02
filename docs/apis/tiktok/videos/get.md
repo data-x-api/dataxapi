@@ -102,11 +102,11 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0020 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-02 06:34 UTC, under price book 202, in effect since 2027-01-01 17:10 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
-The answer is 404 `not_found` and nothing is charged. `reason` says which: `not_found` (it does not exist) or `private_or_deleted`.
+For a 404, check `reason`. Read `charged` on the receipt to see whether you were billed and `amount` to see how much. For `private_or_deleted`, choose a video that still plays publicly. For `not_found`, open the video and check your input. Supply exactly one field. Put the full link `https://www.tiktok.com/@nasa/video/7665840565958872333` in `url`, or put just the digits after `/video/` and before any question mark (`7665840565958872333`) in `id`. Store long IDs as text to avoid spreadsheet rounding. Leave out handles, creator IDs and profile links.
 
 ## Errors
 
@@ -393,8 +393,8 @@ Errors, timeouts and objects that do not exist are not charged.
 
 ### What happens if the object does not exist?
 
-The answer is 404 not_found and nothing is charged. reason says which: not_found (it does not exist) or private_or_deleted.
+For a 404, check reason. Read charged on the receipt to see whether you were billed and amount to see how much. For private_or_deleted, choose a video that still plays publicly. For not_found, open the video and check your input. Supply exactly one field. Put the full link https://www.tiktok.com/@nasa/video/7665840565958872333 in url, or put just the digits after /video/ and before any question mark (7665840565958872333) in id. Store long IDs as text to avoid spreadsheet rounding. Leave out handles, creator IDs and profile links.
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/tiktok/videos/get/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/tiktok/videos/get/)

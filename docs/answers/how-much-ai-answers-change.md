@@ -110,8 +110,8 @@ What this page says of other services is from their own pages and documents, rea
 
 ## Read next
 
-- [How to check whether AI recommends your brand, with an API](check-if-ai-recommends-your-brand.md)
 - [Which AI assistants can you query by API? Full list](which-ai-assistants-have-an-answers-api.md)
+- [How to check whether AI recommends your brand, with an API](check-if-ai-recommends-your-brand.md)
 - [Track your brand in Doubao, DeepSeek, Yuanbao and Qwen](track-your-brand-in-chinese-ai-assistants.md)
 - [Which websites do AI assistants cite? 554 answers tested](which-websites-ai-assistants-cite.md)
 - [Screenshots of AI answers by API: proof for your reports](ai-answer-screenshot-api.md)
@@ -120,4 +120,4 @@ What this page says of other services is from their own pages and documents, rea
 
 ---
 
-Prices as of 2026-12-28. The same page on the site: https://dataxapi.com/answers/how-much-ai-answers-change/
+Prices as of 2027-01-02. The same page on the site: https://dataxapi.com/answers/how-much-ai-answers-change/

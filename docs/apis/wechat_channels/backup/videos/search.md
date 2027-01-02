@@ -22,6 +22,12 @@ Recorded 2026-10-29 09:56 UTC. Editing inputs does not change this sample. Names
 | 昨天实拍杭州铜鉴湖花海，随着秋风渐渐，好多花都已经凋谢了，但花海… | 绿… | 2 | 2026-10-29 05:11 |
 | 烧心的慌 天天想露营！！… | 春… | 2 | 2026-10-29 02:21 |
 
+## How do I open a WeChat Channels result without a URL?
+
+On October 29, 2026, a DataXAPI backup search for 露营 (camping) returned 12 distinct IDs. All 12 rows had `text` and none had a `url` field. Run `dataxapi call wechat_channels.backup.videos.search query=露营 view=standard` and use the text to pick a row.
+
+Copy that row’s entire `id`, including `export/`, into the `export_id` parameter of `wechat_channels.videos.get`. Do this promptly because the search ID expires. Save the numeric `id` returned by the detail call as text for future lookups. Keep both IDs on the same row so you can trace it back to the search.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -99,7 +105,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 1 h
 | The most one call (one page) can cost | $0.1 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 10 pages: $1 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-02 06:34 UTC, under price book 202, in effect since 2027-01-01 17:10 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -427,4 +433,4 @@ About 10 items a page, 20 at most. The page size is the platform's; with limit o
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/wechat_channels/backup/videos/search/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/wechat_channels/backup/videos/search/)

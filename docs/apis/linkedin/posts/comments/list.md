@@ -78,7 +78,7 @@ Only the returned comments are sorted by publication time, newest first. There i
 
 About $0.5000 per 1,000 comments if every call returns the full 10 comments.
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-02 06:34 UTC, under price book 202, in effect since 2027-01-01 17:10 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -333,4 +333,4 @@ A post that does not exist is not answered with a 404: it returns an empty resul
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/linkedin/posts/comments/list/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/linkedin/posts/comments/list/)

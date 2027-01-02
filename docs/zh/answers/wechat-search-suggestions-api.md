@@ -69,9 +69,10 @@ npx dataxapi call wechat.posts.search 'query=咖啡店开业' --pages 5 --max-sp
 - [微信搜一搜怎么只搜公众号文章，不要视频号？](wechat-search-articles-only.md)
 - [怎么让 AI 每周从公众号里收集一类信息（优惠活动、招聘、招标）？](wechat-weekly-keyword-collection.md)
 - [如何查看某个行业的公众号爆款文章](wechat-official-account-hit-articles-by-industry.md)
+- 教程：[如何用接口查微信搜一搜的结果](../guides/wechat-search-posts.md)
 - 教程：[每天盯同行的小红书、抖音、公众号：谁发了新的，哪条在涨，推到飞书、企业微信、钉钉](../guides/watch-competitors-on-xiaohongshu-douyin-wechat.md)
 - 各平台一张表：[热榜和关键词指数接口：抖音、微博、知乎、B 站、小红书、快手、X 的热搜，加巨量算数和微信指数](../data-types/trends.md)
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-search-suggestions-api/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-search-suggestions-api/

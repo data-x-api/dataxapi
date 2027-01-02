@@ -8,8 +8,10 @@
 | 每天盯同行的小红书、抖音、公众号，日报推到飞书、企业微信、钉钉 | [一份名单盯三个平台](watch-competitors-on-xiaohongshu-douyin-wechat.md) | 3 个关键词加 15 个账号，一个月约 $8 到 $12 |
 | 把一批小红书、B 站、抖音、快手视频转成文字，或转一个博主最近几十条 | [贴链接，批量转文字](video-to-text-xiaohongshu-bilibili-douyin.md) | 3 分钟一条：抖音 $0.0134，B 站 $0.0154，小红书最多 $0.0314 |
 | 订阅一批公众号，转成 RSS，更新推到飞书 | [wewe-rss 失效后怎么换](wechat-to-rss-and-feishu.md) | 每个号查一次 $0.02；20 个号每天一次，一个月约 $12 |
-| 把抖音、微博、知乎、B 站、小红书、快手的热榜存成一张表 | [热榜存成一张表](hot-lists-to-one-table.md) | 6 张榜一次 $0.03 |
+| 把抖音、微博、知乎、B 站、快手的热榜存成一张表 | [热榜存成一张表](hot-lists-to-one-table.md) | 5 张榜一次 $0.01 |
 | 查以前某一天的微博热搜，或一个话题哪天上过榜 | [热搜历史，直接下载](../answers/weibo-hot-search-history.md) | 免费，2026-10-17 起 |
+| 小团队监测一个品牌，合并微博和小红书的搜索结果 | [两边放进一张 CSV](../answers/social-listening-api-china.md) | 一个词各一页 $0.022 |
+| 微信搜一搜分开导出公众号和文章 | [账号和文章各一张表](wechat-search-posts.md) | 各一页共 $0.04 |
 | 导出一个 Instagram 账号的帖子和评论 | [导出 Instagram 账号](export-instagram-posts-and-comments.md) | 100 篇帖子、每篇 3 页评论约 $0.62 |
 | 弄清官方开放平台够不够用 | [抖音、小红书、微信官方能拿到什么](../answers/official-open-platforms.md) | 数据接口一页 $0.002~$0.02 |
 | 比较各平台官方 API 的价格和门槛 | [12 家官方 API 一张表](../answers/official-api-pricing.md) | 官方：X 每千条帖子 $5，知乎超出免费额度 20 元／千次 |
@@ -66,6 +68,7 @@
 - [如何查询抖音星图达人报价](douyin-xingtu-creator-rates.md)
 - [怎么从应用商店评价里找出竞品的短板](find-complaints-in-app-reviews.md)
 - [快手有 API 吗？用 Python 拉取视频和评论](kuaishou-api-python.md)
+- [怎么把商品链接做成上架图和 9:16 展示短片](product-link-to-vertical-video.md)
 - [怎么找出 AI 引用了哪些网页，再把原文读下来分析](read-the-pages-ai-assistants-cite.md)
 - [怎么让 AI 搭一个自媒体数据工作台？抖音、小红书、公众号一起更新](social-media-workbench.md)
 - [怎么从 1688 找货，再算亚马逊上能不能卖](source-on-1688-and-check-amazon-prices.md)
@@ -73,13 +76,13 @@
 - [如何搜索 TikTok Shop 商品并获取评价](tiktok-shop-product-reviews.md)
 - [如何把 TikTok 视频转成文字](tiktok-video-transcript.md)
 - [怎么监控亚马逊竞品：价格、跟卖和搜索排名一起看](track-amazon-competitor-prices.md)
+- [怎么从爆款口播逐字稿写出原创脚本，再做成竖版视频](viral-transcript-to-your-own-video.md)
 - [如何获取公众号文章阅读数和点赞数](wechat-article-reads-and-likes.md)
 - [视频号有 API 吗？用 Python 取账号作品和评论](wechat-channels-api-python.md)
 - [如何获取视频号账号的全部作品](wechat-channels-user-videos.md)
 - [如何获取视频号视频评论](wechat-channels-video-comments.md)
 - [公众号文章有 API 吗？用 Python 批量取历史文章和阅读数](wechat-official-account-api-python.md)
 - [如何获取公众号历史文章列表](wechat-official-account-articles.md)
-- [如何用接口查微信搜一搜的结果](wechat-search-posts.md)
 - [微博有 API 吗？用 Python 搜微博、取评论](weibo-api-python.md)
 - [如何批量获取一条推文的回复](x-post-replies.md)
 - [如何按关键词搜索 X（推特）帖子](x-search-posts-by-keyword.md)

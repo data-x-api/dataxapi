@@ -115,7 +115,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 | 示例规格 version=2 resolution=1080p seconds=4 | $0.32 |
 | 单次最高扣费 | $2.4 (所有规格中单份的最高价) |
 
-价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-02 06:34 UTC，按价目版本 202，2027-01-01 17:10 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -393,6 +393,8 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 其他平台的 AI 生图与视频数据：[GPT Image 图片生成](https://dataxapi.com/zh/apis/gpt_image/images/generate/)、[Nano Banana 图片生成](https://dataxapi.com/zh/apis/nano_banana/images/generate/)、[即梦 Seedream 图片生成](https://dataxapi.com/zh/apis/seedream/images/generate/)
 
+怎么做和常见问题：[有没有一个 API 能同时调多个生图和生视频模型？](https://dataxapi.com/zh/answers/one-api-for-image-and-video-generation-models/)
+
 相关：[AI 生图与视频数据](https://dataxapi.com/zh/categories/ai-generation/)、[生成的文件对象的字段](https://dataxapi.com/zh/docs/objects/generation/)
 
 ## 常见问题
@@ -407,4 +409,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/magi/videos/generate/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/apis/magi/videos/generate/)

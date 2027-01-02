@@ -55,14 +55,13 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Amazon API](#amazon-api) | 8 | [`apis/amazon.md`](apis/amazon.md) |
 | [1688 API](#1688-api) | 7 | [`apis/alibaba_1688.md`](apis/alibaba_1688.md) |
 | [Meta Ad Library API](#meta-ad-library-api) | 7 | [`apis/meta.md`](apis/meta.md) |
-| [Toutiao](#toutiao) | 7 | — |
+| [Toutiao API](#toutiao-api) | 7 | [`apis/toutiao.md`](apis/toutiao.md) |
 | [Google Ads API](#google-ads-api) | 5 | [`apis/google.md`](apis/google.md) |
 | [Google Maps](#google-maps) | 5 | — |
 | [Naver](#naver) | 5 | — |
 | [Threads API](#threads-api) | 5 | [`apis/threads.md`](apis/threads.md) |
 | [Ahrefs API](#ahrefs-api) | 4 | [`apis/ahrefs.md`](apis/ahrefs.md) |
 | [Bing](#bing) | 4 | — |
-| [ERNIE answers API](#ernie-answers-api) | 4 | [`apis/ernie.md`](apis/ernie.md) |
 | [JD.com API](#jdcom-api) | 4 | [`apis/jd.md`](apis/jd.md) |
 | [Qwen answers API](#qwen-answers-api) | 4 | [`apis/qwen.md`](apis/qwen.md) |
 | [Xianyu API](#xianyu-api) | 4 | [`apis/xianyu.md`](apis/xianyu.md) |
@@ -81,6 +80,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Company data](#company-data) | 2 | — |
 | [Douban](#douban) | 2 | — |
 | [eBay API](#ebay-api) | 2 | [`apis/ebay.md`](apis/ebay.md) |
+| [ERNIE answers API](#ernie-answers-api) | 2 | [`apis/ernie.md`](apis/ernie.md) |
 | [Etsy API](#etsy-api) | 2 | [`apis/etsy.md`](apis/etsy.md) |
 | [G2](#g2) | 2 | — |
 | [Grok](#grok) | 2 | — |
@@ -634,7 +634,7 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Meta advertiser's ads API](apis/meta/advertisers/ads/list.md) | `meta.advertisers.ads.list` | $0.0020 / call |
 | [Meta advertiser search API](apis/meta/advertisers/search.md) | `meta.advertisers.search` | $0.0020 / call |
 
-## Toutiao
+## Toutiao API
 
 | Endpoint | ID | Price |
 |---|---|---|
@@ -703,15 +703,6 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 | [Bing Copilot Search answers (full) API](apis/bing/full/copilot_search/get.md) | `bing.full.copilot_search.get` | $0.00564 / call |
 | [Bing SERP API](apis/bing/full/results/search.md) | `bing.full.results.search` | $0.0045 / call |
 | [Bing web results API](apis/bing/results/search.md) | `bing.results.search` | $0.0013 / call |
-
-## ERNIE answers API
-
-| Endpoint | ID | Price |
-|---|---|---|
-| [ERNIE web answers API](apis/ernie/answers/get.md) | `ernie.answers.get` | $0.00252 / call |
-| [ERNIE app answers API](apis/ernie/app/answers/get.md) | `ernie.app.answers.get` | $0.02652 / call |
-| [ERNIE web answers (full) API](apis/ernie/full/answers/get.md) | `ernie.full.answers.get` | $0.0075 / call |
-| [ERNIE web answers with optional screenshots API](apis/ernie/web/answers/get.md) | `ernie.web.answers.get` | $0.02292 / call |
 
 ## JD.com API
 
@@ -852,6 +843,13 @@ Each has commands to copy, the output of a real run and the total cost. [All tas
 |---|---|---|
 | [eBay product search API](apis/ebay/products/search.md) | `ebay.products.search` | $0.0003 / call |
 | [eBay sold listings API](apis/ebay/sold/list.md) | `ebay.sold.list` | $0.0060 / call |
+
+## ERNIE answers API
+
+| Endpoint | ID | Price |
+|---|---|---|
+| [ERNIE app answers API](apis/ernie/app/answers/get.md) | `ernie.app.answers.get` | $0.02652 / call |
+| [ERNIE web answers with optional screenshots API](apis/ernie/web/answers/get.md) | `ernie.web.answers.get` | $0.02292 / call |
 
 ## Etsy API
 

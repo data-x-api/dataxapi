@@ -35,7 +35,6 @@
 | 字段 | 给不了的平台 |
 | --- | --- |
 | `id` | B站、微博、X（推特）、Reddit |
-| `rank` | 小红书 |
 | `heat` | X（推特）、Reddit |
 
 同一个平台上，可能一个接口给不了、另一个接口能给：每个接口的页面列着它给不了的字段，每次返回也都写在 `meta.unavailable` 里。
@@ -113,4 +112,4 @@
 
 ---
 
-最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/docs/objects/trend/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/docs/objects/trend/)

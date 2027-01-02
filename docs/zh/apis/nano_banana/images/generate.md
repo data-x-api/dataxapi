@@ -205,7 +205,7 @@ pro · 1k/2k/4k · 1:1/16:9/9:16/4:3/3:4 · 最多 9 张参考图 · 处理时�
 | 示例规格 version=3 size=1k | $0.0336 |
 | 单次最高扣费 | $0.3402 (所有规格中单份的最高价) |
 
-价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-02 06:34 UTC，按价目版本 202，2027-01-01 17:10 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -482,7 +482,7 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 其他平台的 AI 生图与视频数据：[即梦 Seedance 视频生成](https://dataxapi.com/zh/apis/seedance/videos/generate/)、[通义万相视频生成](https://dataxapi.com/zh/apis/wan/videos/generate/)、[海螺视频生成](https://dataxapi.com/zh/apis/hailuo/videos/generate/)、[MAGI-2 视频生成](https://dataxapi.com/zh/apis/magi/videos/generate/)、[Grok Video 1.5 Lite 视频生成](https://dataxapi.com/zh/apis/grok/videos/generate/)、[PixVerse 视频生成](https://dataxapi.com/zh/apis/pixverse/videos/generate/)、[可灵视频生成](https://dataxapi.com/zh/apis/kling/videos/generate/)
 
-怎么做和常见问题：[GPT Image、Nano Banana、即梦生图 API 每张多少钱？](https://dataxapi.com/zh/answers/gpt-image-nano-banana-seedream-api-prices/)、[有没有一个 API 能同时调多个生图和生视频模型？](https://dataxapi.com/zh/answers/one-api-for-image-and-video-generation-models/)
+怎么做和常见问题：[怎么把商品链接做成上架图和 9:16 展示短片](https://dataxapi.com/zh/guides/product-link-to-vertical-video/)、[怎么从爆款口播逐字稿写出原创脚本，再做成竖版视频](https://dataxapi.com/zh/guides/viral-transcript-to-your-own-video/)、[GPT Image、Nano Banana、即梦生图 API 每张多少钱？](https://dataxapi.com/zh/answers/gpt-image-nano-banana-seedream-api-prices/)、[有没有一个 API 能同时调多个生图和生视频模型？](https://dataxapi.com/zh/answers/one-api-for-image-and-video-generation-models/)
 
 相关：[AI 生图与视频数据](https://dataxapi.com/zh/categories/ai-generation/)、[生成的文件对象的字段](https://dataxapi.com/zh/docs/objects/generation/)
 
@@ -498,4 +498,4 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 ---
 
-最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/nano_banana/images/generate/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/apis/nano_banana/images/generate/)

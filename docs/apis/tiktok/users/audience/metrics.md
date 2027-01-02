@@ -21,6 +21,17 @@ The first 2 rows of a response recorded 2026-12-17 23:38 UTC.
 | 86 | 6.6% |
 | 65 | 5.0% |
 
+## How to read a country’s share of a TikTok audience
+
+On December 17, 2026, `dataxapi call tiktok.users.audience.metrics username=shakira view=standard` returned one profile with 124 entries in `countries`. Each `share` is a fraction of the audience represented in this breakdown. Format it as a percentage once.
+
+| Country code | Returned `count` | Returned `share` | Display |
+| --- | --- | --- | --- |
+| MX | 86 | 0.0662 | 6.62% |
+| BR | 65 | 0.05 | 5.00% |
+
+The counts sum to 1,299. The rounded shares add up to 99.96%, so leave the small gap as rounding. A count of 86 does not tell you how many followers the creator has in that country. To compare two creators, match rows by `code` and compare their shares in percentage points.
+
 ## Parameters
 
 | Parameter | Type | required | Description |
@@ -64,7 +75,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0350 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-02 06:34 UTC, under price book 202, in effect since 2027-01-01 17:10 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -334,4 +345,4 @@ The answer is 404 not_found and nothing is charged. reason says which: not_found
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/tiktok/users/audience/metrics/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/tiktok/users/audience/metrics/)

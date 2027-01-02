@@ -104,9 +104,9 @@ npx dataxapi call wechat_mp.accounts.articles.list 'id=gh_13c97ab93ce8' --pages 
 - [导出一个公众号最近 30 篇文章和阅读数，要花多少钱、多久？一次实测的账单](wechat-export-30-articles-cost-test.md)
 - [公众号文章能用 API 读取吗？](is-there-an-api-for-wechat-official-account-articles.md)
 - 教程：[把一个公众号的文章批量存成 Markdown，放进 ima、Obsidian 或知识库](../guides/save-wechat-articles-to-markdown.md)
-- 教程：[wewe-rss 失效了，公众号还能怎么订阅：转成 RSS，更新推到飞书](../guides/wechat-to-rss-and-feishu.md)
+- 教程：[如何用接口查微信搜一搜的结果](../guides/wechat-search-posts.md)
 - 各平台一张表：[评论接口：抖音、小红书、B 站、微博、视频号、TikTok 等平台的评论和楼中楼回复](../data-types/comments.md)
 
 ---
 
-价格是 2026-12-30 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-to-collect-wechat-official-account-data/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/how-to-collect-wechat-official-account-data/

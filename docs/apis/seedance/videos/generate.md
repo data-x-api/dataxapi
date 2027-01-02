@@ -244,7 +244,7 @@ One object per call: there is nothing to page.
 | Example settings version=2_6 resolution=720p seconds=4 | $1.01088 |
 | The most one call can cost | $30.3264 (highest price for one output across all settings) |
 
-Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-02 06:34 UTC, under price book 202, in effect since 2027-01-01 17:10 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -524,7 +524,7 @@ The same thing on other platforms: [Wan video API](https://dataxapi.com/apis/wan
 
 More AI images and video data on other platforms: [GPT Image API](https://dataxapi.com/apis/gpt_image/images/generate/), [Nano Banana API](https://dataxapi.com/apis/nano_banana/images/generate/), [Seedream API](https://dataxapi.com/apis/seedream/images/generate/)
 
-How-to guides and answers: [Kling, Seedance, Wan and Hailuo video API: price per second](https://dataxapi.com/answers/kling-seedance-wan-video-api-price-per-second/), [One API for image and video generation models](https://dataxapi.com/answers/one-api-for-image-and-video-generation-models/)
+How-to guides and answers: [Turn a product link into a listing image and a 9:16 video](https://dataxapi.com/guides/product-link-to-vertical-video/), [Turn a viral transcript into your own script and vertical video](https://dataxapi.com/guides/viral-transcript-to-your-own-video/), [Kling, Seedance, Wan and Hailuo video API: price per second](https://dataxapi.com/answers/kling-seedance-wan-video-api-price-per-second/), [One API for image and video generation models](https://dataxapi.com/answers/one-api-for-image-and-video-generation-models/)
 
 Related: [AI images and video data](https://dataxapi.com/categories/ai-generation/), [The generated file object's fields](https://dataxapi.com/docs/objects/generation/)
 
@@ -540,4 +540,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/seedance/videos/generate/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/seedance/videos/generate/)

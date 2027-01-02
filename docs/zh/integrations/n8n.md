@@ -1,6 +1,6 @@
 # 在 n8n 里用 DataXAPI
 
-让 n8n 读到 94 个平台的公开数据。填一次 4 项配置：5 个工具，546 个接口，一次 $0.0003 起，失败的调用不收费。能不能让 n8n 查小红书、抖音？可以：接上以后它直接读公开数据，三步接好。
+让 n8n 读到 94 个平台的公开数据。填一次 4 项配置：5 个工具，544 个接口，一次 $0.0003 起，失败的调用不收费。能不能让 n8n 查小红书、抖音？可以：接上以后它直接读公开数据，三步接好。
 
 更新于 2026-12-29
 
@@ -31,7 +31,7 @@ n8n 要连的地址：`https://api.dataxapi.com/mcp`. 一个地址，一个请�
 
 > 列出 DataXAPI 的工具，再用同一 MCP 连接的 account 查询 {"what":"balance"}，只确认是否已授权，不显示余额，不调用付费接口。
 
-DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参数和价格，`call` 调用（只有它扣费），`read_more` 在 24 小时内重读结果，`account` 看余额。目录里有 94 个平台的 546 个接口。
+DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参数和价格，`call` 调用（只有它扣费），`read_more` 在 24 小时内重读结果，`account` 看余额。目录里有 94 个平台的 544 个接口。
 
 ## 第一次对话
 
@@ -92,4 +92,4 @@ DataXAPI 列出了 5 个工具：`find` 按需求找接口，`describe` 看参�
 
 ---
 
-按目录修订号 7dca118fb25c8e0c、价目版本 197生成。 [网页版](https://dataxapi.com/zh/integrations/n8n/?ref=gh-answers)
+按目录修订号 b69f90945cac4a0f、价目版本 202生成。 [网页版](https://dataxapi.com/zh/integrations/n8n/?ref=gh-answers)

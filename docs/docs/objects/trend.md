@@ -35,7 +35,6 @@ A platform stands against a field when none of its endpoints gives it.
 | Field | Not available on |
 | --- | --- |
 | `id` | Bilibili, Weibo, X (Twitter), Reddit |
-| `rank` | Xiaohongshu (RedNote) |
 | `heat` | X (Twitter), Reddit |
 
 One endpoint may still leave out a field another gives: each endpoint's page lists what it cannot give, and every answer says so in `meta.unavailable`.
@@ -113,4 +112,4 @@ One item from `bilibili.trends.list`, as recorded 2026-10-12 18:42 UTC. Names, t
 
 ---
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/docs/objects/trend/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/docs/objects/trend/)

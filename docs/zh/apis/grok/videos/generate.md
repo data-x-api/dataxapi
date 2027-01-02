@@ -115,7 +115,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 | 示例规格 version=1_5_lite resolution=720p seconds=5 | $0.15 |
 | 单次最高扣费 | $0.15 (所有规格中单份的最高价) |
 
-价格读取于 2027-01-01 06:16 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-02 06:34 UTC，按价目版本 202，2027-01-01 17:10 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 常见报错
 
@@ -123,7 +123,7 @@ curl https://api.dataxapi.com/v1/reference-images -H "Authorization: Bearer $DAT
 
 | 状态码 | 代码 | 含义 | 是否扣费 | 能否重试 |
 | --- | --- | --- | --- | --- |
-| 400 | `invalid_params` | 参数不合法 | 以返回里的 charged 字段为准 | 改了再试 |
+| 400 | `invalid_params` | 参数不合法 | 未扣费 | 改了再试 |
 | 400 | `request_not_served` | 这种参数组合现在取不了 | 未扣费 | 改了再试 |
 | 400 | `max_price_exceeded` | 这次调用的最高价超过了你设的上限 | 未扣费 | 改了再试 |
 | 401 | `unauthorized` | 没有带凭证，或凭证无效、已停用、已过期 | 未扣费 | 不能 |
@@ -395,6 +395,8 @@ MCP 服务地址：`https://api.dataxapi.com/mcp`。你的客户端要填的配�
 
 Grok的接口：[Grok 网页版回答与来源](https://dataxapi.com/zh/apis/grok/answers/get/)、[Grok Video 1.5 Lite 视频生成](https://dataxapi.com/zh/apis/grok/videos/generate/)
 
+怎么做和常见问题：[有没有一个 API 能同时调多个生图和生视频模型？](https://dataxapi.com/zh/answers/one-api-for-image-and-video-generation-models/)
+
 相关：[AI 生图与视频数据](https://dataxapi.com/zh/categories/ai-generation/)、[生成的文件对象的字段](https://dataxapi.com/zh/docs/objects/generation/)
 
 ## 常见问题
@@ -409,4 +411,4 @@ Grok的接口：[Grok 网页版回答与来源](https://dataxapi.com/zh/apis/gro
 
 ---
 
-最后核对于 2027-01-01 06:16 UTC。目录修订号 7dca118fb25c8e0c。 [网页版](https://dataxapi.com/zh/apis/grok/videos/generate/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/apis/grok/videos/generate/)

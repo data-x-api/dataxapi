@@ -1,6 +1,6 @@
 # Use DataXAPI in Coze (扣子)
 
-Give Coze (扣子) public data from 94 platforms. Fill in 5 fields once: 5 tools, 546 endpoints, from $0.0003 a call, and a failed call is never charged. Can Coze (扣子) read Xiaohongshu and Douyin? Yes: once connected it reads their public data itself, in three steps.
+Give Coze (扣子) public data from 94 platforms. Fill in 5 fields once: 5 tools, 544 endpoints, from $0.0003 a call, and a failed call is never charged. Can Coze (扣子) read Xiaohongshu and Douyin? Yes: once connected it reads their public data itself, in three steps.
 
 Updated 2026-12-29
 
@@ -32,7 +32,7 @@ Listing tools and checking prices with find are free. To verify authorization, u
 
 > List the DataXAPI tools and use account with {"what":"balance"} on the same MCP connection. Confirm access without showing the balance or making a paid call.
 
-DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 546 endpoints on 94 platforms.
+DataXAPI lists 5 tools: `find` finds the endpoint for a question, `describe` shows its parameters and price, `call` runs it (the only one that is charged), `read_more` re-reads a result for 24 hours, and `account` shows your balance. The catalog has 544 endpoints on 94 platforms.
 
 ## A first conversation
 
@@ -95,4 +95,4 @@ From Coze (扣子)'s own documentation, read on 2026-12-25. Menus move: if a ste
 
 ---
 
-Generated from catalog revision 7dca118fb25c8e0c, price book 197. [Page](https://dataxapi.com/integrations/coze/?ref=gh-answers)
+Generated from catalog revision b69f90945cac4a0f, price book 202. [Page](https://dataxapi.com/integrations/coze/?ref=gh-answers)

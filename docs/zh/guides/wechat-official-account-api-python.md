@@ -147,9 +147,9 @@ npx dataxapi call wechat.accounts.search 'query=36氪' --pages 5 --max-spend 0.1
 - [公众号粉丝数能查到吗？怎么拿到估计的活跃粉丝、头条平均阅读和发文频率](../answers/wechat-official-account-follower-count.md)
 - [公众号历史文章怎么批量导出](../answers/export-wechat-history-articles.md)
 - 教程：[把一个公众号的文章批量存成 Markdown，放进 ima、Obsidian 或知识库](../guides/save-wechat-articles-to-markdown.md)
-- 教程：[wewe-rss 失效了，公众号还能怎么订阅：转成 RSS，更新推到飞书](../guides/wechat-to-rss-and-feishu.md)
+- 教程：[如何用接口查微信搜一搜的结果](../guides/wechat-search-posts.md)
 - 各平台一张表：[一个账号发过什么：各平台账号作品列表接口](../data-types/account-posts.md)
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/wechat-official-account-api-python/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/guides/wechat-official-account-api-python/

@@ -1,8 +1,8 @@
 # DataXAPI: every endpoint
 
-> 546 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
+> 544 endpoints, one line each: the name (linked to the whole contract), the request, the price, what comes back. Base URL `https://api.dataxapi.com`. How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Generated from catalog revision d47997e3f68b38b0, price book 197.
+Generated from catalog revision b69f90945cac4a0f, price book 202.
 
 Jobs use JSON POST. For images and videos send prompt and settings directly. Save an Idempotency-Key per order. GET /v1/jobs/{job_id} for progress. To check prices first POST /v1/jobs/quote.
 
@@ -282,7 +282,7 @@ Jobs use JSON POST. For images and videos send prompt and settings directly. Sav
 - [Xiaohongshu PGY related keywords](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/related.md) `GET /v1/xiaohongshu/pgy/keywords/related` $0.04 per call. Get what people search on Xiaohongshu before and after a keyword, from the platform's creator marketplace, each with its place by relevance, its search index, the notes about it and their reads: for expanding a seed keyword. The search index is the platform's index, not a count of searches; for a word the platform gives no figures for, these are null.
 - [Xiaohongshu topic notes](https://dataxapi.com/apis/xiaohongshu/topics/notes/list.md) `GET /v1/xiaohongshu/topics/notes/list` $0.02 per call. Get the trending notes under a Xiaohongshu topic by its page ID: title, text, author, engagement counts, images, hashtags.
 - [Xiaohongshu topic detail](https://dataxapi.com/apis/xiaohongshu/topics/get.md) `GET /v1/xiaohongshu/topics/get` $0.02 per call. Get one Xiaohongshu topic by its page ID: name, description, views, the discussion count the page shows, share link.
-- [Xiaohongshu trends](https://dataxapi.com/apis/xiaohongshu/trends/list.md) `GET /v1/xiaohongshu/trends/list` $0.02 per call. Get the hot topics Xiaohongshu suggests to creators: name and the platform's heat score.
+- [Xiaohongshu trends](https://dataxapi.com/apis/xiaohongshu/trends/list.md) `GET /v1/xiaohongshu/trends/list` $0.02 per call. Get the hot topics Xiaohongshu suggests to creators: name and the platform's heat score. The hot_search list is suspended.
 - [Xiaohongshu user profile](https://dataxapi.com/apis/xiaohongshu/users/get.md) `GET /v1/xiaohongshu/users/get` $0.02 per call. Get a Xiaohongshu account by user ID or profile link: name, handle, bio, follower, following and note counts, verification, and the gender and region its profile shows.
 - [Xiaohongshu user notes](https://dataxapi.com/apis/xiaohongshu/users/notes/list.md) `GET /v1/xiaohongshu/users/notes/list` $0.02 per call. Get a page of the notes a Xiaohongshu account posted, by user ID or profile link: title, text, engagement counts, images, whether pinned.
 - [Xiaohongshu user search](https://dataxapi.com/apis/xiaohongshu/users/search.md) `GET /v1/xiaohongshu/users/search` $0.02 per call. Search Xiaohongshu accounts by terms: user ID, handle, name, avatar, verification.
@@ -690,13 +690,6 @@ Jobs use JSON POST. For images and videos send prompt and settings directly. Sav
 - [Qwen web answers with optional screenshots](https://dataxapi.com/apis/qwen/web/answers/get.md) `POST /v1/qwen/web/answers/get` $0.02292 per call; $0.02292 more for a full screenshot; $0.02292 more for deep thinking, only when delivered. See how Qwen answers on the web in a given province, including searches and sources. Options include province, thinking mode, full or mention-only screenshots.
 - [Qwen shopping answers with product cards](https://dataxapi.com/apis/qwen/shopping/get.md) `POST /v1/qwen/shopping/get` $0.06 per call. Get a Qwen shopping answer with any product cards, including stores, prices and positions.
 
-## ERNIE
-
-- [ERNIE web answers](https://dataxapi.com/apis/ernie/answers/get.md) `POST /v1/ernie/answers/get` $0.00252 per call. Send a question to Baidu's ERNIE on the web and get the full answer and the pages it cites.
-- [ERNIE app answers](https://dataxapi.com/apis/ernie/app/answers/get.md) `POST /v1/ernie/app/answers/get` $0.02652 per call; $0.02292 more for a full screenshot, only when delivered. Send a question to Baidu's ERNIE app and get the answer users see and the pages it cites. Options include full or mention-only screenshots. Official share links are included when available with screenshots. Collected while signed in. Account history may affect the answer.
-- [ERNIE web answers (full)](https://dataxapi.com/apis/ernie/full/answers/get.md) `POST /v1/ernie/full/answers/get` $0.0075 per call. Get the complete ERNIE web answer with all of its citations, for questions up to 1,000 characters.
-- [ERNIE web answers with optional screenshots](https://dataxapi.com/apis/ernie/web/answers/get.md) `POST /v1/ernie/web/answers/get` $0.02292 per call; $0.02292 more for a full screenshot, only when delivered. Get ERNIE’s web response with sources, follow-ups and any product, video or consultation cards shown. Options include province, full or mention-only screenshots. Official share links are included when available with screenshots.
-
 ## Doubao
 
 - [Doubao web answers, signed out](https://dataxapi.com/apis/doubao/answers/get.md) `POST /v1/doubao/answers/get` $0.0075 per call. Get what Doubao's website answers without signing in, with the pages it cites, at about a third of the signed-in price.
@@ -753,6 +746,11 @@ Jobs use JSON POST. For images and videos send prompt and settings directly. Sav
 
 - [Quark AI search answers](https://dataxapi.com/apis/quark/search/get.md) `POST /v1/quark/search/get` $0.02292 per call; $0.02292 more for a full screenshot, only when delivered. Get the AI answer inside Quark search, Alibaba's search app, and the pages it cites. Options include province, full or mention-only screenshots.
 - [Quark chat answers](https://dataxapi.com/apis/quark/chat/get.md) `POST /v1/quark/chat/get` $0.02292 per call; $0.02292 more for a full screenshot, only when delivered. Send a question to Quark's AI chat and get the full answer and the pages it cites. Options include province, full or mention-only screenshots. Official share links are included when available with screenshots.
+
+## ERNIE
+
+- [ERNIE app answers](https://dataxapi.com/apis/ernie/app/answers/get.md) `POST /v1/ernie/app/answers/get` $0.02652 per call; $0.02292 more for a full screenshot, only when delivered. Send a question to Baidu's ERNIE app and get the answer users see and the pages it cites. Options include full or mention-only screenshots. Official share links are included when available with screenshots. Collected while signed in. Account history may affect the answer.
+- [ERNIE web answers with optional screenshots](https://dataxapi.com/apis/ernie/web/answers/get.md) `POST /v1/ernie/web/answers/get` $0.02292 per call; $0.02292 more for a full screenshot, only when delivered. Get ERNIE’s web response with sources, follow-ups and any product, video or consultation cards shown. Options include province, full or mention-only screenshots. Official share links are included when available with screenshots.
 
 ## Grok
 

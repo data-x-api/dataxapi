@@ -24,6 +24,14 @@
 | 以阅读致敬长征 …第四届青少年阅读长征耐力挑战赛圆满落… | 衡… | 4 | 0 | 0 | 2026-10-20 06:38 |
 | 岁岁重阳，书香传暖！…开展 “重阳阅暖 情系桑榆” 阅… | 衡… | 3 | 0 | 4 | 2026-10-18 08:56 |
 
+## 导出抖音作品时，为什么整页标题都为空？
+
+2026-10-29 用 DataXAPI 备用版取一页作品，16 个不同的 `id` 都有文案 `text`，但 `title` 全为空。如果按标题筛掉空行，这一页会从 16 条变成 0 条。
+
+复查用 `dataxapi call douyin.backup.users.videos.list id=MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8 view=standard`。请保留 `view=standard`，精简视图会省略置顶标记。
+
+用 `id` 做唯一键，标题列允许留空，搜关键词时查文案。16 条都返回了 `is_pinned`，值全是 `false`，本页有 0 条置顶。统计时只数 `true`，缺少标记的单独记为未知。
+
 ## 参数
 
 | 参数 | 类型 | 必填 | 说明 |
@@ -99,7 +107,7 @@
 | 带 `limit` 一次多拿几页 | 每页按一次调用收费，最多 5 页：一次请求最多 $0.15；带 `X-Max-Price` 时只翻它够的页数 |
 | 填视频链接调用 | 另加一次查找：`douyin.videos.get` 现价 $0.0020；连同查找单次最高 $0.0320，`X-Max-Price` 要够这个数 |
 
-价格读取于 2026-12-31 06:19 UTC，按价目版本 197，2026-12-30 21:50 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
+价格读取于 2027-01-02 06:34 UTC，按价目版本 202，2027-01-01 17:10 UTC 起生效；在 Playground 里运行前会再读一次当前价格。
 
 ## 对象不存在时
 
@@ -428,4 +436,4 @@ $0.0300 一次。一次调用（一页）最高扣费 $0.0300。带 limit 一次
 
 ---
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/apis/douyin/backup/users/videos/list/)

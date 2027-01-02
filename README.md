@@ -13,8 +13,10 @@
 | 每天盯同行的小红书、抖音、公众号，日报推到飞书、企业微信、钉钉 | [一份名单盯三个平台](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/watch-competitors-on-xiaohongshu-douyin-wechat.md) | 3 个关键词加 15 个账号，一个月约 $8 到 $12 |
 | 把一批小红书、B 站、抖音、快手视频转成文字，或转一个博主最近几十条 | [贴链接，批量转文字](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/video-to-text-xiaohongshu-bilibili-douyin.md) | 3 分钟一条：抖音 $0.0134，B 站 $0.0154，小红书最多 $0.0314 |
 | 订阅一批公众号，转成 RSS，更新推到飞书 | [wewe-rss 失效后怎么换](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/wechat-to-rss-and-feishu.md) | 每个号查一次 $0.02；20 个号每天一次，一个月约 $12 |
-| 把抖音、微博、知乎、B 站、小红书、快手的热榜存成一张表 | [热榜存成一张表](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/hot-lists-to-one-table.md) | 6 张榜一次 $0.03 |
+| 把抖音、微博、知乎、B 站、快手的热榜存成一张表 | [热榜存成一张表](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/hot-lists-to-one-table.md) | 5 张榜一次 $0.01 |
 | 查以前某一天的微博热搜，或一个话题哪天上过榜 | [热搜历史，直接下载](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/weibo-hot-search-history.md) | 免费，2026-10-17 起 |
+| 小团队监测一个品牌，合并微博和小红书的搜索结果 | [两边放进一张 CSV](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/social-listening-api-china.md) | 一个词各一页 $0.022 |
+| 微信搜一搜分开导出公众号和文章 | [账号和文章各一张表](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/wechat-search-posts.md) | 各一页共 $0.04 |
 | 导出一个 Instagram 账号的帖子和评论 | [导出 Instagram 账号](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/export-instagram-posts-and-comments.md) | 100 篇帖子、每篇 3 页评论约 $0.62 |
 | 弄清官方开放平台够不够用 | [抖音、小红书、微信官方能拿到什么](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/official-open-platforms.md) | 数据接口一页 $0.002~$0.02 |
 | 比较各平台官方 API 的价格和门槛 | [12 家官方 API 一张表](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/official-api-pricing.md) | 官方：X 每千条帖子 $5，知乎超出免费额度 20 元／千次 |
@@ -71,7 +73,7 @@ In English: [250 questions](https://github.com/data-x-api/dataxapi/tree/main/doc
 ## 分平台起价
 
 <!-- prices:start -->
-价格来自线上接口目录，2026-12-30 的价目，单位美元；起价是这个平台最便宜的一个接口调用一次的价格，Google 那行只算自然结果。全部接口和价格见[价格页](https://dataxapi.com/zh/pricing/?ref=gh-dataxapi)。
+价格来自线上接口目录，2027-01-02 的价目，单位美元；起价是这个平台最便宜的一个接口调用一次的价格，Google 那行只算自然结果。全部接口和价格见[价格页](https://dataxapi.com/zh/pricing/?ref=gh-dataxapi)。
 
 | 平台 | 起价（一次） | 常用的一次多少钱 |
 |---|---:|---|

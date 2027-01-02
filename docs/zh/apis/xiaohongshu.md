@@ -24,7 +24,7 @@
 - [小红书蒲公英关联词](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/related.md)：按一个关键词取小红书用户搜它之前和之后还会搜的词（蒲公英），各带相关度名次、搜索指数、相关笔记数和阅读数，用来拓词选题。搜索指数是平台算出的指数，不是搜索次数；平台不给数的词，这几项为 null。
 - [小红书话题笔记](https://dataxapi.com/zh/apis/xiaohongshu/topics/notes/list.md)：按话题页编号取该话题下的热门笔记：标题、正文、作者、互动数、图片、话题标签。
 - [小红书话题详情](https://dataxapi.com/zh/apis/xiaohongshu/topics/get.md)：按话题页编号取一个小红书话题：名称、简介、浏览数、讨论数、分享链接。
-- [小红书热点](https://dataxapi.com/zh/apis/xiaohongshu/trends/list.md)：取小红书创作灵感里的热点话题：名称和平台给的热度值。
+- [小红书热点](https://dataxapi.com/zh/apis/xiaohongshu/trends/list.md)：取小红书创作灵感里的热点话题：名称和平台给的热度值。搜索热榜 hot_search 暂停提供。
 - [小红书用户资料](https://dataxapi.com/zh/apis/xiaohongshu/users/get.md)：按用户编号或主页链接取小红书账号资料：昵称、小红书号、简介、粉丝数、关注数、笔记数、是否认证，以及主页显示的性别和自填地区。
 - [小红书用户笔记](https://dataxapi.com/zh/apis/xiaohongshu/users/notes/list.md)：按用户编号或主页链接取一页该账号发布的小红书笔记：标题、正文、互动数、图片、是否置顶。
 - [小红书用户搜索](https://dataxapi.com/zh/apis/xiaohongshu/users/search.md)：按搜索词取一页小红书账号：用户编号、小红书号、昵称、头像、是否认证。
@@ -169,7 +169,7 @@
 ## 调用前要知道的
 
 - **每页条数**：列表每页 4 到 120 条，各接口不同。20 个列表里有 16 个能翻页：把 `page.next_cursor` 作为 `cursor` 传回，每一页是一次单独的调用。其余只有一页。
-- **给不了的字段**：42 个接口里有 27 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
+- **给不了的字段**：42 个接口里有 26 个填不满它返回的对象。每个接口的页面列出了给不了哪些，每次返回也在 `meta.unavailable` 里再写一遍：缺的字段不会被悄悄写成 0。
 - **对象不存在时读起来像空结果**：小红书评论回复、小红书蒲公英关联词、小红书话题笔记、小红书商品评价、小红书蒲公英博主笔记、小红书搜索框联想词、小红书蒲公英相似博主：对象不存在和对象下面没有东西分不出来，所以返回空结果而不是 404。
 - **预览结构**：有 27 个接口返回的是预览结构，字段还可能调整；其余返回统一的结构，所有平台都一样。
 - **快照**：小红书热点、小红书蒲公英内容广场热门笔记：榜单是每 10 分钟刷新一次的快照，`meta.fetched_at` 写明是什么时候取的。
@@ -322,4 +322,4 @@
 
 怎么调用、怎么计费、怎么处理报错，所有接口都一样：https://dataxapi.com/zh/llms.txt
 
-最后核对于 2026-12-31 06:19 UTC。目录修订号 d47997e3f68b38b0。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/apis/xiaohongshu/)

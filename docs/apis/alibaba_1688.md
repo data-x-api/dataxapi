@@ -114,6 +114,7 @@ Per call, no subscription. From $0.0020 a call; each endpoint's page shows its o
 ## How-to guides and answers
 
 - [How to source on 1688 and check what it sells for on Amazon](https://dataxapi.com/guides/source-on-1688-and-check-amazon-prices.md)
+- [Turn a product link into a listing image and a 9:16 video](https://dataxapi.com/guides/product-link-to-vertical-video.md)
 - [Competitor price monitoring API: what a month costs](https://dataxapi.com/answers/competitor-price-monitoring-api.md)
 - [1688 image search API: find a seller from a photo](https://dataxapi.com/answers/1688-image-search-api.md)
 - [Taobao, JD.com, 1688, Xianyu data API for non-sellers](https://dataxapi.com/answers/taobao-jd-1688-xianyu-product-data-api.md)
@@ -126,4 +127,4 @@ Per call, no subscription. From $0.0020 a call; each endpoint's page shows its o
 
 How to call, pay and handle errors is the same everywhere: https://dataxapi.com/llms.txt
 
-Last checked 2026-12-30 06:16 UTC. Catalog revision 25282316053e765a. [HTML version](https://dataxapi.com/apis/alibaba_1688/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/alibaba_1688/)

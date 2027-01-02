@@ -77,8 +77,8 @@ npx dataxapi call wechat.accounts.search 'query=36氪' --pages 5 --max-spend 0.1
 - [扣子怎么接公众号数据](wechat-official-account-coze.md)
 - [Dify 怎么接公众号数据（MCP）](wechat-official-account-dify.md)
 - 教程：[把一个公众号的文章批量存成 Markdown，放进 ima、Obsidian 或知识库](../guides/save-wechat-articles-to-markdown.md)
-- 教程：[wewe-rss 失效了，公众号还能怎么订阅：转成 RSS，更新推到飞书](../guides/wechat-to-rss-and-feishu.md)
+- 教程：[如何用接口查微信搜一搜的结果](../guides/wechat-search-posts.md)
 
 ---
 
-价格是 2026-12-30 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-owner/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/wechat-official-account-owner/

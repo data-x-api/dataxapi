@@ -97,7 +97,7 @@ One object per call: there is nothing to page.
 | Invalid parameters, a failure or a timeout | not charged |
 | The most one call can cost | $0.0300 (send `X-Max-Price` to refuse anything above your own limit) |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-02 06:34 UTC, under price book 202, in effect since 2027-01-01 17:10 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -340,7 +340,7 @@ More Social media data on other platforms: [Douyin hashtag videos](https://datax
 
 Toutiao endpoints: [Toutiao post search](https://dataxapi.com/apis/toutiao/posts/search/), [Toutiao post details](https://dataxapi.com/apis/toutiao/posts/get/), [Toutiao comments](https://dataxapi.com/apis/toutiao/posts/comments/list/), [Toutiao comment replies](https://dataxapi.com/apis/toutiao/comments/replies/list/), [Toutiao account profile](https://dataxapi.com/apis/toutiao/users/get/), [Toutiao account posts](https://dataxapi.com/apis/toutiao/users/posts/list/), [Toutiao hot list](https://dataxapi.com/apis/toutiao/trends/list/)
 
-Related: [Social media data](https://dataxapi.com/categories/social/), [The post object's fields](https://dataxapi.com/docs/objects/post/)
+Related: [All Toutiao endpoints](https://dataxapi.com/apis/toutiao/), [Social media data](https://dataxapi.com/categories/social/), [The post object's fields](https://dataxapi.com/docs/objects/post/)
 
 ## Questions
 
@@ -358,4 +358,4 @@ An ID that does not exist cannot be told from a post that cannot be opened for n
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/toutiao/posts/get/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/toutiao/posts/get/)

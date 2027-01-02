@@ -94,7 +94,7 @@ For the next page pass `page.next_cursor` as `cursor`; a cursor is valid for 30 
 | The most one call (one page) can cost | $0.0150 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.0750 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2027-01-01 06:16 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-02 06:34 UTC, under price book 202, in effect since 2027-01-01 17:10 UTC; the Playground reads the price in force before a run.
 
 ## If the object does not exist
 
@@ -392,4 +392,4 @@ Lists active offers for the factory member.
 
 ---
 
-Last checked 2027-01-01 06:16 UTC. Catalog revision 7dca118fb25c8e0c. [HTML version](https://dataxapi.com/apis/alibaba_1688/factories/products/list/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/alibaba_1688/factories/products/list/)

@@ -1,6 +1,6 @@
 # AI answer and sources（AI 回答与来源）对象
 
-29 个平台的 52 个接口都返回 AI answer and sources（AI 回答与来源）对象，169 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.00156 起。它是预览结构，之后可能调整。
+29 个平台的 50 个接口都返回 AI answer and sources（AI 回答与来源）对象，169 个字段名完全一样，给一个平台写的代码不用改就能读其他平台。每次调用 $0.00156 起。它是预览结构，之后可能调整。
 
 给机器读：[ai_answer schema](https://dataxapi.com/openapi.json#/components/schemas/ai_answer)、[openapi.json](https://dataxapi.com/openapi.json)、[对象表（JSON）](https://api.dataxapi.com/v1/catalog/objects)、[llms.txt](https://dataxapi.com/zh/llms.txt)
 
@@ -212,10 +212,10 @@
 | 字段 | 给不了的平台 |
 | --- | --- |
 | `follow_ups` | ChatGPT、DeepSeek、千问、百度、Copilot、Claude、Meta AI、必应、Naver、智谱、秘塔、蚂蚁阿福、小红书、Kimi、讯飞星火、必应国内版、微博 |
-| `reasoning` | ChatGPT、Gemini、Perplexity、Google 搜索、千问、文心、豆包、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、必应国内版、微博、知乎、微信搜一搜 |
-| `search_steps[].queries` | ChatGPT、Gemini、Perplexity、Google 搜索、千问、文心、豆包、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、必应国内版、微博、知乎、微信搜一搜 |
-| `search_steps[].results[].url` | ChatGPT、Gemini、Perplexity、Google 搜索、千问、文心、豆包、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、必应国内版、微博、知乎、微信搜一搜 |
-| `search_steps[].results[].title` | ChatGPT、Gemini、Perplexity、Google 搜索、千问、文心、豆包、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、必应国内版、微博、知乎、微信搜一搜 |
+| `reasoning` | ChatGPT、Gemini、Perplexity、Google 搜索、千问、豆包、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、必应国内版、微博、知乎、微信搜一搜 |
+| `search_steps[].queries` | ChatGPT、Gemini、Perplexity、Google 搜索、千问、豆包、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、必应国内版、微博、知乎、微信搜一搜 |
+| `search_steps[].results[].url` | ChatGPT、Gemini、Perplexity、Google 搜索、千问、豆包、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、必应国内版、微博、知乎、微信搜一搜 |
+| `search_steps[].results[].title` | ChatGPT、Gemini、Perplexity、Google 搜索、千问、豆包、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、必应国内版、微博、知乎、微信搜一搜 |
 | `products[].position` | Gemini、Perplexity、DeepSeek、百度、Copilot、Claude、必应、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
 | `products[].markdown_offsets` | Gemini、Perplexity、DeepSeek、百度、Copilot、Claude、必应、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
 | `products[].title` | Gemini、Perplexity、DeepSeek、百度、Copilot、Claude、必应、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
@@ -264,44 +264,44 @@
 | `images[].site_name` | Gemini、Perplexity、Google 搜索、DeepSeek、豆包、百度、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、抖音、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
 | `images[].width` | Gemini、Perplexity、Google 搜索、DeepSeek、豆包、百度、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、抖音、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
 | `images[].height` | Gemini、Perplexity、Google 搜索、DeepSeek、豆包、百度、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、抖音、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].position` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].name` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].category` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].address` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].phone` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].rating` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].review_count` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].price_text` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].open_status` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].description` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].website` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].url` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].latitude` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].longitude` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `places[].image_url` | Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `live_rooms[].position` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `live_rooms[].platform` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `live_rooms[].room_id` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `live_rooms[].title` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `live_rooms[].account` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `live_rooms[].status` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `live_rooms[].products[].product_id` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `live_rooms[].products[].title` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `live_rooms[].products[].sales_text` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].position` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].markdown_offsets` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].store_name` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].store_id` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].image_url` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].price_text` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].price_per_person` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].currency` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].review_count` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].platform` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].package_count` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].packages[].product_id` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].packages[].title` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `local_deals[].packages[].price_text` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].position` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].name` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].category` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].address` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].phone` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].rating` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].review_count` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].price_text` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].open_status` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].description` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].website` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].url` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].latitude` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].longitude` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `places[].image_url` | Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `live_rooms[].position` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `live_rooms[].platform` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `live_rooms[].room_id` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `live_rooms[].title` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `live_rooms[].account` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `live_rooms[].status` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `live_rooms[].products[].product_id` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `live_rooms[].products[].title` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `live_rooms[].products[].sales_text` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].position` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].markdown_offsets` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].store_name` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].store_id` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].image_url` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].price_text` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].price_per_person` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].currency` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].review_count` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].platform` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].package_count` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].packages[].product_id` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].packages[].title` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `local_deals[].packages[].price_text` | ChatGPT、Gemini、Perplexity、Google 搜索、DeepSeek、千问、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
 | `ads[].position` | Gemini、Perplexity、Google 搜索、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
 | `ads[].markdown_offsets` | Gemini、Perplexity、Google 搜索、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
 | `ads[].title` | Gemini、Perplexity、Google 搜索、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
@@ -311,52 +311,52 @@
 | `ads[].block` | Gemini、Perplexity、Google 搜索、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
 | `ads[].sitelinks` | Gemini、Perplexity、Google 搜索、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
 | `ads[].badges` | Gemini、Perplexity、Google 搜索、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `entities[].name` | Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、豆包、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `entities[].type` | Gemini、Perplexity、Google 搜索、DeepSeek、千问、文心、豆包、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.results[].position` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.results[].title` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.results[].url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.results[].domain` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.results[].snippet` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.results[].published_at` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.features[].type` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.features[].title` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.features[].url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.ads[].position` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.ads[].title` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.ads[].url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.ads[].advertiser` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.ads[].text` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.ads[].block` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.ads[].sitelinks` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.ads[].badges` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.related_searches` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.people_also_ask` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.videos[].position` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.videos[].title` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.videos[].url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.videos[].platform` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.videos[].author` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.videos[].published_at` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.videos[].duration_seconds` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].position` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].title` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].product_id` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].price` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].price_text` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].original_price` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].currency` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].seller` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].brand` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].image_url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].review_count` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].rating` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.products[].sponsored` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.ai_summary.text` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.ai_summary.citations[].title` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.ai_summary.citations[].url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
-| `search_page.ai_summary.citations[].usage` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、文心、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `entities[].name` | Gemini、Perplexity、Google 搜索、DeepSeek、千问、豆包、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `entities[].type` | Gemini、Perplexity、Google 搜索、DeepSeek、千问、豆包、百度、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.results[].position` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.results[].title` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.results[].url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.results[].domain` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.results[].snippet` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.results[].published_at` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.features[].type` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.features[].title` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.features[].url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.ads[].position` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.ads[].title` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.ads[].url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.ads[].advertiser` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.ads[].text` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.ads[].block` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.ads[].sitelinks` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.ads[].badges` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.related_searches` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.people_also_ask` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.videos[].position` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.videos[].title` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.videos[].url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.videos[].platform` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.videos[].author` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.videos[].published_at` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.videos[].duration_seconds` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].position` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].title` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].product_id` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].price` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].price_text` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].original_price` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].currency` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].seller` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].brand` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].image_url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].review_count` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].rating` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.products[].sponsored` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.ai_summary.text` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.ai_summary.citations[].title` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.ai_summary.citations[].url` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
+| `search_page.ai_summary.citations[].usage` | ChatGPT、Gemini、Perplexity、DeepSeek、千问、豆包、Copilot、Claude、元宝、Meta AI、必应、Naver、亚马逊、智谱、秘塔、蚂蚁阿福、夸克、抖音、小红书、文心、Grok、Kimi、讯飞星火、必应国内版、微博、知乎、微信搜一搜 |
 | `share_url` | ChatGPT、Gemini、Perplexity、Google 搜索、千问、百度、Copilot、Claude、Meta AI、必应、Naver、亚马逊、Grok、必应国内版、微博、知乎、微信搜一搜 |
 | `screenshot.url` | 百度、Copilot、Claude、Naver、亚马逊、智谱、秘塔、讯飞星火、知乎 |
 | `screenshot.expires_at` | 百度、Copilot、Claude、Naver、亚马逊、智谱、秘塔、讯飞星火、知乎 |
@@ -408,15 +408,6 @@
 | [千问网页版回答与引用](https://dataxapi.com/zh/apis/qwen/answers/get.md) | `POST /v1/qwen/answers/get` | AI 回答与来源 | $0.0075 / 次 |
 | [千问 App 回答与引用](https://dataxapi.com/zh/apis/qwen/app/answers/get.md) | `POST /v1/qwen/app/answers/get` | AI 回答与来源 | $0.02292 / 次 |
 | [千问网页版回答与截图](https://dataxapi.com/zh/apis/qwen/web/answers/get.md) | `POST /v1/qwen/web/answers/get` | AI 回答与来源 | $0.02292 / 次 |
-
-### 文心
-
-| 接口 | 路径 | 返回 | 价格 |
-| --- | --- | --- | --- |
-| [文心网页版回答与引用](https://dataxapi.com/zh/apis/ernie/answers/get.md) | `POST /v1/ernie/answers/get` | AI 回答与来源 | $0.00252 / 次 |
-| [文心 App 回答与引用](https://dataxapi.com/zh/apis/ernie/app/answers/get.md) | `POST /v1/ernie/app/answers/get` | AI 回答与来源 | $0.02652 / 次 |
-| [文心网页版回答（完整档）](https://dataxapi.com/zh/apis/ernie/full/answers/get.md) | `POST /v1/ernie/full/answers/get` | AI 回答与来源 | $0.0075 / 次 |
-| [文心网页版回答与截图](https://dataxapi.com/zh/apis/ernie/web/answers/get.md) | `POST /v1/ernie/web/answers/get` | AI 回答与来源 | $0.02292 / 次 |
 
 ### 豆包
 
@@ -519,6 +510,13 @@
 | [小红书点点网页版回答](https://dataxapi.com/zh/apis/xiaohongshu/diandian/get.md) | `POST /v1/xiaohongshu/diandian/get` | AI 回答与来源 | $0.12684 / 次 |
 | [小红书点点 App 回答](https://dataxapi.com/zh/apis/xiaohongshu/app/diandian/get.md) | `POST /v1/xiaohongshu/app/diandian/get` | AI 回答与来源 | $0.25356 / 次 |
 | [小红书点点网页版回答与截图](https://dataxapi.com/zh/apis/xiaohongshu/web/diandian/get.md) | `POST /v1/xiaohongshu/web/diandian/get` | AI 回答与来源 | $0.25356 / 次 |
+
+### 文心
+
+| 接口 | 路径 | 返回 | 价格 |
+| --- | --- | --- | --- |
+| [文心 App 回答与引用](https://dataxapi.com/zh/apis/ernie/app/answers/get.md) | `POST /v1/ernie/app/answers/get` | AI 回答与来源 | $0.02652 / 次 |
+| [文心网页版回答与截图](https://dataxapi.com/zh/apis/ernie/web/answers/get.md) | `POST /v1/ernie/web/answers/get` | AI 回答与来源 | $0.02292 / 次 |
 
 ### Grok
 
@@ -704,4 +702,4 @@
 
 ---
 
-最后核对于 2026-12-30 06:16 UTC。目录修订号 25282316053e765a。 [网页版](https://dataxapi.com/zh/docs/objects/ai_answer/)
+最后核对于 2027-01-02 06:34 UTC。目录修订号 b69f90945cac4a0f。 [网页版](https://dataxapi.com/zh/docs/objects/ai_answer/)

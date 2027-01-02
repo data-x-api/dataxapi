@@ -68,10 +68,10 @@ npx dataxapi call zhihu.posts.search 'query=咖啡机推荐' --pages 5 --max-spe
 - [知乎 MCP：在 Claude、Cursor 里查知乎问答](zhihu-mcp.md)
 - [知乎爬虫爬不了了怎么办](zhihu-scraper-not-working.md)
 - [怎么让 AI 读知乎、B 站、微博](ai-read-zhihu-bilibili-weibo.md)
-- [舆情监控 API 有哪些？一个关键词同时查微博、抖音、小红书等平台](social-listening-api-china.md)
+- [热榜 API：抖音热搜、微博热搜、知乎热榜、B站热门怎么用程序取](china-trending-api.md)
 - 教程：[知乎文章转 Markdown：贴链接批量存成文件，不用登录](../guides/zhihu-article-to-markdown.md)
 - 各平台一张表：[按关键词搜内容的接口：小红书、抖音、公众号、微博、知乎、B 站、X、TikTok 等平台](../data-types/search.md)
 
 ---
 
-价格是 2026-12-28 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/zhihu-x-zse-96/
+价格是 2027-01-02 的价目。官网上的这一篇：https://dataxapi.com/zh/answers/zhihu-x-zse-96/

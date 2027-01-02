@@ -1,6 +1,6 @@
 # Xiaohongshu (RedNote) trends API
 
-Get the hot topics Xiaohongshu suggests to creators: name and the platform's heat score. Up to 20 items a call; $0.0200 per call. Errors and timeouts are not charged.
+Get the hot topics Xiaohongshu suggests to creators: name and the platform's heat score. The hot_search list is suspended. Up to 20 items a call; $0.0200 per call. Errors and timeouts are not charged.
 
 - Endpoint: `GET https://api.dataxapi.com/v1/xiaohongshu/trends/list`
 - ID: `xiaohongshu.trends.list`
@@ -25,7 +25,7 @@ Figures, prices and dates recorded 2026-10-12 18:43 UTC. Names and texts are wri
 
 | Parameter | Type | required | Description |
 | --- | --- | --- | --- |
-| `board` | text |  | Which list: inspiration is the hot topics of the creator inspiration feed; hot_search is the search hot list, the hot searches Xiaohongshu lists under its search box, whole in one call and in its order. Values: `inspiration` (default), `hot_search`. Example: `inspiration`. |
+| `board` | text |  | inspiration is the creator inspiration feed (default). The search list (hot_search) is suspended because the platform has not updated it for an extended period. There is no date for resumption. Requests for it are free. Do not retry. Values: `inspiration` (default), `hot_search`. Example: `inspiration`. |
 | `cursor` | text |  | Cursor returned by the previous page. Pass `page.next_cursor` of the page before, unchanged. Each page is charged as a call of its own. |
 | `limit` | integer |  | How many items you want, 1 to 100. Above one page, the server pages for you: ceil(limit / 20) pages, at most 5, each charged as one call. |
 | `view` | text |  | How much of each item to return. All three cost the same. Values: `compact`, `standard` (default), `full`. |
@@ -41,13 +41,15 @@ Three views: `compact` (the most used fields, long text cut short), `standard` (
 | --- | --- | --- | --- | --- |
 | `id` | text | The platform's ID for the entry. | `compact` | Depends on the request |
 | `name` | text | Name of the entry. | `compact` | Yes |
-| `rank` | integer | Position on the board, from 1; a pinned entry has none. | `compact` | Not provided here |
+| `rank` | integer | Position on the board, from 1; a pinned entry has none. | `compact` | Depends on the request |
 | `heat` | integer | The platform's heat score. | `compact` | Yes |
 | `approximate` | list of object | Which numbers of this item are approximate or lower bounds; absent when all are exact. | `compact` | Yes |
 | `approximate[].field` | text | Path of the field, such as metrics.views. | `compact` | Yes |
 | `approximate[].kind` | text | Approximate, or a lower bound. Values: `approximate`, `lower_bound`. | `compact` | Yes |
 
 A field with no value on an item is `null`. A field this endpoint cannot give is left out and listed in `meta.unavailable`.
+
+With `board=inspiration`: `rank` not returned.
 
 With `board=hot_search`: `id` not returned.
 
@@ -73,7 +75,7 @@ Answers come from a shared snapshot refreshed every 10 minutes; `meta.cached` sa
 | The most one call (one page) can cost | $0.0200 (send `X-Max-Price` to refuse anything above your own limit) |
 | A request with `limit` (several pages) | each page charged as one call, at most 5 pages: $0.1 at most; with `X-Max-Price`, only the pages it covers |
 
-Prices as read 2026-12-31 06:19 UTC, under price book 197, in effect since 2026-12-30 21:50 UTC; the Playground reads the price in force before a run.
+Prices as read 2027-01-02 06:34 UTC, under price book 202, in effect since 2027-01-01 17:10 UTC; the Playground reads the price in force before a run.
 
 ## Errors
 
@@ -360,4 +362,4 @@ Errors and timeouts are not charged.
 
 ---
 
-Last checked 2026-12-31 06:19 UTC. Catalog revision d47997e3f68b38b0. [HTML version](https://dataxapi.com/apis/xiaohongshu/trends/list/)
+Last checked 2027-01-02 06:34 UTC. Catalog revision b69f90945cac4a0f. [HTML version](https://dataxapi.com/apis/xiaohongshu/trends/list/)
